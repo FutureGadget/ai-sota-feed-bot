@@ -33,10 +33,10 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -116,7 +116,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -272,28 +271,36 @@
     <header class="site-chrome" data-site-section="/foundations">
       <div class="site-bar">
         <a class="site-brand" href="/" aria-label="LLM Digest home"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="Site sections">
+          <a href="/" data-site-bar-destination="/"><span class="site-bar-nav-label">Today</span></a>
+          <a href="/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">Recaps</span></a>
+          <a href="/map" data-site-bar-destination="/map" aria-current="page"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">Models</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor&#x27;s Desk">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Menu</button>
         </div>
       </div>
       <div class="site-page-heading">
-        <h1>Agent Builder Foundations</h1>
+        <h1>Foundations</h1>
         <p id="meta" class="muted">Evidence-tiered mechanisms for agent builders</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/" data-site-destination="/">Live feed</a>
-        <a href="/daily" data-site-destination="/daily">Daily recap</a>
-        <a href="/weekly" data-site-destination="/weekly">Weekly recap</a>
-        <a href="/community" data-site-destination="/community">Community</a>
-        <a href="/storylines" data-site-destination="/storylines">Storylines</a>
-        <a href="/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations" aria-current="page">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/subscribe" data-site-destination="/subscribe">Email digest</a>
+      
+      <nav class="site-nav-fallback" aria-label="Menu">
+        <div class="site-nav-main">
+          <a href="/" data-site-destination="/"><span class="site-nav-text">Today</span><span class="site-nav-desc">Ranked changes to your agent stack</span></a>
+          <a href="/daily" data-site-destination="/daily"><span class="site-nav-text">Recaps</span><span class="site-nav-desc">What changed today</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">Essential know-how for production agents</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">Models</span><span class="site-nav-desc">Model prices and capability</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">Actionable engineering lessons</span></a>
+          <a href="/foundations" data-site-destination="/foundations" aria-current="page"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">Durable concept explainers</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">Storylines</span><span class="site-nav-desc">Developing stories over time</span></a>
+          <a href="/weekly" data-site-destination="/weekly"><span class="site-nav-text">Weekly recap</span><span class="site-nav-desc">What you missed this week</span></a>
+          <a href="/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">Email digest</span><span class="site-nav-desc">Get the brief by email</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="Page actions">
         <a href="/api/foundations?slug=agent-skill-regressions">View as JSON</a>
@@ -329,9 +336,27 @@
 <section class="foundation-section foundation-evidence" id="evidence"><div class="foundation-rail">Evidence · 5 sources<br>newest first</div><ol class="foundation-evidence-list"><li id="ev-evoskillqa-2026-regression-gated-skills"><span class="foundation-evidence-kind">Benchmark</span><a href="https://arxiv.org/abs/2612.13341" target="_blank" rel="noopener">EvoSkillQA: Failure-Driven, Regression-Gated Evolution of Web Question Answering Skill Libraries</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-12-11">added Dec 11, 2026</time> · <a href="/story/5ea55b863a6919e6">in the feed</a></span><p>A 135-skill web-support library built from 1,275,341 Alibaba Cloud query occurrences. Each skill edit becomes an isolated candidate library version, replayed over target, held-out same-family, historical, cluster-adjacent and general cases before admission. Across 120 matched repair tasks and three seeds, target-only whole-skill rewriting repairs more triggers (96.67% vs 94.72%), while the gate raises overall replay pass from 88.35% to 94.05% and cuts historical regression from 10.58% to 5.10%.</p></li><li id="ev-skill-optimizers-2026-simple-rewriting"><span class="foundation-evidence-kind">Benchmark</span><a href="https://arxiv.org/abs/2612.08318" target="_blank" rel="noopener">Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-12-11">added Dec 11, 2026</time> · <a href="/story/817f9eaad50d8d1d">in the feed</a></span><p>375 runs on four SkillsBench tasks with GPT-5.5, starting from an empty skill or one with an inserted wrong rule. Skills from two simple rewriters pass 93% and 83% of held-out tests; each of three agentic optimizers passes 53% and removes the wrong rule in at most 50% of affected runs, against 95% for rewriters. With no skill the agent passes 97%. Small scale: four tasks, three with held-out items.</p></li><li id="ev-assay-2026-harness-edit-testing"><span class="foundation-evidence-kind">Benchmark</span><a href="https://arxiv.org/abs/2612.17171" target="_blank" rel="noopener">ASSAY: Testing Harness Edits Where the Agent Fails</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-12-11">added Dec 11, 2026</time> · <a href="/story/52107001f738f1a8">in the feed</a></span><p>Covers harness edits (prompts, tools, memory, control logic), not skills alone. Argues a passing rerun does not show an edit helped: it may pass with the original harness, or on a path where the edit never activates. ASSAY branches paired runs with and without the edit from the same execution state and keeps it only if it still helps on held-out states. Highest test score in all eight settings across four benchmarks, on average 5.6 points above the strongest baseline.</p></li><li id="ev-uber-2026-skill-evals-ablation"><span class="foundation-evidence-kind">Field report</span><a href="https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills" target="_blank" rel="noopener">Uber Evals 1M Agent Skill Invocations a Month</a><span class="foundation-evidence-tier">production field-report-backed</span><span class="foundation-evidence-meta"><time datetime="2026-12-04">added Dec 4, 2026</time> · <a href="/story/ec0ca61f13f2fc36">in the feed</a></span><p>Uber&#x27;s marketplace holds over 5,000 skills with more than 1 million invocations in a month. Skills are tested by ablation: real prompts replayed with and without the skill, a blind judge picking the better answer, read against a per-skill noise band from identical runs. For a warehouse-query skill, sessions without it made 13% more tool calls, had six times the tool errors, took 31% longer, and lost 87% of comparisons. Uber also tests removing words. Company-reported.</p></li><li id="ev-regression-tax-2026-skills"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2607.22520v1" target="_blank" rel="noopener">The Regression Tax: Decomposing Why Skills Help and Hurt LLM Agents</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-07-29">added Jul 29, 2026</time> · <a href="/story/89a606f362d88b4e">in the feed</a></span><p>Nearly 6,000 runs across two office-automation benchmarks and three harness stacks, with and without a procedural skill. Splits outcomes into regressions (solved without the skill, failed with it) and residual failures. The best skills win mainly by regressing less. Names three regression causes: description osmosis, grounding displacement, verification displacement. Reports direction and mechanism, not per-mechanism percentages.</p></li></ol></section></div>
     </section>
 
-    <footer>
-      Built from the AI SOTA feed. Each item links to its original source. ·
-      <a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a>
+    <footer class="site-footer">
+      <p>What changed in your agent stack: models, prices, breaking releases.</p>
+      <nav aria-label="Site links">
+        <ul>
+          <li><a href="/">Today</a></li>
+          <li><a href="/daily">Daily recap</a></li>
+          <li><a href="/weekly">Weekly recap</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/playbook">Playbook</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">Models</a></li>
+          <li><a href="/storylines">Storylines</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">Updates</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a></li>
+          <li><a href="/#homeProblemsHead">What are you trying to fix?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -384,7 +409,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

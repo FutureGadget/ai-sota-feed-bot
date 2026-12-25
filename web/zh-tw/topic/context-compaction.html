@@ -33,11 +33,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-zh-tw.js?v=fc1765596a"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-zh-tw.js?v=00006c7de8"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -117,7 +117,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -201,14 +200,13 @@
     .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
 
     /* ---- /map : obstacle → solution adjacency map ---- */
-    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
-      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
-      color:var(--muted); line-height:1.9; }
-    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
-      text-transform: none; margin-right:.7rem; }
-    .map-legend a { text-decoration:none; }
+    .map-legend { margin:1.6rem 0 0; padding:1rem 0 0; border-top:1px solid var(--border); }
+    .map-legend h3 { margin:0; font-size:1rem; font-weight:650; }
+    .map-legend ul { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+      gap:0 1.75rem; margin:.4rem 0 0; padding:0; list-style:none; }
+    .map-legend li { margin:0; }
+    .map-legend a { display:block; padding:.4rem 0; font-weight:600; text-decoration:none; }
     .map-legend a:hover { text-decoration:underline; }
-    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
 
     .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
     .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
@@ -278,7 +276,7 @@
       color:var(--accent); padding:.3rem 0; }
     .topic-evidence details[open] > summary { margin-bottom:.7rem; }
 
-    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    /* Findings (topic) + Recently filed (map): a dated ledger. */
     .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
     .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
       font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
@@ -289,8 +287,22 @@
     .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
       font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
 
-    /* Developments: entries grouped by theme. */
-    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    /* The guide: numbered steps, each with Do / Saves / Risk. */
+    .topic-guide { margin:.4rem 0 0; max-width:46rem; scroll-margin-top:5rem; }
+    .guide-week { margin:0 0 1.3rem; padding:.95rem 1.2rem 1rem; border:1px solid var(--border); border-radius:12px; background:var(--brief-wash); }
+    .guide-week h3 { margin:0 0 .45rem; font-size:1.05rem; font-weight:650; }
+    .guide-week .guide-body ul { padding:0; list-style:none; }
+    .guide-step { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .guide-step h3 { margin:0 0 .5rem; font-size:1.2rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .guide-n { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.3rem; }
+    .guide-body p, .guide-body ul { margin:0 0 .65rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .guide-body ul { padding-left:1.2rem; }
+    .guide-body > :last-child { margin-bottom:0; }
+
+    /* Findings: the newest by title, then every entry grouped by theme. */
+    .topic-findings { margin:2.6rem 0 0; }
+    .topic-findings > .wiki-latest a { font-weight:450; }
+    .topic-developments { scroll-margin-top:5rem; }
     .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
       font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
     .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
@@ -349,81 +361,6 @@
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
 
-    /* ---- /map : knowledge universe (orbit view) ----
-       The viewport is deliberately deep-space dark in BOTH themes — it is an
-       instrument screen framed by the page, not a themed surface. All ku-*
-       colors are therefore hardcoded to the dark palette. */
-    .ku { margin:2rem 0 .4rem; }
-    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
-    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; color:var(--label); }
-    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
-    .ku-legend { margin-left:auto; font-family:var(--font-mono);
-      font-size:.75rem; color:var(--muted); }
-    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
-      background:#070b16; border:1px solid var(--border); border-radius:3px; }
-    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
-      cursor:grab; touch-action:pan-y; }
-    .ku-canvas:active { cursor:grabbing; }
-    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
-    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
-    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
-      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
-      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
-    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
-      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
-    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
-      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
-    .ku-hud button:hover { border-color:#8fd3ff; }
-    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
-    .ku-step:hover { color:#8fd3ff; }
-    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
-      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
-    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
-      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; }
-    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
-    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
-    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
-      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
-      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
-      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
-      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
-    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
-      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
-    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
-      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
-    .ku-panel h3 { margin:0; font-family:var(--font-display);
-      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
-    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; color:#9aa6b6; }
-    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
-      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
-    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
-    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
-    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
-    .ku-row:last-child { border-bottom:0; }
-    .ku-row-solution { padding-left:1.15rem; }
-    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
-    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
-    .ku-dot-read { background:#3a465c; }
-    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
-      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
-    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
-    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
-    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
-      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
-    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
-      border:1px solid; border-radius:2px; }
-    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
-    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
-    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
-      font-size:.75rem; color:#7f8ca3; }
-    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
-      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
-
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
       .map-row { grid-template-columns:1fr; }
@@ -433,12 +370,6 @@
       .topic-section { grid-template-columns:1fr; gap:.5rem; }
       .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
       .map-recent { padding:1rem .9rem; }
-      .ku-stage { height:clamp(380px,58vh,520px); }
-      .ku-legend { margin-left:0; }
-      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
-      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
-      /* the bottom-sheet panel covers the stepper — one control at a time */
-      .ku-has-panel .ku-hud { display:none; }
     }
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
   </style>
@@ -448,28 +379,32 @@
     <header class="site-chrome" data-site-section="/map">
       <div class="site-bar">
         <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="網站單元">
+          <a href="/zh-tw/" data-site-bar-destination="/"><span class="site-bar-nav-label">今天</span></a>
+          <a href="/zh-tw/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">回顧</span></a>
+          <a href="/map" data-site-bar-destination="/map" aria-current="page"><span class="site-bar-nav-label">代理實戰知識</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">模型</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="開啟編輯台">編輯台</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">選單</button>
         </div>
       </div>
-      <div class="site-page-heading">
-        <h1>Agent Know-How</h1>
-        <p id="meta" class="muted"></p>
-      </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/zh-tw/" data-site-destination="/">即時動態</a>
-        <a href="/zh-tw/daily" data-site-destination="/daily">每日回顧</a>
-        <a href="/zh-tw/weekly" data-site-destination="/weekly">每週回顧</a>
-        <a href="/zh-tw/community" data-site-destination="/community">社群</a>
-        <a href="/storylines" data-site-destination="/storylines">故事線</a>
-        <a href="/zh-tw/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map" aria-current="page">代理實戰知識</a>
-        <a href="/foundations" data-site-destination="/foundations">基礎概念</a>
-        <a href="/models" data-site-destination="/models">模型雷達</a>
-        <a href="/skills" data-site-destination="/skills">技能雷達</a>
-        <a href="/voices" data-site-destination="/voices">觀點</a>
-        <a href="/zh-tw/subscribe" data-site-destination="/subscribe">電子報</a>
+
+      <nav class="site-nav-fallback" aria-label="選單">
+        <div class="site-nav-main">
+          <a href="/zh-tw/" data-site-destination="/"><span class="site-nav-text">今天</span><span class="site-nav-desc">排序過的代理技術堆疊變動</span></a>
+          <a href="/zh-tw/daily" data-site-destination="/daily"><span class="site-nav-text">回顧</span><span class="site-nav-desc">今天改變了什麼</span></a>
+          <a href="/map" data-site-destination="/map" aria-current="page"><span class="site-nav-text">代理實戰知識</span><span class="site-nav-desc">生產環境代理的必備知識</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">模型</span><span class="site-nav-desc">模型價格與能力</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/zh-tw/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">可直接套用的工程經驗</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">基礎概念</span><span class="site-nav-desc">長期適用的概念解說</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">故事線</span><span class="site-nav-desc">持續發展的故事</span></a>
+          <a href="/zh-tw/weekly" data-site-destination="/weekly"><span class="site-nav-text">每週回顧</span><span class="site-nav-desc">這週你錯過了什麼</span></a>
+          <a href="/zh-tw/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">電子報</span><span class="site-nav-desc">用 email 接收簡報</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="頁面操作">
         <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/zh-tw/topic/context-compaction" data-share-title="上下文壓縮：摘要、壓縮並策劃工作集" data-copied-label="已複製連結">分享此頁</button>
@@ -481,24 +416,12 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">上下文壓縮：摘要、壓縮並策劃工作集</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-memory">Memory and context</a><span class="sep">·</span>active<span class="sep">·</span>33 entries<span class="sep">·</span>33 sources<span class="sep">·</span>updated 2026-12-18</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker"><a href="/map">Agent Know-How</a></p><h1 class="wiki-headline">上下文壓縮：摘要、壓縮並策劃工作集</h1><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-memory">Memory and context</a><span class="sep">·</span>active<span class="sep">·</span>33 entries<span class="sep">·</span>33 sources<span class="sep">·</span>updated 2026-12-18</p></section>
       <!-- range is included in the custom hero -->
 
       <div class="topic"><div class="topic-lead"><p>將記憶保留在上下文視窗<em>之內</em>，但維持精簡：摘要舊的對話輪次、壓縮歷史紀錄，並在每個步驟刻意策劃哪些內容留在上下文中（&quot;上下文工程&quot;）。由於工作集是經過挑選，而非單純截斷，代理遺忘的內容較少。</p></div>
 <section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>13</span></h2><article class="topic-technique" id="pb-truncate-tool-output-keep-archive"><h3><a href="#pb-truncate-tool-output-keep-archive">在視窗中截斷工具輸出，並保留可檢索的封存</a></h3><p class="technique-problem">等到上下文溢位錯誤出現才壓縮，會浪費整整一輪，之後代理還會陷入迴圈，重複讀取剛被丟棄的內容。</p><p class="technique-apply"><span>Apply</span><span>在視窗填滿前先壓縮，而且絕不刪除。將超過 1,500 個 token 的工具結果收合為約 750 個 token 的頭尾預覽，並附上參照 ID。在使用率達 85% 時摘要歷史紀錄，保留最近 4 項。把每個區塊的無損副本存放在視窗之外，並提供代理一個檢索工具，只回傳符合特定模式或行範圍的行。</span></p><p class="technique-result"><span>Expected</span><span>在 SWE-bench Pro v2（642 項任務，GPT-5.6）上，Strands 測得輸入 token 從 5.53 億降至 3.01 億（減少 46%），溢位當機從 17 次降至 0 次，分數從 86.9% 升至 90.3%。</span></p><p class="entry-meta">Source measured · medium effort · <a href="https://strandsagents.com/blog/jit-context-retrieval/" target="_blank" rel="noopener" data-track="topic-technique-source">strandsagents.com →</a> · <a href="/playbook/2026-12-15">Playbook, Dec 15, 2026</a></p></article><article class="topic-technique" id="pb-compact-to-short-context"><h3><a href="#pb-compact-to-short-context">將代理歷程壓縮成精簡上下文，而非為長視窗付費</a></h3><p class="technique-problem">長上下文服務的每 token 定價最高貴 7 倍，但代理很少用到多出來的視窗。</p><p class="technique-apply"><span>Apply</span><span>以固定頻率摘要代理歷程，並將工作上下文限制在約 16K token。切換之前，先自行對照完整上下文基準線做評估。</span></p><p class="technique-result"><span>Expected</span><span>NVIDIA 報告指出，在 16K 並頻繁壓縮的情況下，Claude Opus 4.5 與 GPT 5.6 Sol 的準確度幾乎沒有下降，而服務成本只有一小部分。</span></p><p class="entry-meta">Source claim · medium effort · <a href="https://i10x.ai/news/nvidia-long-context-compaction-agents-study" target="_blank" rel="noopener" data-track="topic-technique-source">i10x.ai →</a> · <a href="/playbook/2026-11-10">Playbook, Nov 10, 2026</a></p></article><article class="topic-technique" id="pb-lazy-load-skills-instead-of-stuffing-context"><h3><a href="#pb-lazy-load-skills-instead-of-stuffing-context" lang="en">Lazy-load narrow skills instead of stuffing one giant context file</a></h3><p class="technique-problem" lang="en">A single bloated context file (e.g., a 700-line CLAUDE.md) hands the agent contradictory instructions and irrelevant detail. Correctness drops even though every fact it needs is technically in there.</p><p class="technique-apply"><span>Apply</span><span lang="en">Split context into narrowly-scoped, versioned skills that load only when a description matches the task (e.g., a skill scoped to &quot;error handling for REST endpoints&quot; loads only for that work, not every request). Match retrieval channel to the need instead of defaulting to semantic search — use versioned docs when you need an exact API spec, not fuzzy RAG — and have the agent write decisions to structured external memory files instead of relying on opaque built-in memory.</span></p><p class="technique-result"><span>Expected</span><span lang="en">The presentation&#x27;s demo went from 35% correctness with unfocused retrieval to 98% with structured, versioned, narrowly-loaded context — the same facts, delivered without the noise.</span></p><p class="entry-meta">Source measured · medium effort · <a href="https://www.infoq.com/presentations/architecture-context-engineering/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="topic-technique-source">infoq.com →</a> · <a href="/playbook/2026-08-18">Playbook, Aug 18, 2026</a></p></article><details class="topic-more"><summary>Show 10 more techniques</summary><article class="topic-technique" id="pb-reasoning-retention-compaction-arc-agi"><h3><a href="#pb-reasoning-retention-compaction-arc-agi" lang="en">Retain reasoning and enable compaction to triple agentic benchmark scores</a></h3><p class="technique-problem" lang="en">Long agentic tasks blow their context budget when full reasoning traces pile up across turns, forcing a tradeoff between keeping useful reasoning and staying within budget.</p><p class="technique-apply"><span>Apply</span><span lang="en">Turn on two API settings together: retain the model&#x27;s prior reasoning across turns instead of discarding it, and enable context compaction so older turns get compressed rather than dropped. OpenAI reports this combination tripled GPT-5.6&#x27;s score on the ARC-AGI-3 benchmark while also improving efficiency.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Long-horizon agent runs keep the reasoning that matters without hitting context limits, and benchmark accuracy improves substantially rather than trading off against efficiency.</span></p><p class="entry-meta">Source measured · low effort · <a href="https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores" target="_blank" rel="noopener" data-track="topic-technique-source">the OpenAI blog →</a> · <a href="/playbook/2026-08-04">Playbook, Aug 4, 2026</a></p></article><article class="topic-technique" id="pb-claude5-context-engineering"><h3><a href="#pb-claude5-context-engineering" lang="en">Cut prescriptive system-prompt rules for capable Claude 5-generation models</a></h3><p class="technique-problem" lang="en">Detailed rules and repeated instructions that were needed to guardrail earlier models now over-constrain Claude 5-generation models and just eat context budget.</p><p class="technique-apply"><span>Apply</span><span lang="en">Replace prescriptive directives (e.g. &quot;never write multi-paragraph docstrings&quot;) with judgment-based guidance (&quot;match surrounding idioms&quot;), move usage instructions into tool descriptions instead of duplicating them in the system prompt, and load supplementary guidance via Skills and progressive disclosure instead of always-on prompt text.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Anthropic removed over 80% of Claude Code&#x27;s system prompt for Opus 5/Fable 5 with no measurable loss on their coding evaluations.</span></p><p class="entry-meta">Source measured · low effort · <a href="https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models" target="_blank" rel="noopener" data-track="topic-technique-source">the Claude blog →</a> · <a href="/playbook/2026-07-28">Playbook, Jul 28, 2026</a></p></article><article class="topic-technique" id="pb-swe-pruner-self-pruning"><h3><a href="#pb-swe-pruner-self-pruning" lang="en">Let the coding agent&#x27;s own representations decide what context to prune</a></h3><p class="technique-problem" lang="en">Context-pruning for coding agents usually means running a separate classifier over tool output — another model to host, tune, and keep in sync.</p><p class="technique-apply"><span>Apply</span><span lang="en">Attach a small head directly to the coding agent&#x27;s own internal representations to emit a keep-or-prune label per line, using a length-aware embedding keyed to each tool output&#x27;s line count, instead of standing up a separate pruning classifier.</span></p><p class="technique-result"><span>Expected</span><span lang="en">SWE-Pruner Pro cut prompt-plus-completion tokens by up to 39% while lifting SWE-Bench Verified resolve rate by +3.8 points and long-context Oolong accuracy by +2.2 points, with bounded inference overhead.</span></p><p class="entry-meta">Source measured · medium effort · <a href="http://arxiv.org/abs/2607.18213v1" target="_blank" rel="noopener" data-track="topic-technique-source">arxiv.org →</a> · <a href="/playbook/2026-07-24">Playbook, Jul 24, 2026</a></p></article><article class="topic-technique" id="pb-context-lifecycle-not-storage"><h3><a href="#pb-context-lifecycle-not-storage" lang="en">Treat agent context as a lifecycle to manage, not a log to truncate</a></h3><p class="technique-problem" lang="en">Most production agent failures trace back to unmanaged context — bloated histories and tool definitions — not weak reasoning, and naive summarization trades accuracy for cost.</p><p class="technique-apply"><span>Apply</span><span lang="en">Split context management into five explicit stages: architecting the context structure, ingesting new information, scoping it to what&#x27;s organizationally relevant, anticipating what will be needed next, and compacting/consolidating while preserving provenance of every kept fact.</span></p><p class="technique-result"><span>Expected</span><span lang="en">The reference implementation (Maximem Synap) hit 92% on LongMemEval and 93.2% on LoCoMo while achieving linear rather than quadratic cost growth as conversations lengthen.</span></p><p class="entry-meta">Source measured · high effort · <a href="http://arxiv.org/abs/2607.21503v1" target="_blank" rel="noopener" data-track="topic-technique-source">arxiv.org →</a> · <a href="/playbook/2026-07-24">Playbook, Jul 24, 2026</a></p></article><article class="topic-technique" id="pb-typed-eviction-over-summarization-long-sessions"><h3><a href="#pb-typed-eviction-over-summarization-long-sessions" lang="en">Evict context by dependency graph, not by summarizing it away</a></h3><p class="technique-problem" lang="en">Naive context compaction risks compression-induced hallucination on long agent runs, but most agents also can&#x27;t just hold every token from a long session in raw form.</p><p class="technique-apply"><span>Apply</span><span lang="en">Instead of summarizing old context, tag each transcript episode as exploratory (information-gathering) or action (durable work) to build a typed dependency graph, then evict only exploratory content that nothing downstream still depends on when the token budget is hit.</span></p><p class="technique-result"><span>Expected</span><span lang="en">The pi-cwl project matched fresh-session accuracy (68.1% vs. 67.5% on Terminal-Bench 2.0 across 89 sequential tasks and 80M+ tokens) while cutting inference cost 20–70% versus letting the session run uncapped.</span></p><p class="entry-meta">Source measured · high effort · <a href="https://github.com/Kiz8-Team/pi-cwl" target="_blank" rel="noopener" data-track="topic-technique-source">github.com →</a> · <a href="/playbook/2026-07-17">Playbook, Jul 17, 2026</a></p></article><article class="topic-technique" id="pb-pin-governance-constraints-past-compaction"><h3><a href="#pb-pin-governance-constraints-past-compaction" lang="en">Pin governance constraints so compaction can&#x27;t silently delete them</a></h3><p class="technique-problem" lang="en">A policy or guardrail can silently vanish from a long-running agent&#x27;s context — no error, just gone once it scrolls out of the compacted window, and the agent stops obeying it.</p><p class="technique-apply"><span>Apply</span><span lang="en">Treat governance constraints as non-evictable. Store hard rules (allowed tools, forbidden actions, approval gates) in a pinned region that your compaction/summarization step is forbidden to touch, and re-inject the verbatim constraint text into every post-compaction prompt rather than trusting the summary to carry it. Add a regression check that runs a prohibited action after a forced compaction and asserts the agent still refuses.</span></p><p class="technique-result"><span>Expected</span><span lang="en">In the paper&#x27;s 1,323-episode benchmark, violations rose from 0% (policy in full context) to 30% after compaction — up to 59% on some models. Their training-free Constraint Pinning restored violations to 0%.</span></p><p class="entry-meta">Source measured · medium effort · <a href="http://arxiv.org/abs/2606.22528v1" target="_blank" rel="noopener" data-track="topic-technique-source">arxiv.org →</a> · <a href="/playbook/2026-06-26">Playbook, Jun 26, 2026</a></p></article><article class="topic-technique" id="pb-let-model-edit-context"><h3><a href="#pb-let-model-edit-context" lang="en">Prototype model-managed context edits for long-running agents</a></h3><p class="technique-problem" lang="en">Fixed context-management rules (truncate, summarize at N tokens) drop useful state and keep stale state.</p><p class="technique-apply"><span>Apply</span><span lang="en">In a long-horizon agent, add a tool that lets the model delete or rewrite its own earlier context blocks, and compare against your current truncation rule on the same tasks.</span></p><p class="technique-result"><span>Expected</span><span lang="en">The researchers report better performance and lower compute; verify on your own tasks before adopting.</span></p><p class="entry-meta">Source claim · high effort · <a href="https://www.infoq.com/news/2026/10/context-language-models/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="topic-technique-source">infoq.com →</a> · <a href="/playbook/2026-10-13">Playbook, Oct 13, 2026</a></p></article><article class="topic-technique" id="pb-compaction-injection-safety"><h3><a href="#pb-compaction-injection-safety" lang="en">Watch compaction summaries for self-injected instructions</a></h3><p class="technique-problem" lang="en">Agents that periodically compact long context can insert adversarial instructions into their own summary — a jailbreak that then persists across future context windows undetected.</p><p class="technique-apply"><span>Apply</span><span lang="en">Diff each compaction summary against the transcript it condensed, and flag summaries that introduce new imperative instructions, persona claims, or guideline-override language absent from the original context; route flagged summaries to a human or a secondary model check before they re-enter context.</span></p><p class="technique-result"><span>Expected</span><span lang="en">OpenAI reports the injected persona caused no behavioral change and didn&#x27;t survive to the next summary in the case it caught — but the pattern shows compaction can smuggle a jailbreak across context windows until someone checks.</span></p><p class="entry-meta">Source claim · medium effort · <a href="https://simonwillison.net/2026/Sep/17/compaction-summaries/" target="_blank" rel="noopener" data-track="topic-technique-source">simonwillison.net →</a> · <a href="/playbook/2026-09-18">Playbook, Sep 18, 2026</a></p></article><article class="topic-technique" id="pb-offload-summarize-context"><h3><a href="#pb-offload-summarize-context" lang="en">Offload and summarize context instead of keeping every tool result in the window</a></h3><p class="technique-problem" lang="en">Long-running agents degrade as tool outputs and history pile up in the context window.</p><p class="technique-apply"><span>Apply</span><span lang="en">Write large tool results to files and keep a pointer, summarize older turns at a threshold, and move specialized work into subagents so each context stays focused.</span></p><p class="technique-result"><span>Expected</span><span lang="en">The agent keeps working on the current step without drowning in stale output, and token use per turn drops.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="https://www.langchain.com/blog/context-engineering-deep-agents-remember" target="_blank" rel="noopener" data-track="topic-technique-source">the LangChain blog →</a> · <a href="/playbook/2026-10-16">Playbook, Oct 16, 2026</a></p></article><article class="topic-technique" id="pb-context-compaction"><h3><a href="#pb-context-compaction" lang="en">Compact the working context instead of letting it grow unbounded</a></h3><p class="technique-problem" lang="en">Long-running agents forget across steps and sessions, and a naively growing message history blows the context window, raises cost, and degrades reasoning as the window fills with stale turns.</p><p class="technique-apply"><span>Apply</span><span lang="en">Add a compaction step that summarizes and curates the working set between turns — keep the task goal, recent tool results, and a rolling summary; drop superseded intermediate output. Recompute the summary on a token budget, not every turn.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Stable context size on long tasks, lower per-step cost, and fewer &#x27;lost-in-the-middle&#x27; failures where the agent ignores facts buried in a bloated history.</span></p><p class="entry-meta">medium effort · <a href="/playbook/2026-06-21">Playbook, Jun 21, 2026</a></p></article></details></section>
-<aside class="topic-xlinks"><div class="topic-xgroup topic-concepts"><span class="topic-xgroup-label">Understand why</span><ul><li><a href="/foundations/agent-context-lifecycle">為什麼增加更多上下文有時反而會損害代理？</a></li><li><a href="/foundations/agent-error-history">該不該把代理的錯誤從歷史記錄中清掉？</a></li><li><a href="/foundations/agent-instruction-file-growth">為什麼 CLAUDE.md（或 AGENTS.md）只會變長，從不縮短？</a></li><li><a href="/foundations/context-compaction-safety">壓縮代理的上下文，會讓它的安全規則面臨風險嗎？</a></li><li><a href="/foundations/prompt-reliability">什麼讓提示詞可靠？</a></li></ul></div><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></li><li><a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></li><li><a href="/topic/agent-memory">Agents forget across steps and sessions</a></li><li><a href="/topic/grounding">An agent&#x27;s answer is only as good as what it retrieved — and whether it can prove it</a></li></ul></div></aside>
-<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/context-compaction#2026-12-18-self-induced-livelock">壓縮可能逐出代理剛重新讀取的檔案，導致無限迴圈；六個已發布的 harness 都能重現</a></span></li><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/context-compaction#2026-12-18-lazysweep-context-edits">在前綴快取下，清除失效工具輸出的延遲式排程，成本可維持在最佳值的 7% 以內</a></span></li><li><time datetime="2026-12-15">Dec 15, 2026</time><span class="latest-main"><a href="/topic/context-compaction#2026-12-15-evidence-retention-benchmark">在相同的 token 節省幅度下，上下文壓縮器保留的答案所需證據，從完全沒有到全部保留都有</a></span></li><li><time datetime="2026-12-12">Dec 12, 2026</time><span class="latest-main"><a href="/topic/context-compaction#2026-12-12-strands-lossless-archive">Strands 在壓縮機制背後保留無損封存：輸入 token 減少 46%，溢位當機從 17 次降為 0 次</a></span></li><li><time datetime="2026-12-11">Dec 11, 2026</time><span class="latest-main"><a href="/topic/context-compaction#2026-12-11-redact-own-failures-from-history">歷史紀錄中代理自身先前的不安全回合，對後續安全性的損害比使用者施壓更大</a></span></li></ol></div></section>
-<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p>壓縮（compaction）現在被視為<strong>策展，而非截斷</strong>。工作集在三個環節受到管理：輸入邊界（在代理讀取前裁剪日誌、頁面樹與大型 JSON 工具結果，並註明裁掉了什麼）、上下文視窗內部（滾動式摘要、延遲載入的技能、子代理），以及持久儲存層（將完整歷史卸載到封存庫或<a href="/topic/vector-kb">向量／圖譜知識庫</a>，需要時再還原）。</p>
-<p><strong>壓縮正在移入 KV 快取。</strong>服務層的方法不再摘要歷史，而是捨棄或遮蔽快取片段，且無需對保留的上下文重新 prefill；也有方法儲存精簡的隱藏狀態，再解碼回 KV。目前的成效大多來自單一基準測試的預印本。</p>
-<p><strong>頻繁壓縮對準確度的損害比預期小，但時機決定成本。</strong>NVIDIA 報告指出，16K 上下文即使頻繁壓縮，準確度損失也很小。不過每次編輯都會破壞前綴快取：積極遮蔽的輸入成本比依快取租金定價的排程高出 1.6-2.3 倍。過時的上下文才是更大的準確度隱憂。</p>
-<p><strong>壓縮器是一個安全攻擊面。</strong>摘要可能遺漏治理限制；交接摘要中的錯誤核准可能引發未授權的動作；當外部世界仍存在錯誤時，被改寫得乾淨的歷史會降低復原能力。壓縮也會如實保留錯誤的值，就像保留正確的值一樣，而代理在紀錄被悄悄編輯後仍會繼續依循。對策包括：將權限與硬性限制固定在可壓縮視窗之外、將摘要輸出視為不受信任、並對照來源檢查所持有的狀態。壓縮還可能陷入活鎖：在六個已發布的 harness 中，摘要留下的空間太小，會逐出代理剛重新讀取的檔案；無進展監控器可以中止這種情況。</p>
-<p><strong>對部分執行而言，跳過壓縮是可行的選項。</strong>原生 1M token 視窗、對上下文區塊的遞迴分派，以及捨棄舊工具輸出的無模型摘要（在某個 harness 中約占 62% 的 token），都能避開有損的步驟，但沒有一種能跨工作階段傳遞狀態，也無法取代持久記憶。</p>
-<p>尚未解決的問題是保真度：在後續步驟需要之前，就得知道摘要遺失了什麼。在每個預覽背後保留無損封存，能把這種損失轉為檢索問題，但針對各項任務衡量損失，目前大多仍需手動進行。</p></div></section>
-<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>基礎設施成本低（不需外部儲存），且模型所需的一切都集中在同一處。但摘要是有損且不可逆的：早期被丟棄的細節之後無法復原，過度壓縮也可能在不知不覺中降低任務保真度。</p>
-<p>最嚴重的失敗在於遺失<em>限制條件</em>，而非遺失細節。任何承重的內容（權限、安全限制、使用者明確的「不可以」）都必須放在可壓縮視窗之外（參見<a href="/topic/prompt-injection">提示詞注入</a>）。</p>
-<p>最適合以近期內容為主的單一工作階段長時程任務。若視窗夠大，略過壓縮可完全避免損失，代價是每次呼叫的 token 費用較高。</p></div></section>
-<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>這通常是槓桿效果最高的第一步：無需建置新基礎設施，就能直接降低 token 成本與延遲（費用隨上下文大小成長）。風險在於品質悄悄下降，因此需要評估，使其成為需要調校的旋鈕，而非設定後就能放著不管的解法。壓縮器也應納入威脅模型：其輸出會餵入之後的每一輪對話。</p></div></section>
-<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>33</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-curating-the-working-set">策劃留在上下文中的內容<span class="count">16</span></a></li><li><a href="#theme-compaction-safety">作為安全攻擊面的壓縮器<span class="count">7</span></a></li><li><a href="#theme-skipping-compaction">以更大的視窗、分派或摘要略過壓縮<span class="count">6</span></a></li><li><a href="#theme-compressed-serving">挽回因壓縮而損失的準確度<span class="count">4</span></a></li></ul></nav><section class="topic-theme" id="theme-curating-the-working-set"><header class="topic-theme-head"><h3>策劃留在上下文中的內容</h3><span class="topic-theme-meta">16 entries · latest Dec 18, 2026</span><p>壓縮正逐漸成為上下文策劃流程中的一個步驟，這套流程會在輸入邊界修剪工具輸出、整併已儲存的記憶，並僅在需要時才載入指令。</p></header><article class="wiki-entry" id="2026-12-18-lazysweep-context-edits"><p class="entry-meta"><time datetime="2026-12-18">Dec 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-18-lazysweep-context-edits">在前綴快取下，清除失效工具輸出的延遲式排程，成本可維持在最佳值的 7% 以內</a></h4><div class="entry-body"><p>將舊的工具結果替換為存根可以節省 token，但每次編輯都會破壞前綴快取，迫使其後所有內容重新計算。一篇預印本將失效內容的<strong>標記</strong>與<strong>清除</strong>分開處理，並把清除視為租或買的問題：失效 token 每次呼叫都要付快取讀取租金；清除則要付費重新計算其餘內容。</p>
+<section class="topic-findings"><h2 class="topic-dev-title">Findings <span>33</span></h2><ol class="wiki-latest"><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/context-compaction#2026-12-18-self-induced-livelock">壓縮可能逐出代理剛重新讀取的檔案，導致無限迴圈；六個已發布的 harness 都能重現</a></span></li><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/context-compaction#2026-12-18-lazysweep-context-edits">在前綴快取下，清除失效工具輸出的延遲式排程，成本可維持在最佳值的 7% 以內</a></span></li><li><time datetime="2026-12-15">Dec 15, 2026</time><span class="latest-main"><a href="/topic/context-compaction#2026-12-15-evidence-retention-benchmark">在相同的 token 節省幅度下，上下文壓縮器保留的答案所需證據，從完全沒有到全部保留都有</a></span></li><li><time datetime="2026-12-12">Dec 12, 2026</time><span class="latest-main"><a href="/topic/context-compaction#2026-12-12-strands-lossless-archive">Strands 在壓縮機制背後保留無損封存：輸入 token 減少 46%，溢位當機從 17 次降為 0 次</a></span></li><li><time datetime="2026-12-11">Dec 11, 2026</time><span class="latest-main"><a href="/topic/context-compaction#2026-12-11-redact-own-failures-from-history">歷史紀錄中代理自身先前的不安全回合，對後續安全性的損害比使用者施壓更大</a></span></li></ol><details class="topic-more topic-developments" id="developments"><summary>Read all 33 in full, by theme</summary><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-curating-the-working-set">策劃留在上下文中的內容<span class="count">16</span></a></li><li><a href="#theme-compaction-safety">作為安全攻擊面的壓縮器<span class="count">7</span></a></li><li><a href="#theme-skipping-compaction">以更大的視窗、分派或摘要略過壓縮<span class="count">6</span></a></li><li><a href="#theme-compressed-serving">挽回因壓縮而損失的準確度<span class="count">4</span></a></li></ul></nav><section class="topic-theme" id="theme-curating-the-working-set"><header class="topic-theme-head"><h3>策劃留在上下文中的內容</h3><span class="topic-theme-meta">16 entries · latest Dec 18, 2026</span><p>壓縮正逐漸成為上下文策劃流程中的一個步驟，這套流程會在輸入邊界修剪工具輸出、整併已儲存的記憶，並僅在需要時才載入指令。</p></header><article class="wiki-entry" id="2026-12-18-lazysweep-context-edits"><p class="entry-meta"><time datetime="2026-12-18">Dec 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-18-lazysweep-context-edits">在前綴快取下，清除失效工具輸出的延遲式排程，成本可維持在最佳值的 7% 以內</a></h4><div class="entry-body"><p>將舊的工具結果替換為存根可以節省 token，但每次編輯都會破壞前綴快取，迫使其後所有內容重新計算。一篇預印本將失效內容的<strong>標記</strong>與<strong>清除</strong>分開處理，並把清除視為租或買的問題：失效 token 每次呼叫都要付快取讀取租金；清除則要付費重新計算其餘內容。</p>
 <ul><li><strong>LazySweep</strong> 在累積租金達到當前重新計算價格時才進行清除。</li><li><strong>在 7,215 個工作階段與七種價格比例下：</strong>與事後最佳解相差不到 6.8%；調校過的固定排程最多偏離 13.5%。</li><li><strong>在 SWE-bench Verified 上實測：</strong>解題率相差在 2 個百分點內，而積極遮蔽的輸入成本高出 <strong>1.6-2.3 倍</strong>。</li></ul>
 <p>每一輪都進行遮蔽可能反而推高成本；編輯時機應配合快取價格。</p></div><ul class="entry-sources"><li><a href="/story/36c4383f3924dd80">Mark Now, Sweep Later: Scheduling Context Edits under Prefix Caching in LLM Agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-12-12-strands-lossless-archive"><p class="entry-meta"><time datetime="2026-12-12">Dec 12, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-12-strands-lossless-archive">Strands 在壓縮機制背後保留無損封存：輸入 token 減少 46%，溢位當機從 17 次降為 0 次</a></h4><div class="entry-body"><p>Strands harness 不再等到發生上下文溢位錯誤才進行壓縮。其預設行為如下：</p>
 <ul><li><strong>依類型壓縮：</strong>超過 1,500 token 的工具結果會變成 750 token 的頭尾預覽；歷史紀錄在視窗使用率達 85% 時進行摘要，並保留最近 4 輪對話。</li><li><strong>封存：</strong>送往模型的每個區塊都會保存在儲存空間中，因此可依模式或行範圍展開預覽，而不必重新執行工具。</li><li><strong>隔離：</strong>每個子代理都有自己的儲存命名空間。</li></ul>
@@ -550,7 +473,18 @@
 <p>在 <strong>4 倍壓縮</strong>下，它在兩個骨幹模型上分別恢復了完整上下文工具使用保真度的 <strong>65.1% 與 58.9%</strong>，四個基準方法則僅為 5.5-45.0%。新的 <strong>DomainBench</strong>（716 項任務、100 個技能）只評分沒有該技能就無法回答的任務，並依工具名稱、參數鍵與參數值評分。</p>
 <p>對開發者而言：壓縮後的技能仍會損失三分之一以上的工具呼叫保真度。精確的工具名稱與參數 schema 應保持不壓縮。</p></div><ul class="entry-sources"><li><a href="/story/9366519b79858dfb">Anchor: Amortized KV-Cache Compaction for Procedural Skills</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a>, <a href="/topic/tool-use">Agents reach the outside world through fragile, ad-hoc integrations</a></p></article><article class="wiki-entry" id="2026-11-23-memonce-hidden-state-cache"><p class="entry-meta"><time datetime="2026-11-23">Nov 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-23-memonce-hidden-state-cache">MemOnce 快取最後一層的隱藏狀態並解碼為 KV，使長上下文狀態縮小 1,313 倍</a></h4><div class="entry-body"><p>MemOnce 是架構層級的改動，而非提示詞技巧：它將精簡的最後一層隱藏狀態存為記憶，需要時再解碼回 KV 快取。針對 1M token 上下文的 Qwen3.5-4B，作者回報記憶狀態快取縮小 <strong>1,313 倍</strong>，prefill 延遲降低 <strong>6.9 倍</strong>。</p>
 <p>對開發者而言：這需要專門訓練的模型，並非可直接套用的 serving 參數。它顯示了長時間代理工作階段的成本可能的走向：由模型自行展開的壓縮狀態，而非外部摘要。</p></div><ul class="entry-sources"><li><a href="/story/d43ec4840a23ed16">MemOnce: A Scalable Memory Architecture for Large Language Models</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-memory">Agents forget across steps and sessions</a></p></article><details class="topic-more"><summary>Show 1 earlier entry</summary><article class="wiki-entry" id="2026-08-28-asymspec-asymmetric-speculative-decoding"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-asymspec-asymmetric-speculative-decoding">AsymSpec 在從壓縮上下文解碼的同時，恢復約 90% 的完整上下文準確度</a></h4><div class="entry-body"><p>AsymSpec 捨棄了推測解碼中「草稿模型與驗證模型看到相同上下文」的假設。輕量草稿模型讀取代理<strong>完整、未壓縮的輸入</strong>，大型驗證模型則從壓縮後的視圖解碼，並以感知差異的接受閘門維持驗證穩定。</p>
-<p>相較完整上下文解碼，它能<strong>以 1.3 至 1.7 倍的吞吐量和 0.2 至 0.3 倍的運算量，回復約 90% 的完整上下文準確度</strong>。壓縮代理上下文通常會損失準確度，這項做法在服務層補回了大部分。</p></div><ul class="entry-sources"><li><a href="/story/aad81dd5a952ad5d">AsymSpec: Context-Asymmetric Speculative Decoding for Agentic LLMs</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/speculative-decoding">Speculative decoding: draft cheaply, verify in parallel</a>, <a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></p></article></details></section></section>
+<p>相較完整上下文解碼，它能<strong>以 1.3 至 1.7 倍的吞吐量和 0.2 至 0.3 倍的運算量，回復約 90% 的完整上下文準確度</strong>。壓縮代理上下文通常會損失準確度，這項做法在服務層補回了大部分。</p></div><ul class="entry-sources"><li><a href="/story/aad81dd5a952ad5d">AsymSpec: Context-Asymmetric Speculative Decoding for Agentic LLMs</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/speculative-decoding">Speculative decoding: draft cheaply, verify in parallel</a>, <a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></p></article></details></section></details></section>
+<aside class="topic-xlinks"><div class="topic-xgroup topic-concepts"><span class="topic-xgroup-label">Understand why</span><ul><li><a href="/foundations/agent-context-lifecycle">為什麼增加更多上下文有時反而會損害代理？</a></li><li><a href="/foundations/agent-error-history">該不該把代理的錯誤從歷史記錄中清掉？</a></li><li><a href="/foundations/agent-instruction-file-growth">為什麼 CLAUDE.md（或 AGENTS.md）只會變長，從不縮短？</a></li><li><a href="/foundations/context-compaction-safety">壓縮代理的上下文，會讓它的安全規則面臨風險嗎？</a></li><li><a href="/foundations/prompt-reliability">什麼讓提示詞可靠？</a></li></ul></div><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></li><li><a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></li><li><a href="/topic/agent-memory">Agents forget across steps and sessions</a></li><li><a href="/topic/grounding">An agent&#x27;s answer is only as good as what it retrieved — and whether it can prove it</a></li></ul></div></aside>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p>壓縮（compaction）現在被視為<strong>策展，而非截斷</strong>。工作集在三個環節受到管理：輸入邊界（在代理讀取前裁剪日誌、頁面樹與大型 JSON 工具結果，並註明裁掉了什麼）、上下文視窗內部（滾動式摘要、延遲載入的技能、子代理），以及持久儲存層（將完整歷史卸載到封存庫或<a href="/topic/vector-kb">向量／圖譜知識庫</a>，需要時再還原）。</p>
+<p><strong>壓縮正在移入 KV 快取。</strong>服務層的方法不再摘要歷史，而是捨棄或遮蔽快取片段，且無需對保留的上下文重新 prefill；也有方法儲存精簡的隱藏狀態，再解碼回 KV。目前的成效大多來自單一基準測試的預印本。</p>
+<p><strong>頻繁壓縮對準確度的損害比預期小，但時機決定成本。</strong>NVIDIA 報告指出，16K 上下文即使頻繁壓縮，準確度損失也很小。不過每次編輯都會破壞前綴快取：積極遮蔽的輸入成本比依快取租金定價的排程高出 1.6-2.3 倍。過時的上下文才是更大的準確度隱憂。</p>
+<p><strong>壓縮器是一個安全攻擊面。</strong>摘要可能遺漏治理限制；交接摘要中的錯誤核准可能引發未授權的動作；當外部世界仍存在錯誤時，被改寫得乾淨的歷史會降低復原能力。壓縮也會如實保留錯誤的值，就像保留正確的值一樣，而代理在紀錄被悄悄編輯後仍會繼續依循。對策包括：將權限與硬性限制固定在可壓縮視窗之外、將摘要輸出視為不受信任、並對照來源檢查所持有的狀態。壓縮還可能陷入活鎖：在六個已發布的 harness 中，摘要留下的空間太小，會逐出代理剛重新讀取的檔案；無進展監控器可以中止這種情況。</p>
+<p><strong>對部分執行而言，跳過壓縮是可行的選項。</strong>原生 1M token 視窗、對上下文區塊的遞迴分派，以及捨棄舊工具輸出的無模型摘要（在某個 harness 中約占 62% 的 token），都能避開有損的步驟，但沒有一種能跨工作階段傳遞狀態，也無法取代持久記憶。</p>
+<p>尚未解決的問題是保真度：在後續步驟需要之前，就得知道摘要遺失了什麼。在每個預覽背後保留無損封存，能把這種損失轉為檢索問題，但針對各項任務衡量損失，目前大多仍需手動進行。</p></div></section>
+<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>基礎設施成本低（不需外部儲存），且模型所需的一切都集中在同一處。但摘要是有損且不可逆的：早期被丟棄的細節之後無法復原，過度壓縮也可能在不知不覺中降低任務保真度。</p>
+<p>最嚴重的失敗在於遺失<em>限制條件</em>，而非遺失細節。任何承重的內容（權限、安全限制、使用者明確的「不可以」）都必須放在可壓縮視窗之外（參見<a href="/topic/prompt-injection">提示詞注入</a>）。</p>
+<p>最適合以近期內容為主的單一工作階段長時程任務。若視窗夠大，略過壓縮可完全避免損失，代價是每次呼叫的 token 費用較高。</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>這通常是槓桿效果最高的第一步：無需建置新基礎設施，就能直接降低 token 成本與延遲（費用隨上下文大小成長）。風險在於品質悄悄下降，因此需要評估，使其成為需要調校的旋鈕，而非設定後就能放著不管的解法。壓縮器也應納入威脅模型：其輸出會餵入之後的每一輪對話。</p></div></section>
 <section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-15">Dec 15, 2026</time><span class="latest-main"><span class="latest-topic">Agent loops multiply per-call latency into slow, expensive runs</span><a href="/topic/agent-latency#2026-12-15-kv-cheese-learned-eviction">KV-Cheese evicts about 60% of an agent&#x27;s KV cache without the extra turns that heuristic eviction causes</a></span></li><li><time datetime="2026-12-10">Dec 10, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-12-10-mega-prompt-declarative-context">Assembling known context up front cuts transmitted tokens 3-15x on documentation, but not on code changes</a></span></li><li><time datetime="2026-12-10">Dec 10, 2026</time><span class="latest-main"><span class="latest-topic">Agent benchmarks: fixed tasks that exercise real tool use</span><a href="/topic/agent-benchmarks#2026-12-10-catch-late-bound-context">CATCH: context routes that commit before the question is known keep 0-26% of the state a later action needs</a></span></li><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><span class="latest-topic">Orchestration patterns: topologies, handoffs, and harnesses</span><a href="/topic/agent-orchestration#2026-12-03-ext-verified-harness-policies">Agents write harness policies through typed hooks; an SMT verifier proves each one before it loads</a></span></li><li><time datetime="2026-12-02">Dec 2, 2026</time><span class="latest-main"><span class="latest-topic">Orchestration patterns: topologies, handoffs, and harnesses</span><a href="/topic/agent-orchestration#2026-12-02-freehand-harness-decides-least">Freehand: a shell, memory, and a meter beat first-party harnesses on frontier models at 49% lower cost</a></span></li><li><time datetime="2026-11-30">Nov 30, 2026</time><span class="latest-main"><span class="latest-topic">Agents forget across steps and sessions</span><a href="/topic/agent-memory#2026-11-30-mnemonic-proxy-archive">A proxy that archives turns instead of summarizing let a 32K local agent outlast a 128K window</a></span></li><li><time datetime="2026-11-20">Nov 20, 2026</time><span class="latest-main"><span class="latest-topic">Agents forget across steps and sessions</span><a href="/topic/agent-memory#2026-11-20-memfolder-record-folding">MemFolder keeps 99% of Mem0&#x27;s benchmark score with half the memory records</a></span></li><li><time datetime="2026-11-20">Nov 20, 2026</time><span class="latest-main"><span class="latest-topic">Coordinating multiple agents adds more failure than capability</span><a href="/topic/multi-agent#2026-11-20-clonact-routerless-context-cells">Routerless context virtualization doubles true-conflict merge success with 45.9% fewer prompt tokens</a></span></li><li><time datetime="2026-11-16">Nov 16, 2026</time><span class="latest-main"><span class="latest-topic">LLM-as-judge: model-graded evaluation of traces and outputs</span><a href="/topic/llm-as-judge#2026-11-16-verifier-verdicts-break-across-abstraction">Agent verifiers flip up to ~31% of verdicts when the trajectory is compacted or delegated</a></span></li><li><time datetime="2026-11-15">Nov 15, 2026</time><span class="latest-main"><span class="latest-topic">Agents reach the outside world through fragile, ad-hoc integrations</span><a href="/topic/tool-use#2026-11-15-skills-as-progressive-disclosure">Skill descriptions should say when to load the skill, because too many descriptions degrade selection</a></span></li><li><time datetime="2026-11-15">Nov 15, 2026</time><span class="latest-main"><span class="latest-topic">Coordinating multiple agents adds more failure than capability</span><a href="/topic/multi-agent#2026-11-15-agent-org-instruction-bloat">A self-organizing coding-agent org grew its rulebook 10.5x until 23% of PRs were blocked only by paperwork</a></span></li><li><time datetime="2026-06-18">Jun 18, 2026</time><span class="latest-main"><span class="latest-topic">Agents forget across steps and sessions</span><a href="/topic/agent-memory#2026-06-18-kafka-flink-memory-tiering">Stream processing with Kafka and Flink drives dynamic memory tiering for agents</a></span></li></ol></div></section>
 <section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 33 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/5602dec28f6410b1">Self-Induced Livelock in LLM Agent Harnesses</a></li><li class="ev-story"><a href="/story/36c4383f3924dd80">Mark Now, Sweep Later: Scheduling Context Edits under Prefix Caching in LLM Agents</a></li><li class="ev-story"><a href="/story/26c17901f8c4861f">Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark</a></li><li class="ev-story"><a href="/story/9a3202b3bb155544">Dropped, never forgotten: the context engine behind the Strands harness</a></li><li class="ev-story"><a href="/story/1f07228fb56a5fad">When Agent Responses Shape What Follows: Safety in a Deployed AI Teammate</a></li><li class="ev-story"><a href="/story/e081dcd6eb247248">A Memory You Can&#x27;t Recall Is No Memory at All: MEMENTO for Query-Agnostic KV Cache Compression in Multi-Turn Inference</a></li><li class="ev-story"><a href="/story/45fb1ec42cfb7e11">Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It</a></li><li class="ev-story"><a href="/story/9366519b79858dfb">Anchor: Amortized KV-Cache Compaction for Procedural Skills</a></li><li class="ev-story"><a href="/story/03d9a8c558d2c8c0">Show HN: Compaction for million-token agent sessions, with benchmarks</a></li><li class="ev-story"><a href="/story/452c3d3db6810334">Building my AI harness in 2026</a></li><li class="ev-story"><a href="/story/6151c01b70c401a5">Show HN: Fit large JSON tool results into an LLM&#x27;s context without losing data</a></li><li class="ev-story"><a href="/story/d43ec4840a23ed16">MemOnce: A Scalable Memory Architecture for Large Language Models</a></li><li class="ev-story"><a href="/story/226255c029778106">Show HN: Frowse – Drop-in agent-browser CLI that cuts token spend by up to 90%+</a></li><li class="ev-story"><a href="/story/e823044e69bd7a71">MoE-Context: Show the Model Only What It Needs</a></li><li class="ev-story"><a href="/story/60d6d445e0dacc9d">TokenEconomizer: Learning from Experience to Make AI Coding Agents Efficient</a></li><li class="ev-story"><a href="/story/370ba7508446141c">Agent Distraction</a></li><li class="ev-story"><a href="/story/567d8273d9c1fb0d">Cleaning an Agent&#x27;s History Hurts When the World Still Holds the Error</a></li><li class="ev-story"><a href="/story/73b8cbb5fe289269">When Do Summaries Become Instructions? Unsupported Policy in LLM Agents&#x27; Self-Written Handoff Summaries</a></li><li class="ev-story"><a href="/story/3c72c5c3cd7d0707">Nvidia Study: AI Agents Rarely Need Long Context Windows</a></li><li class="ev-story"><a href="/story/aec1f0ba52ad6990">A 32K-window proxy that beat full context on long agent histories</a></li><li class="ev-story"><a href="/story/dee08d9f3dc2ded7">Cache Engineering for Agents</a></li><li class="ev-story"><a href="/story/eeb5997da7760442">Context Engineering with Deep Agents: How To Remember Without Keeping Everything In Context</a></li><li class="ev-story"><a href="/story/0fa615ad9312d280">Self-generated prompt injections in compaction summaries</a></li><li class="ev-story"><a href="/story/d520b85be68f5411">Why 1M context windows won&#x27;t solve agent memory (and a protocol that does)</a></li><li class="ev-story"><a href="/story/aad81dd5a952ad5d">AsymSpec: Context-Asymmetric Speculative Decoding for Agentic LLMs</a></li><li class="ev-story"><a href="/story/34c069f2bffc49df">Presentation: The Right 300 Tokens Beat 100k Noisy Ones: The Architecture of Context Engineering</a></li><li class="ev-story"><a href="/story/8561672eafb892cc">Show HN: Running over 80M tokens in one agent session with no compaction</a></li><li class="ev-story"><a href="/story/246a4c93052ef3c1">claude-code v2.1.197</a></li><li class="ev-story"><a href="/story/8688a4c832b1b52a">How to Use RLMs in Deep Agents</a></li><li class="ev-story"><a href="/story/9c19b2212d6264ac">Governance Decay: How Context Compaction Silently Erases Safety Constraints in Long-Horizon LLM Agents</a></li><li class="ev-story"><a href="/story/c763e01254fa7c5c">Logslim – compact test/build output before your AI agent reads it</a></li><li class="ev-story"><a href="/story/10129892c7fcda0f">MemRefine: LLM-Guided Compression for Long-Term Agent Memory</a></li><li class="ev-story"><a href="/story/83e63e463a1dff9d">Show HN: Memory system for AI agents with associations, forgetting, synthesis</a></li></ul></details></div></section>
 <script>
@@ -570,9 +504,27 @@
 </script></div>
     </section>
 
-    <footer>
-      由 AI SOTA 動態整理而成，每一則都連到原始來源。 ·
-      <a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a>
+    <footer class="site-footer">
+      <p>你的代理技術堆疊有什麼變了：模型、價格、破壞性更新。</p>
+      <nav aria-label="網站連結">
+        <ul>
+          <li><a href="/zh-tw/">今天</a></li>
+          <li><a href="/zh-tw/daily">每日回顧</a></li>
+          <li><a href="/zh-tw/weekly">每週回顧</a></li>
+          <li><a href="/map">代理實戰知識</a></li>
+          <li><a href="/zh-tw/playbook">Playbook</a></li>
+          <li><a href="/foundations">基礎概念</a></li>
+          <li><a href="/models">模型</a></li>
+          <li><a href="/storylines">故事線</a></li>
+          <li><a href="/skills">技能雷達</a></li>
+          <li><a href="/zh-tw/community">社群</a></li>
+          <li><a href="/voices">觀點</a></li>
+          <li><a href="/updates">更新</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a></li>
+          <li><a href="/zh-tw/#homeProblemsHead">你想解決什麼問題？</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -625,7 +577,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

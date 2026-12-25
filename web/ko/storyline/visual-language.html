@@ -34,11 +34,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-ko.js?v=ac55003a08"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-ko.js?v=b3bffcfb55"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -118,7 +118,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -391,28 +390,36 @@
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/ko/" aria-label="LLM Digest 홈"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="사이트 섹션">
+          <a href="/ko/" data-site-bar-destination="/"><span class="site-bar-nav-label">오늘</span></a>
+          <a href="/ko/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">리캡</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">모델</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ko/subscribe" aria-label="이메일 구독 신청" data-subscribe-channel="email" data-subscribe-placement="header">구독하기</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Editor&#x27;s Desk 열기">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">메뉴</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>AI Storyline</h1>
         <p id="meta" class="muted">7 items · 4 sources · 6 days</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/ko/" data-site-destination="/">라이브 피드</a>
-        <a href="/ko/daily" data-site-destination="/daily">데일리 리캡</a>
-        <a href="/ko/weekly" data-site-destination="/weekly">위클리 리캡</a>
-        <a href="/ko/community" data-site-destination="/community">커뮤니티</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">스토리라인</a>
-        <a href="/ko/playbook" data-site-destination="/playbook">플레이북</a>
-        <a href="/map" data-site-destination="/map">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/ko/subscribe" data-site-destination="/subscribe">이메일 다이제스트</a>
+
+      <nav class="site-nav-fallback" aria-label="메뉴">
+        <div class="site-nav-main">
+          <a href="/ko/" data-site-destination="/"><span class="site-nav-text">오늘</span><span class="site-nav-desc">순위로 정렬한 에이전트 스택 변경 소식</span></a>
+          <a href="/ko/daily" data-site-destination="/daily"><span class="site-nav-text">리캡</span><span class="site-nav-desc">오늘 달라진 점</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">프로덕션 에이전트를 위한 핵심 노하우</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">모델</span><span class="site-nav-desc">모델 가격과 성능</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/ko/playbook" data-site-destination="/playbook"><span class="site-nav-text">플레이북</span><span class="site-nav-desc">바로 적용할 수 있는 엔지니어링 교훈</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">오래 쓰는 개념 해설</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">스토리라인</span><span class="site-nav-desc">시간에 따라 전개되는 이야기</span></a>
+          <a href="/ko/weekly" data-site-destination="/weekly"><span class="site-nav-text">위클리 리캡</span><span class="site-nav-desc">이번 주에 놓친 소식</span></a>
+          <a href="/ko/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">이메일 다이제스트</span><span class="site-nav-desc">브리프를 이메일로 받기</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="페이지 작업">
         <a href="/api/storylines?slug=visual-language">JSON으로 보기</a>
@@ -425,15 +432,33 @@
     </header>
 
     <section id="recap">
-      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Visual Language</h2></div><button id="followBtn" type="button" class="primary" data-slug="visual-language" data-last-updated="2026-11-03T15:28:11+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on your Live feed.</p><div class="sl-follow-email" data-follow-email="visual-language" hidden></div></div>
+      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Visual Language</h2></div><button id="followBtn" type="button" class="primary" data-slug="visual-language" data-last-updated="2026-11-03T15:28:11+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on the Today page.</p><div class="sl-follow-email" data-follow-email="visual-language" hidden></div></div>
       <!-- range is included in the custom hero -->
 
       <section class="sl-command"><div class="sl-delta-grid"><section class="sl-latest" aria-labelledby="latestChangeLabel"><div class="sl-latest-head"><span class="sl-latest-dot"></span><p id="latestChangeLabel" class="sl-watch-label">Latest change</p></div><p>arXiv 프리프린트 VIGOR는 멀티모달 이산 확산 언어 모델의 환각을 줄이기 위해 시각적 이득을 기준으로 토큰 언마스킹 순서를 정한다.</p></section><aside class="sl-builder-take"><p class="sl-builder-label">Builder action</p><p>비전 입력을 서비스에 적용한다면 평가(eval)에 증거 불충분 시 거절 케이스와 교란된 이미지 케이스를 추가할 만하다. 이 프리프린트들은 재현이 확인되지 않았으므로 자체 데이터로 검증해야 한다.</p></aside></div></section><details class="sl-background"><summary><span class="sl-background-label">Earlier context</span><span class="sl-background-title">The story so far</span></summary><div class="sl-background-body"><p>10월 중순 arXiv 논문들은 멀티모달 LLM에 도구 사용과 추론 기반 임베딩을 접목했다. 10월 말에는 모델이 언제 답을 거절해야 하는지, 비전 모듈과 언어 모듈이 어떻게 정보를 주고받는지로 연구가 옮겨갔다.</p></div></details><div class="sl-tabs" role="tablist" aria-label="Storyline views"><button id="arcTab" class="sl-tab is-active" type="button" role="tab" aria-controls="arcView" aria-selected="true" data-view="arc">Evidence trace</button><button id="timelineTab" class="sl-tab" type="button" role="tab" aria-controls="timelineView" aria-selected="false" data-view="timeline">Source timeline</button><span class="sl-tab-note">editor-curated · source-linked</span></div><div id="arcView" role="tabpanel" aria-labelledby="arcTab" data-sl-view="arc"><p class="sl-rail-label">Arc</p><div class="sl-rail"><span class="sl-rail-seg tone-launch-bg"></span><span class="sl-rail-seg tone-rising-bg"></span><span class="sl-rail-seg tone-turn-bg"></span><span class="sl-rail-seg tone-rising-bg"></span><span class="sl-rail-seg tone-now-bg"></span></div><div class="sl-rail-ends"><span>Oct 19</span><span>Nov 3 · now</span></div><div class="sl-spine"><details class="sl-beat tone-launch"><summary><span class="sl-node"></span><div class="sl-kicker">도구 및 임베딩 · Oct 19–23</div><div class="sl-beat-title">시각 도구 사용과 추론 보조 임베딩</div><div class="sl-show">2 sources · <span class="sl-show-link">show sources <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/1687860c6b493dcd" data-track="storyline-link">OpenVLHarness: Real World Visual Agentic Tool-Use with Multimodal Memory</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Oct 19</span></div><p class="art-summary">OpenVLHarness는 22개 벤치마크를 대상으로 한 통제 연구를 근거로, 멀티모달 메모리를 활용한 실제 환경의 시각적 도구 사용을 체계화한다.</p></article><article class="sl-card"><h3><a href="/story/23a2048e82ce2894" data-track="storyline-link">Beyond Post-Hoc Rewards: Privileged Reasoning Exploration for Multimodal Embeddings</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Oct 23</span></div><p class="art-summary">사후 보상 대신 privileged reasoning 탐색으로 멀티모달 임베딩을 학습한다.</p></article></div></details><details class="sl-beat tone-rising"><summary><span class="sl-node"></span><div class="sl-kicker">신뢰성 · Oct 27</div><div class="sl-beat-title">멀티모달 모델은 언제 거절해야 할까?</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/1a8c5544b9b567ca" data-track="storyline-link">When Visual Evidence Is Insufficient: How Instructions, Post-Training, and Internal Activations Shape Refusal in Multimodal Language Models</a></h3><div class="art-meta"><span class="badge">arxiv_cs_lg</span><span class="badge">Oct 27</span></div><p class="art-summary">시각적 증거가 불충분할 때 지시문, 사후 학습, 내부 활성화가 거부 행동에 어떤 영향을 미치는지 분석한다.</p></article></div></details><details class="sl-beat tone-turn"><summary><span class="sl-node"></span><div class="sl-kicker">잠재 표현 · Oct 30</div><div class="sl-beat-title">모듈 간 텍스트를 잠재 통신이 대체한다</div><div class="sl-beat-sum">두 논문은 이산 텍스트 대신 연속 표현을 주고받는다.</div><div class="sl-show">2 sources · <span class="sl-show-link">show sources <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card sl-card-turn"><h3><a href="/story/abe1652e18273a1a" data-track="storyline-link">Latent-Lens: Visual Perception in Small Language Models Through Latent Communication</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Oct 30</span></div><p class="art-summary">Latent-Lens는 텍스트가 아닌 잠재 통신으로 비전-언어 모델과 소형 언어 모델을 연결한다.</p></article><article class="sl-card sl-card-turn"><h3><a href="/story/282f057baf2d5931" data-track="storyline-link">Latent Reasoning in Continuous Space for Unified Multimodal Models</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Oct 30</span></div><p class="art-summary">연속 공간 잠재 추론을 이미지 작업용 통합 멀티모달 모델에 적용한다.</p></article></div></details><details class="sl-beat tone-rising"><summary><span class="sl-node"></span><div class="sl-kicker">견고성 · Nov 2</div><div class="sl-beat-title">MIRA, RLVR의 인식-추론 격차를 겨냥</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/526c07c3667e6cf7" data-track="storyline-link">MIRA: Reinforcing Multimodal Reasoning via Deceptive Contextual Augmentation</a></h3><div class="art-meta"><span class="badge">arxiv_llm_reliability</span><span class="badge">Nov 2</span></div><p class="art-summary">MIRA는 기만적 컨텍스트 증강으로 RLVR의 인지-추론 격차를 줄인다.</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">현재 · Nov 3</div><div class="sl-beat-title">VIGOR, 확산 LLM의 환각을 완화</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/57b08f9866a26766" data-track="storyline-link">VIGOR: Visual Gain Ordering for Hallucination Mitigation in Multimodal Discrete Diffusion Language Models</a></h3><div class="art-meta"><span class="badge">arxiv_llm_reliability</span><span class="badge">Nov 3</span></div><p class="art-summary">VIGOR는 시각적 이득 순으로 디코딩 순서를 정해 멀티모달 확산 LLM의 환각을 줄인다.</p></article></div></details></div></div><div id="timelineView" role="tabpanel" aria-labelledby="timelineTab" data-sl-view="timeline" hidden><section class="cat"><h2><span class="count">Day 1</span> Monday, Oct 19, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/1687860c6b493dcd" data-track="storyline-link">OpenVLHarness: Real World Visual Agentic Tool-Use with Multimodal Memory</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Oct 19</span></div><p class="art-summary">OpenVLHarness는 22개 벤치마크를 대상으로 한 통제 연구를 근거로, 멀티모달 메모리를 활용한 실제 환경의 시각적 도구 사용을 체계화한다.</p></article></div></section><section class="cat"><h2><span class="count">Day 2</span> Friday, Oct 23, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/23a2048e82ce2894" data-track="storyline-link">Beyond Post-Hoc Rewards: Privileged Reasoning Exploration for Multimodal Embeddings</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Oct 23</span></div><p class="art-summary">사후 보상 대신 privileged reasoning 탐색으로 멀티모달 임베딩을 학습한다.</p></article></div></section><section class="cat"><h2><span class="count">Day 3</span> Tuesday, Oct 27, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/1a8c5544b9b567ca" data-track="storyline-link">When Visual Evidence Is Insufficient: How Instructions, Post-Training, and Internal Activations Shape Refusal in Multimodal Language Models</a></h3><div class="art-meta"><span class="badge">arxiv_cs_lg</span><span class="badge">Oct 27</span></div><p class="art-summary">시각적 증거가 불충분할 때 지시문, 사후 학습, 내부 활성화가 거부 행동에 어떤 영향을 미치는지 분석한다.</p></article></div></section><section class="cat"><h2><span class="count">Day 4</span> Friday, Oct 30, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/abe1652e18273a1a" data-track="storyline-link">Latent-Lens: Visual Perception in Small Language Models Through Latent Communication</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Oct 30</span></div><p class="art-summary">Latent-Lens는 텍스트가 아닌 잠재 통신으로 비전-언어 모델과 소형 언어 모델을 연결한다.</p></article><article class="sl-card"><h3><a href="/story/282f057baf2d5931" data-track="storyline-link">Latent Reasoning in Continuous Space for Unified Multimodal Models</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Oct 30</span></div><p class="art-summary">연속 공간 잠재 추론을 이미지 작업용 통합 멀티모달 모델에 적용한다.</p></article></div></section><section class="cat"><h2><span class="count">Day 5</span> Monday, Nov 2, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/526c07c3667e6cf7" data-track="storyline-link">MIRA: Reinforcing Multimodal Reasoning via Deceptive Contextual Augmentation</a></h3><div class="art-meta"><span class="badge">arxiv_llm_reliability</span><span class="badge">Nov 2</span></div><p class="art-summary">MIRA는 기만적 컨텍스트 증강으로 RLVR의 인지-추론 격차를 줄인다.</p></article></div></section><section class="cat"><h2><span class="count">Day 6</span> Tuesday, Nov 3, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/57b08f9866a26766" data-track="storyline-link">VIGOR: Visual Gain Ordering for Hallucination Mitigation in Multimodal Discrete Diffusion Language Models</a></h3><div class="art-meta"><span class="badge">arxiv_llm_reliability</span><span class="badge">Nov 3</span></div><p class="art-summary">VIGOR는 시각적 이득 순으로 디코딩 순서를 정해 멀티모달 확산 LLM의 환각을 줄인다.</p></article></div></section></div><div class="sl-watch"><p class="sl-watch-label">What to watch — open questions</p><ul><li>이 프리프린트 중 코드나 프로덕션 비전-언어 모델 기반 결과를 공개한 것이 있는가?</li><li>VIGOR의 환각 감소 효과는 논문에 쓰인 벤치마크 외에서도 유지되는가?</li></ul></div><details class="sl-agents"><summary class="sl-watch-label">How this thread was built</summary><div class="sl-agent-row"><span><b class="a-editor">editor</b> wrote the arc · 5 beats</span></div></details><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>Catch the next turn in the daily brief.</strong><br><span class="muted">The daily brief and weekly recap flag threads that moved, including this one.</span></p><a href="/ko/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="storyline_end" data-subscribe-inline>Get the email digest →</a></aside><p class="sl-note">Storylines are threaded mechanically from the feed: stories that share a distinctive anchor across multiple days and sources. Each item links to its original source. The evidence trace, current state, and open questions are written by the editor routine and refreshed whenever a new beat lands.</p>
     </section>
 
-    <footer>
-      AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다. ·
-      <a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a>
+    <footer class="site-footer">
+      <p>에이전트 스택에서 바뀐 것: 모델, 가격, 브레이킹 릴리스.</p>
+      <nav aria-label="사이트 링크">
+        <ul>
+          <li><a href="/ko/">오늘</a></li>
+          <li><a href="/ko/daily">데일리 리캡</a></li>
+          <li><a href="/ko/weekly">위클리 리캡</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/ko/playbook">플레이북</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">모델</a></li>
+          <li><a href="/storylines">스토리라인</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/ko/community">커뮤니티</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">업데이트</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a></li>
+          <li><a href="/ko/#homeProblemsHead">무엇을 해결하고 있나요?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -497,8 +522,8 @@
         btn.textContent = on ? '\u2713 Following' : '+ Follow this story';
         var hint = document.getElementById('followHint');
         if (hint) hint.textContent = on
-          ? 'Following in this browser. New updates will appear on your Live feed.'
-          : 'Follow in this browser to see new updates on your Live feed.';
+          ? 'Following in this browser. New updates will appear on the Today page.'
+          : 'Follow in this browser to see new updates on the Today page.';
       }
       paint();
       btn.addEventListener('click', function () {
@@ -535,7 +560,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

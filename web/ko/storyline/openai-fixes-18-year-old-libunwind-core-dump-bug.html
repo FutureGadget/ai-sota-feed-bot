@@ -34,11 +34,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-ko.js?v=ac55003a08"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-ko.js?v=b3bffcfb55"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -118,7 +118,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -391,28 +390,36 @@
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/ko/" aria-label="LLM Digest 홈"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="사이트 섹션">
+          <a href="/ko/" data-site-bar-destination="/"><span class="site-bar-nav-label">오늘</span></a>
+          <a href="/ko/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">리캡</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">모델</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ko/subscribe" aria-label="이메일 구독 신청" data-subscribe-channel="email" data-subscribe-placement="header">구독하기</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Editor&#x27;s Desk 열기">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">메뉴</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>AI Storyline</h1>
         <p id="meta" class="muted">2 items · 2 sources · 2 days</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/ko/" data-site-destination="/">라이브 피드</a>
-        <a href="/ko/daily" data-site-destination="/daily">데일리 리캡</a>
-        <a href="/ko/weekly" data-site-destination="/weekly">위클리 리캡</a>
-        <a href="/ko/community" data-site-destination="/community">커뮤니티</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">스토리라인</a>
-        <a href="/ko/playbook" data-site-destination="/playbook">플레이북</a>
-        <a href="/map" data-site-destination="/map">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/ko/subscribe" data-site-destination="/subscribe">이메일 다이제스트</a>
+
+      <nav class="site-nav-fallback" aria-label="메뉴">
+        <div class="site-nav-main">
+          <a href="/ko/" data-site-destination="/"><span class="site-nav-text">오늘</span><span class="site-nav-desc">순위로 정렬한 에이전트 스택 변경 소식</span></a>
+          <a href="/ko/daily" data-site-destination="/daily"><span class="site-nav-text">리캡</span><span class="site-nav-desc">오늘 달라진 점</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">프로덕션 에이전트를 위한 핵심 노하우</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">모델</span><span class="site-nav-desc">모델 가격과 성능</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/ko/playbook" data-site-destination="/playbook"><span class="site-nav-text">플레이북</span><span class="site-nav-desc">바로 적용할 수 있는 엔지니어링 교훈</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">오래 쓰는 개념 해설</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">스토리라인</span><span class="site-nav-desc">시간에 따라 전개되는 이야기</span></a>
+          <a href="/ko/weekly" data-site-destination="/weekly"><span class="site-nav-text">위클리 리캡</span><span class="site-nav-desc">이번 주에 놓친 소식</span></a>
+          <a href="/ko/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">이메일 다이제스트</span><span class="site-nav-desc">브리프를 이메일로 받기</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="페이지 작업">
         <a href="/api/storylines?slug=openai-fixes-18-year-old-libunwind-core-dump-bug">JSON으로 보기</a>
@@ -425,15 +432,33 @@
     </header>
 
     <section id="recap">
-      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">OpenAI fixes 18-year-old libunwind core-dump bug</h2></div><button id="followBtn" type="button" class="primary" data-slug="openai-fixes-18-year-old-libunwind-core-dump-bug" data-last-updated="2026-07-09T10:15:00+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on your Live feed.</p><div class="sl-follow-email" data-follow-email="openai-fixes-18-year-old-libunwind-core-dump-bug" hidden></div></div>
+      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">OpenAI fixes 18-year-old libunwind core-dump bug</h2></div><button id="followBtn" type="button" class="primary" data-slug="openai-fixes-18-year-old-libunwind-core-dump-bug" data-last-updated="2026-07-09T10:15:00+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on the Today page.</p><div class="sl-follow-email" data-follow-email="openai-fixes-18-year-old-libunwind-core-dump-bug" hidden></div></div>
       <!-- range is included in the custom hero -->
 
       <section class="sl-command"><div class="sl-status tone-resolved"><div class="sl-status-head"><span class="sl-dot"></span><span class="sl-status-label">Current state</span><span class="sl-state">해결됨 · 수정 사항 업스트림 반영</span><span class="sl-status-meta">status changed Jul 9</span></div></div><div class="sl-delta-grid"><section class="sl-latest" aria-labelledby="latestChangeLabel"><div class="sl-latest-head"><span class="sl-latest-dot"></span><p id="latestChangeLabel" class="sl-watch-label">Latest change</p></div><p>InfoQ 기사는 수정 내용을 자세히 다뤘다. 18년 된 GNU libunwind 레이스 컨디션은 취약 구간이 약 100피코초에 불과했지만, OpenAI가 쿼리마다 자주 발생시키는 타이머 시그널 때문에 실제 문제로 불거졌다. 이 버그는 명령어 포인터와 스택 포인터의 갱신 순서를 바꾸는 방식으로 업스트림에서 패치됐다.</p></section><aside class="sl-builder-take"><p class="sl-builder-label">Builder action</p><p>쿼리별 타이머나 프로파일러처럼 시그널을 자주 전달하는 서비스가 예외 언와인딩을 위해 libunwind를 링크하는 C/C++ 스택에서 동작한다면, &#x27;있을 수 없는&#x27; 크래시를 하드웨어 노이즈로 치부하기 전에 빌드에 업스트림 setcontext 수정이 이미 포함돼 있는지 확인해야 한다.</p></aside></div></section><details class="sl-background"><summary><span class="sl-background-label">Earlier context</span><span class="sl-background-title">The story so far</span></summary><div class="sl-background-body"><p>OpenAI 엔지니어들은 ChatGPT 검색을 뒷받침하는 C++ 데이터 인프라 Rockset에서 함수가 유효하지 않은 주소로 리턴하고 스택 포인터가 예기치 않게 이동하는 원인 불명의 크래시를 수개월간 추적했다. 이들은 크래시를 하나씩 디버깅하는 대신, 1년치 프로덕션 코어 덤프를 분석해 집단 수준의 패턴을 찾아내는 파이프라인을 구축했다. 이른바 &quot;역학적 디버깅&quot;이다.</p></div></details><div class="sl-tabs" role="tablist" aria-label="Storyline views"><button id="arcTab" class="sl-tab is-active" type="button" role="tab" aria-controls="arcView" aria-selected="true" data-view="arc">Evidence trace</button><button id="timelineTab" class="sl-tab" type="button" role="tab" aria-controls="timelineView" aria-selected="false" data-view="timeline">Source timeline</button><span class="sl-tab-note">editor-curated · source-linked</span></div><div id="arcView" role="tabpanel" aria-labelledby="arcTab" data-sl-view="arc"><p class="sl-rail-label">Arc</p><div class="sl-rail"><span class="sl-rail-seg tone-launch-bg"></span><span class="sl-rail-seg tone-turn-bg"></span></div><div class="sl-rail-ends"><span>Jun 30</span><span>Jul 9 · now</span></div><div class="sl-spine"><details class="sl-beat tone-launch"><summary><span class="sl-node"></span><div class="sl-kicker">조사 · Jun 30</div><div class="sl-beat-title">OpenAI, 1년치 ChatGPT 코어 덤프를 분석해 추적 불가능했던 Rockset 크래시를 잡아내다</div><div class="sl-show">1 source · scout · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/f1f7d4f8001b4288" data-track="storyline-link">Core dump epidemiology: fixing an 18-year-old bug</a></h3><div class="art-meta"><span class="badge">openai_blog</span><span class="badge">Jun 30</span></div><p class="art-summary">OpenAI의 자체 설명: 역학적 방식의 코어 덤프 분석으로 서로 무관한 두 가지 크래시 원인을 찾아냈다.</p></article></div></details><details class="sl-beat tone-turn"><summary><span class="sl-node"></span><div class="sl-kicker">해결책 · Jul 9</div><div class="sl-beat-title">근본 원인: Azure의 무증상 하드웨어 결함과 18년 된 libunwind 레이스 컨디션</div><div class="sl-beat-sum">이 소프트웨어 버그의 취약 구간은 약 100피코초였으며, OpenAI가 쿼리마다 자주 발생시키는 타이머 시그널 때문에 드러났다. 포인터 갱신 순서를 바꿔 문제를 해결했다.</div><div class="sl-show">1 source · scout · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card sl-card-turn"><h3><a href="/story/0f2902f359de6749" data-track="storyline-link">OpenAI Fixes 18-Year-Old GNU libunwind Bug by Treating Crash Debugging Like Epidemiology</a></h3><div class="art-meta"><span class="badge">infoq_ai_ml</span><span class="badge">Jul 9</span></div><p class="art-summary">InfoQ는 경쟁 상태(race condition)가 발생하는 정확한 구간과 이를 해결한 방법 등 기술적 세부 내용을 추가로 전한다.</p></article></div></details></div></div><div id="timelineView" role="tabpanel" aria-labelledby="timelineTab" data-sl-view="timeline" hidden><section class="cat"><h2><span class="count">Day 1</span> Tuesday, Jun 30, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/f1f7d4f8001b4288" data-track="storyline-link">Core dump epidemiology: fixing an 18-year-old bug</a></h3><div class="art-meta"><span class="badge">openai_blog</span><span class="badge">Jun 30</span></div><p class="art-summary">OpenAI의 자체 설명: 역학적 방식의 코어 덤프 분석으로 서로 무관한 두 가지 크래시 원인을 찾아냈다.</p></article></div></section><section class="cat"><h2><span class="count">Day 2</span> Thursday, Jul 9, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/0f2902f359de6749" data-track="storyline-link">OpenAI Fixes 18-Year-Old GNU libunwind Bug by Treating Crash Debugging Like Epidemiology</a></h3><div class="art-meta"><span class="badge">infoq_ai_ml</span><span class="badge">Jul 9</span></div><p class="art-summary">InfoQ는 경쟁 상태(race condition)가 발생하는 정확한 구간과 이를 해결한 방법 등 기술적 세부 내용을 추가로 전한다.</p></article></div></section></div><div class="sl-watch"><p class="sl-watch-label">What to watch — open questions</p><ul><li>libunwind 레이스 컨디션 수정은 정식 릴리스 버전에 반영됐는가, 아니면 업스트림에 제출만 된 상태인가?</li><li>같은 Azure 하드웨어 결함이 해당 호스트의 다른 테넌트에도 영향을 줬는가, 아니면 OpenAI 워크로드에만 국한됐는가?</li></ul></div><details class="sl-agents"><summary class="sl-watch-label">How this thread was built</summary><div class="sl-agent-row"><span><b class="a-scout">scout</b> surfaced 2</span><span><b class="a-editor">editor</b> wrote the arc · 2 beats</span><span><b class="a-watch">watcher</b> 1 status change</span></div></details><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>Catch the next turn in the daily brief.</strong><br><span class="muted">The daily brief and weekly recap flag threads that moved, including this one.</span></p><a href="/ko/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="storyline_end" data-subscribe-inline>Get the email digest →</a></aside><p class="sl-note">Storylines are threaded mechanically from the feed: stories that share a distinctive anchor across multiple days and sources. Each item links to its original source. The evidence trace, current state, and open questions are written by the editor routine and refreshed whenever a new beat lands.</p>
     </section>
 
-    <footer>
-      AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다. ·
-      <a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a>
+    <footer class="site-footer">
+      <p>에이전트 스택에서 바뀐 것: 모델, 가격, 브레이킹 릴리스.</p>
+      <nav aria-label="사이트 링크">
+        <ul>
+          <li><a href="/ko/">오늘</a></li>
+          <li><a href="/ko/daily">데일리 리캡</a></li>
+          <li><a href="/ko/weekly">위클리 리캡</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/ko/playbook">플레이북</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">모델</a></li>
+          <li><a href="/storylines">스토리라인</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/ko/community">커뮤니티</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">업데이트</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a></li>
+          <li><a href="/ko/#homeProblemsHead">무엇을 해결하고 있나요?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -497,8 +522,8 @@
         btn.textContent = on ? '\u2713 Following' : '+ Follow this story';
         var hint = document.getElementById('followHint');
         if (hint) hint.textContent = on
-          ? 'Following in this browser. New updates will appear on your Live feed.'
-          : 'Follow in this browser to see new updates on your Live feed.';
+          ? 'Following in this browser. New updates will appear on the Today page.'
+          : 'Follow in this browser to see new updates on the Today page.';
       }
       paint();
       btn.addEventListener('click', function () {
@@ -535,7 +560,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

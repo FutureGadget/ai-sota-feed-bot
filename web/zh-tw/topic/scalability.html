@@ -33,11 +33,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-zh-tw.js?v=fc1765596a"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-zh-tw.js?v=00006c7de8"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -117,7 +117,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -201,14 +200,13 @@
     .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
 
     /* ---- /map : obstacle → solution adjacency map ---- */
-    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
-      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
-      color:var(--muted); line-height:1.9; }
-    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
-      text-transform: none; margin-right:.7rem; }
-    .map-legend a { text-decoration:none; }
+    .map-legend { margin:1.6rem 0 0; padding:1rem 0 0; border-top:1px solid var(--border); }
+    .map-legend h3 { margin:0; font-size:1rem; font-weight:650; }
+    .map-legend ul { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+      gap:0 1.75rem; margin:.4rem 0 0; padding:0; list-style:none; }
+    .map-legend li { margin:0; }
+    .map-legend a { display:block; padding:.4rem 0; font-weight:600; text-decoration:none; }
     .map-legend a:hover { text-decoration:underline; }
-    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
 
     .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
     .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
@@ -278,7 +276,7 @@
       color:var(--accent); padding:.3rem 0; }
     .topic-evidence details[open] > summary { margin-bottom:.7rem; }
 
-    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    /* Findings (topic) + Recently filed (map): a dated ledger. */
     .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
     .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
       font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
@@ -289,8 +287,22 @@
     .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
       font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
 
-    /* Developments: entries grouped by theme. */
-    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    /* The guide: numbered steps, each with Do / Saves / Risk. */
+    .topic-guide { margin:.4rem 0 0; max-width:46rem; scroll-margin-top:5rem; }
+    .guide-week { margin:0 0 1.3rem; padding:.95rem 1.2rem 1rem; border:1px solid var(--border); border-radius:12px; background:var(--brief-wash); }
+    .guide-week h3 { margin:0 0 .45rem; font-size:1.05rem; font-weight:650; }
+    .guide-week .guide-body ul { padding:0; list-style:none; }
+    .guide-step { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .guide-step h3 { margin:0 0 .5rem; font-size:1.2rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .guide-n { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.3rem; }
+    .guide-body p, .guide-body ul { margin:0 0 .65rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .guide-body ul { padding-left:1.2rem; }
+    .guide-body > :last-child { margin-bottom:0; }
+
+    /* Findings: the newest by title, then every entry grouped by theme. */
+    .topic-findings { margin:2.6rem 0 0; }
+    .topic-findings > .wiki-latest a { font-weight:450; }
+    .topic-developments { scroll-margin-top:5rem; }
     .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
       font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
     .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
@@ -349,81 +361,6 @@
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
 
-    /* ---- /map : knowledge universe (orbit view) ----
-       The viewport is deliberately deep-space dark in BOTH themes — it is an
-       instrument screen framed by the page, not a themed surface. All ku-*
-       colors are therefore hardcoded to the dark palette. */
-    .ku { margin:2rem 0 .4rem; }
-    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
-    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; color:var(--label); }
-    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
-    .ku-legend { margin-left:auto; font-family:var(--font-mono);
-      font-size:.75rem; color:var(--muted); }
-    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
-      background:#070b16; border:1px solid var(--border); border-radius:3px; }
-    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
-      cursor:grab; touch-action:pan-y; }
-    .ku-canvas:active { cursor:grabbing; }
-    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
-    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
-    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
-      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
-      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
-    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
-      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
-    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
-      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
-    .ku-hud button:hover { border-color:#8fd3ff; }
-    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
-    .ku-step:hover { color:#8fd3ff; }
-    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
-      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
-    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
-      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; }
-    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
-    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
-    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
-      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
-      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
-      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
-      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
-    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
-      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
-    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
-      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
-    .ku-panel h3 { margin:0; font-family:var(--font-display);
-      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
-    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; color:#9aa6b6; }
-    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
-      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
-    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
-    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
-    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
-    .ku-row:last-child { border-bottom:0; }
-    .ku-row-solution { padding-left:1.15rem; }
-    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
-    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
-    .ku-dot-read { background:#3a465c; }
-    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
-      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
-    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
-    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
-    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
-      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
-    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
-      border:1px solid; border-radius:2px; }
-    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
-    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
-    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
-      font-size:.75rem; color:#7f8ca3; }
-    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
-      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
-
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
       .map-row { grid-template-columns:1fr; }
@@ -433,12 +370,6 @@
       .topic-section { grid-template-columns:1fr; gap:.5rem; }
       .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
       .map-recent { padding:1rem .9rem; }
-      .ku-stage { height:clamp(380px,58vh,520px); }
-      .ku-legend { margin-left:0; }
-      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
-      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
-      /* the bottom-sheet panel covers the stepper — one control at a time */
-      .ku-has-panel .ku-hud { display:none; }
     }
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
   </style>
@@ -448,28 +379,32 @@
     <header class="site-chrome" data-site-section="/map">
       <div class="site-bar">
         <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="網站單元">
+          <a href="/zh-tw/" data-site-bar-destination="/"><span class="site-bar-nav-label">今天</span></a>
+          <a href="/zh-tw/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">回顧</span></a>
+          <a href="/map" data-site-bar-destination="/map" aria-current="page"><span class="site-bar-nav-label">代理實戰知識</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">模型</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="開啟編輯台">編輯台</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">選單</button>
         </div>
       </div>
-      <div class="site-page-heading">
-        <h1>Agent Know-How</h1>
-        <p id="meta" class="muted"></p>
-      </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/zh-tw/" data-site-destination="/">即時動態</a>
-        <a href="/zh-tw/daily" data-site-destination="/daily">每日回顧</a>
-        <a href="/zh-tw/weekly" data-site-destination="/weekly">每週回顧</a>
-        <a href="/zh-tw/community" data-site-destination="/community">社群</a>
-        <a href="/storylines" data-site-destination="/storylines">故事線</a>
-        <a href="/zh-tw/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map" aria-current="page">代理實戰知識</a>
-        <a href="/foundations" data-site-destination="/foundations">基礎概念</a>
-        <a href="/models" data-site-destination="/models">模型雷達</a>
-        <a href="/skills" data-site-destination="/skills">技能雷達</a>
-        <a href="/voices" data-site-destination="/voices">觀點</a>
-        <a href="/zh-tw/subscribe" data-site-destination="/subscribe">電子報</a>
+
+      <nav class="site-nav-fallback" aria-label="選單">
+        <div class="site-nav-main">
+          <a href="/zh-tw/" data-site-destination="/"><span class="site-nav-text">今天</span><span class="site-nav-desc">排序過的代理技術堆疊變動</span></a>
+          <a href="/zh-tw/daily" data-site-destination="/daily"><span class="site-nav-text">回顧</span><span class="site-nav-desc">今天改變了什麼</span></a>
+          <a href="/map" data-site-destination="/map" aria-current="page"><span class="site-nav-text">代理實戰知識</span><span class="site-nav-desc">生產環境代理的必備知識</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">模型</span><span class="site-nav-desc">模型價格與能力</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/zh-tw/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">可直接套用的工程經驗</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">基礎概念</span><span class="site-nav-desc">長期適用的概念解說</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">故事線</span><span class="site-nav-desc">持續發展的故事</span></a>
+          <a href="/zh-tw/weekly" data-site-destination="/weekly"><span class="site-nav-text">每週回顧</span><span class="site-nav-desc">這週你錯過了什麼</span></a>
+          <a href="/zh-tw/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">電子報</span><span class="site-nav-desc">用 email 接收簡報</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="頁面操作">
         <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/zh-tw/topic/scalability" data-share-title="代理基礎設施在並行壓力下崩潰，而不只是負載" data-copied-label="已複製連結">分享此頁</button>
@@ -481,20 +416,12 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">代理基礎設施在並行壓力下崩潰，而不只是負載</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-reliability">Reliability and scale</a><span class="sep">·</span>active<span class="sep">·</span>12 entries<span class="sep">·</span>12 sources<span class="sep">·</span>updated 2026-12-18</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker"><a href="/map">Agent Know-How</a></p><h1 class="wiki-headline">代理基礎設施在並行壓力下崩潰，而不只是負載</h1><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-reliability">Reliability and scale</a><span class="sep">·</span>active<span class="sep">·</span>12 entries<span class="sep">·</span>12 sources<span class="sep">·</span>updated 2026-12-18</p></section>
       <!-- range is included in the custom hero -->
 
       <div class="topic"><div class="topic-lead"><p>單一代理是部署與服務（serving）問題；一整群代理則是分散式系統問題。每個代理啟動沙箱、占用一個 serving slot 或開啟一個工作階段，都會增加並行且短暫存在的狀態。在代理原生的規模下，最先出問題的是追蹤這些狀態的協調層，而不是原始算力。</p></div>
 <section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>3</span></h2><article class="topic-technique" id="pb-decouple-test-selector-state-store"><h3><a href="#pb-decouple-test-selector-state-store" lang="en">Decouple test-selector state from processing to survive CI&#x27;s growth curve</a></h3><p class="technique-problem" lang="en">Anthropic&#x27;s CI job volume grew 25x in six months as Claude wrote 80% of shipped code, and the singleton listener-plus-selector service behind test impact analysis couldn&#x27;t scale past that.</p><p class="technique-apply"><span>Apply</span><span lang="en">Split the test-selection service into stateless listener workers that append results to a journal, a separate consumer that rolls journal entries into test history, and a selector that queries that store — instead of one process holding state and picking tests together.</span></p><p class="technique-result"><span>Expected</span><span lang="en">The old architecture needed a new stopgap patch every 24–70 days as load grew; the decoupled redesign has kept the backlog flat with no recurring strain since.</span></p><p class="entry-meta">Source measured · medium effort · <a href="https://claude.com/blog/agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic" target="_blank" rel="noopener" data-track="topic-technique-source">the Claude blog →</a> · <a href="/playbook/2026-09-15">Playbook, Sep 15, 2026</a></p></article><article class="topic-technique" id="pb-gpu-scheduling-demand-curve"><h3><a href="#pb-gpu-scheduling-demand-curve" lang="en">Replace FIFO GPU scheduling with a demand-curve allocator</a></h3><p class="technique-problem" lang="en">FIFO GPU scheduling reserves peak capacity per job, leaving contended clusters chronically underutilized.</p><p class="technique-apply"><span>Apply</span><span lang="en">Model real-time inference as a per-timestep demand curve instead of a peak reservation, sequence batch jobs by priority across a full 24-hour horizon, and encode hard constraints — contiguous GPU blocks, swap-rate limits, no preemption — directly into the allocator. Re-plan every 30–60 minutes, committing only the current timestep, and weight real-time SLA violations 5–10x higher than batch rewards in the objective function.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Across seven scenarios on identical hardware, utilization rose from 53.6% to 87.0% on training-heavy workloads and 51.6% to 72.4% on mixed workloads, with priority-weighted value up 52% on average.</span></p><p class="entry-meta">Source measured · high effort · <a href="https://huggingface.co/blog/Dharma-AI/gpu-management-pt2" target="_blank" rel="noopener" data-track="topic-technique-source">the Hugging Face blog →</a> · <a href="/playbook/2026-08-21">Playbook, Aug 21, 2026</a></p></article><article class="topic-technique" id="pb-decentralize-sandbox-scheduling"><h3><a href="#pb-decentralize-sandbox-scheduling" lang="en">Take the central datastore out of your sandbox-creation path</a></h3><p class="technique-problem" lang="en">Centralized scheduling that serializes sandbox creation and writes O(sandboxes) database rows per request tips over long before you reach real agent-fleet scale.</p><p class="technique-apply"><span>Apply</span><span lang="en">Run horizontally-scaled schedulers as stateless load balancers, let each worker be its own source of truth publishing state asynchronously to Redis instead of a central datastore, and batch control messages instead of sending one RPC per sandbox.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Modal reports creating 1 million concurrent sandboxes in under 60 seconds, with median creation-to-interactive latency under 500ms and no latency degradation as scale increases.</span></p><p class="entry-meta">Source measured · high effort · <a href="https://modal.com/blog/scaling-to-1-million-concurrent-sandboxes-in-seconds" target="_blank" rel="noopener" data-track="topic-technique-source">modal.com →</a> · <a href="/playbook/2026-07-21">Playbook, Jul 21, 2026</a></p></article></section>
-<aside class="topic-xlinks"><div class="topic-xgroup topic-concepts"><span class="topic-xgroup-label">Understand why</span><ul><li><a href="/foundations/llm-cache-integrity">為什麼 LLM 快取會無聲失效？</a></li></ul></div><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/agent-sandboxing">Sandboxing, scoped credentials, and guardrails</a></li></ul></div></aside>
-<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/scalability#2026-12-18-prefix-cache-thrashing">代理服務吞吐量一旦超過全部未命中的水準，就會陷入 KV 快取抖動；限制工作階段數量可避免此問題</a></span></li><li><time datetime="2026-12-16">Dec 16, 2026</time><span class="latest-main"><a href="/topic/scalability#2026-12-16-dbos-durable-objects">DBOS 新增 durable objects：代理身分與狀態存放於 Postgres，方法即為持久化工作流程</a></span></li><li><time datetime="2026-12-16">Dec 16, 2026</time><span class="latest-main"><a href="/topic/scalability#2026-12-16-bigrabbit-right-sized-batching">BigRabbit 依專家快取之後剩餘的 GPU 記憶體決定批次大小，表現優於 continuous batching</a></span></li><li><time datetime="2026-12-08">Dec 8, 2026</time><span class="latest-main"><a href="/topic/scalability#2026-12-08-vllm-sleep-checkpoint">vLLM 休眠後每張 GPU 僅佔用 3 MiB，同機部署的訓練程式可使用整張卡</a></span></li><li><time datetime="2026-11-27">Nov 27, 2026</time><span class="latest-main"><a href="/topic/scalability#2026-11-27-agent-swarm-sqlite-to-postgres">Agent Swarm 在六天內將 2,400 萬筆資料列從 87 GB 的 SQLite 檔案遷移到 Postgres，且移植程式由 swarm 自行撰寫</a></span></li></ol></div></section>
-<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>業界的共識解法是移除中央協調者，而非擴充它。</strong>同樣的做法如今出現在三個層級：</p>
-<ul><li><strong>沙箱排程。</strong>以強一致性狀態為後盾的 Kubernetes 式排程器，在硬體達到極限之前就先撞上瓶頸。可行的設計是讓每個 worker 依自身資源自行決定接受或拒絕工作，並將狀態發布到共用串流。Modal 回報以這種方式在 60 秒內啟動 100 萬個並行沙箱。</li><li><strong>推論部署與服務。</strong>分頁式 KV cache 與緊密打包的不規則批次處理（ragged batching），可避免多個並行請求共用同一批次時填充（padding）開銷不斷累積。失敗模式出在共用的快取槽：兩個程式開發代理共用一個 Ollama 槽時，首個 token 的等待時間中位數為 46 秒；各自使用一個槽則只需 1 秒，原因是雙方會互相逐出對方已快取的前綴。</li><li><strong>工具協定。</strong>無狀態 MCP 捨棄工作階段與黏性路由，讓遠端伺服器能像一般無狀態服務一樣擴展。</li></ul>
-<p><strong>密度是第二個槓桿。</strong>平台不再讓沙箱持續保持暖機狀態，而是暫停閒置的沙箱，並在 1 秒內恢復；Kubernetes 現在也能將代理工作負載縮減到零。對於訓練與評估叢集，從程序檢查點分叉桌面環境，使每台主機可容納數百個，而不是每個桌面各用一台 VM。同樣的檢查點技巧也適用於 GPU：休眠中的 vLLM 伺服器每張卡僅佔用 3 MiB，並在 4 至 7 秒內喚醒，重啟則需要數分鐘。</p>
-<p><strong>尚未解決的問題是狀態該放哪裡。</strong>移除協調者或工作階段，並不會讓狀態消失。重試、冪等性、應用程式狀態與可觀測性，都轉移到平台團隊現在必須負責的層級。某個 swarm 的 87 GB SQLite 檔案曾使其 API 停滯，改用 Postgres 後，在 5 倍負載下 p99 從 363 ms 降到 51 ms，但中位數變為三倍。已公開的數據大多由廠商自行回報，並未經獨立重現。</p></div></section>
-<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>並行的失敗方式與吞吐量不同，而且最先出問題的是團隊很少做負載測試的那一層：負責追蹤哪個沙箱、工作階段或 KV cache 頁面屬於哪個代理的排程器或協調器。一個能把單一代理服務好的平台，在上千個代理同時執行時，仍可能垮掉。</p>
-<p>規劃預算時應考量並行狀態（沙箱生命週期、工作階段追蹤、KV cache 准入），而不只是總請求量。相較於讓所有請求都經過單一協調器，更建議採用由各 worker 在本地決策的設計。同一個叢集問題在隔離面的討論，詳見<a href="/topic/agent-sandboxing">代理沙箱化</a>。</p></div></section>
-<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>12</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-coordinator-free-scheduling">移除中央協調器，而不是擴充它<span class="count">2</span></a></li><li><a href="#theme-concurrent-serving">同時服務多個代理，且不浪費填充開銷<span class="count">5</span></a></li><li><a href="#theme-fleet-density">針對閒置叢集的沙箱密度與縮減至零<span class="count">3</span></a></li><li><a href="#theme-durable-state">將代理狀態移入共用的持久儲存<span class="count">2</span></a></li></ul></nav><section class="topic-theme" id="theme-coordinator-free-scheduling"><header class="topic-theme-head"><h3>移除中央協調器，而不是擴充它</h3><span class="topic-theme-meta">2 entries · latest Sep 27, 2026</span><p>沙箱排程器與 MCP 協定都捨棄集中式的強一致性協調，讓每個 worker 或請求自行在本地決策，並能水平擴展。</p></header><article class="wiki-entry" id="2026-09-27-stateless-mcp-no-session-affinity"><p class="entry-meta"><time datetime="2026-09-27">Sep 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-27-stateless-mcp-no-session-affinity">無狀態 MCP 移除了黏性工作階段，讓遠端 MCP 伺服器能像一般無狀態服務一樣擴展</a></h4><div class="entry-body"><p>AWS 詳細說明最新的 MCP 規格如何為遠端 MCP 伺服器移除<strong>協定層級的工作階段、黏性工作階段（sticky session）需求與工作階段儲存</strong>。請求可以各自獨立路由，因此伺服器能在一般的負載平衡器後方水平擴展。</p>
+<section class="topic-findings"><h2 class="topic-dev-title">Findings <span>12</span></h2><ol class="wiki-latest"><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/scalability#2026-12-18-prefix-cache-thrashing">代理服務吞吐量一旦超過全部未命中的水準，就會陷入 KV 快取抖動；限制工作階段數量可避免此問題</a></span></li><li><time datetime="2026-12-16">Dec 16, 2026</time><span class="latest-main"><a href="/topic/scalability#2026-12-16-dbos-durable-objects">DBOS 新增 durable objects：代理身分與狀態存放於 Postgres，方法即為持久化工作流程</a></span></li><li><time datetime="2026-12-16">Dec 16, 2026</time><span class="latest-main"><a href="/topic/scalability#2026-12-16-bigrabbit-right-sized-batching">BigRabbit 依專家快取之後剩餘的 GPU 記憶體決定批次大小，表現優於 continuous batching</a></span></li><li><time datetime="2026-12-08">Dec 8, 2026</time><span class="latest-main"><a href="/topic/scalability#2026-12-08-vllm-sleep-checkpoint">vLLM 休眠後每張 GPU 僅佔用 3 MiB，同機部署的訓練程式可使用整張卡</a></span></li><li><time datetime="2026-11-27">Nov 27, 2026</time><span class="latest-main"><a href="/topic/scalability#2026-11-27-agent-swarm-sqlite-to-postgres">Agent Swarm 在六天內將 2,400 萬筆資料列從 87 GB 的 SQLite 檔案遷移到 Postgres，且移植程式由 swarm 自行撰寫</a></span></li></ol><details class="topic-more topic-developments" id="developments"><summary>Read all 12 in full, by theme</summary><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-coordinator-free-scheduling">移除中央協調器，而不是擴充它<span class="count">2</span></a></li><li><a href="#theme-concurrent-serving">同時服務多個代理，且不浪費填充開銷<span class="count">5</span></a></li><li><a href="#theme-fleet-density">針對閒置叢集的沙箱密度與縮減至零<span class="count">3</span></a></li><li><a href="#theme-durable-state">將代理狀態移入共用的持久儲存<span class="count">2</span></a></li></ul></nav><section class="topic-theme" id="theme-coordinator-free-scheduling"><header class="topic-theme-head"><h3>移除中央協調器，而不是擴充它</h3><span class="topic-theme-meta">2 entries · latest Sep 27, 2026</span><p>沙箱排程器與 MCP 協定都捨棄集中式的強一致性協調，讓每個 worker 或請求自行在本地決策，並能水平擴展。</p></header><article class="wiki-entry" id="2026-09-27-stateless-mcp-no-session-affinity"><p class="entry-meta"><time datetime="2026-09-27">Sep 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-27-stateless-mcp-no-session-affinity">無狀態 MCP 移除了黏性工作階段，讓遠端 MCP 伺服器能像一般無狀態服務一樣擴展</a></h4><div class="entry-body"><p>AWS 詳細說明最新的 MCP 規格如何為遠端 MCP 伺服器移除<strong>協定層級的工作階段、黏性工作階段（sticky session）需求與工作階段儲存</strong>。請求可以各自獨立路由，因此伺服器能在一般的負載平衡器後方水平擴展。</p>
 <p>這與 Modal 在沙箱排程上採取的「移除協調者」做法如出一轍，只是套用在工具呼叫協定上。狀態並不會消失：應用程式狀態、重試、可觀測性與冪等性會轉移到其他層，改由開發者自行負責。完整的協定變更詳見 <a href="/topic/mcp">MCP</a>。</p></div><ul class="entry-sources"><li><a href="/story/14ca1514017a2ee2">Stateless MCP Removes Session Affinity Requirements for AWS Server Deployments</a></li></ul></article><article class="wiki-entry" id="2026-09-23-modal-coordinator-free-sandboxes"><p class="entry-meta"><time datetime="2026-09-23">Sep 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-23-modal-coordinator-free-sandboxes">Modal 捨棄中央協調，在 60 秒內達成 100 萬個並行沙箱</a></h4><div class="entry-body"><p>Modal 在 Kubernetes 式編排遇到上限後，重新打造了沙箱基礎設施：etcd 無法在同一個鍵空間內分片，而排程工作量會隨容器與節點數量成長，因此<strong>協調者先於硬體成為瓶頸</strong>。</p>
 <p>新架構移除了這個協調者。一組水平擴展的排程伺服器負責對請求做負載平衡，每個 worker 根據自身剩餘資源，透過 RPC 接受或拒絕建立沙箱的請求，並將狀態發布到單一 Redis stream，團隊預期該 stream 可支撐超過 10 萬個 worker。公布的結果為：<strong>在 60 秒內建立 100 萬個並行沙箱</strong>，每秒約 5 萬次建立，冷啟動時間中位數低於 0.5 秒。</p></div><ul class="entry-sources"><li><a href="/story/485666e1560ba32b">Beyond Kubernetes at Modal: How to Scale 1 Million Concurrent Sandboxes in Seconds</a></li></ul></article></section><section class="topic-theme" id="theme-concurrent-serving"><header class="topic-theme-head"><h3>同時服務多個代理，且不浪費填充開銷</h3><span class="topic-theme-meta">5 entries · latest Dec 18, 2026</span><p>分頁式 KV cache 與緊密打包批次處理，讓多個並行代理共用批次時，首個 token 時間維持平穩；但共用同一個快取 slot 的代理會互相逐出前綴，等待長達數十秒。</p></header><article class="wiki-entry" id="2026-12-18-prefix-cache-thrashing"><p class="entry-meta"><time datetime="2026-12-18">Dec 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-18-prefix-cache-thrashing">代理服務吞吐量一旦超過全部未命中的水準，就會陷入 KV 快取抖動；限制工作階段數量可避免此問題</a></h4><div class="entry-body"><p>多輪對話的 AI 代理會不斷重送越來越長的上下文，並仰賴前綴快取（prefix cache）命中。一篇預印本指出，這存在一個硬性的穩定性上限：當負載超過引擎在每次查找都未命中時所能處理的量，快取命中就會停止，佇列隨之持續增長。</p>
 <ul><li><strong>實測：</strong>在 SGLang 或 vLLM（FCFS）上，一分鐘內湧入 200 個工作階段會造成抖動，且每次初始執行直到結束都持續存在，使工作階段延遲中位數上升 <strong>20.8-35.4 倍</strong>。</li><li><strong>理論：</strong>在 FCFS/LRU 模型中，不論命中成本多高，臨界值都等於全部未命中時的處理容量。</li><li><strong>解法：</strong>限制並行工作階段數量後，30 次執行全部維持了快取命中。在四個副本之間採用負載感知路由，可將突發流量分散到全部四個副本；而各副本單獨設定上限則無法做到。</li></ul>
@@ -512,7 +439,14 @@
 <p>DBOS 的論點是，對於永不結束的代理而言，單一長時間執行的工作流程並不適合：對話歷史存在於一個必須持續執行的工作流程之中。採用 durable object 後，由實體保存狀態，每個方法可獨立執行，時間從數毫秒到數個月皆可。</p>
 <ul><li><strong>基礎架構：</strong>在應用程式內部執行並使用 Postgres，無須另外部署其他元件。</li><li><strong>模型：</strong>採用 Orleans 和 Akka 的 actor 模式。</li></ul>
 <p>這篇文章是產品發表公告，未提供基準測試。對已經在使用 Postgres 的團隊而言，它提供了每個代理一份狀態的基本元件。</p></div><ul class="entry-sources"><li><a href="/story/b432e337de2bece0">Durable Objects: Build AI Agents That Can Run Forever</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-orchestration">Orchestration patterns: topologies, handoffs, and harnesses</a></p></article><article class="wiki-entry" id="2026-11-27-agent-swarm-sqlite-to-postgres"><p class="entry-meta"><time datetime="2026-11-27">Nov 27, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-27-agent-swarm-sqlite-to-postgres">Agent Swarm 在六天內將 2,400 萬筆資料列從 87 GB 的 SQLite 檔案遷移到 Postgres，且移植程式由 swarm 自行撰寫</a></h4><div class="entry-body"><p>Agent Swarm 的單一 SQLite 檔案已達 87 GB，一條長時間執行的陳述式就可能讓 API 停擺。一個 swarm 將約 2,200 個 SQL 呼叫點移到儲存介面之後，並以契約測試套件與兩種引擎上的端對端測試把關；過程中約等了 250 分鐘，等待四項人工決策。切換時在一筆經驗證的交易中複製了 <strong>24,051,347 筆資料列</strong>，停機時間為 1 小時 49 分鐘。第一個錯誤在兩分鐘後出現：Postgres 的謂詞鎖（predicate-lock）記憶體不足，透過修改設定並重新啟動後解決。在 5 倍負載下，p99 從 363 ms 降到 51 ms，中位數則從 4.7 ms 升至 14.7 ms。</p>
-<p>對開發者而言：多行程共用的代理狀態會超出單一檔案的負荷。遷移前應先建立引擎一致性測試。</p></div><ul class="entry-sources"><li><a href="/story/6f7987b91e8e3dc8">We migrated agent-swarm from SQLite to Postgres</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article></section></section>
+<p>對開發者而言：多行程共用的代理狀態會超出單一檔案的負荷。遷移前應先建立引擎一致性測試。</p></div><ul class="entry-sources"><li><a href="/story/6f7987b91e8e3dc8">We migrated agent-swarm from SQLite to Postgres</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></p></article></section></details></section>
+<aside class="topic-xlinks"><div class="topic-xgroup topic-concepts"><span class="topic-xgroup-label">Understand why</span><ul><li><a href="/foundations/llm-cache-integrity">為什麼 LLM 快取會無聲失效？</a></li></ul></div><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/agent-sandboxing">Sandboxing, scoped credentials, and guardrails</a></li></ul></div></aside>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>業界的共識解法是移除中央協調者，而非擴充它。</strong>同樣的做法如今出現在三個層級：</p>
+<ul><li><strong>沙箱排程。</strong>以強一致性狀態為後盾的 Kubernetes 式排程器，在硬體達到極限之前就先撞上瓶頸。可行的設計是讓每個 worker 依自身資源自行決定接受或拒絕工作，並將狀態發布到共用串流。Modal 回報以這種方式在 60 秒內啟動 100 萬個並行沙箱。</li><li><strong>推論部署與服務。</strong>分頁式 KV cache 與緊密打包的不規則批次處理（ragged batching），可避免多個並行請求共用同一批次時填充（padding）開銷不斷累積。失敗模式出在共用的快取槽：兩個程式開發代理共用一個 Ollama 槽時，首個 token 的等待時間中位數為 46 秒；各自使用一個槽則只需 1 秒，原因是雙方會互相逐出對方已快取的前綴。</li><li><strong>工具協定。</strong>無狀態 MCP 捨棄工作階段與黏性路由，讓遠端伺服器能像一般無狀態服務一樣擴展。</li></ul>
+<p><strong>密度是第二個槓桿。</strong>平台不再讓沙箱持續保持暖機狀態，而是暫停閒置的沙箱，並在 1 秒內恢復；Kubernetes 現在也能將代理工作負載縮減到零。對於訓練與評估叢集，從程序檢查點分叉桌面環境，使每台主機可容納數百個，而不是每個桌面各用一台 VM。同樣的檢查點技巧也適用於 GPU：休眠中的 vLLM 伺服器每張卡僅佔用 3 MiB，並在 4 至 7 秒內喚醒，重啟則需要數分鐘。</p>
+<p><strong>尚未解決的問題是狀態該放哪裡。</strong>移除協調者或工作階段，並不會讓狀態消失。重試、冪等性、應用程式狀態與可觀測性，都轉移到平台團隊現在必須負責的層級。某個 swarm 的 87 GB SQLite 檔案曾使其 API 停滯，改用 Postgres 後，在 5 倍負載下 p99 從 363 ms 降到 51 ms，但中位數變為三倍。已公開的數據大多由廠商自行回報，並未經獨立重現。</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>並行的失敗方式與吞吐量不同，而且最先出問題的是團隊很少做負載測試的那一層：負責追蹤哪個沙箱、工作階段或 KV cache 頁面屬於哪個代理的排程器或協調器。一個能把單一代理服務好的平台，在上千個代理同時執行時，仍可能垮掉。</p>
+<p>規劃預算時應考量並行狀態（沙箱生命週期、工作階段追蹤、KV cache 准入），而不只是總請求量。相較於讓所有請求都經過單一協調器，更建議採用由各 worker 在本地決策的設計。同一個叢集問題在隔離面的討論，詳見<a href="/topic/agent-sandboxing">代理沙箱化</a>。</p></div></section>
 <section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-11">Dec 11, 2026</time><span class="latest-main"><span class="latest-topic">Sandboxing, scoped credentials, and guardrails</span><a href="/topic/agent-sandboxing#2026-12-11-picovm-deterministic-branching">PicoVMs cold-start agent sandboxes in 1.58 ms and rebuild any past state from an event journal</a></span></li><li><time datetime="2026-12-10">Dec 10, 2026</time><span class="latest-main"><span class="latest-topic">Coordinating multiple agents adds more failure than capability</span><a href="/topic/multi-agent#2026-12-10-tmerge-validated-replay">TMerge merges forked agent workspaces by replaying tool calls and reusing unchanged model replies</a></span></li><li><time datetime="2026-12-07">Dec 7, 2026</time><span class="latest-main"><span class="latest-topic">Agent loops multiply per-call latency into slow, expensive runs</span><a href="/topic/agent-latency#2026-12-07-prefill-inelastic-decode-elastic">Prefill is inelastic and decode is elastic, so a burst of long agent prompts blows up TTFT first</a></span></li><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><span class="latest-topic">Orchestration patterns: topologies, handoffs, and harnesses</span><a href="/topic/agent-orchestration#2026-11-28-muxlio-immutable-plan-runs">Muxlio compiles an assistant-authored workflow into an immutable plan run by a durable coordinator</a></span></li><li><time datetime="2026-11-25">Nov 25, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-11-25-koi-multicloud-planner">Koi plans inference deployments across clouds and GPUs by learning from every run: 1.18x goodput, 20% cheaper</a></span></li><li><time datetime="2026-07-15">Jul 15, 2026</time><span class="latest-main"><span class="latest-topic">Agents forget across steps and sessions</span><a href="/topic/agent-memory#2026-07-15-postgres-agent-memory">Postgres as the agent memory layer: JSONB, HNSW vectors, and row-level locking</a></span></li></ol></div></section>
 <section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 12 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/bd8bd7bf4f54f383">Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving</a></li><li class="ev-story"><a href="/story/b432e337de2bece0">Durable Objects: Build AI Agents That Can Run Forever</a></li><li class="ev-story"><a href="/story/5682476f4c6b745d">BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching</a></li><li class="ev-story"><a href="/story/acaf7f17f3ed1766">vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB</a></li><li class="ev-story"><a href="/story/6f7987b91e8e3dc8">We migrated agent-swarm from SQLite to Postgres</a></li><li class="ev-story"><a href="/story/415f33463dc26d9a">Show HN: Fork Linux desktops in 139ms for computer-use agent training</a></li><li class="ev-story"><a href="/story/9e6bd2a43844cbfa">AWS Lambda Now Runs GPU Inference with 48 Concurrent Invocations Sharing One Model per GPU</a></li><li class="ev-story"><a href="/story/9521493295c710cd">Parallel agent requests can slow down an Ollama session</a></li><li class="ev-story"><a href="/story/72249bd53d8a5849">What’s new in AI infrastructure and orchestration in December</a></li><li class="ev-story"><a href="/story/14ca1514017a2ee2">Stateless MCP Removes Session Affinity Requirements for AWS Server Deployments</a></li><li class="ev-story"><a href="/story/6a60d1242802c6f9">Announcing vllm-metal: Concurrent Serving on Apple Silicon</a></li><li class="ev-story"><a href="/story/485666e1560ba32b">Beyond Kubernetes at Modal: How to Scale 1 Million Concurrent Sandboxes in Seconds</a></li></ul></details></div></section>
 <script>
@@ -532,9 +466,27 @@
 </script></div>
     </section>
 
-    <footer>
-      由 AI SOTA 動態整理而成，每一則都連到原始來源。 ·
-      <a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a>
+    <footer class="site-footer">
+      <p>你的代理技術堆疊有什麼變了：模型、價格、破壞性更新。</p>
+      <nav aria-label="網站連結">
+        <ul>
+          <li><a href="/zh-tw/">今天</a></li>
+          <li><a href="/zh-tw/daily">每日回顧</a></li>
+          <li><a href="/zh-tw/weekly">每週回顧</a></li>
+          <li><a href="/map">代理實戰知識</a></li>
+          <li><a href="/zh-tw/playbook">Playbook</a></li>
+          <li><a href="/foundations">基礎概念</a></li>
+          <li><a href="/models">模型</a></li>
+          <li><a href="/storylines">故事線</a></li>
+          <li><a href="/skills">技能雷達</a></li>
+          <li><a href="/zh-tw/community">社群</a></li>
+          <li><a href="/voices">觀點</a></li>
+          <li><a href="/updates">更新</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a></li>
+          <li><a href="/zh-tw/#homeProblemsHead">你想解決什麼問題？</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -587,7 +539,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

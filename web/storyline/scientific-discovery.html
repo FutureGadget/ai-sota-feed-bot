@@ -34,10 +34,10 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -117,7 +117,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -390,28 +389,36 @@
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/" aria-label="LLM Digest home"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="Site sections">
+          <a href="/" data-site-bar-destination="/"><span class="site-bar-nav-label">Today</span></a>
+          <a href="/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">Recaps</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">Models</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor&#x27;s Desk">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Menu</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>AI Storyline</h1>
         <p id="meta" class="muted">3 items · 2 sources · 3 days</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/" data-site-destination="/">Live feed</a>
-        <a href="/daily" data-site-destination="/daily">Daily recap</a>
-        <a href="/weekly" data-site-destination="/weekly">Weekly recap</a>
-        <a href="/community" data-site-destination="/community">Community</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">Storylines</a>
-        <a href="/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/subscribe" data-site-destination="/subscribe">Email digest</a>
+      
+      <nav class="site-nav-fallback" aria-label="Menu">
+        <div class="site-nav-main">
+          <a href="/" data-site-destination="/"><span class="site-nav-text">Today</span><span class="site-nav-desc">Ranked changes to your agent stack</span></a>
+          <a href="/daily" data-site-destination="/daily"><span class="site-nav-text">Recaps</span><span class="site-nav-desc">What changed today</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">Essential know-how for production agents</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">Models</span><span class="site-nav-desc">Model prices and capability</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">Actionable engineering lessons</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">Durable concept explainers</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">Storylines</span><span class="site-nav-desc">Developing stories over time</span></a>
+          <a href="/weekly" data-site-destination="/weekly"><span class="site-nav-text">Weekly recap</span><span class="site-nav-desc">What you missed this week</span></a>
+          <a href="/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">Email digest</span><span class="site-nav-desc">Get the brief by email</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="Page actions">
         <a href="/api/storylines?slug=scientific-discovery">View as JSON</a>
@@ -426,15 +433,33 @@
     </header>
 
     <section id="recap">
-      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Scientific Discovery</h2></div><button id="followBtn" type="button" class="primary" data-slug="scientific-discovery" data-last-updated="2026-11-18T16:36:18+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on your Live feed.</p><div class="sl-follow-email" data-follow-email="scientific-discovery" hidden></div></div>
+      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Scientific Discovery</h2></div><button id="followBtn" type="button" class="primary" data-slug="scientific-discovery" data-last-updated="2026-11-18T16:36:18+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on the Today page.</p><div class="sl-follow-email" data-follow-email="scientific-discovery" hidden></div></div>
       <!-- range is included in the custom hero -->
       
       <section class="sl-command"><div class="sl-delta-grid"><section class="sl-latest" aria-labelledby="latestChangeLabel"><div class="sl-latest-head"><span class="sl-latest-dot"></span><p id="latestChangeLabel" class="sl-watch-label">Latest change</p></div><p>Openhagen Worlds (Nov 18) adds calibrated environments meant to measure whether a discovery agent picks informative experiments, separate from recall, hidden scoring rules or shortcut policies.</p></section><aside class="sl-builder-take"><p class="sl-builder-label">Builder action</p><p>If you build research or data-analysis agents, borrow the eval idea first: test experiment choice in environments where recall cannot reveal the answer, and treat benchmark gains without such controls as unproven.</p></aside></div></section><details class="sl-background"><summary><span class="sl-background-label">Earlier context</span><span class="sl-background-title">The story so far</span></summary><div class="sl-background-body"><p>This is a research thread, not one event: three arXiv papers on LLM agents that run scientific discovery. SciMARS (Nov 9) adapts multi-agent harnesses for closed-loop experiments, and Contrastive Discovery (Nov 10) argues agents should test competing explanations instead of one hypothesis against its negation.</p></div></details><div class="sl-tabs" role="tablist" aria-label="Storyline views"><button id="arcTab" class="sl-tab is-active" type="button" role="tab" aria-controls="arcView" aria-selected="true" data-view="arc">Evidence trace</button><button id="timelineTab" class="sl-tab" type="button" role="tab" aria-controls="timelineView" aria-selected="false" data-view="timeline">Source timeline</button><span class="sl-tab-note">editor-curated · source-linked</span></div><div id="arcView" role="tabpanel" aria-labelledby="arcTab" data-sl-view="arc"><p class="sl-rail-label">Arc</p><div class="sl-rail"><span class="sl-rail-seg tone-launch-bg"></span><span class="sl-rail-seg tone-rising-bg"></span><span class="sl-rail-seg tone-now-bg"></span></div><div class="sl-rail-ends"><span>Nov 9</span><span>Nov 18 · now</span></div><div class="sl-spine"><details class="sl-beat tone-launch"><summary><span class="sl-node"></span><div class="sl-kicker">HARNESS · Nov 9</div><div class="sl-beat-title">SciMARS: multi-agent harnesses that adapt per task in closed-loop discovery</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/04524b2773c6396e" data-track="storyline-link">SciMARS: Multi-Agent Recursive Self-Improvement for Closed-Loop Scientific Discovery</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Nov 9</span></div><p class="art-summary">Opens the thread with a harness design: recursive per-task adaptation of a multi-agent discovery loop.</p></article></div></details><details class="sl-beat tone-rising"><summary><span class="sl-node"></span><div class="sl-kicker">REASONING · Nov 10</div><div class="sl-beat-title">Contrastive Discovery: score hypotheses against rival explanations, not just their negation</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/0ada6edaa8802c6a" data-track="storyline-link">Contrastive Discovery: Open-Ended Scientific Discovery over Competing Explanations</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Nov 10</span></div><p class="art-summary">Shifts the focus to hypothesis testing, proposing comparison against competing explanations.</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">MEASUREMENT · Nov 18</div><div class="sl-beat-title">Openhagen Worlds: calibrated environments to measure and train discovery agents</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/a3bd9ea282cc2d46" data-track="storyline-link">Openhagen Worlds: Calibrated Environments for Measuring and Training Scientific Discovery Agents</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Nov 18</span></div><p class="art-summary">Adds the measurement side: environments built to stop recall and shortcuts from inflating discovery scores.</p></article></div></details></div></div><div id="timelineView" role="tabpanel" aria-labelledby="timelineTab" data-sl-view="timeline" hidden><section class="cat"><h2><span class="count">Day 1</span> Monday, Nov 9, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/04524b2773c6396e" data-track="storyline-link">SciMARS: Multi-Agent Recursive Self-Improvement for Closed-Loop Scientific Discovery</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Nov 9</span></div><p class="art-summary">Opens the thread with a harness design: recursive per-task adaptation of a multi-agent discovery loop.</p></article></div></section><section class="cat"><h2><span class="count">Day 2</span> Tuesday, Nov 10, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/0ada6edaa8802c6a" data-track="storyline-link">Contrastive Discovery: Open-Ended Scientific Discovery over Competing Explanations</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Nov 10</span></div><p class="art-summary">Shifts the focus to hypothesis testing, proposing comparison against competing explanations.</p></article></div></section><section class="cat"><h2><span class="count">Day 3</span> Wednesday, Nov 18, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/a3bd9ea282cc2d46" data-track="storyline-link">Openhagen Worlds: Calibrated Environments for Measuring and Training Scientific Discovery Agents</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Nov 18</span></div><p class="art-summary">Adds the measurement side: environments built to stop recall and shortcuts from inflating discovery scores.</p></article></div></section></div><div class="sl-watch"><p class="sl-watch-label">What to watch — open questions</p><ul><li>Do SciMARS or Contrastive Discovery get evaluated on Openhagen Worlds or another shared benchmark?</li><li>Does any lab release code or environments that others can reproduce?</li><li>Does any discovery agent here show results on real wet-lab or physical experiments rather than simulated ones?</li></ul></div><details class="sl-agents"><summary class="sl-watch-label">How this thread was built</summary><div class="sl-agent-row"><span><b class="a-editor">editor</b> wrote the arc · 3 beats</span></div></details><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>Catch the next turn in the daily brief.</strong><br><span class="muted">The daily brief and weekly recap flag threads that moved, including this one.</span></p><a href="/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="storyline_end" data-subscribe-inline>Get the email digest →</a></aside><p class="sl-note">Storylines are threaded mechanically from the feed: stories that share a distinctive anchor across multiple days and sources. Each item links to its original source. The evidence trace, current state, and open questions are written by the editor routine and refreshed whenever a new beat lands.</p>
     </section>
 
-    <footer>
-      Built from the AI SOTA feed. Each item links to its original source. ·
-      <a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a>
+    <footer class="site-footer">
+      <p>What changed in your agent stack: models, prices, breaking releases.</p>
+      <nav aria-label="Site links">
+        <ul>
+          <li><a href="/">Today</a></li>
+          <li><a href="/daily">Daily recap</a></li>
+          <li><a href="/weekly">Weekly recap</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/playbook">Playbook</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">Models</a></li>
+          <li><a href="/storylines">Storylines</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">Updates</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a></li>
+          <li><a href="/#homeProblemsHead">What are you trying to fix?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -498,8 +523,8 @@
         btn.textContent = on ? '\u2713 Following' : '+ Follow this story';
         var hint = document.getElementById('followHint');
         if (hint) hint.textContent = on
-          ? 'Following in this browser. New updates will appear on your Live feed.'
-          : 'Follow in this browser to see new updates on your Live feed.';
+          ? 'Following in this browser. New updates will appear on the Today page.'
+          : 'Follow in this browser to see new updates on the Today page.';
       }
       paint();
       btn.addEventListener('click', function () {
@@ -536,7 +561,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

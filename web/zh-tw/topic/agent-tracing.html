@@ -33,11 +33,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-zh-tw.js?v=fc1765596a"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-zh-tw.js?v=00006c7de8"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -117,7 +117,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -201,14 +200,13 @@
     .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
 
     /* ---- /map : obstacle → solution adjacency map ---- */
-    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
-      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
-      color:var(--muted); line-height:1.9; }
-    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
-      text-transform: none; margin-right:.7rem; }
-    .map-legend a { text-decoration:none; }
+    .map-legend { margin:1.6rem 0 0; padding:1rem 0 0; border-top:1px solid var(--border); }
+    .map-legend h3 { margin:0; font-size:1rem; font-weight:650; }
+    .map-legend ul { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+      gap:0 1.75rem; margin:.4rem 0 0; padding:0; list-style:none; }
+    .map-legend li { margin:0; }
+    .map-legend a { display:block; padding:.4rem 0; font-weight:600; text-decoration:none; }
     .map-legend a:hover { text-decoration:underline; }
-    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
 
     .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
     .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
@@ -278,7 +276,7 @@
       color:var(--accent); padding:.3rem 0; }
     .topic-evidence details[open] > summary { margin-bottom:.7rem; }
 
-    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    /* Findings (topic) + Recently filed (map): a dated ledger. */
     .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
     .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
       font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
@@ -289,8 +287,22 @@
     .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
       font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
 
-    /* Developments: entries grouped by theme. */
-    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    /* The guide: numbered steps, each with Do / Saves / Risk. */
+    .topic-guide { margin:.4rem 0 0; max-width:46rem; scroll-margin-top:5rem; }
+    .guide-week { margin:0 0 1.3rem; padding:.95rem 1.2rem 1rem; border:1px solid var(--border); border-radius:12px; background:var(--brief-wash); }
+    .guide-week h3 { margin:0 0 .45rem; font-size:1.05rem; font-weight:650; }
+    .guide-week .guide-body ul { padding:0; list-style:none; }
+    .guide-step { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .guide-step h3 { margin:0 0 .5rem; font-size:1.2rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .guide-n { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.3rem; }
+    .guide-body p, .guide-body ul { margin:0 0 .65rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .guide-body ul { padding-left:1.2rem; }
+    .guide-body > :last-child { margin-bottom:0; }
+
+    /* Findings: the newest by title, then every entry grouped by theme. */
+    .topic-findings { margin:2.6rem 0 0; }
+    .topic-findings > .wiki-latest a { font-weight:450; }
+    .topic-developments { scroll-margin-top:5rem; }
     .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
       font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
     .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
@@ -349,81 +361,6 @@
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
 
-    /* ---- /map : knowledge universe (orbit view) ----
-       The viewport is deliberately deep-space dark in BOTH themes — it is an
-       instrument screen framed by the page, not a themed surface. All ku-*
-       colors are therefore hardcoded to the dark palette. */
-    .ku { margin:2rem 0 .4rem; }
-    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
-    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; color:var(--label); }
-    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
-    .ku-legend { margin-left:auto; font-family:var(--font-mono);
-      font-size:.75rem; color:var(--muted); }
-    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
-      background:#070b16; border:1px solid var(--border); border-radius:3px; }
-    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
-      cursor:grab; touch-action:pan-y; }
-    .ku-canvas:active { cursor:grabbing; }
-    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
-    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
-    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
-      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
-      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
-    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
-      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
-    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
-      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
-    .ku-hud button:hover { border-color:#8fd3ff; }
-    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
-    .ku-step:hover { color:#8fd3ff; }
-    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
-      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
-    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
-      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; }
-    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
-    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
-    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
-      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
-      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
-      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
-      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
-    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
-      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
-    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
-      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
-    .ku-panel h3 { margin:0; font-family:var(--font-display);
-      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
-    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; color:#9aa6b6; }
-    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
-      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
-    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
-    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
-    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
-    .ku-row:last-child { border-bottom:0; }
-    .ku-row-solution { padding-left:1.15rem; }
-    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
-    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
-    .ku-dot-read { background:#3a465c; }
-    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
-      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
-    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
-    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
-    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
-      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
-    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
-      border:1px solid; border-radius:2px; }
-    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
-    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
-    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
-      font-size:.75rem; color:#7f8ca3; }
-    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
-      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
-
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
       .map-row { grid-template-columns:1fr; }
@@ -433,12 +370,6 @@
       .topic-section { grid-template-columns:1fr; gap:.5rem; }
       .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
       .map-recent { padding:1rem .9rem; }
-      .ku-stage { height:clamp(380px,58vh,520px); }
-      .ku-legend { margin-left:0; }
-      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
-      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
-      /* the bottom-sheet panel covers the stepper — one control at a time */
-      .ku-has-panel .ku-hud { display:none; }
     }
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
   </style>
@@ -448,28 +379,32 @@
     <header class="site-chrome" data-site-section="/map">
       <div class="site-bar">
         <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="網站單元">
+          <a href="/zh-tw/" data-site-bar-destination="/"><span class="site-bar-nav-label">今天</span></a>
+          <a href="/zh-tw/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">回顧</span></a>
+          <a href="/map" data-site-bar-destination="/map" aria-current="page"><span class="site-bar-nav-label">代理實戰知識</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">模型</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="開啟編輯台">編輯台</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">選單</button>
         </div>
       </div>
-      <div class="site-page-heading">
-        <h1>Agent Know-How</h1>
-        <p id="meta" class="muted"></p>
-      </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/zh-tw/" data-site-destination="/">即時動態</a>
-        <a href="/zh-tw/daily" data-site-destination="/daily">每日回顧</a>
-        <a href="/zh-tw/weekly" data-site-destination="/weekly">每週回顧</a>
-        <a href="/zh-tw/community" data-site-destination="/community">社群</a>
-        <a href="/storylines" data-site-destination="/storylines">故事線</a>
-        <a href="/zh-tw/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map" aria-current="page">代理實戰知識</a>
-        <a href="/foundations" data-site-destination="/foundations">基礎概念</a>
-        <a href="/models" data-site-destination="/models">模型雷達</a>
-        <a href="/skills" data-site-destination="/skills">技能雷達</a>
-        <a href="/voices" data-site-destination="/voices">觀點</a>
-        <a href="/zh-tw/subscribe" data-site-destination="/subscribe">電子報</a>
+
+      <nav class="site-nav-fallback" aria-label="選單">
+        <div class="site-nav-main">
+          <a href="/zh-tw/" data-site-destination="/"><span class="site-nav-text">今天</span><span class="site-nav-desc">排序過的代理技術堆疊變動</span></a>
+          <a href="/zh-tw/daily" data-site-destination="/daily"><span class="site-nav-text">回顧</span><span class="site-nav-desc">今天改變了什麼</span></a>
+          <a href="/map" data-site-destination="/map" aria-current="page"><span class="site-nav-text">代理實戰知識</span><span class="site-nav-desc">生產環境代理的必備知識</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">模型</span><span class="site-nav-desc">模型價格與能力</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/zh-tw/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">可直接套用的工程經驗</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">基礎概念</span><span class="site-nav-desc">長期適用的概念解說</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">故事線</span><span class="site-nav-desc">持續發展的故事</span></a>
+          <a href="/zh-tw/weekly" data-site-destination="/weekly"><span class="site-nav-text">每週回顧</span><span class="site-nav-desc">這週你錯過了什麼</span></a>
+          <a href="/zh-tw/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">電子報</span><span class="site-nav-desc">用 email 接收簡報</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="頁面操作">
         <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/zh-tw/topic/agent-tracing" data-share-title="AI 代理執行的追蹤與追蹤分析" data-copied-label="已複製連結">分享此頁</button>
@@ -481,23 +416,12 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">AI 代理執行的追蹤與追蹤分析</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-observability">Observability</a><span class="sep">·</span>active<span class="sep">·</span>17 entries<span class="sep">·</span>17 sources<span class="sep">·</span>updated 2026-12-04</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker"><a href="/map">Agent Know-How</a></p><h1 class="wiki-headline">AI 代理執行的追蹤與追蹤分析</h1><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-observability">Observability</a><span class="sep">·</span>active<span class="sep">·</span>17 entries<span class="sep">·</span>17 sources<span class="sep">·</span>updated 2026-12-04</p></section>
       <!-- range is included in the custom hero -->
 
       <div class="topic"><div class="topic-lead"><p>將每次代理執行記錄為結構化追蹤，涵蓋提示詞、工具呼叫、結果、重試與子代理交接，並採用通用格式，再分析這些追蹤，找出哪裡出錯以及原因。追蹤是讓代理可除錯、可評估、可運維的基礎，否則代理就只是偶爾出狀況的黑箱。</p></div>
 <section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>8</span></h2><article class="topic-technique" id="pb-readable-trajectories"><h3><a href="#pb-readable-trajectories" lang="en">Review long agent runs as conversation-style trajectories</a></h3><p class="technique-problem" lang="en">Raw span-level traces make it slow to find where a long-running agent went wrong.</p><p class="technique-apply"><span>Apply</span><span lang="en">Render each session as an ordered conversation of model turns and tool calls, and review failures from that view before digging into spans.</span></p><p class="technique-result"><span>Expected</span><span lang="en">LangChain claims a read-through of the trajectory replaces a span-tree hunt when root-causing a bad long-running session.</span></p><p class="entry-meta">Source claim · low effort · <a href="https://www.langchain.com/blog/langsmith-trajectories-tracing" target="_blank" rel="noopener" data-track="topic-technique-source">the LangChain blog →</a> · <a href="/playbook/2026-09-29">Playbook, Sep 29, 2026</a></p></article><article class="topic-technique" id="pb-langfuse-v4-immutable-traces"><h3><a href="#pb-langfuse-v4-immutable-traces" lang="en">Move agent trace storage to an append-only table to kill slow eval dashboards</a></h3><p class="technique-problem" lang="en">Mutable trace/observation tables force expensive joins and deduplication at query time, so eval and cost dashboards get slower as agent trace volume grows.</p><p class="technique-apply"><span>Apply</span><span lang="en">Adopt an append-only, denormalized trace schema: write trace-level attributes onto each observation before ingestion instead of joining separate mutable tables at read time, so each completed observation is written exactly once (this is the architecture behind Langfuse v4).</span></p><p class="technique-result"><span>Expected</span><span lang="en">Langfuse reports initial large-dataset table loads dropping from seconds to milliseconds, and dashboard loads at least 10x faster on larger projects over extended time ranges.</span></p><p class="entry-meta">Source claim · low effort · <a href="https://langfuse.com/changelog/2026-08-17-langfuse-v4" target="_blank" rel="noopener" data-track="topic-technique-source">langfuse.com →</a> · <a href="/playbook/2026-08-21">Playbook, Aug 21, 2026</a></p></article><article class="topic-technique" id="pb-trace-coding-agents-thread-id"><h3><a href="#pb-trace-coding-agents-thread-id" lang="en">Reconstruct the full agent thread before debugging a bad diff</a></h3><p class="technique-problem" lang="en">A coding agent&#x27;s final diff hides what actually happened — a subagent can get pointed at a deprecated helper, or an agent can edit a test file instead of rerunning it, and none of that shows up in the output you review.</p><p class="technique-apply"><span>Apply</span><span lang="en">Trace the agent by thread_id end to end — user request, every model/tool call, subagent handoffs, retries, tokens, and cost — instead of reviewing only the final diff, then convert each discovered failure mode into a reusable rule or skill so it doesn&#x27;t recur across the fleet.</span></p><p class="technique-result"><span>Expected</span><span lang="en">LangChain reports that silent failures — like a test file getting edited instead of executed — become visible in the trace instead of shipping unnoticed.</span></p><p class="entry-meta">Source claim · low effort · <a href="https://www.langchain.com/blog/your-coding-agents-are-a-black-box-heres-how-to-crack-them-open" target="_blank" rel="noopener" data-track="topic-technique-source">the LangChain blog →</a> · <a href="/playbook/2026-07-17">Playbook, Jul 17, 2026</a></p></article><details class="topic-more"><summary>Show 5 more techniques</summary><article class="topic-technique" id="pb-tag-traces-catch-agent-issues-pre-customer"><h3><a href="#pb-tag-traces-catch-agent-issues-pre-customer" lang="en">Tag every agent trace with user/conversation/org to catch failures before customers do</a></h3><p class="technique-problem" lang="en">Without structured tracing, teams only learn an agent misbehaved after a customer complains, and diagnosing what actually happened means guessing from the final output.</p><p class="technique-apply"><span>Apply</span><span lang="en">Wire LangSmith (or equivalent) tracing into your agent SDK and tag every trace with username, conversation ID, and org, then use thread-level views to check whether multi-turn conversations actually resolve, not just whether each turn produced an output.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Pendo reported catching 60% of AI problems via traces before customers reported them, a 25% time savings on evaluating new use cases, and 90%+ success on PM-reviewed evals after shipping the setup.</span></p><p class="entry-meta">Source claim · low effort · <a href="https://www.langchain.com/blog/how-pendo-used-langsmith-to-trace-novus-from-user-behavior-to-code-fixes" target="_blank" rel="noopener" data-track="topic-technique-source">the LangChain blog →</a> · <a href="/playbook/2026-07-07">Playbook, Jul 7, 2026</a></p></article><article class="topic-technique" id="pb-trace-edge-otel"><h3><a href="#pb-trace-edge-otel" lang="en">Join edge-proxy spans to agent traces with W3C trace context</a></h3><p class="technique-problem" lang="en">Latency or errors added at the proxy, cache, or routing layer are invisible in agent traces that start at your app server.</p><p class="technique-apply"><span>Apply</span><span lang="en">Send W3C traceparent headers from your agent runtime through the proxy and enable OpenTelemetry tracing there so edge spans land in the same trace as tool and model calls.</span></p><p class="technique-result"><span>Expected</span><span lang="en">A slow tool call can be attributed to the edge, origin, or model in one trace view.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="https://www.infoq.com/news/2026/10/cloudflare-traces-open-beta/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="topic-technique-source">infoq.com →</a> · <a href="/playbook/2026-10-13">Playbook, Oct 13, 2026</a></p></article><article class="topic-technique" id="pb-trace-integrity"><h3><a href="#pb-trace-integrity" lang="en">Write agent traces where the agent cannot edit them</a></h3><p class="technique-problem" lang="en">If the agent can modify its own trace, your audits and evals may be scoring a rewritten history.</p><p class="technique-apply"><span>Apply</span><span lang="en">Ship traces to an append-only store outside the agent sandbox, and give the agent no write or delete path to it.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Trace-based debugging and evals rest on records the agent could not have altered.</span></p><p class="entry-meta">Editorial inference · low effort · <a href="https://perfect-crime.ai/" target="_blank" rel="noopener" data-track="topic-technique-source">perfect-crime.ai →</a> · <a href="/playbook/2026-09-29">Playbook, Sep 29, 2026</a></p></article><article class="topic-technique" id="pb-session-traces-cost-anomaly"><h3><a href="#pb-session-traces-cost-anomaly" lang="en">Instrument agent runs with nested traces plus statistical cost-anomaly checks</a></h3><p class="technique-problem" lang="en">Agent failures like tool-call loops and runaway spend are invisible in aggregate metrics, so a cost dashboard only shows the spike after the session already burned the budget.</p><p class="technique-apply"><span>Apply</span><span lang="en">Record every LLM call, tool execution, and sub-agent delegation as a nested span (StackGen uses Langfuse) with latency and token cost attached, enforce hard iteration and per-tool-call caps before execution, block identical consecutive tool calls pre-execution, and flag sessions whose cost deviates from the rolling per-agent average.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Statistical cost-anomaly checks catch model-routing errors and tool hallucinations while a session is running instead of after the invoice; keep traces for debugging and separate low-cardinality metrics for alerting, since dynamic session IDs in metric labels can crash a metrics server.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="https://www.infoq.com/news/2026/09/observability-ai-agents/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="topic-technique-source">infoq.com →</a> · <a href="/playbook/2026-09-11">Playbook, Sep 11, 2026</a></p></article><article class="topic-technique" id="pb-audit-trace-payload-defaults-before-shipping"><h3><a href="#pb-audit-trace-payload-defaults-before-shipping" lang="en">Audit your tracing framework&#x27;s payload defaults before you ship agent traces</a></h3><p class="technique-problem" lang="en">Agent tracing frameworks disagree on privacy defaults: some store full messages and tool payloads unless you opt out, others store nothing until you opt in. Payloads routinely contain personal data or secrets, so the wrong default lands them in your trace store without anyone deciding that on purpose.</p><p class="technique-apply"><span>Apply</span><span lang="en">Before turning on agent tracing in production, check your framework&#x27;s payload default explicitly rather than assuming it matches another framework you&#x27;ve used. Set retention windows to match your actual debugging pattern — a 3–7 day window is short if you&#x27;re chasing a pattern rather than a single incident — and budget for span volume, since every internal SDK span counts as a billed event, not just the ones you&#x27;d choose to look at.</span></p><p class="technique-result"><span>Expected</span><span lang="en">You avoid the two most common tracing surprises: PII sitting in traces nobody meant to store, and an observability bill driven by spans the dashboard never surfaces.</span></p><p class="entry-meta">Editorial inference · low effort · <a href="https://www.infoq.com/news/2026/08/cloudflare-agent-tracing/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="topic-technique-source">infoq.com →</a> · <a href="/playbook/2026-08-18">Playbook, Aug 18, 2026</a></p></article></details></section>
-<aside class="topic-xlinks"><div class="topic-xgroup topic-concepts"><span class="topic-xgroup-label">Understand why</span><ul><li><a href="/foundations/agentic-code-ci-scaling">AI 生成的程式碼為何會壓垮 CI 系統？真正有效的解法是什麼？</a></li><li><a href="/foundations/benchmark-production-reliability-gap">高基準測試分數能預測正式環境的可靠度嗎？</a></li></ul></div><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-observability">You can&#x27;t see why an agent did what it did</a></li><li><a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></li></ul></div></aside>
-<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-04">Dec 4, 2026</time><span class="latest-main"><a href="/topic/agent-tracing#2026-12-04-span-level-model-beats-llm-readers">在 TRAIL 上，輕量的 span 層級模型定位代理失敗的表現優於以 LLM 讀取追蹤的做法</a></span></li><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><a href="/topic/agent-tracing#2026-12-03-trace-comparison-backbone-swap">將失敗的執行與成功的執行比對，可挽回改用較便宜骨幹模型所損失效能的 40%</a></span></li><li><time datetime="2026-11-20">Nov 20, 2026</time><span class="latest-main"><a href="/topic/agent-tracing#2026-11-20-origin-backtracking-compromise-entry">Origin 將代理軌跡日誌對應到程式碼層級的呼叫，以找出攻擊從何處進入</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/agent-tracing#2026-11-18-langsmith-trace-io-access-controls">LangSmith 讓工程師無需看到追蹤中的敏感輸入與輸出，也能除錯</a></span></li><li><time datetime="2026-11-13">Nov 13, 2026</time><span class="latest-main"><a href="/topic/agent-tracing#2026-11-13-colfa-handoff-guided-attribution">追蹤交接紀錄可在多代理追蹤中定位失敗步驟，並減少最多 97.6% 的 token</a></span></li></ol></div></section>
-<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p>追蹤目前分為三個層次，且each 層今年都有進展。</p>
-<p><strong>擷取正走向商品化。</strong>OpenTelemetry/OpenInference 風格的 span 結構描述已成為通用格式，零設定 SDK 不需修改程式碼即可為 LLM 呼叫加上檢測，Cloudflare 等部署與服務平台也原生輸出代理 span（<code>invoke_agent</code>、<code>execute_tool</code>、<code>tool_approval</code>）。支援範圍已從文字擴展到語音代理。問題出在預設值：酬載記錄、截斷與計費方式，取決於各個整合，而非各個廠商。</p>
-<p><strong>儲存正成為真正的基礎設施。</strong>追蹤是龐大且巢狀的 JSON 文件，要在大規模叢集下搜尋，需要專用索引（建立在物件儲存上的反向索引），或是將追蹤與評估結果放在同一個儲存系統。自行掌控的替代方案，是在自己的 bucket 中建立無損封存，並透過 MCP 開放給代理搜尋。</p>
-<p><strong>分析是目前變動最大的部分。</strong>模式是輸入追蹤、輸出解釋：由模型讀取追蹤語料、將重複出現的失敗分群並提出 harness 修正建議，或根據即時追蹤研判警報。在 TRAIL 上，小型的逐 span 分類器定位失敗的表現優於以 LLM 讀取追蹤的做法（準確率 0.61 對 0.55），可作為模型讀取執行紀錄前低成本的第一道篩選。檢視器也變得更易讀：以聊天式的工作階段對話串取代 span 樹，並以內嵌視覺化呈現實際查詢結果，讓工程師能查證代理的說法。</p>
-<p><strong>尚未解決的問題是完整性。</strong>酬載被截斷時，追蹤並非無損；以模型分析追蹤的工具可能漏掉罕見的失敗；多代理系統中的代理還可能透過隱藏狀態協調，而這些狀態不會被任何訊息與工具呼叫 span 記錄（參見<a href="/topic/multi-agent">多代理</a>與<a href="/topic/agent-observability">代理可觀測性</a>）。</p></div></section>
-<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>追蹤會帶來檢測負擔與儲存成本，高基數追蹤在大規模叢集下的保存與搜尋成本也很高，因此保留期限、取樣與 PII 清除都是需要實際決定的事項。即使在同一個平台內，做法也不一致：酬載預設值可能因 SDK 而異，所以「預設是否會擷取 PII」要依各個整合來回答，而非依廠商。</p>
-<p>以模型分析追蹤本身就是一項 LLM 成本與可靠性的支出項目；分析器可能出錯，或漏掉罕見的失敗。廠商專屬的追蹤格式可能造成綁定，純 JSONL 雖然可攜，卻會把分析的負擔轉移給使用者。</p>
-<p>最佳做法是及早標準化擷取格式，讓儲存與分析層無論自建或託管，都能保持可替換。</p></div></section>
-<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>追蹤之於代理，就像日誌與指標：它是<a href="/topic/agent-evaluation">評估</a>（對已擷取的軌跡評分）、<a href="/topic/cost-controls">成本控制</a>（逐步驟的 token 歸因）以及事故應變（可重播的執行）的前提。擁有可攜的追蹤格式與分析迴圈，正是營運代理與憑空猜測之間的差別。</p></div></section>
-<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>17</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-capture">擷取執行過程：零設定 SDK、平台 span、新型態<span class="count">4</span></a></li><li><a href="#theme-storage">在大規模叢集下儲存與搜尋追蹤<span class="count">4</span></a></li><li><a href="#theme-diagnosis">讀取與診斷追蹤<span class="count">9</span></a></li></ul></nav><section class="topic-theme" id="theme-capture"><header class="topic-theme-head"><h3>擷取執行過程：零設定 SDK、平台 span、新型態</h3><span class="topic-theme-meta">4 entries · latest Nov 4, 2026</span><p>擷取正走向商品化，出現即插即用的 SDK 與平台原生 span，現已涵蓋語音；酬載預設值、截斷與逐 span 計費因整合而異，而多代理的潛在通道則完全不在 span 結構描述的涵蓋範圍內。</p></header><article class="wiki-entry" id="2026-11-04-claude-platform-otel-mlflow"><p class="entry-meta"><time datetime="2026-11-04">Nov 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-04-claude-platform-otel-mlflow">Claude Platform 將原生 OpenTelemetry 追蹤匯出至 Databricks MLflow</a></h4><div class="entry-body"><p>Databricks 宣布，MLflow 現已成為 Claude Platform 原生 OpenTelemetry 匯出所支援的目的地。模型與工具呼叫的追蹤會與既有的 MLflow 資料並列，團隊因此能找出反覆出現的失敗，例如代理重複讀取同一個來源，並測試某項變更是否有幫助。</p>
+<section class="topic-findings"><h2 class="topic-dev-title">Findings <span>17</span></h2><ol class="wiki-latest"><li><time datetime="2026-12-04">Dec 4, 2026</time><span class="latest-main"><a href="/topic/agent-tracing#2026-12-04-span-level-model-beats-llm-readers">在 TRAIL 上，輕量的 span 層級模型定位代理失敗的表現優於以 LLM 讀取追蹤的做法</a></span></li><li><time datetime="2026-12-03">Dec 3, 2026</time><span class="latest-main"><a href="/topic/agent-tracing#2026-12-03-trace-comparison-backbone-swap">將失敗的執行與成功的執行比對，可挽回改用較便宜骨幹模型所損失效能的 40%</a></span></li><li><time datetime="2026-11-20">Nov 20, 2026</time><span class="latest-main"><a href="/topic/agent-tracing#2026-11-20-origin-backtracking-compromise-entry">Origin 將代理軌跡日誌對應到程式碼層級的呼叫，以找出攻擊從何處進入</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/agent-tracing#2026-11-18-langsmith-trace-io-access-controls">LangSmith 讓工程師無需看到追蹤中的敏感輸入與輸出，也能除錯</a></span></li><li><time datetime="2026-11-13">Nov 13, 2026</time><span class="latest-main"><a href="/topic/agent-tracing#2026-11-13-colfa-handoff-guided-attribution">追蹤交接紀錄可在多代理追蹤中定位失敗步驟，並減少最多 97.6% 的 token</a></span></li></ol><details class="topic-more topic-developments" id="developments"><summary>Read all 17 in full, by theme</summary><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-capture">擷取執行過程：零設定 SDK、平台 span、新型態<span class="count">4</span></a></li><li><a href="#theme-storage">在大規模叢集下儲存與搜尋追蹤<span class="count">4</span></a></li><li><a href="#theme-diagnosis">讀取與診斷追蹤<span class="count">9</span></a></li></ul></nav><section class="topic-theme" id="theme-capture"><header class="topic-theme-head"><h3>擷取執行過程：零設定 SDK、平台 span、新型態</h3><span class="topic-theme-meta">4 entries · latest Nov 4, 2026</span><p>擷取正走向商品化，出現即插即用的 SDK 與平台原生 span，現已涵蓋語音；酬載預設值、截斷與逐 span 計費因整合而異，而多代理的潛在通道則完全不在 span 結構描述的涵蓋範圍內。</p></header><article class="wiki-entry" id="2026-11-04-claude-platform-otel-mlflow"><p class="entry-meta"><time datetime="2026-11-04">Nov 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-04-claude-platform-otel-mlflow">Claude Platform 將原生 OpenTelemetry 追蹤匯出至 Databricks MLflow</a></h4><div class="entry-body"><p>Databricks 宣布，MLflow 現已成為 Claude Platform 原生 OpenTelemetry 匯出所支援的目的地。模型與工具呼叫的追蹤會與既有的 MLflow 資料並列，團隊因此能找出反覆出現的失敗，例如代理重複讀取同一個來源，並測試某項變更是否有幫助。</p>
 <p>對開發者而言：OpenTelemetry 匯出代表擷取追蹤不需要自訂 SDK，後端也可以隨時替換。這是廠商發布的公告，請自行檢查各代理的 span 涵蓋範圍。</p></div><ul class="entry-sources"><li><a href="/story/4db92d07b6f4ba7b">Claude Platform now supports native OpenTelemetry observability in Databricks MLflow</a></li></ul></article><article class="wiki-entry" id="2026-08-16-cloudflare-agent-tracing"><p class="entry-meta"><time datetime="2026-08-16">Aug 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-16-cloudflare-agent-tracing">Cloudflare 在 Workers 追蹤中加入代理 span，但存在截斷與酬載預設值不一致的問題</a></h4><div class="entry-body"><p>Cloudflare 的代理追蹤在既有的 Workers 追蹤中新增 <code>invoke_agent</code> → <code>chat</code>/<code>execute_tool</code> → <code>tool_approval</code> span，並以代理名稱、代理 ID 與對話 ID 作為索引鍵。工作階段可逐回合重播。</p>
 <p>真正值得注意的是這些限制：</p>
 <ul><li>酬載（payload）記錄的<strong>預設值在兩個支援的 SDK 之間不同</strong>（一個關閉，另一個開啟）。</li><li>文件警告追蹤並非無損，酬載可能被截斷。</li><li>自 2026 年 10 月 1 日起，<strong>每個 span 都算一次計費事件</strong>。</li></ul>
@@ -520,7 +444,17 @@
 <p>視覺化呈現的是<strong>實際的 OpenSearch 查詢結果，而非模型生成的圖表</strong>。工程師不必在另一個儀表板重新執行查詢，就能驗證代理所聲稱的每一個步驟。</p></div><ul class="entry-sources"><li><a href="/story/ec596dac47b8163f">Agentic observability with Amazon OpenSearch Service MCP Apps</a></li></ul></article><article class="wiki-entry" id="2026-07-14-langsmith-cross-vendor-coding-agent-traces"><p class="entry-meta"><time datetime="2026-07-14">Jul 14, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-14-langsmith-cross-vendor-coding-agent-traces">LangSmith 在同一個主控台追蹤 Claude Code、Codex、Cursor 與 Copilot 的工作階段</a></h4><div class="entry-body"><p>LangSmith 現在將自己定位為來自不同廠商的程式開發代理的統一除錯主控台，涵蓋 <strong>Claude Code、Codex、Cursor 與 Copilot</strong>。它在同一處顯示工具呼叫、子代理交接、錯誤、成本與重試。</p>
 <p>對工程師同時使用多種程式開發代理的團隊來說，追蹤格式比追蹤由哪個代理產生更重要。</p></div><ul class="entry-sources"><li><a href="/story/34b461bf5b9be5ff">How to Debug Coding Agents with LangSmith Traces</a></li></ul></article><article class="wiki-entry" id="2026-06-30-langsmith-fleet-oncall-copilot"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-30-langsmith-fleet-oncall-copilot">LangSmith 新增值班 copilot，可根據即時追蹤研判整批代理的警報</a></h4><div class="entry-body"><p>LangSmith 2026 年 6 月的版本新增了<strong>用於警示分流的 Fleet 值班副駕駛（on-call copilot）</strong>、語音追蹤除錯，以及實驗狀態追蹤。</p>
 <p>追蹤閱讀變成一種輔助式工作流程：副駕駛從警示及其背後的追蹤著手，而不是由工程師逐一捲動 span。如同任何建立在追蹤之上的模型分析器，它可能出錯，或漏掉罕見的失敗，因此應將其分流結果視為線索，而非定論。</p></div><ul class="entry-sources"><li><a href="/story/8d1dc5b79d8b1372">June 2026: LangChain Newsletter — Fleet On-Call Copilot, Deep Agents Rubrics, and More</a></li></ul></article><article class="wiki-entry" id="2026-06-30-halo-local-trace-debugger"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-30-halo-local-trace-debugger">HALO 以模型處理追蹤語料，找出重複出現的 harness 失敗</a></h4><div class="entry-body"><p>HALO 是一款開源的本機工具，可匯入 <strong>Langfuse、Arize/OpenInference 或 JSONL 追蹤</strong>，並使用以 RLM 為基礎的引擎，找出跨多次執行反覆出現的 harness 層級失敗模式。它會產生報告，可交給 Cursor 或 Claude Code 來修補代理，其桌面應用程式也能針對使用者的追蹤回答問題。</p>
-<p>追蹤成為診斷迴圈的輸入，而不只是稽核日誌。由於它讀取的是開放的追蹤格式，分析器可以隨時替換。</p></div><ul class="entry-sources"><li><a href="/story/5d7159ca706a44c0">Show HN: RLM-based local debugger for AI agent traces</a></li></ul></article></details></section></section>
+<p>追蹤成為診斷迴圈的輸入，而不只是稽核日誌。由於它讀取的是開放的追蹤格式，分析器可以隨時替換。</p></div><ul class="entry-sources"><li><a href="/story/5d7159ca706a44c0">Show HN: RLM-based local debugger for AI agent traces</a></li></ul></article></details></section></details></section>
+<aside class="topic-xlinks"><div class="topic-xgroup topic-concepts"><span class="topic-xgroup-label">Understand why</span><ul><li><a href="/foundations/agentic-code-ci-scaling">AI 生成的程式碼為何會壓垮 CI 系統？真正有效的解法是什麼？</a></li><li><a href="/foundations/benchmark-production-reliability-gap">高基準測試分數能預測正式環境的可靠度嗎？</a></li></ul></div><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-observability">You can&#x27;t see why an agent did what it did</a></li><li><a href="/topic/multi-agent">Coordinating multiple agents adds more failure than capability</a></li></ul></div></aside>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p>追蹤目前分為三個層次，且each 層今年都有進展。</p>
+<p><strong>擷取正走向商品化。</strong>OpenTelemetry/OpenInference 風格的 span 結構描述已成為通用格式，零設定 SDK 不需修改程式碼即可為 LLM 呼叫加上檢測，Cloudflare 等部署與服務平台也原生輸出代理 span（<code>invoke_agent</code>、<code>execute_tool</code>、<code>tool_approval</code>）。支援範圍已從文字擴展到語音代理。問題出在預設值：酬載記錄、截斷與計費方式，取決於各個整合，而非各個廠商。</p>
+<p><strong>儲存正成為真正的基礎設施。</strong>追蹤是龐大且巢狀的 JSON 文件，要在大規模叢集下搜尋，需要專用索引（建立在物件儲存上的反向索引），或是將追蹤與評估結果放在同一個儲存系統。自行掌控的替代方案，是在自己的 bucket 中建立無損封存，並透過 MCP 開放給代理搜尋。</p>
+<p><strong>分析是目前變動最大的部分。</strong>模式是輸入追蹤、輸出解釋：由模型讀取追蹤語料、將重複出現的失敗分群並提出 harness 修正建議，或根據即時追蹤研判警報。在 TRAIL 上，小型的逐 span 分類器定位失敗的表現優於以 LLM 讀取追蹤的做法（準確率 0.61 對 0.55），可作為模型讀取執行紀錄前低成本的第一道篩選。檢視器也變得更易讀：以聊天式的工作階段對話串取代 span 樹，並以內嵌視覺化呈現實際查詢結果，讓工程師能查證代理的說法。</p>
+<p><strong>尚未解決的問題是完整性。</strong>酬載被截斷時，追蹤並非無損；以模型分析追蹤的工具可能漏掉罕見的失敗；多代理系統中的代理還可能透過隱藏狀態協調，而這些狀態不會被任何訊息與工具呼叫 span 記錄（參見<a href="/topic/multi-agent">多代理</a>與<a href="/topic/agent-observability">代理可觀測性</a>）。</p></div></section>
+<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>追蹤會帶來檢測負擔與儲存成本，高基數追蹤在大規模叢集下的保存與搜尋成本也很高，因此保留期限、取樣與 PII 清除都是需要實際決定的事項。即使在同一個平台內，做法也不一致：酬載預設值可能因 SDK 而異，所以「預設是否會擷取 PII」要依各個整合來回答，而非依廠商。</p>
+<p>以模型分析追蹤本身就是一項 LLM 成本與可靠性的支出項目；分析器可能出錯，或漏掉罕見的失敗。廠商專屬的追蹤格式可能造成綁定，純 JSONL 雖然可攜，卻會把分析的負擔轉移給使用者。</p>
+<p>最佳做法是及早標準化擷取格式，讓儲存與分析層無論自建或託管，都能保持可替換。</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>追蹤之於代理，就像日誌與指標：它是<a href="/topic/agent-evaluation">評估</a>（對已擷取的軌跡評分）、<a href="/topic/cost-controls">成本控制</a>（逐步驟的 token 歸因）以及事故應變（可重播的執行）的前提。擁有可攜的追蹤格式與分析迴圈，正是營運代理與憑空猜測之間的差別。</p></div></section>
 <section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-08">Dec 8, 2026</time><span class="latest-main"><span class="latest-topic">Coordinating multiple agents adds more failure than capability</span><a href="/topic/multi-agent#2026-12-08-mafl-bench-forensic-localization">Tracing a bad tool call back through agent hops is now a benchmarked task with 21,200 labelled logs</a></span></li><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><span class="latest-topic">You can&#x27;t see why an agent did what it did</span><a href="/topic/agent-observability#2026-11-28-ctxblame-counterfactual-replay">Counterfactual replay names the context chunk that caused a tool call, without asking the model</a></span></li><li><time datetime="2026-11-26">Nov 26, 2026</time><span class="latest-main"><span class="latest-topic">You can&#x27;t see why an agent did what it did</span><a href="/topic/agent-observability#2026-11-26-recordroute-failure-localization">RecordRoute localizes a failed run&#x27;s responsible actor and decisive step before naming the error mode</a></span></li><li><time datetime="2026-11-22">Nov 22, 2026</time><span class="latest-main"><span class="latest-topic">Agent behavior drifts as the model, SDK, and runtime churn under it</span><a href="/topic/model-drift#2026-11-22-tether-exact-replay">A trace that holds all run state makes exact replay a free regression suite for policy and prompt changes</a></span></li><li><time datetime="2026-11-19">Nov 19, 2026</time><span class="latest-main"><span class="latest-topic">Cost controls: budgets, metering, and per-task attribution</span><a href="/topic/cost-controls#2026-11-19-trace-driven-spend-cuts">Databricks says trace analysis kept it on Opus 4.8 and that fixing MCP errors saves about $1.2M a year</a></span></li><li><time datetime="2026-11-19">Nov 19, 2026</time><span class="latest-main"><span class="latest-topic">You can&#x27;t see why an agent did what it did</span><a href="/topic/agent-observability#2026-11-19-agentest-trace-tests">Agentest runs 165 deterministic checks over recorded OpenTelemetry agent traces with no LLM judge</a></span></li><li><time datetime="2026-11-13">Nov 13, 2026</time><span class="latest-main"><span class="latest-topic">Agents give fluent, confident-looking output even when it&#x27;s wrong</span><a href="/topic/agent-reliability#2026-11-13-evidence-present-nobody-acted">In 72% of failed long runs the trajectory already held evidence against the error, and no agent acted on it</a></span></li><li><time datetime="2026-10-14">Oct 14, 2026</time><span class="latest-main"><span class="latest-topic">Agents plan multi-step work badly — they loop, stall, or skip steps</span><a href="/topic/agent-planning#2026-10-14-harness-only-terminal-bench-gain">Harness changes alone lifted LangChain&#x27;s coding agent from 52.8% to 66.5% on Terminal Bench 2.0</a></span></li><li><time datetime="2026-10-12">Oct 12, 2026</time><span class="latest-main"><span class="latest-topic">Coordinating multiple agents adds more failure than capability</span><a href="/topic/multi-agent#2026-10-12-spotify-ads-agent-boundaries">Spotify Ads AI enforces one agent, one package, one owner, with deterministic gates outside the agents</a></span></li><li><time datetime="2026-08-20">Aug 20, 2026</time><span class="latest-main"><span class="latest-topic">Coordinating multiple agents adds more failure than capability</span><a href="/topic/multi-agent#2026-08-20-vla-latent-coordination">Agents can coordinate through hidden states that no transcript or span records</a></span></li></ol></div></section>
 <section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 17 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/ca1cdf63be0b7862">Trace-Aligned Diagnostics for Agentic AI Pipelines</a></li><li class="ev-story"><a href="/story/9fc9bd2c60e28efd">Trace Comparison for Actionable Diagnostics and Improvement of Agentic Systems</a></li><li class="ev-story"><a href="/story/a7be3c1e57e039be">Backtracking Agent Applications Security Incidents</a></li><li class="ev-story"><a href="/story/a373cca9a4fe103c">Protect sensitive data in your traces: new controls in LangSmith</a></li><li class="ev-story"><a href="/story/ae75fdfb8dec6766">CoLFA: Collaboration-Guided Lightweight Failure Attribution for LLM-Based Multi-Agent Systems</a></li><li class="ev-story"><a href="/story/4db92d07b6f4ba7b">Claude Platform now supports native OpenTelemetry observability in Databricks MLflow</a></li><li class="ev-story"><a href="/story/b60131f089d99489">Trajectories now in LangSmith: A readable view of every agent session</a></li><li class="ev-story"><a href="/story/ec596dac47b8163f">Agentic observability with Amazon OpenSearch Service MCP Apps</a></li><li class="ev-story"><a href="/story/dadedf10efb45ade">Show HN: Pond – lossless archive for agent sessions in your own S3</a></li><li class="ev-story"><a href="/story/f49b38f16a2b7158">Langfuse v4: agent evals and traces rebuilt on one immutable ClickHouse table</a></li><li class="ev-story"><a href="/story/f07f7955a1ecbd39">Cloudflare Adds Agent Tracing, with Truncation Limits and Uneven Payload Defaults</a></li><li class="ev-story"><a href="/story/f1059e8e95c865e9">Full Text Search in SmithDB: Designing an Inverted Index for Object Storage</a></li><li class="ev-story"><a href="/story/dcbc4c8f98ebc760">Trace voice agents in LangSmith</a></li><li class="ev-story"><a href="/story/34b461bf5b9be5ff">How to Debug Coding Agents with LangSmith Traces</a></li><li class="ev-story"><a href="/story/b71a53d3b8d39831">Foglamp: Agent Observability</a></li><li class="ev-story"><a href="/story/8d1dc5b79d8b1372">June 2026: LangChain Newsletter — Fleet On-Call Copilot, Deep Agents Rubrics, and More</a></li><li class="ev-story"><a href="/story/5d7159ca706a44c0">Show HN: RLM-based local debugger for AI agent traces</a></li></ul></details></div></section>
 <script>
@@ -540,9 +474,27 @@
 </script></div>
     </section>
 
-    <footer>
-      由 AI SOTA 動態整理而成，每一則都連到原始來源。 ·
-      <a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a>
+    <footer class="site-footer">
+      <p>你的代理技術堆疊有什麼變了：模型、價格、破壞性更新。</p>
+      <nav aria-label="網站連結">
+        <ul>
+          <li><a href="/zh-tw/">今天</a></li>
+          <li><a href="/zh-tw/daily">每日回顧</a></li>
+          <li><a href="/zh-tw/weekly">每週回顧</a></li>
+          <li><a href="/map">代理實戰知識</a></li>
+          <li><a href="/zh-tw/playbook">Playbook</a></li>
+          <li><a href="/foundations">基礎概念</a></li>
+          <li><a href="/models">模型</a></li>
+          <li><a href="/storylines">故事線</a></li>
+          <li><a href="/skills">技能雷達</a></li>
+          <li><a href="/zh-tw/community">社群</a></li>
+          <li><a href="/voices">觀點</a></li>
+          <li><a href="/updates">更新</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a></li>
+          <li><a href="/zh-tw/#homeProblemsHead">你想解決什麼問題？</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -595,7 +547,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

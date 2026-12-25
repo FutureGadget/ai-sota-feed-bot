@@ -34,11 +34,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-zh-tw.js?v=fc1765596a"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-zh-tw.js?v=00006c7de8"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -118,7 +118,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -391,28 +390,36 @@
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="網站單元">
+          <a href="/zh-tw/" data-site-bar-destination="/"><span class="site-bar-nav-label">今天</span></a>
+          <a href="/zh-tw/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">回顧</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">代理實戰知識</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">模型</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="開啟編輯台">編輯台</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">選單</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>AI Storyline</h1>
         <p id="meta" class="muted">3 items · 3 sources · 2 days</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/zh-tw/" data-site-destination="/">即時動態</a>
-        <a href="/zh-tw/daily" data-site-destination="/daily">每日回顧</a>
-        <a href="/zh-tw/weekly" data-site-destination="/weekly">每週回顧</a>
-        <a href="/zh-tw/community" data-site-destination="/community">社群</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">故事線</a>
-        <a href="/zh-tw/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map">代理實戰知識</a>
-        <a href="/foundations" data-site-destination="/foundations">基礎概念</a>
-        <a href="/models" data-site-destination="/models">模型雷達</a>
-        <a href="/skills" data-site-destination="/skills">技能雷達</a>
-        <a href="/voices" data-site-destination="/voices">觀點</a>
-        <a href="/zh-tw/subscribe" data-site-destination="/subscribe">電子報</a>
+
+      <nav class="site-nav-fallback" aria-label="選單">
+        <div class="site-nav-main">
+          <a href="/zh-tw/" data-site-destination="/"><span class="site-nav-text">今天</span><span class="site-nav-desc">排序過的代理技術堆疊變動</span></a>
+          <a href="/zh-tw/daily" data-site-destination="/daily"><span class="site-nav-text">回顧</span><span class="site-nav-desc">今天改變了什麼</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">代理實戰知識</span><span class="site-nav-desc">生產環境代理的必備知識</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">模型</span><span class="site-nav-desc">模型價格與能力</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/zh-tw/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">可直接套用的工程經驗</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">基礎概念</span><span class="site-nav-desc">長期適用的概念解說</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">故事線</span><span class="site-nav-desc">持續發展的故事</span></a>
+          <a href="/zh-tw/weekly" data-site-destination="/weekly"><span class="site-nav-text">每週回顧</span><span class="site-nav-desc">這週你錯過了什麼</span></a>
+          <a href="/zh-tw/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">電子報</span><span class="site-nav-desc">用 email 接收簡報</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="頁面操作">
         <a href="/api/storylines?slug=artificial-analysis">以 JSON 檢視</a>
@@ -425,15 +432,33 @@
     </header>
 
     <section id="recap">
-      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Artificial Analysis</h2></div><button id="followBtn" type="button" class="primary" data-slug="artificial-analysis" data-last-updated="2026-12-21T23:59:32+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on your Live feed.</p><div class="sl-follow-email" data-follow-email="artificial-analysis" hidden></div></div>
+      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Artificial Analysis</h2></div><button id="followBtn" type="button" class="primary" data-slug="artificial-analysis" data-last-updated="2026-12-21T23:59:32+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on the Today page.</p><div class="sl-follow-email" data-follow-email="artificial-analysis" hidden></div></div>
       <!-- range is included in the custom hero -->
 
       <section class="sl-command"><div class="sl-status tone-rising"><div class="sl-status-head"><span class="sl-dot"></span><span class="sl-status-label">Current state</span><span class="sl-state">參考基準測試</span><span class="sl-status-meta">status changed Dec 21</span></div></div><div class="sl-delta-grid"><section class="sl-latest" aria-labelledby="latestChangeLabel"><div class="sl-latest-head"><span class="sl-latest-dot"></span><p id="latestChangeLabel" class="sl-watch-label">Latest change</p></div><p>Artificial Analysis 報告指出，Claude Opus 5.6 以 65 分位居其 Intelligence Index 第一，每項任務成本（Cost per Task）不到 Fable 5.2 的一半。</p></section><aside class="sl-builder-take"><p class="sl-builder-label">Builder action</p><p>請在 Opus 5.6 與目前使用的模型上重新執行自己的任務評估，並以實際工作負載比較每項任務成本，再決定是否採信該指數的價格排名。</p></aside></div></section><details class="sl-background"><summary><span class="sl-background-label">Earlier context</span><span class="sl-background-title">The story so far</span></summary><div class="sl-background-body"><p>Artificial Analysis 將 Intelligence Index 重建為 v5，並把 60% 的權重放在私有或保留（held-out）的評估上。數小時內，就有報告指出 MiniMax M4 在該指數上與 Kimi K3.1 Pro 表現相當，成本卻不到一半。</p></div></details><div class="sl-tabs" role="tablist" aria-label="Storyline views"><button id="arcTab" class="sl-tab is-active" type="button" role="tab" aria-controls="arcView" aria-selected="true" data-view="arc">Evidence trace</button><button id="timelineTab" class="sl-tab" type="button" role="tab" aria-controls="timelineView" aria-selected="false" data-view="timeline">Source timeline</button><span class="sl-tab-note">editor-curated · source-linked</span></div><div id="arcView" role="tabpanel" aria-labelledby="arcTab" data-sl-view="arc"><p class="sl-rail-label">Arc</p><div class="sl-rail"><span class="sl-rail-seg tone-launch-bg"></span><span class="sl-rail-seg tone-now-bg"></span></div><div class="sl-rail-ends"><span>Dec 4</span><span>Dec 21 · now</span></div><div class="sl-spine"><details class="sl-beat tone-launch"><summary><span class="sl-node"></span><div class="sl-kicker">重建 · Dec 4</div><div class="sl-beat-title">Index v5 將權重轉向私有評估</div><div class="sl-show">2 sources · <span class="sl-show-link">show sources <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/e653f47f0d5abace" data-track="storyline-link">Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt</a></h3><div class="art-meta"><span class="badge">latent_space</span><span class="badge">Dec 4</span></div><p class="art-summary">說明 v5：60% 的權重來自私有或保留評估，並介紹 Tokedex token 路由器。</p></article><article class="sl-card"><h3><a href="/story/bfef905a384f4a6c" data-track="storyline-link">MiniMax M4 matches Kimi K3.1 Pro on the Artificial Analysis Intelligence Index at under half the cost</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Dec 4</span></div><p class="art-summary">二手報告指出，MiniMax M4 與 Kimi K3.1 Pro 表現相當，成本不到一半。</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">最新 · Dec 21</div><div class="sl-beat-title">Opus 5.6 以較低的每項任務成本登上指數榜首</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/8ebce5f7b4b9b227" data-track="storyline-link">Quoting Artificial Analysis</a></h3><div class="art-meta"><span class="badge">simon_willison</span><span class="badge">Dec 21</span></div><p class="art-summary">將 Opus 5.6 以 65 分列為第一，其 Cost per Task 不到 Fable 5.2 的一半。</p></article></div></details></div></div><div id="timelineView" role="tabpanel" aria-labelledby="timelineTab" data-sl-view="timeline" hidden><section class="cat"><h2><span class="count">Day 1</span> Friday, Dec 4, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/e653f47f0d5abace" data-track="storyline-link">Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt</a></h3><div class="art-meta"><span class="badge">latent_space</span><span class="badge">Dec 4</span></div><p class="art-summary">說明 v5：60% 的權重來自私有或保留評估，並介紹 Tokedex token 路由器。</p></article><article class="sl-card"><h3><a href="/story/bfef905a384f4a6c" data-track="storyline-link">MiniMax M4 matches Kimi K3.1 Pro on the Artificial Analysis Intelligence Index at under half the cost</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Dec 4</span></div><p class="art-summary">二手報告指出，MiniMax M4 與 Kimi K3.1 Pro 表現相當，成本不到一半。</p></article></div></section><section class="cat"><h2><span class="count">Day 2</span> Monday, Dec 21, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/8ebce5f7b4b9b227" data-track="storyline-link">Quoting Artificial Analysis</a></h3><div class="art-meta"><span class="badge">simon_willison</span><span class="badge">Dec 21</span></div><p class="art-summary">將 Opus 5.6 以 65 分列為第一，其 Cost per Task 不到 Fable 5.2 的一半。</p></article></div></section></div><div class="sl-watch"><p class="sl-watch-label">What to watch — open questions</p><ul><li>獨立評估機構能否重現 Opus 5.6 的 65 分，以及它與 Fable 5.2 之間的 Cost per Task 差距？</li><li>待第一方來源公布定價後，MiniMax M4 相對於 Kimi K3.1 Pro 的成本優勢是否依然成立？</li><li>隨著 v5 逐漸成熟，私有或保留評估的排名是否會與公開基準測試的排名出現分歧？</li></ul></div><details class="sl-agents"><summary class="sl-watch-label">How this thread was built</summary><div class="sl-agent-row"><span><b class="a-editor">editor</b> wrote the arc · 2 beats</span><span><b class="a-watch">watcher</b> 1 status change</span></div></details><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>Catch the next turn in the daily brief.</strong><br><span class="muted">The daily brief and weekly recap flag threads that moved, including this one.</span></p><a href="/zh-tw/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="storyline_end" data-subscribe-inline>Get the email digest →</a></aside><p class="sl-note">Storylines are threaded mechanically from the feed: stories that share a distinctive anchor across multiple days and sources. Each item links to its original source. The evidence trace, current state, and open questions are written by the editor routine and refreshed whenever a new beat lands.</p>
     </section>
 
-    <footer>
-      由 AI SOTA 動態整理而成，每一則都連到原始來源。 ·
-      <a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a>
+    <footer class="site-footer">
+      <p>你的代理技術堆疊有什麼變了：模型、價格、破壞性更新。</p>
+      <nav aria-label="網站連結">
+        <ul>
+          <li><a href="/zh-tw/">今天</a></li>
+          <li><a href="/zh-tw/daily">每日回顧</a></li>
+          <li><a href="/zh-tw/weekly">每週回顧</a></li>
+          <li><a href="/map">代理實戰知識</a></li>
+          <li><a href="/zh-tw/playbook">Playbook</a></li>
+          <li><a href="/foundations">基礎概念</a></li>
+          <li><a href="/models">模型</a></li>
+          <li><a href="/storylines">故事線</a></li>
+          <li><a href="/skills">技能雷達</a></li>
+          <li><a href="/zh-tw/community">社群</a></li>
+          <li><a href="/voices">觀點</a></li>
+          <li><a href="/updates">更新</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a></li>
+          <li><a href="/zh-tw/#homeProblemsHead">你想解決什麼問題？</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -497,8 +522,8 @@
         btn.textContent = on ? '\u2713 Following' : '+ Follow this story';
         var hint = document.getElementById('followHint');
         if (hint) hint.textContent = on
-          ? 'Following in this browser. New updates will appear on your Live feed.'
-          : 'Follow in this browser to see new updates on your Live feed.';
+          ? 'Following in this browser. New updates will appear on the Today page.'
+          : 'Follow in this browser to see new updates on the Today page.';
       }
       paint();
       btn.addEventListener('click', function () {
@@ -535,7 +560,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

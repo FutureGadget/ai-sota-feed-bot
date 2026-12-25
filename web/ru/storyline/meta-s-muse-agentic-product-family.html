@@ -34,11 +34,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-ru.js?v=bdb29a7a45"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-ru.js?v=396806d89a"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -118,7 +118,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -391,28 +390,36 @@
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/ru/" aria-label="Главная LLM Digest"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="Разделы сайта">
+          <a href="/ru/" data-site-bar-destination="/"><span class="site-bar-nav-label">Сегодня</span></a>
+          <a href="/ru/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">Обзоры</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">Агенты: ноу-хау</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">Модели</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ru/subscribe" aria-label="Подписаться на email-рассылку" data-subscribe-channel="email" data-subscribe-placement="header">Подписаться</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть раздел «Редакция»">Редакция</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Меню</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>AI Storyline</h1>
         <p id="meta" class="muted">3 items · 3 sources · 3 days</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/ru/" data-site-destination="/">Живая лента</a>
-        <a href="/ru/daily" data-site-destination="/daily">Обзор дня</a>
-        <a href="/ru/weekly" data-site-destination="/weekly">Обзор недели</a>
-        <a href="/ru/community" data-site-destination="/community">Сообщество</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">Сюжеты</a>
-        <a href="/ru/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map">Агенты: ноу-хау</a>
-        <a href="/foundations" data-site-destination="/foundations">Основы</a>
-        <a href="/models" data-site-destination="/models">Радар моделей</a>
-        <a href="/skills" data-site-destination="/skills">Радар навыков</a>
-        <a href="/voices" data-site-destination="/voices">Голоса</a>
-        <a href="/ru/subscribe" data-site-destination="/subscribe">Email-рассылка</a>
+
+      <nav class="site-nav-fallback" aria-label="Меню">
+        <div class="site-nav-main">
+          <a href="/ru/" data-site-destination="/"><span class="site-nav-text">Сегодня</span><span class="site-nav-desc">Ранжированные изменения в вашем агентном стеке</span></a>
+          <a href="/ru/daily" data-site-destination="/daily"><span class="site-nav-text">Обзоры</span><span class="site-nav-desc">Что изменилось сегодня</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Агенты: ноу-хау</span><span class="site-nav-desc">Главное о production-агентах</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">Модели</span><span class="site-nav-desc">Цены и возможности моделей</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/ru/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">Практические инженерные уроки</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Основы</span><span class="site-nav-desc">Объяснения ключевых концепций</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">Сюжеты</span><span class="site-nav-desc">Как развиваются сюжеты</span></a>
+          <a href="/ru/weekly" data-site-destination="/weekly"><span class="site-nav-text">Обзор недели</span><span class="site-nav-desc">Что вы пропустили за неделю</span></a>
+          <a href="/ru/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">Email-рассылка</span><span class="site-nav-desc">Сводка на почту</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="Действия со страницей">
         <a href="/api/storylines?slug=meta-s-muse-agentic-product-family">Открыть в формате JSON</a>
@@ -425,15 +432,33 @@
     </header>
 
     <section id="recap">
-      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Meta&#x27;s Muse agentic product family</h2></div><button id="followBtn" type="button" class="primary" data-slug="meta-s-muse-agentic-product-family" data-last-updated="2026-08-14T05:05:00+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on your Live feed.</p><div class="sl-follow-email" data-follow-email="meta-s-muse-agentic-product-family" hidden></div></div>
+      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Meta&#x27;s Muse agentic product family</h2></div><button id="followBtn" type="button" class="primary" data-slug="meta-s-muse-agentic-product-family" data-last-updated="2026-08-14T05:05:00+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on the Today page.</p><div class="sl-follow-email" data-follow-email="meta-s-muse-agentic-product-family" hidden></div></div>
       <!-- range is included in the custom hero -->
 
       <section class="sl-command"><div class="sl-status tone-launch"><div class="sl-status-head"><span class="sl-dot"></span><span class="sl-status-label">Current state</span><span class="sl-state">Уже доступно · открытые веса</span><span class="sl-status-meta">status changed Aug 14</span></div></div><div class="sl-delta-grid"><section class="sl-latest" aria-labelledby="latestChangeLabel"><div class="sl-latest-head"><span class="sl-latest-dot"></span><p id="latestChangeLabel" class="sl-watch-label">Latest change</p></div><p>14 августа Meta открыла исходный код Muse Glimmer — агентной модели на 30B параметров под лицензией Apache 2.0. Она рассчитана на запуск автономных агентов и многошагового выполнения задач на потребительской GPU.</p></section><aside class="sl-builder-take"><p class="sl-builder-label">Builder action</p><p>Прежде чем считать Glimmer полноценной заменой хостируемому агенту для программирования, стоит скачать веса и прогнать собственные оценки вызова инструментов и SWE. Независимых бенчмарков в сравнении с Claude Code или Codex в этом обсуждении пока не появилось.</p></aside></div></section><details class="sl-background"><summary><span class="sl-background-label">Earlier context</span><span class="sl-background-title">The story so far</span></summary><div class="sl-background-body"><p>9 августа Meta вышла на рынок агентов для программирования с Muse Code, прямо противопоставив его Claude Code и Codex. Днём позже на Hugging Face появилась агентная модель Meta на 30B параметров размером около 17 ГБ. Это первый признак того, что Muse — семейство продуктов с локальным уровнем, а не один хостируемый агент.</p></div></details><div class="sl-tabs" role="tablist" aria-label="Storyline views"><button id="arcTab" class="sl-tab is-active" type="button" role="tab" aria-controls="arcView" aria-selected="true" data-view="arc">Evidence trace</button><button id="timelineTab" class="sl-tab" type="button" role="tab" aria-controls="timelineView" aria-selected="false" data-view="timeline">Source timeline</button><span class="sl-tab-note">editor-curated · source-linked</span></div><div id="arcView" role="tabpanel" aria-labelledby="arcTab" data-sl-view="arc"><p class="sl-rail-label">State over time</p><div class="sl-track"><span class="sl-track-seg tone-launch-bg" style="flex:0 0 30.000%"></span><span class="sl-track-seg tone-now-bg" style="flex:0 0 70.000%"></span></div><div class="sl-track-ends"><span class="tone-launch-fg">● hosted agent only · Aug 9</span><span class="tone-now-fg">open weights added · Aug 10 → now ●</span></div><ul class="sl-track-legend"><li><span class="sl-track-key tone-launch-bg"></span><span>hosted agent only · Aug 9</span></li><li><span class="sl-track-key tone-now-bg"></span><span>open weights added · Aug 10 → now</span></li></ul><div class="sl-spine"><details class="sl-beat tone-launch"><summary><span class="sl-node"></span><div class="sl-kicker">ЗАПУСК · Aug 9</div><div class="sl-beat-title">Muse Code ставит Meta в гонку агентов для программирования с Claude Code и Codex</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/31ab186f51e5e6dc" data-track="storyline-link">Meta Launches Muse Code, Its First AI Coding Agent to Take on Claude and Codex - Memeburn</a></h3><div class="art-meta"><span class="badge">search_agent_engineering_news</span><span class="badge">Aug 9</span></div><p class="art-summary">Задаёт конкурентные рамки: Meta нацелена на Claude Code и Codex, а не на универсальный чат.</p></article></div></details><details class="sl-beat tone-turn"><summary><span class="sl-node"></span><div class="sl-kicker">ПОВОРОТ · Aug 10</div><div class="sl-beat-title">Агентная модель Meta на 30B параметров размером ~17 ГБ появилась на Hugging Face</div><div class="sl-beat-sum">Важен именно размер: модель достаточно мала для одной потребительской GPU, поэтому Muse — это семейство с уровнем для самостоятельного хостинга, а не продукт только для облака.</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card sl-card-turn"><h3><a href="/story/a61dbc8a3d17f5c2" data-track="storyline-link">Meta releases a 30B agent model that fits in ~17GB</a></h3><div class="art-meta"><span class="badge">hackernews_ai</span><span class="badge">Aug 10</span></div><p class="art-summary">Первая конкретная цифра по размеру и первое свидетельство того, что у Muse есть уровень, который можно развернуть самостоятельно.</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">СЕЙЧАС · Aug 14</div><div class="sl-beat-title">Muse Glimmer вышла под Apache 2.0 для локального выполнения агентов</div><div class="sl-beat-sum">Meta AI Research называет уровень с открытыми весами и выпускает его под разрешительной лицензией для автономных агентов на потребительских GPU. <span class="sl-ok">✓ corroborated across 2 sources</span></div><div class="sl-show">1 source · watcher updated status · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/683e96e306332d1e" data-track="storyline-link">Meta Open-Sources Muse Glimmer: A 30B Local Agentic Model Optimised for On-Device Execution</a></h3><div class="art-meta"><span class="badge">infoq_ai_ml</span><span class="badge">Aug 14</span></div><p class="art-summary">Называет модель и подтверждает лицензию Apache 2.0 — деталь, благодаря которой модель можно оценивать для использования в продакшене.</p></article></div></details></div></div><div id="timelineView" role="tabpanel" aria-labelledby="timelineTab" data-sl-view="timeline" hidden><section class="cat"><h2><span class="count">Day 1</span> Sunday, Aug 9, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/31ab186f51e5e6dc" data-track="storyline-link">Meta Launches Muse Code, Its First AI Coding Agent to Take on Claude and Codex - Memeburn</a></h3><div class="art-meta"><span class="badge">search_agent_engineering_news</span><span class="badge">Aug 9</span></div><p class="art-summary">Задаёт конкурентные рамки: Meta нацелена на Claude Code и Codex, а не на универсальный чат.</p></article></div></section><section class="cat"><h2><span class="count">Day 2</span> Monday, Aug 10, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/a61dbc8a3d17f5c2" data-track="storyline-link">Meta releases a 30B agent model that fits in ~17GB</a></h3><div class="art-meta"><span class="badge">hackernews_ai</span><span class="badge">Aug 10</span></div><p class="art-summary">Первая конкретная цифра по размеру и первое свидетельство того, что у Muse есть уровень, который можно развернуть самостоятельно.</p></article></div></section><section class="cat"><h2><span class="count">Day 3</span> Friday, Aug 14, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/683e96e306332d1e" data-track="storyline-link">Meta Open-Sources Muse Glimmer: A 30B Local Agentic Model Optimised for On-Device Execution</a></h3><div class="art-meta"><span class="badge">infoq_ai_ml</span><span class="badge">Aug 14</span></div><p class="art-summary">Называет модель и подтверждает лицензию Apache 2.0 — деталь, благодаря которой модель можно оценивать для использования в продакшене.</p></article></div></section></div><div class="sl-watch"><p class="sl-watch-label">What to watch — open questions</p><ul><li>Совпадает ли листинг на Hugging Face размером ~17 ГБ с чекпойнтом Muse Glimmer или это отдельная квантованная сборка?</li><li>Как Glimmer показывает себя в бенчмарках агентного вызова инструментов и SWE по сравнению с Claude Code и Codex?</li><li>Какое контекстное окно и какую схему вызова инструментов Glimmer предоставляет существующим агентным обвязкам?</li><li>Работает ли Muse Code на весах Glimmer или на отдельной модели, доступной только в облаке?</li><li>Какие у Muse Code цены и условия хранения кода при коммерческом использовании?</li></ul></div><details class="sl-agents"><summary class="sl-watch-label">How this thread was built</summary><div class="sl-agent-row"><span><b class="a-scout">scout</b> surfaced this thread</span><span><b class="a-editor">editor</b> wrote the arc · 3 beats</span><span><b class="a-check">corroboration</b> 1 source checks</span><span><b class="a-watch">watcher</b> 1 status change</span></div></details><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>Catch the next turn in the daily brief.</strong><br><span class="muted">The daily brief and weekly recap flag threads that moved, including this one.</span></p><a href="/ru/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="storyline_end" data-subscribe-inline>Get the email digest →</a></aside><p class="sl-note">Storylines are threaded mechanically from the feed: stories that share a distinctive anchor across multiple days and sources. Each item links to its original source. The evidence trace, current state, and open questions are written by the editor routine and refreshed whenever a new beat lands.</p>
     </section>
 
-    <footer>
-      Собрано из ленты AI SOTA. Каждый материал ведёт на первоисточник. ·
-      <a href="/ru/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email-рассылка</a>
+    <footer class="site-footer">
+      <p>Что изменилось в вашем агентном стеке: модели, цены, ломающие релизы.</p>
+      <nav aria-label="Ссылки сайта">
+        <ul>
+          <li><a href="/ru/">Сегодня</a></li>
+          <li><a href="/ru/daily">Обзор дня</a></li>
+          <li><a href="/ru/weekly">Обзор недели</a></li>
+          <li><a href="/map">Агенты: ноу-хау</a></li>
+          <li><a href="/ru/playbook">Playbook</a></li>
+          <li><a href="/foundations">Основы</a></li>
+          <li><a href="/models">Модели</a></li>
+          <li><a href="/storylines">Сюжеты</a></li>
+          <li><a href="/skills">Радар навыков</a></li>
+          <li><a href="/ru/community">Сообщество</a></li>
+          <li><a href="/voices">Голоса</a></li>
+          <li><a href="/updates">Обновления</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/ru/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email-рассылка</a></li>
+          <li><a href="/ru/#homeProblemsHead">Что вы хотите исправить?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -497,8 +522,8 @@
         btn.textContent = on ? '\u2713 Following' : '+ Follow this story';
         var hint = document.getElementById('followHint');
         if (hint) hint.textContent = on
-          ? 'Following in this browser. New updates will appear on your Live feed.'
-          : 'Follow in this browser to see new updates on your Live feed.';
+          ? 'Following in this browser. New updates will appear on the Today page.'
+          : 'Follow in this browser to see new updates on the Today page.';
       }
       paint();
       btn.addEventListener('click', function () {
@@ -535,7 +560,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

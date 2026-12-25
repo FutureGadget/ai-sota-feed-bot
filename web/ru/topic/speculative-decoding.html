@@ -33,11 +33,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-ru.js?v=bdb29a7a45"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-ru.js?v=396806d89a"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -117,7 +117,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -201,14 +200,13 @@
     .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
 
     /* ---- /map : obstacle → solution adjacency map ---- */
-    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
-      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
-      color:var(--muted); line-height:1.9; }
-    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
-      text-transform: none; margin-right:.7rem; }
-    .map-legend a { text-decoration:none; }
+    .map-legend { margin:1.6rem 0 0; padding:1rem 0 0; border-top:1px solid var(--border); }
+    .map-legend h3 { margin:0; font-size:1rem; font-weight:650; }
+    .map-legend ul { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+      gap:0 1.75rem; margin:.4rem 0 0; padding:0; list-style:none; }
+    .map-legend li { margin:0; }
+    .map-legend a { display:block; padding:.4rem 0; font-weight:600; text-decoration:none; }
     .map-legend a:hover { text-decoration:underline; }
-    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
 
     .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
     .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
@@ -278,7 +276,7 @@
       color:var(--accent); padding:.3rem 0; }
     .topic-evidence details[open] > summary { margin-bottom:.7rem; }
 
-    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    /* Findings (topic) + Recently filed (map): a dated ledger. */
     .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
     .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
       font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
@@ -289,8 +287,22 @@
     .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
       font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
 
-    /* Developments: entries grouped by theme. */
-    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    /* The guide: numbered steps, each with Do / Saves / Risk. */
+    .topic-guide { margin:.4rem 0 0; max-width:46rem; scroll-margin-top:5rem; }
+    .guide-week { margin:0 0 1.3rem; padding:.95rem 1.2rem 1rem; border:1px solid var(--border); border-radius:12px; background:var(--brief-wash); }
+    .guide-week h3 { margin:0 0 .45rem; font-size:1.05rem; font-weight:650; }
+    .guide-week .guide-body ul { padding:0; list-style:none; }
+    .guide-step { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .guide-step h3 { margin:0 0 .5rem; font-size:1.2rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .guide-n { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.3rem; }
+    .guide-body p, .guide-body ul { margin:0 0 .65rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .guide-body ul { padding-left:1.2rem; }
+    .guide-body > :last-child { margin-bottom:0; }
+
+    /* Findings: the newest by title, then every entry grouped by theme. */
+    .topic-findings { margin:2.6rem 0 0; }
+    .topic-findings > .wiki-latest a { font-weight:450; }
+    .topic-developments { scroll-margin-top:5rem; }
     .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
       font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
     .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
@@ -349,81 +361,6 @@
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
 
-    /* ---- /map : knowledge universe (orbit view) ----
-       The viewport is deliberately deep-space dark in BOTH themes — it is an
-       instrument screen framed by the page, not a themed surface. All ku-*
-       colors are therefore hardcoded to the dark palette. */
-    .ku { margin:2rem 0 .4rem; }
-    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
-    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; color:var(--label); }
-    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
-    .ku-legend { margin-left:auto; font-family:var(--font-mono);
-      font-size:.75rem; color:var(--muted); }
-    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
-      background:#070b16; border:1px solid var(--border); border-radius:3px; }
-    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
-      cursor:grab; touch-action:pan-y; }
-    .ku-canvas:active { cursor:grabbing; }
-    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
-    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
-    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
-      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
-      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
-    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
-      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
-    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
-      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
-    .ku-hud button:hover { border-color:#8fd3ff; }
-    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
-    .ku-step:hover { color:#8fd3ff; }
-    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
-      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
-    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
-      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; }
-    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
-    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
-    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
-      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
-      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
-      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
-      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
-    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
-      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
-    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
-      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
-    .ku-panel h3 { margin:0; font-family:var(--font-display);
-      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
-    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; color:#9aa6b6; }
-    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
-      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
-    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
-    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
-    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
-    .ku-row:last-child { border-bottom:0; }
-    .ku-row-solution { padding-left:1.15rem; }
-    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
-    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
-    .ku-dot-read { background:#3a465c; }
-    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
-      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
-    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
-    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
-    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
-      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
-    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
-      border:1px solid; border-radius:2px; }
-    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
-    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
-    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
-      font-size:.75rem; color:#7f8ca3; }
-    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
-      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
-
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
       .map-row { grid-template-columns:1fr; }
@@ -433,12 +370,6 @@
       .topic-section { grid-template-columns:1fr; gap:.5rem; }
       .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
       .map-recent { padding:1rem .9rem; }
-      .ku-stage { height:clamp(380px,58vh,520px); }
-      .ku-legend { margin-left:0; }
-      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
-      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
-      /* the bottom-sheet panel covers the stepper — one control at a time */
-      .ku-has-panel .ku-hud { display:none; }
     }
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
   </style>
@@ -448,28 +379,32 @@
     <header class="site-chrome" data-site-section="/map">
       <div class="site-bar">
         <a class="site-brand" href="/ru/" aria-label="Главная LLM Digest"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="Разделы сайта">
+          <a href="/ru/" data-site-bar-destination="/"><span class="site-bar-nav-label">Сегодня</span></a>
+          <a href="/ru/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">Обзоры</span></a>
+          <a href="/map" data-site-bar-destination="/map" aria-current="page"><span class="site-bar-nav-label">Агенты: ноу-хау</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">Модели</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ru/subscribe" aria-label="Подписаться на email-рассылку" data-subscribe-channel="email" data-subscribe-placement="header">Подписаться</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть раздел «Редакция»">Редакция</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Меню</button>
         </div>
       </div>
-      <div class="site-page-heading">
-        <h1>Agent Know-How</h1>
-        <p id="meta" class="muted"></p>
-      </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/ru/" data-site-destination="/">Живая лента</a>
-        <a href="/ru/daily" data-site-destination="/daily">Обзор дня</a>
-        <a href="/ru/weekly" data-site-destination="/weekly">Обзор недели</a>
-        <a href="/ru/community" data-site-destination="/community">Сообщество</a>
-        <a href="/storylines" data-site-destination="/storylines">Сюжеты</a>
-        <a href="/ru/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map" aria-current="page">Агенты: ноу-хау</a>
-        <a href="/foundations" data-site-destination="/foundations">Основы</a>
-        <a href="/models" data-site-destination="/models">Радар моделей</a>
-        <a href="/skills" data-site-destination="/skills">Радар навыков</a>
-        <a href="/voices" data-site-destination="/voices">Голоса</a>
-        <a href="/ru/subscribe" data-site-destination="/subscribe">Email-рассылка</a>
+
+      <nav class="site-nav-fallback" aria-label="Меню">
+        <div class="site-nav-main">
+          <a href="/ru/" data-site-destination="/"><span class="site-nav-text">Сегодня</span><span class="site-nav-desc">Ранжированные изменения в вашем агентном стеке</span></a>
+          <a href="/ru/daily" data-site-destination="/daily"><span class="site-nav-text">Обзоры</span><span class="site-nav-desc">Что изменилось сегодня</span></a>
+          <a href="/map" data-site-destination="/map" aria-current="page"><span class="site-nav-text">Агенты: ноу-хау</span><span class="site-nav-desc">Главное о production-агентах</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">Модели</span><span class="site-nav-desc">Цены и возможности моделей</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/ru/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">Практические инженерные уроки</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Основы</span><span class="site-nav-desc">Объяснения ключевых концепций</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">Сюжеты</span><span class="site-nav-desc">Как развиваются сюжеты</span></a>
+          <a href="/ru/weekly" data-site-destination="/weekly"><span class="site-nav-text">Обзор недели</span><span class="site-nav-desc">Что вы пропустили за неделю</span></a>
+          <a href="/ru/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">Email-рассылка</span><span class="site-nav-desc">Сводка на почту</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="Действия со страницей">
         <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ru/topic/speculative-decoding" data-share-title="Спекулятивное декодирование: дёшево набросать, проверить параллельно" data-copied-label="Ссылка скопирована">Поделиться страницей</button>
@@ -481,25 +416,12 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">Спекулятивное декодирование: дёшево набросать, проверить параллельно</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-latency">Latency</a><span class="sep">·</span>active<span class="sep">·</span>21 entries<span class="sep">·</span>21 sources<span class="sep">·</span>updated 2026-12-22</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker"><a href="/map">Agent Know-How</a></p><h1 class="wiki-headline">Спекулятивное декодирование: дёшево набросать, проверить параллельно</h1><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-latency">Latency</a><span class="sep">·</span>active<span class="sep">·</span>21 entries<span class="sep">·</span>21 sources<span class="sep">·</span>updated 2026-12-22</p></section>
       <!-- range is included in the custom hero -->
 
       <div class="topic"><div class="topic-lead"><p>Небольшая <em>черновая</em> модель (или лёгкая голова) дёшево генерирует несколько токенов-кандидатов, а полная модель проверяет их за один параллельный прямой проход. Принятые токены достаются &quot;бесплатно&quot;, поэтому задержка снижается, а распределение выходных данных не меняется. Метод бьёт по строго последовательному декодированию по одному токену за шаг, которое занимает основную часть реального времени работы агента.</p></div>
 <section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>2</span></h2><article class="topic-technique" id="pb-vllm-gpu-suffix-decoding"><h3><a href="#pb-vllm-gpu-suffix-decoding">Включите суффиксное декодирование на GPU в vLLM 0.34 для повторяющихся выводов агента</a></h3><p class="technique-problem">Спекулятивное декодирование с черновой моделью добавляет вторую модель, которую нужно обслуживать, а прежний суффиксный декодер при высокой нагрузке отставал от обычного декодирования.</p><p class="technique-apply"><span>Apply</span><span>Обновитесь до vLLM v0.34.0 и включите суффиксное декодирование на Model Runner V2 с адаптивной верификацией: оно работает на GPU с асинхронным планированием и снимает зависимость от Arctic Inference. Перед запуском в продакшен проведите бенчмарк при вашей реальной конкурентности.</span></p><p class="technique-result"><span>Expected</span><span>vLLM измерила пропускную способность в офлайн-режиме: в 1,05–1,22 раза выше при числе одновременных запросов до 64 и в 1,19–1,33 раза при 128–256, при этом метод остаётся впереди варианта без спекуляции при высокой нагрузке.</span></p><p class="entry-meta">Source measured · low effort · <a href="https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2" target="_blank" rel="noopener" data-track="topic-technique-source">vllm.ai →</a> · <a href="/playbook/2026-12-01">Playbook, Dec 1, 2026</a></p></article><article class="topic-technique" id="pb-spec-decode-vllm-latency"><h3><a href="#pb-spec-decode-vllm-latency" lang="en">Turn on speculative decoding in vLLM to cut agent token latency</a></h3><p class="technique-problem" lang="en">Agents that stream long tool-call chains pay full autoregressive decode latency on every response, even when most predicted tokens are easy to guess.</p><p class="technique-apply"><span>Apply</span><span lang="en">If you self-host inference through vLLM, enable one of its speculative decoding drafters (MTP, EAGLE-3, DFlash, or DSpark) instead of plain autoregressive decoding; vLLM&#x27;s guide covers configuration and tuning for each on AMD GPUs.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Draft-and-verify decoding produces the same output distribution while generating several tokens per forward pass, cutting time-to-completion for long agent responses.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="https://vllm.ai/blog/2026-08-23-speculative-decoding-amd-gpus" target="_blank" rel="noopener" data-track="topic-technique-source">vllm.ai →</a> · <a href="/playbook/2026-08-25">Playbook, Aug 25, 2026</a></p></article></section>
-<aside class="topic-xlinks"><div class="topic-xgroup topic-concepts"><span class="topic-xgroup-label">Understand why</span><ul><li><a href="/foundations/speculative-decoding">Как спекулятивное декодирование ускоряет инференс LLM?</a></li></ul></div><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></li></ul></div></aside>
-<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-22">Dec 22, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-22-lfm3-dflash2-edge-drafters">Liquid AI выпустила драфт-модели для спекулятивного декодирования LFM3 на устройстве, настроенные под 4-битные сборки</a></span></li><li><time datetime="2026-12-15">Dec 15, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-15-coda-lossless-kv-offload">Coda сочетает самоспекулятивное декодирование с выгрузкой KV-кэша в память хоста и загружает полный кэш один раз за проход верификации</a></span></li><li><time datetime="2026-12-14">Dec 14, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-14-draft-length-flips-with-concurrency">На Qwen3.8-27B длина черновика 7 даёт максимальную скорость для одного потока, но при высокой конкурентности проигрывает длине 2</a></span></li><li><time datetime="2026-12-11">Dec 11, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-11-zaya-single-forward-self-speculation">Один набор весов составляет черновик диффузией и проверяет его авторегрессивно за один прямой проход</a></span></li><li><time datetime="2026-12-08">Dec 8, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-08-loopmax-looped-self-draft">Циклические трансформеры могут генерировать черновик с помощью собственных неглубоких циклов: заявленное ускорение декодирования достигает 9,9 раза</a></span></li></ol></div></section>
-<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p>Спекулятивное декодирование стало частью поставки открытых моделей. Релизы с триллионом параметров, например Kimi K3.1 Pro, выходят с опубликованными драфтерами DSpark и DFlash2, а vLLM включает спекуляцию в поддержку новой модели в день выхода.</p>
-<p><strong>Метод черновой генерации выбирают под конкретную нагрузку.</strong> Нативные MTP-головы, EAGLE-3, параллельные драфтеры (DFlash, DSpark) и суффиксное декодирование без черновой модели работают в vLLM на NVIDIA и AMD. Типичное ускорение составляет 1,6–2,9x; заявленные вендорами до 15x — это потолок, а не расчётная цифра.</p>
-<p><strong>Настраивать нужно acceptance rate, а выход агента предсказать легко.</strong> Новые методы повышают принятие без увеличения драфтера: токены, навязанные грамматикой, служат бесплатным вторым черновиком для JSON и вызовов инструментов; масштабирование температуры драфтера даёт до ~10%; суффиксное декодирование на GPU использует повторяющийся код и выводы инструментов и остаётся впереди обычного декодирования при 256 одновременных запросах. Лучшая настройка зависит от бюджета черновика: резкость, подобранная для дерева из 256 узлов, на сэмплируемой цепочке стоит на 3–7% больше вызовов целевой модели, поэтому драфтер нужно тестировать на том бюджете, который вы используете в сервинге.</p>
-<p><strong>Средняя пропускная способность скрывает регрессии на хвосте.</strong> В батче черновики одного запроса удлиняют шаг для всех; настройка SGLang по умолчанию замедлила около четверти запросов, подняв пропускную способность на 13%. Ограничения задержки на каждый запрос сохраняют выигрыш и снижают регрессии менее чем до 1%.</p>
-<p><strong>У вариантов с потерями есть цена в безопасности.</strong> Ослабленное принятие повышает успешность джейлбрейков и инъекций быстрее, чем снижает полезность, поэтому безопасным вариантом по умолчанию остаётся проверка без потерь.</p>
-<p><strong>Нерешённая проблема — длинный контекст агента.</strong> Доля принятия драфтера падает с расстоянием до нужного ему текста, а память KV драфтера конкурирует с целевой моделью. Текущие исследовательские ответы — драфтеры, которые делят с целевой моделью кэш и разреженное внимание, и асимметричные схемы, где драфтер и верификатор видят разный контекст; пока что фреймворки не включают их по умолчанию.</p></div></section>
-<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>Метод по построению не даёт потерь: полная модель по-прежнему проверяет каждый токен, поэтому качество не меняется. Выигрыш целиком зависит от <strong>acceptance rate</strong>. Если черновик и целевая модель часто расходятся (входные данные вне распределения, плохо подобранная черновая модель), вы платите и за черновик, <em>и</em> за проверку, и в итоге можете получить замедление.</p>
-<p>Это требует дополнительной памяти и усложняет сервинг: нужно держать вторую модель или черновую голову и синхронизировать её с целевой. Ускорение реально на задачах с длинным выводом, где упор в декодирование, но невелико на коротких ответах и промптах, ограниченных префиллом.</p>
-<p>Относиться к нему стоит как к настройке слоя сервинга, подбираемой под реальную нагрузку. Характеризация нагрузки (<a href="/topic/agent-latency">задержка агента</a>) и спекуляция дополняют друг друга, а не заменяют.</p></div></section>
-<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>Это один из немногих рычагов снижения задержки, который не требует жертвовать качеством: выход совпадает с тем, что выдала бы одна целевая модель, поэтому после настройки пары с черновой моделью его можно смело включать повсеместно.</p>
-<p>В агентном трафике одно и то же последовательное декодирование оплачивается на каждом шаге цикла, поэтому экономия на вызове накапливается за весь запуск. Прежде чем переходить на меньшую модель с потерями, стоит проверить метод на собственных трассах и добавить acceptance rate на дашборды сервинга рядом с TTFT и пропускной способностью.</p></div></section>
-<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>21</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-serving-default">Спекуляция как настройка сервинга по умолчанию в продакшене<span class="count">4</span></a></li><li><a href="#theme-draft-methods">Выбор и настройка метода черновой генерации под модель и ускоритель<span class="count">14</span></a></li><li><a href="#theme-agent-context">Спекуляция для длинных контекстов агентов<span class="count">3</span></a></li></ul></nav><section class="topic-theme" id="theme-serving-default"><header class="topic-theme-head"><h3>Спекуляция как настройка сервинга по умолчанию в продакшене</h3><span class="topic-theme-meta">4 entries · latest Dec 3, 2026</span><p>Спекуляция теперь поставляется вместе с моделью: открытые драфтеры выходят вместе с релизами на триллион параметров и в day-0-поддержке vLLM, поэтому self-hosted-пользователям редко приходится обучать свои.</p></header><article class="wiki-entry" id="2026-12-03-cadence-speculation-externality"><p class="entry-meta"><time datetime="2026-12-03">Dec 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-03-cadence-speculation-externality">Обычное спекулятивное декодирование замедляет четверть запросов в батче; Cadence ограничивает задержку каждого запроса</a></h4><div class="entry-body"><p>В батче все запросы ждут один и тот же шаг декодирования, поэтому черновые токены одного запроса удлиняют шаг для всех. Окупаются только запросы, чьи черновики приняты. На одном шаге со 112 запросами спекуляция SGLang по умолчанию повысила пропускную способность на 13% по сравнению с обычным декодированием, но при этом <strong>26% запросов выполнились медленнее</strong>.</p>
+<section class="topic-findings"><h2 class="topic-dev-title">Findings <span>21</span></h2><ol class="wiki-latest"><li><time datetime="2026-12-22">Dec 22, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-22-lfm3-dflash2-edge-drafters">Liquid AI выпустила драфт-модели для спекулятивного декодирования LFM3 на устройстве, настроенные под 4-битные сборки</a></span></li><li><time datetime="2026-12-15">Dec 15, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-15-coda-lossless-kv-offload">Coda сочетает самоспекулятивное декодирование с выгрузкой KV-кэша в память хоста и загружает полный кэш один раз за проход верификации</a></span></li><li><time datetime="2026-12-14">Dec 14, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-14-draft-length-flips-with-concurrency">На Qwen3.8-27B длина черновика 7 даёт максимальную скорость для одного потока, но при высокой конкурентности проигрывает длине 2</a></span></li><li><time datetime="2026-12-11">Dec 11, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-11-zaya-single-forward-self-speculation">Один набор весов составляет черновик диффузией и проверяет его авторегрессивно за один прямой проход</a></span></li><li><time datetime="2026-12-08">Dec 8, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-08-loopmax-looped-self-draft">Циклические трансформеры могут генерировать черновик с помощью собственных неглубоких циклов: заявленное ускорение декодирования достигает 9,9 раза</a></span></li></ol><details class="topic-more topic-developments" id="developments"><summary>Read all 21 in full, by theme</summary><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-serving-default">Спекуляция как настройка сервинга по умолчанию в продакшене<span class="count">4</span></a></li><li><a href="#theme-draft-methods">Выбор и настройка метода черновой генерации под модель и ускоритель<span class="count">14</span></a></li><li><a href="#theme-agent-context">Спекуляция для длинных контекстов агентов<span class="count">3</span></a></li></ul></nav><section class="topic-theme" id="theme-serving-default"><header class="topic-theme-head"><h3>Спекуляция как настройка сервинга по умолчанию в продакшене</h3><span class="topic-theme-meta">4 entries · latest Dec 3, 2026</span><p>Спекуляция теперь поставляется вместе с моделью: открытые драфтеры выходят вместе с релизами на триллион параметров и в day-0-поддержке vLLM, поэтому self-hosted-пользователям редко приходится обучать свои.</p></header><article class="wiki-entry" id="2026-12-03-cadence-speculation-externality"><p class="entry-meta"><time datetime="2026-12-03">Dec 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-03-cadence-speculation-externality">Обычное спекулятивное декодирование замедляет четверть запросов в батче; Cadence ограничивает задержку каждого запроса</a></h4><div class="entry-body"><p>В батче все запросы ждут один и тот же шаг декодирования, поэтому черновые токены одного запроса удлиняют шаг для всех. Окупаются только запросы, чьи черновики приняты. На одном шаге со 112 запросами спекуляция SGLang по умолчанию повысила пропускную способность на 13% по сравнению с обычным декодированием, но при этом <strong>26% запросов выполнились медленнее</strong>.</p>
 <p>Cadence — контроллер, работающий на каждом шаге: он ограничивает задержку каждого запроса относительно авторегрессионного декодирования. Если есть запас, он всегда проверяет по одному черновому токену на запрос, а остальное место отдаёт черновикам, которые, как ожидается, окупятся лучше всего. На Qwen3-32B при 33,8 запроса/с он повышает пропускную способность в 1,30x относительно обычного декодирования и в 1,26x относительно настроек SGLang по умолчанию, а долю запросов с ухудшением снижает с 31,4% до 0,53%.</p>
 <p>Для разработчиков: средняя пропускная способность скрывает регрессии в хвосте. Прежде чем включать спекуляцию под нагрузкой, проверьте задержку по каждому запросу.</p></div><ul class="entry-sources"><li><a href="/story/2deaaaed6bfc48e9">Cadence: Regulating the Speculation Externality in LLM Serving</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></p></article><article class="wiki-entry" id="2026-12-01-kimi-k31-muse-spark-drafters"><p class="entry-meta"><time datetime="2026-12-01">Dec 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-01-kimi-k31-muse-spark-drafters">Для Kimi K3.1 Pro и Muse Spark Open на vLLM вышли открытые драфтеры DSpark и DFlash2</a></h4><div class="entry-body"><p>Inferact и Red Hat AI выпустили драфт-модели DSpark и DFlash2 для двух открытых моделей на триллион параметров — Kimi K3.1 Pro и Muse Spark Open — и опубликовали результаты оценки. В vLLM изменили работу с KV-кешем, чтобы драфтер мог использовать собственную архитектуру внимания, а не копировать архитектуру целевой модели.</p>
 <p>Для разработчиков: чтобы развернуть у себя открытую модель фронтирного размера, больше не нужно обучать собственный драфтер. Спекуляция без потерь становится частью релизного пакета, поэтому перед оценкой ресурсов для развёртывания по чистой скорости декодирования стоит проверить, есть ли опубликованный драфтер.</p></div><ul class="entry-sources"><li><a href="/story/7614136c26e5a116">Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open</a></li></ul></article><article class="wiki-entry" id="2026-07-26-vllm-inkling-day0-mtp"><p class="entry-meta"><time datetime="2026-07-26">Jul 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-26-vllm-inkling-day0-mtp">vLLM v0.26.0 поставляет спекулятивное декодирование MTP как часть поддержки новой модели в день выхода</a></h4><div class="entry-body"><p>vLLM v0.26.0 добавляет семейство моделей Inkling с полным набором поддержки уже в первом релизе: базовое моделирование, кусочные CUDA-графы, LoRA, квантизация NVFP4 и <strong>спекулятивное декодирование MTP=1</strong>.</p>
@@ -532,7 +454,19 @@
 <p>Система реализована внутри vLLM. По данным статьи, прирост пропускной способности относительно vLLM составляет <strong>1,30–2,79x</strong> на PCIe H100 NVL и <strong>2,16–3,44x</strong> на GH200, а относительно лучшей системы выгрузки без потерь — 23–48%.</p>
 <p>Здесь именно спекуляция делает выгрузку приемлемой по цене — ещё одна причина включать её для длинных контекстов.</p></div><ul class="entry-sources"><li><a href="/story/a3e899a035c1bc5d">Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></p></article><article class="wiki-entry" id="2026-12-03-far-not-long-drafters"><p class="entry-meta"><time datetime="2026-12-03">Dec 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-03-far-not-long-drafters">Принятие драфтера на длинных входах резко падает с расстоянием до нужного текста, а не с длиной входа</a></h4><div class="entry-body"><p>У широко используемых драфтеров падает доля принятых токенов на длинных входах, хотя целевая модель с ними справляется хорошо. Авторы статьи считают, что причина прежде всего в расстоянии. Драфтер сохраняет долю принятия, пока нужный ему фрагмент текста лежит в пределах его эффективного радиуса — наибольшего расстояния, которое встречалось при обучении. Когда этот фрагмент остаётся дальше, значительная часть принятия теряется. Общая длина входа тоже снижает принятие, но слабее. Этот закон близости авторы наблюдают в EAGLE-3.</p>
 <p>Для разработчиков: в агентных контекстах на инструкции или вывод инструментов часто ссылаются из далёкой части окна. Прежде чем рассчитывать на ускорение, измеренное на коротких промптах, проверьте драфтер на реальных длинах контекста и расстояниях до ссылок.</p></div><ul class="entry-sources"><li><a href="/story/5af3f1d86d073758">Far, Not Just Long: What Limits Long-Context Speculative Decoding</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></p></article><article class="wiki-entry" id="2026-08-28-asymspec-asymmetric-context"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-asymspec-asymmetric-context">AsymSpec позволяет драфтеру читать полный контекст, пока верификатор декодирует сжатое представление</a></h4><div class="entry-body"><p>AsymSpec отказывается от допущения, что драфтер и верификатор видят один и тот же контекст. Лёгкий драфтер читает полный несжатый вход агента, а большой верификатор работает со сжатым представлением. Контрастное δ-слияние логитов и шлюз принятия, учитывающий расхождения, сохраняют стабильность проверки.</p>
-<p>В статье сообщают примерно о <strong>90% точности полноконтекстного декодирования при 1,3–1,7x пропускной способности и 0,2–0,3x вычислений</strong> по сравнению с ним. Это нацелено на типичный компромисс агентов: сжатие растущего контекста ради экономии обычно стоит и точности выполнения задач. Это результат исследования, а не функция фреймворка для сервинга.</p></div><ul class="entry-sources"><li><a href="/story/aad81dd5a952ad5d">AsymSpec: Context-Asymmetric Speculative Decoding for Agentic LLMs</a></li></ul></article></section></section>
+<p>В статье сообщают примерно о <strong>90% точности полноконтекстного декодирования при 1,3–1,7x пропускной способности и 0,2–0,3x вычислений</strong> по сравнению с ним. Это нацелено на типичный компромисс агентов: сжатие растущего контекста ради экономии обычно стоит и точности выполнения задач. Это результат исследования, а не функция фреймворка для сервинга.</p></div><ul class="entry-sources"><li><a href="/story/aad81dd5a952ad5d">AsymSpec: Context-Asymmetric Speculative Decoding for Agentic LLMs</a></li></ul></article></section></details></section>
+<aside class="topic-xlinks"><div class="topic-xgroup topic-concepts"><span class="topic-xgroup-label">Understand why</span><ul><li><a href="/foundations/speculative-decoding">Как спекулятивное декодирование ускоряет инференс LLM?</a></li></ul></div><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></li></ul></div></aside>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p>Спекулятивное декодирование стало частью поставки открытых моделей. Релизы с триллионом параметров, например Kimi K3.1 Pro, выходят с опубликованными драфтерами DSpark и DFlash2, а vLLM включает спекуляцию в поддержку новой модели в день выхода.</p>
+<p><strong>Метод черновой генерации выбирают под конкретную нагрузку.</strong> Нативные MTP-головы, EAGLE-3, параллельные драфтеры (DFlash, DSpark) и суффиксное декодирование без черновой модели работают в vLLM на NVIDIA и AMD. Типичное ускорение составляет 1,6–2,9x; заявленные вендорами до 15x — это потолок, а не расчётная цифра.</p>
+<p><strong>Настраивать нужно acceptance rate, а выход агента предсказать легко.</strong> Новые методы повышают принятие без увеличения драфтера: токены, навязанные грамматикой, служат бесплатным вторым черновиком для JSON и вызовов инструментов; масштабирование температуры драфтера даёт до ~10%; суффиксное декодирование на GPU использует повторяющийся код и выводы инструментов и остаётся впереди обычного декодирования при 256 одновременных запросах. Лучшая настройка зависит от бюджета черновика: резкость, подобранная для дерева из 256 узлов, на сэмплируемой цепочке стоит на 3–7% больше вызовов целевой модели, поэтому драфтер нужно тестировать на том бюджете, который вы используете в сервинге.</p>
+<p><strong>Средняя пропускная способность скрывает регрессии на хвосте.</strong> В батче черновики одного запроса удлиняют шаг для всех; настройка SGLang по умолчанию замедлила около четверти запросов, подняв пропускную способность на 13%. Ограничения задержки на каждый запрос сохраняют выигрыш и снижают регрессии менее чем до 1%.</p>
+<p><strong>У вариантов с потерями есть цена в безопасности.</strong> Ослабленное принятие повышает успешность джейлбрейков и инъекций быстрее, чем снижает полезность, поэтому безопасным вариантом по умолчанию остаётся проверка без потерь.</p>
+<p><strong>Нерешённая проблема — длинный контекст агента.</strong> Доля принятия драфтера падает с расстоянием до нужного ему текста, а память KV драфтера конкурирует с целевой моделью. Текущие исследовательские ответы — драфтеры, которые делят с целевой моделью кэш и разреженное внимание, и асимметричные схемы, где драфтер и верификатор видят разный контекст; пока что фреймворки не включают их по умолчанию.</p></div></section>
+<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>Метод по построению не даёт потерь: полная модель по-прежнему проверяет каждый токен, поэтому качество не меняется. Выигрыш целиком зависит от <strong>acceptance rate</strong>. Если черновик и целевая модель часто расходятся (входные данные вне распределения, плохо подобранная черновая модель), вы платите и за черновик, <em>и</em> за проверку, и в итоге можете получить замедление.</p>
+<p>Это требует дополнительной памяти и усложняет сервинг: нужно держать вторую модель или черновую голову и синхронизировать её с целевой. Ускорение реально на задачах с длинным выводом, где упор в декодирование, но невелико на коротких ответах и промптах, ограниченных префиллом.</p>
+<p>Относиться к нему стоит как к настройке слоя сервинга, подбираемой под реальную нагрузку. Характеризация нагрузки (<a href="/topic/agent-latency">задержка агента</a>) и спекуляция дополняют друг друга, а не заменяют.</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>Это один из немногих рычагов снижения задержки, который не требует жертвовать качеством: выход совпадает с тем, что выдала бы одна целевая модель, поэтому после настройки пары с черновой моделью его можно смело включать повсеместно.</p>
+<p>В агентном трафике одно и то же последовательное декодирование оплачивается на каждом шаге цикла, поэтому экономия на вызове накапливается за весь запуск. Прежде чем переходить на меньшую модель с потерями, стоит проверить метод на собственных трассах и добавить acceptance rate на дашборды сервинга рядом с TTFT и пропускной способностью.</p></div></section>
 <section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-14">Dec 14, 2026</time><span class="latest-main"><span class="latest-topic">Agent loops multiply per-call latency into slow, expensive runs</span><a href="/topic/agent-latency#2026-12-14-vllm-ascend-deepseek-v41-flash">vLLM Ascend serves DeepSeek-V4.1-Flash at 6,605 tok/s per NPU on 64 Atlas 950 NPUs, with synthetic inputs</a></span></li><li><time datetime="2026-11-21">Nov 21, 2026</time><span class="latest-main"><span class="latest-topic">Agent loops multiply per-call latency into slow, expensive runs</span><a href="/topic/agent-latency#2026-11-21-rigtune-measured-serving-config">Measured serving-config search beat expert vLLM settings by 1.5-2.3x, with a different winner per model</a></span></li><li><time datetime="2026-08-28">Aug 28, 2026</time><span class="latest-main"><span class="latest-topic">Context compaction: summarize, compress, and curate the working set</span><a href="/topic/context-compaction#2026-08-28-asymspec-asymmetric-speculative-decoding">AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context</a></span></li></ol></div></section>
 <section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 21 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/67626c11204e8ab4">Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters</a></li><li class="ev-story"><a href="/story/a3e899a035c1bc5d">Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading</a></li><li class="ev-story"><a href="/story/8efff3d26c6271d6">Optimizing Qwen3.8-27B Inference on a Single RTX Pro 6000</a></li><li class="ev-story"><a href="/story/5c78dedf260d6ba3">ZAYA1.5-8B-Diffusion on vLLM: Drafting and Verifying in One Forward Pass</a></li><li class="ev-story"><a href="/story/1b5da3b0ee3bb085">LoopMax: Aggressive Speculative Decoding for Looped Transformers</a></li><li class="ev-story"><a href="/story/c2aa55286cb0c67b">HeadStart: Verifier-Guided Parallel Drafting for Speculative Decoding</a></li><li class="ev-story"><a href="/story/d526432ebc1d9971">The Budget Decides the Drafter: Cross-Entropy Rates for Speculative Decoding</a></li><li class="ev-story"><a href="/story/5af3f1d86d073758">Far, Not Just Long: What Limits Long-Context Speculative Decoding</a></li><li class="ev-story"><a href="/story/2deaaaed6bfc48e9">Cadence: Regulating the Speculation Externality in LLM Serving</a></li><li class="ev-story"><a href="/story/8f8e5493b6b64a5c">Suffix Decoding on the GPU: Draft-Model-Free Speculation in vLLM&#x27;s Model Runner V2</a></li><li class="ev-story"><a href="/story/7614136c26e5a116">Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open</a></li><li class="ev-story"><a href="/story/bb4c90dec13b8ea7">DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target&#x27;s Sparsity</a></li><li class="ev-story"><a href="/story/420b2dee4fa3c677">Draft Calibration for Speculative Decoding: Accelerating LLM Serving by Matching Draft and Target Distributions</a></li><li class="ev-story"><a href="/story/b6559df505fa2a9e">Grammar-as-a-Draft: More Tokens per Speculative Decoding Step on Grammar-Constrained Structured Outputs</a></li><li class="ev-story"><a href="/story/c47efdba3284bb9f">Secure Speculative Decoding for Large Language Models</a></li><li class="ev-story"><a href="/story/b4fa4d7778a6247d">Exploring Speculative Decoding in vLLM on AMD GPUs</a></li><li class="ev-story"><a href="/story/aad81dd5a952ad5d">AsymSpec: Context-Asymmetric Speculative Decoding for Agentic LLMs</a></li><li class="ev-story"><a href="/story/b811cc97eff4aae9">vllm v0.26.0</a></li><li class="ev-story"><a href="/story/f0c08e4beff850db">EAGLE-3 Speculative Decoding on AMD Instinct GPUs: Training and Serving with vLLM and AMD Quark</a></li><li class="ev-story"><a href="/story/62173e9d865bdec2">Achieve state-of-the-art inference latencies with speculative decoding</a></li><li class="ev-story"><a href="/story/99bd515fd5fd8083">Boost Inference Performance up to 15x on NVIDIA Blackwell Using DFlash Speculative Decoding - NVIDIA Developer</a></li></ul></details></div></section>
 <script>
@@ -552,9 +486,27 @@
 </script></div>
     </section>
 
-    <footer>
-      Собрано из ленты AI SOTA. Каждый материал ведёт на первоисточник. ·
-      <a href="/ru/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email-рассылка</a>
+    <footer class="site-footer">
+      <p>Что изменилось в вашем агентном стеке: модели, цены, ломающие релизы.</p>
+      <nav aria-label="Ссылки сайта">
+        <ul>
+          <li><a href="/ru/">Сегодня</a></li>
+          <li><a href="/ru/daily">Обзор дня</a></li>
+          <li><a href="/ru/weekly">Обзор недели</a></li>
+          <li><a href="/map">Агенты: ноу-хау</a></li>
+          <li><a href="/ru/playbook">Playbook</a></li>
+          <li><a href="/foundations">Основы</a></li>
+          <li><a href="/models">Модели</a></li>
+          <li><a href="/storylines">Сюжеты</a></li>
+          <li><a href="/skills">Радар навыков</a></li>
+          <li><a href="/ru/community">Сообщество</a></li>
+          <li><a href="/voices">Голоса</a></li>
+          <li><a href="/updates">Обновления</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/ru/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email-рассылка</a></li>
+          <li><a href="/ru/#homeProblemsHead">Что вы хотите исправить?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -607,7 +559,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

@@ -34,11 +34,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-zh-tw.js?v=fc1765596a"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-zh-tw.js?v=00006c7de8"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -118,7 +118,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -391,28 +390,36 @@
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="網站單元">
+          <a href="/zh-tw/" data-site-bar-destination="/"><span class="site-bar-nav-label">今天</span></a>
+          <a href="/zh-tw/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">回顧</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">代理實戰知識</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">模型</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="開啟編輯台">編輯台</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">選單</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>AI Storyline</h1>
         <p id="meta" class="muted">11 items · 2 sources · 8 days</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/zh-tw/" data-site-destination="/">即時動態</a>
-        <a href="/zh-tw/daily" data-site-destination="/daily">每日回顧</a>
-        <a href="/zh-tw/weekly" data-site-destination="/weekly">每週回顧</a>
-        <a href="/zh-tw/community" data-site-destination="/community">社群</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">故事線</a>
-        <a href="/zh-tw/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map">代理實戰知識</a>
-        <a href="/foundations" data-site-destination="/foundations">基礎概念</a>
-        <a href="/models" data-site-destination="/models">模型雷達</a>
-        <a href="/skills" data-site-destination="/skills">技能雷達</a>
-        <a href="/voices" data-site-destination="/voices">觀點</a>
-        <a href="/zh-tw/subscribe" data-site-destination="/subscribe">電子報</a>
+
+      <nav class="site-nav-fallback" aria-label="選單">
+        <div class="site-nav-main">
+          <a href="/zh-tw/" data-site-destination="/"><span class="site-nav-text">今天</span><span class="site-nav-desc">排序過的代理技術堆疊變動</span></a>
+          <a href="/zh-tw/daily" data-site-destination="/daily"><span class="site-nav-text">回顧</span><span class="site-nav-desc">今天改變了什麼</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">代理實戰知識</span><span class="site-nav-desc">生產環境代理的必備知識</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">模型</span><span class="site-nav-desc">模型價格與能力</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/zh-tw/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">可直接套用的工程經驗</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">基礎概念</span><span class="site-nav-desc">長期適用的概念解說</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">故事線</span><span class="site-nav-desc">持續發展的故事</span></a>
+          <a href="/zh-tw/weekly" data-site-destination="/weekly"><span class="site-nav-text">每週回顧</span><span class="site-nav-desc">這週你錯過了什麼</span></a>
+          <a href="/zh-tw/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">電子報</span><span class="site-nav-desc">用 email 接收簡報</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="頁面操作">
         <a href="/api/storylines?slug=deepseek-v4-1-flash">以 JSON 檢視</a>
@@ -425,15 +432,33 @@
     </header>
 
     <section id="recap">
-      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">DeepSeek V4.1-flash</h2></div><button id="followBtn" type="button" class="primary" data-slug="deepseek-v4-1-flash" data-last-updated="2026-09-27T05:47:25+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on your Live feed.</p><div class="sl-follow-email" data-follow-email="deepseek-v4-1-flash" hidden></div></div>
+      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">DeepSeek V4.1-flash</h2></div><button id="followBtn" type="button" class="primary" data-slug="deepseek-v4-1-flash" data-last-updated="2026-09-27T05:47:25+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on the Today page.</p><div class="sl-follow-email" data-follow-email="deepseek-v4-1-flash" hidden></div></div>
       <!-- range is included in the custom hero -->
 
       <section class="sl-command"><div class="sl-status tone-turn"><div class="sl-status-head"><span class="sl-dot"></span><span class="sl-status-label">Current state</span><span class="sl-state">已上線 · V4-Pro 流量被悄悄改道，現在第三方主機也提供</span><span class="sl-status-meta">status changed Sep 14</span></div></div><div class="sl-delta-grid"><section class="sl-latest" aria-labelledby="latestChangeLabel"><div class="sl-latest-head"><span class="sl-latest-dot"></span><p id="latestChangeLabel" class="sl-watch-label">Latest change</p></div><p>shattered.io 在 9 月 27 日發表的文章宣稱，V4.1-Flash 以低 70% 的成本勝過 Anthropic 的 Opus 5。這是該系列自發表以來的第五篇基準測試比較，對象從 DeepSeek 自家先前的模型轉為西方旗艦模型，但仍未經獨立驗證。</p></section><aside class="sl-builder-take"><p class="sl-builder-label">Builder action</p><p>建議針對 V4-Pro 端點重新執行評估套件：目前取得的是 V4.1-Flash 的輸出，價格仍在下降，而專為 V4-Pro 調校的提示詞或行為可能已悄悄偏移。若透過 ZenMux 或其他第三方主機路由，在信任跨供應商評估結果之前，應先確認其提供的是相同的權重。</p></aside></div></section><details class="sl-background"><summary><span class="sl-background-label">Earlier context</span><span class="sl-background-title">The story so far</span></summary><div class="sl-background-body"><p>DeepSeek 的 V4.1-Flash 以更小、更快的模型問世，9 月 12 日的一篇分析稱其編碼器-解碼器設計是 v5 等級的一步。9 月 13 日，DeepSeek 將效率宣稱量化為 HBM 減少 75%、SSD 減少 87.5%。</p></div></details><div class="sl-tabs" role="tablist" aria-label="Storyline views"><button id="arcTab" class="sl-tab is-active" type="button" role="tab" aria-controls="arcView" aria-selected="true" data-view="arc">Evidence trace</button><button id="timelineTab" class="sl-tab" type="button" role="tab" aria-controls="timelineView" aria-selected="false" data-view="timeline">Source timeline</button><span class="sl-tab-note">editor-curated · source-linked</span></div><div id="arcView" role="tabpanel" aria-labelledby="arcTab" data-sl-view="arc"><p class="sl-rail-label">State over time</p><div class="sl-track"><span class="sl-track-seg tone-launch-bg" style="flex:0 0 34.884%"></span><span class="sl-track-seg tone-turn-bg" style="flex:0 0 25.581%"></span><span class="sl-track-seg tone-rising-bg" style="flex:0 0 10.465%"></span><span class="sl-track-seg tone-now-bg" style="flex:0 0 29.070%"></span></div><div class="sl-track-ends"><span class="tone-launch-fg">● launch · Sep 12</span><span class="tone-now-fg">third-party hosting + ongoing benchmarks · Sep 22 → now ●</span></div><ul class="sl-track-legend"><li><span class="sl-track-key tone-launch-bg"></span><span>launch · Sep 12</span></li><li><span class="sl-track-key tone-turn-bg"></span><span>traffic rerouted + price cuts · Sep 14 → now</span></li><li><span class="sl-track-key tone-rising-bg"></span><span>architecture detail confirmed · Sep 20</span></li><li><span class="sl-track-key tone-now-bg"></span><span>third-party hosting + ongoing benchmarks · Sep 22 → now</span></li></ul><div class="sl-spine"><details class="sl-beat tone-launch"><summary><span class="sl-node"></span><div class="sl-kicker">發表 · Sep 12</div><div class="sl-beat-title">AINews 深度解析：V4.1-Flash 的因果編碼器-解碼器架構「本該是 DeepSeek v5」</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/d1d28ac13afc9a24" data-track="storyline-link">[AINews] DeepSeek v4.1-Flash: 763B-P8B-D16B novel causal Encoder–Decoder architecture with vision marks the Return of the Whale</a></h3><div class="art-meta"><span class="badge">latent_space</span><span class="badge">Sep 12</span></div><p class="art-summary">AINews 的技術深度分析認為，這套架構具備 v5 等級的水準。</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">量化 · Sep 13</div><div class="sl-beat-title">DeepSeek 公布記憶體縮減數字：HBM 減少 75%，SSD 減少 87.5%</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/4cc7a7bea4b884e3" data-track="storyline-link">DeepSeek Cut Its KV-Cache HBM Need 75% and SSD Need 87.5%. Micron and Sandisk Investors Should Pay Attention</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 13</span></div><p class="art-summary">給出記憶體縮減的確切數字：HBM 減少 75%，SSD 減少 87.5%。</p></article></div></details><details class="sl-beat tone-turn"><summary><span class="sl-node"></span><div class="sl-kicker">轉折 · Sep 14</div><div class="sl-beat-title">DeepSeek 悄悄以 V4.1-Flash 取代 V4-Pro 流量，並按 Flash 價格計費</div><div class="sl-beat-sum">發表四天後，對 V4-Pro 端點的呼叫改由 V4.1-Flash 處理，並按較便宜的 Flash 費率計費。</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card sl-card-turn"><h3><a href="/story/7f7e6754ebc2c737" data-track="storyline-link">DeepSeek Routes All V4-Pro API Traffic to V4.1-Flash at Flash Rates</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 14</span></div><p class="art-summary">DeepSeek 開始以 V4.1-Flash 處理所有 V4-Pro 的 API 流量，並採用 Flash 較低的價格。</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">後續 · Sep 14</div><div class="sl-beat-title">552B 參數規格曝光，社群無審查微調版本下載量攀升</div><div class="sl-show">2 sources · <span class="sl-show-link">show sources <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/1bc5bf8717fc17be" data-track="storyline-link">DeepSeek-V4.1-Flash Packs 552B Parameters With Efficient MoE Inference</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 14</span></div><p class="art-summary">公布 552B 參數 MoE 的規格，作為效率說法的依據。</p></article><article class="sl-card"><h3><a href="/story/e3fd47e3082f9e2b" data-track="storyline-link">DeepSeek V4.1 Flash Uncensored: 2,254 Downloads [2026]</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 14</span></div><p class="art-summary">社群推出的無審查微調版本下載次數突破 2,254 次。</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">降價 · Sep 14</div><div class="sl-beat-title">快取輸入價格再度下調至每百萬 token 0.003 美元</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/95e33866f411d3ef" data-track="storyline-link">DeepSeek V4.1 Flash Prices Cached Input To $0.003 Per Million Tokens</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 14</span></div><p class="art-summary">快取輸入價格再度下調，降至每百萬 token 0.003 美元。</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">基準測試 · Sep 17</div><div class="sl-beat-title">基準測試分析指出，程式碼能力領先 Qwen3-Coder 與 Devstral 達 11 分</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/94c7e66f5dacc673" data-track="storyline-link">DeepSeek V4 Pro vs Qwen3-Coder vs Devstral: 11pt Gap [2026]</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 17</span></div><p class="art-summary">獨立基準測試顯示，在程式開發任務上，V4-Pro 領先 Qwen3-Coder 與 Devstral 11 分。</p></article></div></details><details class="sl-beat tone-rising"><summary><span class="sl-node"></span><div class="sl-kicker">架構 · Sep 20</div><div class="sl-beat-title">第二家媒體證實，透過極致的 KV 快取壓縮可支援 1M token 上下文</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/01a617c33f0013bb" data-track="storyline-link">DeepSeek-V4.1-Flash Ships Causal Encoder–Decoder MoE With 1M Context and Extreme KV Compression</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 20</span></div><p class="art-summary">另一家媒體重述因果式編碼器－解碼器設計，並補充細節：1M token 上下文，以及極致的 KV 快取壓縮。</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">第三方託管 · Sep 22</div><div class="sl-beat-title">ZenMux 新增 V4.1-Flash，主打高吞吐量推理</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/88c84b7dce9138f2" data-track="storyline-link">ZenMux Launches DeepSeek V4.1 Flash for High-Throughput Reasoning</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 22</span></div><p class="art-summary">ZenMux 推出 DeepSeek V4.1-Flash，主打高吞吐量推理，成為首家採用該模型的第三方託管業者。</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">現況 · Sep 25–27</div><div class="sl-beat-title">基準測試系列轉向西方旗艦模型：以低 70% 的成本對比 Opus 5</div><div class="sl-show">2 sources · <span class="sl-show-link">show sources <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/8a60defe95a4d885" data-track="storyline-link">DeepSeek V4.1 Flash vs V4 Pro vs V4-Flash: 4.4x Gap [2026]</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 25</span></div><p class="art-summary">系列中的第四篇基準測試文章指出，V4.1-Flash、V4-Pro 與 V4-Flash 之間的差距為 4.4 倍，但 DeepSeek 自家的效率數字仍未經獨立驗證。</p></article><article class="sl-card"><h3><a href="/story/4ce1e97ce10c119a" data-track="storyline-link">DeepSeek V4.1-Flash Pricing: 70% Cheaper, Beats Opus 5</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 27</span></div><p class="art-summary">第五篇基準測試文章宣稱，該模型以低 70% 的成本勝過 Anthropic 的 Opus 5，但仍未經獨立驗證。</p></article></div></details></div></div><div id="timelineView" role="tabpanel" aria-labelledby="timelineTab" data-sl-view="timeline" hidden><section class="cat"><h2><span class="count">Day 1</span> Saturday, Sep 12, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/d1d28ac13afc9a24" data-track="storyline-link">[AINews] DeepSeek v4.1-Flash: 763B-P8B-D16B novel causal Encoder–Decoder architecture with vision marks the Return of the Whale</a></h3><div class="art-meta"><span class="badge">latent_space</span><span class="badge">Sep 12</span></div><p class="art-summary">AINews 的技術深度分析認為，這套架構具備 v5 等級的水準。</p></article></div></section><section class="cat"><h2><span class="count">Day 2</span> Sunday, Sep 13, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/4cc7a7bea4b884e3" data-track="storyline-link">DeepSeek Cut Its KV-Cache HBM Need 75% and SSD Need 87.5%. Micron and Sandisk Investors Should Pay Attention</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 13</span></div><p class="art-summary">給出記憶體縮減的確切數字：HBM 減少 75%，SSD 減少 87.5%。</p></article></div></section><section class="cat"><h2><span class="count">Day 3</span> Monday, Sep 14, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/7f7e6754ebc2c737" data-track="storyline-link">DeepSeek Routes All V4-Pro API Traffic to V4.1-Flash at Flash Rates</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 14</span></div><p class="art-summary">DeepSeek 開始以 V4.1-Flash 處理所有 V4-Pro 的 API 流量，並採用 Flash 較低的價格。</p></article><article class="sl-card"><h3><a href="/story/1bc5bf8717fc17be" data-track="storyline-link">DeepSeek-V4.1-Flash Packs 552B Parameters With Efficient MoE Inference</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 14</span></div><p class="art-summary">公布 552B 參數 MoE 的規格，作為效率說法的依據。</p></article><article class="sl-card"><h3><a href="/story/e3fd47e3082f9e2b" data-track="storyline-link">DeepSeek V4.1 Flash Uncensored: 2,254 Downloads [2026]</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 14</span></div><p class="art-summary">社群推出的無審查微調版本下載次數突破 2,254 次。</p></article><article class="sl-card"><h3><a href="/story/95e33866f411d3ef" data-track="storyline-link">DeepSeek V4.1 Flash Prices Cached Input To $0.003 Per Million Tokens</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 14</span></div><p class="art-summary">快取輸入價格再度下調，降至每百萬 token 0.003 美元。</p></article></div></section><section class="cat"><h2><span class="count">Day 4</span> Thursday, Sep 17, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/94c7e66f5dacc673" data-track="storyline-link">DeepSeek V4 Pro vs Qwen3-Coder vs Devstral: 11pt Gap [2026]</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 17</span></div><p class="art-summary">獨立基準測試顯示，在程式開發任務上，V4-Pro 領先 Qwen3-Coder 與 Devstral 11 分。</p></article></div></section><section class="cat"><h2><span class="count">Day 5</span> Sunday, Sep 20, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/01a617c33f0013bb" data-track="storyline-link">DeepSeek-V4.1-Flash Ships Causal Encoder–Decoder MoE With 1M Context and Extreme KV Compression</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 20</span></div><p class="art-summary">另一家媒體重述因果式編碼器－解碼器設計，並補充細節：1M token 上下文，以及極致的 KV 快取壓縮。</p></article></div></section><section class="cat"><h2><span class="count">Day 6</span> Tuesday, Sep 22, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/88c84b7dce9138f2" data-track="storyline-link">ZenMux Launches DeepSeek V4.1 Flash for High-Throughput Reasoning</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 22</span></div><p class="art-summary">ZenMux 推出 DeepSeek V4.1-Flash，主打高吞吐量推理，成為首家採用該模型的第三方託管業者。</p></article></div></section><section class="cat"><h2><span class="count">Day 7</span> Friday, Sep 25, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/8a60defe95a4d885" data-track="storyline-link">DeepSeek V4.1 Flash vs V4 Pro vs V4-Flash: 4.4x Gap [2026]</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 25</span></div><p class="art-summary">系列中的第四篇基準測試文章指出，V4.1-Flash、V4-Pro 與 V4-Flash 之間的差距為 4.4 倍，但 DeepSeek 自家的效率數字仍未經獨立驗證。</p></article></div></section><section class="cat"><h2><span class="count">Day 8</span> Sunday, Sep 27, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/4ce1e97ce10c119a" data-track="storyline-link">DeepSeek V4.1-Flash Pricing: 70% Cheaper, Beats Opus 5</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 27</span></div><p class="art-summary">第五篇基準測試文章宣稱，該模型以低 70% 的成本勝過 Anthropic 的 Opus 5，但仍未經獨立驗證。</p></article></div></section></div><div class="sl-watch"><p class="sl-watch-label">What to watch — open questions</p><ul><li>所宣稱的記憶體占用縮減，能否在獨立的代理工作負載基準測試中成立，而不只是 DeepSeek 自家的數字？</li><li>DeepSeek 會正式棄用 V4-Pro 端點，還是無限期以舊名稱繼續提供 V4.1-Flash？</li><li>既然由 V4.1-Flash 提供服務，V4-Pro 端點的輸出在品質或行為上是否出現可測量的差異？</li><li>1M token 上下文與 KV 快取壓縮的數據是否經過獨立基準測試，還是僅重述 DeepSeek 自己的宣稱？</li><li>ZenMux 提供的權重與設定是否與 DeepSeek 自家端點完全相同，還是行為不同的重新量化版本？</li><li>考量同一系列內容先前已進行四次未經驗證的 DeepSeek 內部比較，所宣稱勝過 Opus 5 的優勢能否通過獨立基準測試？</li></ul></div><details class="sl-agents"><summary class="sl-watch-label">How this thread was built</summary><div class="sl-agent-row"><span><b class="a-scout">scout</b> surfaced this thread</span><span><b class="a-editor">editor</b> wrote the arc · 9 beats</span><span><b class="a-watch">watcher</b> 1 status change</span></div></details><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>Catch the next turn in the daily brief.</strong><br><span class="muted">The daily brief and weekly recap flag threads that moved, including this one.</span></p><a href="/zh-tw/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="storyline_end" data-subscribe-inline>Get the email digest →</a></aside><p class="sl-note">Storylines are threaded mechanically from the feed: stories that share a distinctive anchor across multiple days and sources. Each item links to its original source. The evidence trace, current state, and open questions are written by the editor routine and refreshed whenever a new beat lands.</p>
     </section>
 
-    <footer>
-      由 AI SOTA 動態整理而成，每一則都連到原始來源。 ·
-      <a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a>
+    <footer class="site-footer">
+      <p>你的代理技術堆疊有什麼變了：模型、價格、破壞性更新。</p>
+      <nav aria-label="網站連結">
+        <ul>
+          <li><a href="/zh-tw/">今天</a></li>
+          <li><a href="/zh-tw/daily">每日回顧</a></li>
+          <li><a href="/zh-tw/weekly">每週回顧</a></li>
+          <li><a href="/map">代理實戰知識</a></li>
+          <li><a href="/zh-tw/playbook">Playbook</a></li>
+          <li><a href="/foundations">基礎概念</a></li>
+          <li><a href="/models">模型</a></li>
+          <li><a href="/storylines">故事線</a></li>
+          <li><a href="/skills">技能雷達</a></li>
+          <li><a href="/zh-tw/community">社群</a></li>
+          <li><a href="/voices">觀點</a></li>
+          <li><a href="/updates">更新</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a></li>
+          <li><a href="/zh-tw/#homeProblemsHead">你想解決什麼問題？</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -497,8 +522,8 @@
         btn.textContent = on ? '\u2713 Following' : '+ Follow this story';
         var hint = document.getElementById('followHint');
         if (hint) hint.textContent = on
-          ? 'Following in this browser. New updates will appear on your Live feed.'
-          : 'Follow in this browser to see new updates on your Live feed.';
+          ? 'Following in this browser. New updates will appear on the Today page.'
+          : 'Follow in this browser to see new updates on the Today page.';
       }
       paint();
       btn.addEventListener('click', function () {
@@ -535,7 +560,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

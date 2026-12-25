@@ -33,11 +33,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-zh-tw.js?v=fc1765596a"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-zh-tw.js?v=00006c7de8"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -117,7 +117,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -201,14 +200,13 @@
     .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
 
     /* ---- /map : obstacle → solution adjacency map ---- */
-    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
-      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
-      color:var(--muted); line-height:1.9; }
-    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
-      text-transform: none; margin-right:.7rem; }
-    .map-legend a { text-decoration:none; }
+    .map-legend { margin:1.6rem 0 0; padding:1rem 0 0; border-top:1px solid var(--border); }
+    .map-legend h3 { margin:0; font-size:1rem; font-weight:650; }
+    .map-legend ul { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+      gap:0 1.75rem; margin:.4rem 0 0; padding:0; list-style:none; }
+    .map-legend li { margin:0; }
+    .map-legend a { display:block; padding:.4rem 0; font-weight:600; text-decoration:none; }
     .map-legend a:hover { text-decoration:underline; }
-    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
 
     .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
     .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
@@ -278,7 +276,7 @@
       color:var(--accent); padding:.3rem 0; }
     .topic-evidence details[open] > summary { margin-bottom:.7rem; }
 
-    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    /* Findings (topic) + Recently filed (map): a dated ledger. */
     .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
     .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
       font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
@@ -289,8 +287,22 @@
     .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
       font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
 
-    /* Developments: entries grouped by theme. */
-    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    /* The guide: numbered steps, each with Do / Saves / Risk. */
+    .topic-guide { margin:.4rem 0 0; max-width:46rem; scroll-margin-top:5rem; }
+    .guide-week { margin:0 0 1.3rem; padding:.95rem 1.2rem 1rem; border:1px solid var(--border); border-radius:12px; background:var(--brief-wash); }
+    .guide-week h3 { margin:0 0 .45rem; font-size:1.05rem; font-weight:650; }
+    .guide-week .guide-body ul { padding:0; list-style:none; }
+    .guide-step { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .guide-step h3 { margin:0 0 .5rem; font-size:1.2rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .guide-n { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.3rem; }
+    .guide-body p, .guide-body ul { margin:0 0 .65rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .guide-body ul { padding-left:1.2rem; }
+    .guide-body > :last-child { margin-bottom:0; }
+
+    /* Findings: the newest by title, then every entry grouped by theme. */
+    .topic-findings { margin:2.6rem 0 0; }
+    .topic-findings > .wiki-latest a { font-weight:450; }
+    .topic-developments { scroll-margin-top:5rem; }
     .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
       font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
     .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
@@ -349,81 +361,6 @@
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
 
-    /* ---- /map : knowledge universe (orbit view) ----
-       The viewport is deliberately deep-space dark in BOTH themes — it is an
-       instrument screen framed by the page, not a themed surface. All ku-*
-       colors are therefore hardcoded to the dark palette. */
-    .ku { margin:2rem 0 .4rem; }
-    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
-    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; color:var(--label); }
-    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
-    .ku-legend { margin-left:auto; font-family:var(--font-mono);
-      font-size:.75rem; color:var(--muted); }
-    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
-      background:#070b16; border:1px solid var(--border); border-radius:3px; }
-    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
-      cursor:grab; touch-action:pan-y; }
-    .ku-canvas:active { cursor:grabbing; }
-    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
-    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
-    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
-      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
-      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
-    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
-      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
-    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
-      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
-    .ku-hud button:hover { border-color:#8fd3ff; }
-    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
-    .ku-step:hover { color:#8fd3ff; }
-    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
-      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
-    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
-      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; }
-    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
-    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
-    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
-      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
-      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
-      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
-      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
-    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
-      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
-    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
-      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
-    .ku-panel h3 { margin:0; font-family:var(--font-display);
-      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
-    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; color:#9aa6b6; }
-    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
-      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
-    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
-    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
-    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
-    .ku-row:last-child { border-bottom:0; }
-    .ku-row-solution { padding-left:1.15rem; }
-    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
-    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
-    .ku-dot-read { background:#3a465c; }
-    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
-      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
-    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
-    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
-    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
-      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
-    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
-      border:1px solid; border-radius:2px; }
-    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
-    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
-    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
-      font-size:.75rem; color:#7f8ca3; }
-    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
-      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
-
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
       .map-row { grid-template-columns:1fr; }
@@ -433,12 +370,6 @@
       .topic-section { grid-template-columns:1fr; gap:.5rem; }
       .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
       .map-recent { padding:1rem .9rem; }
-      .ku-stage { height:clamp(380px,58vh,520px); }
-      .ku-legend { margin-left:0; }
-      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
-      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
-      /* the bottom-sheet panel covers the stepper — one control at a time */
-      .ku-has-panel .ku-hud { display:none; }
     }
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
   </style>
@@ -448,28 +379,32 @@
     <header class="site-chrome" data-site-section="/map">
       <div class="site-bar">
         <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="網站單元">
+          <a href="/zh-tw/" data-site-bar-destination="/"><span class="site-bar-nav-label">今天</span></a>
+          <a href="/zh-tw/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">回顧</span></a>
+          <a href="/map" data-site-bar-destination="/map" aria-current="page"><span class="site-bar-nav-label">代理實戰知識</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">模型</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="開啟編輯台">編輯台</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">選單</button>
         </div>
       </div>
-      <div class="site-page-heading">
-        <h1>Agent Know-How</h1>
-        <p id="meta" class="muted"></p>
-      </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/zh-tw/" data-site-destination="/">即時動態</a>
-        <a href="/zh-tw/daily" data-site-destination="/daily">每日回顧</a>
-        <a href="/zh-tw/weekly" data-site-destination="/weekly">每週回顧</a>
-        <a href="/zh-tw/community" data-site-destination="/community">社群</a>
-        <a href="/storylines" data-site-destination="/storylines">故事線</a>
-        <a href="/zh-tw/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map" aria-current="page">代理實戰知識</a>
-        <a href="/foundations" data-site-destination="/foundations">基礎概念</a>
-        <a href="/models" data-site-destination="/models">模型雷達</a>
-        <a href="/skills" data-site-destination="/skills">技能雷達</a>
-        <a href="/voices" data-site-destination="/voices">觀點</a>
-        <a href="/zh-tw/subscribe" data-site-destination="/subscribe">電子報</a>
+
+      <nav class="site-nav-fallback" aria-label="選單">
+        <div class="site-nav-main">
+          <a href="/zh-tw/" data-site-destination="/"><span class="site-nav-text">今天</span><span class="site-nav-desc">排序過的代理技術堆疊變動</span></a>
+          <a href="/zh-tw/daily" data-site-destination="/daily"><span class="site-nav-text">回顧</span><span class="site-nav-desc">今天改變了什麼</span></a>
+          <a href="/map" data-site-destination="/map" aria-current="page"><span class="site-nav-text">代理實戰知識</span><span class="site-nav-desc">生產環境代理的必備知識</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">模型</span><span class="site-nav-desc">模型價格與能力</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/zh-tw/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">可直接套用的工程經驗</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">基礎概念</span><span class="site-nav-desc">長期適用的概念解說</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">故事線</span><span class="site-nav-desc">持續發展的故事</span></a>
+          <a href="/zh-tw/weekly" data-site-destination="/weekly"><span class="site-nav-text">每週回顧</span><span class="site-nav-desc">這週你錯過了什麼</span></a>
+          <a href="/zh-tw/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">電子報</span><span class="site-nav-desc">用 email 接收簡報</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="頁面操作">
         <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/zh-tw/topic/proving-agent-roi" data-share-title="證明代理的投資報酬率並衡量成本效益並不容易" data-copied-label="已複製連結">分享此頁</button>
@@ -481,22 +416,12 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">證明代理的投資報酬率並衡量成本效益並不容易</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-cost">Cost</a><span class="sep">·</span>active<span class="sep">·</span>12 entries<span class="sep">·</span>12 sources<span class="sep">·</span>updated 2026-11-20</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker"><a href="/map">Agent Know-How</a></p><h1 class="wiki-headline">證明代理的投資報酬率並衡量成本效益並不容易</h1><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-cost">Cost</a><span class="sep">·</span>active<span class="sep">·</span>12 entries<span class="sep">·</span>12 sources<span class="sep">·</span>updated 2026-11-20</p></section>
       <!-- range is included in the custom hero -->
 
       <div class="topic"><div class="topic-lead"><p>要計算代理系統的真實投資報酬率（ROI），困難在於難以衡量節省的時間、追蹤每項任務的 token 用量，以及計入量化模型中 token 膨脹等隱藏成本。平台工程師必須從籠統的生產力說法，轉向有儀表化支援的每任務成本核算，以及以證據為基礎的成果衡量。</p></div>
 <section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>2</span></h2><article class="topic-technique" id="pb-track-pr-throughput-not-agent-usage-alone"><h3><a href="#pb-track-pr-throughput-not-agent-usage-alone" lang="en">Measure coding-agent rollout by merged-PR lift and peer adoption, not raw usage logs</a></h3><p class="technique-problem" lang="en">Coding-agent rollouts are usually judged by seat counts or session logs, which don&#x27;t say whether the tool changed anyone&#x27;s output, and usage alone doesn&#x27;t predict who keeps using it.</p><p class="technique-apply"><span>Apply</span><span lang="en">Track a concrete output proxy — Microsoft&#x27;s study used merged pull requests — before and after adoption, segmented by whether a developer&#x27;s teammates already used the tool. Expect retention to track existing coding activity more than seniority or team, and treat visible peer use, not mandates, as the lever that drives sustained adoption.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Microsoft&#x27;s four-month study of tens of thousands of engineers found adopters merged about 24% more pull requests than they otherwise would have, with the lift holding steady rather than fading as a novelty effect.</span></p><p class="entry-meta">Source measured · low effort · <a href="https://arxiv.org/abs/2607.01418" target="_blank" rel="noopener" data-track="topic-technique-source">arxiv.org →</a> · <a href="/playbook/2026-07-10">Playbook, Jul 10, 2026</a></p></article><article class="topic-technique" id="pb-agent-code-review-budget"><h3><a href="#pb-agent-code-review-budget" lang="en">Optimize review for minimum human time that doesn&#x27;t raise reverts</a></h3><p class="technique-problem" lang="en">Agents produce code faster than humans can review it, so review becomes the bottleneck.</p><p class="technique-apply"><span>Apply</span><span lang="en">Raise automated test coverage and add deep automated review first, then shrink human review to the smallest slice that keeps your revert rate flat, using reverts as the guardrail metric.</span></p><p class="technique-result"><span>Expected</span><span lang="en">The Claude Code team claims this cuts human review time without raising reverts.</span></p><p class="entry-meta">Source claim · medium effort · <a href="https://claude.dev/blog/solving-code-review-at-anthropic/" target="_blank" rel="noopener" data-track="topic-technique-source">claude.dev →</a> · <a href="/playbook/2026-10-20">Playbook, Oct 20, 2026</a></p></article></section>
-<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/cost-controls">Cost controls: budgets, metering, and per-task attribution</a></li><li><a href="/topic/llm-as-judge">LLM-as-judge: model-graded evaluation of traces and outputs</a></li></ul></div></aside>
-<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-11-20">Nov 20, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-11-20-fleet-feature-optimization-ab-lift">用於正式環境排序模型的代理式特徵最佳化器，在 A/B 測試中使主要線上指標提升 0.20%</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-11-18-langsmith-spend-per-merged-pr">LangSmith 將程式碼代理的支出歸因到 pull request，包括從未產出 PR 的支出</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-11-18-coding-agents-shift-bottleneck-to-review">在 718 家公司中，程式碼代理使程式碼產出增加 30%，審查時間增加 49%，交付工作量持平</a></span></li><li><time datetime="2026-09-18">Sep 18, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-09-18-databricks-frontier-rollout-spend">Databricks 推廣前沿程式碼模型，使總程式碼支出增加約 60%</a></span></li><li><time datetime="2026-09-15">Sep 15, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-09-15-langchain-gtm-agent-outcomes">LangChain 的 GTM 代理報告轉換率提升 250%，每位業務節省 40 小時</a></span></li></ol></div></section>
-<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>ROI 的說法正逐漸收斂到每個成功任務的成本。</strong>OpenAI 的 CFO 建議將其作為核心記分卡指標，Anthropic 則建議買家依每任務成本來選擇模型，並以自己的評估而非排行榜來定案。要證明 ROI，就必須把支出與成果歸因到同一個工作單位。</p>
-<p><strong>歸因工具現在已能觸及這個單位。</strong>開源計量工具可將 token 歸因到單一 pull request 或某個程式碼代理。廠商主控台、自架閘道與平台治理中心，則會追蹤每位使用者與每個專案的支出，並揭露未加標籤的支出，而這正是讓內部分攤計費失效的缺口。</p>
-<p><strong>成本面存在隱藏陷阱。</strong>每 token 省下的成本，可能在總 token 數上消失：量化後的推理模型會產生更多 token。實測的拆分顯示有多少支出毫無產出：只有約 7% 的代理回合需要前沿模型，而拿掉中央協調器後，多代理成本降低了約一半。</p>
-<p><strong>成果面仍以廠商案例研究為主。</strong>已公開的數字包括工程生產力提升 21% 與轉換率提升 250%，皆為單一客戶、由廠商發布的數據。首個大規模獨立研究則呈現相反結果：在 718 家公司中，程式碼代理使程式碼量增加約 30%，但完成的工作量持平，審查時間則延長 49%。</p>
-<p><strong>反例是最有用的資料點。</strong>某前沿程式碼模型推廣給約 3,500 名工程師後，總程式碼支出增加約 60%，原因是該模型對複雜工作有幫助，但對占多數的中低複雜度工作沒有幫助。解法是設立預算層級，引導模型用在值得的任務上：這就是事後套用的每任務成本歸因。</p>
-<p><strong>尚未解決的問題是價值的單位。</strong>支出現在可連結到已合併的 pull request（LangSmith outcomes），但已合併的 PR 忽略了審查負擔與還原；每審查小時的交付工作量，則是目前沒有人做儀表化的指標。</p></div></section>
-<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>平台工程師無法以模糊的生產力說法來為 AI 預算辯護。他們需要的儀表化機制，必須能追蹤每任務成本、對照所取代的人力來衡量成果，並阻止 token 失控。</p>
-<p>評估模型降級、路由策略或量化時，應以追蹤紀錄中消耗的總 token 數計算成本，而非每 token 的標價。昂貴模型應依任務層級逐步推出，並先建立歸因機制，而非全面部署。詳見<a href="/topic/cost-controls">成本控制</a>與<a href="/topic/agent-cost">代理成本</a>。</p></div></section>
-<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>12</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-per-task-attribution">依使用者、專案與工作階段計量支出<span class="count">4</span></a></li><li><a href="#theme-roi-metric">以每個成功任務的成本作為 ROI 指標逐漸成為共識<span class="count">2</span></a></li><li><a href="#theme-outcome-evidence">成果案例研究，以及讓支出增加的推廣案例<span class="count">6</span></a></li></ul></nav><section class="topic-theme" id="theme-per-task-attribution"><header class="topic-theme-head"><h3>依使用者、專案與工作階段計量支出</h3><span class="topic-theme-meta">4 entries · latest Nov 18, 2026</span><p>工作階段層級的計量工具、自架閘道與平台治理中心，將支出歸因推進到帳戶彙總層級以下，而這正是每任務成本分析所需的資料。</p></header><article class="wiki-entry" id="2026-11-18-langsmith-spend-per-merged-pr"><p class="entry-meta"><time datetime="2026-11-18">Nov 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-18-langsmith-spend-per-merged-pr">LangSmith 將程式碼代理的支出歸因到 pull request，包括從未產出 PR 的支出</a></h4><div class="entry-body"><p>LangSmith 為程式碼代理新增了 <strong>outcomes</strong>。GitHub pull request 與 GitLab merge request 會連結回產生它們的追蹤執行緒，涵蓋 Claude Code、Codex 與其他供應商。歸因機制可處理一個執行緒開啟多個 PR，以及一個 PR 對應多個執行緒的情況。儀表板會顯示一個已合併 PR 的成本，以及有多少支出從未產生 PR，並在團隊切換模型時呈現前後趨勢。</p>
+<section class="topic-findings"><h2 class="topic-dev-title">Findings <span>12</span></h2><ol class="wiki-latest"><li><time datetime="2026-11-20">Nov 20, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-11-20-fleet-feature-optimization-ab-lift">用於正式環境排序模型的代理式特徵最佳化器，在 A/B 測試中使主要線上指標提升 0.20%</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-11-18-langsmith-spend-per-merged-pr">LangSmith 將程式碼代理的支出歸因到 pull request，包括從未產出 PR 的支出</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-11-18-coding-agents-shift-bottleneck-to-review">在 718 家公司中，程式碼代理使程式碼產出增加 30%，審查時間增加 49%，交付工作量持平</a></span></li><li><time datetime="2026-09-18">Sep 18, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-09-18-databricks-frontier-rollout-spend">Databricks 推廣前沿程式碼模型，使總程式碼支出增加約 60%</a></span></li><li><time datetime="2026-09-15">Sep 15, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-09-15-langchain-gtm-agent-outcomes">LangChain 的 GTM 代理報告轉換率提升 250%，每位業務節省 40 小時</a></span></li></ol><details class="topic-more topic-developments" id="developments"><summary>Read all 12 in full, by theme</summary><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-per-task-attribution">依使用者、專案與工作階段計量支出<span class="count">4</span></a></li><li><a href="#theme-roi-metric">以每個成功任務的成本作為 ROI 指標逐漸成為共識<span class="count">2</span></a></li><li><a href="#theme-outcome-evidence">成果案例研究，以及讓支出增加的推廣案例<span class="count">6</span></a></li></ul></nav><section class="topic-theme" id="theme-per-task-attribution"><header class="topic-theme-head"><h3>依使用者、專案與工作階段計量支出</h3><span class="topic-theme-meta">4 entries · latest Nov 18, 2026</span><p>工作階段層級的計量工具、自架閘道與平台治理中心，將支出歸因推進到帳戶彙總層級以下，而這正是每任務成本分析所需的資料。</p></header><article class="wiki-entry" id="2026-11-18-langsmith-spend-per-merged-pr"><p class="entry-meta"><time datetime="2026-11-18">Nov 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-18-langsmith-spend-per-merged-pr">LangSmith 將程式碼代理的支出歸因到 pull request，包括從未產出 PR 的支出</a></h4><div class="entry-body"><p>LangSmith 為程式碼代理新增了 <strong>outcomes</strong>。GitHub pull request 與 GitLab merge request 會連結回產生它們的追蹤執行緒，涵蓋 Claude Code、Codex 與其他供應商。歸因機制可處理一個執行緒開啟多個 PR，以及一個 PR 對應多個執行緒的情況。儀表板會顯示一個已合併 PR 的成本，以及有多少支出從未產生 PR，並在團隊切換模型時呈現前後趨勢。</p>
 <p>對開發者而言，這讓 ROI 的單位從每位使用者的 token 數，轉為每個已合併變更的成本。已合併的 PR 仍只是代理指標，並非價值的證明：它忽略了審查負擔與還原。</p></div><ul class="entry-sources"><li><a href="/story/2a783f6259dc0b2d">LangSmith for Coding Agents: Now track spend by outcome</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/cost-controls">Cost controls: budgets, metering, and per-task attribution</a></p></article><article class="wiki-entry" id="2026-08-28-databricks-governance-hub"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-databricks-governance-hub">Databricks Governance Hub 依預算追蹤每位使用者的 AI 支出</a></h4><div class="entry-body"><p>Databricks 的 <strong>Governance Hub</strong> 在其帳號層級的成本儀表板之上，加入 AI 專屬的檢視。它透過 Unity AI Gateway 追蹤 token 用量與模型活動，<strong>依預算門檻標示個別使用者的支出</strong>，並找出未加標籤的支出。</p>
 <p>未加標籤的支出正是讓內部成本分攤難以進行的原因。將歸因下推到使用者與專案層級，能為「每項任務成本」的分析框架提供所需的資料，而不是只有帳號層級的彙總數字。</p></div><ul class="entry-sources"><li><a href="/story/76b9048de1c5767f">Introducing Governance Hub: Intelligent, account-level governance over your Databricks estate</a></li></ul></article><article class="wiki-entry" id="2026-07-09-claude-apps-gateway-aws"><p class="entry-meta"><time datetime="2026-07-09">Jul 9, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-09-claude-apps-gateway-aws">AWS 推出自架控制平面，用於管理 Claude Code 的存取、成本與政策</a></h4><div class="entry-body"><p><strong>Claude apps gateway for AWS</strong> 是一個自行託管的控制平面，讓組織能對 Claude Code 與 Claude Desktop 的<strong>存取、成本與政策</strong>有單一管控點，並運行於 Amazon Bedrock 與 AWS 上的 Claude Platform。</p>
 <p>它把治理從廠商自家的管理主控台，移到組織自行營運的基礎架構中。代價也是老問題：對歸因與政策有更多掌控，但需要多維運一項服務。</p></div><ul class="entry-sources"><li><a href="/story/055894614946248f">Introducing Claude apps gateway for AWS</a></li></ul></article><details class="topic-more"><summary>Show 1 earlier entry</summary><article class="wiki-entry" id="2026-07-04-agentmeter-coding-agent-costs"><p class="entry-meta"><time datetime="2026-07-04">Jul 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-04-agentmeter-coding-agent-costs">AgentMeter 回報每個 AI 程式碼代理的成本</a></h4><div class="entry-body"><p>開源工具 AgentMeter 可讓開發者掌握<strong>其 AI 程式碼撰寫代理的花費</strong>，將 token 支出依代理拆分，而不是全部混在單一供應商帳單中。</p>
@@ -509,7 +434,16 @@
 <ul><li>潛在客戶轉換為合格商機的比率<strong>提升 250%</strong></li><li><strong>每位業務每月省下 40 小時</strong>（整個團隊共 1,320 小時）</li><li>每日活躍使用率 50%，每週活躍使用率 86%</li></ul>
 <p>與其他案例研究相同，這些數據由廠商自行發布，且僅來自單一客戶。值得參考的是這組指標：轉換率提升、節省工時與採用率合在一起，比單一的生產力百分比更能說明問題。</p></div><ul class="entry-sources"><li><a href="/story/27f2f50d69e9ceef">How we built LangChain’s GTM Agent</a></li></ul></article><article class="wiki-entry" id="2026-09-10-1password-codex-productivity"><p class="entry-meta"><time datetime="2026-09-10">Sep 10, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-10-1password-codex-productivity">1Password 報告 Codex 使工程生產力提升 21%</a></h4><div class="entry-body"><p>1Password 表示，導入 Codex 後<strong>工程生產力提升 21%</strong>，同時維持既有的安全審查政策。</p>
 <p>這是成果面的數字，而非支出面的數字。它同時也是<strong>由廠商發布、僅來自單一客戶的數據</strong>：只能作為一個參考資料點，並不能取代團隊為自身提出論據所需的獨立逐任務量測。</p></div><ul class="entry-sources"><li><a href="/story/a1b72811dd254b50">1Password increases engineering productivity 21% with Codex</a></li></ul></article><article class="wiki-entry" id="2026-07-21-reverse-engineering-is-cheap"><p class="entry-meta"><time datetime="2026-07-21">Jul 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-21-reverse-engineering-is-cheap">近乎免費的程式碼生成，改變了哪些自動化值得開發</a></h4><div class="entry-body"><p>Simon Willison 蒐集了一些案例，描述有人利用程式碼撰寫代理<strong>逆向工程未公開文件的家用裝置 API</strong>，並將其自動化。在代理出現之前，這並非做不到，但很少值得承擔維護風險。當撰寫自動化程式的成本幾乎為零，API 變更時將其丟棄重寫的成本也同樣趨近於零。</p>
-<p>投資報酬率的改變不只是每項任務的帳單變低，更在於它消除了過去限制這類工作的成本門檻，因此值得開發的事物範圍隨之擴大。</p></div><ul class="entry-sources"><li><a href="/story/b3d901fa5502f189">Reverse-engineering is cheap now</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article></details></section></section>
+<p>投資報酬率的改變不只是每項任務的帳單變低，更在於它消除了過去限制這類工作的成本門檻，因此值得開發的事物範圍隨之擴大。</p></div><ul class="entry-sources"><li><a href="/story/b3d901fa5502f189">Reverse-engineering is cheap now</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article></details></section></details></section>
+<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/cost-controls">Cost controls: budgets, metering, and per-task attribution</a></li><li><a href="/topic/llm-as-judge">LLM-as-judge: model-graded evaluation of traces and outputs</a></li></ul></div></aside>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>ROI 的說法正逐漸收斂到每個成功任務的成本。</strong>OpenAI 的 CFO 建議將其作為核心記分卡指標，Anthropic 則建議買家依每任務成本來選擇模型，並以自己的評估而非排行榜來定案。要證明 ROI，就必須把支出與成果歸因到同一個工作單位。</p>
+<p><strong>歸因工具現在已能觸及這個單位。</strong>開源計量工具可將 token 歸因到單一 pull request 或某個程式碼代理。廠商主控台、自架閘道與平台治理中心，則會追蹤每位使用者與每個專案的支出，並揭露未加標籤的支出，而這正是讓內部分攤計費失效的缺口。</p>
+<p><strong>成本面存在隱藏陷阱。</strong>每 token 省下的成本，可能在總 token 數上消失：量化後的推理模型會產生更多 token。實測的拆分顯示有多少支出毫無產出：只有約 7% 的代理回合需要前沿模型，而拿掉中央協調器後，多代理成本降低了約一半。</p>
+<p><strong>成果面仍以廠商案例研究為主。</strong>已公開的數字包括工程生產力提升 21% 與轉換率提升 250%，皆為單一客戶、由廠商發布的數據。首個大規模獨立研究則呈現相反結果：在 718 家公司中，程式碼代理使程式碼量增加約 30%，但完成的工作量持平，審查時間則延長 49%。</p>
+<p><strong>反例是最有用的資料點。</strong>某前沿程式碼模型推廣給約 3,500 名工程師後，總程式碼支出增加約 60%，原因是該模型對複雜工作有幫助，但對占多數的中低複雜度工作沒有幫助。解法是設立預算層級，引導模型用在值得的任務上：這就是事後套用的每任務成本歸因。</p>
+<p><strong>尚未解決的問題是價值的單位。</strong>支出現在可連結到已合併的 pull request（LangSmith outcomes），但已合併的 PR 忽略了審查負擔與還原；每審查小時的交付工作量，則是目前沒有人做儀表化的指標。</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>平台工程師無法以模糊的生產力說法來為 AI 預算辯護。他們需要的儀表化機制，必須能追蹤每任務成本、對照所取代的人力來衡量成果，並阻止 token 失控。</p>
+<p>評估模型降級、路由策略或量化時，應以追蹤紀錄中消耗的總 token 數計算成本，而非每 token 的標價。昂貴模型應依任務層級逐步推出，並先建立歸因機制，而非全面部署。詳見<a href="/topic/cost-controls">成本控制</a>與<a href="/topic/agent-cost">代理成本</a>。</p></div></section>
 <section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-11-25">Nov 25, 2026</time><span class="latest-main"><span class="latest-topic">Orchestration patterns: topologies, handoffs, and harnesses</span><a href="/topic/agent-orchestration#2026-11-25-ifood-remote-agents-platform">iFood turns repo chores across 15,000 repositories into API calls that return merge requests</a></span></li><li><time datetime="2026-11-20">Nov 20, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-11-20-five-chores-open-model-downshift">Moving four of five routine agent jobs to open models cut a month&#x27;s bill from $258.53 to $11.04</a></span></li><li><time datetime="2026-11-19">Nov 19, 2026</time><span class="latest-main"><span class="latest-topic">Cost controls: budgets, metering, and per-task attribution</span><a href="/topic/cost-controls#2026-11-19-trace-driven-spend-cuts">Databricks says trace analysis kept it on Opus 4.8 and that fixing MCP errors saves about $1.2M a year</a></span></li><li><time datetime="2026-08-27">Aug 27, 2026</time><span class="latest-main"><span class="latest-topic">Cost controls: budgets, metering, and per-task attribution</span><a href="/topic/cost-controls#2026-08-27-google-cloud-agent-finops">Google Cloud ships anomaly root-causing, project spend caps, and off-peak discounts for agents</a></span></li><li><time datetime="2026-08-12">Aug 12, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-08-12-switchyard-7-percent-frontier">Only 7% of agent turns needed a frontier model; routing cut cost 74%</a></span></li><li><time datetime="2026-07-07">Jul 7, 2026</time><span class="latest-main"><span class="latest-topic">Cost controls: budgets, metering, and per-task attribution</span><a href="/topic/cost-controls#2026-07-07-claude-enterprise-analytics-controls">Claude Enterprise adds model-level entitlements and spend alerts to admin analytics</a></span></li><li><time datetime="2026-07-04">Jul 4, 2026</time><span class="latest-main"><span class="latest-topic">Cost controls: budgets, metering, and per-task attribution</span><a href="/topic/cost-controls#2026-07-04-ai-costguard-local-budget">ai-costguard enforces a hard cost budget inside a single agent process</a></span></li><li><time datetime="2026-06-26">Jun 26, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-06-26-quantization-token-inflation">Quantized reasoning models emit more tokens, eating their per-token discount</a></span></li><li><time datetime="2026-06-20">Jun 20, 2026</time><span class="latest-main"><span class="latest-topic">Cost controls: budgets, metering, and per-task attribution</span><a href="/topic/cost-controls#2026-06-20-prtokens-cost-per-pr">Prtokens shows how many agent tokens a single pull request burned</a></span></li><li><time datetime="2026-06-19">Jun 19, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-06-19-fine-tuned-trace-judge">A fine-tuned open judge matches frontier trace-judging at ~1/100th the cost</a></span></li><li><time datetime="2026-06-19">Jun 19, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-06-19-delm-drops-central-orchestrator">Stanford&#x27;s DeLM cuts multi-agent task cost ~50% by dropping the central orchestrator</a></span></li></ol></div></section>
 <section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 12 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/448f3844d5358398">Cost-Aware Agentic Feature Optimization System for Fleet-Scale Ranking Models</a></li><li class="ev-story"><a href="/story/2a783f6259dc0b2d">LangSmith for Coding Agents: Now track spend by outcome</a></li><li class="ev-story"><a href="/story/4d189ef1f84f674b">Harvard researchers find AI coding agents shifted the bottleneck to code review</a></li><li class="ev-story"><a href="/story/3c123bff8ba1a302">[AINews] Reality Checks on AI News (Yegge shuts down Gas Town, Databricks’ +60% Astra cost)</a></li><li class="ev-story"><a href="/story/27f2f50d69e9ceef">How we built LangChain’s GTM Agent</a></li><li class="ev-story"><a href="/story/a1b72811dd254b50">1Password increases engineering productivity 21% with Codex</a></li><li class="ev-story"><a href="/story/76b9048de1c5767f">Introducing Governance Hub: Intelligent, account-level governance over your Databricks estate</a></li><li class="ev-story"><a href="/story/069dd5549b1700c4">Claude models explained: choosing the best model for your use case | Claude by Anthropic</a></li><li class="ev-story"><a href="/story/b3d901fa5502f189">Reverse-engineering is cheap now</a></li><li class="ev-story"><a href="/story/c5c5248230951857">A scorecard for the AI age</a></li><li class="ev-story"><a href="/story/055894614946248f">Introducing Claude apps gateway for AWS</a></li><li class="ev-story"><a href="/story/4a5901ff818ec6d5">Show HN: AgentMeter – Know what your AI coding agents cost</a></li></ul></details></div></section>
 <script>
@@ -529,9 +463,27 @@
 </script></div>
     </section>
 
-    <footer>
-      由 AI SOTA 動態整理而成，每一則都連到原始來源。 ·
-      <a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a>
+    <footer class="site-footer">
+      <p>你的代理技術堆疊有什麼變了：模型、價格、破壞性更新。</p>
+      <nav aria-label="網站連結">
+        <ul>
+          <li><a href="/zh-tw/">今天</a></li>
+          <li><a href="/zh-tw/daily">每日回顧</a></li>
+          <li><a href="/zh-tw/weekly">每週回顧</a></li>
+          <li><a href="/map">代理實戰知識</a></li>
+          <li><a href="/zh-tw/playbook">Playbook</a></li>
+          <li><a href="/foundations">基礎概念</a></li>
+          <li><a href="/models">模型</a></li>
+          <li><a href="/storylines">故事線</a></li>
+          <li><a href="/skills">技能雷達</a></li>
+          <li><a href="/zh-tw/community">社群</a></li>
+          <li><a href="/voices">觀點</a></li>
+          <li><a href="/updates">更新</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a></li>
+          <li><a href="/zh-tw/#homeProblemsHead">你想解決什麼問題？</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -584,7 +536,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

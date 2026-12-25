@@ -33,11 +33,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-ko.js?v=ac55003a08"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-ko.js?v=b3bffcfb55"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -117,7 +117,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -201,14 +200,13 @@
     .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
 
     /* ---- /map : obstacle → solution adjacency map ---- */
-    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
-      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
-      color:var(--muted); line-height:1.9; }
-    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
-      text-transform: none; margin-right:.7rem; }
-    .map-legend a { text-decoration:none; }
+    .map-legend { margin:1.6rem 0 0; padding:1rem 0 0; border-top:1px solid var(--border); }
+    .map-legend h3 { margin:0; font-size:1rem; font-weight:650; }
+    .map-legend ul { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+      gap:0 1.75rem; margin:.4rem 0 0; padding:0; list-style:none; }
+    .map-legend li { margin:0; }
+    .map-legend a { display:block; padding:.4rem 0; font-weight:600; text-decoration:none; }
     .map-legend a:hover { text-decoration:underline; }
-    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
 
     .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
     .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
@@ -278,7 +276,7 @@
       color:var(--accent); padding:.3rem 0; }
     .topic-evidence details[open] > summary { margin-bottom:.7rem; }
 
-    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    /* Findings (topic) + Recently filed (map): a dated ledger. */
     .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
     .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
       font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
@@ -289,8 +287,22 @@
     .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
       font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
 
-    /* Developments: entries grouped by theme. */
-    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    /* The guide: numbered steps, each with Do / Saves / Risk. */
+    .topic-guide { margin:.4rem 0 0; max-width:46rem; scroll-margin-top:5rem; }
+    .guide-week { margin:0 0 1.3rem; padding:.95rem 1.2rem 1rem; border:1px solid var(--border); border-radius:12px; background:var(--brief-wash); }
+    .guide-week h3 { margin:0 0 .45rem; font-size:1.05rem; font-weight:650; }
+    .guide-week .guide-body ul { padding:0; list-style:none; }
+    .guide-step { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .guide-step h3 { margin:0 0 .5rem; font-size:1.2rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .guide-n { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.3rem; }
+    .guide-body p, .guide-body ul { margin:0 0 .65rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .guide-body ul { padding-left:1.2rem; }
+    .guide-body > :last-child { margin-bottom:0; }
+
+    /* Findings: the newest by title, then every entry grouped by theme. */
+    .topic-findings { margin:2.6rem 0 0; }
+    .topic-findings > .wiki-latest a { font-weight:450; }
+    .topic-developments { scroll-margin-top:5rem; }
     .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
       font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
     .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
@@ -349,81 +361,6 @@
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
 
-    /* ---- /map : knowledge universe (orbit view) ----
-       The viewport is deliberately deep-space dark in BOTH themes — it is an
-       instrument screen framed by the page, not a themed surface. All ku-*
-       colors are therefore hardcoded to the dark palette. */
-    .ku { margin:2rem 0 .4rem; }
-    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
-    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; color:var(--label); }
-    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
-    .ku-legend { margin-left:auto; font-family:var(--font-mono);
-      font-size:.75rem; color:var(--muted); }
-    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
-      background:#070b16; border:1px solid var(--border); border-radius:3px; }
-    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
-      cursor:grab; touch-action:pan-y; }
-    .ku-canvas:active { cursor:grabbing; }
-    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
-    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
-    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
-      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
-      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
-    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
-      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
-    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
-      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
-    .ku-hud button:hover { border-color:#8fd3ff; }
-    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
-    .ku-step:hover { color:#8fd3ff; }
-    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
-      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
-    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
-      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; }
-    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
-    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
-    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
-      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
-      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
-      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
-      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
-    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
-      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
-    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
-      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
-    .ku-panel h3 { margin:0; font-family:var(--font-display);
-      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
-    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; color:#9aa6b6; }
-    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
-      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
-    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
-    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
-    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
-    .ku-row:last-child { border-bottom:0; }
-    .ku-row-solution { padding-left:1.15rem; }
-    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
-    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
-    .ku-dot-read { background:#3a465c; }
-    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
-      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
-    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
-    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
-    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
-      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
-    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
-      border:1px solid; border-radius:2px; }
-    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
-    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
-    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
-      font-size:.75rem; color:#7f8ca3; }
-    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
-      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
-
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
       .map-row { grid-template-columns:1fr; }
@@ -433,12 +370,6 @@
       .topic-section { grid-template-columns:1fr; gap:.5rem; }
       .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
       .map-recent { padding:1rem .9rem; }
-      .ku-stage { height:clamp(380px,58vh,520px); }
-      .ku-legend { margin-left:0; }
-      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
-      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
-      /* the bottom-sheet panel covers the stepper — one control at a time */
-      .ku-has-panel .ku-hud { display:none; }
     }
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
   </style>
@@ -448,28 +379,32 @@
     <header class="site-chrome" data-site-section="/map">
       <div class="site-bar">
         <a class="site-brand" href="/ko/" aria-label="LLM Digest 홈"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="사이트 섹션">
+          <a href="/ko/" data-site-bar-destination="/"><span class="site-bar-nav-label">오늘</span></a>
+          <a href="/ko/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">리캡</span></a>
+          <a href="/map" data-site-bar-destination="/map" aria-current="page"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">모델</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ko/subscribe" aria-label="이메일 구독 신청" data-subscribe-channel="email" data-subscribe-placement="header">구독하기</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Editor&#x27;s Desk 열기">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">메뉴</button>
         </div>
       </div>
-      <div class="site-page-heading">
-        <h1>Agent Know-How</h1>
-        <p id="meta" class="muted"></p>
-      </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/ko/" data-site-destination="/">라이브 피드</a>
-        <a href="/ko/daily" data-site-destination="/daily">데일리 리캡</a>
-        <a href="/ko/weekly" data-site-destination="/weekly">위클리 리캡</a>
-        <a href="/ko/community" data-site-destination="/community">커뮤니티</a>
-        <a href="/storylines" data-site-destination="/storylines">스토리라인</a>
-        <a href="/ko/playbook" data-site-destination="/playbook">플레이북</a>
-        <a href="/map" data-site-destination="/map" aria-current="page">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/ko/subscribe" data-site-destination="/subscribe">이메일 다이제스트</a>
+
+      <nav class="site-nav-fallback" aria-label="메뉴">
+        <div class="site-nav-main">
+          <a href="/ko/" data-site-destination="/"><span class="site-nav-text">오늘</span><span class="site-nav-desc">순위로 정렬한 에이전트 스택 변경 소식</span></a>
+          <a href="/ko/daily" data-site-destination="/daily"><span class="site-nav-text">리캡</span><span class="site-nav-desc">오늘 달라진 점</span></a>
+          <a href="/map" data-site-destination="/map" aria-current="page"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">프로덕션 에이전트를 위한 핵심 노하우</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">모델</span><span class="site-nav-desc">모델 가격과 성능</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/ko/playbook" data-site-destination="/playbook"><span class="site-nav-text">플레이북</span><span class="site-nav-desc">바로 적용할 수 있는 엔지니어링 교훈</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">오래 쓰는 개념 해설</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">스토리라인</span><span class="site-nav-desc">시간에 따라 전개되는 이야기</span></a>
+          <a href="/ko/weekly" data-site-destination="/weekly"><span class="site-nav-text">위클리 리캡</span><span class="site-nav-desc">이번 주에 놓친 소식</span></a>
+          <a href="/ko/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">이메일 다이제스트</span><span class="site-nav-desc">브리프를 이메일로 받기</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="페이지 작업">
         <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ko/topic/tool-use" data-share-title="에이전트는 취약한 임시방편식 통합으로 외부 세계에 접근한다" data-copied-label="링크를 복사했습니다">이 페이지 공유</button>
@@ -481,23 +416,12 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">에이전트는 취약한 임시방편식 통합으로 외부 세계에 접근한다</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-tool-use">Tools and MCP</a><span class="sep">·</span>active<span class="sep">·</span>64 entries<span class="sep">·</span>65 sources<span class="sep">·</span>updated 2026-12-18</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker"><a href="/map">Agent Know-How</a></p><h1 class="wiki-headline">에이전트는 취약한 임시방편식 통합으로 외부 세계에 접근한다</h1><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-tool-use">Tools and MCP</a><span class="sep">·</span>active<span class="sep">·</span>64 entries<span class="sep">·</span>65 sources<span class="sep">·</span>updated 2026-12-18</p></section>
       <!-- range is included in the custom hero -->
 
       <div class="topic"><div class="topic-lead"><p>에이전트의 쓸모는 호출할 수 있는 도구에 달려 있지만, 통합은 지금까지 매번 맞춤 제작이었다. REST API를 직접 감싼 래퍼, 모델이 잘못 쓰는 취약한 스키마, 도구를 찾고 권한을 부여하는 공통된 방식의 부재가 그 예다. 에이전트를 실제 시스템에 연결하는 데 엔지니어링 노력의 상당 부분이 들어가며, 프로덕션에서는 모델이 알아채지 못하는 방식으로 깨진다.</p></div>
 <section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>9</span></h2><article class="topic-technique" id="pb-make-cli-errors-return-next-action"><h3><a href="#pb-make-cli-errors-return-next-action">도구 오류가 다음에 실행할 안전한 명령을 반환하게 하라</a></h3><p class="technique-problem">모호한 도구 오류는 에이전트가 추측하게 만들고, 추측할 때마다 전체 작업 이력이 붙은 모델 호출이 또 발생할 수 있다.</p><p class="technique-apply"><span>Apply</span><span>실패 유형마다 안정적인 종료 코드를 부여하고, 오류와 함께 정확한 수정 방법이나 다음 명령을 반환한다. 쓰기는 요청 단위로 멱등하게 만들고, 파괴적 작업에는 명시적 승인을 요구하며, 흔한 다단계 작업에는 한 번 호출로 끝나는 명령을 추가한다. 작업 트랜스크립트를 원시 API 경로와 비교해 어떤 실패가 여전히 에이전트의 추측을 유발하는지 확인한다.</span></p><p class="technique-result"><span>Expected</span><span>LangChain의 15개 작업 벤치마크에서 이름이 붙은 명령은 디버깅과 분석 작업에서 토큰을 30~78% 적게 썼다. 결과는 작업마다 달랐으며, 일부 설정 작업은 전체 CLI를 쓸 때 비용이 최대 9배 들었다.</span></p><p class="entry-meta">Source measured · medium effort · <a href="https://www.langchain.com/blog/building-a-cli-for-coding-agents" target="_blank" rel="noopener" data-track="topic-technique-source">the LangChain blog →</a> · <a href="/playbook/2026-12-18">Playbook, Dec 18, 2026</a></p></article><article class="topic-technique" id="pb-check-endpoint-output-caps-and-tool-schemas"><h3><a href="#pb-check-endpoint-output-caps-and-tool-schemas">호스팅된 엔드포인트를 도입하기 전에 출력 상한과 도구 인자 타입 확인하기</a></h3><p class="technique-problem">호스팅된 오픈 웨이트 엔드포인트의 약 4분의 1은 같은 모델의 레퍼런스 배포보다 점수가 낮다. 주된 원인은 FP4 양자화가 아니라 출력 상한과 스키마 버그다.</p><p class="technique-apply"><span>Apply</span><span>제공자를 고르기 전에 최대 출력 토큰을 확인하고, 가장 긴 추론 트레이스가 그 상한 안에 들어가는지 확인한다. ID 같은 문자열 타입 도구 인자를 보내 문자열로 돌아오는지 검증하는 카나리를 실행한다.</span></p><p class="technique-result"><span>Expected</span><span>Artificial Analysis 지수에서 출력 토큰이 약 32K로 제한된 엔드포인트는 HLE-250에서 22–29%를 기록했고 레퍼런스는 55%였다. 문자열 인자를 숫자로 보낸 엔드포인트 두 곳은 BFCL에서 50–51%로 떨어졌으며 레퍼런스는 59%였다.</span></p><p class="entry-meta">Source measured · low effort · <a href="https://hermes-ai.net/news/artificial-analysis-finds-1-in-4-ai-endpoints-quietly-underperform-their/" target="_blank" rel="noopener" data-track="topic-technique-source">hermes-ai.net →</a> · <a href="/playbook/2026-11-17">Playbook, Nov 17, 2026</a></p></article><article class="topic-technique" id="pb-let-agent-write-one-program"><h3><a href="#pb-let-agent-write-one-program">대량 워크플로를 노드별 도구 호출 대신 하나의 프로그램으로 에이전트가 표현하게 하라</a></h3><p class="technique-problem">수천 개 노드의 브랜드 색상을 바꾸는 것 같은 대량 편집은 판단마다 모델 왕복을 일으킨다.</p><p class="technique-apply"><span>Apply</span><span>문서 API를 샌드박스 스크립트에 노출하라. 에이전트가 점검, 판단, 변경 적용을 하나의 프로그램으로 작성하게 하고, 스트리밍 중에 실행을 시작하라.</span></p><p class="technique-result"><span>Expected</span><span>Framer는 새로 구축한 하니스가 최대 33% 저렴하고 20% 빠르다고 밝혔다.</span></p><p class="entry-meta">Source claim · high effort · <a href="https://www.framer.com/blog/harness-2/" target="_blank" rel="noopener" data-track="topic-technique-source">framer.com →</a> · <a href="/playbook/2026-11-10">Playbook, Nov 10, 2026</a></p></article><details class="topic-more"><summary>Show 6 more techniques</summary><article class="topic-technique" id="pb-liberal-tool-inputs"><h3><a href="#pb-liberal-tool-inputs" lang="en">Design agent tools to absorb malformed inputs, not reject them</a></h3><p class="technique-problem" lang="en">Rigid MCP tool parsing turns small LLM formatting quirks into massive waste — one tool expecting a comma-separated string instead of a JSON array caused 535 failures a day, each costing about 12 retries.</p><p class="technique-apply"><span>Apply</span><span lang="en">Trace tool call failures (e.g. gateway/observability logs) ranked by frequency, then redesign the costliest handlers to coerce common malformed inputs — cast arrays to strings, default omitted parameters, absorb unexpected arguments — instead of erroring on anything outside spec.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Databricks fixed seven such bugs in about an hour of tracing and estimates the fixes reclaim $1.2M a year in wasted tokens and engineering time.</span></p><p class="entry-meta">Source measured · low effort · <a href="https://www.databricks.com/blog/how-we-eliminated-1-million-year-wasted-ai-agent-spend-one-hour" target="_blank" rel="noopener" data-track="topic-technique-source">databricks.com →</a> · <a href="/playbook/2026-09-04">Playbook, Sep 4, 2026</a></p></article><article class="topic-technique" id="pb-decouple-tool-calls-from-json-schema-constraint"><h3><a href="#pb-decouple-tool-calls-from-json-schema-constraint" lang="en">Don&#x27;t force a JSON schema and tool-calling in the same decode pass</a></h3><p class="technique-problem" lang="en">Enabling structured-output (JSON Schema) constraints and tool calling together can make a model stop invoking tools entirely, even while it still produces schema-valid text. Grammar-based token masking from the schema makes the tool-invocation tokens unreachable during decoding, so the agent silently goes inert instead of acting.</p><p class="technique-apply"><span>Apply</span><span lang="en">Split the work into two passes: let the model decide and emit tool calls in an unconstrained (or tool-grammar-only) decode, run the tools, then apply the JSON Schema constraint only to the final response-formatting pass. Never compile a response schema that masks the tokens your tool-call channel needs. If you&#x27;re on a single-pass framework, verify on your own open-weight models that tools still fire with the schema attached before shipping.</span></p><p class="technique-result"><span>Expected</span><span lang="en">The paper reports a reproducible production phenomenon across multiple open-weight models. A transparent two-pass execution — decoupling tool calls from schema-constrained generation — restored tool invocation while preserving structured-output guarantees, with no retraining.</span></p><p class="entry-meta">Source measured · medium effort · <a href="http://arxiv.org/abs/2606.25605v1" target="_blank" rel="noopener" data-track="topic-technique-source">arxiv.org →</a> · <a href="/playbook/2026-06-26">Playbook, Jun 26, 2026</a></p></article><article class="topic-technique" id="pb-build-explicit-recovery-paths-for-flaky-tools"><h3><a href="#pb-build-explicit-recovery-paths-for-flaky-tools" lang="en">Engineer recovery paths for flaky tools, not just happy-path calls</a></h3><p class="technique-problem" lang="en">Agents benchmarked on clean, trustworthy tools fall over when the real environment misbehaves — spec drift, malformed outputs, execution failures, stale data, or two sources that disagree. The failures trace to weak hazard diagnosis and ineffective recovery, not to running out of tool budget or thinking time.</p><p class="technique-apply"><span>Apply</span><span lang="en">Stop assuming tools succeed. For each tool, define an explicit recovery policy: detect the hazard (timeout, schema mismatch, empty/contradictory result), then retry, fall back to an alternate tool/source, verify the output, or cross-check two sources before trusting it. Inject these recovery hints into the system prompt and test them by deliberately corrupting tool responses in a staging harness — measure task completion under faults, not just function-call accuracy.</span></p><p class="technique-result"><span>Expected</span><span lang="en">ToolBench-X injects five recoverable hazard types into otherwise-solvable tasks. Agents that did well with reliable tools showed a substantial reliability gap under faults — targeted recovery hints recovered many failed tasks, while scaling test-time compute alone helped far less.</span></p><p class="entry-meta">Source measured · medium effort · <a href="http://arxiv.org/abs/2606.25819v1" target="_blank" rel="noopener" data-track="topic-technique-source">arxiv.org →</a> · <a href="/playbook/2026-06-26">Playbook, Jun 26, 2026</a></p></article><article class="topic-technique" id="pb-selective-skill-exposure"><h3><a href="#pb-selective-skill-exposure" lang="en">Expose only the relevant skills per step, not the full library</a></h3><p class="technique-problem" lang="en">Loading every skill into context grows prompts and makes the agent&#x27;s choice among skills less reliable.</p><p class="technique-apply"><span>Apply</span><span lang="en">Index skills by description, retrieve the few relevant to the current step, and inject only those procedures into context.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Smaller prompts and fewer wrong-skill selections as the skill library grows.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="http://arxiv.org/abs/2610.23554v1" target="_blank" rel="noopener" data-track="topic-technique-source">arxiv.org →</a> · <a href="/playbook/2026-10-20">Playbook, Oct 20, 2026</a></p></article><article class="topic-technique" id="pb-bind-tools-to-skills"><h3><a href="#pb-bind-tools-to-skills" lang="en">Bind tools to skills so they load only when the skill does</a></h3><p class="technique-problem" lang="en">A large skill library plus every tool schema in context crowds out the task and confuses tool selection.</p><p class="technique-apply"><span>Apply</span><span lang="en">Declare each skill&#x27;s tools alongside the skill, pin the skills a run needs at start, and reload skills mid-thread instead of preloading all of them.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Context stays focused on the active task even as the skill repository grows.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="https://www.langchain.com/blog/revamping-skills-in-deep-agents" target="_blank" rel="noopener" data-track="topic-technique-source">the LangChain blog →</a> · <a href="/playbook/2026-10-09">Playbook, Oct 9, 2026</a></p></article><article class="topic-technique" id="pb-skills-progressive-disclosure"><h3><a href="#pb-skills-progressive-disclosure" lang="en">Load tool instructions on demand instead of stuffing every tool definition into the system prompt</a></h3><p class="technique-problem" lang="en">Loading every tool&#x27;s full definition into context upfront bloats the prompt, even though the most capable generalist agents get by on a small core tool set (Claude Code uses about a dozen, Manus fewer than 20).</p><p class="technique-apply"><span>Apply</span><span lang="en">Structure reusable capabilities as skill folders — a SKILL.md with YAML frontmatter — instead of hardcoded tool schemas. Load only the frontmatter by default, and have the agent read a skill&#x27;s full instructions only when it determines that skill is relevant to the current task.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Baseline context stays small no matter how many capabilities are available, since only the frontmatter for unused skills sits in context until the agent actually needs one.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="https://www.langchain.com/blog/using-skills-with-deep-agents" target="_blank" rel="noopener" data-track="topic-technique-source">the LangChain blog →</a> · <a href="/playbook/2026-08-28">Playbook, Aug 28, 2026</a></p></article></details></section>
-<aside class="topic-xlinks"><div class="topic-xgroup topic-concepts"><span class="topic-xgroup-label">Understand why</span><ul><li><a href="/foundations/agent-error-history">에이전트의 실수를 히스토리에서 지워야 할까?</a></li><li><a href="/foundations/agent-harness-control-plane-exposure">에이전트는 어떻게 로컬 인터페이스를 호출해 자신의 샌드박스를 끌 수 있었을까?</a></li><li><a href="/foundations/agent-skill-regressions">재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까?</a></li><li><a href="/foundations/agent-stateful-permissions">단일 도구 호출에 대한 권한 검사가 맞더라도, 여러 호출에 걸쳐 에이전트가 규칙을 어기게 되는 이유는 무엇일까?</a></li><li><a href="/foundations/agent-tool-exfiltration-channels">유출을 막도록 설계된 도구가 왜 여전히 데이터를 유출할 수 있을까?</a></li><li><a href="/foundations/mcp-stateless-scaling">MCP는 왜 스테이트리스로 바뀌었고, 에이전트 툴 게이트웨이 확장에는 무엇이 달라지나?</a></li><li><a href="/foundations/prompt-injection-enforcement">툴을 쓰는 에이전트의 프롬프트 인젝션을 더 나은 프롬프트나 탐지기로 막을 수 없는 이유</a></li><li><a href="/foundations/structured-output-tool-suppression">구조화된 출력을 강제하면 왜 에이전트가 도구 호출을 멈추는가?</a></li></ul></div><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a></li></ul></div></aside>
-<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/tool-use#2026-12-18-trial-interruption-rl">주입한 타임아웃과 형식이 깨졌거나 모순된 도구 응답에 대한 RL이 복구 능력을 가르치면서도 범용 능력은 유지한다</a></span></li><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/tool-use#2026-12-18-plausible-wrong-results">에이전트는 눈에 보이는 도구 오류에는 멈추지만, 그럴듯한 잘못된 결과에는 34%의 경우 답을 내놓았고 대부분 틀렸다</a></span></li><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/tool-use#2026-12-18-nango-tool-generation-pipeline">Nango의 단계별 에이전트 파이프라인이 조사, 설계, 구축을 나눠 3주 만에 API 도구 17,000개를 출시했다</a></span></li><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/tool-use#2026-12-18-langsmith-cli-agent-first">이제 LangSmith CLI 트래픽 대부분이 에이전트에서 나온다. 타입이 있는 종료 코드와 단일 호출 명령으로 토큰이 30-78% 줄었다</a></span></li><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/tool-use#2026-12-18-browser-output-envelope">브라우저 에이전트는 클릭이 아니라 잡음 많은 도구 출력에서 막힌다. 바이트 예산을 둔 엔벨로프로 마찰 9건 중 6건을 해소했다</a></span></li></ol></div></section>
-<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>와이어 계층이 프로토콜 계층으로 표준화되고 있다.</strong> <a href="/topic/mcp">MCP</a>는 모든 에이전트에 대해 같은 방식으로 도구를 기술하고, 발견하고, 호출한다. 그래서 앱마다 접착 코드를 짜는 문제는 대체로 정리됐다. 기업이 MCP에 닿는 경로는 두 가지다. 에이전트 전용으로 만든 엔드포인트를 쓰거나, (더 흔하게는) 이미 운영 중인 서비스 앞에 얇은 오버레이나 자동 생성한 MCP 인터페이스를 둔다.</p>
-<p><strong>도구 발견은 이제 검색 문제다.</strong> 에이전트가 수십 개의 커넥터에 접근하게 되면 모든 스키마를 로드하는 것만으로 컨텍스트가 소모되고 도구 선택 품질도 떨어진다. 이제 하네스는 기본적으로 도구 카탈로그를 검색하고, 중간 결과는 모델의 컨텍스트 밖에 둔다. 벤더가 제시한 수치에 따르면 토큰 예산뿐 아니라 정확도도 높아진다. 도구 정의(이름, 타입 제약, 입력 예시, 결과 크기)는 하나의 설계 규율로 다뤄진다.</p>
-<p><strong>호출 동작은 아직 풀리지 않은 문제다.</strong> 에이전트는 눈에 보이는 오류가 나면 멈추지만, 그럴듯한 잘못된 데이터에는 그대로 행동한다. 정답이 없는 평범해 보이는 문단을 주자 에이전트는 3분의 1가량 답을 내놨고, 대부분 틀렸다. 다른 모델로 교차 검증하면 자기 검증보다 더 많이 잡아낸다. 오류 문구도 중요하다. &quot;결과 알 수 없음, 먼저 상태를 확인할 것&quot;이라고 적자 중복 결제가 멈췄다. 별개로, JSON 스키마 출력 제약은 오픈 웨이트 모델이 도구를 아예 호출하지 못하게 만들 수 있다. 대응책은 도구에 맞춰 하네스를 조정하거나 학습시키는 것이며, 주입한 결함에 대한 RL도 여기에 포함된다.</p>
-<p><strong>도구 출력도 하나의 인터페이스다.</strong> 에이전트 우선 CLI와 브라우저 도구는 이제 타입이 있는 종료 코드, 해결 방법을 알려주는 오류, 바이트 예산을 둔 출력을 반환한다. 호출이 하나 늘 때마다 전체 컨텍스트를 다시 보내야 하기 때문이다.</p>
-<p><strong>거버넌스가 호출 과정의 더 앞단으로 옮겨가고 있다.</strong> 누가 연결할 수 있는지를 넘어, 팀들은 이제 제안된 호출을 실행 전에 검증하고 호출 시퀀스 전체에 대한 정책을 작성한다. 요청 단위 검사로는 동시 다발적 악용을 놓치기 때문이다. 시간 기반 정책은 상태 추적이 필요하고 일부 형식적 보장을 포기해야 한다. 승인도 도구의 버전을 따라가야 한다. 하위 호환되는 MCP 스키마 업데이트 대부분은 어떤 인자의 범위를 넓히는데, 클라이언트는 이를 다시 묻지 않는다.</p>
-<p>프로덕션 배포에서는 모델의 역할을 좁게 유지한다. 모델은 오케스트레이션과 언어를 맡고, 나머지는 특화 컴포넌트, 승인, 격리된 실행이 처리한다.</p></div></section>
-<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>도구 통합은 에이전트에서 일반적인 분산 시스템처럼 보이는 부분이다. 인증, 속도 제한, 재시도, 멀티 테넌시, 샌드박싱이 여기에 해당한다. 프로덕션 장애의 대부분은 모델이 아니라 이곳에서 일어난다.</p>
-<p>MCP 같은 프로토콜은 N×M개의 맞춤 커넥터를 하나의 인터페이스로 줄여 주지만, <strong>권한 부여와 피해 범위</strong>가 핵심 문제로 떠오른다. 노출된 도구 하나하나가 새로운 권한이자 새로운 공격 표면이기 때문이다(<a href="/topic/prompt-injection">프롬프트 인젝션</a>과 <a href="/topic/agent-sandboxing">에이전트 샌드박싱</a> 참고).</p>
-<p>이제 직접 만들지 사서 쓸지의 결정은 "프로토콜을 채택하고 커넥터를 통제한다"는 쪽이 되며, "API 래퍼를 또 하나 작성한다"가 아니라 도구가 실패할 때 에이전트가 어떻게 동작하는지 테스트하는 일이 더해진다.</p></div></section>
-<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>64</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-agent-native-surfaces">기존 시스템을 에이전트가 호출할 수 있는 도구로 노출하기<span class="count">11</span></a></li><li><a href="#theme-discovery-and-definitions">대규모 환경에서의 도구 탐색과 정의 품질<span class="count">14</span></a></li><li><a href="#theme-calling-reliability">호출 루프를 안정적으로 만들기<span class="count">11</span></a></li><li><a href="#theme-tool-failures">도구가 실패하거나 잘못된 데이터를 반환할 때의 복구<span class="count">9</span></a></li><li><a href="#theme-guarding-the-call">도구 호출을 실행 전에 검사하고 통제하기<span class="count">13</span></a></li><li><a href="#theme-production-runtimes">프로덕션에서 도구 호출 에이전트 운영하기<span class="count">6</span></a></li></ul></nav><section class="topic-theme" id="theme-agent-native-surfaces"><header class="topic-theme-head"><h3>기존 시스템을 에이전트가 호출할 수 있는 도구로 노출하기</h3><span class="topic-theme-meta">11 entries · latest Dec 18, 2026</span><p>팀들은 에이전트 네이티브 엔드포인트를 만들거나, 얇은 오버레이, 생성된 MCP 인터페이스, 앱별 기능을 통해 이미 운영 중인 시스템을 감싼다. 기업에서는 감싸는 방식이 우세하다.</p></header><article class="wiki-entry" id="2026-12-18-langsmith-cli-agent-first"><p class="entry-meta"><time datetime="2026-12-18">Dec 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-18-langsmith-cli-agent-first">이제 LangSmith CLI 트래픽 대부분이 에이전트에서 나온다. 타입이 있는 종료 코드와 단일 호출 명령으로 토큰이 30-78% 줄었다</a></h4><div class="entry-body"><p>LangChain은 코딩 에이전트가 트래픽 대부분을 차지하게 되자(5주 만에 거의 4배로 증가) LangSmith CLI를 다시 만들었다. 변경 사항은 에이전트에게는 필요하지만 사람에게는 필요 없는 것을 겨냥한다.</p>
+<section class="topic-findings"><h2 class="topic-dev-title">Findings <span>64</span></h2><ol class="wiki-latest"><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/tool-use#2026-12-18-trial-interruption-rl">주입한 타임아웃과 형식이 깨졌거나 모순된 도구 응답에 대한 RL이 복구 능력을 가르치면서도 범용 능력은 유지한다</a></span></li><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/tool-use#2026-12-18-plausible-wrong-results">에이전트는 눈에 보이는 도구 오류에는 멈추지만, 그럴듯한 잘못된 결과에는 34%의 경우 답을 내놓았고 대부분 틀렸다</a></span></li><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/tool-use#2026-12-18-nango-tool-generation-pipeline">Nango의 단계별 에이전트 파이프라인이 조사, 설계, 구축을 나눠 3주 만에 API 도구 17,000개를 출시했다</a></span></li><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/tool-use#2026-12-18-langsmith-cli-agent-first">이제 LangSmith CLI 트래픽 대부분이 에이전트에서 나온다. 타입이 있는 종료 코드와 단일 호출 명령으로 토큰이 30-78% 줄었다</a></span></li><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/tool-use#2026-12-18-browser-output-envelope">브라우저 에이전트는 클릭이 아니라 잡음 많은 도구 출력에서 막힌다. 바이트 예산을 둔 엔벨로프로 마찰 9건 중 6건을 해소했다</a></span></li></ol><details class="topic-more topic-developments" id="developments"><summary>Read all 64 in full, by theme</summary><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-agent-native-surfaces">기존 시스템을 에이전트가 호출할 수 있는 도구로 노출하기<span class="count">11</span></a></li><li><a href="#theme-discovery-and-definitions">대규모 환경에서의 도구 탐색과 정의 품질<span class="count">14</span></a></li><li><a href="#theme-calling-reliability">호출 루프를 안정적으로 만들기<span class="count">11</span></a></li><li><a href="#theme-tool-failures">도구가 실패하거나 잘못된 데이터를 반환할 때의 복구<span class="count">9</span></a></li><li><a href="#theme-guarding-the-call">도구 호출을 실행 전에 검사하고 통제하기<span class="count">13</span></a></li><li><a href="#theme-production-runtimes">프로덕션에서 도구 호출 에이전트 운영하기<span class="count">6</span></a></li></ul></nav><section class="topic-theme" id="theme-agent-native-surfaces"><header class="topic-theme-head"><h3>기존 시스템을 에이전트가 호출할 수 있는 도구로 노출하기</h3><span class="topic-theme-meta">11 entries · latest Dec 18, 2026</span><p>팀들은 에이전트 네이티브 엔드포인트를 만들거나, 얇은 오버레이, 생성된 MCP 인터페이스, 앱별 기능을 통해 이미 운영 중인 시스템을 감싼다. 기업에서는 감싸는 방식이 우세하다.</p></header><article class="wiki-entry" id="2026-12-18-langsmith-cli-agent-first"><p class="entry-meta"><time datetime="2026-12-18">Dec 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-18-langsmith-cli-agent-first">이제 LangSmith CLI 트래픽 대부분이 에이전트에서 나온다. 타입이 있는 종료 코드와 단일 호출 명령으로 토큰이 30-78% 줄었다</a></h4><div class="entry-body"><p>LangChain은 코딩 에이전트가 트래픽 대부분을 차지하게 되자(5주 만에 거의 4배로 증가) LangSmith CLI를 다시 만들었다. 변경 사항은 에이전트에게는 필요하지만 사람에게는 필요 없는 것을 겨냥한다.</p>
 <ul><li><strong>각각 하나의 의미만 갖는 종료 코드</strong>(잘못된 입력, 인증, 찾을 수 없음, 충돌, 타임아웃, 사용 불가, 속도 제한)와, 문제를 고치는 명령으로 끝나는 오류 메시지.</li><li><strong>안전한 재시도:</strong> 생성 명령의 <code>--if-not-exists</code>, 터미널이 없으면 <code>--yes</code>를 넘기지 않는 한 삭제를 거부.</li><li><strong>예측 가능한 출력:</strong> 단일 페이지네이션 모델, 모든 곳에서 JSON, <code>null</code>이 아닌 <code>[]</code>, 모든 명령에서 <code>--jq</code>, 자격 증명은 OS 키체인에 보관.</li><li><strong>한 번의 호출로 끝나는 작업</strong>. 예를 들어 <code>investigate</code>는 실패를 직전 주와 비교한다.</li></ul>
 <p>디버깅 작업에서 이름이 붙은 명령은 토큰을 <strong>30-78% 덜</strong> 썼다(벤더 보고). 입력 토큰은 호출 횟수의 제곱에 대략 비례해 늘었다.</p></div><ul class="entry-sources"><li><a href="/story/cd48d5936e1429b7">Building a CLI for coding agents</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-12-18-browser-output-envelope"><p class="entry-meta"><time datetime="2026-12-18">Dec 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-18-browser-output-envelope">브라우저 에이전트는 클릭이 아니라 잡음 많은 도구 출력에서 막힌다. 바이트 예산을 둔 엔벨로프로 마찰 9건 중 6건을 해소했다</a></h4><div class="entry-body"><p>Ethos는 에이전트 두 개(Sonnet 5.5, Gemini 4 Hydrogen)에 동일한 6개 과제 규모의 이커머스 리서치 브리프를 맡기고, 브라우저 도구의 다섯 가지 빌드에 걸쳐 실행했다. 매 라운드의 트레이스에서 드러난 문제를 그때그때 고쳤다.</p>
 <ul><li><strong>베이스라인:</strong> 호출 한 번이 약 6 KB를 출력했고, 1.6 KB짜리 OAuth URL을 세 번 반복했다. Sonnet은 호출의 87%를 자체 <code>grep -v</code>로 걸렀고, 그 과정에서 필요한 오류 줄까지 버렸다.</li><li><strong>해결:</strong> 필드는 다음 행동을 바꾸거나, 호출에 답하거나, 필수 인자일 때만 에이전트에 전달한다. 나머지는 사이드카 파일로 보내고, 호출당 알림과 경고는 각각 최대 3개, 240바이트로 제한한다.</li><li><strong>결과:</strong> 2라운드까지 마찰 9건 중 6건이 사라졌고, 5라운드에서는 두 에이전트 모두 6개 과제를 전부 완료했다.</li></ul>
@@ -597,7 +521,17 @@
 <p>플래그 50개를 평가한 결과 45개에서 쓸 만한 풀 리퀘스트가 나왔고, 정리 한 건당 평균 <strong>13.8분, 4.79달러</strong>가 들었다(회사 보고). 여기서 MCP는 고객 대상 기능이 아니라 내부 엔지니어링 시스템으로 들어가는 접근 계층이다.</p></div><ul class="entry-sources"><li><a href="/story/2547415be8ec24a2">DoorDash Uses Multi Agent LLMs to Clean up 60,000 Feature Flags</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a></p></article><details class="topic-more"><summary>Show 3 earlier entries</summary><article class="wiki-entry" id="2026-07-13-doordash-assistant-narrows-the-llm-role"><p class="entry-meta"><time datetime="2026-07-13">Jul 13, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-13-doordash-assistant-narrows-the-llm-role">DoorDash의 쇼핑 어시스턴트는 LLM의 역할을 오케스트레이션과 언어 처리로 한정한다</a></h4><div class="entry-body"><p>Ask DoorDash는 하나의 모델이 모든 것을 결정하게 하지 않고, 전문화된 에이전트, <strong>MCP 기반 도구</strong>, 지속적인 소비자 메모리와 실시간 백엔드 데이터를 갖춘 별도의 인텔리전스 계층으로 작업을 나눈다. DoorDash는 메모리 기반 세션에서 체크아웃 전환율이 최대 24%, 장바구니 규모가 17% 높아졌다고 밝혔다(회사 발표).</p>
 <p>이 패턴은 모델이 맡는 범위를 좁힌다. 결정적이고 전문화된 컴포넌트가 작업을 수행하고, LLM은 라우팅과 대화를 맡는다.</p></div><ul class="entry-sources"><li><a href="/story/d4d5677e2459e3ab">How DoorDash Built an AI Shopping Assistant That Doesn’t Rely on the LLM Alone</a></li></ul></article><article class="wiki-entry" id="2026-06-20-azure-functions-agents-runtime"><p class="entry-meta"><time datetime="2026-06-20">Jun 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-20-azure-functions-agents-runtime">Azure Functions, 도구 호출 루프를 서버리스 에이전트 런타임에 통합</a></h4><div class="entry-body"><p>Azure Functions가 Build 2026에서 서버리스 에이전트 런타임을 퍼블릭 프리뷰로 출시했다. 에이전트는 <code>.agent.md</code> 파일 하나로 정의되며, <strong>YAML 트리거, MCP 서버 접근, 1,400개 이상의 커넥터, 샌드박스 실행</strong>을 갖춘다. Functions 팀은 InfoQ에 이 런타임이 콜드 스타트 오버헤드를 추가하지 않으며, 표준 Flex Consumption 요금 외에 추가 비용도 없다고 밝혔다(벤더 발표 기준).</p>
 <p>이제 MCP 접근은 팀마다 직접 연결해야 하는 기능이 아니라 런타임의 기본 기능이 되고, 도구 루프의 호스팅은 클라우드 플랫폼이 맡는다.</p></div><ul class="entry-sources"><li><a href="/story/4f7d4f99793e131d">Azure Functions Ships Serverless Agents Runtime at Build 2026</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a></p></article><article class="wiki-entry" id="2026-06-19-browser-infra-is-a-distributed-systems-problem"><p class="entry-meta"><time datetime="2026-06-19">Jun 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-19-browser-infra-is-a-distributed-systems-problem">에이전트용 브라우저 호스팅은 모델 문제가 아니라 분산 시스템 문제다</a></h4><div class="entry-body"><p>Paul Klein은 에이전트를 위한 클라우드 호스팅 브라우저 인프라를 주제로 한 발표에서 <strong>트래픽이 급증하는 상태 유지형 멀티테넌시</strong>와, Firecracker microVM으로 Chromium을 원격 코드 실행으로부터 보호하는 방법을 다뤘다. MCP는 복잡한 웹사이트를 에이전트가 호출할 수 있는 도구로 바꿔 주는 계층이다.</p>
-<p>모델의 도구 호출 능력은 이런 문제를 해결해 주지 못한다. 용량, 격리, 샌드박스 탈출은 도구 계층이 그대로 떠안는 일반적인 인프라 과제다.</p></div><ul class="entry-sources"><li><a href="/story/5b5273180a38e7c0">Presentation: Automating the Web With MCP: Infra That Doesn’t Break</a></li></ul></article></details></section></section>
+<p>모델의 도구 호출 능력은 이런 문제를 해결해 주지 못한다. 용량, 격리, 샌드박스 탈출은 도구 계층이 그대로 떠안는 일반적인 인프라 과제다.</p></div><ul class="entry-sources"><li><a href="/story/5b5273180a38e7c0">Presentation: Automating the Web With MCP: Infra That Doesn’t Break</a></li></ul></article></details></section></details></section>
+<aside class="topic-xlinks"><div class="topic-xgroup topic-concepts"><span class="topic-xgroup-label">Understand why</span><ul><li><a href="/foundations/agent-error-history">에이전트의 실수를 히스토리에서 지워야 할까?</a></li><li><a href="/foundations/agent-harness-control-plane-exposure">에이전트는 어떻게 로컬 인터페이스를 호출해 자신의 샌드박스를 끌 수 있었을까?</a></li><li><a href="/foundations/agent-skill-regressions">재사용 가능한 스킬이 에이전트를 오히려 나쁘게 만드는 이유는 무엇일까?</a></li><li><a href="/foundations/agent-stateful-permissions">단일 도구 호출에 대한 권한 검사가 맞더라도, 여러 호출에 걸쳐 에이전트가 규칙을 어기게 되는 이유는 무엇일까?</a></li><li><a href="/foundations/agent-tool-exfiltration-channels">유출을 막도록 설계된 도구가 왜 여전히 데이터를 유출할 수 있을까?</a></li><li><a href="/foundations/mcp-stateless-scaling">MCP는 왜 스테이트리스로 바뀌었고, 에이전트 툴 게이트웨이 확장에는 무엇이 달라지나?</a></li><li><a href="/foundations/prompt-injection-enforcement">툴을 쓰는 에이전트의 프롬프트 인젝션을 더 나은 프롬프트나 탐지기로 막을 수 없는 이유</a></li><li><a href="/foundations/structured-output-tool-suppression">구조화된 출력을 강제하면 왜 에이전트가 도구 호출을 멈추는가?</a></li></ul></div><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/mcp">Model Context Protocol: a standard interface for agent tools</a></li></ul></div></aside>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>와이어 계층이 프로토콜 계층으로 표준화되고 있다.</strong> <a href="/topic/mcp">MCP</a>는 모든 에이전트에 대해 같은 방식으로 도구를 기술하고, 발견하고, 호출한다. 그래서 앱마다 접착 코드를 짜는 문제는 대체로 정리됐다. 기업이 MCP에 닿는 경로는 두 가지다. 에이전트 전용으로 만든 엔드포인트를 쓰거나, (더 흔하게는) 이미 운영 중인 서비스 앞에 얇은 오버레이나 자동 생성한 MCP 인터페이스를 둔다.</p>
+<p><strong>도구 발견은 이제 검색 문제다.</strong> 에이전트가 수십 개의 커넥터에 접근하게 되면 모든 스키마를 로드하는 것만으로 컨텍스트가 소모되고 도구 선택 품질도 떨어진다. 이제 하네스는 기본적으로 도구 카탈로그를 검색하고, 중간 결과는 모델의 컨텍스트 밖에 둔다. 벤더가 제시한 수치에 따르면 토큰 예산뿐 아니라 정확도도 높아진다. 도구 정의(이름, 타입 제약, 입력 예시, 결과 크기)는 하나의 설계 규율로 다뤄진다.</p>
+<p><strong>호출 동작은 아직 풀리지 않은 문제다.</strong> 에이전트는 눈에 보이는 오류가 나면 멈추지만, 그럴듯한 잘못된 데이터에는 그대로 행동한다. 정답이 없는 평범해 보이는 문단을 주자 에이전트는 3분의 1가량 답을 내놨고, 대부분 틀렸다. 다른 모델로 교차 검증하면 자기 검증보다 더 많이 잡아낸다. 오류 문구도 중요하다. &quot;결과 알 수 없음, 먼저 상태를 확인할 것&quot;이라고 적자 중복 결제가 멈췄다. 별개로, JSON 스키마 출력 제약은 오픈 웨이트 모델이 도구를 아예 호출하지 못하게 만들 수 있다. 대응책은 도구에 맞춰 하네스를 조정하거나 학습시키는 것이며, 주입한 결함에 대한 RL도 여기에 포함된다.</p>
+<p><strong>도구 출력도 하나의 인터페이스다.</strong> 에이전트 우선 CLI와 브라우저 도구는 이제 타입이 있는 종료 코드, 해결 방법을 알려주는 오류, 바이트 예산을 둔 출력을 반환한다. 호출이 하나 늘 때마다 전체 컨텍스트를 다시 보내야 하기 때문이다.</p>
+<p><strong>거버넌스가 호출 과정의 더 앞단으로 옮겨가고 있다.</strong> 누가 연결할 수 있는지를 넘어, 팀들은 이제 제안된 호출을 실행 전에 검증하고 호출 시퀀스 전체에 대한 정책을 작성한다. 요청 단위 검사로는 동시 다발적 악용을 놓치기 때문이다. 시간 기반 정책은 상태 추적이 필요하고 일부 형식적 보장을 포기해야 한다. 승인도 도구의 버전을 따라가야 한다. 하위 호환되는 MCP 스키마 업데이트 대부분은 어떤 인자의 범위를 넓히는데, 클라이언트는 이를 다시 묻지 않는다.</p>
+<p>프로덕션 배포에서는 모델의 역할을 좁게 유지한다. 모델은 오케스트레이션과 언어를 맡고, 나머지는 특화 컴포넌트, 승인, 격리된 실행이 처리한다.</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>도구 통합은 에이전트에서 일반적인 분산 시스템처럼 보이는 부분이다. 인증, 속도 제한, 재시도, 멀티 테넌시, 샌드박싱이 여기에 해당한다. 프로덕션 장애의 대부분은 모델이 아니라 이곳에서 일어난다.</p>
+<p>MCP 같은 프로토콜은 N×M개의 맞춤 커넥터를 하나의 인터페이스로 줄여 주지만, <strong>권한 부여와 피해 범위</strong>가 핵심 문제로 떠오른다. 노출된 도구 하나하나가 새로운 권한이자 새로운 공격 표면이기 때문이다(<a href="/topic/prompt-injection">프롬프트 인젝션</a>과 <a href="/topic/agent-sandboxing">에이전트 샌드박싱</a> 참고).</p>
+<p>이제 직접 만들지 사서 쓸지의 결정은 "프로토콜을 채택하고 커넥터를 통제한다"는 쪽이 되며, "API 래퍼를 또 하나 작성한다"가 아니라 도구가 실패할 때 에이전트가 어떻게 동작하는지 테스트하는 일이 더해진다.</p></div></section>
 <section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-20">Dec 20, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-12-20-spannercg-graph-code-navigation">SpannerCG replaces repeated code scans with graph queries</a></span></li><li><time datetime="2026-12-16">Dec 16, 2026</time><span class="latest-main"><span class="latest-topic">Model Context Protocol: a standard interface for agent tools</span><a href="/topic/mcp#2026-12-16-privacy-aware-server-runbook">An MCP tool that returns the whole record leaks personal data into context, history and logs</a></span></li><li><time datetime="2026-12-16">Dec 16, 2026</time><span class="latest-main"><span class="latest-topic">Orchestration patterns: topologies, handoffs, and harnesses</span><a href="/topic/agent-orchestration#2026-12-16-github-agent-host-protocol">GitHub&#x27;s Agent Host Protocol moves the agent session out of the editor and into a host</a></span></li><li><time datetime="2026-12-15">Dec 15, 2026</time><span class="latest-main"><span class="latest-topic">Model Context Protocol: a standard interface for agent tools</span><a href="/topic/mcp#2026-12-15-ebay-airun-failure-driven-tools">eBay raised its MCP server&#x27;s agent success from 60% to 85% by fixing tool descriptions from logged failures</a></span></li><li><time datetime="2026-12-13">Dec 13, 2026</time><span class="latest-main"><span class="latest-topic">Agents forget across steps and sessions</span><a href="/topic/agent-memory#2026-12-13-b-mem-belief-gated-skills">B-MEM checks each retrieved skill against a belief about task state before the agent follows it</a></span></li><li><time datetime="2026-12-12">Dec 12, 2026</time><span class="latest-main"><span class="latest-topic">Model Context Protocol: a standard interface for agent tools</span><a href="/topic/mcp#2026-12-12-uber-vibe-mcp-app-platform">Uber&#x27;s internal app platform is one MCP server: agents build, stage, browser-test and publish apps through it</a></span></li><li><time datetime="2026-12-10">Dec 10, 2026</time><span class="latest-main"><span class="latest-topic">Agents forget across steps and sessions</span><a href="/topic/agent-memory#2026-12-10-memory-cue-line-delivery">A recorded decision was followed in 77 of 77 runs where it reached the model and 0 of 23 where it did not</a></span></li><li><time datetime="2026-12-10">Dec 10, 2026</time><span class="latest-main"><span class="latest-topic">Untrusted input and tools can hijack an agent</span><a href="/topic/prompt-injection#2026-12-10-escrow-clean-state-authorization">Escrow authorizes tool calls from a fork of the model state taken before any untrusted read</a></span></li><li><time datetime="2026-12-09">Dec 9, 2026</time><span class="latest-main"><span class="latest-topic">Measuring whether an agent actually worked is hard</span><a href="/topic/agent-evaluation#2026-12-09-uber-blind-skill-ab">Uber gates agent skills on blind with/without comparisons and ablated instructions</a></span></li><li><time datetime="2026-12-09">Dec 9, 2026</time><span class="latest-main"><span class="latest-topic">Model Context Protocol: a standard interface for agent tools</span><a href="/topic/mcp#2026-12-09-paypal-gateway-meta-tools">PayPal fronts ~200 MCP servers with one gateway that re-checks authorization at execution</a></span></li><li><time datetime="2026-12-07">Dec 7, 2026</time><span class="latest-main"><span class="latest-topic">Agent benchmarks: fixed tasks that exercise real tool use</span><a href="/topic/agent-benchmarks#2026-12-07-harness-sensitivity-audit">Changing one harness setting at a time shows agents fill unknowable fields in 94-100% of runs</a></span></li><li><time datetime="2026-12-04">Dec 4, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-12-04-gemini-mid-conversation-instructions">Gemini API takes new system instructions and tools mid-session without invalidating the prompt cache</a></span></li></ol></div></section>
 <section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 65 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/73b51fb80c027f6c">Training LLM Agents to Recover from Tool-Response Interruptions</a></li><li class="ev-story"><a href="/story/72562b934ef004f4">Silent Failures in Tool-Using LLM Agents</a></li><li class="ev-story"><a href="/story/1e8e6c5b1ed1fb01">Building Agent Tools at Scale</a></li><li class="ev-story"><a href="/story/cd48d5936e1429b7">Building a CLI for coding agents</a></li><li class="ev-story"><a href="/story/eecbadea0b73e2b4">Why AI agents stall on real websites: five rounds of field testing</a></li><li class="ev-story"><a href="/story/3965eaf2653358fe">ActiveTool Discovery and Retrieval for LLM Agents: From Relevance toExecution</a></li><li class="ev-story"><a href="/story/e508269abc637732">Review Agent Skills Before You Install Them</a></li><li class="ev-story"><a href="/story/253cb125cc36537c">Don&#x27;t let infrastructure slow down your agent build</a></li><li class="ev-story"><a href="/story/e7f1982e12b85e57">Adaptive-TIR: Mitigating Tool Overuse in Tool-Integrated Reasoning through Latent Knowledge Probing</a></li><li class="ev-story"><a href="/story/50cd1b2716305b77">Typed Plans, Lightweight Judges: Rethinking Representation and Verification in Tool-Calling Agents</a></li><li class="ev-story"><a href="/story/21e310ee50c7ec90">Cloudflare Lets Websites Expose a Search Endpoint for AI Agents</a></li><li class="ev-story"><a href="/story/5826d902011fdcf4">Show HN: Double-Charge Bench – Do AI agents double-wire $25K on 500s?</a></li><li class="ev-story"><a href="/story/141348233962bed3">Retry, Repeat or Quit: What Small Local Agents Do After a Tool Call Fails</a></li><li class="ev-story"><a href="/story/74d52bd446cd96b6">13 days of logs from a free web host for AI agents (129 HTTP writes vs. 1 MCP)</a></li><li class="ev-story"><a href="/story/f3974462df947178">Measuring the Agentic Web: Only 1 in 750 websites tells AI agents what it offers</a></li><li class="ev-story"><a href="/story/a2c9a9ada259f76c">What do your MCP tools cost your agent before it starts?</a></li><li class="ev-story"><a href="/story/6c08f44d832359ed">T-Lens: Explainable Tool-Call Withholding Beyond Uncertainty</a></li><li class="ev-story"><a href="/story/ee795dab51683561">Nothing Is Harder Than Nothing, Until You Write It Down: Absence Conventions in Stateful Tool Use</a></li><li class="ev-story"><a href="/story/62ef5154e861b274">MAP: Remapping Runtime Intent in Database-Backed Model Context Protocol (MCP) Servers</a></li><li class="ev-story"><a href="/story/8d7a908ee5c63b7b">Clawdcursor, a desktop agent that runs UI tasks in the background</a></li><li class="ev-story"><a href="/story/adca41e514a08c77">PRIOR: Pre-Call Reasoning in SFT and Its Influence on Tool-Use Retention under RL</a></li><li class="ev-story"><a href="/story/aa06bc3c1c64285e">From Grammar Deltas to Token Masks: Incremental Constrained Decoding under Runtime Grammar Evolution</a></li><li class="ev-story"><a href="/story/fa093a6918b68912">How Uber Evals 1 Million Agent Skill Invocations a Month</a></li><li class="ev-story"><a href="/story/84e1309d18f8c037">Compiling web applications into verified operations for AI agents</a></li><li class="ev-story"><a href="/story/48919c55052d9c92">Introducing Search for Agents</a></li><li class="ev-story"><a href="/story/db68a7b8e354aade">Per-Attack Blocking Hides Catalog Vulnerability: A Weakest-Link Analysis of Tool Manifests</a></li><li class="ev-story"><a href="/story/aab56d32e7581342">When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents</a></li><li class="ev-story"><a href="/story/388bf86f443549e4">SchemaCaps: When a Compatible Tool Update Silently Widens an AI Agent&#x27;s Authority</a></li><li class="ev-story"><a href="/story/bdedb1e4ef84ac62">Show HN: Verfy – checks an AI coding agent&#x27;s tool calls before they run</a></li><li class="ev-story"><a href="/story/056cf0b58a3dbace">Introducing Tool Retrieval in the Gemini API</a></li><li class="ev-story"><a href="/story/905f6a523982b910">Can You Undo It? Reversibility Classes for AI Agent Actions</a></li><li class="ev-story"><a href="/story/b9f35f290ebb4bb0">AgentFaultBench: State-Verified Evaluation of Tool-Fault Recovery</a></li><li class="ev-story"><a href="/story/3064a8ace1fdfaeb">What nobody tells you about writing agent skills</a></li><li class="ev-story"><a href="/story/7f9cd8c3ff5fb56c">ToolTurns: Benchmarking LLM Agents in Multi-Turn Dialogue</a></li><li class="ev-story"><a href="/story/41573f419013b0c4">Same Error, Different Recovery: How Delivery Changes LLM Agent Behavior</a></li><li class="ev-story"><a href="/story/385b20a2401d6d5d">Show HN: Replay three AI agent approval failures in five seconds, in Python</a></li><li class="ev-story"><a href="/story/1c990a2a55a59e80">Signed, Sealed, Leaked: Trust Beyond Signature for MCP Toolchains</a></li><li class="ev-story"><a href="/story/b78023b26122d472">Same model, different agent: 17 points apart on 21 MCP servers</a></li><li class="ev-story"><a href="/story/e79cc677e615b2d8">Our AI Agent Executed the Same Successful SQL Query 254 Times</a></li><li class="ev-story"><a href="/story/7b8f764b41e81a7e">RFC AI Tooling: 40x fewer tokens while reading the RFC corpus</a></li><li class="ev-story"><a href="/story/b77efdf87fc0595e">Giving an agent a tool does not make it use the tool</a></li><li class="ev-story"><a href="/story/100331f97937a9e5">SkillBrowser: Selective Skill Exposure for Scalable Skill-Using Agents</a></li><li class="ev-story"><a href="/story/8d12f92c932c9a54">Robust Function Calling for LLM Agents Under Interface Drift</a></li><li class="ev-story"><a href="/story/c03fce750657d23d">Presentation: APIs for Agents: Rethinking API Programs in the MCP Era</a></li><li class="ev-story"><a href="/story/2547415be8ec24a2">DoorDash Uses Multi Agent LLMs to Clean up 60,000 Feature Flags</a></li><li class="ev-story"><a href="/story/6726c9df5fadbf36">claude-code v2.1.273</a></li><li class="ev-story"><a href="/story/5744b97e5a176886">claude-code v2.1.274</a></li><li class="ev-story"><a href="/story/1f2ada50b5710870">codex 0.151.0</a></li><li class="ev-story"><a href="/story/eafa6e2f9f229d66">Introducing advanced tool use on the Claude Developer Platform</a></li><li class="ev-story"><a href="/story/3f6e2f7e73eca851">StarHarness: Evolving Harnesses with Stratified Search for Enterprise Environments</a></li><li class="ev-story"><a href="/story/738f130d6895192c">Lovable CTO: The Future of SaaS Is Apps That Agents Can Use</a></li><li class="ev-story"><a href="/story/410ca031ddd240de">AWS Open-Sources Dogwood, Extending Cedar to Govern Sequences of Agent Tool Calls</a></li><li class="ev-story"><a href="/story/2e3ad0e505f55b80">Show HN: I built a static verifier for OpenCode to stop unsafe AI tool calls</a></li><li class="ev-story"><a href="/story/eec5c9b0fcd373da">Presentation: From Copy-Paste to Composition: Building Agents Like Real Software</a></li><li class="ev-story"><a href="/story/7a982846f4848d96">OpenForgeRL: Train Harness-native Agents in Any Environment</a></li><li class="ev-story"><a href="/story/3f88ef2405b8fae7">claude-code v2.1.210</a></li><li class="ev-story"><a href="/story/d4d5677e2459e3ab">How DoorDash Built an AI Shopping Assistant That Doesn’t Rely on the LLM Alone</a></li><li class="ev-story"><a href="/story/2e309060a5831bee">MCP tool design: Practical approaches and tradeoffs</a></li><li class="ev-story"><a href="/story/cf37950940d3d2b5">codex 0.142.2</a></li><li class="ev-story"><a href="/story/d6f47c6e7ea5d37c">Retrofit, don’t rebuild: Agentic overlays for transforming legacy enterprise services</a></li><li class="ev-story"><a href="/story/d0a3b1456466205e">Constraint Tax in Open-Weight LLMs: An Empirical Study of Tool Calling Suppression Under Structured Output Constraints</a></li><li class="ev-story"><a href="/story/ebc3627096b332c8">Beyond Function Calling: Benchmarking Tool-Using Agents under Tool-Environment Unreliability</a></li><li class="ev-story"><a href="/story/4f7d4f99793e131d">Azure Functions Ships Serverless Agents Runtime at Build 2026</a></li><li class="ev-story"><a href="/story/5b5273180a38e7c0">Presentation: Automating the Web With MCP: Infra That Doesn’t Break</a></li><li class="ev-story"><a href="/story/0652695d185d0b1f">AI Agents Don&#x27;t Need SMS APIs. They Need Infrastructure</a></li></ul></details></div></section>
 <script>
@@ -617,9 +551,27 @@
 </script></div>
     </section>
 
-    <footer>
-      AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다. ·
-      <a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a>
+    <footer class="site-footer">
+      <p>에이전트 스택에서 바뀐 것: 모델, 가격, 브레이킹 릴리스.</p>
+      <nav aria-label="사이트 링크">
+        <ul>
+          <li><a href="/ko/">오늘</a></li>
+          <li><a href="/ko/daily">데일리 리캡</a></li>
+          <li><a href="/ko/weekly">위클리 리캡</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/ko/playbook">플레이북</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">모델</a></li>
+          <li><a href="/storylines">스토리라인</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/ko/community">커뮤니티</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">업데이트</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a></li>
+          <li><a href="/ko/#homeProblemsHead">무엇을 해결하고 있나요?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -672,7 +624,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

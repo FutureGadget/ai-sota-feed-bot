@@ -33,10 +33,10 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -116,7 +116,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -200,14 +199,13 @@
     .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
 
     /* ---- /map : obstacle → solution adjacency map ---- */
-    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
-      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
-      color:var(--muted); line-height:1.9; }
-    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
-      text-transform: none; margin-right:.7rem; }
-    .map-legend a { text-decoration:none; }
+    .map-legend { margin:1.6rem 0 0; padding:1rem 0 0; border-top:1px solid var(--border); }
+    .map-legend h3 { margin:0; font-size:1rem; font-weight:650; }
+    .map-legend ul { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+      gap:0 1.75rem; margin:.4rem 0 0; padding:0; list-style:none; }
+    .map-legend li { margin:0; }
+    .map-legend a { display:block; padding:.4rem 0; font-weight:600; text-decoration:none; }
     .map-legend a:hover { text-decoration:underline; }
-    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
 
     .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
     .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
@@ -277,7 +275,7 @@
       color:var(--accent); padding:.3rem 0; }
     .topic-evidence details[open] > summary { margin-bottom:.7rem; }
 
-    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    /* Findings (topic) + Recently filed (map): a dated ledger. */
     .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
     .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
       font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
@@ -288,8 +286,22 @@
     .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
       font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
 
-    /* Developments: entries grouped by theme. */
-    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    /* The guide: numbered steps, each with Do / Saves / Risk. */
+    .topic-guide { margin:.4rem 0 0; max-width:46rem; scroll-margin-top:5rem; }
+    .guide-week { margin:0 0 1.3rem; padding:.95rem 1.2rem 1rem; border:1px solid var(--border); border-radius:12px; background:var(--brief-wash); }
+    .guide-week h3 { margin:0 0 .45rem; font-size:1.05rem; font-weight:650; }
+    .guide-week .guide-body ul { padding:0; list-style:none; }
+    .guide-step { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .guide-step h3 { margin:0 0 .5rem; font-size:1.2rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .guide-n { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.3rem; }
+    .guide-body p, .guide-body ul { margin:0 0 .65rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .guide-body ul { padding-left:1.2rem; }
+    .guide-body > :last-child { margin-bottom:0; }
+
+    /* Findings: the newest by title, then every entry grouped by theme. */
+    .topic-findings { margin:2.6rem 0 0; }
+    .topic-findings > .wiki-latest a { font-weight:450; }
+    .topic-developments { scroll-margin-top:5rem; }
     .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
       font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
     .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
@@ -348,81 +360,6 @@
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
 
-    /* ---- /map : knowledge universe (orbit view) ----
-       The viewport is deliberately deep-space dark in BOTH themes — it is an
-       instrument screen framed by the page, not a themed surface. All ku-*
-       colors are therefore hardcoded to the dark palette. */
-    .ku { margin:2rem 0 .4rem; }
-    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
-    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; color:var(--label); }
-    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
-    .ku-legend { margin-left:auto; font-family:var(--font-mono);
-      font-size:.75rem; color:var(--muted); }
-    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
-      background:#070b16; border:1px solid var(--border); border-radius:3px; }
-    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
-      cursor:grab; touch-action:pan-y; }
-    .ku-canvas:active { cursor:grabbing; }
-    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
-    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
-    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
-      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
-      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
-    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
-      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
-    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
-      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
-    .ku-hud button:hover { border-color:#8fd3ff; }
-    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
-    .ku-step:hover { color:#8fd3ff; }
-    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
-      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
-    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
-      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; }
-    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
-    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
-    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
-      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
-      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
-      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
-      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
-    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
-      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
-    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
-      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
-    .ku-panel h3 { margin:0; font-family:var(--font-display);
-      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
-    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; color:#9aa6b6; }
-    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
-      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
-    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
-    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
-    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
-    .ku-row:last-child { border-bottom:0; }
-    .ku-row-solution { padding-left:1.15rem; }
-    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
-    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
-    .ku-dot-read { background:#3a465c; }
-    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
-      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
-    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
-    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
-    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
-      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
-    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
-      border:1px solid; border-radius:2px; }
-    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
-    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
-    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
-      font-size:.75rem; color:#7f8ca3; }
-    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
-      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
-
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
       .map-row { grid-template-columns:1fr; }
@@ -432,12 +369,6 @@
       .topic-section { grid-template-columns:1fr; gap:.5rem; }
       .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
       .map-recent { padding:1rem .9rem; }
-      .ku-stage { height:clamp(380px,58vh,520px); }
-      .ku-legend { margin-left:0; }
-      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
-      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
-      /* the bottom-sheet panel covers the stepper — one control at a time */
-      .ku-has-panel .ku-hud { display:none; }
     }
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
   </style>
@@ -447,28 +378,32 @@
     <header class="site-chrome" data-site-section="/map">
       <div class="site-bar">
         <a class="site-brand" href="/" aria-label="LLM Digest home"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="Site sections">
+          <a href="/" data-site-bar-destination="/"><span class="site-bar-nav-label">Today</span></a>
+          <a href="/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">Recaps</span></a>
+          <a href="/map" data-site-bar-destination="/map" aria-current="page"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">Models</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor&#x27;s Desk">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Menu</button>
         </div>
       </div>
-      <div class="site-page-heading">
-        <h1>Agent Know-How</h1>
-        <p id="meta" class="muted"></p>
-      </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/" data-site-destination="/">Live feed</a>
-        <a href="/daily" data-site-destination="/daily">Daily recap</a>
-        <a href="/weekly" data-site-destination="/weekly">Weekly recap</a>
-        <a href="/community" data-site-destination="/community">Community</a>
-        <a href="/storylines" data-site-destination="/storylines">Storylines</a>
-        <a href="/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map" aria-current="page">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/subscribe" data-site-destination="/subscribe">Email digest</a>
+      
+      <nav class="site-nav-fallback" aria-label="Menu">
+        <div class="site-nav-main">
+          <a href="/" data-site-destination="/"><span class="site-nav-text">Today</span><span class="site-nav-desc">Ranked changes to your agent stack</span></a>
+          <a href="/daily" data-site-destination="/daily"><span class="site-nav-text">Recaps</span><span class="site-nav-desc">What changed today</span></a>
+          <a href="/map" data-site-destination="/map" aria-current="page"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">Essential know-how for production agents</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">Models</span><span class="site-nav-desc">Model prices and capability</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">Actionable engineering lessons</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">Durable concept explainers</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">Storylines</span><span class="site-nav-desc">Developing stories over time</span></a>
+          <a href="/weekly" data-site-destination="/weekly"><span class="site-nav-text">Weekly recap</span><span class="site-nav-desc">What you missed this week</span></a>
+          <a href="/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">Email digest</span><span class="site-nav-desc">Get the brief by email</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="Page actions">
         <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/topic/vector-kb" data-share-title="External knowledge base: vector and graph retrieval — agent engineering" data-copied-label="Link copied">Share this page</button>
@@ -482,23 +417,12 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">External knowledge base: vector and graph retrieval</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-grounding">Retrieval</a><span class="sep">·</span>active<span class="sep">·</span>20 entries<span class="sep">·</span>20 sources<span class="sep">·</span>updated 2026-12-08</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker"><a href="/map">Agent Know-How</a></p><h1 class="wiki-headline">External knowledge base: vector and graph retrieval</h1><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-grounding">Retrieval</a><span class="sep">·</span>active<span class="sep">·</span>20 entries<span class="sep">·</span>20 sources<span class="sep">·</span>updated 2026-12-08</p></section>
       <!-- range is included in the custom hero -->
       
       <div class="topic"><div class="topic-lead"><p>Push long-term memory <em>out</em> of the context window into an external store — embeddings in a vector index, and/or a knowledge graph of entities and relations — and retrieve only the relevant slice at each step. This is how an agent &quot;remembers&quot; more than fits in a prompt.</p></div>
 <section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>7</span></h2><article class="topic-technique" id="pb-multi-vector-retrieval-rerank"><h3><a href="#pb-multi-vector-retrieval-rerank">Add a multi-vector rerank pass to catch what single-vector retrieval blends away</a></h3><p class="technique-problem">Single-vector embeddings compress a whole document into one fixed vector, so multi-part queries and exact identifiers lose precision when everything gets averaged together.</p><p class="technique-apply"><span>Apply</span><span>Keep dense single-vector retrieval for the first-pass candidate set, then rerank the top candidates with a multi-vector (late-interaction) model using MaxSim token-level scoring — Sentence Transformers v6 loads one with MultiVectorEncoder(&quot;lightonai/LateOn&quot;). Use hierarchical token pooling if the larger index becomes a problem.</span></p><p class="technique-result"><span>Expected</span><span>On NanoBEIR (13 BEIR datasets), the multi-vector model scored 0.6868 mean NDCG@10 versus 0.6764 for the dense baseline, winning on 9 of 13 datasets, at the cost of a much larger index (compressible to roughly 92MB from an uncompressed ~42x a MiniLM dense index).</span></p><p class="entry-meta">Source measured · medium effort · <a href="https://huggingface.co/blog/multi-vector-encoder" target="_blank" rel="noopener" data-track="topic-technique-source">the Hugging Face blog →</a> · <a href="/playbook/2026-08-21">Playbook, Aug 21, 2026</a></p></article><article class="topic-technique" id="pb-grounded-incident-retrieval"><h3><a href="#pb-grounded-incident-retrieval">Fan out read-only subagents to ground incident triage before an engineer looks</a></h3><p class="technique-problem">On-call engineers waste the first, most time-critical minutes of an incident manually pulling logs, deploys, and past-incident context before they can even start diagnosing.</p><p class="technique-apply"><span>Apply</span><span>On alert, fan out parallel read-only subagents that pull logs, deployments, service ownership, and historical incident data through MCP tools, ground each root-cause hypothesis against past incidents to cut noise, and keep the system advisory-only — post the hypothesis to the incident thread rather than auto-remediating.</span></p><p class="technique-result"><span>Expected</span><span>Instacart&#x27;s Blueberry delivers a grounded root-cause hypothesis within 3 minutes across 270+ Slack channels, with historical grounding lifting diagnostic accuracy from the mid-60% range to the high-90% range.</span></p><p class="entry-meta">Source measured · high effort · <a href="https://www.infoq.com/news/2026/08/instacart-blueberry-sre-ai/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="topic-technique-source">infoq.com →</a> · <a href="/playbook/2026-08-11">Playbook, Aug 11, 2026</a></p></article><article class="topic-technique" id="pb-postgres-agent-retrieval"><h3><a href="#pb-postgres-agent-retrieval">Run agent retrieval on Postgres instead of a dedicated vector DB</a></h3><p class="technique-problem">A separate vector database adds a second system to operate, and it still can&#x27;t give an agent deterministic relational context alongside semantic search.</p><p class="technique-apply"><span>Apply</span><span>Use Postgres&#x27;s own JSONB indexing for semi-structured payloads, an HNSW index (not IVFFLAT) for embeddings, and quantize vectors from 32-bit floats to 8- or 16-bit; give agents high-level DB tools plus row-level access control instead of raw SQL.</span></p><p class="technique-result"><span>Expected</span><span>One system covers both deterministic relational queries and semantic retrieval, and the source reports quantization alone delivers a 4x improvement in memory, disk, and CPU cost.</span></p><p class="entry-meta">Source measured · medium effort · <a href="https://www.infoq.com/presentations/postgres-ai-agents/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="topic-technique-source">infoq.com →</a> · <a href="/playbook/2026-07-21">Playbook, Jul 21, 2026</a></p></article><details class="topic-more"><summary>Show 4 more techniques</summary><article class="topic-technique" id="pb-collocate-vectors-with-app-data-for-simple-rag"><h3><a href="#pb-collocate-vectors-with-app-data-for-simple-rag">Collocate embeddings with application data when you don&#x27;t need a dedicated vector database</a></h3><p class="technique-problem">Running a separate vector database next to your primary store means syncing two systems and reconciling them when they drift.</p><p class="technique-apply"><span>Apply</span><span>For RAG workloads that don&#x27;t need a specialized vector engine&#x27;s full feature set, store embeddings as attributes on your existing rows using DynamoDB&#x27;s native vector index (up to 4,096 dimensions, cosine/Euclidean/dot-product distance) and query with SearchVectors. Keep dimensions and projections as small as the task allows — vector billing covers data written, data processed per search, and per-GB storage, so unnecessary dimensions cost you on every query, not just at write time.</span></p><p class="technique-result"><span>Expected</span><span>AWS reports single-digit-millisecond query latency at horizontal scale, collapsing what used to be two systems into one.</span></p><p class="entry-meta">Source claim · low effort · <a href="https://www.infoq.com/news/2026/08/aws-dynamodb-vector-search/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="topic-technique-source">infoq.com →</a> · <a href="/playbook/2026-08-18">Playbook, Aug 18, 2026</a></p></article><article class="topic-technique" id="pb-byzantine-tolerant-rag-defense"><h3><a href="#pb-byzantine-tolerant-rag-defense">Score each retrieved document&#x27;s credibility before it reaches the model</a></h3><p class="technique-problem">RAG systems that pool retrieval across sources are vulnerable to knowledge corruption — one compromised or malicious source can poison the documents the model answers from.</p><p class="technique-apply"><span>Apply</span><span>Score the credibility of each query&#x27;s retrieved documents with a graph neural network, discard the ones below a threshold, and track a reliability score per source, instead of trusting every source in the pool equally.</span></p><p class="technique-result"><span>Expected</span><span>The paper reports that this design stays robust to poisoned documents when fewer than half of the sources are malicious.</span></p><p class="entry-meta">Source claim · high effort · <a href="http://arxiv.org/abs/2608.04366v1" target="_blank" rel="noopener" data-track="topic-technique-source">arxiv.org →</a> · <a href="/playbook/2026-08-11">Playbook, Aug 11, 2026</a></p></article><article class="topic-technique" id="pb-filter-agent-memory-by-metadata-before-vector-search"><h3><a href="#pb-filter-agent-memory-by-metadata-before-vector-search">Filter agent memory by metadata before semantic search runs, not after</a></h3><p class="technique-problem">Once an agent&#x27;s memory store accumulates enough history, plain similarity search hits a precision wall — a query like &quot;billing issues&quot; pulls back semantically similar but contextually irrelevant tickets, sales chats, and disputes all mixed together.</p><p class="technique-apply"><span>Apply</span><span>Define indexable metadata keys (department, priority, time range, tenant, source_agent) on your memory resource, tagging each as LLM-inferred or strictly-consistent extraction depending on whether the value is deterministic at write time. Apply those metadata filters as a pre-filter that narrows the candidate set before vector similarity search runs, and combine tenant-level namespaces with metadata filters for multi-tenant or multi-agent deployments instead of standing up a separate memory store per dimension.</span></p><p class="technique-result"><span>Expected</span><span>AWS reports this pre-filter-then-search order keeps retrieval precision high as history grows, and lets supervisory agents in multi-agent pipelines track which agent wrote which memory to avoid duplicate escalation work.</span></p><p class="entry-meta">Source claim · medium effort · <a href="https://aws.amazon.com/blogs/machine-learning/structured-memory-filtering-with-metadata-in-agentcore-memory/" target="_blank" rel="noopener" data-track="topic-technique-source">aws.amazon.com →</a> · <a href="/playbook/2026-07-03">Playbook, Jul 3, 2026</a></p></article><article class="topic-technique" id="pb-managed-retrieval-over-diy-rag-stack"><h3><a href="#pb-managed-retrieval-over-diy-rag-stack">Point a managed search pipeline at your data instead of hand-wiring RAG</a></h3><p class="technique-problem">Standing up retrieval yourself means separately wiring crawling, chunking, embeddings, a vector store, and reranking, then keeping all of it in sync as your data changes.</p><p class="technique-apply"><span>Apply</span><span>Use a managed AI-search service that auto-crawls, chunks with overlap, embeds, indexes, and reranks on its own (e.g. `wrangler ai-search instance create --source &lt;url&gt; --type web-crawler`), then query it directly or expose it as an MCP endpoint for your agent.</span></p><p class="technique-result"><span>Expected</span><span>One managed pipeline replaces the crawling, chunking, embedding, vector-store, and reranking stack most teams hand-wire separately, with hybrid semantic-plus-keyword search and cited results built in.</span></p><p class="entry-meta">Editorial inference · low effort · <a href="https://blog.cloudflare.com/ai-search-easier/" target="_blank" rel="noopener" data-track="topic-technique-source">blog.cloudflare.com →</a> · <a href="/playbook/2026-08-07">Playbook, Aug 7, 2026</a></p></article></details></section>
-<aside class="topic-xlinks"><div class="topic-xgroup topic-concepts"><span class="topic-xgroup-label">Understand why</span><ul><li><a href="/foundations/rag-retrieval-scaling">Why does RAG accuracy degrade as the knowledge base grows, and what fixes it?</a></li></ul></div><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-memory">Agents forget across steps and sessions</a></li><li><a href="/topic/grounding">An agent&#x27;s answer is only as good as what it retrieved — and whether it can prove it</a></li></ul></div></aside>
-<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-08">Dec 8, 2026</time><span class="latest-main"><a href="/topic/vector-kb#2026-12-08-databricks-batch-ann-join">Databricks adds an ANN index to its SQL vector join for batch lookups on lakehouse tables</a></span></li><li><time datetime="2026-12-01">Dec 1, 2026</time><span class="latest-main"><a href="/topic/vector-kb#2026-12-01-milvus-unauthenticated-takeover">One unauthenticated request to Milvus&#x27;s management port disables auth for the whole cluster</a></span></li><li><time datetime="2026-11-29">Nov 29, 2026</time><span class="latest-main"><a href="/topic/vector-kb#2026-11-29-pg-pinecone-filtered-ivf">pg_pinecone adds filter-during-search vector indexes to existing pgvector columns</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/vector-kb#2026-11-18-jetriever-utility-scored-memory-retrieval">Scoring every memory for usefulness, not similarity, put the right one first in 85% of indirect queries</a></span></li><li><time datetime="2026-08-17">Aug 17, 2026</time><span class="latest-main"><a href="/topic/vector-kb#2026-08-17-dynamodb-native-vector-search">DynamoDB adds native vector search alongside application rows</a></span></li></ol></div></section>
-<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>Top-k vector similarity is the floor, not the answer.</strong> Production stacks converge on hybrid retrieval: dense vectors plus BM25-style lexical search, fused (for example with Reciprocal Rank Fusion), filtered by metadata, then reranked. Knowledge graphs cover what flat embeddings structurally miss: global context, multi-hop questions, and provenance. Graph construction is also getting cheaper, with co-occurrence graphs replacing LLM extraction.</p>
-<p><strong>The store is consolidating into infrastructure teams already run.</strong> Valkey, Elasticsearch, AlloyDB, and DynamoDB all now serve vector search next to the operational data, so a separate vector database and its sync job are increasingly optional. The trade is vendor-specific billing and features rather than a new system to operate.</p>
-<p><strong>Recall quality is earned upstream of the index.</strong> The embedding model, how structured records are serialized before embedding, and the rerank step move results more than the choice of store. A local store can reach high LongMemEval recall with no LLM in the path.</p>
-<p><strong>The open question is whether similarity is the right primitive at all.</strong> Bi-temporal relational stores, vector-symbolic memory, and co-occurrence graphs argue for exact, structured, time-aware recall. Benchmarks such as Root Memories show similarity search misses facts that are logically, not lexically, relevant. Most of these alternatives are still single projects, so treat them as design pressure on the vector default, not replacements.</p></div></section>
-<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>Adds a retrieval hop (latency) and an index to keep fresh and consistent; recall quality is only as good as chunking, embeddings, and reranking, and is hard to evaluate. Graphs add modeling and maintenance cost but answer multi-hop/connected queries vectors can&#x27;t.</p>
-<p>Folding vectors into an existing datastore removes a sync job but ties retrieval features and pricing to that vendor.</p>
-<p>Best when the durable knowledge is large, queried sparsely, and changes slower than every turn.</p></div></section>
-<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>This is the &quot;buy a database for your agent&#x27;s brain&quot; path: it scales memory well beyond the context window and is independently testable, but it turns memory into a retrieval system you own — with its own freshness, eviction, and eval burden.</p>
-<p>Check first whether the database you already run can serve vectors before adding another. Pairs with, rather than replaces, <a href="/topic/context-compaction">context compaction</a>; see <a href="/topic/grounding">grounding</a> for retrieval quality and attribution.</p></div></section>
-<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>20</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-hybrid-and-graph">Beyond top-k vectors: hybrid retrieval and knowledge graphs<span class="count">4</span></a></li><li><a href="#theme-datastores-you-run">Retrieval on the datastore you already operate<span class="count">8</span></a></li><li><a href="#theme-recall-quality">Recall is won in embeddings and ranking, not the store<span class="count">4</span></a></li><li><a href="#theme-beyond-vectors">Structured and non-vector memory designs<span class="count">4</span></a></li></ul></nav><section class="topic-theme" id="theme-hybrid-and-graph"><header class="topic-theme-head"><h3>Beyond top-k vectors: hybrid retrieval and knowledge graphs</h3><span class="topic-theme-meta">4 entries · latest Jul 1, 2026</span><p>Production recall needs dense plus lexical retrieval with a rerank, and graphs for multi-hop and provenance; graph construction is getting cheaper without LLM extraction.</p></header><article class="wiki-entry" id="2026-07-01-tigrag-token-cooccurrence-graph"><p class="entry-meta"><time datetime="2026-07-01">Jul 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-01-tigrag-token-cooccurrence-graph">TIGRAG builds a retrieval graph from token co-occurrence instead of LLM extraction</a></h4><div class="entry-body"><p>TIGRAG constructs its knowledge graph from <strong>token co-occurrence statistics</strong> (a sliding-window count over the corpus) rather than an LLM extraction pipeline, then pairs the graph with neural reranking for multi-hop retrieval.</p>
+<section class="topic-findings"><h2 class="topic-dev-title">Findings <span>20</span></h2><ol class="wiki-latest"><li><time datetime="2026-12-08">Dec 8, 2026</time><span class="latest-main"><a href="/topic/vector-kb#2026-12-08-databricks-batch-ann-join">Databricks adds an ANN index to its SQL vector join for batch lookups on lakehouse tables</a></span></li><li><time datetime="2026-12-01">Dec 1, 2026</time><span class="latest-main"><a href="/topic/vector-kb#2026-12-01-milvus-unauthenticated-takeover">One unauthenticated request to Milvus&#x27;s management port disables auth for the whole cluster</a></span></li><li><time datetime="2026-11-29">Nov 29, 2026</time><span class="latest-main"><a href="/topic/vector-kb#2026-11-29-pg-pinecone-filtered-ivf">pg_pinecone adds filter-during-search vector indexes to existing pgvector columns</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/vector-kb#2026-11-18-jetriever-utility-scored-memory-retrieval">Scoring every memory for usefulness, not similarity, put the right one first in 85% of indirect queries</a></span></li><li><time datetime="2026-08-17">Aug 17, 2026</time><span class="latest-main"><a href="/topic/vector-kb#2026-08-17-dynamodb-native-vector-search">DynamoDB adds native vector search alongside application rows</a></span></li></ol><details class="topic-more topic-developments" id="developments"><summary>Read all 20 in full, by theme</summary><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-hybrid-and-graph">Beyond top-k vectors: hybrid retrieval and knowledge graphs<span class="count">4</span></a></li><li><a href="#theme-datastores-you-run">Retrieval on the datastore you already operate<span class="count">8</span></a></li><li><a href="#theme-recall-quality">Recall is won in embeddings and ranking, not the store<span class="count">4</span></a></li><li><a href="#theme-beyond-vectors">Structured and non-vector memory designs<span class="count">4</span></a></li></ul></nav><section class="topic-theme" id="theme-hybrid-and-graph"><header class="topic-theme-head"><h3>Beyond top-k vectors: hybrid retrieval and knowledge graphs</h3><span class="topic-theme-meta">4 entries · latest Jul 1, 2026</span><p>Production recall needs dense plus lexical retrieval with a rerank, and graphs for multi-hop and provenance; graph construction is getting cheaper without LLM extraction.</p></header><article class="wiki-entry" id="2026-07-01-tigrag-token-cooccurrence-graph"><p class="entry-meta"><time datetime="2026-07-01">Jul 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-01-tigrag-token-cooccurrence-graph">TIGRAG builds a retrieval graph from token co-occurrence instead of LLM extraction</a></h4><div class="entry-body"><p>TIGRAG constructs its knowledge graph from <strong>token co-occurrence statistics</strong> (a sliding-window count over the corpus) rather than an LLM extraction pipeline, then pairs the graph with neural reranking for multi-hop retrieval.</p>
 <p>It reports matching or beating dense and LLM-extracted GraphRAG on multi-hop QA while cutting indexing time, inference latency, and prompt size. That weakens the standard objection that graph construction is too slow and costly for production.</p></div><ul class="entry-sources"><li><a href="/story/c54c0758c14bd2c6">Efficient Retrieval-Augmented Generation via Token Co-occurrence Graphs</a></li></ul></article><article class="wiki-entry" id="2026-07-01-graphrag-vector-limits"><p class="entry-meta"><time datetime="2026-07-01">Jul 1, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-01-graphrag-vector-limits">Vector RAG falls short on global context, multi-hop reasoning, and provenance</a></h4><div class="entry-body"><p>Cassie Shum&#x27;s InfoQ talk on GraphRAG names three gaps where traditional vector retrieval structurally fails: <strong>global context, multi-hop reasoning, and provenance</strong>. The proposed fix is a semantically structured knowledge graph that pushes orchestration logic down into the data layer.</p>
 <p>The graph-vs-vector choice is about what similarity search cannot answer, not taste. If your questions span documents or need a traceable source, plan for structure in the data, not more prompt logic on top.</p></div><ul class="entry-sources"><li><a href="/story/567c0f7008740f1a">Presentation: Graph RAG: Building Smarter Retrieval Workflows with Knowledge Graphs</a></li></ul></article><article class="wiki-entry" id="2026-06-18-hybrid-retrieval-rrf"><p class="entry-meta"><time datetime="2026-06-18">Jun 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-18-hybrid-retrieval-rrf">Vector search alone falls short; fuse BM25 and vector results with Reciprocal Rank Fusion</a></h4><div class="entry-body"><p>An InfoQ practitioner article describes the limits of RAG pipelines built on vector search alone, and an internal omni-search application that combines <strong>BM25 lexical results and vector results with Reciprocal Rank Fusion (RRF)</strong>.</p>
 <p>Hybrid dense-plus-lexical retrieval, usually followed by a rerank pass, is the production floor. Pure top-k similarity misses exact terms, IDs, and names that keyword search catches.</p></div><ul class="entry-sources"><li><a href="/story/425a66a9c84b30ae">Article: Why Vector Search Alone Isn&#x27;t Enough: Hybrid Retrieval for RAG</a></li></ul></article><details class="topic-more"><summary>Show 1 earlier entry</summary><article class="wiki-entry" id="2026-06-18-agent-memory-layers-compared"><p class="entry-meta"><time datetime="2026-06-18">Jun 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-18-agent-memory-layers-compared">Letta, Mem0, Graphiti, and Cognee take different stances on graph vs. vector memory</a></h4><div class="entry-body"><p>A survey of open agent-memory systems compares <strong>Letta, Mem0, Graphiti, and Cognee</strong>. Each packages external memory as a layer the agent calls, but they differ on whether facts live in a vector index, a knowledge graph of entities and relations, or both.</p>
@@ -520,7 +444,17 @@
 <p>The cost is a model call over the whole pool: about <strong>$0.008 per InMind question</strong> and $0.031 per MemoryAgentBench question. That is cheap for a small personal store and grows linearly with pool size, so for large stores it works as a reranker behind a cheap first-stage filter.</p></div><ul class="entry-sources"><li><a href="/story/b5bf234c229cd676">Jetriever: Shifting Agent Memory Retrieval from Similarity to Utility</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-memory">Agents forget across steps and sessions</a></p></article><article class="wiki-entry" id="2026-06-22-fernme-hebbian-memory-graph"><p class="entry-meta"><time datetime="2026-06-22">Jun 22, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-22-fernme-hebbian-memory-graph">FERNme builds a memory graph from co-occurrence with near-zero LLM calls</a></h4><div class="entry-body"><p>FERNme grows an agent memory graph using <strong>fuzzy edges and a Hebbian co-occurrence rule</strong> to create memory tags. The structure comes from what appears together, not from embeddings, and updates take roughly zero LLM calls.</p>
 <p>Keeping the LLM out of the <em>write</em> path as well as the read path removes the per-turn token cost most memory layers pay to extract facts. It is a hobby-scale project, so treat it as a design idea, not a benchmark.</p></div><ul class="entry-sources"><li><a href="/story/eb5267262e7d31c8">Show HN: FERNme – agent memory that updates with ~zero LLM calls</a></li></ul></article><article class="wiki-entry" id="2026-06-20-vsa-algebraic-memory"><p class="entry-meta"><time datetime="2026-06-20">Jun 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-20-vsa-algebraic-memory">A coding agent swaps RAG for algebraic (vector-symbolic) memory</a></h4><div class="entry-body"><p>raidho, a Show HN coding agent, replaces RAG-style nearest-neighbour lookup with <strong>vector-symbolic architecture (VSA)</strong> memory: facts are combined with algebraic binding and bundling operations rather than retrieved by embedding distance.</p>
 <p>It is an early, single-project signal. It belongs to a wider argument that exact, structured recall can beat fuzzy similarity for some agent workloads.</p></div><ul class="entry-sources"><li><a href="/story/e596543fdecfca96">Show HN: Coding agent with algebraic memory (VSA) instead of RAG</a></li></ul></article><details class="topic-more"><summary>Show 1 earlier entry</summary><article class="wiki-entry" id="2026-06-20-memharness-bitemporal-sqlite"><p class="entry-meta"><time datetime="2026-06-20">Jun 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-20-memharness-bitemporal-sqlite">Memharness keeps bi-temporal agent memory in one SQLite file</a></h4><div class="entry-body"><p>Memharness stores agent memory <strong>bi-temporally in a single SQLite file</strong>: each fact records when it was true and when it was recorded, so recall leans on time and structure instead of embeddings.</p>
-<p>For questions like &quot;what did we believe last Tuesday&quot;, a relational store with time columns gives an exact answer that similarity search cannot, and it runs with no separate service to operate.</p></div><ul class="entry-sources"><li><a href="/story/623de2bad771dca8">Show HN: Memharness – Bi-temporal memory for AI agents, in one SQLite file</a></li></ul></article></details></section></section>
+<p>For questions like &quot;what did we believe last Tuesday&quot;, a relational store with time columns gives an exact answer that similarity search cannot, and it runs with no separate service to operate.</p></div><ul class="entry-sources"><li><a href="/story/623de2bad771dca8">Show HN: Memharness – Bi-temporal memory for AI agents, in one SQLite file</a></li></ul></article></details></section></details></section>
+<aside class="topic-xlinks"><div class="topic-xgroup topic-concepts"><span class="topic-xgroup-label">Understand why</span><ul><li><a href="/foundations/rag-retrieval-scaling">Why does RAG accuracy degrade as the knowledge base grows, and what fixes it?</a></li></ul></div><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-memory">Agents forget across steps and sessions</a></li><li><a href="/topic/grounding">An agent&#x27;s answer is only as good as what it retrieved — and whether it can prove it</a></li></ul></div></aside>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>Top-k vector similarity is the floor, not the answer.</strong> Production stacks converge on hybrid retrieval: dense vectors plus BM25-style lexical search, fused (for example with Reciprocal Rank Fusion), filtered by metadata, then reranked. Knowledge graphs cover what flat embeddings structurally miss: global context, multi-hop questions, and provenance. Graph construction is also getting cheaper, with co-occurrence graphs replacing LLM extraction.</p>
+<p><strong>The store is consolidating into infrastructure teams already run.</strong> Valkey, Elasticsearch, AlloyDB, and DynamoDB all now serve vector search next to the operational data, so a separate vector database and its sync job are increasingly optional. The trade is vendor-specific billing and features rather than a new system to operate.</p>
+<p><strong>Recall quality is earned upstream of the index.</strong> The embedding model, how structured records are serialized before embedding, and the rerank step move results more than the choice of store. A local store can reach high LongMemEval recall with no LLM in the path.</p>
+<p><strong>The open question is whether similarity is the right primitive at all.</strong> Bi-temporal relational stores, vector-symbolic memory, and co-occurrence graphs argue for exact, structured, time-aware recall. Benchmarks such as Root Memories show similarity search misses facts that are logically, not lexically, relevant. Most of these alternatives are still single projects, so treat them as design pressure on the vector default, not replacements.</p></div></section>
+<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>Adds a retrieval hop (latency) and an index to keep fresh and consistent; recall quality is only as good as chunking, embeddings, and reranking, and is hard to evaluate. Graphs add modeling and maintenance cost but answer multi-hop/connected queries vectors can&#x27;t.</p>
+<p>Folding vectors into an existing datastore removes a sync job but ties retrieval features and pricing to that vendor.</p>
+<p>Best when the durable knowledge is large, queried sparsely, and changes slower than every turn.</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>This is the &quot;buy a database for your agent&#x27;s brain&quot; path: it scales memory well beyond the context window and is independently testable, but it turns memory into a retrieval system you own — with its own freshness, eviction, and eval burden.</p>
+<p>Check first whether the database you already run can serve vectors before adding another. Pairs with, rather than replaces, <a href="/topic/context-compaction">context compaction</a>; see <a href="/topic/grounding">grounding</a> for retrieval quality and attribution.</p></div></section>
 <section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-11">Dec 11, 2026</time><span class="latest-main"><span class="latest-topic">An agent&#x27;s answer is only as good as what it retrieved — and whether it can prove it</span><a href="/topic/grounding#2026-12-11-dp-rag-supply-chain-poisoning">Poisoned documents at a 9.6% ratio reached top-k on every query and flipped 91.5% of answers, black-box</a></span></li><li><time datetime="2026-12-10">Dec 10, 2026</time><span class="latest-main"><span class="latest-topic">Untrusted input and tools can hijack an agent</span><a href="/topic/prompt-injection#2026-12-10-badcarrier-graphrag-routing-block">GraphRAG returns text never ranked for relevance, so one document can carry an injection past retrieval</a></span></li><li><time datetime="2026-12-08">Dec 8, 2026</time><span class="latest-main"><span class="latest-topic">Agents forget across steps and sessions</span><a href="/topic/agent-memory#2026-12-08-cognee-turso-four-stores">Cognee runs all four memory stores on one embedded engine, with a file per dataset and listed limits</a></span></li><li><time datetime="2026-12-07">Dec 7, 2026</time><span class="latest-main"><span class="latest-topic">Agents forget across steps and sessions</span><a href="/topic/agent-memory#2026-12-07-markdown-git-knowledge-store">A Kafka copilot keeps its knowledge as markdown in git, with a closed list of relation types</a></span></li><li><time datetime="2026-12-07">Dec 7, 2026</time><span class="latest-main"><span class="latest-topic">An agent&#x27;s answer is only as good as what it retrieved — and whether it can prove it</span><a href="/topic/grounding#2026-12-07-grounded-bridge-reranking">Rerankers demote the second-hop passage because it matches a bridge entity, not the query</a></span></li><li><time datetime="2026-12-07">Dec 7, 2026</time><span class="latest-main"><span class="latest-topic">Agents forget across steps and sessions</span><a href="/topic/agent-memory#2026-12-07-event-log-sql-search">A memory vendor argues SQL search over a raw event log matches specialised memory systems</a></span></li><li><time datetime="2026-11-23">Nov 23, 2026</time><span class="latest-main"><span class="latest-topic">An agent&#x27;s answer is only as good as what it retrieved — and whether it can prove it</span><a href="/topic/grounding#2026-11-23-grace-graphrag-evidence-interventions">GRACE perturbs GraphRAG evidence in four controlled ways to show where answers ignore or misuse it</a></span></li><li><time datetime="2026-07-14">Jul 14, 2026</time><span class="latest-main"><span class="latest-topic">An agent&#x27;s answer is only as good as what it retrieved — and whether it can prove it</span><a href="/topic/grounding#2026-07-14-talranker-tool-adaptive-reranking">TALRanker decides per document when reranking should call a search tool</a></span></li><li><time datetime="2026-07-14">Jul 14, 2026</time><span class="latest-main"><span class="latest-topic">An agent&#x27;s answer is only as good as what it retrieved — and whether it can prove it</span><a href="/topic/grounding#2026-07-14-researchqa-citation-grounding">ResearchQA scores whether answers are backed by verifiable citations, not just correct</a></span></li><li><time datetime="2026-06-24">Jun 24, 2026</time><span class="latest-main"><span class="latest-topic">Agents forget across steps and sessions</span><a href="/topic/agent-memory#2026-06-24-root-memories-logical-recall">Similarity search misses logically relevant memories; Root Memories benchmarks the gap</a></span></li></ol></div></section>
 <section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 20 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/9549cdcf2202c719">Accelerating Vector Search in the Lakehouse with Vector Optimization</a></li><li class="ev-story"><a href="/story/d5061255abe37077">AI infrastructure security: Taking over a vector database without credentials</a></li><li class="ev-story"><a href="/story/be8b80fc934e7f93">Pinecone Introduces Open Source Vector Search Extension for PostgreSQL</a></li><li class="ev-story"><a href="/story/b5bf234c229cd676">Jetriever: Shifting Agent Memory Retrieval from Similarity to Utility</a></li><li class="ev-story"><a href="/story/7b2b4d44ea281840">AWS Introduces Native Vector Search for DynamoDB</a></li><li class="ev-story"><a href="/story/980d749ecfc6165f">NVIDIA Nemotron 3 Embed Ranks #1 Overall on RTEB, Advancing Agentic Retrieval</a></li><li class="ev-story"><a href="/story/04ca1a84bd09d4e2">AlloyDB AI Functions - now with revolutionary performance boosts and cost savings</a></li><li class="ev-story"><a href="/story/9283a6f418d96ab7">Structured memory filtering with metadata in AgentCore Memory</a></li><li class="ev-story"><a href="/story/c54c0758c14bd2c6">Efficient Retrieval-Augmented Generation via Token Co-occurrence Graphs</a></li><li class="ev-story"><a href="/story/567c0f7008740f1a">Presentation: Graph RAG: Building Smarter Retrieval Workflows with Knowledge Graphs</a></li><li class="ev-story"><a href="/story/9a34e69e3da208ca">Inside Target’s LLM-Based System for Semantic Matching in Marketing Forecast Pipelines</a></li><li class="ev-story"><a href="/story/648e4fc20120543d">Field Order Should Not Matter: Permutation-Invariant Embedding Model Fine-Tuning for Structured Metadata Retrieval</a></li><li class="ev-story"><a href="/story/ca2de3ecb9f0eb55">Elastic Open-Sources Atlas Agent Memory Based on Cognitive Science</a></li><li class="ev-story"><a href="/story/4532a97181f06d93">Show HN: BetterDB, MIT Valkey-native context layer for AI agents</a></li><li class="ev-story"><a href="/story/eb5267262e7d31c8">Show HN: FERNme – agent memory that updates with ~zero LLM calls</a></li><li class="ev-story"><a href="/story/e596543fdecfca96">Show HN: Coding agent with algebraic memory (VSA) instead of RAG</a></li><li class="ev-story"><a href="/story/623de2bad771dca8">Show HN: Memharness – Bi-temporal memory for AI agents, in one SQLite file</a></li><li class="ev-story"><a href="/story/2d698f04404f697d">Local Agent Memory with 98% Recall-5 on LongMemEval-S, no LLMs, no API Key</a></li><li class="ev-story"><a href="/story/425a66a9c84b30ae">Article: Why Vector Search Alone Isn&#x27;t Enough: Hybrid Retrieval for RAG</a></li><li class="ev-story"><a href="/story/5c5003b8c444211d">Agent Memory Systems and Knowledge Graphs: Letta, Mem0, Graphiti, and Cognee</a></li></ul></details></div></section>
 <script>
@@ -540,9 +474,27 @@
 </script></div>
     </section>
 
-    <footer>
-      Built from the AI SOTA feed. Each item links to its original source. ·
-      <a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a>
+    <footer class="site-footer">
+      <p>What changed in your agent stack: models, prices, breaking releases.</p>
+      <nav aria-label="Site links">
+        <ul>
+          <li><a href="/">Today</a></li>
+          <li><a href="/daily">Daily recap</a></li>
+          <li><a href="/weekly">Weekly recap</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/playbook">Playbook</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">Models</a></li>
+          <li><a href="/storylines">Storylines</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">Updates</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a></li>
+          <li><a href="/#homeProblemsHead">What are you trying to fix?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -595,7 +547,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

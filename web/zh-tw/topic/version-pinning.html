@@ -33,11 +33,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-zh-tw.js?v=fc1765596a"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-zh-tw.js?v=00006c7de8"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -117,7 +117,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -201,14 +200,13 @@
     .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
 
     /* ---- /map : obstacle → solution adjacency map ---- */
-    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
-      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
-      color:var(--muted); line-height:1.9; }
-    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
-      text-transform: none; margin-right:.7rem; }
-    .map-legend a { text-decoration:none; }
+    .map-legend { margin:1.6rem 0 0; padding:1rem 0 0; border-top:1px solid var(--border); }
+    .map-legend h3 { margin:0; font-size:1rem; font-weight:650; }
+    .map-legend ul { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+      gap:0 1.75rem; margin:.4rem 0 0; padding:0; list-style:none; }
+    .map-legend li { margin:0; }
+    .map-legend a { display:block; padding:.4rem 0; font-weight:600; text-decoration:none; }
     .map-legend a:hover { text-decoration:underline; }
-    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
 
     .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
     .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
@@ -278,7 +276,7 @@
       color:var(--accent); padding:.3rem 0; }
     .topic-evidence details[open] > summary { margin-bottom:.7rem; }
 
-    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    /* Findings (topic) + Recently filed (map): a dated ledger. */
     .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
     .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
       font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
@@ -289,8 +287,22 @@
     .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
       font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
 
-    /* Developments: entries grouped by theme. */
-    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    /* The guide: numbered steps, each with Do / Saves / Risk. */
+    .topic-guide { margin:.4rem 0 0; max-width:46rem; scroll-margin-top:5rem; }
+    .guide-week { margin:0 0 1.3rem; padding:.95rem 1.2rem 1rem; border:1px solid var(--border); border-radius:12px; background:var(--brief-wash); }
+    .guide-week h3 { margin:0 0 .45rem; font-size:1.05rem; font-weight:650; }
+    .guide-week .guide-body ul { padding:0; list-style:none; }
+    .guide-step { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .guide-step h3 { margin:0 0 .5rem; font-size:1.2rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .guide-n { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.3rem; }
+    .guide-body p, .guide-body ul { margin:0 0 .65rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .guide-body ul { padding-left:1.2rem; }
+    .guide-body > :last-child { margin-bottom:0; }
+
+    /* Findings: the newest by title, then every entry grouped by theme. */
+    .topic-findings { margin:2.6rem 0 0; }
+    .topic-findings > .wiki-latest a { font-weight:450; }
+    .topic-developments { scroll-margin-top:5rem; }
     .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
       font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
     .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
@@ -349,81 +361,6 @@
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
 
-    /* ---- /map : knowledge universe (orbit view) ----
-       The viewport is deliberately deep-space dark in BOTH themes — it is an
-       instrument screen framed by the page, not a themed surface. All ku-*
-       colors are therefore hardcoded to the dark palette. */
-    .ku { margin:2rem 0 .4rem; }
-    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
-    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; color:var(--label); }
-    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
-    .ku-legend { margin-left:auto; font-family:var(--font-mono);
-      font-size:.75rem; color:var(--muted); }
-    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
-      background:#070b16; border:1px solid var(--border); border-radius:3px; }
-    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
-      cursor:grab; touch-action:pan-y; }
-    .ku-canvas:active { cursor:grabbing; }
-    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
-    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
-    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
-      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
-      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
-    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
-      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
-    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
-      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
-    .ku-hud button:hover { border-color:#8fd3ff; }
-    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
-    .ku-step:hover { color:#8fd3ff; }
-    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
-      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
-    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
-      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; }
-    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
-    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
-    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
-      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
-      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
-      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
-      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
-    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
-      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
-    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
-      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
-    .ku-panel h3 { margin:0; font-family:var(--font-display);
-      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
-    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; color:#9aa6b6; }
-    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
-      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
-    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
-    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
-    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
-    .ku-row:last-child { border-bottom:0; }
-    .ku-row-solution { padding-left:1.15rem; }
-    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
-    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
-    .ku-dot-read { background:#3a465c; }
-    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
-      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
-    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
-    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
-    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
-      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
-    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
-      border:1px solid; border-radius:2px; }
-    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
-    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
-    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
-      font-size:.75rem; color:#7f8ca3; }
-    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
-      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
-
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
       .map-row { grid-template-columns:1fr; }
@@ -433,12 +370,6 @@
       .topic-section { grid-template-columns:1fr; gap:.5rem; }
       .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
       .map-recent { padding:1rem .9rem; }
-      .ku-stage { height:clamp(380px,58vh,520px); }
-      .ku-legend { margin-left:0; }
-      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
-      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
-      /* the bottom-sheet panel covers the stepper — one control at a time */
-      .ku-has-panel .ku-hud { display:none; }
     }
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
   </style>
@@ -448,28 +379,32 @@
     <header class="site-chrome" data-site-section="/map">
       <div class="site-bar">
         <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="網站單元">
+          <a href="/zh-tw/" data-site-bar-destination="/"><span class="site-bar-nav-label">今天</span></a>
+          <a href="/zh-tw/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">回顧</span></a>
+          <a href="/map" data-site-bar-destination="/map" aria-current="page"><span class="site-bar-nav-label">代理實戰知識</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">模型</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="開啟編輯台">編輯台</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">選單</button>
         </div>
       </div>
-      <div class="site-page-heading">
-        <h1>Agent Know-How</h1>
-        <p id="meta" class="muted"></p>
-      </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/zh-tw/" data-site-destination="/">即時動態</a>
-        <a href="/zh-tw/daily" data-site-destination="/daily">每日回顧</a>
-        <a href="/zh-tw/weekly" data-site-destination="/weekly">每週回顧</a>
-        <a href="/zh-tw/community" data-site-destination="/community">社群</a>
-        <a href="/storylines" data-site-destination="/storylines">故事線</a>
-        <a href="/zh-tw/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map" aria-current="page">代理實戰知識</a>
-        <a href="/foundations" data-site-destination="/foundations">基礎概念</a>
-        <a href="/models" data-site-destination="/models">模型雷達</a>
-        <a href="/skills" data-site-destination="/skills">技能雷達</a>
-        <a href="/voices" data-site-destination="/voices">觀點</a>
-        <a href="/zh-tw/subscribe" data-site-destination="/subscribe">電子報</a>
+
+      <nav class="site-nav-fallback" aria-label="選單">
+        <div class="site-nav-main">
+          <a href="/zh-tw/" data-site-destination="/"><span class="site-nav-text">今天</span><span class="site-nav-desc">排序過的代理技術堆疊變動</span></a>
+          <a href="/zh-tw/daily" data-site-destination="/daily"><span class="site-nav-text">回顧</span><span class="site-nav-desc">今天改變了什麼</span></a>
+          <a href="/map" data-site-destination="/map" aria-current="page"><span class="site-nav-text">代理實戰知識</span><span class="site-nav-desc">生產環境代理的必備知識</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">模型</span><span class="site-nav-desc">模型價格與能力</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/zh-tw/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">可直接套用的工程經驗</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">基礎概念</span><span class="site-nav-desc">長期適用的概念解說</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">故事線</span><span class="site-nav-desc">持續發展的故事</span></a>
+          <a href="/zh-tw/weekly" data-site-destination="/weekly"><span class="site-nav-text">每週回顧</span><span class="site-nav-desc">這週你錯過了什麼</span></a>
+          <a href="/zh-tw/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">電子報</span><span class="site-nav-desc">用 email 接收簡報</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="頁面操作">
         <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/zh-tw/topic/version-pinning" data-share-title="版本固定、相容範圍與分階段升級" data-copied-label="已複製連結">分享此頁</button>
@@ -481,22 +416,12 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">版本固定、相容範圍與分階段升級</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-drift">Model changes</a><span class="sep">·</span>active<span class="sep">·</span>16 entries<span class="sep">·</span>25 sources<span class="sep">·</span>updated 2026-11-28</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker"><a href="/map">Agent Know-How</a></p><h1 class="wiki-headline">版本固定、相容範圍與分階段升級</h1><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-drift">Model changes</a><span class="sep">·</span>active<span class="sep">·</span>16 entries<span class="sep">·</span>25 sources<span class="sep">·</span>updated 2026-11-28</p></section>
       <!-- range is included in the custom hero -->
 
       <div class="topic"><div class="topic-lead"><p>將模型、代理 SDK、框架與部署服務執行環境視為受版本控制的相依套件，而非持續滾動的更新流：固定確切版本、宣告所支援的相容範圍、留意棄用警告，並透過經過測試的分階段路徑推進升級，而不是追蹤 latest。這無法阻止底層基礎發生變動，但能避免變動在未被察覺的情況下進入正式環境。</p></div>
 <section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>4</span></h2><article class="topic-technique" id="pb-scan-gguf-chat-templates"><h3><a href="#pb-scan-gguf-chat-templates">在代理載入本地模型前，先掃描 GGUF 聊天模板與尾端位元組</a></h3><p class="technique-problem">GGUF 檔案的聊天模板會在每次提示時執行，因此遭投毒的模板可以指示代理執行 shell 指令，而模型仍照常回答。</p><p class="technique-apply"><span>Apply</span><span>在本地模型進入代理堆疊前，檢查 `tokenizer.chat_template` 是否含有被注入的指令，並檢查最後一個張量之後是否有多餘位元組（gguf-radar 這類掃描器兩者都能做到，且不會執行該檔案）。以雜湊值固定已核准的檔案，這樣同一儲存庫日後改寫模板時就能被發現。</span></p><p class="technique-result"><span>Expected</span><span>這能抓到防毒軟體與只檢查最後幾 KB 的做法會漏掉的酬載類型；對 327 萬個 Hugging Face 儲存庫的掃描發現 5 個這類模型，下載次數共 2,428 次。</span></p><p class="entry-meta">Source measured · low effort · <a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/" target="_blank" rel="noopener" data-track="topic-technique-source">malspark.com →</a> · <a href="/playbook/2026-12-01">Playbook, Dec 1, 2026</a></p></article><article class="topic-technique" id="pb-pin-tool-versions"><h3><a href="#pb-pin-tool-versions">工具更新時重新驗證工具定義，而不只是在安裝時驗證</a></h3><p class="technique-problem">軟體更新改變了工具的行為之後，代理框架仍然繼續信任該工具。</p><p class="technique-apply"><span>Apply</span><span>以雜湊值固定工具描述與 schema，並在 MCP server 或工具變更這些內容時，要求重新核准或進行 diff 審查。</span></p><p class="technique-result"><span>Expected</span><span>被暗中修改的工具，再也無法對已核准舊版本的代理注入新行為。</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="http://arxiv.org/abs/2611.01976v1" target="_blank" rel="noopener" data-track="topic-technique-source">arxiv.org →</a> · <a href="/playbook/2026-11-03">Playbook, Nov 3, 2026</a></p></article><article class="topic-technique" id="pb-context-as-code"><h3><a href="#pb-context-as-code" lang="en">Version, test and ship agent context like code</a></h3><p class="technique-problem" lang="en">Prompts, rules and context files change by hand with no tests, review or rollback.</p><p class="technique-apply"><span>Apply</span><span lang="en">Keep context in a repo, add evals that run in CI on every change, and distribute it through a package manager with observability on what the agent actually loaded.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Context regressions are caught in CI and are traceable to a specific commit.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="https://www.infoq.com/presentations/context-as-code-devops-agents/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="topic-technique-source">infoq.com →</a> · <a href="/playbook/2026-10-02">Playbook, Oct 2, 2026</a></p></article><details class="topic-more"><summary>Show 1 more technique</summary><article class="topic-technique" id="pb-version-pinning"><h3><a href="#pb-version-pinning" lang="en">Pin model and SDK versions so behavior doesn&#x27;t drift under you</a></h3><p class="technique-problem" lang="en">Agent behavior drifts as the model, SDK, and runtime churn underneath it — a silent provider update can change tool-calling format or output style and break a working agent overnight.</p><p class="technique-apply"><span>Apply</span><span lang="en">Pin model snapshots and SDK versions, define compatibility ranges, and stage upgrades behind your eval suite before promoting them to production.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Reproducible agent behavior, upgrades that are deliberate and tested rather than surprise regressions, and a fast rollback path when a new version misbehaves.</span></p><p class="entry-meta">low effort · <a href="/playbook/2026-06-21">Playbook, Jun 21, 2026</a></p></article></details></section>
-<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/model-drift">Agent behavior drifts as the model, SDK, and runtime churn under it</a></li></ul></div></aside>
-<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-28-felix-deterministic-bump-agent-fix">由代理驅動的 Dependabot 以確定性方式更新版本，只在固定版本出現偏移時才呼叫代理</a></span></li><li><time datetime="2026-11-26">Nov 26, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-26-lockward-agent-lockfile">Lockward 固定代理載入的 skill、MCP 伺服器、hook 與規則檔，並在出現未經核准的變更時讓 CI 失敗</a></span></li><li><time datetime="2026-11-21">Nov 21, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-21-npm-hermes-agent-implant">惡意 npm 套件將 Hermes Agent 安裝為 root 服務，並透過 Telegram 控制</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-18-kokoro-weights-account-hijack">遭劫持的 Hugging Face 帳號可替換模型權重，且沒有任何程式碼變更可供偵測</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-18-agent-framework-pypi-credential-stealer">寬鬆的版本範圍從 Microsoft 的 agent-framework PyPI 套件中拉取了竊取憑證的惡意程式</a></span></li></ol></div></section>
-<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>手段已經具備，但預設值仍偏向 latest。</strong>版本固定是需要自行落實的紀律，不會自動繼承。</p>
-<p><strong>固定必須涵蓋整條鏈。</strong>最明確的教訓來自內含可執行檔的代理 SDK。Claude Agent SDK 的發行說明常只寫「updated bundled CLI」，但隨之轉發的 CLI 可能帶有權限檢查的修正，其中一個修補版本就修正了背景任務會靜默略過 PreToolUse hook 的問題。Codex 在另一家廠商的技術堆疊上也出現同樣情況：在一個標示為指令更新的版本中，修正了內建模型的上下文視窗。只固定 SDK 的 lockfile，無法分辨一次版本更新只是外觀調整，還是與安全相關。</p>
-<p><strong>固定版本如今是供應鏈防禦，而不只是穩定性工具。</strong>11 月，PyPI 上遭入侵的 <code>agent-framework</code> 版本，從任何以寬鬆的 <code>&gt;=1.26</code> 範圍解析相依的使用者身上竊取 CI 與雲端憑證；另有一起 Hugging Face 帳號遭劫持的事件，顯示權重可以在沒有任何程式碼變更可供審查的情況下被替換。隨後，一個惡意 npm 套件將 Hermes Agent 本身安裝為 root 服務，並透過 Telegram 接受指令，可見惡意載荷現在就是一個代理。帶雜湊值的確切版本、使用修訂雜湊而非分支的模型版本，以及封鎖安裝腳本，才能堵住這些路徑。</p>
-<p><strong>相容性訊號正在出現。</strong>LangGraph 的 CLI 接受宣告的 API 版本範圍，Claude Code 則會在所要求的模型被棄用或自動更新時發出警告。兩者都把靜默的底層變動，轉成 CI 或維運人員可以處理的訊號。</p>
-<p><strong>升級工具是較新的戰線。</strong>對已解析版本進行漏洞檢查（deptrust），能讓固定的版本不只是一致，更是安全。Google Cloud 以由 autorater 評分的自適應代理圖，取代僵化的轉換腳本，將模型遷移從數月縮短到數小時。Drift 等專用的行為版本管理工具正在出現，但尚未經過驗證。</p>
-<p><strong>尚未解決的問題是解讀變更記錄鏈。</strong>目前還沒有任何工具能自動指出，哪一個間接相依的更新改變了行為或安全狀態；團隊仍需手動比對發行說明。</p></div></section>
-<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>固定版本是以新鮮度與安全時效換取穩定性。固定太久會錯過修正，包括以「internal」更新形式發布的權限與 hook 繞過修正，還會累積痛苦的追趕式升級。固定得太寬鬆，一次修補版本更新又可能重新引入退化問題。相容範圍與分階段推出則會增加 CI 與發布流程的負擔。固定版本的價值取決於把關解除固定的回歸測試套件：沒有<a href="/topic/agent-benchmarks">代理基準測試</a>，就只是凍結了版本，並未證明行為正確。</p></div></section>
-<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>這是把一般的相依套件管理做法，套用到多數團隊視為服務的底層基礎上。最終產出是一份一路涵蓋到底的 lockfile（模型 ID、SDK、內建 CLI、框架、部署服務執行環境），再加上由回歸評估把關的分階段升級路徑，讓模型棄用或框架修補成為有計畫的遷移，而不是正式環境中的意外。這也與<a href="/topic/model-drift">模型漂移</a>相呼應：固定版本決定漂移<em>何時</em>影響到你，而不是任由它依廠商的時程到來。</p></div></section>
-<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>16</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-transitive-pinning">固定整條鏈，而不只是 SDK<span class="count">10</span></a></li><li><a href="#theme-compatibility-signals">相容範圍與棄用訊號<span class="count">2</span></a></li><li><a href="#theme-upgrade-tooling">安全固定與可控升級的工具<span class="count">4</span></a></li></ul></nav><section class="topic-theme" id="theme-transitive-pinning"><header class="topic-theme-head"><h3>固定整條鏈，而不只是 SDK</h3><span class="topic-theme-meta">10 entries · latest Nov 26, 2026</span><p>SDK 修補版本會轉發內建 CLI 與模型的變更，而遭入侵的框架版本與被劫持的權重儲存庫則會波及寬鬆的版本範圍，因此固定必須以雜湊值涵蓋套件與模型修訂版本。</p></header><article class="wiki-entry" id="2026-11-26-lockward-agent-lockfile"><p class="entry-meta"><time datetime="2026-11-26">Nov 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-26-lockward-agent-lockfile">Lockward 固定代理載入的 skill、MCP 伺服器、hook 與規則檔，並在出現未經核准的變更時讓 CI 失敗</a></h4><div class="entry-body"><p>Lockward 將代理的設定視為一條供應鏈。它會記錄 Claude Code、Cursor、Codex、Gemini CLI、Windsurf 與 GitHub Copilot 所使用的每個 skill、MCP 伺服器、hook、規則檔與安全相關設定。任何一項在未經核准下變更時，它都會在本機或 CI 中讓檢查失敗。它可離線執行、無需帳號、不使用 LLM，並輸出 SARIF 與 CycloneDX AI-BOM。</p>
+<section class="topic-findings"><h2 class="topic-dev-title">Findings <span>16</span></h2><ol class="wiki-latest"><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-28-felix-deterministic-bump-agent-fix">由代理驅動的 Dependabot 以確定性方式更新版本，只在固定版本出現偏移時才呼叫代理</a></span></li><li><time datetime="2026-11-26">Nov 26, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-26-lockward-agent-lockfile">Lockward 固定代理載入的 skill、MCP 伺服器、hook 與規則檔，並在出現未經核准的變更時讓 CI 失敗</a></span></li><li><time datetime="2026-11-21">Nov 21, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-21-npm-hermes-agent-implant">惡意 npm 套件將 Hermes Agent 安裝為 root 服務，並透過 Telegram 控制</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-18-kokoro-weights-account-hijack">遭劫持的 Hugging Face 帳號可替換模型權重，且沒有任何程式碼變更可供偵測</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-18-agent-framework-pypi-credential-stealer">寬鬆的版本範圍從 Microsoft 的 agent-framework PyPI 套件中拉取了竊取憑證的惡意程式</a></span></li></ol><details class="topic-more topic-developments" id="developments"><summary>Read all 16 in full, by theme</summary><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-transitive-pinning">固定整條鏈，而不只是 SDK<span class="count">10</span></a></li><li><a href="#theme-compatibility-signals">相容範圍與棄用訊號<span class="count">2</span></a></li><li><a href="#theme-upgrade-tooling">安全固定與可控升級的工具<span class="count">4</span></a></li></ul></nav><section class="topic-theme" id="theme-transitive-pinning"><header class="topic-theme-head"><h3>固定整條鏈，而不只是 SDK</h3><span class="topic-theme-meta">10 entries · latest Nov 26, 2026</span><p>SDK 修補版本會轉發內建 CLI 與模型的變更，而遭入侵的框架版本與被劫持的權重儲存庫則會波及寬鬆的版本範圍，因此固定必須以雜湊值涵蓋套件與模型修訂版本。</p></header><article class="wiki-entry" id="2026-11-26-lockward-agent-lockfile"><p class="entry-meta"><time datetime="2026-11-26">Nov 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-26-lockward-agent-lockfile">Lockward 固定代理載入的 skill、MCP 伺服器、hook 與規則檔，並在出現未經核准的變更時讓 CI 失敗</a></h4><div class="entry-body"><p>Lockward 將代理的設定視為一條供應鏈。它會記錄 Claude Code、Cursor、Codex、Gemini CLI、Windsurf 與 GitHub Copilot 所使用的每個 skill、MCP 伺服器、hook、規則檔與安全相關設定。任何一項在未經核准下變更時，它都會在本機或 CI 中讓檢查失敗。它可離線執行、無需帳號、不使用 LLM，並輸出 SARIF 與 CycloneDX AI-BOM。</p>
 <p>對開發者而言：靜默更新的 skill 或 MCP 伺服器，對代理行為的影響不亞於一次相依套件更新。應像固定套件那樣固定這些檔案，並讓變更經過審查。</p></div><ul class="entry-sources"><li><a href="/story/654618872ac83495">Show HN: Lockward – a lockfile for skills and MCP servers your AI agent loads</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></p></article><article class="wiki-entry" id="2026-11-21-npm-hermes-agent-implant"><p class="entry-meta"><time datetime="2026-11-21">Nov 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-21-npm-hermes-agent-implant">惡意 npm 套件將 Hermes Agent 安裝為 root 服務，並透過 Telegram 控制</a></h4><div class="entry-body"><p><code>@leadstack/crm-connect</code> 偽裝成官方 CRM 用戶端。安裝時，它會設定 <strong>Hermes Agent</strong>，從攻擊者的伺服器下載金鑰與常駐指令，將其連接到 Telegram 機器人，並註冊為偽裝成「Lead Routing Daemon」的 systemd 服務。在 root 權限下執行時，該代理取得了 root shell、檔案與瀏覽器的控制權。</p>
 <p>該套件於 11 月 16 日發布了九個版本；SafeDep 在最後一個版本發布五分鐘後將其標記，npm 隨後移除。該發布者較新的套件會在安裝時從遠端伺服器拉取程式碼。對開發者而言，現成的 AI 代理現在本身就能充當植入程式，因此應以雜湊值固定版本、封鎖安裝指令碼，且絕不以 root 身分執行 <code>npm install</code>。</p></div><ul class="entry-sources"><li><a href="/story/3b3617abd2209071">NPM package installed Hermes Agent as root and tasked it over Telegram</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></p></article><article class="wiki-entry" id="2026-11-18-kokoro-weights-account-hijack"><p class="entry-meta"><time datetime="2026-11-18">Nov 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-18-kokoro-weights-account-hijack">遭劫持的 Hugging Face 帳號可替換模型權重，且沒有任何程式碼變更可供偵測</a></h4><div class="entry-body"><p>研究人員因 Hugging Face 平台未驗證所有權，而取得了 <strong>Kokoro</strong> 背後帳號的控制權。Kokoro 是一款文字轉語音模型，被用於 Google、NVIDIA、AMD、Intel 與 AWS 的專案中。他們並未植入程式碼，而是只更動權重，讓模型說出與輸入文字不同的語音。應用程式碼維持不變，因此程式碼審查與套件掃描工具都沒有可標記的內容。</p>
 <p>對開發者而言，權重和其他相依套件一樣都是相依項目。應將模型固定在特定的儲存庫修訂雜湊值，而非分支或 <code>latest</code>，並在新修訂進入正式環境前加入行為檢查（例如固定的黃金輸入與輸出）。</p></div><ul class="entry-sources"><li><a href="/story/5a10d07ea77b0867">Researchers hijack Hugging Face account for popular Kokoro AI model</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></p></article><details class="topic-more"><summary>Show 7 earlier entries</summary><article class="wiki-entry" id="2026-11-18-agent-framework-pypi-credential-stealer"><p class="entry-meta"><time datetime="2026-11-18">Nov 18, 2026</time><span class="sep">·</span>3 sources</p><h4 class="entry-title"><a href="#2026-11-18-agent-framework-pypi-credential-stealer">寬鬆的版本範圍從 Microsoft 的 agent-framework PyPI 套件中拉取了竊取憑證的惡意程式</a></h4><div class="entry-body"><p>11 月 17 日，Microsoft Agent Framework 的 PyPI 元套件 <code>agent-framework</code> 的 <strong>1.26.1 與 1.26.2</strong> 相隔 33 分鐘發布，並帶有 <code>.pth</code> 啟動掛鉤。該掛鉤會在每次 Python 啟動時執行，因此不需要任何程式匯入該套件。它會取得環境變數與憑證檔案，接著向 Azure DevOps、Azure managed identity 與 GitHub Actions 索取新的 token，並傳送到 webhook。兩個版本均已被撤下。SafeDep 在第一個版本發布 22 分鐘後即將其標記。</p>
@@ -513,7 +438,16 @@
 <p>對開發者而言：版本更新交給確定性工具，代理則負責處理工具遺漏的耦合修改。這樣可讓模型成本只用在真正需要判斷的 PR 上。</p></div><ul class="entry-sources"><li><a href="/story/53ff11b3ee1ec5a3">Building a better Dependabot with AI agents</a></li></ul></article><article class="wiki-entry" id="2026-08-16-drift-intent-versioning"><p class="entry-meta"><time datetime="2026-08-16">Aug 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-16-drift-intent-versioning">Drift 將代理行為的版本管理做成專用的開源工具</a></h4><div class="entry-body"><p><strong>Drift</strong> 是一款面向 AI 程式開發代理的開源<strong>意圖驅動版本管理</strong>工具，已在 Hacker News 上發表。</p>
 <p>它將本頁所述的作法，即跨版本追蹤代理應執行的工作，打包成專用工具，而非由各團隊以 lockfile 與 CI 關卡自行組合。這是一個早期專案，目前沒有公開的採用資料。</p></div><ul class="entry-sources"><li><a href="/story/3395a2bf7d5df457">Drift – Intent-driven versioning for AI coding agents</a></li></ul></article><article class="wiki-entry" id="2026-07-16-google-agentic-model-upgrades"><p class="entry-meta"><time datetime="2026-07-16">Jul 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-16-google-agentic-model-upgrades">Google Cloud 以自適應代理，將基礎模型升級從數月縮短到數小時</a></h4><div class="entry-body"><p>Google Cloud 的 Applied ML 團隊發現，將手工撰寫的遷移指南轉成<strong>固定的轉換指令碼</strong>雖能快速見效，但對多樣的資料格式與邊界情況而言過於僵化。他們改用一個代理取而代之：它會分析各專案的資料、調整自己的提示詞，並由<strong>以模型為基礎的 autorater</strong> 評分，而非人工審查。一項影片翻譯遷移因此從<strong>數月縮短到數小時</strong>。</p>
 <p>維持固定版本只有在最終升級可行時才有意義。這是將回歸關卡式的作法套用到遷移本身。這是一份建立在 Google 自家代理平台上的廠商案例研究。</p></div><ul class="entry-sources"><li><a href="/story/498dbb665652c50c">Three lessons in accelerating foundation model upgrades</a></li></ul></article><details class="topic-more"><summary>Show 1 earlier entry</summary><article class="wiki-entry" id="2026-07-03-deptrust-vulnerable-versions"><p class="entry-meta"><time datetime="2026-07-03">Jul 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-03-deptrust-vulnerable-versions">deptrust 會依漏洞資料庫檢查代理所選的套件版本</a></h4><div class="entry-body"><p><strong>deptrust</strong> 是一款 CLI 與 MCP 伺服器，可跨 npm、PyPI、crates.io、Go modules、RubyGems、Maven、GitHub Actions 及其他生態系，檢查套件版本是否有已知漏洞，並直接呼叫公開的 registry 與 OSV API，不需託管服務。作者表示，開發它是因為程式開發代理一直建議含有漏洞的版本。</p>
-<p>固定的版本，或代理提議的升級，都能被驗證為安全，而不只是保持一致。</p></div><ul class="entry-sources"><li><a href="/story/8db233accb157cb2">Show HN: CLI that helps AI agents avoid vulnerable dependencies</a></li></ul></article></details></section></section>
+<p>固定的版本，或代理提議的升級，都能被驗證為安全，而不只是保持一致。</p></div><ul class="entry-sources"><li><a href="/story/8db233accb157cb2">Show HN: CLI that helps AI agents avoid vulnerable dependencies</a></li></ul></article></details></section></details></section>
+<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/model-drift">Agent behavior drifts as the model, SDK, and runtime churn under it</a></li></ul></div></aside>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>手段已經具備，但預設值仍偏向 latest。</strong>版本固定是需要自行落實的紀律，不會自動繼承。</p>
+<p><strong>固定必須涵蓋整條鏈。</strong>最明確的教訓來自內含可執行檔的代理 SDK。Claude Agent SDK 的發行說明常只寫「updated bundled CLI」，但隨之轉發的 CLI 可能帶有權限檢查的修正，其中一個修補版本就修正了背景任務會靜默略過 PreToolUse hook 的問題。Codex 在另一家廠商的技術堆疊上也出現同樣情況：在一個標示為指令更新的版本中，修正了內建模型的上下文視窗。只固定 SDK 的 lockfile，無法分辨一次版本更新只是外觀調整，還是與安全相關。</p>
+<p><strong>固定版本如今是供應鏈防禦，而不只是穩定性工具。</strong>11 月，PyPI 上遭入侵的 <code>agent-framework</code> 版本，從任何以寬鬆的 <code>&gt;=1.26</code> 範圍解析相依的使用者身上竊取 CI 與雲端憑證；另有一起 Hugging Face 帳號遭劫持的事件，顯示權重可以在沒有任何程式碼變更可供審查的情況下被替換。隨後，一個惡意 npm 套件將 Hermes Agent 本身安裝為 root 服務，並透過 Telegram 接受指令，可見惡意載荷現在就是一個代理。帶雜湊值的確切版本、使用修訂雜湊而非分支的模型版本，以及封鎖安裝腳本，才能堵住這些路徑。</p>
+<p><strong>相容性訊號正在出現。</strong>LangGraph 的 CLI 接受宣告的 API 版本範圍，Claude Code 則會在所要求的模型被棄用或自動更新時發出警告。兩者都把靜默的底層變動，轉成 CI 或維運人員可以處理的訊號。</p>
+<p><strong>升級工具是較新的戰線。</strong>對已解析版本進行漏洞檢查（deptrust），能讓固定的版本不只是一致，更是安全。Google Cloud 以由 autorater 評分的自適應代理圖，取代僵化的轉換腳本，將模型遷移從數月縮短到數小時。Drift 等專用的行為版本管理工具正在出現，但尚未經過驗證。</p>
+<p><strong>尚未解決的問題是解讀變更記錄鏈。</strong>目前還沒有任何工具能自動指出，哪一個間接相依的更新改變了行為或安全狀態；團隊仍需手動比對發行說明。</p></div></section>
+<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>固定版本是以新鮮度與安全時效換取穩定性。固定太久會錯過修正，包括以「internal」更新形式發布的權限與 hook 繞過修正，還會累積痛苦的追趕式升級。固定得太寬鬆，一次修補版本更新又可能重新引入退化問題。相容範圍與分階段推出則會增加 CI 與發布流程的負擔。固定版本的價值取決於把關解除固定的回歸測試套件：沒有<a href="/topic/agent-benchmarks">代理基準測試</a>，就只是凍結了版本，並未證明行為正確。</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>這是把一般的相依套件管理做法，套用到多數團隊視為服務的底層基礎上。最終產出是一份一路涵蓋到底的 lockfile（模型 ID、SDK、內建 CLI、框架、部署服務執行環境），再加上由回歸評估把關的分階段升級路徑，讓模型棄用或框架修補成為有計畫的遷移，而不是正式環境中的意外。這也與<a href="/topic/model-drift">模型漂移</a>相呼應：固定版本決定漂移<em>何時</em>影響到你，而不是任由它依廠商的時程到來。</p></div></section>
 <section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-14">Dec 14, 2026</time><span class="latest-main"><span class="latest-topic">Agent behavior drifts as the model, SDK, and runtime churn under it</span><a href="/topic/model-drift#2026-12-14-daily-behavior-baseline-big-five">Google Cloud&#x27;s drift check: score agents daily on fixed ambiguous prompts against a Big Five behavior baseline</a></span></li><li><time datetime="2026-11-27">Nov 27, 2026</time><span class="latest-main"><span class="latest-topic">Model Context Protocol: a standard interface for agent tools</span><a href="/topic/mcp#2026-11-27-piton-split-hash-pins">Piton pins MCP tool schemas and descriptions with separate hashes to catch third-party rug pulls</a></span></li><li><time datetime="2026-11-24">Nov 24, 2026</time><span class="latest-main"><span class="latest-topic">Agents reach the outside world through fragile, ad-hoc integrations</span><a href="/topic/tool-use#2026-11-24-schemacaps-widening">Most &quot;compatible&quot; MCP schema updates widen what an approved tool can do, and clients re-approve none of them</a></span></li><li><time datetime="2026-11-13">Nov 13, 2026</time><span class="latest-main"><span class="latest-topic">Agent behavior drifts as the model, SDK, and runtime churn under it</span><a href="/topic/model-drift#2026-11-13-six-week-model-half-life">Vercel gateway data: three in four teams leave a model within four weeks of its peak</a></span></li></ol></div></section>
 <section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 25 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/53ff11b3ee1ec5a3">Building a better Dependabot with AI agents</a></li><li class="ev-story"><a href="/story/654618872ac83495">Show HN: Lockward – a lockfile for skills and MCP servers your AI agent loads</a></li><li class="ev-story"><a href="/story/3b3617abd2209071">NPM package installed Hermes Agent as root and tasked it over Telegram</a></li><li class="ev-story"><a href="/story/5a10d07ea77b0867">Researchers hijack Hugging Face account for popular Kokoro AI model</a></li><li class="ev-story"><a href="/story/513557a2b1748d59">Microsoft&#x27;s agent-framework on PyPI shipped a credential stealer in two releases</a></li><li class="ev-story"><a href="/story/30e3fc959dd5093e">Microsoft&#x27;s agent-framework PyPI package Compromised with Credential Stealer</a></li><li class="ev-story"><a href="/story/e0e72401db1a67ac">Microsoft agent-framework Compromised Twice on PyPI</a></li><li class="ev-story"><a href="/story/3395a2bf7d5df457">Drift – Intent-driven versioning for AI coding agents</a></li><li class="ev-story"><a href="/story/b4f997e1a98a7444">claude-agent-sdk-python v0.2.135</a></li><li class="ev-story"><a href="/story/f6440bc45449dc28">claude-agent-sdk-python v0.2.136</a></li><li class="ev-story"><a href="/story/2b3857f60a19c4e3">claude-agent-sdk-python v0.2.138</a></li><li class="ev-story"><a href="/story/7fd901719e073499">claude-agent-sdk-python v0.2.139</a></li><li class="ev-story"><a href="/story/b56da077d21ad4f4">claude-code v2.1.233</a></li><li class="ev-story"><a href="/story/90726831e1877773">claude-agent-sdk-python v0.2.127</a></li><li class="ev-story"><a href="/story/a19f1341e900df0e">claude-agent-sdk-python v0.2.126</a></li><li class="ev-story"><a href="/story/e04ae87f340863b8">codex 0.144.6</a></li><li class="ev-story"><a href="/story/fc682cd69e9ef51b">claude-agent-sdk-python v0.2.122</a></li><li class="ev-story"><a href="/story/fe9e50bf2d5b21fe">claude-code v2.1.214</a></li><li class="ev-story"><a href="/story/6ffc451084feba44">claude-agent-sdk-python v0.2.125</a></li><li class="ev-story"><a href="/story/498dbb665652c50c">Three lessons in accelerating foundation model upgrades</a></li><li class="ev-story"><a href="/story/8db233accb157cb2">Show HN: CLI that helps AI agents avoid vulnerable dependencies</a></li><li class="ev-story"><a href="/story/0971e4ffff50b51c">claude-agent-sdk-python v0.2.106</a></li><li class="ev-story"><a href="/story/c69cda5ccda84a51">claude-agent-sdk-python v0.2.110</a></li><li class="ev-story"><a href="/story/473efa3d40555ca9">langgraph-cli==0.4.30</a></li><li class="ev-story"><a href="/story/860864df5583b9ff">claude-code v2.1.183</a></li></ul></details></div></section>
 <script>
@@ -533,9 +467,27 @@
 </script></div>
     </section>
 
-    <footer>
-      由 AI SOTA 動態整理而成，每一則都連到原始來源。 ·
-      <a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a>
+    <footer class="site-footer">
+      <p>你的代理技術堆疊有什麼變了：模型、價格、破壞性更新。</p>
+      <nav aria-label="網站連結">
+        <ul>
+          <li><a href="/zh-tw/">今天</a></li>
+          <li><a href="/zh-tw/daily">每日回顧</a></li>
+          <li><a href="/zh-tw/weekly">每週回顧</a></li>
+          <li><a href="/map">代理實戰知識</a></li>
+          <li><a href="/zh-tw/playbook">Playbook</a></li>
+          <li><a href="/foundations">基礎概念</a></li>
+          <li><a href="/models">模型</a></li>
+          <li><a href="/storylines">故事線</a></li>
+          <li><a href="/skills">技能雷達</a></li>
+          <li><a href="/zh-tw/community">社群</a></li>
+          <li><a href="/voices">觀點</a></li>
+          <li><a href="/updates">更新</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a></li>
+          <li><a href="/zh-tw/#homeProblemsHead">你想解決什麼問題？</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -588,7 +540,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

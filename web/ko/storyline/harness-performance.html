@@ -34,11 +34,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-ko.js?v=ac55003a08"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-ko.js?v=b3bffcfb55"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -118,7 +118,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -391,28 +390,36 @@
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/ko/" aria-label="LLM Digest 홈"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="사이트 섹션">
+          <a href="/ko/" data-site-bar-destination="/"><span class="site-bar-nav-label">오늘</span></a>
+          <a href="/ko/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">리캡</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">모델</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ko/subscribe" aria-label="이메일 구독 신청" data-subscribe-channel="email" data-subscribe-placement="header">구독하기</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Editor&#x27;s Desk 열기">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">메뉴</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>AI Storyline</h1>
         <p id="meta" class="muted">3 items · 3 sources · 3 days</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/ko/" data-site-destination="/">라이브 피드</a>
-        <a href="/ko/daily" data-site-destination="/daily">데일리 리캡</a>
-        <a href="/ko/weekly" data-site-destination="/weekly">위클리 리캡</a>
-        <a href="/ko/community" data-site-destination="/community">커뮤니티</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">스토리라인</a>
-        <a href="/ko/playbook" data-site-destination="/playbook">플레이북</a>
-        <a href="/map" data-site-destination="/map">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/ko/subscribe" data-site-destination="/subscribe">이메일 다이제스트</a>
+
+      <nav class="site-nav-fallback" aria-label="메뉴">
+        <div class="site-nav-main">
+          <a href="/ko/" data-site-destination="/"><span class="site-nav-text">오늘</span><span class="site-nav-desc">순위로 정렬한 에이전트 스택 변경 소식</span></a>
+          <a href="/ko/daily" data-site-destination="/daily"><span class="site-nav-text">리캡</span><span class="site-nav-desc">오늘 달라진 점</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">프로덕션 에이전트를 위한 핵심 노하우</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">모델</span><span class="site-nav-desc">모델 가격과 성능</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/ko/playbook" data-site-destination="/playbook"><span class="site-nav-text">플레이북</span><span class="site-nav-desc">바로 적용할 수 있는 엔지니어링 교훈</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">오래 쓰는 개념 해설</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">스토리라인</span><span class="site-nav-desc">시간에 따라 전개되는 이야기</span></a>
+          <a href="/ko/weekly" data-site-destination="/weekly"><span class="site-nav-text">위클리 리캡</span><span class="site-nav-desc">이번 주에 놓친 소식</span></a>
+          <a href="/ko/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">이메일 다이제스트</span><span class="site-nav-desc">브리프를 이메일로 받기</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="페이지 작업">
         <a href="/api/storylines?slug=harness-performance">JSON으로 보기</a>
@@ -425,15 +432,33 @@
     </header>
 
     <section id="recap">
-      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Harness Performance</h2></div><button id="followBtn" type="button" class="primary" data-slug="harness-performance" data-last-updated="2026-11-24T18:34:40+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on your Live feed.</p><div class="sl-follow-email" data-follow-email="harness-performance" hidden></div></div>
+      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Harness Performance</h2></div><button id="followBtn" type="button" class="primary" data-slug="harness-performance" data-last-updated="2026-11-24T18:34:40+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on the Today page.</p><div class="sl-follow-email" data-follow-email="harness-performance" hidden></div></div>
       <!-- range is included in the custom hero -->
 
       <section class="sl-command"><div class="sl-status tone-rising"><div class="sl-status-head"><span class="sl-dot"></span><span class="sl-status-label">Current state</span><span class="sl-state">개발 중 · 연구 주장</span><span class="sl-status-meta">status changed Nov 24</span></div></div><div class="sl-delta-grid"><section class="sl-latest" aria-labelledby="latestChangeLabel"><div class="sl-latest-head"><span class="sl-latest-dot"></span><p id="latestChangeLabel" class="sl-watch-label">Latest change</p></div><p>Claude Code 기반의 arXiv 하네스 Delegent는 프런티어 모델이 전체를 맡고 쉬운 하위 작업은 소형 로컬 모델에 넘기는 방식으로, 장기 코딩에서 프런티어 비용을 67%, 에이전트 검색에서 59% 줄였다고 보고했다.</p></section><aside class="sl-builder-take"><p class="sl-builder-label">Builder action</p><p>에이전트 비용을 줄이려고 모델을 바꾸기 전에, 자체 과제로 하네스 변경을 벤치마크해 보는 것이 좋다. 하위 작업별 프런티어 토큰 사용량을 기록하고, 저렴한 작업을 로컬 모델로 라우팅해 테스트한다.</p></aside></div></section><details class="sl-background"><summary><span class="sl-background-label">Earlier context</span><span class="sl-background-title">The story so far</span></summary><div class="sl-background-body"><p>Hugging Face는 11월 20일 모델을 하네스에 맞추는 LoRA 어댑터를 학습해, Qwen3.8-27B의 Terminal-Bench 2.1 pass@1을 토큰 절반으로 39%에서 55%로 끌어올리며 논의의 포문을 열었다. 11월 23일 오픈소스 Rust 하네스 Jcode는 파일 변경을 조율하는 서버로 한 저장소에서 에이전트를 병렬 실행하는 쪽으로 초점을 옮겼다.</p></div></details><div class="sl-tabs" role="tablist" aria-label="Storyline views"><button id="arcTab" class="sl-tab is-active" type="button" role="tab" aria-controls="arcView" aria-selected="true" data-view="arc">Evidence trace</button><button id="timelineTab" class="sl-tab" type="button" role="tab" aria-controls="timelineView" aria-selected="false" data-view="timeline">Source timeline</button><span class="sl-tab-note">editor-curated · source-linked</span></div><div id="arcView" role="tabpanel" aria-labelledby="arcTab" data-sl-view="arc"><p class="sl-rail-label">Arc</p><div class="sl-rail"><span class="sl-rail-seg tone-launch-bg"></span><span class="sl-rail-seg tone-rising-bg"></span><span class="sl-rail-seg tone-now-bg"></span></div><div class="sl-rail-ends"><span>Nov 20</span><span>Nov 24 · now</span></div><div class="sl-spine"><details class="sl-beat tone-launch"><summary><span class="sl-node"></span><div class="sl-kicker">모델 측 · Nov 20</div><div class="sl-beat-title">Hugging Face, 모델을 하네스에 맞추는 LoRA 어댑터 학습</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/701a571706ec6c00" data-track="storyline-link">Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost</a></h3><div class="art-meta"><span class="badge">huggingface_blog</span><span class="badge">Nov 20</span></div><p class="art-summary">출발점: 하네스 적합도를 학습 가능한 속성으로 보고, 토큰 절반으로 Terminal-Bench 16포인트 향상을 달성했다.</p></article></div></details><details class="sl-beat tone-rising"><summary><span class="sl-node"></span><div class="sl-kicker">오케스트레이션 · Nov 23</div><div class="sl-beat-title">Jcode, Rust 하네스로 한 저장소에서 코딩 에이전트를 병렬 실행</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/2a7f0fddd2dac162" data-track="storyline-link">Jcode: High performance coding agent harness written in Rust</a></h3><div class="art-meta"><span class="badge">hackernews_ai</span><span class="badge">Nov 23</span></div><p class="art-summary">조정 대상을 학습에서 오케스트레이션으로 옮겼다. 조율 서버를 통해 여러 에이전트가 한 저장소를 공유하며 병렬로 작업한다.</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">현재 · Nov 24</div><div class="sl-beat-title">Delegent, 쉬운 하위 작업을 프런티어 모델에서 로컬 모델로 라우팅</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/c39c6a595988af5c" data-track="storyline-link">Delegent: A Multi-Agent Harness That Reduces Cost without Sacrificing Performance</a></h3><div class="art-meta"><span class="badge">arxiv_cs_ai</span><span class="badge">Nov 24</span></div><p class="art-summary">모델 라우팅을 세 번째 수단으로 추가했으며, 이 논의에서 보고된 비용 절감 폭이 가장 크다.</p></article></div></details></div></div><div id="timelineView" role="tabpanel" aria-labelledby="timelineTab" data-sl-view="timeline" hidden><section class="cat"><h2><span class="count">Day 1</span> Friday, Nov 20, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/701a571706ec6c00" data-track="storyline-link">Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost</a></h3><div class="art-meta"><span class="badge">huggingface_blog</span><span class="badge">Nov 20</span></div><p class="art-summary">출발점: 하네스 적합도를 학습 가능한 속성으로 보고, 토큰 절반으로 Terminal-Bench 16포인트 향상을 달성했다.</p></article></div></section><section class="cat"><h2><span class="count">Day 2</span> Monday, Nov 23, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/2a7f0fddd2dac162" data-track="storyline-link">Jcode: High performance coding agent harness written in Rust</a></h3><div class="art-meta"><span class="badge">hackernews_ai</span><span class="badge">Nov 23</span></div><p class="art-summary">조정 대상을 학습에서 오케스트레이션으로 옮겼다. 조율 서버를 통해 여러 에이전트가 한 저장소를 공유하며 병렬로 작업한다.</p></article></div></section><section class="cat"><h2><span class="count">Day 3</span> Tuesday, Nov 24, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/c39c6a595988af5c" data-track="storyline-link">Delegent: A Multi-Agent Harness That Reduces Cost without Sacrificing Performance</a></h3><div class="art-meta"><span class="badge">arxiv_cs_ai</span><span class="badge">Nov 24</span></div><p class="art-summary">모델 라우팅을 세 번째 수단으로 추가했으며, 이 논의에서 보고된 비용 절감 폭이 가장 크다.</p></article></div></section></div><div class="sl-watch"><p class="sl-watch-label">What to watch — open questions</p><ul><li>Pi용으로 학습한 하네스 어댑터는 같은 모델을 다른 하네스에서 실행해도 Terminal-Bench 향상을 유지할까?</li><li>로컬 모델의 레이턴시와 하드웨어 비용까지 계산해도 Delegent의 프런티어 비용 절감 효과가 유지될까?</li><li>Jcode는 단일 에이전트 하네스와 비교한 통과율이나 처리량 수치를 공개할까?</li><li>독립적인 그룹이 Terminal-Bench 같은 공통 벤치마크에서 이 향상 효과를 재현할까?</li></ul></div><details class="sl-agents"><summary class="sl-watch-label">How this thread was built</summary><div class="sl-agent-row"><span><b class="a-editor">editor</b> wrote the arc · 3 beats</span><span><b class="a-watch">watcher</b> 1 status change</span></div></details><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>Catch the next turn in the daily brief.</strong><br><span class="muted">The daily brief and weekly recap flag threads that moved, including this one.</span></p><a href="/ko/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="storyline_end" data-subscribe-inline>Get the email digest →</a></aside><p class="sl-note">Storylines are threaded mechanically from the feed: stories that share a distinctive anchor across multiple days and sources. Each item links to its original source. The evidence trace, current state, and open questions are written by the editor routine and refreshed whenever a new beat lands.</p>
     </section>
 
-    <footer>
-      AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다. ·
-      <a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a>
+    <footer class="site-footer">
+      <p>에이전트 스택에서 바뀐 것: 모델, 가격, 브레이킹 릴리스.</p>
+      <nav aria-label="사이트 링크">
+        <ul>
+          <li><a href="/ko/">오늘</a></li>
+          <li><a href="/ko/daily">데일리 리캡</a></li>
+          <li><a href="/ko/weekly">위클리 리캡</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/ko/playbook">플레이북</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">모델</a></li>
+          <li><a href="/storylines">스토리라인</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/ko/community">커뮤니티</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">업데이트</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a></li>
+          <li><a href="/ko/#homeProblemsHead">무엇을 해결하고 있나요?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -497,8 +522,8 @@
         btn.textContent = on ? '\u2713 Following' : '+ Follow this story';
         var hint = document.getElementById('followHint');
         if (hint) hint.textContent = on
-          ? 'Following in this browser. New updates will appear on your Live feed.'
-          : 'Follow in this browser to see new updates on your Live feed.';
+          ? 'Following in this browser. New updates will appear on the Today page.'
+          : 'Follow in this browser to see new updates on the Today page.';
       }
       paint();
       btn.addEventListener('click', function () {
@@ -535,7 +560,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

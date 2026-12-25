@@ -34,11 +34,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-zh-tw.js?v=fc1765596a"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-zh-tw.js?v=00006c7de8"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -118,7 +118,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -391,28 +390,36 @@
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="網站單元">
+          <a href="/zh-tw/" data-site-bar-destination="/"><span class="site-bar-nav-label">今天</span></a>
+          <a href="/zh-tw/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">回顧</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">代理實戰知識</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">模型</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="開啟編輯台">編輯台</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">選單</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>AI Storyline</h1>
         <p id="meta" class="muted">5 items · 2 sources · 3 days</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/zh-tw/" data-site-destination="/">即時動態</a>
-        <a href="/zh-tw/daily" data-site-destination="/daily">每日回顧</a>
-        <a href="/zh-tw/weekly" data-site-destination="/weekly">每週回顧</a>
-        <a href="/zh-tw/community" data-site-destination="/community">社群</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">故事線</a>
-        <a href="/zh-tw/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map">代理實戰知識</a>
-        <a href="/foundations" data-site-destination="/foundations">基礎概念</a>
-        <a href="/models" data-site-destination="/models">模型雷達</a>
-        <a href="/skills" data-site-destination="/skills">技能雷達</a>
-        <a href="/voices" data-site-destination="/voices">觀點</a>
-        <a href="/zh-tw/subscribe" data-site-destination="/subscribe">電子報</a>
+
+      <nav class="site-nav-fallback" aria-label="選單">
+        <div class="site-nav-main">
+          <a href="/zh-tw/" data-site-destination="/"><span class="site-nav-text">今天</span><span class="site-nav-desc">排序過的代理技術堆疊變動</span></a>
+          <a href="/zh-tw/daily" data-site-destination="/daily"><span class="site-nav-text">回顧</span><span class="site-nav-desc">今天改變了什麼</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">代理實戰知識</span><span class="site-nav-desc">生產環境代理的必備知識</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">模型</span><span class="site-nav-desc">模型價格與能力</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/zh-tw/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">可直接套用的工程經驗</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">基礎概念</span><span class="site-nav-desc">長期適用的概念解說</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">故事線</span><span class="site-nav-desc">持續發展的故事</span></a>
+          <a href="/zh-tw/weekly" data-site-destination="/weekly"><span class="site-nav-text">每週回顧</span><span class="site-nav-desc">這週你錯過了什麼</span></a>
+          <a href="/zh-tw/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">電子報</span><span class="site-nav-desc">用 email 接收簡報</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="頁面操作">
         <a href="/api/storylines?slug=v4-pro-deepseek">以 JSON 檢視</a>
@@ -425,15 +432,33 @@
     </header>
 
     <section id="recap">
-      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">V4-Pro DeepSeek</h2></div><button id="followBtn" type="button" class="primary" data-slug="v4-pro-deepseek" data-last-updated="2026-08-13T16:47:55+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on your Live feed.</p><div class="sl-follow-email" data-follow-email="v4-pro-deepseek" hidden></div></div>
+      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">V4-Pro DeepSeek</h2></div><button id="followBtn" type="button" class="primary" data-slug="v4-pro-deepseek" data-last-updated="2026-08-13T16:47:55+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on the Today page.</p><div class="sl-follow-email" data-follow-email="v4-pro-deepseek" hidden></div></div>
       <!-- range is included in the custom hero -->
 
       <section class="sl-command"><div class="sl-status tone-now"><div class="sl-status-head"><span class="sl-dot"></span><span class="sl-status-label">Current state</span><span class="sl-state">旗艦模型發布</span><span class="sl-status-meta">status changed Aug 13</span></div></div><div class="sl-delta-grid"><section class="sl-latest" aria-labelledby="latestChangeLabel"><div class="sl-latest-head"><span class="sl-latest-dot"></span><p id="latestChangeLabel" class="sl-watch-label">Latest change</p></div><p>DeepSeek 於 8 月 13 日發布旗艦模型 V4-Pro，並同步推出開源的程式開發代理 CLI DeepSeek Harness，定位直接對標 Claude Code。V4-Pro 的 API 價格則高於 V4-Flash。</p></section><aside class="sl-builder-take"><p class="sl-builder-label">Builder action</p><p>在將正式環境流量導向 V4-Pro 之前，應依其公布的 API 價格重新估算 DeepSeek 的成本，並取得 DeepSeek Harness，與 Claude Code 進行快速的並排評估。</p></aside></div></section><details class="sl-background"><summary><span class="sl-background-label">Earlier context</span><span class="sl-background-title">The story so far</span></summary><div class="sl-background-body"><p>DeepSeek 於 8 月 3 日開源 V4-Flash，這是一款較精簡的 304B 模型，在基準測試中勝過自家的 V4-Pro 預覽版，並與 Claude Opus-4.8 表現相當。一週後的實測發現，「更好又更便宜」的說法確實成立，但與早期基準測試所暗示的方式不同。</p></div></details><div class="sl-tabs" role="tablist" aria-label="Storyline views"><button id="arcTab" class="sl-tab is-active" type="button" role="tab" aria-controls="arcView" aria-selected="true" data-view="arc">Evidence trace</button><button id="timelineTab" class="sl-tab" type="button" role="tab" aria-controls="timelineView" aria-selected="false" data-view="timeline">Source timeline</button><span class="sl-tab-note">editor-curated · source-linked</span></div><div id="arcView" role="tabpanel" aria-labelledby="arcTab" data-sl-view="arc"><p class="sl-rail-label">State over time</p><div class="sl-track"><span class="sl-track-seg tone-launch-bg" style="flex:0 0 40.000%"></span><span class="sl-track-seg tone-now-bg" style="flex:0 0 60.000%"></span></div><div class="sl-track-ends"><span class="tone-launch-fg">● V4-Flash open-sourced · Aug 3</span><span class="tone-now-fg">V4-Pro flagship + Harness · Aug 13 ●</span></div><ul class="sl-track-legend"><li><span class="sl-track-key tone-launch-bg"></span><span>V4-Flash open-sourced · Aug 3</span></li><li><span class="sl-track-key tone-now-bg"></span><span>V4-Pro flagship + Harness · Aug 13</span></li></ul><div class="sl-spine"><details class="sl-beat tone-launch"><summary><span class="sl-node"></span><div class="sl-kicker">發布 · Aug 3</div><div class="sl-beat-title">V4-Flash 開源發布，宣稱與 Claude Opus-4.8 相當</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/11095a11eb10fbe1" data-track="storyline-link">DeepSeek-V4-Flash Official Version Released and Open-Sourced: 304B Lightweight Model Surpasses V4-Pro Preview and Matches Claude Opus-4.8, Hailed as Third DeepSeek Moment - Pandaily</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Aug 3</span></div><p class="art-summary">V4-Flash 以開源形式推出，官方宣稱其基準測試表現與 Claude Opus-4.8 相當，而規模僅為 V4-Pro 預覽版的一小部分。</p></article></div></details><details class="sl-beat tone-rising"><summary><span class="sl-node"></span><div class="sl-kicker">摩擦 · Aug 10</div><div class="sl-beat-title">實際測試讓「更好又更便宜」的說法變得複雜</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/cfcbb2da031db5e0" data-track="storyline-link">V4-Flash vs. V4-Pro: DeepSeek promised better and cheaper. It&#x27;s true, but not how I expected. - The New Stack</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Aug 10</span></div><p class="art-summary">首度針對 V4-Flash 與 V4-Pro 的實測比較，以實際使用情況檢驗「更好也更便宜」的說法。</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">現況 · Aug 13</div><div class="sl-beat-title">V4-Pro 旗艦模型發布，附帶 Claude Code 競爭對手，API 價格較高</div><div class="sl-beat-sum">DeepSeek 推出 V4-Pro 以挑戰 Kimi K3，新增代理能力，並開源 DeepSeek Harness，同時 API 使用價格提高。 <span class="sl-ok">✓ corroborated across 2 sources</span></div><div class="sl-show">3 sources · watcher updated status · <span class="sl-show-link">show sources <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/f673bf3b8fad5d61" data-track="storyline-link">DeepSeek Releases Flagship V4-Pro Model in Challenge to Kimi K3 - The Information</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Aug 13</span></div><p class="art-summary">V4-Pro 作為 DeepSeek 的旗艦模型推出，定位為對 Moonshot 的 Kimi K3 的正面挑戰。</p></article><article class="sl-card"><h3><a href="/story/6a6fbd308cbe8c8c" data-track="storyline-link">DeepSeek launches V4-Pro model with stronger AI agent capabilities - Global Times</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Aug 13</span></div><p class="art-summary">獨立媒體報導證實 V4-Pro 已推出，並強調其升級後的代理工具能力。</p></article><article class="sl-card"><h3><a href="/story/6e9e594f9ee001bb" data-track="storyline-link">DeepSeek Harness launches as open source rival to Claude Code, alongside V4-Pro on API with higher prices - VentureBeat</a></h3><div class="art-meta"><span class="badge">search_agent_engineering_news</span><span class="badge">Aug 13</span></div><p class="art-summary">DeepSeek Harness 以開源 Claude Code 競爭對手之姿登場，並與 V4-Pro API 同步推出，其價格高於 V4-Flash。</p></article></div></details></div></div><div id="timelineView" role="tabpanel" aria-labelledby="timelineTab" data-sl-view="timeline" hidden><section class="cat"><h2><span class="count">Day 1</span> Monday, Aug 3, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/11095a11eb10fbe1" data-track="storyline-link">DeepSeek-V4-Flash Official Version Released and Open-Sourced: 304B Lightweight Model Surpasses V4-Pro Preview and Matches Claude Opus-4.8, Hailed as Third DeepSeek Moment - Pandaily</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Aug 3</span></div><p class="art-summary">V4-Flash 以開源形式推出，官方宣稱其基準測試表現與 Claude Opus-4.8 相當，而規模僅為 V4-Pro 預覽版的一小部分。</p></article></div></section><section class="cat"><h2><span class="count">Day 2</span> Monday, Aug 10, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/cfcbb2da031db5e0" data-track="storyline-link">V4-Flash vs. V4-Pro: DeepSeek promised better and cheaper. It&#x27;s true, but not how I expected. - The New Stack</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Aug 10</span></div><p class="art-summary">首度針對 V4-Flash 與 V4-Pro 的實測比較，以實際使用情況檢驗「更好也更便宜」的說法。</p></article></div></section><section class="cat"><h2><span class="count">Day 3</span> Thursday, Aug 13, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/f673bf3b8fad5d61" data-track="storyline-link">DeepSeek Releases Flagship V4-Pro Model in Challenge to Kimi K3 - The Information</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Aug 13</span></div><p class="art-summary">V4-Pro 作為 DeepSeek 的旗艦模型推出，定位為對 Moonshot 的 Kimi K3 的正面挑戰。</p></article><article class="sl-card"><h3><a href="/story/6a6fbd308cbe8c8c" data-track="storyline-link">DeepSeek launches V4-Pro model with stronger AI agent capabilities - Global Times</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Aug 13</span></div><p class="art-summary">獨立媒體報導證實 V4-Pro 已推出，並強調其升級後的代理工具能力。</p></article><article class="sl-card"><h3><a href="/story/6e9e594f9ee001bb" data-track="storyline-link">DeepSeek Harness launches as open source rival to Claude Code, alongside V4-Pro on API with higher prices - VentureBeat</a></h3><div class="art-meta"><span class="badge">search_agent_engineering_news</span><span class="badge">Aug 13</span></div><p class="art-summary">DeepSeek Harness 以開源 Claude Code 競爭對手之姿登場，並與 V4-Pro API 同步推出，其價格高於 V4-Flash。</p></article></div></section></div><div class="sl-watch"><p class="sl-watch-label">What to watch — open questions</p><ul><li>DeepSeek Harness 與 Claude Code 相比，實際的工具呼叫可靠度如何？</li><li>V4-Pro 公布的 API 價格，以每 token 計算，與 V4-Flash 及 Claude Opus-4.8 相比如何？</li><li>V4-Pro 的代理能力宣稱，在獨立基準測試中是否優於 Kimi K3？</li></ul></div><details class="sl-agents"><summary class="sl-watch-label">How this thread was built</summary><div class="sl-agent-row"><span><b class="a-editor">editor</b> wrote the arc · 3 beats</span><span><b class="a-check">corroboration</b> 1 source checks</span><span><b class="a-watch">watcher</b> 1 status change</span></div></details><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>Catch the next turn in the daily brief.</strong><br><span class="muted">The daily brief and weekly recap flag threads that moved, including this one.</span></p><a href="/zh-tw/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="storyline_end" data-subscribe-inline>Get the email digest →</a></aside><p class="sl-note">Storylines are threaded mechanically from the feed: stories that share a distinctive anchor across multiple days and sources. Each item links to its original source. The evidence trace, current state, and open questions are written by the editor routine and refreshed whenever a new beat lands.</p>
     </section>
 
-    <footer>
-      由 AI SOTA 動態整理而成，每一則都連到原始來源。 ·
-      <a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a>
+    <footer class="site-footer">
+      <p>你的代理技術堆疊有什麼變了：模型、價格、破壞性更新。</p>
+      <nav aria-label="網站連結">
+        <ul>
+          <li><a href="/zh-tw/">今天</a></li>
+          <li><a href="/zh-tw/daily">每日回顧</a></li>
+          <li><a href="/zh-tw/weekly">每週回顧</a></li>
+          <li><a href="/map">代理實戰知識</a></li>
+          <li><a href="/zh-tw/playbook">Playbook</a></li>
+          <li><a href="/foundations">基礎概念</a></li>
+          <li><a href="/models">模型</a></li>
+          <li><a href="/storylines">故事線</a></li>
+          <li><a href="/skills">技能雷達</a></li>
+          <li><a href="/zh-tw/community">社群</a></li>
+          <li><a href="/voices">觀點</a></li>
+          <li><a href="/updates">更新</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a></li>
+          <li><a href="/zh-tw/#homeProblemsHead">你想解決什麼問題？</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -497,8 +522,8 @@
         btn.textContent = on ? '\u2713 Following' : '+ Follow this story';
         var hint = document.getElementById('followHint');
         if (hint) hint.textContent = on
-          ? 'Following in this browser. New updates will appear on your Live feed.'
-          : 'Follow in this browser to see new updates on your Live feed.';
+          ? 'Following in this browser. New updates will appear on the Today page.'
+          : 'Follow in this browser to see new updates on the Today page.';
       }
       paint();
       btn.addEventListener('click', function () {
@@ -535,7 +560,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

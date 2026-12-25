@@ -34,10 +34,10 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -117,7 +117,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -390,28 +389,36 @@
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/" aria-label="LLM Digest home"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="Site sections">
+          <a href="/" data-site-bar-destination="/"><span class="site-bar-nav-label">Today</span></a>
+          <a href="/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">Recaps</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">Models</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor&#x27;s Desk">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Menu</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>AI Storyline</h1>
         <p id="meta" class="muted">10 items · 2 sources · 5 days</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/" data-site-destination="/">Live feed</a>
-        <a href="/daily" data-site-destination="/daily">Daily recap</a>
-        <a href="/weekly" data-site-destination="/weekly">Weekly recap</a>
-        <a href="/community" data-site-destination="/community">Community</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">Storylines</a>
-        <a href="/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/subscribe" data-site-destination="/subscribe">Email digest</a>
+      
+      <nav class="site-nav-fallback" aria-label="Menu">
+        <div class="site-nav-main">
+          <a href="/" data-site-destination="/"><span class="site-nav-text">Today</span><span class="site-nav-desc">Ranked changes to your agent stack</span></a>
+          <a href="/daily" data-site-destination="/daily"><span class="site-nav-text">Recaps</span><span class="site-nav-desc">What changed today</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">Essential know-how for production agents</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">Models</span><span class="site-nav-desc">Model prices and capability</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">Actionable engineering lessons</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">Durable concept explainers</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">Storylines</span><span class="site-nav-desc">Developing stories over time</span></a>
+          <a href="/weekly" data-site-destination="/weekly"><span class="site-nav-text">Weekly recap</span><span class="site-nav-desc">What you missed this week</span></a>
+          <a href="/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">Email digest</span><span class="site-nav-desc">Get the brief by email</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="Page actions">
         <a href="/api/storylines?slug=deepseek-china">View as JSON</a>
@@ -426,15 +433,33 @@
     </header>
 
     <section id="recap">
-      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">DeepSeek China</h2></div><button id="followBtn" type="button" class="primary" data-slug="deepseek-china" data-last-updated="2026-10-21T05:27:43+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on your Live feed.</p><div class="sl-follow-email" data-follow-email="deepseek-china" hidden></div></div>
+      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">DeepSeek China</h2></div><button id="followBtn" type="button" class="primary" data-slug="deepseek-china" data-last-updated="2026-10-21T05:27:43+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on the Today page.</p><div class="sl-follow-email" data-follow-email="deepseek-china" hidden></div></div>
       <!-- range is included in the custom hero -->
       
       <section class="sl-command"><div class="sl-status tone-alert"><div class="sl-status-head"><span class="sl-dot"></span><span class="sl-status-label">Current state</span><span class="sl-state">Banned · US federal agencies</span><span class="sl-status-meta">status changed Oct 19</span></div></div><div class="sl-delta-grid"><section class="sl-latest" aria-labelledby="latestChangeLabel"><div class="sl-latest-head"><span class="sl-latest-dot"></span><p id="latestChangeLabel" class="sl-watch-label">Latest change</p></div><p>China threatened countermeasures on Oct 21 over the US federal DeepSeek ban, after Beijing publicly criticized it on Oct 20-21.</p></section><aside class="sl-builder-take"><p class="sl-builder-label">Builder action</p><p>If you sell into US federal customers, audit dependencies on DeepSeek APIs and fine-tuned derivatives now, and keep a swap-in model ready.</p></aside></div></section><details class="sl-background"><summary><span class="sl-background-label">Earlier context</span><span class="sl-background-title">The story so far</span></summary><div class="sl-background-body"><p>Early October coverage framed DeepSeek as within about 3% of US rivals despite chip curbs, then a nearly five-hour outage on Oct 16 was tied to China&#x27;s chip shortage. On Oct 19 the US ordered it removed from federal agencies.</p></div></details><div class="sl-tabs" role="tablist" aria-label="Storyline views"><button id="arcTab" class="sl-tab is-active" type="button" role="tab" aria-controls="arcView" aria-selected="true" data-view="arc">Evidence trace</button><button id="timelineTab" class="sl-tab" type="button" role="tab" aria-controls="timelineView" aria-selected="false" data-view="timeline">Source timeline</button><span class="sl-tab-note">editor-curated · source-linked</span></div><div id="arcView" role="tabpanel" aria-labelledby="arcTab" data-sl-view="arc"><p class="sl-rail-label">Arc</p><div class="sl-rail"><span class="sl-rail-seg tone-launch-bg"></span><span class="sl-rail-seg tone-turn-bg"></span><span class="sl-rail-seg tone-alert-bg"></span><span class="sl-rail-seg tone-now-bg"></span></div><div class="sl-rail-ends"><span>Oct 5</span><span>Oct 21 · now</span></div><div class="sl-spine"><details class="sl-beat tone-launch"><summary><span class="sl-node"></span><div class="sl-kicker">CONTEXT · Oct 5</div><div class="sl-beat-title">DeepSeek narrows the gap with US labs despite chip limits</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/ada85136fbc74b2e" data-track="storyline-link">DeepSeek cuts China’s AI gap with US rivals to just 3%</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 5</span></div><p class="art-summary">Frames DeepSeek as within about 3% of US rivals, the capability backdrop to the ban.</p></article></div></details><details class="sl-beat tone-turn"><summary><span class="sl-node"></span><div class="sl-kicker">FRICTION · Oct 16</div><div class="sl-beat-title">Nearly five-hour outage amid China&#x27;s chip shortage</div><div class="sl-beat-sum">Oct 16; recovery status is not stated in the headline.</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card sl-card-turn"><h3><a href="/story/bc85fdb243bfb9b1" data-track="storyline-link">DeepSeek Suffers Nearly 5-Hour Outage as China’s AI Boom Fuels Chip Shortage</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 16</span></div><p class="art-summary">Reports a nearly five-hour outage and links it to China&#x27;s chip shortage.</p></article></div></details><details class="sl-beat tone-alert"><summary><span class="sl-node"></span><div class="sl-kicker">THE BAN · Oct 19–20</div><div class="sl-beat-title">DHS orders federal agencies to remove DeepSeek</div><div class="sl-show">3 sources · <span class="sl-show-link">show sources <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/8d9595ced9d862cf" data-track="storyline-link">US Bans DeepSeek AI from Federal Agencies Amid China Tensions</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 19</span></div><p class="art-summary">First report of the federal-agency ban.</p></article><article class="sl-card"><h3><a href="/story/81b03e91f7d3df36" data-track="storyline-link">DHS cracks down on China’s DeepSeek as AI competition intensifies: &#x27;Multiple threat vectors&#x27;</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 19</span></div><p class="art-summary">DHS framing: &#x27;multiple threat vectors&#x27;.</p></article><article class="sl-card"><h3><a href="/story/ebcac8ffd5a6836f" data-track="storyline-link">US bans use of China’s DeepSeek AI in federal agencies, cites security concerns</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 20</span></div><p class="art-summary">Adds the stated security rationale for the ban.</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">NOW · Oct 20–21</div><div class="sl-beat-title">Beijing opposes the ban and threatens countermeasures; open-model roundup flags new regulatory controls</div><div class="sl-show">5 sources · <span class="sl-show-link">show sources <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/f452fe28f11a4c00" data-track="storyline-link">China opposes Trump admin&#x27;s DeepSeek ban</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 20</span></div><p class="art-summary">First Chinese official opposition to the ban.</p></article><article class="sl-card"><h3><a href="/story/b5bdd20d578a2a9f" data-track="storyline-link">China defends DeepSeek after US ban of its AI from government systems</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 20</span></div><p class="art-summary">China defends DeepSeek after the removal from government systems.</p></article><article class="sl-card"><h3><a href="/story/a379ec2597bb3939" data-track="storyline-link">Latest open artifacts (#25): DeepSeek V4.1 Flash 1017, American-made models, and new regulatory controls in the US &amp; China</a></h3><div class="art-meta"><span class="badge">interconnects</span><span class="badge">Oct 20</span></div><p class="art-summary">Open-model roundup covering American-made models and new regulatory controls alongside DeepSeek&#x27;s latest release.</p></article><article class="sl-card"><h3><a href="/story/b5e287bbe62b263b" data-track="storyline-link">China Criticizes U.S. Ban on DeepSeek A.I. in Government Systems</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 21</span></div><p class="art-summary">The New York Times on China&#x27;s criticism of the ban.</p></article><article class="sl-card"><h3><a href="/story/db23defd608f1ebe" data-track="storyline-link">DeepSeek Ban: China Threatens the U.S. With Countermeasures</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 21</span></div><p class="art-summary">Newest: China threatens countermeasures against the US.</p></article></div></details></div></div><div id="timelineView" role="tabpanel" aria-labelledby="timelineTab" data-sl-view="timeline" hidden><section class="cat"><h2><span class="count">Day 1</span> Monday, Oct 5, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/ada85136fbc74b2e" data-track="storyline-link">DeepSeek cuts China’s AI gap with US rivals to just 3%</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 5</span></div><p class="art-summary">Frames DeepSeek as within about 3% of US rivals, the capability backdrop to the ban.</p></article></div></section><section class="cat"><h2><span class="count">Day 2</span> Friday, Oct 16, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/bc85fdb243bfb9b1" data-track="storyline-link">DeepSeek Suffers Nearly 5-Hour Outage as China’s AI Boom Fuels Chip Shortage</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 16</span></div><p class="art-summary">Reports a nearly five-hour outage and links it to China&#x27;s chip shortage.</p></article></div></section><section class="cat"><h2><span class="count">Day 3</span> Monday, Oct 19, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/8d9595ced9d862cf" data-track="storyline-link">US Bans DeepSeek AI from Federal Agencies Amid China Tensions</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 19</span></div><p class="art-summary">First report of the federal-agency ban.</p></article><article class="sl-card"><h3><a href="/story/81b03e91f7d3df36" data-track="storyline-link">DHS cracks down on China’s DeepSeek as AI competition intensifies: &#x27;Multiple threat vectors&#x27;</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 19</span></div><p class="art-summary">DHS framing: &#x27;multiple threat vectors&#x27;.</p></article></div></section><section class="cat"><h2><span class="count">Day 4</span> Tuesday, Oct 20, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/f452fe28f11a4c00" data-track="storyline-link">China opposes Trump admin&#x27;s DeepSeek ban</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 20</span></div><p class="art-summary">First Chinese official opposition to the ban.</p></article><article class="sl-card"><h3><a href="/story/b5bdd20d578a2a9f" data-track="storyline-link">China defends DeepSeek after US ban of its AI from government systems</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 20</span></div><p class="art-summary">China defends DeepSeek after the removal from government systems.</p></article><article class="sl-card"><h3><a href="/story/a379ec2597bb3939" data-track="storyline-link">Latest open artifacts (#25): DeepSeek V4.1 Flash 1017, American-made models, and new regulatory controls in the US &amp; China</a></h3><div class="art-meta"><span class="badge">interconnects</span><span class="badge">Oct 20</span></div><p class="art-summary">Open-model roundup covering American-made models and new regulatory controls alongside DeepSeek&#x27;s latest release.</p></article><article class="sl-card"><h3><a href="/story/ebcac8ffd5a6836f" data-track="storyline-link">US bans use of China’s DeepSeek AI in federal agencies, cites security concerns</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 20</span></div><p class="art-summary">Adds the stated security rationale for the ban.</p></article></div></section><section class="cat"><h2><span class="count">Day 5</span> Wednesday, Oct 21, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/b5e287bbe62b263b" data-track="storyline-link">China Criticizes U.S. Ban on DeepSeek A.I. in Government Systems</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 21</span></div><p class="art-summary">The New York Times on China&#x27;s criticism of the ban.</p></article><article class="sl-card"><h3><a href="/story/db23defd608f1ebe" data-track="storyline-link">DeepSeek Ban: China Threatens the U.S. With Countermeasures</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 21</span></div><p class="art-summary">Newest: China threatens countermeasures against the US.</p></article></div></section></div><div class="sl-watch"><p class="sl-watch-label">What to watch — open questions</p><ul><li>Does the ban extend to federal contractors or to self-hosted DeepSeek weights?</li><li>What countermeasures does China take, and do they touch US AI vendors?</li><li>Will other governments adopt similar restrictions on DeepSeek products?</li><li>Did DeepSeek&#x27;s chip-related outage capacity problems recur after Oct 16?</li></ul></div><details class="sl-agents"><summary class="sl-watch-label">How this thread was built</summary><div class="sl-agent-row"><span><b class="a-editor">editor</b> wrote the arc · 4 beats</span><span><b class="a-watch">watcher</b> 1 status change</span></div></details><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>Catch the next turn in the daily brief.</strong><br><span class="muted">The daily brief and weekly recap flag threads that moved, including this one.</span></p><a href="/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="storyline_end" data-subscribe-inline>Get the email digest →</a></aside><p class="sl-note">Storylines are threaded mechanically from the feed: stories that share a distinctive anchor across multiple days and sources. Each item links to its original source. The evidence trace, current state, and open questions are written by the editor routine and refreshed whenever a new beat lands.</p>
     </section>
 
-    <footer>
-      Built from the AI SOTA feed. Each item links to its original source. ·
-      <a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a>
+    <footer class="site-footer">
+      <p>What changed in your agent stack: models, prices, breaking releases.</p>
+      <nav aria-label="Site links">
+        <ul>
+          <li><a href="/">Today</a></li>
+          <li><a href="/daily">Daily recap</a></li>
+          <li><a href="/weekly">Weekly recap</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/playbook">Playbook</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">Models</a></li>
+          <li><a href="/storylines">Storylines</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">Updates</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a></li>
+          <li><a href="/#homeProblemsHead">What are you trying to fix?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -498,8 +523,8 @@
         btn.textContent = on ? '\u2713 Following' : '+ Follow this story';
         var hint = document.getElementById('followHint');
         if (hint) hint.textContent = on
-          ? 'Following in this browser. New updates will appear on your Live feed.'
-          : 'Follow in this browser to see new updates on your Live feed.';
+          ? 'Following in this browser. New updates will appear on the Today page.'
+          : 'Follow in this browser to see new updates on the Today page.';
       }
       paint();
       btn.addEventListener('click', function () {
@@ -536,7 +561,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

@@ -33,11 +33,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-ko.js?v=ac55003a08"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-ko.js?v=b3bffcfb55"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -117,7 +117,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -273,28 +272,36 @@
     <header class="site-chrome" data-site-section="/foundations">
       <div class="site-bar">
         <a class="site-brand" href="/ko/" aria-label="LLM Digest 홈"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="사이트 섹션">
+          <a href="/ko/" data-site-bar-destination="/"><span class="site-bar-nav-label">오늘</span></a>
+          <a href="/ko/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">리캡</span></a>
+          <a href="/map" data-site-bar-destination="/map" aria-current="page"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">모델</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ko/subscribe" aria-label="이메일 구독 신청" data-subscribe-channel="email" data-subscribe-placement="header">구독하기</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Editor&#x27;s Desk 열기">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">메뉴</button>
         </div>
       </div>
       <div class="site-page-heading">
-        <h1>Agent Builder Foundations</h1>
+        <h1>Foundations</h1>
         <p id="meta" class="muted">Evidence-tiered mechanisms for agent builders</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/ko/" data-site-destination="/">라이브 피드</a>
-        <a href="/ko/daily" data-site-destination="/daily">데일리 리캡</a>
-        <a href="/ko/weekly" data-site-destination="/weekly">위클리 리캡</a>
-        <a href="/ko/community" data-site-destination="/community">커뮤니티</a>
-        <a href="/storylines" data-site-destination="/storylines">스토리라인</a>
-        <a href="/ko/playbook" data-site-destination="/playbook">플레이북</a>
-        <a href="/map" data-site-destination="/map">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations" aria-current="page">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/ko/subscribe" data-site-destination="/subscribe">이메일 다이제스트</a>
+
+      <nav class="site-nav-fallback" aria-label="메뉴">
+        <div class="site-nav-main">
+          <a href="/ko/" data-site-destination="/"><span class="site-nav-text">오늘</span><span class="site-nav-desc">순위로 정렬한 에이전트 스택 변경 소식</span></a>
+          <a href="/ko/daily" data-site-destination="/daily"><span class="site-nav-text">리캡</span><span class="site-nav-desc">오늘 달라진 점</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">프로덕션 에이전트를 위한 핵심 노하우</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">모델</span><span class="site-nav-desc">모델 가격과 성능</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/ko/playbook" data-site-destination="/playbook"><span class="site-nav-text">플레이북</span><span class="site-nav-desc">바로 적용할 수 있는 엔지니어링 교훈</span></a>
+          <a href="/foundations" data-site-destination="/foundations" aria-current="page"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">오래 쓰는 개념 해설</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">스토리라인</span><span class="site-nav-desc">시간에 따라 전개되는 이야기</span></a>
+          <a href="/ko/weekly" data-site-destination="/weekly"><span class="site-nav-text">위클리 리캡</span><span class="site-nav-desc">이번 주에 놓친 소식</span></a>
+          <a href="/ko/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">이메일 다이제스트</span><span class="site-nav-desc">브리프를 이메일로 받기</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="페이지 작업">
         <a href="/api/foundations?slug=agent-context-lifecycle">JSON으로 보기</a>
@@ -332,9 +339,27 @@
 <section class="foundation-section foundation-evidence" id="evidence"><div class="foundation-rail">Evidence · 8 sources<br>newest first</div><ol class="foundation-evidence-list"><li id="ev-chen-2026-catch-trajectory-context"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2612.15367v1" target="_blank" rel="noopener">CATCH: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-12-16">added Dec 16, 2026</time> · <a href="/story/684924110d5a2da3">in the feed</a></span><p>AAAI 2027 benchmark in which each of fourteen context-management routes commits what stays accessible before the probe is revealed, over 32K-128K-token trajectories. Pre-probe active-context routes reach 0-26.3% paired compositional success; post-probe retrieval over raw history reaches 81.3-98.8%. On the semantic-hard split, lexical and dense retrieval fall to 13.8-21.3% while one generated-query route reaches 86.3%. Structured-memory routes recover more state-correct pairs than state-and-action-correct pairs.</p></li><li id="ev-sokolov-2026-evidence-retention-compression"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2612.22551v1" target="_blank" rel="noopener">Testing Context Compression for Long AI Agent Runs: An Evidence-Retention Benchmark</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-12-16">added Dec 16, 2026</time> · <a href="/story/26c17901f8c4861f">in the feed</a></span><p>Holds every compressor to about the same token savings and scores surviving gold evidence separately from the answer. Retention ran from none to all of the evidence, and the best method depended on where evidence sat: marker filters kept logs and code, record-aware preservation kept structured records, and no method kept more than about two thirds of facts spread through prose. A model-written summary added names the agent records never contained. Single-author preprint; cases and frozen predictions released.</p></li><li id="ev-strands-2026-context-archive"><span class="foundation-evidence-kind">Field report</span><a href="https://strandsagents.com/blog/jit-context-retrieval" target="_blank" rel="noopener">Dropped, never forgotten: the context engine behind the Strands harness</a><span class="foundation-evidence-tier">production field-report-backed</span><span class="foundation-evidence-meta"><time datetime="2026-12-16">added Dec 16, 2026</time> · <a href="/story/9a3202b3bb155544">in the feed</a></span><p>The Strands harness cuts tool results over 1,500 tokens to a 750-token preview, summarizes at 85% window utilization, and keeps a lossless archive the agent retrieves from by pattern or line range. On 642 SWE-bench Pro v2 tasks with GPT-5.6, input tokens fell 46% (553M to 301M) and overflow crashes went from 17 to 0; score excluding errored trials was 90.0% without it and 90.6% with it. Vendor-run benchmark on its own harness.</p></li><li id="ev-langchain-2026-context-engineering-retrieval"><span class="foundation-evidence-kind">Field report</span><a href="https://www.langchain.com/blog/context-engineering-starts-with-retrieval" target="_blank" rel="noopener">Context Engineering for AI Agents Starts with Retrieval</a><span class="foundation-evidence-tier">production field-report-backed</span><span class="foundation-evidence-meta"><time datetime="2026-10-23">added Oct 23, 2026</time> · <a href="/story/b0133c74d1515b7b">in the feed</a></span><p>LangChain&#x27;s Deep Agents harness gates what enters context: read_file returns 100 lines by default, tool results over about 20,000 tokens are offloaded to a file with a path and preview, and subagents each read one retrieved file and return only key facts and a source URL. Retrieved text is treated as untrusted. Vendor engineering write-up; reports configuration values, not benchmark results.</p></li><li id="ev-gaggar-2026-protocol-preserving-context-trimming"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2609.16461v1" target="_blank" rel="noopener">Protocol-Preserving Context Trimming for Agentic Workflows: Benefits, Failure Regimes, and Budget Guardrails</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-09-23">added Sep 23, 2026</time> · <a href="/story/a3b54d5a91acaa5a">in the feed</a></span><p>Compares five trimming strategies. Recency, relevance, and summarization saved about 60% of tokens but reached only 66.6-77.3% task success. Protocol-aware trimming reached 92.2%; adaptive budget guardrails reached 96.0% success and 1.0% cascading failure at 56.0% savings. Retained budgets at or below 25% raised failure odds 10.92-fold versus 50% or more (p &lt; 0.001); safe thresholds rose with workflow complexity. Single-author study on its own workflow suite, so treat odds ratios as directional.</p></li><li id="ev-openai-2026-arc-agi-3-retained-reasoning-compaction"><span class="foundation-evidence-kind">Primary doc</span><a href="https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores" target="_blank" rel="noopener">How enabling two settings tripled our scores on the ARC-AGI-3 benchmark</a><span class="foundation-evidence-tier">primary-doc-backed</span><span class="foundation-evidence-meta"><time datetime="2026-07-31">added Jul 31, 2026</time> · <a href="/story/265c6a0134aba9b6">in the feed</a></span><p>GPT-5.6 Sol went from 13.3% to 38.3% on the ARC-AGI-3 public set after two harness settings: retained reasoning (chaining previous_response_id so reasoning carries across turns) and compaction (summarizing dialogue state instead of hard-truncating past roughly 175K characters). Output tokens per game fell about 6x. Vendor-reported on OpenAI&#x27;s own harness, not an independently verified leaderboard entry.</p></li><li id="ev-menlo-context-lifecycle-2026"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2607.21503" target="_blank" rel="noopener">Agentic Context Management: Solving Agent Memory and Cost by Treating Them as Lifecycle and Architecture Problems</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-07-24">added Jul 24, 2026</time> · <a href="/story/fae52c3b17c1c504">in the feed</a></span><p>Splits context management into five primitives: architecting, ingesting, scoping, anticipating, compacting. Naive accumulation grows session token cost quadratically with turns; plain summarization flattens it to linear but hits an accuracy cliff as facts and provenance drop. Only compaction validated against what must survive avoids both. The reference implementation (Maximem Synap) reports 92% on LongMemEval and 93.2% on LoCoMo; the authors note those benchmarks ignore latency, token efficiency, and context-rot resistance.</p></li><li id="ev-agent-context-lifecycle-editorial-synthesis"><span class="foundation-evidence-kind">Editorial</span>Lifecycle framing vs. single-stage fixes<span class="foundation-evidence-tier">editorial inference</span><span class="foundation-evidence-meta"><time datetime="2026-07-24">added Jul 24, 2026</time></span><p>Editorial synthesis: a summarizer alone addresses only the compacting stage of the five-stage lifecycle. Ingestion and scoping stay unmanaged, which is why teams that bolt on summarization as their only context-cost fix keep hitting the same accuracy cliff.</p></li></ol></section></div>
     </section>
 
-    <footer>
-      AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다. ·
-      <a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a>
+    <footer class="site-footer">
+      <p>에이전트 스택에서 바뀐 것: 모델, 가격, 브레이킹 릴리스.</p>
+      <nav aria-label="사이트 링크">
+        <ul>
+          <li><a href="/ko/">오늘</a></li>
+          <li><a href="/ko/daily">데일리 리캡</a></li>
+          <li><a href="/ko/weekly">위클리 리캡</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/ko/playbook">플레이북</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">모델</a></li>
+          <li><a href="/storylines">스토리라인</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/ko/community">커뮤니티</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">업데이트</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a></li>
+          <li><a href="/ko/#homeProblemsHead">무엇을 해결하고 있나요?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -387,7 +412,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

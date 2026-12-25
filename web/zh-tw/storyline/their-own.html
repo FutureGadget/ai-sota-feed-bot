@@ -34,11 +34,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-zh-tw.js?v=fc1765596a"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-zh-tw.js?v=00006c7de8"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -118,7 +118,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -391,28 +390,36 @@
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="網站單元">
+          <a href="/zh-tw/" data-site-bar-destination="/"><span class="site-bar-nav-label">今天</span></a>
+          <a href="/zh-tw/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">回顧</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">代理實戰知識</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">模型</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="開啟編輯台">編輯台</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">選單</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>AI Storyline</h1>
         <p id="meta" class="muted">6 items · 4 sources · 6 days</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/zh-tw/" data-site-destination="/">即時動態</a>
-        <a href="/zh-tw/daily" data-site-destination="/daily">每日回顧</a>
-        <a href="/zh-tw/weekly" data-site-destination="/weekly">每週回顧</a>
-        <a href="/zh-tw/community" data-site-destination="/community">社群</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">故事線</a>
-        <a href="/zh-tw/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map">代理實戰知識</a>
-        <a href="/foundations" data-site-destination="/foundations">基礎概念</a>
-        <a href="/models" data-site-destination="/models">模型雷達</a>
-        <a href="/skills" data-site-destination="/skills">技能雷達</a>
-        <a href="/voices" data-site-destination="/voices">觀點</a>
-        <a href="/zh-tw/subscribe" data-site-destination="/subscribe">電子報</a>
+
+      <nav class="site-nav-fallback" aria-label="選單">
+        <div class="site-nav-main">
+          <a href="/zh-tw/" data-site-destination="/"><span class="site-nav-text">今天</span><span class="site-nav-desc">排序過的代理技術堆疊變動</span></a>
+          <a href="/zh-tw/daily" data-site-destination="/daily"><span class="site-nav-text">回顧</span><span class="site-nav-desc">今天改變了什麼</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">代理實戰知識</span><span class="site-nav-desc">生產環境代理的必備知識</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">模型</span><span class="site-nav-desc">模型價格與能力</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/zh-tw/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">可直接套用的工程經驗</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">基礎概念</span><span class="site-nav-desc">長期適用的概念解說</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">故事線</span><span class="site-nav-desc">持續發展的故事</span></a>
+          <a href="/zh-tw/weekly" data-site-destination="/weekly"><span class="site-nav-text">每週回顧</span><span class="site-nav-desc">這週你錯過了什麼</span></a>
+          <a href="/zh-tw/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">電子報</span><span class="site-nav-desc">用 email 接收簡報</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="頁面操作">
         <a href="/api/storylines?slug=their-own">以 JSON 檢視</a>
@@ -425,15 +432,33 @@
     </header>
 
     <section id="recap">
-      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Their Own</h2></div><button id="followBtn" type="button" class="primary" data-slug="their-own" data-last-updated="2026-11-01T01:53:20+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on your Live feed.</p><div class="sl-follow-email" data-follow-email="their-own" hidden></div></div>
+      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Their Own</h2></div><button id="followBtn" type="button" class="primary" data-slug="their-own" data-last-updated="2026-11-01T01:53:20+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on the Today page.</p><div class="sl-follow-email" data-follow-email="their-own" hidden></div></div>
       <!-- range is included in the custom hero -->
 
       <section class="sl-command"><div class="sl-status tone-neutral"><div class="sl-status-head"><span class="sl-dot"></span><span class="sl-status-label">Current state</span><span class="sl-state">關聯性低</span><span class="sl-status-meta">status changed Oct 24</span></div></div><div class="sl-delta-grid"><section class="sl-latest" aria-labelledby="latestChangeLabel"><div class="sl-latest-head"><span class="sl-latest-dot"></span><p id="latestChangeLabel" class="sl-watch-label">Latest change</p></div><p>Startup Fortune 於 10 月 24 日刊出的文章主張，創辦人嘗試以 vibecode 方式自行打造 LLM 推論引擎時屢屢失敗；目前僅取得標題，其佐證內容尚未驗證。</p></section><aside class="sl-builder-take"><p class="sl-builder-label">Builder action</p><p>不應僅憑這篇文章，就以自行撰寫的引擎取代持續維護的推論伺服器（vLLM、SGLang 或託管 API）；在有來源提供基準測試結果之前，應維持現有技術堆疊。</p></aside></div></section><details class="sl-background"><summary><span class="sl-background-label">Earlier context</span><span class="sl-background-title">The story so far</span></summary><div class="sl-background-body"><p>「Their Own」彙整的是四則共用同一詞組的項目，而非單一持續發展的事件。內容包括 10 月 14 日一篇關於從黑箱教師模型蒸餾網頁代理的論文、10 月 21 日一項關於模型改寫自身 harness 的研究，以及 10 月 23 日一項探討模型是否信任自身說明理由的研究。</p></div></details><div class="sl-tabs" role="tablist" aria-label="Storyline views"><button id="arcTab" class="sl-tab is-active" type="button" role="tab" aria-controls="arcView" aria-selected="true" data-view="arc">Evidence trace</button><button id="timelineTab" class="sl-tab" type="button" role="tab" aria-controls="timelineView" aria-selected="false" data-view="timeline">Source timeline</button><span class="sl-tab-note">editor-curated · source-linked</span></div><div id="arcView" role="tabpanel" aria-labelledby="arcTab" data-sl-view="arc"><p class="sl-rail-label">Arc</p><div class="sl-rail"><span class="sl-rail-seg tone-launch-bg"></span><span class="sl-rail-seg tone-neutral-bg"></span><span class="sl-rail-seg tone-rising-bg"></span><span class="sl-rail-seg tone-rising-bg"></span><span class="sl-rail-seg tone-now-bg"></span><span class="sl-rail-seg tone-neutral-bg"></span></div><div class="sl-rail-ends"><span>Oct 14</span><span>Nov 1 · now</span></div><div class="sl-spine"><details class="sl-beat tone-launch"><summary><span class="sl-node"></span><div class="sl-kicker">蒸餾 · Oct 14</div><div class="sl-beat-title">以教師模型自身風格，從黑箱教師訓練網頁代理</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/5f579aa6acc66ac6" data-track="storyline-link">Teaching Agents in their Own Style: Blackbox Teacher Distillation for Web Agents</a></h3><div class="art-meta"><span class="badge">arxiv_cs_ai</span><span class="badge">Oct 14</span></div><p class="art-summary">一篇論文，探討如何以黑箱教師模型監督較小的開放式網頁代理；本期唯一針對代理推論成本的項目。</p></article></div></details><details class="sl-beat tone-neutral"><summary><span class="sl-node"></span><div class="sl-kicker">CONTEXT · Oct 17</div><div class="sl-beat-title">DeepSeek Ties Its New V4.1-Flash-1017 Model Tighter to Its Own Harness</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/ce1f00045df6fba8" data-track="storyline-link">DeepSeek Ties Its New V4.1-Flash-1017 Model Tighter to Its Own Harness</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 17</span></div><p class="art-summary">DeepSeek Ties Its New V4.1-Flash-1017 Model Tighter to Its Own Harness Startup Fortune</p></article></div></details><details class="sl-beat tone-rising"><summary><span class="sl-node"></span><div class="sl-kicker">自我調校 · Oct 21</div><div class="sl-beat-title">受控的 ARC-AGI-3 研究探討 LLM 能否改進自己的 harness</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/ff59ea23eb8cc0be" data-track="storyline-link">Can LLMs Improve Their Own Harness? A Controlled Study on ARC-AGI-3</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Oct 21</span></div><p class="art-summary">一項對照研究，探討模型能否自行改進其 harness；為 ARC-AGI-3 上的研究成果，並非正式上線環境的報告。</p></article></div></details><details class="sl-beat tone-rising"><summary><span class="sl-node"></span><div class="sl-kicker">自我信任 · Oct 23</div><div class="sl-beat-title">研究探討語言模型是否信任自己的說明理由</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/72b88f8041b34aeb" data-track="storyline-link">Do Language Models Trust Their Own Justifications? A Study on Functional Consistency</a></h3><div class="art-meta"><span class="badge">arxiv_cs_ai</span><span class="badge">Oct 23</span></div><p class="art-summary">一項研究，檢視 LLM 生成的解釋是否與模型自身行為一致；屬於分類任務的研究，與代理無關。</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">最新 · Oct 24</div><div class="sl-beat-title">評論：創辦人屢屢在 vibecode 自家推論引擎時失敗</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/11667337918f4f3c" data-track="storyline-link">Why founders keep failing to vibecode their own LLM inference engine</a></h3><div class="art-meta"><span class="badge">search_llm_ops_news</span><span class="badge">Oct 24</span></div><p class="art-summary">最新項目：以評論形式報導自行開發推論引擎失敗的案例；僅有標題，缺乏可查證的細節。</p></article></div></details><details class="sl-beat tone-neutral"><summary><span class="sl-node"></span><div class="sl-kicker">CONTEXT · Nov 1</div><div class="sl-beat-title">DeepSeek Harness Team Open-Sources a Super-agent Prototype That Finds and Fixes Bugs on Its Own</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/7f903ef14a1441d8" data-track="storyline-link">DeepSeek Harness Team Open-Sources a Super-agent Prototype That Finds and Fixes Bugs on Its Own</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Nov 1</span></div><p class="art-summary">DeepSeek Harness Team Open-Sources a Super-agent Prototype That Finds and Fixes Bugs on Its Own Pandaily</p></article></div></details></div></div><div id="timelineView" role="tabpanel" aria-labelledby="timelineTab" data-sl-view="timeline" hidden><section class="cat"><h2><span class="count">Day 1</span> Wednesday, Oct 14, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/5f579aa6acc66ac6" data-track="storyline-link">Teaching Agents in their Own Style: Blackbox Teacher Distillation for Web Agents</a></h3><div class="art-meta"><span class="badge">arxiv_cs_ai</span><span class="badge">Oct 14</span></div><p class="art-summary">一篇論文，探討如何以黑箱教師模型監督較小的開放式網頁代理；本期唯一針對代理推論成本的項目。</p></article></div></section><section class="cat"><h2><span class="count">Day 2</span> Saturday, Oct 17, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/ce1f00045df6fba8" data-track="storyline-link">DeepSeek Ties Its New V4.1-Flash-1017 Model Tighter to Its Own Harness</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Oct 17</span></div><p class="art-summary">DeepSeek Ties Its New V4.1-Flash-1017 Model Tighter to Its Own Harness Startup Fortune</p></article></div></section><section class="cat"><h2><span class="count">Day 3</span> Wednesday, Oct 21, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/ff59ea23eb8cc0be" data-track="storyline-link">Can LLMs Improve Their Own Harness? A Controlled Study on ARC-AGI-3</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Oct 21</span></div><p class="art-summary">一項對照研究，探討模型能否自行改進其 harness；為 ARC-AGI-3 上的研究成果，並非正式上線環境的報告。</p></article></div></section><section class="cat"><h2><span class="count">Day 4</span> Friday, Oct 23, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/72b88f8041b34aeb" data-track="storyline-link">Do Language Models Trust Their Own Justifications? A Study on Functional Consistency</a></h3><div class="art-meta"><span class="badge">arxiv_cs_ai</span><span class="badge">Oct 23</span></div><p class="art-summary">一項研究，檢視 LLM 生成的解釋是否與模型自身行為一致；屬於分類任務的研究，與代理無關。</p></article></div></section><section class="cat"><h2><span class="count">Day 5</span> Saturday, Oct 24, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/11667337918f4f3c" data-track="storyline-link">Why founders keep failing to vibecode their own LLM inference engine</a></h3><div class="art-meta"><span class="badge">search_llm_ops_news</span><span class="badge">Oct 24</span></div><p class="art-summary">最新項目：以評論形式報導自行開發推論引擎失敗的案例；僅有標題，缺乏可查證的細節。</p></article></div></section><section class="cat"><h2><span class="count">Day 6</span> Sunday, Nov 1, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/7f903ef14a1441d8" data-track="storyline-link">DeepSeek Harness Team Open-Sources a Super-agent Prototype That Finds and Fixes Bugs on Its Own</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Nov 1</span></div><p class="art-summary">DeepSeek Harness Team Open-Sources a Super-agent Prototype That Finds and Fixes Bugs on Its Own Pandaily</p></article></div></section></div><div class="sl-watch"><p class="sl-watch-label">What to watch — open questions</p><ul><li>ARC-AGI-3 上的 harness 改進成果，在該基準測試以外的正式環境代理任務中是否同樣成立？</li><li>黑箱蒸餾方法能否在較低推論成本下，於網頁代理成功率上追平其閉源教師模型？</li><li>功能一致性研究是否顯示，模型的解釋可在文字分類流程中被信賴？</li><li>Startup Fortune 的文章是否點出自建推論引擎的具體失敗模式，例如吞吐量、記憶體或批次處理？</li></ul></div><details class="sl-agents"><summary class="sl-watch-label">How this thread was built</summary><div class="sl-agent-row"><span><b class="a-editor">editor</b> wrote the arc · 4 beats</span><span><b class="a-watch">watcher</b> 1 status change</span></div></details><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>Catch the next turn in the daily brief.</strong><br><span class="muted">The daily brief and weekly recap flag threads that moved, including this one.</span></p><a href="/zh-tw/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="storyline_end" data-subscribe-inline>Get the email digest →</a></aside><p class="sl-note">Storylines are threaded mechanically from the feed: stories that share a distinctive anchor across multiple days and sources. Each item links to its original source. The evidence trace, current state, and open questions are written by the editor routine and refreshed whenever a new beat lands.</p>
     </section>
 
-    <footer>
-      由 AI SOTA 動態整理而成，每一則都連到原始來源。 ·
-      <a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a>
+    <footer class="site-footer">
+      <p>你的代理技術堆疊有什麼變了：模型、價格、破壞性更新。</p>
+      <nav aria-label="網站連結">
+        <ul>
+          <li><a href="/zh-tw/">今天</a></li>
+          <li><a href="/zh-tw/daily">每日回顧</a></li>
+          <li><a href="/zh-tw/weekly">每週回顧</a></li>
+          <li><a href="/map">代理實戰知識</a></li>
+          <li><a href="/zh-tw/playbook">Playbook</a></li>
+          <li><a href="/foundations">基礎概念</a></li>
+          <li><a href="/models">模型</a></li>
+          <li><a href="/storylines">故事線</a></li>
+          <li><a href="/skills">技能雷達</a></li>
+          <li><a href="/zh-tw/community">社群</a></li>
+          <li><a href="/voices">觀點</a></li>
+          <li><a href="/updates">更新</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a></li>
+          <li><a href="/zh-tw/#homeProblemsHead">你想解決什麼問題？</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -497,8 +522,8 @@
         btn.textContent = on ? '\u2713 Following' : '+ Follow this story';
         var hint = document.getElementById('followHint');
         if (hint) hint.textContent = on
-          ? 'Following in this browser. New updates will appear on your Live feed.'
-          : 'Follow in this browser to see new updates on your Live feed.';
+          ? 'Following in this browser. New updates will appear on the Today page.'
+          : 'Follow in this browser to see new updates on the Today page.';
       }
       paint();
       btn.addEventListener('click', function () {
@@ -535,7 +560,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

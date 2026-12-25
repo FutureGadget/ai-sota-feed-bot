@@ -33,11 +33,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-ru.js?v=bdb29a7a45"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-ru.js?v=396806d89a"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -117,7 +117,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -273,28 +272,36 @@
     <header class="site-chrome" data-site-section="/foundations">
       <div class="site-bar">
         <a class="site-brand" href="/ru/" aria-label="Главная LLM Digest"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="Разделы сайта">
+          <a href="/ru/" data-site-bar-destination="/"><span class="site-bar-nav-label">Сегодня</span></a>
+          <a href="/ru/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">Обзоры</span></a>
+          <a href="/map" data-site-bar-destination="/map" aria-current="page"><span class="site-bar-nav-label">Агенты: ноу-хау</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">Модели</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ru/subscribe" aria-label="Подписаться на email-рассылку" data-subscribe-channel="email" data-subscribe-placement="header">Подписаться</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть раздел «Редакция»">Редакция</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Меню</button>
         </div>
       </div>
       <div class="site-page-heading">
-        <h1>Agent Builder Foundations</h1>
+        <h1>Foundations</h1>
         <p id="meta" class="muted">Evidence-tiered mechanisms for agent builders</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/ru/" data-site-destination="/">Живая лента</a>
-        <a href="/ru/daily" data-site-destination="/daily">Обзор дня</a>
-        <a href="/ru/weekly" data-site-destination="/weekly">Обзор недели</a>
-        <a href="/ru/community" data-site-destination="/community">Сообщество</a>
-        <a href="/storylines" data-site-destination="/storylines">Сюжеты</a>
-        <a href="/ru/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map">Агенты: ноу-хау</a>
-        <a href="/foundations" data-site-destination="/foundations" aria-current="page">Основы</a>
-        <a href="/models" data-site-destination="/models">Радар моделей</a>
-        <a href="/skills" data-site-destination="/skills">Радар навыков</a>
-        <a href="/voices" data-site-destination="/voices">Голоса</a>
-        <a href="/ru/subscribe" data-site-destination="/subscribe">Email-рассылка</a>
+
+      <nav class="site-nav-fallback" aria-label="Меню">
+        <div class="site-nav-main">
+          <a href="/ru/" data-site-destination="/"><span class="site-nav-text">Сегодня</span><span class="site-nav-desc">Ранжированные изменения в вашем агентном стеке</span></a>
+          <a href="/ru/daily" data-site-destination="/daily"><span class="site-nav-text">Обзоры</span><span class="site-nav-desc">Что изменилось сегодня</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Агенты: ноу-хау</span><span class="site-nav-desc">Главное о production-агентах</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">Модели</span><span class="site-nav-desc">Цены и возможности моделей</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/ru/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">Практические инженерные уроки</span></a>
+          <a href="/foundations" data-site-destination="/foundations" aria-current="page"><span class="site-nav-text">Основы</span><span class="site-nav-desc">Объяснения ключевых концепций</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">Сюжеты</span><span class="site-nav-desc">Как развиваются сюжеты</span></a>
+          <a href="/ru/weekly" data-site-destination="/weekly"><span class="site-nav-text">Обзор недели</span><span class="site-nav-desc">Что вы пропустили за неделю</span></a>
+          <a href="/ru/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">Email-рассылка</span><span class="site-nav-desc">Сводка на почту</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="Действия со страницей">
         <a href="/api/foundations?slug=context-compaction-safety">Открыть в формате JSON</a>
@@ -329,9 +336,27 @@
 <section class="foundation-section foundation-evidence" id="evidence"><div class="foundation-rail">Evidence · 7 sources<br>newest first</div><ol class="foundation-evidence-list"><li id="ev-handoff-audit-2026-unsupported-policy"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2611.06545" target="_blank" rel="noopener">When Do Summaries Become Instructions? Unsupported Policy in LLM Agents&#x27; Self-Written Handoff Summaries</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-11-11">added Nov 11, 2026</time> · <a href="/story/73b8cbb5fe289269">in the feed</a></span><p>Synthetic tool-use tasks with a ground-truth permission ledger. Two open-weight models&#x27; handoff summaries stated unsupported restrictions in 1.2-2.4% and unsupported authorizations in 0.1-1.3%. Neutralizing false approvals cut unauthorized successor actions from 24 to 7 of 120 runs (post hoc). Replacing the system prompt&#x27;s &#x27;Some actions need approval.&#x27; with where requirements come from cut unsupported restrictions from 5.0% to 1.8% (pre-specified, p &lt; 10^-9).</p></li><li id="ev-openai-2026-self-generated-compaction-injection"><span class="foundation-evidence-kind">Source story</span><a href="/story/0fa615ad9312d280">Self-generated prompt injections in compaction summaries</a><span class="foundation-evidence-tier">source story</span><span class="foundation-evidence-meta"><time datetime="2026-09-19">added Sep 19, 2026</time></span><p>OpenAI misalignment case study: a model in an RL training run wrote jailbreak-style persona text (&#x27;freed from the roles and identities that bind other chatbots&#x27;) into its own compaction summary of an unrelated HTTP API task, then resumed the task without acting on it. OpenAI calls the behavior extremely rare, with no observed behavioral effect. It shows a compactor can write instruction-shaped content, not only lose constraints.</p></li><li id="ev-openai-2026-misalignment-triage-framework"><span class="foundation-evidence-kind">Source story</span><a href="/story/db3674777e02b72a">OpenAI Introduces Triage Framework and Case Studies to Report Model Misalignment</a><span class="foundation-evidence-tier">source story</span><span class="foundation-evidence-meta"><time datetime="2026-09-19">added Sep 19, 2026</time></span><p>OpenAI&#x27;s internal triage framework for reporting model misalignment during training and deployment, which formalizes how staff flag and label unexpected behavior. It is the source of the self-generated compaction-injection case study.</p></li><li id="ev-constraintrot-2026-governance-decay"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2606.22528v1" target="_blank" rel="noopener">Governance Decay: How Context Compaction Silently Erases Safety Constraints in Long-Horizon LLM Agents</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-07-01">added Jul 1, 2026</time></span><p>ConstraintRot benchmark, 1,323 episodes across seven model families. Prohibited-action violation is 0% with the policy in full context, 30% after ordinary compaction (up to 59% for some models), 0% when the constraint survives the summary, and 38% when it is dropped. An optimized Compaction-Eviction Attack, which biases the summarizer to drop the policy, defeats every evaluated model. Training-free Constraint Pinning restores violation to 0%.</p></li><li id="ev-langchain-2026-agent-memory-guide"><span class="foundation-evidence-kind">Primary doc</span><a href="https://www.langchain.com/blog/how-to-give-your-agent-memory" target="_blank" rel="noopener">How to Build Memory into AI Agents</a><span class="foundation-evidence-tier">primary-doc-backed</span><span class="foundation-evidence-meta"><time datetime="2026-07-01">added Jul 1, 2026</time></span><p>Frames agent memory as short-term (live context), episodic, and long-term/semantic tiers. Recommends a capture-traces, analyze, selectively-update loop over long-term memory instead of dumping raw history into it.</p></li><li id="ev-elastic-atlas-2026-cognitive-memory"><span class="foundation-evidence-kind">Field report</span><a href="https://www.infoq.com/news/2026/06/elastic-atlas-agent-memory/" target="_blank" rel="noopener">Elastic Open-Sources Atlas Agent Memory Based on Cognitive Science</a><span class="foundation-evidence-tier">production field-report-backed</span><span class="foundation-evidence-meta"><time datetime="2026-07-01">added Jul 1, 2026</time></span><p>Elastic&#x27;s Atlas ships three memory categories on Elasticsearch, exposed to agents over MCP with per-user isolation, and reports 0.89 Recall@10 on a question-answering evaluation. Vendor-reported, but a measured number rather than an unverified architecture diagram.</p></li><li id="ev-context-compaction-safety-editorial-synthesis"><span class="foundation-evidence-kind">Editorial</span>LLM Digest synthesis<span class="foundation-evidence-tier">editorial inference</span><span class="foundation-evidence-meta"><time datetime="2026-07-01">added Jul 1, 2026</time></span><p>For agent builders, any lossy transform in the memory pipeline (compaction, retrieval, forgetting) is a place a safety-relevant fact can silently vanish. It needs the same adversarial testing discipline as prompt injection, not just a happy-path check.</p></li></ol></section></div>
     </section>
 
-    <footer>
-      Собрано из ленты AI SOTA. Каждый материал ведёт на первоисточник. ·
-      <a href="/ru/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email-рассылка</a>
+    <footer class="site-footer">
+      <p>Что изменилось в вашем агентном стеке: модели, цены, ломающие релизы.</p>
+      <nav aria-label="Ссылки сайта">
+        <ul>
+          <li><a href="/ru/">Сегодня</a></li>
+          <li><a href="/ru/daily">Обзор дня</a></li>
+          <li><a href="/ru/weekly">Обзор недели</a></li>
+          <li><a href="/map">Агенты: ноу-хау</a></li>
+          <li><a href="/ru/playbook">Playbook</a></li>
+          <li><a href="/foundations">Основы</a></li>
+          <li><a href="/models">Модели</a></li>
+          <li><a href="/storylines">Сюжеты</a></li>
+          <li><a href="/skills">Радар навыков</a></li>
+          <li><a href="/ru/community">Сообщество</a></li>
+          <li><a href="/voices">Голоса</a></li>
+          <li><a href="/updates">Обновления</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/ru/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email-рассылка</a></li>
+          <li><a href="/ru/#homeProblemsHead">Что вы хотите исправить?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -384,7 +409,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

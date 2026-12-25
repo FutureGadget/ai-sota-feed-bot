@@ -34,11 +34,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-zh-tw.js?v=fc1765596a"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-zh-tw.js?v=00006c7de8"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -118,7 +118,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -391,28 +390,36 @@
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="網站單元">
+          <a href="/zh-tw/" data-site-bar-destination="/"><span class="site-bar-nav-label">今天</span></a>
+          <a href="/zh-tw/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">回顧</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">代理實戰知識</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">模型</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="開啟編輯台">編輯台</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">選單</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>AI Storyline</h1>
         <p id="meta" class="muted">8 items · 6 sources · 7 days</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/zh-tw/" data-site-destination="/">即時動態</a>
-        <a href="/zh-tw/daily" data-site-destination="/daily">每日回顧</a>
-        <a href="/zh-tw/weekly" data-site-destination="/weekly">每週回顧</a>
-        <a href="/zh-tw/community" data-site-destination="/community">社群</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">故事線</a>
-        <a href="/zh-tw/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map">代理實戰知識</a>
-        <a href="/foundations" data-site-destination="/foundations">基礎概念</a>
-        <a href="/models" data-site-destination="/models">模型雷達</a>
-        <a href="/skills" data-site-destination="/skills">技能雷達</a>
-        <a href="/voices" data-site-destination="/voices">觀點</a>
-        <a href="/zh-tw/subscribe" data-site-destination="/subscribe">電子報</a>
+
+      <nav class="site-nav-fallback" aria-label="選單">
+        <div class="site-nav-main">
+          <a href="/zh-tw/" data-site-destination="/"><span class="site-nav-text">今天</span><span class="site-nav-desc">排序過的代理技術堆疊變動</span></a>
+          <a href="/zh-tw/daily" data-site-destination="/daily"><span class="site-nav-text">回顧</span><span class="site-nav-desc">今天改變了什麼</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">代理實戰知識</span><span class="site-nav-desc">生產環境代理的必備知識</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">模型</span><span class="site-nav-desc">模型價格與能力</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/zh-tw/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">可直接套用的工程經驗</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">基礎概念</span><span class="site-nav-desc">長期適用的概念解說</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">故事線</span><span class="site-nav-desc">持續發展的故事</span></a>
+          <a href="/zh-tw/weekly" data-site-destination="/weekly"><span class="site-nav-text">每週回顧</span><span class="site-nav-desc">這週你錯過了什麼</span></a>
+          <a href="/zh-tw/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">電子報</span><span class="site-nav-desc">用 email 接收簡報</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="頁面操作">
         <a href="/api/storylines?slug=inference-across">以 JSON 檢視</a>
@@ -425,15 +432,33 @@
     </header>
 
     <section id="recap">
-      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Inference Across</h2></div><button id="followBtn" type="button" class="primary" data-slug="inference-across" data-last-updated="2026-11-29T08:26:22+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on your Live feed.</p><div class="sl-follow-email" data-follow-email="inference-across" hidden></div></div>
+      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Inference Across</h2></div><button id="followBtn" type="button" class="primary" data-slug="inference-across" data-last-updated="2026-11-29T08:26:22+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on the Today page.</p><div class="sl-follow-email" data-follow-email="inference-across" hidden></div></div>
       <!-- range is included in the custom hero -->
 
       <section class="sl-command"><div class="sl-delta-grid"><section class="sl-latest" aria-labelledby="latestChangeLabel"><div class="sl-latest-head"><span class="sl-latest-dot"></span><p id="latestChangeLabel" class="sl-watch-label">Latest change</p></div><p>OpenAI 表示，iFood 在 15,000 個程式庫上執行了 25,000 項程式開發代理任務，每次執行成本為 0.04 美元，這是大規模代理作業的單項任務成本數據。</p></section><aside class="sl-builder-take"><p class="sl-builder-label">Builder action</p><p>在擴大跨程式庫遷移之前，建議先衡量自家每項代理任務的成本，並與 iFood 每次執行 0.04 美元的數字比較，同時確認推論路由器在容量下降時能調整其派送速率。</p></aside></div></section><details class="sl-background"><summary><span class="sl-background-label">Earlier context</span><span class="sl-background-title">The story so far</span></summary><div class="sl-background-body"><p>這是鬆散的分類，並非單一事件：各項內容的共同主題是將代理工作與推論分散到多個地方。內容先是程式開發代理的記憶體論文（11 月 10 日至 12 日），接著是跨機器、容量變動與 AWS Region 的推論路由（11 月 17 日至 20 日）。</p></div></details><div class="sl-tabs" role="tablist" aria-label="Storyline views"><button id="arcTab" class="sl-tab is-active" type="button" role="tab" aria-controls="arcView" aria-selected="true" data-view="arc">Evidence trace</button><button id="timelineTab" class="sl-tab" type="button" role="tab" aria-controls="timelineView" aria-selected="false" data-view="timeline">Source timeline</button><span class="sl-tab-note">editor-curated · source-linked</span></div><div id="arcView" role="tabpanel" aria-labelledby="arcTab" data-sl-view="arc"><p class="sl-rail-label">Arc</p><div class="sl-rail"><span class="sl-rail-seg tone-launch-bg"></span><span class="sl-rail-seg tone-rising-bg"></span><span class="sl-rail-seg tone-turn-bg"></span><span class="sl-rail-seg tone-now-bg"></span></div><div class="sl-rail-ends"><span>Nov 10</span><span>Nov 29 · now</span></div><div class="sl-spine"><details class="sl-beat tone-launch"><summary><span class="sl-node"></span><div class="sl-kicker">記憶 · Nov 10–12</div><div class="sl-beat-title">程式開發代理在長期與連續任務中學習該記錄什麼</div><div class="sl-show">2 sources · <span class="sl-show-link">show sources <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/bd9e024b04419d57" data-track="storyline-link">Coding Agent Memory Post-Training II: Unlocking the Memory Potential of Pre-trained File Operations for Long-Horizon Tasks via On-Policy Distillation</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Nov 10</span></div><p class="art-summary">訓練程式碼代理將檔案操作當作記憶，以突破上下文視窗的限制。</p></article><article class="sl-card"><h3><a href="/story/21fb7be8e1ad8383" data-track="storyline-link">CoReMem: Cost-Internalizing Memory for Successive Coding Tasks with Prospective Valuation</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Nov 12</span></div><p class="art-summary">在下一項任務未知時，將成本納入記憶決策的考量。</p></article></div></details><details class="sl-beat tone-rising"><summary><span class="sl-node"></span><div class="sl-kicker">路由 · Nov 17–20</div><div class="sl-beat-title">推論分散至多台機器、變動的容量與多個 Region</div><div class="sl-show">3 sources · <span class="sl-show-link">show sources <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/7f9324af008a569c" data-track="storyline-link">Show HN: Shard – Distributed AI Inference Across Multiple Computers</a></h3><div class="art-meta"><span class="badge">hackernews_ai</span><span class="badge">Nov 17</span></div><p class="art-summary">業餘規模的做法：將單一模型拆分到數台一般電腦上執行。</p></article><article class="sl-card"><h3><a href="/story/369674385192a647" data-track="storyline-link">Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity</a></h3><div class="art-meta"><span class="badge">arxiv_cs_lg</span><span class="badge">Nov 18</span></div><p class="art-summary">取代固定的派送速率，適用於會調整規模且會損失容量的叢集。</p></article><article class="sl-card"><h3><a href="/story/d5bec1fa3b07f617" data-track="storyline-link">Introducing Amazon SageMaker HyperPod Global Inference Gateway: One endpoint across Regions and clusters</a></h3><div class="art-meta"><span class="badge">aws_ml_blog</span><span class="badge">Nov 20</span></div><p class="art-summary">託管版本：單一端點可在多個叢集與 Region 之間進行容錯移轉。</p></article></div></details><details class="sl-beat tone-turn"><summary><span class="sl-node"></span><div class="sl-kicker">協調 · Nov 25</div><div class="sl-beat-title">代理在任務串流中自我調適，並與人類共用任務看板</div><div class="sl-beat-sum">DualPM 從成功與失敗中建立程序性記憶；Vercel 測試人類與代理共用的任務看板。</div><div class="sl-show">2 sources · <span class="sl-show-link">show sources <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card sl-card-turn"><h3><a href="/story/a62419c1a7eb6928" data-track="storyline-link">Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents Across Diverse Tasks with Dual-Polarity Memory</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Nov 25</span></div><p class="art-summary">在連續的工具使用任務中，同時從失敗與成功中學習。</p></article><article class="sl-card sl-card-turn"><h3><a href="/story/424247e110803b69" data-track="storyline-link">Vercel Launched Experimental Board to Coordinate Tasks Across Humans and Coding Agents</a></h3><div class="art-meta"><span class="badge">infoq_ai_ml</span><span class="badge">Nov 25</span></div><p class="art-summary">僅有標題：Vercel 推出的實驗性看板，供人類與程式碼代理共用；摘錄中未提供細節。</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">最新 · Nov 29</div><div class="sl-beat-title">iFood 在 15,000 個程式庫上執行 25,000 項代理任務，每項成本 0.04 美元</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/89a905d5eae9fa3e" data-track="storyline-link">OpenAI: iFood ran 25k coding agent tasks across 15k repo at $0.04 per run</a></h3><div class="art-meta"><span class="badge">hackernews_ai</span><span class="badge">Nov 29</span></div><p class="art-summary">討論串中首度出現的單一任務成本數字，規模為 2.5 萬項任務。</p></article></div></details></div></div><div id="timelineView" role="tabpanel" aria-labelledby="timelineTab" data-sl-view="timeline" hidden><section class="cat"><h2><span class="count">Day 1</span> Tuesday, Nov 10, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/bd9e024b04419d57" data-track="storyline-link">Coding Agent Memory Post-Training II: Unlocking the Memory Potential of Pre-trained File Operations for Long-Horizon Tasks via On-Policy Distillation</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Nov 10</span></div><p class="art-summary">訓練程式碼代理將檔案操作當作記憶，以突破上下文視窗的限制。</p></article></div></section><section class="cat"><h2><span class="count">Day 2</span> Thursday, Nov 12, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/21fb7be8e1ad8383" data-track="storyline-link">CoReMem: Cost-Internalizing Memory for Successive Coding Tasks with Prospective Valuation</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Nov 12</span></div><p class="art-summary">在下一項任務未知時，將成本納入記憶決策的考量。</p></article></div></section><section class="cat"><h2><span class="count">Day 3</span> Tuesday, Nov 17, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/7f9324af008a569c" data-track="storyline-link">Show HN: Shard – Distributed AI Inference Across Multiple Computers</a></h3><div class="art-meta"><span class="badge">hackernews_ai</span><span class="badge">Nov 17</span></div><p class="art-summary">業餘規模的做法：將單一模型拆分到數台一般電腦上執行。</p></article></div></section><section class="cat"><h2><span class="count">Day 4</span> Wednesday, Nov 18, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/369674385192a647" data-track="storyline-link">Cap-and-Track: Optimizing LLM Inference Request Dispatch Across Shifting Capacity</a></h3><div class="art-meta"><span class="badge">arxiv_cs_lg</span><span class="badge">Nov 18</span></div><p class="art-summary">取代固定的派送速率，適用於會調整規模且會損失容量的叢集。</p></article></div></section><section class="cat"><h2><span class="count">Day 5</span> Friday, Nov 20, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/d5bec1fa3b07f617" data-track="storyline-link">Introducing Amazon SageMaker HyperPod Global Inference Gateway: One endpoint across Regions and clusters</a></h3><div class="art-meta"><span class="badge">aws_ml_blog</span><span class="badge">Nov 20</span></div><p class="art-summary">託管版本：單一端點可在多個叢集與 Region 之間進行容錯移轉。</p></article></div></section><section class="cat"><h2><span class="count">Day 6</span> Wednesday, Nov 25, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/a62419c1a7eb6928" data-track="storyline-link">Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents Across Diverse Tasks with Dual-Polarity Memory</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Nov 25</span></div><p class="art-summary">在連續的工具使用任務中，同時從失敗與成功中學習。</p></article><article class="sl-card"><h3><a href="/story/424247e110803b69" data-track="storyline-link">Vercel Launched Experimental Board to Coordinate Tasks Across Humans and Coding Agents</a></h3><div class="art-meta"><span class="badge">infoq_ai_ml</span><span class="badge">Nov 25</span></div><p class="art-summary">僅有標題：Vercel 推出的實驗性看板，供人類與程式碼代理共用；摘錄中未提供細節。</p></article></div></section><section class="cat"><h2><span class="count">Day 7</span> Sunday, Nov 29, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/89a905d5eae9fa3e" data-track="storyline-link">OpenAI: iFood ran 25k coding agent tasks across 15k repo at $0.04 per run</a></h3><div class="art-meta"><span class="badge">hackernews_ai</span><span class="badge">Nov 29</span></div><p class="art-summary">討論串中首度出現的單一任務成本數字，規模為 2.5 萬項任務。</p></article></div></section></div><div class="sl-watch"><p class="sl-watch-label">What to watch — open questions</p><ul><li>iFood 每次執行 0.04 美元的成本，是否包含重試、審查時間與失敗任務？有多少比例的執行結果最終被合併？</li><li>與直接連線叢集端點相比，HyperPod 閘道每個請求會增加多少延遲與成本？</li><li>Cap-and-Track 的派送方法是否會出現在 vLLM 或 SGLang 等開源 serving 路由器中？</li><li>Vercel 的看板究竟向代理提供哪些功能，是否不只是共用的任務清單？</li></ul></div><details class="sl-agents"><summary class="sl-watch-label">How this thread was built</summary><div class="sl-agent-row"><span><b class="a-editor">editor</b> wrote the arc · 4 beats</span></div></details><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>Catch the next turn in the daily brief.</strong><br><span class="muted">The daily brief and weekly recap flag threads that moved, including this one.</span></p><a href="/zh-tw/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="storyline_end" data-subscribe-inline>Get the email digest →</a></aside><p class="sl-note">Storylines are threaded mechanically from the feed: stories that share a distinctive anchor across multiple days and sources. Each item links to its original source. The evidence trace, current state, and open questions are written by the editor routine and refreshed whenever a new beat lands.</p>
     </section>
 
-    <footer>
-      由 AI SOTA 動態整理而成，每一則都連到原始來源。 ·
-      <a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a>
+    <footer class="site-footer">
+      <p>你的代理技術堆疊有什麼變了：模型、價格、破壞性更新。</p>
+      <nav aria-label="網站連結">
+        <ul>
+          <li><a href="/zh-tw/">今天</a></li>
+          <li><a href="/zh-tw/daily">每日回顧</a></li>
+          <li><a href="/zh-tw/weekly">每週回顧</a></li>
+          <li><a href="/map">代理實戰知識</a></li>
+          <li><a href="/zh-tw/playbook">Playbook</a></li>
+          <li><a href="/foundations">基礎概念</a></li>
+          <li><a href="/models">模型</a></li>
+          <li><a href="/storylines">故事線</a></li>
+          <li><a href="/skills">技能雷達</a></li>
+          <li><a href="/zh-tw/community">社群</a></li>
+          <li><a href="/voices">觀點</a></li>
+          <li><a href="/updates">更新</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a></li>
+          <li><a href="/zh-tw/#homeProblemsHead">你想解決什麼問題？</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -497,8 +522,8 @@
         btn.textContent = on ? '\u2713 Following' : '+ Follow this story';
         var hint = document.getElementById('followHint');
         if (hint) hint.textContent = on
-          ? 'Following in this browser. New updates will appear on your Live feed.'
-          : 'Follow in this browser to see new updates on your Live feed.';
+          ? 'Following in this browser. New updates will appear on the Today page.'
+          : 'Follow in this browser to see new updates on the Today page.';
       }
       paint();
       btn.addEventListener('click', function () {
@@ -535,7 +560,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

@@ -34,11 +34,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-ko.js?v=ac55003a08"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-ko.js?v=b3bffcfb55"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -118,7 +118,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -391,28 +390,36 @@
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/ko/" aria-label="LLM Digest 홈"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="사이트 섹션">
+          <a href="/ko/" data-site-bar-destination="/"><span class="site-bar-nav-label">오늘</span></a>
+          <a href="/ko/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">리캡</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">모델</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ko/subscribe" aria-label="이메일 구독 신청" data-subscribe-channel="email" data-subscribe-placement="header">구독하기</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Editor&#x27;s Desk 열기">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">메뉴</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>AI Storyline</h1>
         <p id="meta" class="muted">8 items · 3 sources · 7 days</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/ko/" data-site-destination="/">라이브 피드</a>
-        <a href="/ko/daily" data-site-destination="/daily">데일리 리캡</a>
-        <a href="/ko/weekly" data-site-destination="/weekly">위클리 리캡</a>
-        <a href="/ko/community" data-site-destination="/community">커뮤니티</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">스토리라인</a>
-        <a href="/ko/playbook" data-site-destination="/playbook">플레이북</a>
-        <a href="/map" data-site-destination="/map">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/ko/subscribe" data-site-destination="/subscribe">이메일 다이제스트</a>
+
+      <nav class="site-nav-fallback" aria-label="메뉴">
+        <div class="site-nav-main">
+          <a href="/ko/" data-site-destination="/"><span class="site-nav-text">오늘</span><span class="site-nav-desc">순위로 정렬한 에이전트 스택 변경 소식</span></a>
+          <a href="/ko/daily" data-site-destination="/daily"><span class="site-nav-text">리캡</span><span class="site-nav-desc">오늘 달라진 점</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">프로덕션 에이전트를 위한 핵심 노하우</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">모델</span><span class="site-nav-desc">모델 가격과 성능</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/ko/playbook" data-site-destination="/playbook"><span class="site-nav-text">플레이북</span><span class="site-nav-desc">바로 적용할 수 있는 엔지니어링 교훈</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">오래 쓰는 개념 해설</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">스토리라인</span><span class="site-nav-desc">시간에 따라 전개되는 이야기</span></a>
+          <a href="/ko/weekly" data-site-destination="/weekly"><span class="site-nav-text">위클리 리캡</span><span class="site-nav-desc">이번 주에 놓친 소식</span></a>
+          <a href="/ko/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">이메일 다이제스트</span><span class="site-nav-desc">브리프를 이메일로 받기</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="페이지 작업">
         <a href="/api/storylines?slug=prompt-injection">JSON으로 보기</a>
@@ -425,15 +432,33 @@
     </header>
 
     <section id="recap">
-      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Prompt Injection</h2></div><button id="followBtn" type="button" class="primary" data-slug="prompt-injection" data-last-updated="2026-11-23T18:01:58+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on your Live feed.</p><div class="sl-follow-email" data-follow-email="prompt-injection" hidden></div></div>
+      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Prompt Injection</h2></div><button id="followBtn" type="button" class="primary" data-slug="prompt-injection" data-last-updated="2026-11-23T18:01:58+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on the Today page.</p><div class="sl-follow-email" data-follow-email="prompt-injection" hidden></div></div>
       <!-- range is included in the custom hero -->
 
       <section class="sl-command"><div class="sl-delta-grid"><section class="sl-latest" aria-labelledby="latestChangeLabel"><div class="sl-latest-head"><span class="sl-latest-dot"></span><p id="latestChangeLabel" class="sl-watch-label">Latest change</p></div><p>11월 23일 논문 Conartist는 적응형 다단계 인젝션이 576개 인스턴스 규모의 도구 사용 벤치마크에서 32.12%, Reddit GUI 벤치마크에서 66.67% 성공했다고 보고했다. 결과는 5개 백본 모델 전반에 걸친 수치다.</p></section><aside class="sl-builder-take"><p class="sl-builder-label">Builder action</p><p>각 에이전트 작업에는 필요한 최소 범위의 자격 증명만 부여하고, 영향이 큰 도구 호출은 결정론적 정책이나 사람의 승인으로 통제해야 한다. 그다음 적응형 다단계, 작업 변조, 법률 문체 사례를 레드팀 스위트에 추가한다.</p></aside></div></section><details class="sl-background"><summary><span class="sl-background-label">Earlier context</span><span class="sl-background-title">The story so far</span></summary><div class="sl-background-body"><p>이번 건은 하나의 사건이 아니라 주제 클러스터다. 11월 초 논문들은 도구를 사용하는 에이전트를 위한 런타임 방어를 제안했고, 인젝션 테스트를 작업 변조와 주입된 추론까지 넓혔다. 11월 8일 논문은 모델을 신뢰할 수 없는 존재로 취급해야 한다고 주장했으며, 이어 실무자들은 lawyerspeak로 가드레일을 우회하는 글과 권한 범위 제한을 옹호하는 글을 내놓았다.</p></div></details><div class="sl-tabs" role="tablist" aria-label="Storyline views"><button id="arcTab" class="sl-tab is-active" type="button" role="tab" aria-controls="arcView" aria-selected="true" data-view="arc">Evidence trace</button><button id="timelineTab" class="sl-tab" type="button" role="tab" aria-controls="timelineView" aria-selected="false" data-view="timeline">Source timeline</button><span class="sl-tab-note">editor-curated · source-linked</span></div><div id="arcView" role="tabpanel" aria-labelledby="arcTab" data-sl-view="arc"><p class="sl-rail-label">Arc</p><div class="sl-rail"><span class="sl-rail-seg tone-launch-bg"></span><span class="sl-rail-seg tone-rising-bg"></span><span class="sl-rail-seg tone-turn-bg"></span><span class="sl-rail-seg tone-alert-bg"></span><span class="sl-rail-seg tone-rising-bg"></span><span class="sl-rail-seg tone-now-bg"></span><span class="sl-rail-seg tone-neutral-bg"></span></div><div class="sl-rail-ends"><span>Nov 4</span><span>Nov 23 · now</span></div><div class="sl-spine"><details class="sl-beat tone-launch"><summary><span class="sl-node"></span><div class="sl-kicker">런타임 방어 · Nov 4</div><div class="sl-beat-title">SPILLWAY, 대상 승인과 정제를 분리</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/ff6fd9e5c49f2a11" data-track="storyline-link">SPILLWAY: Separating Target Admission from Sanitization to Defend Tool-Using Agents against Prompt Injection</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Nov 4</span></div><p class="art-summary">행동 승인과 정제를 분리하는 런타임 방어.</p></article></div></details><details class="sl-beat tone-rising"><summary><span class="sl-node"></span><div class="sl-kicker">확대되는 공격 · Nov 5–6</div><div class="sl-beat-title">벤치마크에 작업 변조와 사고 주입 추가</div><div class="sl-show">2 sources · <span class="sl-show-link">show sources <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/8cb3780368901295" data-track="storyline-link">Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Nov 5</span></div><p class="art-summary">지시를 덮어쓰는 대신 작업 결과를 변조하는 공격을 위한 벤치마크.</p></article><article class="sl-card"><h3><a href="/story/83722b13b6167c53" data-track="storyline-link">I Think, Therefore I Attack: Evaluating Thought Injection Attacks on Reasoning Agents</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Nov 6</span></div><p class="art-summary">공격 표면을 추론 모델의 추론 단계까지 확장한다.</p></article></div></details><details class="sl-beat tone-turn"><summary><span class="sl-node"></span><div class="sl-kicker">전환점 · Nov 8</div><div class="sl-beat-title">논문, 인젝션을 구조적 문제로 보고 모델을 신뢰할 수 없는 존재로 취급</div><div class="sl-beat-sum">하드닝된 프롬프트와 스포트라이팅 같은 프롬프트 내 방어를 결정론적 정책 강제, 사람의 승인, 테인트 추적과 비교하고, 오픈 웨이트 모델에서 검증했다.</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card sl-card-turn"><h3><a href="/story/54f1f65b7c731a1b" data-track="storyline-link">Treating the Model as an Untrusted Component: Deterministic Policy Enforcement, Human Approval and Taint Tracking Against Prompt Injection in Tool-Using Agents, with Validation on Open-Weights Models</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Nov 8</span></div><p class="art-summary">프롬프트 내 방어를 결정론적 강제, 사람의 승인, 테인트 추적과 비교한다.</p></article></div></details><details class="sl-beat tone-alert"><summary><span class="sl-node"></span><div class="sl-kicker">마찰 · Nov 11</div><div class="sl-beat-title">실무자 글, lawyerspeak로 가드레일을 우회했다고 주장</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/5b14ba0a321ddbad" data-track="storyline-link">Prompt Injection, Esq.: pwning AI agent guardrails with lawyerspeak</a></h3><div class="art-meta"><span class="badge">hackernews_ai</span><span class="badge">Nov 11</span></div><p class="art-summary">텍스트를 읽는 가드레일이 말로 뚫릴 수 있다는 실무자 측 증거.</p></article></div></details><details class="sl-beat tone-rising"><summary><span class="sl-node"></span><div class="sl-kicker">봉쇄 · Nov 19</div><div class="sl-beat-title">실무자 가이드: 인젝션 피해를 줄이려면 에이전트 권한 범위를 제한</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/08a0e8fcc9a87a88" data-track="storyline-link">AI Agent Authorization That Limits the Damage of Prompt Injection</a></h3><div class="art-meta"><span class="badge">hackernews_ai</span><span class="badge">Nov 19</span></div><p class="art-summary">피해 봉쇄 수단으로서 권한 범위 제한을 옹호하는 실무자 사례.</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">현재 · Nov 23</div><div class="sl-beat-title">Conartist, 컴퓨터 사용 에이전트 대상 적응형 다단계 인젝션 자동화</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/8f913d3c64972156" data-track="storyline-link">Conartist: Adaptive Agentic Red-Teaming of Computer-Using Agents against Multi-Step Prompt Injection</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Nov 23</span></div><p class="art-summary">가장 최근의 공격 증거: 컴퓨터 사용 에이전트에 대한 적응형 다단계 인젝션과 측정된 성공률.</p></article></div></details><details class="sl-beat tone-neutral"><summary><span class="sl-node"></span><div class="sl-kicker">인접 주제 · Nov 23</div><div class="sl-beat-title">FATCAT: 하드웨어 폴트 인젝션으로 온디바이스 정렬 우회</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/849440de0b308dcc" data-track="storyline-link">FATCAT: Fault Injection Attacks Targeting Chip-level Alignment</a></h3><div class="art-meta"><span class="badge">arxiv_cs_ai</span><span class="badge">Nov 23</span></div><p class="art-summary">주제와 무관한 인접 항목: 온디바이스 정렬에 대한 물리적 폴트 인젝션이며 프롬프트 공격이 아니다.</p></article></div></details></div></div><div id="timelineView" role="tabpanel" aria-labelledby="timelineTab" data-sl-view="timeline" hidden><section class="cat"><h2><span class="count">Day 1</span> Wednesday, Nov 4, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/ff6fd9e5c49f2a11" data-track="storyline-link">SPILLWAY: Separating Target Admission from Sanitization to Defend Tool-Using Agents against Prompt Injection</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Nov 4</span></div><p class="art-summary">행동 승인과 정제를 분리하는 런타임 방어.</p></article></div></section><section class="cat"><h2><span class="count">Day 2</span> Thursday, Nov 5, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/8cb3780368901295" data-track="storyline-link">Beyond Instruction Override: Benchmarking Indirect Prompt Injection with Task-Tampering Attacks</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Nov 5</span></div><p class="art-summary">지시를 덮어쓰는 대신 작업 결과를 변조하는 공격을 위한 벤치마크.</p></article></div></section><section class="cat"><h2><span class="count">Day 3</span> Friday, Nov 6, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/83722b13b6167c53" data-track="storyline-link">I Think, Therefore I Attack: Evaluating Thought Injection Attacks on Reasoning Agents</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Nov 6</span></div><p class="art-summary">공격 표면을 추론 모델의 추론 단계까지 확장한다.</p></article></div></section><section class="cat"><h2><span class="count">Day 4</span> Sunday, Nov 8, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/54f1f65b7c731a1b" data-track="storyline-link">Treating the Model as an Untrusted Component: Deterministic Policy Enforcement, Human Approval and Taint Tracking Against Prompt Injection in Tool-Using Agents, with Validation on Open-Weights Models</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Nov 8</span></div><p class="art-summary">프롬프트 내 방어를 결정론적 강제, 사람의 승인, 테인트 추적과 비교한다.</p></article></div></section><section class="cat"><h2><span class="count">Day 5</span> Wednesday, Nov 11, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/5b14ba0a321ddbad" data-track="storyline-link">Prompt Injection, Esq.: pwning AI agent guardrails with lawyerspeak</a></h3><div class="art-meta"><span class="badge">hackernews_ai</span><span class="badge">Nov 11</span></div><p class="art-summary">텍스트를 읽는 가드레일이 말로 뚫릴 수 있다는 실무자 측 증거.</p></article></div></section><section class="cat"><h2><span class="count">Day 6</span> Thursday, Nov 19, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/08a0e8fcc9a87a88" data-track="storyline-link">AI Agent Authorization That Limits the Damage of Prompt Injection</a></h3><div class="art-meta"><span class="badge">hackernews_ai</span><span class="badge">Nov 19</span></div><p class="art-summary">피해 봉쇄 수단으로서 권한 범위 제한을 옹호하는 실무자 사례.</p></article></div></section><section class="cat"><h2><span class="count">Day 7</span> Monday, Nov 23, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/8f913d3c64972156" data-track="storyline-link">Conartist: Adaptive Agentic Red-Teaming of Computer-Using Agents against Multi-Step Prompt Injection</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Nov 23</span></div><p class="art-summary">가장 최근의 공격 증거: 컴퓨터 사용 에이전트에 대한 적응형 다단계 인젝션과 측정된 성공률.</p></article><article class="sl-card"><h3><a href="/story/849440de0b308dcc" data-track="storyline-link">FATCAT: Fault Injection Attacks Targeting Chip-level Alignment</a></h3><div class="art-meta"><span class="badge">arxiv_cs_ai</span><span class="badge">Nov 23</span></div><p class="art-summary">주제와 무관한 인접 항목: 온디바이스 정렬에 대한 물리적 폴트 인젝션이며 프롬프트 공격이 아니다.</p></article></div></section></div><div class="sl-watch"><p class="sl-watch-label">What to watch — open questions</p><ul><li>SPILLWAY의 승인/정제 분리 방식은 실제 에이전트 프레임워크에 대한 독립 평가에서도 견고성을 유지하는가?</li><li>lawyerspeak 우회는 어떤 가드레일 제품에 통하며, 해당 벤더는 이를 확인하거나 패치했는가?</li><li>결정론적 정책 강제와 테인트 추적은 논문이 검증한 오픈 웨이트 모델을 넘어 폐쇄형 프런티어 모델에서도 유효한가?</li><li>결정론적 정책 강제나 범위가 제한된 자격 증명 아래에서 실행되는 에이전트에 대해 Conartist의 공격 성공률은 얼마나 떨어지는가?</li><li>에이전트 프레임워크는 도구별, 작업별로 범위가 제한된 자격 증명을 기본 제공하는가, 아니면 권한 범위 제한은 여전히 각 팀의 몫인가?</li></ul></div><details class="sl-agents"><summary class="sl-watch-label">How this thread was built</summary><div class="sl-agent-row"><span><b class="a-editor">editor</b> wrote the arc · 7 beats</span></div></details><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>Catch the next turn in the daily brief.</strong><br><span class="muted">The daily brief and weekly recap flag threads that moved, including this one.</span></p><a href="/ko/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="storyline_end" data-subscribe-inline>Get the email digest →</a></aside><p class="sl-note">Storylines are threaded mechanically from the feed: stories that share a distinctive anchor across multiple days and sources. Each item links to its original source. The evidence trace, current state, and open questions are written by the editor routine and refreshed whenever a new beat lands.</p>
     </section>
 
-    <footer>
-      AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다. ·
-      <a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a>
+    <footer class="site-footer">
+      <p>에이전트 스택에서 바뀐 것: 모델, 가격, 브레이킹 릴리스.</p>
+      <nav aria-label="사이트 링크">
+        <ul>
+          <li><a href="/ko/">오늘</a></li>
+          <li><a href="/ko/daily">데일리 리캡</a></li>
+          <li><a href="/ko/weekly">위클리 리캡</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/ko/playbook">플레이북</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">모델</a></li>
+          <li><a href="/storylines">스토리라인</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/ko/community">커뮤니티</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">업데이트</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a></li>
+          <li><a href="/ko/#homeProblemsHead">무엇을 해결하고 있나요?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -497,8 +522,8 @@
         btn.textContent = on ? '\u2713 Following' : '+ Follow this story';
         var hint = document.getElementById('followHint');
         if (hint) hint.textContent = on
-          ? 'Following in this browser. New updates will appear on your Live feed.'
-          : 'Follow in this browser to see new updates on your Live feed.';
+          ? 'Following in this browser. New updates will appear on the Today page.'
+          : 'Follow in this browser to see new updates on the Today page.';
       }
       paint();
       btn.addEventListener('click', function () {
@@ -535,7 +560,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

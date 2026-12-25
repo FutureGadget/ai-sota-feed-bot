@@ -33,10 +33,10 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -116,7 +116,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -200,14 +199,13 @@
     .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
 
     /* ---- /map : obstacle → solution adjacency map ---- */
-    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
-      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
-      color:var(--muted); line-height:1.9; }
-    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
-      text-transform: none; margin-right:.7rem; }
-    .map-legend a { text-decoration:none; }
+    .map-legend { margin:1.6rem 0 0; padding:1rem 0 0; border-top:1px solid var(--border); }
+    .map-legend h3 { margin:0; font-size:1rem; font-weight:650; }
+    .map-legend ul { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+      gap:0 1.75rem; margin:.4rem 0 0; padding:0; list-style:none; }
+    .map-legend li { margin:0; }
+    .map-legend a { display:block; padding:.4rem 0; font-weight:600; text-decoration:none; }
     .map-legend a:hover { text-decoration:underline; }
-    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
 
     .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
     .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
@@ -277,7 +275,7 @@
       color:var(--accent); padding:.3rem 0; }
     .topic-evidence details[open] > summary { margin-bottom:.7rem; }
 
-    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    /* Findings (topic) + Recently filed (map): a dated ledger. */
     .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
     .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
       font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
@@ -288,8 +286,22 @@
     .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
       font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
 
-    /* Developments: entries grouped by theme. */
-    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    /* The guide: numbered steps, each with Do / Saves / Risk. */
+    .topic-guide { margin:.4rem 0 0; max-width:46rem; scroll-margin-top:5rem; }
+    .guide-week { margin:0 0 1.3rem; padding:.95rem 1.2rem 1rem; border:1px solid var(--border); border-radius:12px; background:var(--brief-wash); }
+    .guide-week h3 { margin:0 0 .45rem; font-size:1.05rem; font-weight:650; }
+    .guide-week .guide-body ul { padding:0; list-style:none; }
+    .guide-step { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .guide-step h3 { margin:0 0 .5rem; font-size:1.2rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .guide-n { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.3rem; }
+    .guide-body p, .guide-body ul { margin:0 0 .65rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .guide-body ul { padding-left:1.2rem; }
+    .guide-body > :last-child { margin-bottom:0; }
+
+    /* Findings: the newest by title, then every entry grouped by theme. */
+    .topic-findings { margin:2.6rem 0 0; }
+    .topic-findings > .wiki-latest a { font-weight:450; }
+    .topic-developments { scroll-margin-top:5rem; }
     .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
       font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
     .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
@@ -348,81 +360,6 @@
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
 
-    /* ---- /map : knowledge universe (orbit view) ----
-       The viewport is deliberately deep-space dark in BOTH themes — it is an
-       instrument screen framed by the page, not a themed surface. All ku-*
-       colors are therefore hardcoded to the dark palette. */
-    .ku { margin:2rem 0 .4rem; }
-    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
-    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; color:var(--label); }
-    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
-    .ku-legend { margin-left:auto; font-family:var(--font-mono);
-      font-size:.75rem; color:var(--muted); }
-    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
-      background:#070b16; border:1px solid var(--border); border-radius:3px; }
-    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
-      cursor:grab; touch-action:pan-y; }
-    .ku-canvas:active { cursor:grabbing; }
-    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
-    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
-    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
-      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
-      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
-    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
-      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
-    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
-      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
-    .ku-hud button:hover { border-color:#8fd3ff; }
-    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
-    .ku-step:hover { color:#8fd3ff; }
-    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
-      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
-    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
-      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; }
-    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
-    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
-    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
-      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
-      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
-      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
-      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
-    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
-      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
-    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
-      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
-    .ku-panel h3 { margin:0; font-family:var(--font-display);
-      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
-    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; color:#9aa6b6; }
-    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
-      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
-    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
-    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
-    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
-    .ku-row:last-child { border-bottom:0; }
-    .ku-row-solution { padding-left:1.15rem; }
-    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
-    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
-    .ku-dot-read { background:#3a465c; }
-    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
-      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
-    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
-    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
-    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
-      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
-    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
-      border:1px solid; border-radius:2px; }
-    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
-    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
-    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
-      font-size:.75rem; color:#7f8ca3; }
-    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
-      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
-
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
       .map-row { grid-template-columns:1fr; }
@@ -432,12 +369,6 @@
       .topic-section { grid-template-columns:1fr; gap:.5rem; }
       .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
       .map-recent { padding:1rem .9rem; }
-      .ku-stage { height:clamp(380px,58vh,520px); }
-      .ku-legend { margin-left:0; }
-      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
-      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
-      /* the bottom-sheet panel covers the stepper — one control at a time */
-      .ku-has-panel .ku-hud { display:none; }
     }
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
   </style>
@@ -447,28 +378,32 @@
     <header class="site-chrome" data-site-section="/map">
       <div class="site-bar">
         <a class="site-brand" href="/" aria-label="LLM Digest home"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="Site sections">
+          <a href="/" data-site-bar-destination="/"><span class="site-bar-nav-label">Today</span></a>
+          <a href="/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">Recaps</span></a>
+          <a href="/map" data-site-bar-destination="/map" aria-current="page"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">Models</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor&#x27;s Desk">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Menu</button>
         </div>
       </div>
-      <div class="site-page-heading">
-        <h1>Agent Know-How</h1>
-        <p id="meta" class="muted"></p>
-      </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/" data-site-destination="/">Live feed</a>
-        <a href="/daily" data-site-destination="/daily">Daily recap</a>
-        <a href="/weekly" data-site-destination="/weekly">Weekly recap</a>
-        <a href="/community" data-site-destination="/community">Community</a>
-        <a href="/storylines" data-site-destination="/storylines">Storylines</a>
-        <a href="/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map" aria-current="page">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/subscribe" data-site-destination="/subscribe">Email digest</a>
+      
+      <nav class="site-nav-fallback" aria-label="Menu">
+        <div class="site-nav-main">
+          <a href="/" data-site-destination="/"><span class="site-nav-text">Today</span><span class="site-nav-desc">Ranked changes to your agent stack</span></a>
+          <a href="/daily" data-site-destination="/daily"><span class="site-nav-text">Recaps</span><span class="site-nav-desc">What changed today</span></a>
+          <a href="/map" data-site-destination="/map" aria-current="page"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">Essential know-how for production agents</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">Models</span><span class="site-nav-desc">Model prices and capability</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">Actionable engineering lessons</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">Durable concept explainers</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">Storylines</span><span class="site-nav-desc">Developing stories over time</span></a>
+          <a href="/weekly" data-site-destination="/weekly"><span class="site-nav-text">Weekly recap</span><span class="site-nav-desc">What you missed this week</span></a>
+          <a href="/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">Email digest</span><span class="site-nav-desc">Get the brief by email</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="Page actions">
         <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/topic/proving-agent-roi" data-share-title="Proving agent ROI and measuring cost efficiency is hard — agent engineering" data-copied-label="Link copied">Share this page</button>
@@ -482,22 +417,12 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">Proving agent ROI and measuring cost efficiency is hard</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-cost">Cost</a><span class="sep">·</span>active<span class="sep">·</span>12 entries<span class="sep">·</span>12 sources<span class="sep">·</span>updated 2026-11-20</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker"><a href="/map">Agent Know-How</a></p><h1 class="wiki-headline">Proving agent ROI and measuring cost efficiency is hard</h1><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-cost">Cost</a><span class="sep">·</span>active<span class="sep">·</span>12 entries<span class="sep">·</span>12 sources<span class="sep">·</span>updated 2026-11-20</p></section>
       <!-- range is included in the custom hero -->
       
       <div class="topic"><div class="topic-lead"><p>Calculating the true return on investment (ROI) for agent systems is blocked by the difficulty of measuring time savings, tracking per-task token usage, and accounting for hidden costs like token inflation in quantized models. Platform engineers must move from generic productivity claims to instrumented cost-per-task accounting and evidence-based measurement of outcomes.</p></div>
 <section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>2</span></h2><article class="topic-technique" id="pb-track-pr-throughput-not-agent-usage-alone"><h3><a href="#pb-track-pr-throughput-not-agent-usage-alone">Measure coding-agent rollout by merged-PR lift and peer adoption, not raw usage logs</a></h3><p class="technique-problem">Coding-agent rollouts are usually judged by seat counts or session logs, which don&#x27;t say whether the tool changed anyone&#x27;s output, and usage alone doesn&#x27;t predict who keeps using it.</p><p class="technique-apply"><span>Apply</span><span>Track a concrete output proxy — Microsoft&#x27;s study used merged pull requests — before and after adoption, segmented by whether a developer&#x27;s teammates already used the tool. Expect retention to track existing coding activity more than seniority or team, and treat visible peer use, not mandates, as the lever that drives sustained adoption.</span></p><p class="technique-result"><span>Expected</span><span>Microsoft&#x27;s four-month study of tens of thousands of engineers found adopters merged about 24% more pull requests than they otherwise would have, with the lift holding steady rather than fading as a novelty effect.</span></p><p class="entry-meta">Source measured · low effort · <a href="https://arxiv.org/abs/2607.01418" target="_blank" rel="noopener" data-track="topic-technique-source">arxiv.org →</a> · <a href="/playbook/2026-07-10">Playbook, Jul 10, 2026</a></p></article><article class="topic-technique" id="pb-agent-code-review-budget"><h3><a href="#pb-agent-code-review-budget">Optimize review for minimum human time that doesn&#x27;t raise reverts</a></h3><p class="technique-problem">Agents produce code faster than humans can review it, so review becomes the bottleneck.</p><p class="technique-apply"><span>Apply</span><span>Raise automated test coverage and add deep automated review first, then shrink human review to the smallest slice that keeps your revert rate flat, using reverts as the guardrail metric.</span></p><p class="technique-result"><span>Expected</span><span>The Claude Code team claims this cuts human review time without raising reverts.</span></p><p class="entry-meta">Source claim · medium effort · <a href="https://claude.dev/blog/solving-code-review-at-anthropic/" target="_blank" rel="noopener" data-track="topic-technique-source">claude.dev →</a> · <a href="/playbook/2026-10-20">Playbook, Oct 20, 2026</a></p></article></section>
-<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/cost-controls">Cost controls: budgets, metering, and per-task attribution</a></li><li><a href="/topic/llm-as-judge">LLM-as-judge: model-graded evaluation of traces and outputs</a></li></ul></div></aside>
-<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-11-20">Nov 20, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-11-20-fleet-feature-optimization-ab-lift">An agentic feature optimizer for production ranking models lifted a primary online metric 0.20% in A/B tests</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-11-18-langsmith-spend-per-merged-pr">LangSmith attributes coding-agent spend to pull requests, including spend that never produced one</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-11-18-coding-agents-shift-bottleneck-to-review">Across 718 firms, coding agents raised code output 30% while review time grew 49% and shipped work stayed flat</a></span></li><li><time datetime="2026-09-18">Sep 18, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-09-18-databricks-frontier-rollout-spend">Databricks&#x27; frontier coding-model rollout raised total coding spend ~60%</a></span></li><li><time datetime="2026-09-15">Sep 15, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-09-15-langchain-gtm-agent-outcomes">LangChain&#x27;s GTM agent reports 250% conversion lift and 40 hours saved per rep</a></span></li></ol></div></section>
-<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>The ROI vocabulary is converging on cost per successful task.</strong> OpenAI&#x27;s CFO proposes it as a core scorecard metric, and Anthropic tells buyers to pick models on cost per task, settled by their own evals rather than a leaderboard. Proving ROI means attributing spend and outcome to the same unit of work.</p>
-<p><strong>Attribution tooling now reaches that unit.</strong> Open-source meters attribute tokens to a pull request or a coding agent. Vendor consoles, self-hosted gateways, and platform governance hubs track spend per user and project and surface untagged spend, the gap that breaks chargeback.</p>
-<p><strong>The cost side has hidden traps.</strong> Per-token savings can vanish in total tokens: quantized reasoning models emit more of them. Measured splits show how much spend buys nothing: only about 7% of agent turns needed a frontier model, and dropping a central orchestrator cut multi-agent cost about half.</p>
-<p><strong>The outcome side is still mostly vendor case studies.</strong> Reported numbers include a 21% engineering productivity lift and a 250% conversion lift, each a single, vendor-published customer figure. The first broad independent study points the other way: across 718 firms, coding agents added about 30% more code while finished work stayed flat and review took 49% longer.</p>
-<p><strong>The counter-example is the most useful data point.</strong> A frontier coding-model rollout to about 3,500 engineers raised total coding spend about 60%, because the model helps on complex work but not the medium- and low-complexity majority. The fix was a budget tier steering the model to tasks where it pays off: cost-per-task attribution, applied after the fact.</p>
-<p><strong>The open problem is the unit of value.</strong> Spend now links to merged pull requests (LangSmith outcomes), but a merged PR ignores review load and reverts; shipped work per review hour is the measure nobody instruments yet.</p></div></section>
-<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>Platform engineers cannot justify AI budgets on vague productivity claims. They need instrumentation that tracks cost per task, measures outcomes against the labor they replace, and stops token runaway.</p>
-<p>When evaluating a model downshift, routing policy, or quantization, cost it on total tokens consumed in the trace, not the sticker price per token. Roll out expensive models by task tier, with attribution in place first, rather than blanket deployment. See <a href="/topic/cost-controls">cost controls</a> and <a href="/topic/agent-cost">agent cost</a>.</p></div></section>
-<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>12</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-per-task-attribution">Metering spend per user, project, and session<span class="count">4</span></a></li><li><a href="#theme-roi-metric">Converging on cost per successful task as the ROI metric<span class="count">2</span></a></li><li><a href="#theme-outcome-evidence">Outcome case studies, and the rollout that raised spend<span class="count">6</span></a></li></ul></nav><section class="topic-theme" id="theme-per-task-attribution"><header class="topic-theme-head"><h3>Metering spend per user, project, and session</h3><span class="topic-theme-meta">4 entries · latest Nov 18, 2026</span><p>Session-level meters, self-hosted gateways, and platform governance hubs push spend attribution below the account aggregate, the data a cost-per-task case needs.</p></header><article class="wiki-entry" id="2026-11-18-langsmith-spend-per-merged-pr"><p class="entry-meta"><time datetime="2026-11-18">Nov 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-18-langsmith-spend-per-merged-pr">LangSmith attributes coding-agent spend to pull requests, including spend that never produced one</a></h4><div class="entry-body"><p>LangSmith added <strong>outcomes</strong> for coding agents. GitHub pull requests and GitLab merge requests are linked back to the traced threads that produced them, across Claude Code, Codex and other providers. Attribution handles one thread opening several PRs and one PR taking several threads. A dashboard shows what a merged PR cost and how much spend never led to a PR, with before/after trends when a team switches models.</p>
+<section class="topic-findings"><h2 class="topic-dev-title">Findings <span>12</span></h2><ol class="wiki-latest"><li><time datetime="2026-11-20">Nov 20, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-11-20-fleet-feature-optimization-ab-lift">An agentic feature optimizer for production ranking models lifted a primary online metric 0.20% in A/B tests</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-11-18-langsmith-spend-per-merged-pr">LangSmith attributes coding-agent spend to pull requests, including spend that never produced one</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-11-18-coding-agents-shift-bottleneck-to-review">Across 718 firms, coding agents raised code output 30% while review time grew 49% and shipped work stayed flat</a></span></li><li><time datetime="2026-09-18">Sep 18, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-09-18-databricks-frontier-rollout-spend">Databricks&#x27; frontier coding-model rollout raised total coding spend ~60%</a></span></li><li><time datetime="2026-09-15">Sep 15, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-09-15-langchain-gtm-agent-outcomes">LangChain&#x27;s GTM agent reports 250% conversion lift and 40 hours saved per rep</a></span></li></ol><details class="topic-more topic-developments" id="developments"><summary>Read all 12 in full, by theme</summary><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-per-task-attribution">Metering spend per user, project, and session<span class="count">4</span></a></li><li><a href="#theme-roi-metric">Converging on cost per successful task as the ROI metric<span class="count">2</span></a></li><li><a href="#theme-outcome-evidence">Outcome case studies, and the rollout that raised spend<span class="count">6</span></a></li></ul></nav><section class="topic-theme" id="theme-per-task-attribution"><header class="topic-theme-head"><h3>Metering spend per user, project, and session</h3><span class="topic-theme-meta">4 entries · latest Nov 18, 2026</span><p>Session-level meters, self-hosted gateways, and platform governance hubs push spend attribution below the account aggregate, the data a cost-per-task case needs.</p></header><article class="wiki-entry" id="2026-11-18-langsmith-spend-per-merged-pr"><p class="entry-meta"><time datetime="2026-11-18">Nov 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-18-langsmith-spend-per-merged-pr">LangSmith attributes coding-agent spend to pull requests, including spend that never produced one</a></h4><div class="entry-body"><p>LangSmith added <strong>outcomes</strong> for coding agents. GitHub pull requests and GitLab merge requests are linked back to the traced threads that produced them, across Claude Code, Codex and other providers. Attribution handles one thread opening several PRs and one PR taking several threads. A dashboard shows what a merged PR cost and how much spend never led to a PR, with before/after trends when a team switches models.</p>
 <p>For builders, this moves the ROI unit from tokens per user to cost per merged change. A merged PR is still a proxy, not proof of value: it ignores review load and reverts.</p></div><ul class="entry-sources"><li><a href="/story/2a783f6259dc0b2d">LangSmith for Coding Agents: Now track spend by outcome</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/cost-controls">Cost controls: budgets, metering, and per-task attribution</a></p></article><article class="wiki-entry" id="2026-08-28-databricks-governance-hub"><p class="entry-meta"><time datetime="2026-08-28">Aug 28, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-28-databricks-governance-hub">Databricks Governance Hub tracks per-user AI spend against budgets</a></h4><div class="entry-body"><p>Databricks&#x27; <strong>Governance Hub</strong> layers an AI-specific view on its account-wide cost dashboards. It tracks token consumption and model activity through Unity AI Gateway, <strong>flags per-user spend against budget thresholds</strong>, and surfaces untagged spend.</p>
 <p>Untagged spend is what breaks chargeback. Pushing attribution down to the user and project level gives the cost-per-task framing the data it needs, instead of an account-wide aggregate.</p></div><ul class="entry-sources"><li><a href="/story/76b9048de1c5767f">Introducing Governance Hub: Intelligent, account-level governance over your Databricks estate</a></li></ul></article><article class="wiki-entry" id="2026-07-09-claude-apps-gateway-aws"><p class="entry-meta"><time datetime="2026-07-09">Jul 9, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-09-claude-apps-gateway-aws">AWS ships a self-hosted control plane for Claude Code access, cost, and policy</a></h4><div class="entry-body"><p>The <strong>Claude apps gateway for AWS</strong> is a self-hosted control plane that gives an org one point of control over <strong>access, cost, and policy</strong> for Claude Code and Claude Desktop, running on Amazon Bedrock and Claude Platform on AWS.</p>
 <p>It moves governance past a vendor&#x27;s own admin console into infrastructure the org runs itself. The trade is the usual one: more control over attribution and policy, plus a service to operate.</p></div><ul class="entry-sources"><li><a href="/story/055894614946248f">Introducing Claude apps gateway for AWS</a></li></ul></article><details class="topic-more"><summary>Show 1 earlier entry</summary><article class="wiki-entry" id="2026-07-04-agentmeter-coding-agent-costs"><p class="entry-meta"><time datetime="2026-07-04">Jul 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-04-agentmeter-coding-agent-costs">AgentMeter reports what each AI coding agent costs</a></h4><div class="entry-body"><p>AgentMeter, an open-source tool, tells a developer <strong>what their AI coding agents cost</strong>, breaking token spend down by agent rather than leaving it in one provider bill.</p>
@@ -510,7 +435,16 @@
 <ul><li><strong>250% lift</strong> in lead-to-qualified-opportunity conversion</li><li><strong>40 hours reclaimed per rep per month</strong> (1,320 hours across the team)</li><li>50% daily and 86% weekly active usage</li></ul>
 <p>The same vendor-published, single-customer caveat as other case studies applies. The useful part is the metric set: conversion lift, hours reclaimed, and adoption rate together say more than one productivity percentage.</p></div><ul class="entry-sources"><li><a href="/story/27f2f50d69e9ceef">How we built LangChain’s GTM Agent</a></li></ul></article><article class="wiki-entry" id="2026-09-10-1password-codex-productivity"><p class="entry-meta"><time datetime="2026-09-10">Sep 10, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-10-1password-codex-productivity">1Password reports a 21% engineering productivity lift from Codex</a></h4><div class="entry-body"><p>1Password reports a <strong>21% engineering productivity lift</strong> from adopting Codex, while keeping its existing security review policies in place.</p>
 <p>It is an outcome-side number rather than a spend number. It is also a <strong>vendor-published, single-customer figure</strong>: a data point, not the independent per-task instrumentation a team needs to make its own case.</p></div><ul class="entry-sources"><li><a href="/story/a1b72811dd254b50">1Password increases engineering productivity 21% with Codex</a></li></ul></article><article class="wiki-entry" id="2026-07-21-reverse-engineering-is-cheap"><p class="entry-meta"><time datetime="2026-07-21">Jul 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-21-reverse-engineering-is-cheap">Near-free code generation changes which automations are worth building at all</a></h4><div class="entry-body"><p>Simon Willison collects anecdotes of people using coding agents to <strong>reverse-engineer undocumented home-device APIs</strong> and automate them. Before agents this was possible but rarely worth the maintenance risk. When writing the automation is nearly free, so is throwing it away and rewriting it when the API changes.</p>
-<p>The ROI shift is not only a lower per-task bill. It removes the cost that used to gate the work, so the set of things worth building grows.</p></div><ul class="entry-sources"><li><a href="/story/b3d901fa5502f189">Reverse-engineering is cheap now</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article></details></section></section>
+<p>The ROI shift is not only a lower per-task bill. It removes the cost that used to gate the work, so the set of things worth building grows.</p></div><ul class="entry-sources"><li><a href="/story/b3d901fa5502f189">Reverse-engineering is cheap now</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article></details></section></details></section>
+<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/cost-controls">Cost controls: budgets, metering, and per-task attribution</a></li><li><a href="/topic/llm-as-judge">LLM-as-judge: model-graded evaluation of traces and outputs</a></li></ul></div></aside>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>The ROI vocabulary is converging on cost per successful task.</strong> OpenAI&#x27;s CFO proposes it as a core scorecard metric, and Anthropic tells buyers to pick models on cost per task, settled by their own evals rather than a leaderboard. Proving ROI means attributing spend and outcome to the same unit of work.</p>
+<p><strong>Attribution tooling now reaches that unit.</strong> Open-source meters attribute tokens to a pull request or a coding agent. Vendor consoles, self-hosted gateways, and platform governance hubs track spend per user and project and surface untagged spend, the gap that breaks chargeback.</p>
+<p><strong>The cost side has hidden traps.</strong> Per-token savings can vanish in total tokens: quantized reasoning models emit more of them. Measured splits show how much spend buys nothing: only about 7% of agent turns needed a frontier model, and dropping a central orchestrator cut multi-agent cost about half.</p>
+<p><strong>The outcome side is still mostly vendor case studies.</strong> Reported numbers include a 21% engineering productivity lift and a 250% conversion lift, each a single, vendor-published customer figure. The first broad independent study points the other way: across 718 firms, coding agents added about 30% more code while finished work stayed flat and review took 49% longer.</p>
+<p><strong>The counter-example is the most useful data point.</strong> A frontier coding-model rollout to about 3,500 engineers raised total coding spend about 60%, because the model helps on complex work but not the medium- and low-complexity majority. The fix was a budget tier steering the model to tasks where it pays off: cost-per-task attribution, applied after the fact.</p>
+<p><strong>The open problem is the unit of value.</strong> Spend now links to merged pull requests (LangSmith outcomes), but a merged PR ignores review load and reverts; shipped work per review hour is the measure nobody instruments yet.</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>Platform engineers cannot justify AI budgets on vague productivity claims. They need instrumentation that tracks cost per task, measures outcomes against the labor they replace, and stops token runaway.</p>
+<p>When evaluating a model downshift, routing policy, or quantization, cost it on total tokens consumed in the trace, not the sticker price per token. Roll out expensive models by task tier, with attribution in place first, rather than blanket deployment. See <a href="/topic/cost-controls">cost controls</a> and <a href="/topic/agent-cost">agent cost</a>.</p></div></section>
 <section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-11-25">Nov 25, 2026</time><span class="latest-main"><span class="latest-topic">Orchestration patterns: topologies, handoffs, and harnesses</span><a href="/topic/agent-orchestration#2026-11-25-ifood-remote-agents-platform">iFood turns repo chores across 15,000 repositories into API calls that return merge requests</a></span></li><li><time datetime="2026-11-20">Nov 20, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-11-20-five-chores-open-model-downshift">Moving four of five routine agent jobs to open models cut a month&#x27;s bill from $258.53 to $11.04</a></span></li><li><time datetime="2026-11-19">Nov 19, 2026</time><span class="latest-main"><span class="latest-topic">Cost controls: budgets, metering, and per-task attribution</span><a href="/topic/cost-controls#2026-11-19-trace-driven-spend-cuts">Databricks says trace analysis kept it on Opus 4.8 and that fixing MCP errors saves about $1.2M a year</a></span></li><li><time datetime="2026-08-27">Aug 27, 2026</time><span class="latest-main"><span class="latest-topic">Cost controls: budgets, metering, and per-task attribution</span><a href="/topic/cost-controls#2026-08-27-google-cloud-agent-finops">Google Cloud ships anomaly root-causing, project spend caps, and off-peak discounts for agents</a></span></li><li><time datetime="2026-08-12">Aug 12, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-08-12-switchyard-7-percent-frontier">Only 7% of agent turns needed a frontier model; routing cut cost 74%</a></span></li><li><time datetime="2026-07-07">Jul 7, 2026</time><span class="latest-main"><span class="latest-topic">Cost controls: budgets, metering, and per-task attribution</span><a href="/topic/cost-controls#2026-07-07-claude-enterprise-analytics-controls">Claude Enterprise adds model-level entitlements and spend alerts to admin analytics</a></span></li><li><time datetime="2026-07-04">Jul 4, 2026</time><span class="latest-main"><span class="latest-topic">Cost controls: budgets, metering, and per-task attribution</span><a href="/topic/cost-controls#2026-07-04-ai-costguard-local-budget">ai-costguard enforces a hard cost budget inside a single agent process</a></span></li><li><time datetime="2026-06-26">Jun 26, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-06-26-quantization-token-inflation">Quantized reasoning models emit more tokens, eating their per-token discount</a></span></li><li><time datetime="2026-06-20">Jun 20, 2026</time><span class="latest-main"><span class="latest-topic">Cost controls: budgets, metering, and per-task attribution</span><a href="/topic/cost-controls#2026-06-20-prtokens-cost-per-pr">Prtokens shows how many agent tokens a single pull request burned</a></span></li><li><time datetime="2026-06-19">Jun 19, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-06-19-fine-tuned-trace-judge">A fine-tuned open judge matches frontier trace-judging at ~1/100th the cost</a></span></li><li><time datetime="2026-06-19">Jun 19, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-06-19-delm-drops-central-orchestrator">Stanford&#x27;s DeLM cuts multi-agent task cost ~50% by dropping the central orchestrator</a></span></li></ol></div></section>
 <section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 12 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/448f3844d5358398">Cost-Aware Agentic Feature Optimization System for Fleet-Scale Ranking Models</a></li><li class="ev-story"><a href="/story/2a783f6259dc0b2d">LangSmith for Coding Agents: Now track spend by outcome</a></li><li class="ev-story"><a href="/story/4d189ef1f84f674b">Harvard researchers find AI coding agents shifted the bottleneck to code review</a></li><li class="ev-story"><a href="/story/3c123bff8ba1a302">[AINews] Reality Checks on AI News (Yegge shuts down Gas Town, Databricks’ +60% Astra cost)</a></li><li class="ev-story"><a href="/story/27f2f50d69e9ceef">How we built LangChain’s GTM Agent</a></li><li class="ev-story"><a href="/story/a1b72811dd254b50">1Password increases engineering productivity 21% with Codex</a></li><li class="ev-story"><a href="/story/76b9048de1c5767f">Introducing Governance Hub: Intelligent, account-level governance over your Databricks estate</a></li><li class="ev-story"><a href="/story/069dd5549b1700c4">Claude models explained: choosing the best model for your use case | Claude by Anthropic</a></li><li class="ev-story"><a href="/story/b3d901fa5502f189">Reverse-engineering is cheap now</a></li><li class="ev-story"><a href="/story/c5c5248230951857">A scorecard for the AI age</a></li><li class="ev-story"><a href="/story/055894614946248f">Introducing Claude apps gateway for AWS</a></li><li class="ev-story"><a href="/story/4a5901ff818ec6d5">Show HN: AgentMeter – Know what your AI coding agents cost</a></li></ul></details></div></section>
 <script>
@@ -530,9 +464,27 @@
 </script></div>
     </section>
 
-    <footer>
-      Built from the AI SOTA feed. Each item links to its original source. ·
-      <a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a>
+    <footer class="site-footer">
+      <p>What changed in your agent stack: models, prices, breaking releases.</p>
+      <nav aria-label="Site links">
+        <ul>
+          <li><a href="/">Today</a></li>
+          <li><a href="/daily">Daily recap</a></li>
+          <li><a href="/weekly">Weekly recap</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/playbook">Playbook</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">Models</a></li>
+          <li><a href="/storylines">Storylines</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">Updates</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a></li>
+          <li><a href="/#homeProblemsHead">What are you trying to fix?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -585,7 +537,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

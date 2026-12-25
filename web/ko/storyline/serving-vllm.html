@@ -34,11 +34,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-ko.js?v=ac55003a08"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-ko.js?v=b3bffcfb55"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -118,7 +118,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -391,28 +390,36 @@
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/ko/" aria-label="LLM Digest 홈"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="사이트 섹션">
+          <a href="/ko/" data-site-bar-destination="/"><span class="site-bar-nav-label">오늘</span></a>
+          <a href="/ko/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">리캡</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">모델</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ko/subscribe" aria-label="이메일 구독 신청" data-subscribe-channel="email" data-subscribe-placement="header">구독하기</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Editor&#x27;s Desk 열기">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">메뉴</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>AI Storyline</h1>
         <p id="meta" class="muted">3 items · 2 sources · 3 days</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/ko/" data-site-destination="/">라이브 피드</a>
-        <a href="/ko/daily" data-site-destination="/daily">데일리 리캡</a>
-        <a href="/ko/weekly" data-site-destination="/weekly">위클리 리캡</a>
-        <a href="/ko/community" data-site-destination="/community">커뮤니티</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">스토리라인</a>
-        <a href="/ko/playbook" data-site-destination="/playbook">플레이북</a>
-        <a href="/map" data-site-destination="/map">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/ko/subscribe" data-site-destination="/subscribe">이메일 다이제스트</a>
+
+      <nav class="site-nav-fallback" aria-label="메뉴">
+        <div class="site-nav-main">
+          <a href="/ko/" data-site-destination="/"><span class="site-nav-text">오늘</span><span class="site-nav-desc">순위로 정렬한 에이전트 스택 변경 소식</span></a>
+          <a href="/ko/daily" data-site-destination="/daily"><span class="site-nav-text">리캡</span><span class="site-nav-desc">오늘 달라진 점</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">프로덕션 에이전트를 위한 핵심 노하우</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">모델</span><span class="site-nav-desc">모델 가격과 성능</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/ko/playbook" data-site-destination="/playbook"><span class="site-nav-text">플레이북</span><span class="site-nav-desc">바로 적용할 수 있는 엔지니어링 교훈</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">오래 쓰는 개념 해설</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">스토리라인</span><span class="site-nav-desc">시간에 따라 전개되는 이야기</span></a>
+          <a href="/ko/weekly" data-site-destination="/weekly"><span class="site-nav-text">위클리 리캡</span><span class="site-nav-desc">이번 주에 놓친 소식</span></a>
+          <a href="/ko/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">이메일 다이제스트</span><span class="site-nav-desc">브리프를 이메일로 받기</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="페이지 작업">
         <a href="/api/storylines?slug=serving-vllm">JSON으로 보기</a>
@@ -425,15 +432,33 @@
     </header>
 
     <section id="recap">
-      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Vllm Serving</h2></div><button id="followBtn" type="button" class="primary" data-slug="serving-vllm" data-last-updated="2026-07-27T07:33:13+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on your Live feed.</p><div class="sl-follow-email" data-follow-email="serving-vllm" hidden></div></div>
+      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Vllm Serving</h2></div><button id="followBtn" type="button" class="primary" data-slug="serving-vllm" data-last-updated="2026-07-27T07:33:13+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on the Today page.</p><div class="sl-follow-email" data-follow-email="serving-vllm" hidden></div></div>
       <!-- range is included in the custom hero -->
 
       <section class="sl-command"><div class="sl-delta-grid"><section class="sl-latest" aria-labelledby="latestChangeLabel"><div class="sl-latest-head"><span class="sl-latest-dot"></span><p id="latestChangeLabel" class="sl-watch-label">Latest change</p></div><p>Netflix가 Triton과 vLLM 기반으로 구축한 자체 LLM 서빙 플랫폼의 내부 구조를 공개했다. 7월 vLLM 엔진 업그레이드 이후 이 스레드에서 처음 나온 대규모 프로덕션 도입 사례다.</p></section><aside class="sl-builder-take"><p class="sl-builder-label">Builder action</p><p>vLLM에서 MoE나 롱컨텍스트 워크로드를 서빙 중이라면, 다음 용량 검토 전에 AFD 플러그인과 TileRT 디코드 경로를 현재 구성과 비교해 벤치마크해 볼 만하다. 둘 다 V1 커넥터를 통해 추가하는 방식이라 스택을 다시 짜지 않고도 시범 적용할 수 있다.</p></aside></div></section><details class="sl-background"><summary><span class="sl-background-label">Earlier context</span><span class="sl-background-title">The story so far</span></summary><div class="sl-background-body"><p>vLLM은 기존 프리필과 하나의 공유 서빙 계층에서 함께 동작하는, TileRT 기반의 레이턴시 최적화 디코드 엔진을 내놓았다. 이어 MoE 서빙용으로 GPU와 Ascend NPU 백엔드를 추가하는 Attention-FFN Disaggregation 플러그인도 공개했다. 두 기능 모두 동일한 V1 커넥터 인터페이스를 통한 드롭인 추가 방식이라, 이미 운영 중인 배포를 변경할 필요가 없다.</p></div></details><div class="sl-tabs" role="tablist" aria-label="Storyline views"><button id="arcTab" class="sl-tab is-active" type="button" role="tab" aria-controls="arcView" aria-selected="true" data-view="arc">Evidence trace</button><button id="timelineTab" class="sl-tab" type="button" role="tab" aria-controls="timelineView" aria-selected="false" data-view="timeline">Source timeline</button><span class="sl-tab-note">editor-curated · source-linked</span></div><div id="arcView" role="tabpanel" aria-labelledby="arcTab" data-sl-view="arc"><p class="sl-rail-label">Arc</p><div class="sl-rail"><span class="sl-rail-seg tone-launch-bg"></span><span class="sl-rail-seg tone-rising-bg"></span><span class="sl-rail-seg tone-now-bg"></span></div><div class="sl-rail-ends"><span>Jul 14</span><span>Jul 27 · now</span></div><div class="sl-spine"><details class="sl-beat tone-launch"><summary><span class="sl-node"></span><div class="sl-kicker">TILERT 디코드 · Jul 14</div><div class="sl-beat-title">vLLM, TileRT 기반 레이턴시 최적화 디코드 엔진 추가</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/d08095949d6300c2" data-track="storyline-link">vLLM x TileRT: Specialized Decode for Latency-Critical Serving</a></h3><div class="art-meta"><span class="badge">vllm_blog</span><span class="badge">Jul 14</span></div><p class="art-summary">vLLM은 prefill을 별도의 TileRT 디코드 엔진과 결합해 하나의 공유 서빙 레이어 뒤에서 처리하며, 기존 배포 환경은 변경할 필요가 없다.</p></article></div></details><details class="sl-beat tone-rising"><summary><span class="sl-node"></span><div class="sl-kicker">MOE 분리 · Jul 23</div><div class="sl-beat-title">vLLM, MoE 서빙을 위해 어텐션과 FFN을 분리하는 AFD 플러그인 공개</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/94813f8b6bc86093" data-track="storyline-link">Announcing vLLM AFD Plugin: Disaggregating Attention and FFN for Flexible MoE Serving</a></h3><div class="art-meta"><span class="badge">vllm_blog</span><span class="badge">Jul 23</span></div><p class="art-summary">vLLM의 AFD 플러그인은 MoE 모델의 어텐션과 FFN 연산을 분리(disaggregation)하며, GPU와 Ascend NPU 백엔드 지원을 추가했다.</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">지금 · Jul 27</div><div class="sl-beat-title">Netflix, 자체 Triton + vLLM 서빙 플랫폼 상세 공개</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/64c163bb191bab4e" data-track="storyline-link">Netflix Details Its In-House LLM Serving Platform with Triton and vLLM - infoq.com</a></h3><div class="art-meta"><span class="badge">search_llm_ops_news</span><span class="badge">Jul 27</span></div><p class="art-summary">Netflix가 Triton과 vLLM 기반으로 구축한 자체 LLM 서빙 플랫폼을 공개했다. 이 스레드에서 처음 나온 대규모 프로덕션 도입 사례다.</p></article></div></details></div></div><div id="timelineView" role="tabpanel" aria-labelledby="timelineTab" data-sl-view="timeline" hidden><section class="cat"><h2><span class="count">Day 1</span> Tuesday, Jul 14, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/d08095949d6300c2" data-track="storyline-link">vLLM x TileRT: Specialized Decode for Latency-Critical Serving</a></h3><div class="art-meta"><span class="badge">vllm_blog</span><span class="badge">Jul 14</span></div><p class="art-summary">vLLM은 prefill을 별도의 TileRT 디코드 엔진과 결합해 하나의 공유 서빙 레이어 뒤에서 처리하며, 기존 배포 환경은 변경할 필요가 없다.</p></article></div></section><section class="cat"><h2><span class="count">Day 2</span> Thursday, Jul 23, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/94813f8b6bc86093" data-track="storyline-link">Announcing vLLM AFD Plugin: Disaggregating Attention and FFN for Flexible MoE Serving</a></h3><div class="art-meta"><span class="badge">vllm_blog</span><span class="badge">Jul 23</span></div><p class="art-summary">vLLM의 AFD 플러그인은 MoE 모델의 어텐션과 FFN 연산을 분리(disaggregation)하며, GPU와 Ascend NPU 백엔드 지원을 추가했다.</p></article></div></section><section class="cat"><h2><span class="count">Day 3</span> Monday, Jul 27, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/64c163bb191bab4e" data-track="storyline-link">Netflix Details Its In-House LLM Serving Platform with Triton and vLLM - infoq.com</a></h3><div class="art-meta"><span class="badge">search_llm_ops_news</span><span class="badge">Jul 27</span></div><p class="art-summary">Netflix가 Triton과 vLLM 기반으로 구축한 자체 LLM 서빙 플랫폼을 공개했다. 이 스레드에서 처음 나온 대규모 프로덕션 도입 사례다.</p></article></div></section></div><div class="sl-watch"><p class="sl-watch-label">What to watch — open questions</p><ul><li>Netflix의 자체 플랫폼은 vLLM의 TileRT 디코드와 AFD 분리 업그레이드를 기반으로 하는가, 아니면 vLLM 위에 별도의 내부 스택을 운영하는가?</li><li>AFD의 Ascend NPU 백엔드와 TileRT의 디코드 레이턴시 개선 효과는 vLLM 자체 게시물 밖의 독립 벤치마크에서도 유지될까?</li></ul></div><details class="sl-agents"><summary class="sl-watch-label">How this thread was built</summary><div class="sl-agent-row"><span><b class="a-editor">editor</b> wrote the arc · 3 beats</span></div></details><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>Catch the next turn in the daily brief.</strong><br><span class="muted">The daily brief and weekly recap flag threads that moved, including this one.</span></p><a href="/ko/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="storyline_end" data-subscribe-inline>Get the email digest →</a></aside><p class="sl-note">Storylines are threaded mechanically from the feed: stories that share a distinctive anchor across multiple days and sources. Each item links to its original source. The evidence trace, current state, and open questions are written by the editor routine and refreshed whenever a new beat lands.</p>
     </section>
 
-    <footer>
-      AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다. ·
-      <a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a>
+    <footer class="site-footer">
+      <p>에이전트 스택에서 바뀐 것: 모델, 가격, 브레이킹 릴리스.</p>
+      <nav aria-label="사이트 링크">
+        <ul>
+          <li><a href="/ko/">오늘</a></li>
+          <li><a href="/ko/daily">데일리 리캡</a></li>
+          <li><a href="/ko/weekly">위클리 리캡</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/ko/playbook">플레이북</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">모델</a></li>
+          <li><a href="/storylines">스토리라인</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/ko/community">커뮤니티</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">업데이트</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a></li>
+          <li><a href="/ko/#homeProblemsHead">무엇을 해결하고 있나요?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -497,8 +522,8 @@
         btn.textContent = on ? '\u2713 Following' : '+ Follow this story';
         var hint = document.getElementById('followHint');
         if (hint) hint.textContent = on
-          ? 'Following in this browser. New updates will appear on your Live feed.'
-          : 'Follow in this browser to see new updates on your Live feed.';
+          ? 'Following in this browser. New updates will appear on the Today page.'
+          : 'Follow in this browser to see new updates on the Today page.';
       }
       paint();
       btn.addEventListener('click', function () {
@@ -535,7 +560,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

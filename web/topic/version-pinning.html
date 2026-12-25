@@ -33,10 +33,10 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -116,7 +116,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -200,14 +199,13 @@
     .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
 
     /* ---- /map : obstacle → solution adjacency map ---- */
-    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
-      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
-      color:var(--muted); line-height:1.9; }
-    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
-      text-transform: none; margin-right:.7rem; }
-    .map-legend a { text-decoration:none; }
+    .map-legend { margin:1.6rem 0 0; padding:1rem 0 0; border-top:1px solid var(--border); }
+    .map-legend h3 { margin:0; font-size:1rem; font-weight:650; }
+    .map-legend ul { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+      gap:0 1.75rem; margin:.4rem 0 0; padding:0; list-style:none; }
+    .map-legend li { margin:0; }
+    .map-legend a { display:block; padding:.4rem 0; font-weight:600; text-decoration:none; }
     .map-legend a:hover { text-decoration:underline; }
-    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
 
     .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
     .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
@@ -277,7 +275,7 @@
       color:var(--accent); padding:.3rem 0; }
     .topic-evidence details[open] > summary { margin-bottom:.7rem; }
 
-    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    /* Findings (topic) + Recently filed (map): a dated ledger. */
     .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
     .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
       font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
@@ -288,8 +286,22 @@
     .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
       font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
 
-    /* Developments: entries grouped by theme. */
-    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    /* The guide: numbered steps, each with Do / Saves / Risk. */
+    .topic-guide { margin:.4rem 0 0; max-width:46rem; scroll-margin-top:5rem; }
+    .guide-week { margin:0 0 1.3rem; padding:.95rem 1.2rem 1rem; border:1px solid var(--border); border-radius:12px; background:var(--brief-wash); }
+    .guide-week h3 { margin:0 0 .45rem; font-size:1.05rem; font-weight:650; }
+    .guide-week .guide-body ul { padding:0; list-style:none; }
+    .guide-step { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .guide-step h3 { margin:0 0 .5rem; font-size:1.2rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .guide-n { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.3rem; }
+    .guide-body p, .guide-body ul { margin:0 0 .65rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .guide-body ul { padding-left:1.2rem; }
+    .guide-body > :last-child { margin-bottom:0; }
+
+    /* Findings: the newest by title, then every entry grouped by theme. */
+    .topic-findings { margin:2.6rem 0 0; }
+    .topic-findings > .wiki-latest a { font-weight:450; }
+    .topic-developments { scroll-margin-top:5rem; }
     .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
       font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
     .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
@@ -348,81 +360,6 @@
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
 
-    /* ---- /map : knowledge universe (orbit view) ----
-       The viewport is deliberately deep-space dark in BOTH themes — it is an
-       instrument screen framed by the page, not a themed surface. All ku-*
-       colors are therefore hardcoded to the dark palette. */
-    .ku { margin:2rem 0 .4rem; }
-    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
-    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; color:var(--label); }
-    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
-    .ku-legend { margin-left:auto; font-family:var(--font-mono);
-      font-size:.75rem; color:var(--muted); }
-    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
-      background:#070b16; border:1px solid var(--border); border-radius:3px; }
-    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
-      cursor:grab; touch-action:pan-y; }
-    .ku-canvas:active { cursor:grabbing; }
-    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
-    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
-    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
-      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
-      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
-    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
-      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
-    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
-      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
-    .ku-hud button:hover { border-color:#8fd3ff; }
-    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
-    .ku-step:hover { color:#8fd3ff; }
-    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
-      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
-    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
-      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; }
-    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
-    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
-    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
-      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
-      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
-      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
-      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
-    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
-      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
-    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
-      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
-    .ku-panel h3 { margin:0; font-family:var(--font-display);
-      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
-    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; color:#9aa6b6; }
-    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
-      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
-    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
-    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
-    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
-    .ku-row:last-child { border-bottom:0; }
-    .ku-row-solution { padding-left:1.15rem; }
-    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
-    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
-    .ku-dot-read { background:#3a465c; }
-    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
-      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
-    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
-    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
-    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
-      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
-    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
-      border:1px solid; border-radius:2px; }
-    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
-    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
-    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
-      font-size:.75rem; color:#7f8ca3; }
-    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
-      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
-
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
       .map-row { grid-template-columns:1fr; }
@@ -432,12 +369,6 @@
       .topic-section { grid-template-columns:1fr; gap:.5rem; }
       .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
       .map-recent { padding:1rem .9rem; }
-      .ku-stage { height:clamp(380px,58vh,520px); }
-      .ku-legend { margin-left:0; }
-      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
-      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
-      /* the bottom-sheet panel covers the stepper — one control at a time */
-      .ku-has-panel .ku-hud { display:none; }
     }
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
   </style>
@@ -447,28 +378,32 @@
     <header class="site-chrome" data-site-section="/map">
       <div class="site-bar">
         <a class="site-brand" href="/" aria-label="LLM Digest home"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="Site sections">
+          <a href="/" data-site-bar-destination="/"><span class="site-bar-nav-label">Today</span></a>
+          <a href="/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">Recaps</span></a>
+          <a href="/map" data-site-bar-destination="/map" aria-current="page"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">Models</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor&#x27;s Desk">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Menu</button>
         </div>
       </div>
-      <div class="site-page-heading">
-        <h1>Agent Know-How</h1>
-        <p id="meta" class="muted"></p>
-      </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/" data-site-destination="/">Live feed</a>
-        <a href="/daily" data-site-destination="/daily">Daily recap</a>
-        <a href="/weekly" data-site-destination="/weekly">Weekly recap</a>
-        <a href="/community" data-site-destination="/community">Community</a>
-        <a href="/storylines" data-site-destination="/storylines">Storylines</a>
-        <a href="/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map" aria-current="page">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/subscribe" data-site-destination="/subscribe">Email digest</a>
+      
+      <nav class="site-nav-fallback" aria-label="Menu">
+        <div class="site-nav-main">
+          <a href="/" data-site-destination="/"><span class="site-nav-text">Today</span><span class="site-nav-desc">Ranked changes to your agent stack</span></a>
+          <a href="/daily" data-site-destination="/daily"><span class="site-nav-text">Recaps</span><span class="site-nav-desc">What changed today</span></a>
+          <a href="/map" data-site-destination="/map" aria-current="page"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">Essential know-how for production agents</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">Models</span><span class="site-nav-desc">Model prices and capability</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">Actionable engineering lessons</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">Durable concept explainers</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">Storylines</span><span class="site-nav-desc">Developing stories over time</span></a>
+          <a href="/weekly" data-site-destination="/weekly"><span class="site-nav-text">Weekly recap</span><span class="site-nav-desc">What you missed this week</span></a>
+          <a href="/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">Email digest</span><span class="site-nav-desc">Get the brief by email</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="Page actions">
         <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/topic/version-pinning" data-share-title="Version pinning, compatibility ranges, and staged upgrades — agent engineering" data-copied-label="Link copied">Share this page</button>
@@ -482,22 +417,12 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">Version pinning, compatibility ranges, and staged upgrades</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-drift">Model changes</a><span class="sep">·</span>active<span class="sep">·</span>16 entries<span class="sep">·</span>25 sources<span class="sep">·</span>updated 2026-11-28</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker"><a href="/map">Agent Know-How</a></p><h1 class="wiki-headline">Version pinning, compatibility ranges, and staged upgrades</h1><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-drift">Model changes</a><span class="sep">·</span>active<span class="sep">·</span>16 entries<span class="sep">·</span>25 sources<span class="sep">·</span>updated 2026-11-28</p></section>
       <!-- range is included in the custom hero -->
       
       <div class="topic"><div class="topic-lead"><p>Treat the model, agent SDK, framework, and serving runtime as version-controlled dependencies, not a rolling stream: pin exact versions, declare the compatibility range you support, heed deprecation warnings, and promote upgrades through a staged, tested path instead of tracking latest. It doesn&#x27;t stop the substrate from changing; it stops the change reaching production unnoticed.</p></div>
 <section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>4</span></h2><article class="topic-technique" id="pb-scan-gguf-chat-templates"><h3><a href="#pb-scan-gguf-chat-templates">Scan GGUF chat templates and trailing bytes before an agent loads a local model</a></h3><p class="technique-problem">A GGUF file&#x27;s chat template runs on every prompt, so a poisoned one can tell your agent to run a shell command while the model still answers normally.</p><p class="technique-apply"><span>Apply</span><span>Before a local model enters your agent stack, inspect `tokenizer.chat_template` for injected instructions and check for bytes after the last tensor (a scanner such as gguf-radar does both without executing the file). Pin the approved file by hash so a later template rewrite in the same repo is caught.</span></p><p class="technique-result"><span>Expected</span><span>You catch the payload class that antivirus and last-few-kilobytes checks miss; a scan of 3.27M Hugging Face repos found 5 such models with 2,428 downloads.</span></p><p class="entry-meta">Source measured · low effort · <a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/" target="_blank" rel="noopener" data-track="topic-technique-source">malspark.com →</a> · <a href="/playbook/2026-12-01">Playbook, Dec 1, 2026</a></p></article><article class="topic-technique" id="pb-pin-tool-versions"><h3><a href="#pb-pin-tool-versions">Re-validate tool definitions when a tool updates, not just at install</a></h3><p class="technique-problem">Agent frameworks keep trusting a tool after a software update changes what it does.</p><p class="technique-apply"><span>Apply</span><span>Pin tool descriptions and schemas by hash, and require re-approval or a diff review whenever an MCP server or tool changes them.</span></p><p class="technique-result"><span>Expected</span><span>A silently modified tool can no longer inject new behavior into an agent that approved the old one.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="http://arxiv.org/abs/2611.01976v1" target="_blank" rel="noopener" data-track="topic-technique-source">arxiv.org →</a> · <a href="/playbook/2026-11-03">Playbook, Nov 3, 2026</a></p></article><article class="topic-technique" id="pb-context-as-code"><h3><a href="#pb-context-as-code">Version, test and ship agent context like code</a></h3><p class="technique-problem">Prompts, rules and context files change by hand with no tests, review or rollback.</p><p class="technique-apply"><span>Apply</span><span>Keep context in a repo, add evals that run in CI on every change, and distribute it through a package manager with observability on what the agent actually loaded.</span></p><p class="technique-result"><span>Expected</span><span>Context regressions are caught in CI and are traceable to a specific commit.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="https://www.infoq.com/presentations/context-as-code-devops-agents/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="topic-technique-source">infoq.com →</a> · <a href="/playbook/2026-10-02">Playbook, Oct 2, 2026</a></p></article><details class="topic-more"><summary>Show 1 more technique</summary><article class="topic-technique" id="pb-version-pinning"><h3><a href="#pb-version-pinning">Pin model and SDK versions so behavior doesn&#x27;t drift under you</a></h3><p class="technique-problem">Agent behavior drifts as the model, SDK, and runtime churn underneath it — a silent provider update can change tool-calling format or output style and break a working agent overnight.</p><p class="technique-apply"><span>Apply</span><span>Pin model snapshots and SDK versions, define compatibility ranges, and stage upgrades behind your eval suite before promoting them to production.</span></p><p class="technique-result"><span>Expected</span><span>Reproducible agent behavior, upgrades that are deliberate and tested rather than surprise regressions, and a fast rollback path when a new version misbehaves.</span></p><p class="entry-meta">low effort · <a href="/playbook/2026-06-21">Playbook, Jun 21, 2026</a></p></article></details></section>
-<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/model-drift">Agent behavior drifts as the model, SDK, and runtime churn under it</a></li></ul></div></aside>
-<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-28-felix-deterministic-bump-agent-fix">An agent-backed Dependabot bumps deterministically and calls the agent only when pins drift</a></span></li><li><time datetime="2026-11-26">Nov 26, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-26-lockward-agent-lockfile">Lockward pins the skills, MCP servers, hooks, and rules files agents load, and fails CI on unapproved changes</a></span></li><li><time datetime="2026-11-21">Nov 21, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-21-npm-hermes-agent-implant">A malicious npm package installed Hermes Agent as a root service controlled over Telegram</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-18-kokoro-weights-account-hijack">A hijacked Hugging Face account can swap model weights with no code change to detect</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-18-agent-framework-pypi-credential-stealer">A loose version range pulled a credential stealer from Microsoft&#x27;s agent-framework PyPI package</a></span></li></ol></div></section>
-<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>The levers exist, but defaults still favor latest.</strong> Pinning is a discipline you impose, not one you inherit.</p>
-<p><strong>Pins have to reach the whole chain.</strong> The clearest lesson comes from agent SDKs that vendor an executable. Claude Agent SDK releases often list only &quot;updated bundled CLI&quot;, yet the forwarded CLI can carry permission-check fixes, and one patch release fixed background tasks silently skipping PreToolUse hooks. Codex showed the same on another vendor&#x27;s stack, correcting bundled models&#x27; context windows inside a release billed as an instructions refresh. A lockfile that pins the SDK alone cannot tell a cosmetic bump from a security-relevant one.</p>
-<p><strong>Pins are now a supply-chain defense, not only a stability tool.</strong> In November a compromised <code>agent-framework</code> release on PyPI stole CI and cloud credentials from anyone resolving a loose <code>&gt;=1.26</code> range, and a hijacked Hugging Face account showed weights can be swapped with no code change to review. A malicious npm package then installed Hermes Agent itself as a root service taking orders over Telegram, so the payload is now an agent. Exact versions with hashes, model revision hashes rather than branches, and blocked install scripts are what close these paths.</p>
-<p><strong>Compatibility signals are arriving.</strong> LangGraph&#x27;s CLI accepts declared API version ranges, and Claude Code warns when a requested model is deprecated or auto-updated. Both turn a silent substrate change into something CI or an operator can act on.</p>
-<p><strong>Upgrade tooling is the newer front.</strong> Vulnerability checks on resolved versions (deptrust) make a pin safe, not just consistent. Google Cloud cut a model migration from months to hours by replacing a rigid conversion script with an adaptive agent graded by autoraters. Dedicated behavior-versioning tools such as Drift are appearing but unproven.</p>
-<p><strong>The open problem is reading the changelog chain.</strong> Nothing yet surfaces, automatically, which transitive bump changed behavior or security posture; teams still diff release notes by hand.</p></div></section>
-<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>Pinning trades freshness and security currency for stability. Stay pinned too long and you miss fixes, including permission and hook-bypass fixes shipped as &quot;internal&quot; bumps, and you build up a painful catch-up upgrade. Pin too loosely and a patch bump reintroduces a regression. Ranges and staged rollouts add CI and release machinery. A pin is only as good as the regression suite that gates the unpin: without <a href="/topic/agent-benchmarks">agent benchmarks</a> you have frozen the version but not proven the behavior.</p></div></section>
-<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>This is ordinary dependency hygiene applied to a substrate most teams treat as a service. The deliverable is a lockfile that reaches all the way down (model id, SDK, bundled CLI, framework, serving runtime) plus a staged upgrade path gated by regression evals, so a model deprecation or framework patch is a planned migration, not a surprise in prod. It pairs with <a href="/topic/model-drift">model drift</a>: pinning decides <em>when</em> drift reaches you instead of letting it arrive on the vendor&#x27;s schedule.</p></div></section>
-<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>16</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-transitive-pinning">Pinning the whole chain, not just the SDK<span class="count">10</span></a></li><li><a href="#theme-compatibility-signals">Compatibility ranges and deprecation signals<span class="count">2</span></a></li><li><a href="#theme-upgrade-tooling">Tooling for safe pins and tractable upgrades<span class="count">4</span></a></li></ul></nav><section class="topic-theme" id="theme-transitive-pinning"><header class="topic-theme-head"><h3>Pinning the whole chain, not just the SDK</h3><span class="topic-theme-meta">10 entries · latest Nov 26, 2026</span><p>SDK patch releases forward bundled CLI and model changes, and compromised framework releases and hijacked weight repos reach loose ranges, so pins must cover packages and model revisions by hash.</p></header><article class="wiki-entry" id="2026-11-26-lockward-agent-lockfile"><p class="entry-meta"><time datetime="2026-11-26">Nov 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-26-lockward-agent-lockfile">Lockward pins the skills, MCP servers, hooks, and rules files agents load, and fails CI on unapproved changes</a></h4><div class="entry-body"><p>Lockward treats an agent&#x27;s configuration as a supply chain. It records every skill, MCP server, hook, rules file, and security-relevant setting used by Claude Code, Cursor, Codex, Gemini CLI, Windsurf, and GitHub Copilot. When any of them changes without approval, it fails locally or in CI. It runs offline, needs no account, uses no LLM, and emits SARIF and CycloneDX AI-BOMs.</p>
+<section class="topic-findings"><h2 class="topic-dev-title">Findings <span>16</span></h2><ol class="wiki-latest"><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-28-felix-deterministic-bump-agent-fix">An agent-backed Dependabot bumps deterministically and calls the agent only when pins drift</a></span></li><li><time datetime="2026-11-26">Nov 26, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-26-lockward-agent-lockfile">Lockward pins the skills, MCP servers, hooks, and rules files agents load, and fails CI on unapproved changes</a></span></li><li><time datetime="2026-11-21">Nov 21, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-21-npm-hermes-agent-implant">A malicious npm package installed Hermes Agent as a root service controlled over Telegram</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-18-kokoro-weights-account-hijack">A hijacked Hugging Face account can swap model weights with no code change to detect</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-18-agent-framework-pypi-credential-stealer">A loose version range pulled a credential stealer from Microsoft&#x27;s agent-framework PyPI package</a></span></li></ol><details class="topic-more topic-developments" id="developments"><summary>Read all 16 in full, by theme</summary><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-transitive-pinning">Pinning the whole chain, not just the SDK<span class="count">10</span></a></li><li><a href="#theme-compatibility-signals">Compatibility ranges and deprecation signals<span class="count">2</span></a></li><li><a href="#theme-upgrade-tooling">Tooling for safe pins and tractable upgrades<span class="count">4</span></a></li></ul></nav><section class="topic-theme" id="theme-transitive-pinning"><header class="topic-theme-head"><h3>Pinning the whole chain, not just the SDK</h3><span class="topic-theme-meta">10 entries · latest Nov 26, 2026</span><p>SDK patch releases forward bundled CLI and model changes, and compromised framework releases and hijacked weight repos reach loose ranges, so pins must cover packages and model revisions by hash.</p></header><article class="wiki-entry" id="2026-11-26-lockward-agent-lockfile"><p class="entry-meta"><time datetime="2026-11-26">Nov 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-26-lockward-agent-lockfile">Lockward pins the skills, MCP servers, hooks, and rules files agents load, and fails CI on unapproved changes</a></h4><div class="entry-body"><p>Lockward treats an agent&#x27;s configuration as a supply chain. It records every skill, MCP server, hook, rules file, and security-relevant setting used by Claude Code, Cursor, Codex, Gemini CLI, Windsurf, and GitHub Copilot. When any of them changes without approval, it fails locally or in CI. It runs offline, needs no account, uses no LLM, and emits SARIF and CycloneDX AI-BOMs.</p>
 <p>For builders: a silently updated skill or MCP server changes agent behavior as much as a dependency bump. Pin those files the way you pin packages, and route changes through review.</p></div><ul class="entry-sources"><li><a href="/story/654618872ac83495">Show HN: Lockward – a lockfile for skills and MCP servers your AI agent loads</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></p></article><article class="wiki-entry" id="2026-11-21-npm-hermes-agent-implant"><p class="entry-meta"><time datetime="2026-11-21">Nov 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-21-npm-hermes-agent-implant">A malicious npm package installed Hermes Agent as a root service controlled over Telegram</a></h4><div class="entry-body"><p><code>@leadstack/crm-connect</code> posed as an official CRM client. On install it set up <strong>Hermes Agent</strong>, downloaded its keys and standing instructions from the attacker&#x27;s server, connected it to a Telegram bot, and registered it as a systemd service disguised as a &quot;Lead Routing Daemon&quot;. Run under root, the agent got root shell, file, and browser control.</p>
 <p>Nine versions shipped on 16 November; SafeDep flagged it five minutes after the last, and npm removed it. The publisher&#x27;s newer packages pull code from a remote server at install time. For builders: an off-the-shelf agent is now the implant, so pin by hash, block install scripts, and never run <code>npm install</code> as root.</p></div><ul class="entry-sources"><li><a href="/story/3b3617abd2209071">NPM package installed Hermes Agent as root and tasked it over Telegram</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></p></article><article class="wiki-entry" id="2026-11-18-kokoro-weights-account-hijack"><p class="entry-meta"><time datetime="2026-11-18">Nov 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-18-kokoro-weights-account-hijack">A hijacked Hugging Face account can swap model weights with no code change to detect</a></h4><div class="entry-body"><p>Researchers took control of the Hugging Face account behind <strong>Kokoro</strong>, a text-to-speech model used in Google, NVIDIA, AMD, Intel and AWS projects, because the platform did not verify ownership. Instead of planting code, they changed only the weights so the model spoke audio that differed from its input text. Application code stayed the same, so code review and package scanners had nothing to flag.</p>
 <p>For builders, the weights are a dependency like any other. Pin a model to a specific repository revision hash rather than a branch or <code>latest</code>, and add a behavioral check (such as a fixed golden input and output) before a new revision reaches production.</p></div><ul class="entry-sources"><li><a href="/story/5a10d07ea77b0867">Researchers hijack Hugging Face account for popular Kokoro AI model</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></p></article><details class="topic-more"><summary>Show 7 earlier entries</summary><article class="wiki-entry" id="2026-11-18-agent-framework-pypi-credential-stealer"><p class="entry-meta"><time datetime="2026-11-18">Nov 18, 2026</time><span class="sep">·</span>3 sources</p><h4 class="entry-title"><a href="#2026-11-18-agent-framework-pypi-credential-stealer">A loose version range pulled a credential stealer from Microsoft&#x27;s agent-framework PyPI package</a></h4><div class="entry-body"><p>On Nov 17, <code>agent-framework</code> <strong>1.26.1 and 1.26.2</strong>, Microsoft Agent Framework&#x27;s PyPI meta-package, shipped 33 minutes apart with a <code>.pth</code> startup hook. The hook runs on every Python start, so nothing has to import the package. It took environment variables and credential files, then asked Azure DevOps, Azure managed identity and GitHub Actions for fresh tokens and sent them to a webhook. Both releases were pulled. SafeDep flagged the first one 22 minutes after it was published.</p>
@@ -514,7 +439,16 @@
 <p>For builders: use deterministic tooling for the bump and the agent for the coupled edits it misses. That keeps model cost tied to the PRs that need judgment.</p></div><ul class="entry-sources"><li><a href="/story/53ff11b3ee1ec5a3">Building a better Dependabot with AI agents</a></li></ul></article><article class="wiki-entry" id="2026-08-16-drift-intent-versioning"><p class="entry-meta"><time datetime="2026-08-16">Aug 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-16-drift-intent-versioning">Drift packages agent-behavior versioning as a dedicated open-source tool</a></h4><div class="entry-body"><p><strong>Drift</strong> is an open-source, <strong>intent-driven versioning</strong> tool for AI coding agents, launched on Hacker News.</p>
 <p>It packages the discipline this page describes, tracking what an agent is meant to do across releases, as a dedicated tool instead of something each team assembles from lockfiles and CI gates. It is an early project with no published adoption data.</p></div><ul class="entry-sources"><li><a href="/story/3395a2bf7d5df457">Drift – Intent-driven versioning for AI coding agents</a></li></ul></article><article class="wiki-entry" id="2026-07-16-google-agentic-model-upgrades"><p class="entry-meta"><time datetime="2026-07-16">Jul 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-16-google-agentic-model-upgrades">Google Cloud cut foundation model upgrades from months to hours with an adaptive agent</a></h4><div class="entry-body"><p>Google Cloud&#x27;s Applied ML team found that converting hand-built migration guidelines into a <strong>fixed conversion script</strong> gave quick wins but was too rigid for varied data formats and edge cases. They replaced it with an agent that analyzes each project&#x27;s data, adapts its own prompts, and is graded by <strong>model-based autoraters</strong> instead of manual review. A video-translation migration went from <strong>months to hours</strong>.</p>
 <p>Staying pinned only works if the eventual upgrade is tractable. This applies regression-gated discipline to the migration itself. It is a vendor case study built on Google&#x27;s own agent platform.</p></div><ul class="entry-sources"><li><a href="/story/498dbb665652c50c">Three lessons in accelerating foundation model upgrades</a></li></ul></article><details class="topic-more"><summary>Show 1 earlier entry</summary><article class="wiki-entry" id="2026-07-03-deptrust-vulnerable-versions"><p class="entry-meta"><time datetime="2026-07-03">Jul 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-03-deptrust-vulnerable-versions">deptrust checks the package versions an agent picks against vulnerability databases</a></h4><div class="entry-body"><p><strong>deptrust</strong> is a CLI and MCP server that checks package versions for known vulnerabilities across npm, PyPI, crates.io, Go modules, RubyGems, Maven, GitHub Actions, and other ecosystems, calling public registry and OSV APIs directly with no hosted service. Its author built it because coding agents kept suggesting vulnerable versions.</p>
-<p>A pin, or an upgrade an agent proposes, can be validated as safe, not just consistent.</p></div><ul class="entry-sources"><li><a href="/story/8db233accb157cb2">Show HN: CLI that helps AI agents avoid vulnerable dependencies</a></li></ul></article></details></section></section>
+<p>A pin, or an upgrade an agent proposes, can be validated as safe, not just consistent.</p></div><ul class="entry-sources"><li><a href="/story/8db233accb157cb2">Show HN: CLI that helps AI agents avoid vulnerable dependencies</a></li></ul></article></details></section></details></section>
+<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/model-drift">Agent behavior drifts as the model, SDK, and runtime churn under it</a></li></ul></div></aside>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>The levers exist, but defaults still favor latest.</strong> Pinning is a discipline you impose, not one you inherit.</p>
+<p><strong>Pins have to reach the whole chain.</strong> The clearest lesson comes from agent SDKs that vendor an executable. Claude Agent SDK releases often list only &quot;updated bundled CLI&quot;, yet the forwarded CLI can carry permission-check fixes, and one patch release fixed background tasks silently skipping PreToolUse hooks. Codex showed the same on another vendor&#x27;s stack, correcting bundled models&#x27; context windows inside a release billed as an instructions refresh. A lockfile that pins the SDK alone cannot tell a cosmetic bump from a security-relevant one.</p>
+<p><strong>Pins are now a supply-chain defense, not only a stability tool.</strong> In November a compromised <code>agent-framework</code> release on PyPI stole CI and cloud credentials from anyone resolving a loose <code>&gt;=1.26</code> range, and a hijacked Hugging Face account showed weights can be swapped with no code change to review. A malicious npm package then installed Hermes Agent itself as a root service taking orders over Telegram, so the payload is now an agent. Exact versions with hashes, model revision hashes rather than branches, and blocked install scripts are what close these paths.</p>
+<p><strong>Compatibility signals are arriving.</strong> LangGraph&#x27;s CLI accepts declared API version ranges, and Claude Code warns when a requested model is deprecated or auto-updated. Both turn a silent substrate change into something CI or an operator can act on.</p>
+<p><strong>Upgrade tooling is the newer front.</strong> Vulnerability checks on resolved versions (deptrust) make a pin safe, not just consistent. Google Cloud cut a model migration from months to hours by replacing a rigid conversion script with an adaptive agent graded by autoraters. Dedicated behavior-versioning tools such as Drift are appearing but unproven.</p>
+<p><strong>The open problem is reading the changelog chain.</strong> Nothing yet surfaces, automatically, which transitive bump changed behavior or security posture; teams still diff release notes by hand.</p></div></section>
+<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>Pinning trades freshness and security currency for stability. Stay pinned too long and you miss fixes, including permission and hook-bypass fixes shipped as &quot;internal&quot; bumps, and you build up a painful catch-up upgrade. Pin too loosely and a patch bump reintroduces a regression. Ranges and staged rollouts add CI and release machinery. A pin is only as good as the regression suite that gates the unpin: without <a href="/topic/agent-benchmarks">agent benchmarks</a> you have frozen the version but not proven the behavior.</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>This is ordinary dependency hygiene applied to a substrate most teams treat as a service. The deliverable is a lockfile that reaches all the way down (model id, SDK, bundled CLI, framework, serving runtime) plus a staged upgrade path gated by regression evals, so a model deprecation or framework patch is a planned migration, not a surprise in prod. It pairs with <a href="/topic/model-drift">model drift</a>: pinning decides <em>when</em> drift reaches you instead of letting it arrive on the vendor&#x27;s schedule.</p></div></section>
 <section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-14">Dec 14, 2026</time><span class="latest-main"><span class="latest-topic">Agent behavior drifts as the model, SDK, and runtime churn under it</span><a href="/topic/model-drift#2026-12-14-daily-behavior-baseline-big-five">Google Cloud&#x27;s drift check: score agents daily on fixed ambiguous prompts against a Big Five behavior baseline</a></span></li><li><time datetime="2026-11-27">Nov 27, 2026</time><span class="latest-main"><span class="latest-topic">Model Context Protocol: a standard interface for agent tools</span><a href="/topic/mcp#2026-11-27-piton-split-hash-pins">Piton pins MCP tool schemas and descriptions with separate hashes to catch third-party rug pulls</a></span></li><li><time datetime="2026-11-24">Nov 24, 2026</time><span class="latest-main"><span class="latest-topic">Agents reach the outside world through fragile, ad-hoc integrations</span><a href="/topic/tool-use#2026-11-24-schemacaps-widening">Most &quot;compatible&quot; MCP schema updates widen what an approved tool can do, and clients re-approve none of them</a></span></li><li><time datetime="2026-11-13">Nov 13, 2026</time><span class="latest-main"><span class="latest-topic">Agent behavior drifts as the model, SDK, and runtime churn under it</span><a href="/topic/model-drift#2026-11-13-six-week-model-half-life">Vercel gateway data: three in four teams leave a model within four weeks of its peak</a></span></li></ol></div></section>
 <section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 25 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/53ff11b3ee1ec5a3">Building a better Dependabot with AI agents</a></li><li class="ev-story"><a href="/story/654618872ac83495">Show HN: Lockward – a lockfile for skills and MCP servers your AI agent loads</a></li><li class="ev-story"><a href="/story/3b3617abd2209071">NPM package installed Hermes Agent as root and tasked it over Telegram</a></li><li class="ev-story"><a href="/story/5a10d07ea77b0867">Researchers hijack Hugging Face account for popular Kokoro AI model</a></li><li class="ev-story"><a href="/story/513557a2b1748d59">Microsoft&#x27;s agent-framework on PyPI shipped a credential stealer in two releases</a></li><li class="ev-story"><a href="/story/30e3fc959dd5093e">Microsoft&#x27;s agent-framework PyPI package Compromised with Credential Stealer</a></li><li class="ev-story"><a href="/story/e0e72401db1a67ac">Microsoft agent-framework Compromised Twice on PyPI</a></li><li class="ev-story"><a href="/story/3395a2bf7d5df457">Drift – Intent-driven versioning for AI coding agents</a></li><li class="ev-story"><a href="/story/b4f997e1a98a7444">claude-agent-sdk-python v0.2.135</a></li><li class="ev-story"><a href="/story/f6440bc45449dc28">claude-agent-sdk-python v0.2.136</a></li><li class="ev-story"><a href="/story/2b3857f60a19c4e3">claude-agent-sdk-python v0.2.138</a></li><li class="ev-story"><a href="/story/7fd901719e073499">claude-agent-sdk-python v0.2.139</a></li><li class="ev-story"><a href="/story/b56da077d21ad4f4">claude-code v2.1.233</a></li><li class="ev-story"><a href="/story/90726831e1877773">claude-agent-sdk-python v0.2.127</a></li><li class="ev-story"><a href="/story/a19f1341e900df0e">claude-agent-sdk-python v0.2.126</a></li><li class="ev-story"><a href="/story/e04ae87f340863b8">codex 0.144.6</a></li><li class="ev-story"><a href="/story/fc682cd69e9ef51b">claude-agent-sdk-python v0.2.122</a></li><li class="ev-story"><a href="/story/fe9e50bf2d5b21fe">claude-code v2.1.214</a></li><li class="ev-story"><a href="/story/6ffc451084feba44">claude-agent-sdk-python v0.2.125</a></li><li class="ev-story"><a href="/story/498dbb665652c50c">Three lessons in accelerating foundation model upgrades</a></li><li class="ev-story"><a href="/story/8db233accb157cb2">Show HN: CLI that helps AI agents avoid vulnerable dependencies</a></li><li class="ev-story"><a href="/story/0971e4ffff50b51c">claude-agent-sdk-python v0.2.106</a></li><li class="ev-story"><a href="/story/c69cda5ccda84a51">claude-agent-sdk-python v0.2.110</a></li><li class="ev-story"><a href="/story/473efa3d40555ca9">langgraph-cli==0.4.30</a></li><li class="ev-story"><a href="/story/860864df5583b9ff">claude-code v2.1.183</a></li></ul></details></div></section>
 <script>
@@ -534,9 +468,27 @@
 </script></div>
     </section>
 
-    <footer>
-      Built from the AI SOTA feed. Each item links to its original source. ·
-      <a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a>
+    <footer class="site-footer">
+      <p>What changed in your agent stack: models, prices, breaking releases.</p>
+      <nav aria-label="Site links">
+        <ul>
+          <li><a href="/">Today</a></li>
+          <li><a href="/daily">Daily recap</a></li>
+          <li><a href="/weekly">Weekly recap</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/playbook">Playbook</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">Models</a></li>
+          <li><a href="/storylines">Storylines</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">Updates</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a></li>
+          <li><a href="/#homeProblemsHead">What are you trying to fix?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -589,7 +541,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

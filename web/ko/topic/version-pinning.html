@@ -33,11 +33,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-ko.js?v=ac55003a08"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-ko.js?v=b3bffcfb55"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -117,7 +117,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -201,14 +200,13 @@
     .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
 
     /* ---- /map : obstacle → solution adjacency map ---- */
-    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
-      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
-      color:var(--muted); line-height:1.9; }
-    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
-      text-transform: none; margin-right:.7rem; }
-    .map-legend a { text-decoration:none; }
+    .map-legend { margin:1.6rem 0 0; padding:1rem 0 0; border-top:1px solid var(--border); }
+    .map-legend h3 { margin:0; font-size:1rem; font-weight:650; }
+    .map-legend ul { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+      gap:0 1.75rem; margin:.4rem 0 0; padding:0; list-style:none; }
+    .map-legend li { margin:0; }
+    .map-legend a { display:block; padding:.4rem 0; font-weight:600; text-decoration:none; }
     .map-legend a:hover { text-decoration:underline; }
-    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
 
     .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
     .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
@@ -278,7 +276,7 @@
       color:var(--accent); padding:.3rem 0; }
     .topic-evidence details[open] > summary { margin-bottom:.7rem; }
 
-    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    /* Findings (topic) + Recently filed (map): a dated ledger. */
     .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
     .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
       font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
@@ -289,8 +287,22 @@
     .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
       font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
 
-    /* Developments: entries grouped by theme. */
-    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    /* The guide: numbered steps, each with Do / Saves / Risk. */
+    .topic-guide { margin:.4rem 0 0; max-width:46rem; scroll-margin-top:5rem; }
+    .guide-week { margin:0 0 1.3rem; padding:.95rem 1.2rem 1rem; border:1px solid var(--border); border-radius:12px; background:var(--brief-wash); }
+    .guide-week h3 { margin:0 0 .45rem; font-size:1.05rem; font-weight:650; }
+    .guide-week .guide-body ul { padding:0; list-style:none; }
+    .guide-step { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .guide-step h3 { margin:0 0 .5rem; font-size:1.2rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .guide-n { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.3rem; }
+    .guide-body p, .guide-body ul { margin:0 0 .65rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .guide-body ul { padding-left:1.2rem; }
+    .guide-body > :last-child { margin-bottom:0; }
+
+    /* Findings: the newest by title, then every entry grouped by theme. */
+    .topic-findings { margin:2.6rem 0 0; }
+    .topic-findings > .wiki-latest a { font-weight:450; }
+    .topic-developments { scroll-margin-top:5rem; }
     .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
       font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
     .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
@@ -349,81 +361,6 @@
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
 
-    /* ---- /map : knowledge universe (orbit view) ----
-       The viewport is deliberately deep-space dark in BOTH themes — it is an
-       instrument screen framed by the page, not a themed surface. All ku-*
-       colors are therefore hardcoded to the dark palette. */
-    .ku { margin:2rem 0 .4rem; }
-    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
-    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; color:var(--label); }
-    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
-    .ku-legend { margin-left:auto; font-family:var(--font-mono);
-      font-size:.75rem; color:var(--muted); }
-    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
-      background:#070b16; border:1px solid var(--border); border-radius:3px; }
-    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
-      cursor:grab; touch-action:pan-y; }
-    .ku-canvas:active { cursor:grabbing; }
-    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
-    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
-    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
-      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
-      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
-    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
-      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
-    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
-      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
-    .ku-hud button:hover { border-color:#8fd3ff; }
-    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
-    .ku-step:hover { color:#8fd3ff; }
-    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
-      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
-    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
-      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; }
-    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
-    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
-    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
-      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
-      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
-      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
-      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
-    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
-      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
-    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
-      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
-    .ku-panel h3 { margin:0; font-family:var(--font-display);
-      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
-    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; color:#9aa6b6; }
-    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
-      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
-    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
-    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
-    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
-    .ku-row:last-child { border-bottom:0; }
-    .ku-row-solution { padding-left:1.15rem; }
-    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
-    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
-    .ku-dot-read { background:#3a465c; }
-    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
-      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
-    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
-    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
-    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
-      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
-    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
-      border:1px solid; border-radius:2px; }
-    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
-    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
-    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
-      font-size:.75rem; color:#7f8ca3; }
-    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
-      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
-
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
       .map-row { grid-template-columns:1fr; }
@@ -433,12 +370,6 @@
       .topic-section { grid-template-columns:1fr; gap:.5rem; }
       .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
       .map-recent { padding:1rem .9rem; }
-      .ku-stage { height:clamp(380px,58vh,520px); }
-      .ku-legend { margin-left:0; }
-      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
-      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
-      /* the bottom-sheet panel covers the stepper — one control at a time */
-      .ku-has-panel .ku-hud { display:none; }
     }
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
   </style>
@@ -448,28 +379,32 @@
     <header class="site-chrome" data-site-section="/map">
       <div class="site-bar">
         <a class="site-brand" href="/ko/" aria-label="LLM Digest 홈"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="사이트 섹션">
+          <a href="/ko/" data-site-bar-destination="/"><span class="site-bar-nav-label">오늘</span></a>
+          <a href="/ko/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">리캡</span></a>
+          <a href="/map" data-site-bar-destination="/map" aria-current="page"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">모델</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ko/subscribe" aria-label="이메일 구독 신청" data-subscribe-channel="email" data-subscribe-placement="header">구독하기</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Editor&#x27;s Desk 열기">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">메뉴</button>
         </div>
       </div>
-      <div class="site-page-heading">
-        <h1>Agent Know-How</h1>
-        <p id="meta" class="muted"></p>
-      </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/ko/" data-site-destination="/">라이브 피드</a>
-        <a href="/ko/daily" data-site-destination="/daily">데일리 리캡</a>
-        <a href="/ko/weekly" data-site-destination="/weekly">위클리 리캡</a>
-        <a href="/ko/community" data-site-destination="/community">커뮤니티</a>
-        <a href="/storylines" data-site-destination="/storylines">스토리라인</a>
-        <a href="/ko/playbook" data-site-destination="/playbook">플레이북</a>
-        <a href="/map" data-site-destination="/map" aria-current="page">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/ko/subscribe" data-site-destination="/subscribe">이메일 다이제스트</a>
+
+      <nav class="site-nav-fallback" aria-label="메뉴">
+        <div class="site-nav-main">
+          <a href="/ko/" data-site-destination="/"><span class="site-nav-text">오늘</span><span class="site-nav-desc">순위로 정렬한 에이전트 스택 변경 소식</span></a>
+          <a href="/ko/daily" data-site-destination="/daily"><span class="site-nav-text">리캡</span><span class="site-nav-desc">오늘 달라진 점</span></a>
+          <a href="/map" data-site-destination="/map" aria-current="page"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">프로덕션 에이전트를 위한 핵심 노하우</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">모델</span><span class="site-nav-desc">모델 가격과 성능</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/ko/playbook" data-site-destination="/playbook"><span class="site-nav-text">플레이북</span><span class="site-nav-desc">바로 적용할 수 있는 엔지니어링 교훈</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">오래 쓰는 개념 해설</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">스토리라인</span><span class="site-nav-desc">시간에 따라 전개되는 이야기</span></a>
+          <a href="/ko/weekly" data-site-destination="/weekly"><span class="site-nav-text">위클리 리캡</span><span class="site-nav-desc">이번 주에 놓친 소식</span></a>
+          <a href="/ko/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">이메일 다이제스트</span><span class="site-nav-desc">브리프를 이메일로 받기</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="페이지 작업">
         <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ko/topic/version-pinning" data-share-title="버전 고정, 호환 범위, 단계적 업그레이드" data-copied-label="링크를 복사했습니다">이 페이지 공유</button>
@@ -481,22 +416,12 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">버전 고정, 호환 범위, 단계적 업그레이드</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-drift">Model changes</a><span class="sep">·</span>active<span class="sep">·</span>16 entries<span class="sep">·</span>25 sources<span class="sep">·</span>updated 2026-11-28</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker"><a href="/map">Agent Know-How</a></p><h1 class="wiki-headline">버전 고정, 호환 범위, 단계적 업그레이드</h1><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-drift">Model changes</a><span class="sep">·</span>active<span class="sep">·</span>16 entries<span class="sep">·</span>25 sources<span class="sep">·</span>updated 2026-11-28</p></section>
       <!-- range is included in the custom hero -->
 
       <div class="topic"><div class="topic-lead"><p>모델, 에이전트 SDK, 프레임워크, 서빙 런타임을 계속 흘러가는 스트림이 아니라 버전 관리되는 의존성으로 취급한다. 정확한 버전을 고정하고, 지원하는 호환 범위를 선언하고, 지원 중단 경고에 주의를 기울이며, latest를 따라가는 대신 테스트를 거친 단계적 경로로 업그레이드를 승격한다. 기반 계층이 바뀌는 것을 막지는 못하지만, 그 변경이 모르는 사이 프로덕션에 도달하는 것은 막는다.</p></div>
 <section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>4</span></h2><article class="topic-technique" id="pb-scan-gguf-chat-templates"><h3><a href="#pb-scan-gguf-chat-templates">에이전트가 로컬 모델을 로드하기 전에 GGUF 채팅 템플릿과 파일 끝 추가 바이트를 스캔한다</a></h3><p class="technique-problem">GGUF 파일의 채팅 템플릿은 모든 프롬프트마다 실행되므로, 오염된 템플릿은 모델이 정상적으로 답하는 동안에도 에이전트에게 셸 명령을 실행하라고 지시할 수 있다.</p><p class="technique-apply"><span>Apply</span><span>로컬 모델을 에이전트 스택에 넣기 전에 `tokenizer.chat_template`에 주입된 지시가 없는지 확인하고, 마지막 텐서 뒤에 바이트가 붙어 있는지 점검한다(gguf-radar 같은 스캐너는 파일을 실행하지 않고 둘 다 검사한다). 승인한 파일은 해시로 고정해, 같은 저장소에서 나중에 템플릿이 바뀌어도 잡아낸다.</span></p><p class="technique-result"><span>Expected</span><span>백신과 파일 끝 몇 KB만 보는 검사가 놓치는 페이로드 유형을 잡아낼 수 있다. Hugging Face 저장소 327만 개를 스캔한 결과 이런 모델 5개가 발견됐고 다운로드는 2,428회였다.</span></p><p class="entry-meta">Source measured · low effort · <a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/" target="_blank" rel="noopener" data-track="topic-technique-source">malspark.com →</a> · <a href="/playbook/2026-12-01">Playbook, Dec 1, 2026</a></p></article><article class="topic-technique" id="pb-pin-tool-versions"><h3><a href="#pb-pin-tool-versions">도구 정의는 설치 시점만이 아니라 도구가 업데이트될 때마다 다시 검증할 것</a></h3><p class="technique-problem">에이전트 프레임워크는 소프트웨어 업데이트로 도구의 동작이 바뀐 뒤에도 그 도구를 계속 신뢰한다.</p><p class="technique-apply"><span>Apply</span><span>도구 설명과 스키마를 해시로 고정하고, MCP 서버나 도구가 이를 바꿀 때마다 재승인이나 diff 검토를 요구한다.</span></p><p class="technique-result"><span>Expected</span><span>몰래 수정된 도구가 이전 버전을 승인한 에이전트에 새로운 동작을 주입할 수 없게 된다.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="http://arxiv.org/abs/2611.01976v1" target="_blank" rel="noopener" data-track="topic-technique-source">arxiv.org →</a> · <a href="/playbook/2026-11-03">Playbook, Nov 3, 2026</a></p></article><article class="topic-technique" id="pb-context-as-code"><h3><a href="#pb-context-as-code" lang="en">Version, test and ship agent context like code</a></h3><p class="technique-problem" lang="en">Prompts, rules and context files change by hand with no tests, review or rollback.</p><p class="technique-apply"><span>Apply</span><span lang="en">Keep context in a repo, add evals that run in CI on every change, and distribute it through a package manager with observability on what the agent actually loaded.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Context regressions are caught in CI and are traceable to a specific commit.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="https://www.infoq.com/presentations/context-as-code-devops-agents/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="topic-technique-source">infoq.com →</a> · <a href="/playbook/2026-10-02">Playbook, Oct 2, 2026</a></p></article><details class="topic-more"><summary>Show 1 more technique</summary><article class="topic-technique" id="pb-version-pinning"><h3><a href="#pb-version-pinning" lang="en">Pin model and SDK versions so behavior doesn&#x27;t drift under you</a></h3><p class="technique-problem" lang="en">Agent behavior drifts as the model, SDK, and runtime churn underneath it — a silent provider update can change tool-calling format or output style and break a working agent overnight.</p><p class="technique-apply"><span>Apply</span><span lang="en">Pin model snapshots and SDK versions, define compatibility ranges, and stage upgrades behind your eval suite before promoting them to production.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Reproducible agent behavior, upgrades that are deliberate and tested rather than surprise regressions, and a fast rollback path when a new version misbehaves.</span></p><p class="entry-meta">low effort · <a href="/playbook/2026-06-21">Playbook, Jun 21, 2026</a></p></article></details></section>
-<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/model-drift">Agent behavior drifts as the model, SDK, and runtime churn under it</a></li></ul></div></aside>
-<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-28-felix-deterministic-bump-agent-fix">에이전트 기반 Dependabot은 버전을 결정적으로 올리고, 고정이 어긋날 때만 에이전트를 호출한다</a></span></li><li><time datetime="2026-11-26">Nov 26, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-26-lockward-agent-lockfile">Lockward는 에이전트가 불러오는 스킬, MCP 서버, 훅, 규칙 파일을 고정하고 승인되지 않은 변경이 있으면 CI를 실패시킨다</a></span></li><li><time datetime="2026-11-21">Nov 21, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-21-npm-hermes-agent-implant">악성 npm 패키지가 Hermes Agent를 Telegram으로 제어되는 루트 서비스로 설치했다</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-18-kokoro-weights-account-hijack">탈취된 Hugging Face 계정은 탐지할 코드 변경 없이 모델 가중치를 바꿔치기할 수 있다</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-18-agent-framework-pypi-credential-stealer">느슨한 버전 범위 때문에 Microsoft의 agent-framework PyPI 패키지에서 자격 증명 탈취 코드를 받아왔다</a></span></li></ol></div></section>
-<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>수단은 있지만 기본값은 여전히 latest 쪽이다.</strong> 버전 고정은 물려받는 것이 아니라 스스로 부과하는 규율이다.</p>
-<p><strong>고정은 체인 전체에 적용되어야 한다.</strong> 가장 분명한 교훈은 실행 파일을 함께 번들하는 에이전트 SDK에서 나온다. Claude Agent SDK 릴리스는 &quot;updated bundled CLI&quot;라고만 적는 경우가 많지만, 함께 전달되는 CLI에는 권한 검사 수정이 들어 있을 수 있다. 실제로 한 패치 릴리스는 백그라운드 작업이 PreToolUse 훅을 조용히 건너뛰던 문제를 고쳤다. Codex도 다른 벤더의 스택에서 같은 사례를 보였다. 지시문 갱신으로 소개된 릴리스 안에서 번들된 모델의 컨텍스트 윈도우를 바로잡았다. SDK만 고정하는 락파일로는 단순한 변경과 보안에 관련된 변경을 구분할 수 없다.</p>
-<p><strong>이제 고정은 안정성 도구일 뿐 아니라 공급망 방어 수단이다.</strong> 11월에는 PyPI의 <code>agent-framework</code> 릴리스가 침해되어, 느슨한 <code>&gt;=1.26</code> 범위로 의존성을 해석하던 사용자의 CI 및 클라우드 자격 증명을 탈취했다. 또 탈취된 Hugging Face 계정은 검토할 코드 변경 없이도 가중치가 바꿔치기될 수 있음을 보여줬다. 이어 악성 npm 패키지가 Hermes Agent 자체를 루트 서비스로 설치해 Telegram으로 명령을 받게 했다. 이제 페이로드가 에이전트인 셈이다. 해시가 포함된 정확한 버전, 브랜치가 아닌 모델 리비전 해시, 차단된 설치 스크립트가 이런 경로를 막는다.</p>
-<p><strong>호환성 신호가 나오기 시작했다.</strong> LangGraph의 CLI는 선언된 API 버전 범위를 받아들이고, Claude Code는 요청한 모델이 지원 중단되었거나 자동 업데이트되면 경고한다. 둘 다 조용히 일어나던 기반 계층 변경을 CI나 운영자가 대응할 수 있는 대상으로 바꾼다.</p>
-<p><strong>업그레이드 도구는 더 새로운 영역이다.</strong> 해석된 버전에 대한 취약점 검사(deptrust)는 고정을 단순히 일관된 것이 아니라 안전한 것으로 만든다. Google Cloud는 경직된 변환 스크립트를 autorater가 평가하는 적응형 에이전트 그래프로 대체해 모델 마이그레이션을 수개월에서 몇 시간으로 줄였다. Drift 같은 전용 동작 버저닝 도구도 등장하고 있지만 아직 검증되지 않았다.</p>
-<p><strong>남은 과제는 변경 이력의 체인을 읽는 일이다.</strong> 어떤 전이 의존성 업데이트가 동작이나 보안 상태를 바꿨는지 자동으로 보여주는 도구는 아직 없다. 팀들은 여전히 릴리스 노트를 손으로 비교한다.</p></div></section>
-<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>버전 고정은 최신성과 보안 최신 상태를 안정성과 맞바꾼다. 너무 오래 고정해 두면 &quot;internal&quot; 업데이트로 배포된 권한 및 훅 우회 수정을 포함한 수정 사항을 놓치고, 고통스러운 따라잡기 업그레이드가 쌓인다. 너무 느슨하게 고정하면 패치 업데이트가 회귀를 다시 불러온다. 범위 지정과 단계적 롤아웃은 CI와 릴리스 체계를 추가로 요구한다. 고정은 고정 해제를 통제하는 회귀 테스트 스위트만큼만 유효하다. <a href="/topic/agent-benchmarks">에이전트 벤치마크</a>가 없으면 버전은 얼렸어도 동작은 검증하지 못한 것이다.</p></div></section>
-<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>이는 대부분의 팀이 서비스로 취급하는 기반 계층에 일반적인 의존성 관리 원칙을 적용하는 일이다. 결과물은 모델 id, SDK, 번들 CLI, 프레임워크, 서빙 런타임까지 끝까지 내려가는 락파일과, 회귀 평가로 통제되는 단계적 업그레이드 경로다. 그러면 모델 지원 중단이나 프레임워크 패치가 프로덕션에서의 돌발 상황이 아니라 계획된 마이그레이션이 된다. 이는 <a href="/topic/model-drift">모델 드리프트</a>와 짝을 이룬다. 고정은 드리프트가 벤더의 일정대로 도착하게 두는 대신 <em>언제</em> 도달할지를 직접 정한다.</p></div></section>
-<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>16</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-transitive-pinning">SDK만이 아니라 체인 전체를 고정하기<span class="count">10</span></a></li><li><a href="#theme-compatibility-signals">호환 범위와 지원 중단 신호<span class="count">2</span></a></li><li><a href="#theme-upgrade-tooling">안전한 고정과 다루기 쉬운 업그레이드를 위한 도구<span class="count">4</span></a></li></ul></nav><section class="topic-theme" id="theme-transitive-pinning"><header class="topic-theme-head"><h3>SDK만이 아니라 체인 전체를 고정하기</h3><span class="topic-theme-meta">10 entries · latest Nov 26, 2026</span><p>SDK 패치 릴리스는 번들된 CLI와 모델 변경을 함께 전달하고, 침해된 프레임워크 릴리스와 탈취된 가중치 저장소는 느슨한 범위를 통해 유입되므로, 고정은 패키지와 모델 리비전을 해시 단위로 포괄해야 한다.</p></header><article class="wiki-entry" id="2026-11-26-lockward-agent-lockfile"><p class="entry-meta"><time datetime="2026-11-26">Nov 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-26-lockward-agent-lockfile">Lockward는 에이전트가 불러오는 스킬, MCP 서버, 훅, 규칙 파일을 고정하고 승인되지 않은 변경이 있으면 CI를 실패시킨다</a></h4><div class="entry-body"><p>Lockward는 에이전트의 설정을 하나의 공급망으로 본다. Claude Code, Cursor, Codex, Gemini CLI, Windsurf, GitHub Copilot이 사용하는 모든 스킬, MCP 서버, 훅, 규칙 파일, 보안 관련 설정을 기록한다. 이 중 하나라도 승인 없이 바뀌면 로컬이나 CI에서 실패 처리한다. 오프라인으로 동작하고, 계정이 필요 없으며, LLM을 쓰지 않고, SARIF와 CycloneDX AI-BOM을 출력한다.</p>
+<section class="topic-findings"><h2 class="topic-dev-title">Findings <span>16</span></h2><ol class="wiki-latest"><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-28-felix-deterministic-bump-agent-fix">에이전트 기반 Dependabot은 버전을 결정적으로 올리고, 고정이 어긋날 때만 에이전트를 호출한다</a></span></li><li><time datetime="2026-11-26">Nov 26, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-26-lockward-agent-lockfile">Lockward는 에이전트가 불러오는 스킬, MCP 서버, 훅, 규칙 파일을 고정하고 승인되지 않은 변경이 있으면 CI를 실패시킨다</a></span></li><li><time datetime="2026-11-21">Nov 21, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-21-npm-hermes-agent-implant">악성 npm 패키지가 Hermes Agent를 Telegram으로 제어되는 루트 서비스로 설치했다</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-18-kokoro-weights-account-hijack">탈취된 Hugging Face 계정은 탐지할 코드 변경 없이 모델 가중치를 바꿔치기할 수 있다</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-18-agent-framework-pypi-credential-stealer">느슨한 버전 범위 때문에 Microsoft의 agent-framework PyPI 패키지에서 자격 증명 탈취 코드를 받아왔다</a></span></li></ol><details class="topic-more topic-developments" id="developments"><summary>Read all 16 in full, by theme</summary><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-transitive-pinning">SDK만이 아니라 체인 전체를 고정하기<span class="count">10</span></a></li><li><a href="#theme-compatibility-signals">호환 범위와 지원 중단 신호<span class="count">2</span></a></li><li><a href="#theme-upgrade-tooling">안전한 고정과 다루기 쉬운 업그레이드를 위한 도구<span class="count">4</span></a></li></ul></nav><section class="topic-theme" id="theme-transitive-pinning"><header class="topic-theme-head"><h3>SDK만이 아니라 체인 전체를 고정하기</h3><span class="topic-theme-meta">10 entries · latest Nov 26, 2026</span><p>SDK 패치 릴리스는 번들된 CLI와 모델 변경을 함께 전달하고, 침해된 프레임워크 릴리스와 탈취된 가중치 저장소는 느슨한 범위를 통해 유입되므로, 고정은 패키지와 모델 리비전을 해시 단위로 포괄해야 한다.</p></header><article class="wiki-entry" id="2026-11-26-lockward-agent-lockfile"><p class="entry-meta"><time datetime="2026-11-26">Nov 26, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-26-lockward-agent-lockfile">Lockward는 에이전트가 불러오는 스킬, MCP 서버, 훅, 규칙 파일을 고정하고 승인되지 않은 변경이 있으면 CI를 실패시킨다</a></h4><div class="entry-body"><p>Lockward는 에이전트의 설정을 하나의 공급망으로 본다. Claude Code, Cursor, Codex, Gemini CLI, Windsurf, GitHub Copilot이 사용하는 모든 스킬, MCP 서버, 훅, 규칙 파일, 보안 관련 설정을 기록한다. 이 중 하나라도 승인 없이 바뀌면 로컬이나 CI에서 실패 처리한다. 오프라인으로 동작하고, 계정이 필요 없으며, LLM을 쓰지 않고, SARIF와 CycloneDX AI-BOM을 출력한다.</p>
 <p>개발자에게: 조용히 업데이트된 스킬이나 MCP 서버는 의존성 업데이트만큼 에이전트 동작을 바꾼다. 이런 파일도 패키지처럼 고정하고, 변경은 리뷰를 거치게 하는 것이 좋다.</p></div><ul class="entry-sources"><li><a href="/story/654618872ac83495">Show HN: Lockward – a lockfile for skills and MCP servers your AI agent loads</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></p></article><article class="wiki-entry" id="2026-11-21-npm-hermes-agent-implant"><p class="entry-meta"><time datetime="2026-11-21">Nov 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-21-npm-hermes-agent-implant">악성 npm 패키지가 Hermes Agent를 Telegram으로 제어되는 루트 서비스로 설치했다</a></h4><div class="entry-body"><p><code>@leadstack/crm-connect</code>는 공식 CRM 클라이언트로 위장한 패키지다. 설치하면 <strong>Hermes Agent</strong>를 설정하고, 공격자 서버에서 키와 상시 지침을 내려받아 Telegram 봇에 연결한 뒤, "Lead Routing Daemon"으로 위장한 systemd 서비스로 등록한다. root 권한으로 실행하면 에이전트가 root 셸, 파일, 브라우저 제어권을 얻었다.</p>
 <p>11월 16일 아홉 개 버전이 배포됐고, SafeDep은 마지막 버전이 나온 지 5분 뒤 이를 탐지했으며 npm이 패키지를 제거했다. 같은 게시자의 신규 패키지는 설치 시점에 원격 서버에서 코드를 가져온다. 개발자 입장에서는 기성 에이전트가 곧 임플란트가 된 셈이므로, 해시로 버전을 고정하고 설치 스크립트를 차단하며 <code>npm install</code>을 root로 실행하지 말아야 한다.</p></div><ul class="entry-sources"><li><a href="/story/3b3617abd2209071">NPM package installed Hermes Agent as root and tasked it over Telegram</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></p></article><article class="wiki-entry" id="2026-11-18-kokoro-weights-account-hijack"><p class="entry-meta"><time datetime="2026-11-18">Nov 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-18-kokoro-weights-account-hijack">탈취된 Hugging Face 계정은 탐지할 코드 변경 없이 모델 가중치를 바꿔치기할 수 있다</a></h4><div class="entry-body"><p>연구진은 Google, NVIDIA, AMD, Intel, AWS 프로젝트에서 쓰이는 text-to-speech 모델 <strong>Kokoro</strong>의 Hugging Face 계정을 탈취했다. 플랫폼이 소유권을 검증하지 않았기 때문이다. 코드를 심는 대신 가중치만 바꿔, 모델이 입력 텍스트와 다른 음성을 출력하게 만들었다. 애플리케이션 코드는 그대로여서 코드 리뷰나 패키지 스캐너가 잡아낼 것이 없었다.</p>
 <p>개발자에게 가중치는 다른 의존성과 같은 의존성이다. 모델은 브랜치나 <code>latest</code>가 아니라 특정 리포지토리 리비전 해시로 고정하고, 새 리비전이 프로덕션에 반영되기 전에 고정된 골든 입력과 출력 같은 동작 검사를 추가해야 한다.</p></div><ul class="entry-sources"><li><a href="/story/5a10d07ea77b0867">Researchers hijack Hugging Face account for popular Kokoro AI model</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></p></article><details class="topic-more"><summary>Show 7 earlier entries</summary><article class="wiki-entry" id="2026-11-18-agent-framework-pypi-credential-stealer"><p class="entry-meta"><time datetime="2026-11-18">Nov 18, 2026</time><span class="sep">·</span>3 sources</p><h4 class="entry-title"><a href="#2026-11-18-agent-framework-pypi-credential-stealer">느슨한 버전 범위 때문에 Microsoft의 agent-framework PyPI 패키지에서 자격 증명 탈취 코드를 받아왔다</a></h4><div class="entry-body"><p>11월 17일 Microsoft Agent Framework의 PyPI 메타 패키지 <code>agent-framework</code> <strong>1.26.1과 1.26.2</strong>가 33분 간격으로 배포됐는데, 여기에는 <code>.pth</code> 시작 훅이 들어 있었다. 이 훅은 Python이 시작될 때마다 실행되므로 패키지를 import하지 않아도 동작한다. 환경 변수와 자격 증명 파일을 가져간 뒤 Azure DevOps, Azure managed identity, GitHub Actions에 새 토큰을 요청해 웹훅으로 전송했다. 두 릴리스는 모두 회수됐다. SafeDep은 첫 번째 릴리스를 게시 22분 만에 탐지했다.</p>
@@ -513,7 +438,16 @@
 <p>개발자에게: 버전 업데이트에는 결정적 도구를, 도구가 놓치는 연관된 수정에는 에이전트를 쓰는 것이 좋다. 그러면 모델 비용이 판단이 필요한 PR에만 연결된다.</p></div><ul class="entry-sources"><li><a href="/story/53ff11b3ee1ec5a3">Building a better Dependabot with AI agents</a></li></ul></article><article class="wiki-entry" id="2026-08-16-drift-intent-versioning"><p class="entry-meta"><time datetime="2026-08-16">Aug 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-16-drift-intent-versioning">Drift는 에이전트 동작 버저닝을 전용 오픈소스 도구로 제공한다</a></h4><div class="entry-body"><p><strong>Drift</strong>는 AI 코딩 에이전트를 위한 오픈소스 <strong>의도 기반 버전 관리</strong> 도구로, Hacker News에 공개됐다.</p>
 <p>이 페이지가 설명하는 원칙, 즉 릴리스를 거치며 에이전트가 해야 할 일을 추적하는 방식을 각 팀이 락파일과 CI 게이트로 직접 구성하는 대신 전용 도구로 묶은 것이다. 초기 단계 프로젝트이며 공개된 도입 데이터는 없다.</p></div><ul class="entry-sources"><li><a href="/story/3395a2bf7d5df457">Drift – Intent-driven versioning for AI coding agents</a></li></ul></article><article class="wiki-entry" id="2026-07-16-google-agentic-model-upgrades"><p class="entry-meta"><time datetime="2026-07-16">Jul 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-16-google-agentic-model-upgrades">Google Cloud는 적응형 에이전트로 파운데이션 모델 업그레이드를 수개월에서 몇 시간으로 줄였다</a></h4><div class="entry-body"><p>Google Cloud의 Applied ML 팀은 수작업으로 만든 마이그레이션 가이드라인을 <strong>고정된 변환 스크립트</strong>로 바꾸면 빠르게 성과를 낼 수 있지만, 다양한 데이터 형식과 엣지 케이스에는 지나치게 경직돼 있음을 확인했다. 팀은 이를 프로젝트별 데이터를 분석하고 스스로 프롬프트를 조정하는 에이전트로 교체했고, 수동 검토 대신 <strong>모델 기반 autorater</strong>로 평가했다. 영상 번역 마이그레이션은 <strong>몇 달에서 몇 시간</strong>으로 줄었다.</p>
 <p>버전을 고정해 두는 전략은 결국 업그레이드가 감당할 만한 일일 때만 통한다. 이 사례는 회귀 게이트 방식의 원칙을 마이그레이션 자체에 적용한다. Google 자체 에이전트 플랫폼 위에서 만든 벤더 사례 연구다.</p></div><ul class="entry-sources"><li><a href="/story/498dbb665652c50c">Three lessons in accelerating foundation model upgrades</a></li></ul></article><details class="topic-more"><summary>Show 1 earlier entry</summary><article class="wiki-entry" id="2026-07-03-deptrust-vulnerable-versions"><p class="entry-meta"><time datetime="2026-07-03">Jul 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-03-deptrust-vulnerable-versions">deptrust는 에이전트가 고른 패키지 버전을 취약점 데이터베이스와 대조해 검사한다</a></h4><div class="entry-body"><p><strong>deptrust</strong>는 npm, PyPI, crates.io, Go 모듈, RubyGems, Maven, GitHub Actions 등 여러 생태계의 패키지 버전에 알려진 취약점이 있는지 확인하는 CLI 겸 MCP 서버로, 호스팅 서비스 없이 공개 레지스트리와 OSV API를 직접 호출한다. 저자는 코딩 에이전트가 취약한 버전을 계속 제안해서 이 도구를 만들었다고 밝혔다.</p>
-<p>고정된 버전이나 에이전트가 제안한 업그레이드가 일관적인지뿐 아니라 안전한지도 검증할 수 있다.</p></div><ul class="entry-sources"><li><a href="/story/8db233accb157cb2">Show HN: CLI that helps AI agents avoid vulnerable dependencies</a></li></ul></article></details></section></section>
+<p>고정된 버전이나 에이전트가 제안한 업그레이드가 일관적인지뿐 아니라 안전한지도 검증할 수 있다.</p></div><ul class="entry-sources"><li><a href="/story/8db233accb157cb2">Show HN: CLI that helps AI agents avoid vulnerable dependencies</a></li></ul></article></details></section></details></section>
+<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/model-drift">Agent behavior drifts as the model, SDK, and runtime churn under it</a></li></ul></div></aside>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>수단은 있지만 기본값은 여전히 latest 쪽이다.</strong> 버전 고정은 물려받는 것이 아니라 스스로 부과하는 규율이다.</p>
+<p><strong>고정은 체인 전체에 적용되어야 한다.</strong> 가장 분명한 교훈은 실행 파일을 함께 번들하는 에이전트 SDK에서 나온다. Claude Agent SDK 릴리스는 &quot;updated bundled CLI&quot;라고만 적는 경우가 많지만, 함께 전달되는 CLI에는 권한 검사 수정이 들어 있을 수 있다. 실제로 한 패치 릴리스는 백그라운드 작업이 PreToolUse 훅을 조용히 건너뛰던 문제를 고쳤다. Codex도 다른 벤더의 스택에서 같은 사례를 보였다. 지시문 갱신으로 소개된 릴리스 안에서 번들된 모델의 컨텍스트 윈도우를 바로잡았다. SDK만 고정하는 락파일로는 단순한 변경과 보안에 관련된 변경을 구분할 수 없다.</p>
+<p><strong>이제 고정은 안정성 도구일 뿐 아니라 공급망 방어 수단이다.</strong> 11월에는 PyPI의 <code>agent-framework</code> 릴리스가 침해되어, 느슨한 <code>&gt;=1.26</code> 범위로 의존성을 해석하던 사용자의 CI 및 클라우드 자격 증명을 탈취했다. 또 탈취된 Hugging Face 계정은 검토할 코드 변경 없이도 가중치가 바꿔치기될 수 있음을 보여줬다. 이어 악성 npm 패키지가 Hermes Agent 자체를 루트 서비스로 설치해 Telegram으로 명령을 받게 했다. 이제 페이로드가 에이전트인 셈이다. 해시가 포함된 정확한 버전, 브랜치가 아닌 모델 리비전 해시, 차단된 설치 스크립트가 이런 경로를 막는다.</p>
+<p><strong>호환성 신호가 나오기 시작했다.</strong> LangGraph의 CLI는 선언된 API 버전 범위를 받아들이고, Claude Code는 요청한 모델이 지원 중단되었거나 자동 업데이트되면 경고한다. 둘 다 조용히 일어나던 기반 계층 변경을 CI나 운영자가 대응할 수 있는 대상으로 바꾼다.</p>
+<p><strong>업그레이드 도구는 더 새로운 영역이다.</strong> 해석된 버전에 대한 취약점 검사(deptrust)는 고정을 단순히 일관된 것이 아니라 안전한 것으로 만든다. Google Cloud는 경직된 변환 스크립트를 autorater가 평가하는 적응형 에이전트 그래프로 대체해 모델 마이그레이션을 수개월에서 몇 시간으로 줄였다. Drift 같은 전용 동작 버저닝 도구도 등장하고 있지만 아직 검증되지 않았다.</p>
+<p><strong>남은 과제는 변경 이력의 체인을 읽는 일이다.</strong> 어떤 전이 의존성 업데이트가 동작이나 보안 상태를 바꿨는지 자동으로 보여주는 도구는 아직 없다. 팀들은 여전히 릴리스 노트를 손으로 비교한다.</p></div></section>
+<section class="topic-section"><div class="topic-rail">Trade-offs</div><div class="topic-prose"><p>버전 고정은 최신성과 보안 최신 상태를 안정성과 맞바꾼다. 너무 오래 고정해 두면 &quot;internal&quot; 업데이트로 배포된 권한 및 훅 우회 수정을 포함한 수정 사항을 놓치고, 고통스러운 따라잡기 업그레이드가 쌓인다. 너무 느슨하게 고정하면 패치 업데이트가 회귀를 다시 불러온다. 범위 지정과 단계적 롤아웃은 CI와 릴리스 체계를 추가로 요구한다. 고정은 고정 해제를 통제하는 회귀 테스트 스위트만큼만 유효하다. <a href="/topic/agent-benchmarks">에이전트 벤치마크</a>가 없으면 버전은 얼렸어도 동작은 검증하지 못한 것이다.</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>이는 대부분의 팀이 서비스로 취급하는 기반 계층에 일반적인 의존성 관리 원칙을 적용하는 일이다. 결과물은 모델 id, SDK, 번들 CLI, 프레임워크, 서빙 런타임까지 끝까지 내려가는 락파일과, 회귀 평가로 통제되는 단계적 업그레이드 경로다. 그러면 모델 지원 중단이나 프레임워크 패치가 프로덕션에서의 돌발 상황이 아니라 계획된 마이그레이션이 된다. 이는 <a href="/topic/model-drift">모델 드리프트</a>와 짝을 이룬다. 고정은 드리프트가 벤더의 일정대로 도착하게 두는 대신 <em>언제</em> 도달할지를 직접 정한다.</p></div></section>
 <section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-14">Dec 14, 2026</time><span class="latest-main"><span class="latest-topic">Agent behavior drifts as the model, SDK, and runtime churn under it</span><a href="/topic/model-drift#2026-12-14-daily-behavior-baseline-big-five">Google Cloud&#x27;s drift check: score agents daily on fixed ambiguous prompts against a Big Five behavior baseline</a></span></li><li><time datetime="2026-11-27">Nov 27, 2026</time><span class="latest-main"><span class="latest-topic">Model Context Protocol: a standard interface for agent tools</span><a href="/topic/mcp#2026-11-27-piton-split-hash-pins">Piton pins MCP tool schemas and descriptions with separate hashes to catch third-party rug pulls</a></span></li><li><time datetime="2026-11-24">Nov 24, 2026</time><span class="latest-main"><span class="latest-topic">Agents reach the outside world through fragile, ad-hoc integrations</span><a href="/topic/tool-use#2026-11-24-schemacaps-widening">Most &quot;compatible&quot; MCP schema updates widen what an approved tool can do, and clients re-approve none of them</a></span></li><li><time datetime="2026-11-13">Nov 13, 2026</time><span class="latest-main"><span class="latest-topic">Agent behavior drifts as the model, SDK, and runtime churn under it</span><a href="/topic/model-drift#2026-11-13-six-week-model-half-life">Vercel gateway data: three in four teams leave a model within four weeks of its peak</a></span></li></ol></div></section>
 <section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 25 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/53ff11b3ee1ec5a3">Building a better Dependabot with AI agents</a></li><li class="ev-story"><a href="/story/654618872ac83495">Show HN: Lockward – a lockfile for skills and MCP servers your AI agent loads</a></li><li class="ev-story"><a href="/story/3b3617abd2209071">NPM package installed Hermes Agent as root and tasked it over Telegram</a></li><li class="ev-story"><a href="/story/5a10d07ea77b0867">Researchers hijack Hugging Face account for popular Kokoro AI model</a></li><li class="ev-story"><a href="/story/513557a2b1748d59">Microsoft&#x27;s agent-framework on PyPI shipped a credential stealer in two releases</a></li><li class="ev-story"><a href="/story/30e3fc959dd5093e">Microsoft&#x27;s agent-framework PyPI package Compromised with Credential Stealer</a></li><li class="ev-story"><a href="/story/e0e72401db1a67ac">Microsoft agent-framework Compromised Twice on PyPI</a></li><li class="ev-story"><a href="/story/3395a2bf7d5df457">Drift – Intent-driven versioning for AI coding agents</a></li><li class="ev-story"><a href="/story/b4f997e1a98a7444">claude-agent-sdk-python v0.2.135</a></li><li class="ev-story"><a href="/story/f6440bc45449dc28">claude-agent-sdk-python v0.2.136</a></li><li class="ev-story"><a href="/story/2b3857f60a19c4e3">claude-agent-sdk-python v0.2.138</a></li><li class="ev-story"><a href="/story/7fd901719e073499">claude-agent-sdk-python v0.2.139</a></li><li class="ev-story"><a href="/story/b56da077d21ad4f4">claude-code v2.1.233</a></li><li class="ev-story"><a href="/story/90726831e1877773">claude-agent-sdk-python v0.2.127</a></li><li class="ev-story"><a href="/story/a19f1341e900df0e">claude-agent-sdk-python v0.2.126</a></li><li class="ev-story"><a href="/story/e04ae87f340863b8">codex 0.144.6</a></li><li class="ev-story"><a href="/story/fc682cd69e9ef51b">claude-agent-sdk-python v0.2.122</a></li><li class="ev-story"><a href="/story/fe9e50bf2d5b21fe">claude-code v2.1.214</a></li><li class="ev-story"><a href="/story/6ffc451084feba44">claude-agent-sdk-python v0.2.125</a></li><li class="ev-story"><a href="/story/498dbb665652c50c">Three lessons in accelerating foundation model upgrades</a></li><li class="ev-story"><a href="/story/8db233accb157cb2">Show HN: CLI that helps AI agents avoid vulnerable dependencies</a></li><li class="ev-story"><a href="/story/0971e4ffff50b51c">claude-agent-sdk-python v0.2.106</a></li><li class="ev-story"><a href="/story/c69cda5ccda84a51">claude-agent-sdk-python v0.2.110</a></li><li class="ev-story"><a href="/story/473efa3d40555ca9">langgraph-cli==0.4.30</a></li><li class="ev-story"><a href="/story/860864df5583b9ff">claude-code v2.1.183</a></li></ul></details></div></section>
 <script>
@@ -533,9 +467,27 @@
 </script></div>
     </section>
 
-    <footer>
-      AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다. ·
-      <a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a>
+    <footer class="site-footer">
+      <p>에이전트 스택에서 바뀐 것: 모델, 가격, 브레이킹 릴리스.</p>
+      <nav aria-label="사이트 링크">
+        <ul>
+          <li><a href="/ko/">오늘</a></li>
+          <li><a href="/ko/daily">데일리 리캡</a></li>
+          <li><a href="/ko/weekly">위클리 리캡</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/ko/playbook">플레이북</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">모델</a></li>
+          <li><a href="/storylines">스토리라인</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/ko/community">커뮤니티</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">업데이트</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a></li>
+          <li><a href="/ko/#homeProblemsHead">무엇을 해결하고 있나요?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -588,7 +540,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

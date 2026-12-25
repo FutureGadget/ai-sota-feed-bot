@@ -28,11 +28,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-ru.js?v=bdb29a7a45"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-ru.js?v=396806d89a"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -112,7 +112,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -173,28 +172,36 @@
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/ru/" aria-label="Главная LLM Digest"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="Разделы сайта">
+          <a href="/ru/" data-site-bar-destination="/"><span class="site-bar-nav-label">Сегодня</span></a>
+          <a href="/ru/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">Обзоры</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">Агенты: ноу-хау</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">Модели</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ru/subscribe" aria-label="Подписаться на email-рассылку" data-subscribe-channel="email" data-subscribe-placement="header">Подписаться</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть раздел «Редакция»">Редакция</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Меню</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>Сюжеты</h1>
         <p id="meta" class="muted"></p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/ru/" data-site-destination="/">Живая лента</a>
-        <a href="/ru/daily" data-site-destination="/daily">Обзор дня</a>
-        <a href="/ru/weekly" data-site-destination="/weekly">Обзор недели</a>
-        <a href="/ru/community" data-site-destination="/community">Сообщество</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">Сюжеты</a>
-        <a href="/ru/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map">Агенты: ноу-хау</a>
-        <a href="/foundations" data-site-destination="/foundations">Основы</a>
-        <a href="/models" data-site-destination="/models">Радар моделей</a>
-        <a href="/skills" data-site-destination="/skills">Радар навыков</a>
-        <a href="/voices" data-site-destination="/voices">Голоса</a>
-        <a href="/ru/subscribe" data-site-destination="/subscribe">Email-рассылка</a>
+      
+      <nav class="site-nav-fallback" aria-label="Меню">
+        <div class="site-nav-main">
+          <a href="/ru/" data-site-destination="/"><span class="site-nav-text">Сегодня</span><span class="site-nav-desc">Ранжированные изменения в вашем агентном стеке</span></a>
+          <a href="/ru/daily" data-site-destination="/daily"><span class="site-nav-text">Обзоры</span><span class="site-nav-desc">Что изменилось сегодня</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Агенты: ноу-хау</span><span class="site-nav-desc">Главное о production-агентах</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">Модели</span><span class="site-nav-desc">Цены и возможности моделей</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/ru/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">Практические инженерные уроки</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Основы</span><span class="site-nav-desc">Объяснения ключевых концепций</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">Сюжеты</span><span class="site-nav-desc">Как развиваются сюжеты</span></a>
+          <a href="/ru/weekly" data-site-destination="/weekly"><span class="site-nav-text">Обзор недели</span><span class="site-nav-desc">Что вы пропустили за неделю</span></a>
+          <a href="/ru/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">Email-рассылка</span><span class="site-nav-desc">Сводка на почту</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="Действия со страницей">
         <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ru/storyline/inference-routing" data-share-title="Этот сюжет снят" data-copied-label="Ссылка скопирована">Поделиться страницей</button>
@@ -211,9 +218,27 @@
       <p>Мы объединили эти материалы как одно развивающееся событие, но оказалось, что они не связаны. Каждый материал остаётся на сайте.</p><p><a class="primary" href="/storylines">Смотреть текущие сюжеты</a></p>
     </section>
 
-    <footer>
-      Собрано из ленты AI SOTA. Каждый материал ведёт на первоисточник. ·
-      <a href="/ru/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email-рассылка</a>
+    <footer class="site-footer">
+      <p>Что изменилось в вашем агентном стеке: модели, цены, ломающие релизы.</p>
+      <nav aria-label="Ссылки сайта">
+        <ul>
+          <li><a href="/ru/">Сегодня</a></li>
+          <li><a href="/ru/daily">Обзор дня</a></li>
+          <li><a href="/ru/weekly">Обзор недели</a></li>
+          <li><a href="/map">Агенты: ноу-хау</a></li>
+          <li><a href="/ru/playbook">Playbook</a></li>
+          <li><a href="/foundations">Основы</a></li>
+          <li><a href="/models">Модели</a></li>
+          <li><a href="/storylines">Сюжеты</a></li>
+          <li><a href="/skills">Радар навыков</a></li>
+          <li><a href="/ru/community">Сообщество</a></li>
+          <li><a href="/voices">Голоса</a></li>
+          <li><a href="/updates">Обновления</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/ru/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email-рассылка</a></li>
+          <li><a href="/ru/#homeProblemsHead">Что вы хотите исправить?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -266,7 +291,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

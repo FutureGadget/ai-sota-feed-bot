@@ -34,11 +34,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-ko.js?v=ac55003a08"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-ko.js?v=b3bffcfb55"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -118,7 +118,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -391,28 +390,36 @@
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/ko/" aria-label="LLM Digest 홈"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="사이트 섹션">
+          <a href="/ko/" data-site-bar-destination="/"><span class="site-bar-nav-label">오늘</span></a>
+          <a href="/ko/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">리캡</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">모델</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ko/subscribe" aria-label="이메일 구독 신청" data-subscribe-channel="email" data-subscribe-placement="header">구독하기</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Editor&#x27;s Desk 열기">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">메뉴</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>AI Storyline</h1>
         <p id="meta" class="muted">4 items · 3 sources · 4 days</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/ko/" data-site-destination="/">라이브 피드</a>
-        <a href="/ko/daily" data-site-destination="/daily">데일리 리캡</a>
-        <a href="/ko/weekly" data-site-destination="/weekly">위클리 리캡</a>
-        <a href="/ko/community" data-site-destination="/community">커뮤니티</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">스토리라인</a>
-        <a href="/ko/playbook" data-site-destination="/playbook">플레이북</a>
-        <a href="/map" data-site-destination="/map">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/ko/subscribe" data-site-destination="/subscribe">이메일 다이제스트</a>
+
+      <nav class="site-nav-fallback" aria-label="메뉴">
+        <div class="site-nav-main">
+          <a href="/ko/" data-site-destination="/"><span class="site-nav-text">오늘</span><span class="site-nav-desc">순위로 정렬한 에이전트 스택 변경 소식</span></a>
+          <a href="/ko/daily" data-site-destination="/daily"><span class="site-nav-text">리캡</span><span class="site-nav-desc">오늘 달라진 점</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">프로덕션 에이전트를 위한 핵심 노하우</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">모델</span><span class="site-nav-desc">모델 가격과 성능</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/ko/playbook" data-site-destination="/playbook"><span class="site-nav-text">플레이북</span><span class="site-nav-desc">바로 적용할 수 있는 엔지니어링 교훈</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">오래 쓰는 개념 해설</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">스토리라인</span><span class="site-nav-desc">시간에 따라 전개되는 이야기</span></a>
+          <a href="/ko/weekly" data-site-destination="/weekly"><span class="site-nav-text">위클리 리캡</span><span class="site-nav-desc">이번 주에 놓친 소식</span></a>
+          <a href="/ko/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">이메일 다이제스트</span><span class="site-nav-desc">브리프를 이메일로 받기</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="페이지 작업">
         <a href="/api/storylines?slug=google-open-source">JSON으로 보기</a>
@@ -425,15 +432,33 @@
     </header>
 
     <section id="recap">
-      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Google Open-Source</h2></div><button id="followBtn" type="button" class="primary" data-slug="google-open-source" data-last-updated="2026-11-02T17:00:00+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on your Live feed.</p><div class="sl-follow-email" data-follow-email="google-open-source" hidden></div></div>
+      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Google Open-Source</h2></div><button id="followBtn" type="button" class="primary" data-slug="google-open-source" data-last-updated="2026-11-02T17:00:00+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on the Today page.</p><div class="sl-follow-email" data-follow-email="google-open-source" hidden></div></div>
       <!-- range is included in the custom hero -->
 
       <section class="sl-command"><div class="sl-status tone-launch"><div class="sl-status-head"><span class="sl-dot"></span><span class="sl-status-label">Current state</span><span class="sl-state">출시 완료</span><span class="sl-status-meta">status changed Oct 25</span></div></div><div class="sl-delta-grid"><section class="sl-latest" aria-labelledby="latestChangeLabel"><div class="sl-latest-head"><span class="sl-latest-dot"></span><p id="latestChangeLabel" class="sl-watch-label">Latest change</p></div><p>InfoQ는 11월 2일 심층 분석에서 TorchTPU가 최소한의 코드 수정만으로 TPU 하드웨어에서 PyTorch 워크로드를 실행한다고 전했다. 10월 25일 Google과 Meta의 오픈소스 공개에 대한 두 번째 보도다.</p></section><aside class="sl-builder-take"><p class="sl-builder-label">Builder action</p><p>GPU에서 PyTorch를 운용한다면 TorchTPU에 의존하기 전에 대표 모델 하나를 테스트해 포팅 작업량을 가늠해 보는 것이 좋다. 용량을 확정하기 전에는 독립적인 벤치마크를 기다릴 필요가 있다.</p></aside></div></section><details class="sl-background"><summary><span class="sl-background-label">Earlier context</span><span class="sl-background-title">The story so far</span></summary><div class="sl-background-body"><p>Google Cloud는 10월 중순 스타트업들이 TPU에서 실시간 월드 모델을 실행하는 사례를 공개했다. 10월 25일 PyTorch Conference에서 Google과 Meta는 TPU용 네이티브 PyTorch 백엔드인 TorchTPU를 오픈소스로 공개했고, 사흘 뒤에는 Google의 에이전트 네트워크 저장소가 모습을 드러냈다.</p></div></details><div class="sl-tabs" role="tablist" aria-label="Storyline views"><button id="arcTab" class="sl-tab is-active" type="button" role="tab" aria-controls="arcView" aria-selected="true" data-view="arc">Evidence trace</button><button id="timelineTab" class="sl-tab" type="button" role="tab" aria-controls="timelineView" aria-selected="false" data-view="timeline">Source timeline</button><span class="sl-tab-note">editor-curated · source-linked</span></div><div id="arcView" role="tabpanel" aria-labelledby="arcTab" data-sl-view="arc"><p class="sl-rail-label">Arc</p><div class="sl-rail"><span class="sl-rail-seg tone-launch-bg"></span><span class="sl-rail-seg tone-turn-bg"></span><span class="sl-rail-seg tone-neutral-bg"></span><span class="sl-rail-seg tone-now-bg"></span></div><div class="sl-rail-ends"><span>Oct 15</span><span>Nov 2 · now</span></div><div class="sl-spine"><details class="sl-beat tone-launch"><summary><span class="sl-node"></span><div class="sl-kicker">배경 · Oct 15</div><div class="sl-beat-title">실시간 생성형 워크로드의 타깃으로 떠오른 TPU</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/12199d7cff086394" data-track="storyline-link">How Visko streams real-time world models on Google Cloud TPUs</a></h3><div class="art-meta"><span class="badge">google_cloud_blog</span><span class="badge">Oct 15</span></div><p class="art-summary">스타트업 Visko가 TPU에서 실시간 월드 모델을 스트리밍하는 사례를 다룬 Google Cloud 사례 연구.</p></article></div></details><details class="sl-beat tone-turn"><summary><span class="sl-node"></span><div class="sl-kicker">전환점 · Oct 25</div><div class="sl-beat-title">Google과 Meta, TPU에서 네이티브 PyTorch를 쓸 수 있는 TorchTPU 오픈소스 공개</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card sl-card-turn"><h3><a href="/story/6b51f506d8008801" data-track="storyline-link">PyTorch Conference 2026: Google and Meta Open-Source TorchTPU for Native PyTorch on TPUs</a></h3><div class="art-meta"><span class="badge">infoq_ai_ml</span><span class="badge">Oct 25</span></div><p class="art-summary">PyTorch Conference에서 TorchTPU 오픈소스 공개를 처음 보도한 기사. Meta는 TPU에서 더 큰 규모의 LLM 워크로드를 돌릴 계획이다.</p></article></div></details><details class="sl-beat tone-neutral"><summary><span class="sl-node"></span><div class="sl-kicker">관련 소식 · Oct 28</div><div class="sl-beat-title">Google, 오픈소스 제로 트러스트 에이전트 네트워크 Agentmesh 공개</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/6dbb466de31fc2d5" data-track="storyline-link">Agentmesh – open-source zero-trust agent network from Google</a></h3><div class="art-meta"><span class="badge">hackernews_ai</span><span class="badge">Oct 28</span></div><p class="art-summary">Hacker News에 올라온 별도의 Google 오픈소스 프로젝트로, 제로 트러스트 에이전트 네트워크인 Agentmesh.</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">현재 · Nov 2</div><div class="sl-beat-title">후속 보도, TorchTPU의 작동 방식 상세 소개</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/06728eec88e7e7f8" data-track="storyline-link">Google and Meta Open-source TorchTPU to Bring Native PyTorch Support to Google TPUs</a></h3><div class="art-meta"><span class="badge">infoq_ai_ml</span><span class="badge">Nov 2</span></div><p class="art-summary">TorchTPU를 최소한의 코드 변경만 필요한 네이티브 PyTorch 백엔드로 설명한 InfoQ의 두 번째 기사.</p></article></div></details></div></div><div id="timelineView" role="tabpanel" aria-labelledby="timelineTab" data-sl-view="timeline" hidden><section class="cat"><h2><span class="count">Day 1</span> Thursday, Oct 15, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/12199d7cff086394" data-track="storyline-link">How Visko streams real-time world models on Google Cloud TPUs</a></h3><div class="art-meta"><span class="badge">google_cloud_blog</span><span class="badge">Oct 15</span></div><p class="art-summary">스타트업 Visko가 TPU에서 실시간 월드 모델을 스트리밍하는 사례를 다룬 Google Cloud 사례 연구.</p></article></div></section><section class="cat"><h2><span class="count">Day 2</span> Sunday, Oct 25, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/6b51f506d8008801" data-track="storyline-link">PyTorch Conference 2026: Google and Meta Open-Source TorchTPU for Native PyTorch on TPUs</a></h3><div class="art-meta"><span class="badge">infoq_ai_ml</span><span class="badge">Oct 25</span></div><p class="art-summary">PyTorch Conference에서 TorchTPU 오픈소스 공개를 처음 보도한 기사. Meta는 TPU에서 더 큰 규모의 LLM 워크로드를 돌릴 계획이다.</p></article></div></section><section class="cat"><h2><span class="count">Day 3</span> Wednesday, Oct 28, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/6dbb466de31fc2d5" data-track="storyline-link">Agentmesh – open-source zero-trust agent network from Google</a></h3><div class="art-meta"><span class="badge">hackernews_ai</span><span class="badge">Oct 28</span></div><p class="art-summary">Hacker News에 올라온 별도의 Google 오픈소스 프로젝트로, 제로 트러스트 에이전트 네트워크인 Agentmesh.</p></article></div></section><section class="cat"><h2><span class="count">Day 4</span> Monday, Nov 2, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/06728eec88e7e7f8" data-track="storyline-link">Google and Meta Open-source TorchTPU to Bring Native PyTorch Support to Google TPUs</a></h3><div class="art-meta"><span class="badge">infoq_ai_ml</span><span class="badge">Nov 2</span></div><p class="art-summary">TorchTPU를 최소한의 코드 변경만 필요한 네이티브 PyTorch 백엔드로 설명한 InfoQ의 두 번째 기사.</p></article></div></section></div><div class="sl-watch"><p class="sl-watch-label">What to watch — open questions</p><ul><li>독립적인 벤치마크에서 TorchTPU는 LLM 워크로드에서 GPU PyTorch와 대등한 성능을 보일까?</li><li>Meta는 계획대로 TorchTPU를 활용해 더 큰 LLM 워크로드를 TPU로 옮길까?</li></ul></div><details class="sl-agents"><summary class="sl-watch-label">How this thread was built</summary><div class="sl-agent-row"><span><b class="a-editor">editor</b> wrote the arc · 4 beats</span><span><b class="a-watch">watcher</b> 1 status change</span></div></details><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>Catch the next turn in the daily brief.</strong><br><span class="muted">The daily brief and weekly recap flag threads that moved, including this one.</span></p><a href="/ko/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="storyline_end" data-subscribe-inline>Get the email digest →</a></aside><p class="sl-note">Storylines are threaded mechanically from the feed: stories that share a distinctive anchor across multiple days and sources. Each item links to its original source. The evidence trace, current state, and open questions are written by the editor routine and refreshed whenever a new beat lands.</p>
     </section>
 
-    <footer>
-      AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다. ·
-      <a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a>
+    <footer class="site-footer">
+      <p>에이전트 스택에서 바뀐 것: 모델, 가격, 브레이킹 릴리스.</p>
+      <nav aria-label="사이트 링크">
+        <ul>
+          <li><a href="/ko/">오늘</a></li>
+          <li><a href="/ko/daily">데일리 리캡</a></li>
+          <li><a href="/ko/weekly">위클리 리캡</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/ko/playbook">플레이북</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">모델</a></li>
+          <li><a href="/storylines">스토리라인</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/ko/community">커뮤니티</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">업데이트</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a></li>
+          <li><a href="/ko/#homeProblemsHead">무엇을 해결하고 있나요?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -497,8 +522,8 @@
         btn.textContent = on ? '\u2713 Following' : '+ Follow this story';
         var hint = document.getElementById('followHint');
         if (hint) hint.textContent = on
-          ? 'Following in this browser. New updates will appear on your Live feed.'
-          : 'Follow in this browser to see new updates on your Live feed.';
+          ? 'Following in this browser. New updates will appear on the Today page.'
+          : 'Follow in this browser to see new updates on the Today page.';
       }
       paint();
       btn.addEventListener('click', function () {
@@ -535,7 +560,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

@@ -34,11 +34,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-ru.js?v=bdb29a7a45"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-ru.js?v=396806d89a"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -118,7 +118,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -391,28 +390,36 @@
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/ru/" aria-label="Главная LLM Digest"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="Разделы сайта">
+          <a href="/ru/" data-site-bar-destination="/"><span class="site-bar-nav-label">Сегодня</span></a>
+          <a href="/ru/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">Обзоры</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">Агенты: ноу-хау</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">Модели</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ru/subscribe" aria-label="Подписаться на email-рассылку" data-subscribe-channel="email" data-subscribe-placement="header">Подписаться</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть раздел «Редакция»">Редакция</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Меню</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>AI Storyline</h1>
         <p id="meta" class="muted">4 items · 3 sources · 3 days</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/ru/" data-site-destination="/">Живая лента</a>
-        <a href="/ru/daily" data-site-destination="/daily">Обзор дня</a>
-        <a href="/ru/weekly" data-site-destination="/weekly">Обзор недели</a>
-        <a href="/ru/community" data-site-destination="/community">Сообщество</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">Сюжеты</a>
-        <a href="/ru/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map">Агенты: ноу-хау</a>
-        <a href="/foundations" data-site-destination="/foundations">Основы</a>
-        <a href="/models" data-site-destination="/models">Радар моделей</a>
-        <a href="/skills" data-site-destination="/skills">Радар навыков</a>
-        <a href="/voices" data-site-destination="/voices">Голоса</a>
-        <a href="/ru/subscribe" data-site-destination="/subscribe">Email-рассылка</a>
+
+      <nav class="site-nav-fallback" aria-label="Меню">
+        <div class="site-nav-main">
+          <a href="/ru/" data-site-destination="/"><span class="site-nav-text">Сегодня</span><span class="site-nav-desc">Ранжированные изменения в вашем агентном стеке</span></a>
+          <a href="/ru/daily" data-site-destination="/daily"><span class="site-nav-text">Обзоры</span><span class="site-nav-desc">Что изменилось сегодня</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Агенты: ноу-хау</span><span class="site-nav-desc">Главное о production-агентах</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">Модели</span><span class="site-nav-desc">Цены и возможности моделей</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/ru/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">Практические инженерные уроки</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Основы</span><span class="site-nav-desc">Объяснения ключевых концепций</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">Сюжеты</span><span class="site-nav-desc">Как развиваются сюжеты</span></a>
+          <a href="/ru/weekly" data-site-destination="/weekly"><span class="site-nav-text">Обзор недели</span><span class="site-nav-desc">Что вы пропустили за неделю</span></a>
+          <a href="/ru/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">Email-рассылка</span><span class="site-nav-desc">Сводка на почту</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="Действия со страницей">
         <a href="/api/storylines?slug=vera-rubin">Открыть в формате JSON</a>
@@ -425,15 +432,33 @@
     </header>
 
     <section id="recap">
-      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Vera Rubin</h2></div><button id="followBtn" type="button" class="primary" data-slug="vera-rubin" data-last-updated="2026-12-01T18:00:22+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on your Live feed.</p><div class="sl-follow-email" data-follow-email="vera-rubin" hidden></div></div>
+      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Vera Rubin</h2></div><button id="followBtn" type="button" class="primary" data-slug="vera-rubin" data-last-updated="2026-12-01T18:00:22+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on the Today page.</p><div class="sl-follow-email" data-follow-email="vera-rubin" hidden></div></div>
       <!-- range is included in the custom hero -->
 
       <section class="sl-command"><div class="sl-status tone-launch"><div class="sl-status-head"><span class="sl-dot"></span><span class="sl-status-label">Current state</span><span class="sl-state">Общая доступность · AWS</span><span class="sl-status-meta">status changed Dec 1</span></div></div><div class="sl-delta-grid"><section class="sl-latest" aria-labelledby="latestChangeLabel"><div class="sl-latest-head"><span class="sl-latest-dot"></span><p id="latestChangeLabel" class="sl-watch-label">Latest change</p></div><p>Vera Rubin теперь общедоступна в Amazon EC2: это P7 UltraServers и инстансы, включая системы NVL72; по данным NVIDIA, вычислительная мощность GPU в них в 2,3 раза выше, чем у P6e-GB300 UltraServers.</p></section><aside class="sl-builder-take"><p class="sl-builder-label">Builder action</p><p>Перед резервированием мощностей прогоните собственную сервинговую нагрузку на инстансе EC2 P7 при нужной вам скорости в токенах/с на пользователя; ориентируйтесь на 2,3x по вычислениям и 2,7x по MLPerf, а не на вендорский потолок в 58x.</p></aside></div></section><details class="sl-background"><summary><span class="sl-background-label">Earlier context</span><span class="sl-background-title">The story so far</span></summary><div class="sl-background-body"><p>12 ноября vLLM опубликовала результаты сервинга на Vera Rubin в день выхода, включая заявленный прирост пропускной способности в 58 раз для DeepSeek-V4.1-Flash на стойке NVL72 по сравнению с GB300. 18 ноября запуск MLPerf DeepSeek-V3 у CoreWeave показал для Rubin заметно меньший прирост — 2,7x относительно GB200.</p></div></details><div class="sl-tabs" role="tablist" aria-label="Storyline views"><button id="arcTab" class="sl-tab is-active" type="button" role="tab" aria-controls="arcView" aria-selected="true" data-view="arc">Evidence trace</button><button id="timelineTab" class="sl-tab" type="button" role="tab" aria-controls="timelineView" aria-selected="false" data-view="timeline">Source timeline</button><span class="sl-tab-note">editor-curated · source-linked</span></div><div id="arcView" role="tabpanel" aria-labelledby="arcTab" data-sl-view="arc"><p class="sl-rail-label">State over time</p><div class="sl-track"><span class="sl-track-seg tone-rising-bg" style="flex:0 0 70.000%"></span><span class="sl-track-seg tone-now-bg" style="flex:0 0 30.000%"></span></div><div class="sl-track-ends"><span class="tone-rising-fg">● benchmarks only · Nov 12–30</span><span class="tone-now-fg">GA on EC2 · Dec 1 → now ●</span></div><ul class="sl-track-legend"><li><span class="sl-track-key tone-rising-bg"></span><span>benchmarks only · Nov 12–30</span></li><li><span class="sl-track-key tone-now-bg"></span><span>GA on EC2 · Dec 1 → now</span></li></ul><div class="sl-spine"><details class="sl-beat tone-launch"><summary><span class="sl-node"></span><div class="sl-kicker">СЕРВИНГ В ДЕНЬ ВЫХОДА · Nov 12</div><div class="sl-beat-title">vLLM публикует результаты Rubin в день выхода для двух моделей с открытыми весами</div><div class="sl-show">2 sources · <span class="sl-show-link">show sources <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/66554ba00af6e4cb" data-track="storyline-link">H3-Image Day-0 Support: 4K in 0.87s with Vera Rubin</a></h3><div class="art-meta"><span class="badge">vllm_blog</span><span class="badge">Nov 12</span></div><p class="art-summary">Первые данные по Rubin: поддержка MiniMax H3-Image в vLLM с нулевого дня — 4K за 0,87 с, или 6115 изображений в час на четырёх GPU.</p></article><article class="sl-card"><h3><a href="/story/33948c421834d8b2" data-track="storyline-link">DeepSeek-V4.1-Flash on Vera Rubin NVL72: 58x Throughput vs. GB300 NVL72 at 387 tokens/s</a></h3><div class="art-meta"><span class="badge">vllm_blog</span><span class="badge">Nov 12</span></div><p class="art-summary">Источник заявления о 58-кратном приросте: DeepSeek-V4.1-Flash на одной стойке NVL72 в сравнении с GB300 NVL72 при P90 в 387 токенов/с на пользователя.</p></article></div></details><details class="sl-beat tone-rising"><summary><span class="sl-node"></span><div class="sl-kicker">СТАНДАРТНЫЙ БЕНЧМАРК · Nov 18</div><div class="sl-beat-title">Запуск MLPerf у CoreWeave показывает для Rubin 2,7x относительно GB200</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/8f051756c4ba2fbd" data-track="storyline-link">CoreWeave Reports 2.7x Speedup with Vera Rubin Over GB200 on MLPerf DeepSeek-V3 Benchmark</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Nov 18</span></div><p class="art-summary">Первый результат стандартизированного бенчмарка: запуск DeepSeek-V3 в MLPerf на инфраструктуре CoreWeave показал ускорение в 2,7 раза по сравнению с GB200, об этом сообщило HPCwire.</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">СЕЙЧАС · Dec 1</div><div class="sl-beat-title">AWS открывает общий доступ к Vera Rubin в виде EC2 P7</div><div class="sl-show">1 source · watcher updated status · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/ebd0cfe65adb5a4c" data-track="storyline-link">NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI</a></h3><div class="art-meta"><span class="badge">nvidia_blog</span><span class="badge">Dec 1</span></div><p class="art-summary">Первая доступность в публичном облаке: инстансы EC2 P7 вышли в GA, при этом NVIDIA указывает на 2,3-кратный рост вычислительной мощности GPU по сравнению с P6e-GB300.</p></article></div></details></div></div><div id="timelineView" role="tabpanel" aria-labelledby="timelineTab" data-sl-view="timeline" hidden><section class="cat"><h2><span class="count">Day 1</span> Thursday, Nov 12, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/33948c421834d8b2" data-track="storyline-link">DeepSeek-V4.1-Flash on Vera Rubin NVL72: 58x Throughput vs. GB300 NVL72 at 387 tokens/s</a></h3><div class="art-meta"><span class="badge">vllm_blog</span><span class="badge">Nov 12</span></div><p class="art-summary">Источник заявления о 58-кратном приросте: DeepSeek-V4.1-Flash на одной стойке NVL72 в сравнении с GB300 NVL72 при P90 в 387 токенов/с на пользователя.</p></article><article class="sl-card"><h3><a href="/story/66554ba00af6e4cb" data-track="storyline-link">H3-Image Day-0 Support: 4K in 0.87s with Vera Rubin</a></h3><div class="art-meta"><span class="badge">vllm_blog</span><span class="badge">Nov 12</span></div><p class="art-summary">Первые данные по Rubin: поддержка MiniMax H3-Image в vLLM с нулевого дня — 4K за 0,87 с, или 6115 изображений в час на четырёх GPU.</p></article></div></section><section class="cat"><h2><span class="count">Day 2</span> Wednesday, Nov 18, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/8f051756c4ba2fbd" data-track="storyline-link">CoreWeave Reports 2.7x Speedup with Vera Rubin Over GB200 on MLPerf DeepSeek-V3 Benchmark</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Nov 18</span></div><p class="art-summary">Первый результат стандартизированного бенчмарка: запуск DeepSeek-V3 в MLPerf на инфраструктуре CoreWeave показал ускорение в 2,7 раза по сравнению с GB200, об этом сообщило HPCwire.</p></article></div></section><section class="cat"><h2><span class="count">Day 3</span> Tuesday, Dec 1, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/ebd0cfe65adb5a4c" data-track="storyline-link">NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI</a></h3><div class="art-meta"><span class="badge">nvidia_blog</span><span class="badge">Dec 1</span></div><p class="art-summary">Первая доступность в публичном облаке: инстансы EC2 P7 вышли в GA, при этом NVIDIA указывает на 2,3-кратный рост вычислительной мощности GPU по сравнению с P6e-GB300.</p></article></div></section></div><div class="sl-watch"><p class="sl-watch-label">What to watch — open questions</p><ul><li>Опубликует ли MLCommons проверенный результат MLPerf, подтверждающий 2,7x от CoreWeave?</li><li>Воспроизведёт ли кто-то из независимых сторон результат vLLM в 58x для DeepSeek-V4.1-Flash относительно GB300 NVL72?</li><li>Какова публичная почасовая цена инстансов EC2 P7-VeraRubin по сравнению с P6e-GB300?</li><li>Какие ещё облака объявят об общей доступности инстансов Vera Rubin?</li></ul></div><details class="sl-agents"><summary class="sl-watch-label">How this thread was built</summary><div class="sl-agent-row"><span><b class="a-editor">editor</b> wrote the arc · 3 beats</span><span><b class="a-watch">watcher</b> 1 status change</span></div></details><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>Catch the next turn in the daily brief.</strong><br><span class="muted">The daily brief and weekly recap flag threads that moved, including this one.</span></p><a href="/ru/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="storyline_end" data-subscribe-inline>Get the email digest →</a></aside><p class="sl-note">Storylines are threaded mechanically from the feed: stories that share a distinctive anchor across multiple days and sources. Each item links to its original source. The evidence trace, current state, and open questions are written by the editor routine and refreshed whenever a new beat lands.</p>
     </section>
 
-    <footer>
-      Собрано из ленты AI SOTA. Каждый материал ведёт на первоисточник. ·
-      <a href="/ru/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email-рассылка</a>
+    <footer class="site-footer">
+      <p>Что изменилось в вашем агентном стеке: модели, цены, ломающие релизы.</p>
+      <nav aria-label="Ссылки сайта">
+        <ul>
+          <li><a href="/ru/">Сегодня</a></li>
+          <li><a href="/ru/daily">Обзор дня</a></li>
+          <li><a href="/ru/weekly">Обзор недели</a></li>
+          <li><a href="/map">Агенты: ноу-хау</a></li>
+          <li><a href="/ru/playbook">Playbook</a></li>
+          <li><a href="/foundations">Основы</a></li>
+          <li><a href="/models">Модели</a></li>
+          <li><a href="/storylines">Сюжеты</a></li>
+          <li><a href="/skills">Радар навыков</a></li>
+          <li><a href="/ru/community">Сообщество</a></li>
+          <li><a href="/voices">Голоса</a></li>
+          <li><a href="/updates">Обновления</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/ru/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email-рассылка</a></li>
+          <li><a href="/ru/#homeProblemsHead">Что вы хотите исправить?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -497,8 +522,8 @@
         btn.textContent = on ? '\u2713 Following' : '+ Follow this story';
         var hint = document.getElementById('followHint');
         if (hint) hint.textContent = on
-          ? 'Following in this browser. New updates will appear on your Live feed.'
-          : 'Follow in this browser to see new updates on your Live feed.';
+          ? 'Following in this browser. New updates will appear on the Today page.'
+          : 'Follow in this browser to see new updates on the Today page.';
       }
       paint();
       btn.addEventListener('click', function () {
@@ -535,7 +560,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

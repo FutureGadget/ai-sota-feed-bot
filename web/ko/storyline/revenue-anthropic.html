@@ -34,11 +34,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-ko.js?v=ac55003a08"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-ko.js?v=b3bffcfb55"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -118,7 +118,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -391,28 +390,36 @@
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/ko/" aria-label="LLM Digest 홈"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="사이트 섹션">
+          <a href="/ko/" data-site-bar-destination="/"><span class="site-bar-nav-label">오늘</span></a>
+          <a href="/ko/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">리캡</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">모델</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ko/subscribe" aria-label="이메일 구독 신청" data-subscribe-channel="email" data-subscribe-placement="header">구독하기</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Editor&#x27;s Desk 열기">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">메뉴</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>AI Storyline</h1>
         <p id="meta" class="muted">3 items · 2 sources · 3 days</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/ko/" data-site-destination="/">라이브 피드</a>
-        <a href="/ko/daily" data-site-destination="/daily">데일리 리캡</a>
-        <a href="/ko/weekly" data-site-destination="/weekly">위클리 리캡</a>
-        <a href="/ko/community" data-site-destination="/community">커뮤니티</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">스토리라인</a>
-        <a href="/ko/playbook" data-site-destination="/playbook">플레이북</a>
-        <a href="/map" data-site-destination="/map">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/ko/subscribe" data-site-destination="/subscribe">이메일 다이제스트</a>
+
+      <nav class="site-nav-fallback" aria-label="메뉴">
+        <div class="site-nav-main">
+          <a href="/ko/" data-site-destination="/"><span class="site-nav-text">오늘</span><span class="site-nav-desc">순위로 정렬한 에이전트 스택 변경 소식</span></a>
+          <a href="/ko/daily" data-site-destination="/daily"><span class="site-nav-text">리캡</span><span class="site-nav-desc">오늘 달라진 점</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">프로덕션 에이전트를 위한 핵심 노하우</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">모델</span><span class="site-nav-desc">모델 가격과 성능</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/ko/playbook" data-site-destination="/playbook"><span class="site-nav-text">플레이북</span><span class="site-nav-desc">바로 적용할 수 있는 엔지니어링 교훈</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">오래 쓰는 개념 해설</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">스토리라인</span><span class="site-nav-desc">시간에 따라 전개되는 이야기</span></a>
+          <a href="/ko/weekly" data-site-destination="/weekly"><span class="site-nav-text">위클리 리캡</span><span class="site-nav-desc">이번 주에 놓친 소식</span></a>
+          <a href="/ko/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">이메일 다이제스트</span><span class="site-nav-desc">브리프를 이메일로 받기</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="페이지 작업">
         <a href="/api/storylines?slug=revenue-anthropic">JSON으로 보기</a>
@@ -425,15 +432,33 @@
     </header>
 
     <section id="recap">
-      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Revenue Anthropic</h2></div><button id="followBtn" type="button" class="primary" data-slug="revenue-anthropic" data-last-updated="2026-09-18T06:41:00+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on your Live feed.</p><div class="sl-follow-email" data-follow-email="revenue-anthropic" hidden></div></div>
+      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Revenue Anthropic</h2></div><button id="followBtn" type="button" class="primary" data-slug="revenue-anthropic" data-last-updated="2026-09-18T06:41:00+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on the Today page.</p><div class="sl-follow-email" data-follow-email="revenue-anthropic" hidden></div></div>
       <!-- range is included in the custom hero -->
 
       <section class="sl-command"><div class="sl-delta-grid"><section class="sl-latest" aria-labelledby="latestChangeLabel"><div class="sl-latest-head"><span class="sl-latest-dot"></span><p id="latestChangeLabel" class="sl-watch-label">Latest change</p></div><p>새 보고서에 따르면 중국 AI 모델은 가격을 OpenAI와 Anthropic보다 낮게 책정하고도 두 회사 매출의 일부밖에 올리지 못하고 있다. 같은 주에 Kimi K3를 둘러싼 Claude 은밀 사용 논란이 불거지면서 그 매출 일부가 어떻게 만들어졌는지에 의문이 제기됐다.</p></section><aside class="sl-builder-take"><p class="sl-builder-label">Builder action</p><p>더 저렴한 중국 호스팅 모델로 프로덕션 트래픽을 넘기기 전에 벤더의 약관과, 학습이나 서빙 파이프라인이 모델 접근 권한을 어떻게 확보했는지를 둘러싼 공개 분쟁을 확인해야 한다. ToS 위반에 기댄 비용 우위는 사라질 수 있다.</p></aside></div></section><details class="sl-background"><summary><span class="sl-background-label">Earlier context</span><span class="sl-background-title">The story so far</span></summary><div class="sl-background-body"><p>Moonshot AI는 Kimi K3로 10억 달러 매출을 올렸다고 내세웠지만, Anthropic은 이 모델을 만드는 데 Claude 접근 권한이 은밀하게 사용됐다고 밝혔다. 이에 따라 미국 API 약관을 어기고 학습한 모델을 중국 연구소들이 어떻게 수익화하는지에 대한 감시가 다시 커졌다. 이틀 뒤 Anthropic은 Claude로 매출을 끌어올리는 자체 엔터프라이즈 플레이북을 공개했다. 3단계 영업 도입 계획과 ROI 측정 프레임워크로 구성돼 있다.</p></div></details><div class="sl-tabs" role="tablist" aria-label="Storyline views"><button id="arcTab" class="sl-tab is-active" type="button" role="tab" aria-controls="arcView" aria-selected="true" data-view="arc">Evidence trace</button><button id="timelineTab" class="sl-tab" type="button" role="tab" aria-controls="timelineView" aria-selected="false" data-view="timeline">Source timeline</button><span class="sl-tab-note">editor-curated · source-linked</span></div><div id="arcView" role="tabpanel" aria-labelledby="arcTab" data-sl-view="arc"><p class="sl-rail-label">Arc</p><div class="sl-rail"><span class="sl-rail-seg tone-alert-bg"></span><span class="sl-rail-seg tone-neutral-bg"></span><span class="sl-rail-seg tone-now-bg"></span></div><div class="sl-rail-ends"><span>Sep 13</span><span>Sep 18 · now</span></div><div class="sl-spine"><details class="sl-beat tone-alert"><summary><span class="sl-node"></span><div class="sl-kicker">분쟁 · Sep 13</div><div class="sl-beat-title">Moonshot의 Kimi K3, 매출 10억 달러 내세워... Anthropic은 Claude 은밀 사용 의혹 제기</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/a931baf9e21aaaaa" data-track="storyline-link">Chinese Kimi K3 Brought Moonshot AI $1B in Revenue, but Anthropic Claimed Claude Was Used Covertly</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 13</span></div><p class="art-summary">Moonshot의 매출 주장은 독립된 이정표로 나온 것이 아니라 Anthropic의 은밀한 사용 의혹 제기와 함께 묶여 나왔다.</p></article></div></details><details class="sl-beat tone-neutral"><summary><span class="sl-node"></span><div class="sl-kicker">플레이북 · Sep 15</div><div class="sl-beat-title">Anthropic, Claude용 자체 엔터프라이즈 매출 플레이북 공개</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/97591d7663edb7c1" data-track="storyline-link">Building an AI-native revenue organization | Claude by Anthropic</a></h3><div class="art-meta"><span class="badge">claude_blog</span><span class="badge">Sep 15</span></div><p class="art-summary">이틀 뒤 공개된, Claude를 중심으로 매출을 만들려는 기업 영업팀을 위한 Anthropic 자체 가이드.</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">격차 · Sep 18</div><div class="sl-beat-title">보고서: 중국 AI 모델, 더 낮은 가격에도 OpenAI·Anthropic 매출의 일부에 그쳐</div><div class="sl-show">1 source · <span class="sl-show-link">show source <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/ca378d75c7bb058a" data-track="storyline-link">Chinese AI models fetch fraction of OpenAI, Anthropic revenue despite lower costs: report</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 18</span></div><p class="art-summary">독립 보고서는 중국 모델이 가격을 낮춰 공략하고 있는데도 매출에서는 여전히 얼마나 뒤처져 있는지를 수치로 보여준다.</p></article></div></details></div></div><div id="timelineView" role="tabpanel" aria-labelledby="timelineTab" data-sl-view="timeline" hidden><section class="cat"><h2><span class="count">Day 1</span> Sunday, Sep 13, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/a931baf9e21aaaaa" data-track="storyline-link">Chinese Kimi K3 Brought Moonshot AI $1B in Revenue, but Anthropic Claimed Claude Was Used Covertly</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 13</span></div><p class="art-summary">Moonshot의 매출 주장은 독립된 이정표로 나온 것이 아니라 Anthropic의 은밀한 사용 의혹 제기와 함께 묶여 나왔다.</p></article></div></section><section class="cat"><h2><span class="count">Day 2</span> Tuesday, Sep 15, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/97591d7663edb7c1" data-track="storyline-link">Building an AI-native revenue organization | Claude by Anthropic</a></h3><div class="art-meta"><span class="badge">claude_blog</span><span class="badge">Sep 15</span></div><p class="art-summary">이틀 뒤 공개된, Claude를 중심으로 매출을 만들려는 기업 영업팀을 위한 Anthropic 자체 가이드.</p></article></div></section><section class="cat"><h2><span class="count">Day 3</span> Friday, Sep 18, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/ca378d75c7bb058a" data-track="storyline-link">Chinese AI models fetch fraction of OpenAI, Anthropic revenue despite lower costs: report</a></h3><div class="art-meta"><span class="badge">search_cn_open_weight_labs</span><span class="badge">Sep 18</span></div><p class="art-summary">독립 보고서는 중국 모델이 가격을 낮춰 공략하고 있는데도 매출에서는 여전히 얼마나 뒤처져 있는지를 수치로 보여준다.</p></article></div></section></div><div class="sl-watch"><p class="sl-watch-label">What to watch — open questions</p><ul><li>Anthropic이 Kimi K3에 대한 Claude 은밀 사용 주장과 관련해 공식 조치나 후속 입장 발표에 나설까?</li><li>더 많은 업체가 가격을 내리면 중국과 서구 연구소 간 매출 격차가 좁혀질까, 아니면 OpenAI와 Anthropic의 지속적인 엔터프라이즈 수요 우위를 반영하는 것일까?</li></ul></div><details class="sl-agents"><summary class="sl-watch-label">How this thread was built</summary><div class="sl-agent-row"><span><b class="a-editor">editor</b> wrote the arc · 3 beats</span></div></details><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>Catch the next turn in the daily brief.</strong><br><span class="muted">The daily brief and weekly recap flag threads that moved, including this one.</span></p><a href="/ko/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="storyline_end" data-subscribe-inline>Get the email digest →</a></aside><p class="sl-note">Storylines are threaded mechanically from the feed: stories that share a distinctive anchor across multiple days and sources. Each item links to its original source. The evidence trace, current state, and open questions are written by the editor routine and refreshed whenever a new beat lands.</p>
     </section>
 
-    <footer>
-      AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다. ·
-      <a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a>
+    <footer class="site-footer">
+      <p>에이전트 스택에서 바뀐 것: 모델, 가격, 브레이킹 릴리스.</p>
+      <nav aria-label="사이트 링크">
+        <ul>
+          <li><a href="/ko/">오늘</a></li>
+          <li><a href="/ko/daily">데일리 리캡</a></li>
+          <li><a href="/ko/weekly">위클리 리캡</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/ko/playbook">플레이북</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">모델</a></li>
+          <li><a href="/storylines">스토리라인</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/ko/community">커뮤니티</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">업데이트</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a></li>
+          <li><a href="/ko/#homeProblemsHead">무엇을 해결하고 있나요?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -497,8 +522,8 @@
         btn.textContent = on ? '\u2713 Following' : '+ Follow this story';
         var hint = document.getElementById('followHint');
         if (hint) hint.textContent = on
-          ? 'Following in this browser. New updates will appear on your Live feed.'
-          : 'Follow in this browser to see new updates on your Live feed.';
+          ? 'Following in this browser. New updates will appear on the Today page.'
+          : 'Follow in this browser to see new updates on the Today page.';
       }
       paint();
       btn.addEventListener('click', function () {
@@ -535,7 +560,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

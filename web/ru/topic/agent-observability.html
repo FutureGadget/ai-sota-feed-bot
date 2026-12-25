@@ -33,11 +33,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-ru.js?v=bdb29a7a45"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-ru.js?v=396806d89a"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -117,7 +117,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -201,14 +200,13 @@
     .wiki-readout .sep { color:var(--separator); margin:0 .45rem; }
 
     /* ---- /map : obstacle → solution adjacency map ---- */
-    .map-legend { margin:1.4rem 0 0; padding:.8rem 0 0; border-top:1px solid var(--border);
-      font-family:var(--font-mono); font-size:.75rem; letter-spacing:.03em;
-      color:var(--muted); line-height:1.9; }
-    .map-legend b { color:var(--accent); font-weight:700; letter-spacing: 0;
-      text-transform: none; margin-right:.7rem; }
-    .map-legend a { text-decoration:none; }
+    .map-legend { margin:1.6rem 0 0; padding:1rem 0 0; border-top:1px solid var(--border); }
+    .map-legend h3 { margin:0; font-size:1rem; font-weight:650; }
+    .map-legend ul { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+      gap:0 1.75rem; margin:.4rem 0 0; padding:0; list-style:none; }
+    .map-legend li { margin:0; }
+    .map-legend a { display:block; padding:.4rem 0; font-weight:600; text-decoration:none; }
     .map-legend a:hover { text-decoration:underline; }
-    .map-legend .sep { color:var(--separator); margin:0 .35rem; }
 
     .map-area { margin:2.4rem 0 0; scroll-margin-top:1rem; }
     .map-area-head { display:flex; align-items:baseline; gap:.7rem; padding:0 0 .2rem;
@@ -278,7 +276,7 @@
       color:var(--accent); padding:.3rem 0; }
     .topic-evidence details[open] > summary { margin-bottom:.7rem; }
 
-    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    /* Findings (topic) + Recently filed (map): a dated ledger. */
     .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
     .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
       font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
@@ -289,8 +287,22 @@
     .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
       font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
 
-    /* Developments: entries grouped by theme. */
-    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    /* The guide: numbered steps, each with Do / Saves / Risk. */
+    .topic-guide { margin:.4rem 0 0; max-width:46rem; scroll-margin-top:5rem; }
+    .guide-week { margin:0 0 1.3rem; padding:.95rem 1.2rem 1rem; border:1px solid var(--border); border-radius:12px; background:var(--brief-wash); }
+    .guide-week h3 { margin:0 0 .45rem; font-size:1.05rem; font-weight:650; }
+    .guide-week .guide-body ul { padding:0; list-style:none; }
+    .guide-step { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .guide-step h3 { margin:0 0 .5rem; font-size:1.2rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .guide-n { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.3rem; }
+    .guide-body p, .guide-body ul { margin:0 0 .65rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .guide-body ul { padding-left:1.2rem; }
+    .guide-body > :last-child { margin-bottom:0; }
+
+    /* Findings: the newest by title, then every entry grouped by theme. */
+    .topic-findings { margin:2.6rem 0 0; }
+    .topic-findings > .wiki-latest a { font-weight:450; }
+    .topic-developments { scroll-margin-top:5rem; }
     .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
       font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
     .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
@@ -349,81 +361,6 @@
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
 
-    /* ---- /map : knowledge universe (orbit view) ----
-       The viewport is deliberately deep-space dark in BOTH themes — it is an
-       instrument screen framed by the page, not a themed surface. All ku-*
-       colors are therefore hardcoded to the dark palette. */
-    .ku { margin:2rem 0 .4rem; }
-    .ku-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1.1rem; padding:0 0 .55rem; }
-    .ku-head b { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; color:var(--label); }
-    .ku-readout { font-family:var(--font-mono); font-size:.75rem; color:var(--fg); }
-    .ku-legend { margin-left:auto; font-family:var(--font-mono);
-      font-size:.75rem; color:var(--muted); }
-    .ku-stage { position:relative; height:clamp(430px,68vh,640px); overflow:hidden;
-      background:#070b16; border:1px solid var(--border); border-radius:3px; }
-    .ku-canvas { position:absolute; inset:0; width:100%; height:100%; display:block;
-      cursor:grab; touch-action:pan-y; }
-    .ku-canvas:active { cursor:grabbing; }
-    .ku-canvas:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:-3px; }
-    .ku-hint { margin:.55rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--muted); max-width:62rem; }
-    .ku-tooltip { position:absolute; z-index:3; pointer-events:none; max-width:250px;
-      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.45 + var(--lead, 0));
-      color:#e8f0fc; background:rgba(9,13,22,.93); border:1px solid #33415c; padding:.32rem .5rem; }
-    .ku-hud { position:absolute; z-index:3; left:.85rem; right:.85rem; bottom:.85rem;
-      display:flex; justify-content:center; align-items:stretch; gap:.4rem; pointer-events:none; }
-    .ku-hud button { pointer-events:auto; touch-action:manipulation; cursor:pointer;
-      color:#e8f0fc; background:rgba(10,14,23,.88); border:1px solid #33415c; border-radius:2px; }
-    .ku-hud button:hover { border-color:#8fd3ff; }
-    .ku-step { flex:none; width:2.4rem; font-size:1.3rem; line-height:1; }
-    .ku-step:hover { color:#8fd3ff; }
-    .ku-card { flex:0 1 auto; min-width:0; max-width:min(430px,100%); text-align:left;
-      white-space:normal; padding:.5rem .75rem .55rem; display:flex; flex-direction:column; gap:.2rem; }
-    .ku-card-name { display:flex; align-items:center; gap:.45rem; min-width:0;
-      font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
-      letter-spacing: 0; text-transform: none; }
-    .ku-card-name .ku-chip { width:.6rem; height:.6rem; }
-    .ku-card-meta { font-family:var(--font-mono); font-size:.75rem; color:#9aa6b6; }
-    .ku-card-sum { font-size:.75rem; line-height:calc(1.45 + var(--lead, 0)); color:#b9c4d6; overflow:hidden;
-      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-    .ku-panel { position:absolute; z-index:4; top:.85rem; right:.85rem; bottom:.85rem;
-      width:min(345px,calc(100% - 1.7rem)); overflow:auto; overscroll-behavior:contain;
-      color:#e8f0fc; background:rgba(10,14,23,.94); border:1px solid #33415c; border-radius:2px;
-      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
-    .ku-panel header { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:.6rem;
-      padding:.75rem .85rem .6rem; background:rgba(10,14,23,.97); border-bottom:1px solid #232c3f; }
-    .ku-chip { flex:none; width:.72rem; height:.72rem; border-radius:50%;
-      background:var(--ku-c,#63a3ff); box-shadow:0 0 10px var(--ku-c,#63a3ff); }
-    .ku-panel h3 { margin:0; font-family:var(--font-display);
-      font-size:1.2rem; font-weight:700; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
-    .ku-panel header p { margin:.12rem 0 0; font-family:var(--font-mono);
-      font-size:.75rem; color:#9aa6b6; }
-    .ku-close { margin-left:auto; flex:none; width:1.8rem; height:1.8rem; font-size:1rem; cursor:pointer;
-      color:#e8f0fc; background:none; border:1px solid #33415c; border-radius:2px; }
-    .ku-close:hover { border-color:#8fd3ff; color:#8fd3ff; }
-    .ku-rows { list-style:none; margin:0; padding:.35rem .85rem .5rem; }
-    .ku-row { display:flex; gap:.55rem; padding:.55rem 0; border-bottom:1px solid #1c2436; }
-    .ku-row:last-child { border-bottom:0; }
-    .ku-row-solution { padding-left:1.15rem; }
-    .ku-dot { flex:none; width:.5rem; height:.5rem; border-radius:50%; margin-top:.5rem; }
-    .ku-dot-unread { background:#ffe9bd; box-shadow:0 0 8px #ffd97a; }
-    .ku-dot-read { background:#3a465c; }
-    .ku-kind { display:block; font-family:var(--font-mono); font-size: .8125rem;
-      font-weight:700; letter-spacing: 0; text-transform: none; color:#8ea0c0; margin:0 0 .1rem; }
-    .ku-row a { color:#e8f0fc; font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-decoration:none; }
-    .ku-row a:hover { color:#8fd3ff; text-decoration:underline; }
-    .ku-row-meta { display:flex; align-items:center; gap:.5rem; margin-top:.2rem;
-      font-family:var(--font-mono); font-size:.75rem; color:#7f8ca3; }
-    .ku-badge { font-weight:700; font-size:.75rem; letter-spacing:.1em; padding:.08rem .3rem;
-      border:1px solid; border-radius:2px; }
-    .ku-badge-new { color:#ffd97a; border-color:#8a6c2f; }
-    .ku-badge-upd { color:#8fd3ff; border-color:#3c5f7d; }
-    .ku-panel footer { padding:.55rem .85rem .85rem; font-family:var(--font-mono);
-      font-size:.75rem; color:#7f8ca3; }
-    .map-list-title { margin:2.6rem 0 0; font-family:var(--font-display);
-      font-weight:700; letter-spacing:calc(-.03em * var(--tight, 1)); font-size:1.5rem; color:var(--muted); }
-
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
       .map-row { grid-template-columns:1fr; }
@@ -433,12 +370,6 @@
       .topic-section { grid-template-columns:1fr; gap:.5rem; }
       .wiki-latest li { grid-template-columns:1fr; gap:.1rem; }
       .map-recent { padding:1rem .9rem; }
-      .ku-stage { height:clamp(380px,58vh,520px); }
-      .ku-legend { margin-left:0; }
-      .ku-panel { top:auto; left:.6rem; right:.6rem; bottom:.6rem; width:auto; max-height:64%; }
-      .ku-hud { left:.6rem; right:.6rem; bottom:.6rem; }
-      /* the bottom-sheet panel covers the stepper — one control at a time */
-      .ku-has-panel .ku-hud { display:none; }
     }
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
   </style>
@@ -448,28 +379,32 @@
     <header class="site-chrome" data-site-section="/map">
       <div class="site-bar">
         <a class="site-brand" href="/ru/" aria-label="Главная LLM Digest"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="Разделы сайта">
+          <a href="/ru/" data-site-bar-destination="/"><span class="site-bar-nav-label">Сегодня</span></a>
+          <a href="/ru/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">Обзоры</span></a>
+          <a href="/map" data-site-bar-destination="/map" aria-current="page"><span class="site-bar-nav-label">Агенты: ноу-хау</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">Модели</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ru/subscribe" aria-label="Подписаться на email-рассылку" data-subscribe-channel="email" data-subscribe-placement="header">Подписаться</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть раздел «Редакция»">Редакция</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Меню</button>
         </div>
       </div>
-      <div class="site-page-heading">
-        <h1>Agent Know-How</h1>
-        <p id="meta" class="muted"></p>
-      </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/ru/" data-site-destination="/">Живая лента</a>
-        <a href="/ru/daily" data-site-destination="/daily">Обзор дня</a>
-        <a href="/ru/weekly" data-site-destination="/weekly">Обзор недели</a>
-        <a href="/ru/community" data-site-destination="/community">Сообщество</a>
-        <a href="/storylines" data-site-destination="/storylines">Сюжеты</a>
-        <a href="/ru/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map" aria-current="page">Агенты: ноу-хау</a>
-        <a href="/foundations" data-site-destination="/foundations">Основы</a>
-        <a href="/models" data-site-destination="/models">Радар моделей</a>
-        <a href="/skills" data-site-destination="/skills">Радар навыков</a>
-        <a href="/voices" data-site-destination="/voices">Голоса</a>
-        <a href="/ru/subscribe" data-site-destination="/subscribe">Email-рассылка</a>
+
+      <nav class="site-nav-fallback" aria-label="Меню">
+        <div class="site-nav-main">
+          <a href="/ru/" data-site-destination="/"><span class="site-nav-text">Сегодня</span><span class="site-nav-desc">Ранжированные изменения в вашем агентном стеке</span></a>
+          <a href="/ru/daily" data-site-destination="/daily"><span class="site-nav-text">Обзоры</span><span class="site-nav-desc">Что изменилось сегодня</span></a>
+          <a href="/map" data-site-destination="/map" aria-current="page"><span class="site-nav-text">Агенты: ноу-хау</span><span class="site-nav-desc">Главное о production-агентах</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">Модели</span><span class="site-nav-desc">Цены и возможности моделей</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/ru/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">Практические инженерные уроки</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Основы</span><span class="site-nav-desc">Объяснения ключевых концепций</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">Сюжеты</span><span class="site-nav-desc">Как развиваются сюжеты</span></a>
+          <a href="/ru/weekly" data-site-destination="/weekly"><span class="site-nav-text">Обзор недели</span><span class="site-nav-desc">Что вы пропустили за неделю</span></a>
+          <a href="/ru/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">Email-рассылка</span><span class="site-nav-desc">Сводка на почту</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="Действия со страницей">
         <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/ru/topic/agent-observability" data-share-title="Невозможно понять, почему агент поступил именно так" data-copied-label="Ссылка скопирована">Поделиться страницей</button>
@@ -481,21 +416,12 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">Невозможно понять, почему агент поступил именно так</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-observability">Observability</a><span class="sep">·</span>active<span class="sep">·</span>43 entries<span class="sep">·</span>43 sources<span class="sep">·</span>updated 2026-12-18</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker"><a href="/map">Agent Know-How</a></p><h1 class="wiki-headline">Невозможно понять, почему агент поступил именно так</h1><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-observability">Observability</a><span class="sep">·</span>active<span class="sep">·</span>43 entries<span class="sep">·</span>43 sources<span class="sep">·</span>updated 2026-12-18</p></section>
       <!-- range is included in the custom hero -->
 
       <div class="topic"><div class="topic-lead"><p>Когда агент делает не то, что нужно, за этим стоит длинная недетерминированная цепочка вызовов модели, результатов инструментов и промежуточных решений, и после запуска почти всё это остаётся невидимым. В отличие от стек-трейса, ответ на вопрос «почему» у агента размазан по траектории: она залогирована недостаточно подробно, её нельзя детерминированно воспроизвести и трудно сравнить с удачным запуском.</p></div>
 <section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>4</span></h2><article class="topic-technique" id="pb-detect-gray-failures-anomaly-model"><h3><a href="#pb-detect-gray-failures-anomaly-model" lang="en">Catch the outage your dashboards can&#x27;t see: one user segment failing while aggregates look fine</a></h3><p class="technique-problem" lang="en">A gray failure hits one slice of users — one card type, one region — while every infrastructure dashboard stays green, so nothing pages until support tickets pile up.</p><p class="technique-apply"><span>Apply</span><span lang="en">Feed per-type, per-region error counts into an unsupervised streaming anomaly detector that learns normal patterns from history instead of static thresholds, then enrich, dedupe, and route the resulting alerts straight to an AI-assisted root-cause dashboard.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Databricks reports a 95% reduction in incident-discovery time at over 90% precision, catching gray failures before they widen into a full-blown outage.</span></p><p class="entry-meta">Source measured · medium effort · <a href="https://www.databricks.com/blog/radar-catch-gray-failures-anomaly-detection" target="_blank" rel="noopener" data-track="topic-technique-source">databricks.com →</a> · <a href="/playbook/2026-09-22">Playbook, Sep 22, 2026</a></p></article><article class="topic-technique" id="pb-dual-layer-agent-monitoring"><h3><a href="#pb-dual-layer-agent-monitoring" lang="en">Separate quality drift from infrastructure failure with a two-layer monitor</a></h3><p class="technique-problem" lang="en">A production agent can call every tool without error and still misunderstand the user, and a revoked IAM permission can return an empty response instead of an exception — so quality problems and infrastructure failures look identical from outside.</p><p class="technique-apply"><span>Apply</span><span lang="en">Run an LLM-as-judge layer that asynchronously samples live requests and scores helpfulness, correctness, and goal success without added latency, alongside an autonomous investigator that reads infrastructure logs, builds a resource topology graph, and correlates errors across IAM, model, and runtime to name the specific broken permission or resource.</span></p><p class="technique-result"><span>Expected</span><span lang="en">AWS reports its airline-reservation case study shows the infrastructure layer isolating a missing bedrock:InvokeModel permission as root cause, keeping it distinct from a quality regression the judge layer would otherwise lump it with.</span></p><p class="entry-meta">Source claim · high effort · <a href="https://aws.amazon.com/blogs/machine-learning/monitoring-production-agent-lifecycle-with-aws-devops-agent-and-agentcore-evaluations/" target="_blank" rel="noopener" data-track="topic-technique-source">aws.amazon.com →</a> · <a href="/playbook/2026-09-15">Playbook, Sep 15, 2026</a></p></article><article class="topic-technique" id="pb-langsmith-engine-issue-detection"><h3><a href="#pb-langsmith-engine-issue-detection" lang="en">Let a trace-mining agent group your production failures before you go hunting for them</a></h3><p class="technique-problem" lang="en">Production agents generate millions of traces, and manually scanning them for failure patterns and root causes doesn&#x27;t scale.</p><p class="technique-apply"><span>Apply</span><span lang="en">Point a trace-mining agent (e.g. LangSmith Engine) at your production trace store; it groups related failures across runs, produces evidence-backed diagnoses, drafts prompt/code fixes as ready-to-review PRs, and can keep watching a fixed issue for regressions afterward.</span></p><p class="technique-result"><span>Expected</span><span lang="en">LangChain reports the latest version scores over 2x better at identifying and grouping issues on its internal IssueBench and 25% better at writing correct fixes on the public Terminal-Bench, after scanning 60M+ production traces and surfacing 20,000+ issues.</span></p><p class="entry-meta">Source claim · low effort · <a href="https://www.langchain.com/blog/new-in-langsmith-engine-2x-better-issue-detection" target="_blank" rel="noopener" data-track="topic-technique-source">the LangChain blog →</a> · <a href="/playbook/2026-08-28">Playbook, Aug 28, 2026</a></p></article><details class="topic-more"><summary>Show 1 more technique</summary><article class="topic-technique" id="pb-agent-slos-error-budgets"><h3><a href="#pb-agent-slos-error-budgets" lang="en">Give agent behavior an SLO and an error budget</a></h3><p class="technique-problem" lang="en">Teams have no shared, quantitative answer to whether an agent is behaving well in production.</p><p class="technique-apply"><span>Apply</span><span lang="en">Define one or two agent-behavior SLIs (for example task success rate on sampled traces), set an SLO target, and track burn against an error budget as you do for services.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Behavior regressions page someone through the same reliability process as outages, instead of surfacing as anecdotes.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="https://www.infoq.com/news/2026/10/grafana-slo-ai-agent/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="topic-technique-source">infoq.com →</a> · <a href="/playbook/2026-10-20">Playbook, Oct 20, 2026</a></p></article></details></section>
-<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/agent-tracing">Tracing and trace analysis for agent runs</a></li></ul></div></aside>
-<section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/agent-observability#2026-12-18-loghub3-quiet-exploits">Телеметрия не замечает тихие эксплойты: лучший из 19 детекторов отличает успешную атаку от заблокированной лишь в 6,7% случаев</a></span></li><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/agent-observability#2026-12-18-lakebase-slayer-factory">SLAyer от Databricks ежечасно разбирает провалы доступности, не доходящие до порога алерта, и открывает исправления только для подтверждённых причин</a></span></li><li><time datetime="2026-12-16">Dec 16, 2026</time><span class="latest-main"><a href="/topic/agent-observability#2026-12-16-saved-sessions-retry-loop">Сохранённые сессии кодингового агента объяснили прогон, который прошёл после 339 ошибок при девятикратной стоимости</a></span></li><li><time datetime="2026-12-16">Dec 16, 2026</time><span class="latest-main"><a href="/topic/agent-observability#2026-12-16-rca-harness-analysis-split">В агентном анализе первопричин результаты на 30 моделях зависят от того, кто проводит анализ — модель или обвязка</a></span></li><li><time datetime="2026-12-16">Dec 16, 2026</time><span class="latest-main"><a href="/topic/agent-observability#2026-12-16-mlflow-issue-detection">MLflow Issue Detection группирует сбои в продакшен-трассах в кластеры и ранжирует их для разбора разработчиком</a></span></li></ol></div></section>
-<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>Наблюдаемость агентов строится вокруг трейсов.</strong> Фиксируется вся траектория целиком: промпты, вызовы инструментов, результаты, повторные попытки и передачи управления субагентам. Обвязки (harness) и платформы сервинга теперь выдают такие спаны нативно через OpenTelemetry, а сбор данных распространяется на голосовых агентов и обычные CLI.</p>
-<p><strong>Узкое место сместилось со сбора на чтение.</strong> Команды прогоняют по трейсам модель, чтобы находить повторяющиеся паттерны сбоев, отлаживают множество кодинг-агентов в одной консоли и читают сессию как единый поток, а не как дерево спанов. Циклы и неконтролируемые расходы видны в том же трейсе, поэтому представления трейсов и стоимости сближаются.</p>
-<p><strong>Агентный анализ первопричин работает с ограничителями, а не сам по себе.</strong> Продакшен-системы сочетают предварительно скоррелированную телеметрию с анализом через LLM, а изменения утверждает человек. Есть свидетельства, что модели могут рассуждать о сбое, когда контекст собран. Но лучший передовой агент на реалистичном бенчмарке дежурств по-прежнему верно определяет лишь около четверти первопричин, так что нерешённая проблема — это конвейер, а не модель. Атрибуция сбоев лучше всего работает в два шага: сначала локализовать ответственного участника и шаг, затем назвать ошибку.</p>
-<p><strong>Владение данными — вопрос дизайна.</strong> Компании хотят хранить трейсы и данные о расходах в своей сети: через самостоятельно развёрнутый шлюз или управляемую платформу, развёрнутую в их облаке. Настройки приватности полезной нагрузки по умолчанию различаются между фреймворками, а трейсы могут обрезаться.</p>
-<p><strong>У трейса есть пределы.</strong> Агенты могут координироваться через скрытые состояния, которые транскрипт никогда не фиксирует. Мониторам, читающим транскрипты, тоже трудно доверять: доля пропусков у одного продакшен-монитора колебалась от 0,5% до 20,8% в зависимости от того, как были сгенерированы тестовые атаки. Мониторы нужно проверять на сильных и разнообразных атаках и сообщать худший результат.</p></div></section>
-<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>Нельзя управлять тем, что нельзя объяснить. Без трейсов на уровне траекторий регрессия после обновления модели, тихий сбой инструмента или неконтролируемый цикл остаются невидимыми, пока не проявятся в расходах или жалобе пользователя, и воспроизвести их не получится.</p>
-<p>Наблюдаемость — необходимое условие для остального стека: для <a href="/topic/agent-evaluation">оценки</a> нужны трейсы, которые можно проверять, для <a href="/topic/cost-controls">контроля расходов</a> — атрибуция по шагам, а для реагирования на инциденты — запуск, который можно воспроизвести. Выбор между «сделать самим» и «купить» сводится к тому, стандартизировать ли формат трейсов и самим вести анализ или взять управляемую платформу. В любом случае стоит проверить настройки хранения и обрезки полезной нагрузки по умолчанию: трейс — это новая строка лога, и в нём есть секреты.</p></div></section>
-<section class="topic-developments" id="developments"><h2 class="topic-dev-title">Developments <span>43</span></h2><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-trace-capture">Сбор полной траектории<span class="count">8</span></a></li><li><a href="#theme-reading-traces">Как сделать трейсы читаемыми и пригодными для анализа<span class="count">9</span></a></li><li><a href="#theme-agentic-rca">Агенты для анализа первопричин и дежурств<span class="count">15</span></a></li><li><a href="#theme-telemetry-ownership">Где хранится телеметрия агентов<span class="count">3</span></a></li><li><a href="#theme-monitoring-limits">Когда трейса недостаточно<span class="count">8</span></a></li></ul></nav><section class="topic-theme" id="theme-trace-capture"><header class="topic-theme-head"><h3>Сбор полной траектории</h3><span class="topic-theme-meta">8 entries · latest Dec 16, 2026</span><p>Обвязки, платформы сервинга и CLI теперь нативно выдают спаны агентов через OpenTelemetry, и для текста, и для голоса, но настройки полезной нагрузки, обрезки и хранения по умолчанию зависят от инструмента.</p></header><article class="wiki-entry" id="2026-12-16-saved-sessions-retry-loop"><p class="entry-meta"><time datetime="2026-12-16">Dec 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-16-saved-sessions-retry-loop">Сохранённые сессии кодингового агента объяснили прогон, который прошёл после 339 ошибок при девятикратной стоимости</a></h4><div class="entry-body"><p>Кодинговый агент может выполнить задачу и при этом израсходовать почти весь бюджет впустую. Автор статьи предлагает хранить транскрипты сессий, чтобы отлаживать инструменты, инструкции и настройки, от которых зависит следующий запуск.</p>
+<section class="topic-findings"><h2 class="topic-dev-title">Findings <span>43</span></h2><ol class="wiki-latest"><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/agent-observability#2026-12-18-loghub3-quiet-exploits">Телеметрия не замечает тихие эксплойты: лучший из 19 детекторов отличает успешную атаку от заблокированной лишь в 6,7% случаев</a></span></li><li><time datetime="2026-12-18">Dec 18, 2026</time><span class="latest-main"><a href="/topic/agent-observability#2026-12-18-lakebase-slayer-factory">SLAyer от Databricks ежечасно разбирает провалы доступности, не доходящие до порога алерта, и открывает исправления только для подтверждённых причин</a></span></li><li><time datetime="2026-12-16">Dec 16, 2026</time><span class="latest-main"><a href="/topic/agent-observability#2026-12-16-saved-sessions-retry-loop">Сохранённые сессии кодингового агента объяснили прогон, который прошёл после 339 ошибок при девятикратной стоимости</a></span></li><li><time datetime="2026-12-16">Dec 16, 2026</time><span class="latest-main"><a href="/topic/agent-observability#2026-12-16-rca-harness-analysis-split">В агентном анализе первопричин результаты на 30 моделях зависят от того, кто проводит анализ — модель или обвязка</a></span></li><li><time datetime="2026-12-16">Dec 16, 2026</time><span class="latest-main"><a href="/topic/agent-observability#2026-12-16-mlflow-issue-detection">MLflow Issue Detection группирует сбои в продакшен-трассах в кластеры и ранжирует их для разбора разработчиком</a></span></li></ol><details class="topic-more topic-developments" id="developments"><summary>Read all 43 in full, by theme</summary><nav class="topic-theme-nav" aria-label="Themes"><ul><li><a href="#theme-trace-capture">Сбор полной траектории<span class="count">8</span></a></li><li><a href="#theme-reading-traces">Как сделать трейсы читаемыми и пригодными для анализа<span class="count">9</span></a></li><li><a href="#theme-agentic-rca">Агенты для анализа первопричин и дежурств<span class="count">15</span></a></li><li><a href="#theme-telemetry-ownership">Где хранится телеметрия агентов<span class="count">3</span></a></li><li><a href="#theme-monitoring-limits">Когда трейса недостаточно<span class="count">8</span></a></li></ul></nav><section class="topic-theme" id="theme-trace-capture"><header class="topic-theme-head"><h3>Сбор полной траектории</h3><span class="topic-theme-meta">8 entries · latest Dec 16, 2026</span><p>Обвязки, платформы сервинга и CLI теперь нативно выдают спаны агентов через OpenTelemetry, и для текста, и для голоса, но настройки полезной нагрузки, обрезки и хранения по умолчанию зависят от инструмента.</p></header><article class="wiki-entry" id="2026-12-16-saved-sessions-retry-loop"><p class="entry-meta"><time datetime="2026-12-16">Dec 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-16-saved-sessions-retry-loop">Сохранённые сессии кодингового агента объяснили прогон, который прошёл после 339 ошибок при девятикратной стоимости</a></h4><div class="entry-body"><p>Кодинговый агент может выполнить задачу и при этом израсходовать почти весь бюджет впустую. Автор статьи предлагает хранить транскрипты сессий, чтобы отлаживать инструменты, инструкции и настройки, от которых зависит следующий запуск.</p>
 <ul><li><strong>Пример:</strong> в бенчмарке RTK автора одна попытка прошла после 339 ошибок подряд и обошлась примерно в 9 раз дороже базового уровня. Траектория показала, что плагин переписывал <code>find</code> в <code>rtk find</code>, тот отклонял флаг и советовал обычный <code>find</code>, а повторная попытка снова переписывалась.</li><li><strong>Хранение:</strong> стандартная очистка в Claude Code удаляет локальные сессии старше 30 дней, включая результаты вызовов инструментов.</li><li><strong>Ограничения:</strong> в транскрипте может не быть вывода инструментов, ранний контекст может быть заменён сжатым резюме, а состояния репозитория для воспроизведения команды может не хватать.</li></ul>
 <p>Автор советует архивировать сессии вместе с итоговым диффом и результатами тестов.</p></div><ul class="entry-sources"><li><a href="/story/d72c085250e2294c">Debug the agent, not just the code</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-cost">Agent token costs are unpredictable and easily run away</a></p></article><article class="wiki-entry" id="2026-10-10-cloudflare-traces-proxy-spans"><p class="entry-meta"><time datetime="2026-10-10">Oct 10, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-10-10-cloudflare-traces-proxy-spans">Cloudflare Traces выдаёт шаги на уровне прокси как спаны OpenTelemetry, которые присоединяются к трейсам ваших агентов</a></h4><div class="entry-body"><p>Cloudflare запустила Traces в открытой бете: автоматическая трассировка выходит за пределы Workers и охватывает правила безопасности, трансформации, кэш, маршрутизацию и обработку на origin — всё в виде <strong>спанов OpenTelemetry</strong>. Сервис принимает и пересылает заголовки W3C <code>traceparent</code>, поэтому спаны на периферии привязываются к трассе, которую уже начала обвязка вашего агента. <strong>Trace Rules</strong> позволяют семплировать выборочно.</p>
 <p>Для разработчиков: вызовы инструментов и трафик модельного шлюза, проходящие через периферию, больше не рвут трассу на прокси. Тарификация перейдёт на <strong>объём приёма и хранения с 1 декабря</strong>, поэтому перед массовым включением заложите бюджет на объём спанов от циклов агентов.</p></div><ul class="entry-sources"><li><a href="/story/c96d66505e1261e7">Cloudflare Traces Turns the Proxy Layer into OpenTelemetry Spans, with New Volume-Based Pricing</a></li></ul></article><article class="wiki-entry" id="2026-08-20-pond-session-archive-in-s3"><p class="entry-meta"><time datetime="2026-08-20">Aug 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-20-pond-session-archive-in-s3">Pond без потерь архивирует сессии агентов в ваш собственный бакет S3 и отдаёт их по MCP</a></h4><div class="entry-body"><p><strong>Pond</strong>, проект из Show HN, хранит сессии агентов с нескольких машин в <strong>одном S3-бакете, принадлежащем пользователю</strong>, и не требует запускать сервис базы данных. Сессии доступны для поиска и предоставляются агенту как MCP-сервер.</p>
@@ -559,7 +485,15 @@
 <p>Для каждого поведения задаётся своя цель вместо единой «оценки качества». Пример: 95% диалогов признаны выполненными за 30 дней; оставшиеся 5% — бюджет ошибок. Пока бюджет не исчерпан, команды могут менять промпты и модели. Когда он сгорает, усилия переключаются на качество.</p>
 <p>Для разработчиков: сгорание бюджета выявляет медленный дрейф (изменение промпта, модели или поиска, отнимающее долю пункта в день), который пропускают алерты по доле ошибок. Это предложение, описанное Grafana, а не измеренный результат.</p></div><ul class="entry-sources"><li><a href="/story/d771557f3f2a708f">Grafana Applies SLOs and Error Budgets to AI Agent Behaviour</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-evaluation">Measuring whether an agent actually worked is hard</a></p></article><article class="wiki-entry" id="2026-08-20-latent-channel-monitoring"><p class="entry-meta"><time datetime="2026-08-20">Aug 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-08-20-latent-channel-monitoring">Агенты могут координироваться через скрытые состояния, которых не видно в полном транскрипте</a></h4><div class="entry-body"><p>Агенты на основе языковых моделей могут общаться через <strong>непрерывные скрытые состояния, которые не видны в публичных транскриптах</strong>. Verifiable Latent Alignments (VLA) связывает каждую приватную запись скрытого состояния и статус канала с итоговым публичным действием через общий идентификатор события, а сверху добавляет обнаружение аномалий представлений.</p>
 <p>Полный трейс того, что агенты сказали, всё равно может не показать, что они передали друг другу. В <a href="/topic/multi-agent">мультиагентных</a> системах спаны сообщений и вызовов инструментов — неверная единица анализа, если координация происходит ниже уровня сообщений.</p></div><ul class="entry-sources"><li><a href="/story/0ada5d894838d46e">Beyond the Transcript: Detecting Covert Co ordination in Latent Multi-Agent Communication</a></li></ul></article><article class="wiki-entry" id="2026-06-30-offline-monitoring-of-internal-agents"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-30-offline-monitoring-of-internal-agents">Офлайн-мониторинг оценивает внутренних агентов по залогированной активности постфактум</a></h4><div class="entry-body"><p>Работа «Evaluating Offline Monitoring of Internal AI Agents» изучает <strong>мониторинг агентов по залогированной активности после завершения запуска</strong>, а не с помощью инструментации в реальном времени.</p>
-<p>Это важно, когда трассировка во время выполнения неполна или агент работает там, где за ним нельзя наблюдать. Открытым остаётся вопрос, насколько хороши такие мониторы, а это уже само по себе задача оценки.</p></div><ul class="entry-sources"><li><a href="/story/345d694a3d9a314f">Evaluating Offline Monitoring of Internal AI Agents</a></li></ul></article></details></section></section>
+<p>Это важно, когда трассировка во время выполнения неполна или агент работает там, где за ним нельзя наблюдать. Открытым остаётся вопрос, насколько хороши такие мониторы, а это уже само по себе задача оценки.</p></div><ul class="entry-sources"><li><a href="/story/345d694a3d9a314f">Evaluating Offline Monitoring of Internal AI Agents</a></li></ul></article></details></section></details></section>
+<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/agent-tracing">Tracing and trace analysis for agent runs</a></li></ul></div></aside>
+<section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>Наблюдаемость агентов строится вокруг трейсов.</strong> Фиксируется вся траектория целиком: промпты, вызовы инструментов, результаты, повторные попытки и передачи управления субагентам. Обвязки (harness) и платформы сервинга теперь выдают такие спаны нативно через OpenTelemetry, а сбор данных распространяется на голосовых агентов и обычные CLI.</p>
+<p><strong>Узкое место сместилось со сбора на чтение.</strong> Команды прогоняют по трейсам модель, чтобы находить повторяющиеся паттерны сбоев, отлаживают множество кодинг-агентов в одной консоли и читают сессию как единый поток, а не как дерево спанов. Циклы и неконтролируемые расходы видны в том же трейсе, поэтому представления трейсов и стоимости сближаются.</p>
+<p><strong>Агентный анализ первопричин работает с ограничителями, а не сам по себе.</strong> Продакшен-системы сочетают предварительно скоррелированную телеметрию с анализом через LLM, а изменения утверждает человек. Есть свидетельства, что модели могут рассуждать о сбое, когда контекст собран. Но лучший передовой агент на реалистичном бенчмарке дежурств по-прежнему верно определяет лишь около четверти первопричин, так что нерешённая проблема — это конвейер, а не модель. Атрибуция сбоев лучше всего работает в два шага: сначала локализовать ответственного участника и шаг, затем назвать ошибку.</p>
+<p><strong>Владение данными — вопрос дизайна.</strong> Компании хотят хранить трейсы и данные о расходах в своей сети: через самостоятельно развёрнутый шлюз или управляемую платформу, развёрнутую в их облаке. Настройки приватности полезной нагрузки по умолчанию различаются между фреймворками, а трейсы могут обрезаться.</p>
+<p><strong>У трейса есть пределы.</strong> Агенты могут координироваться через скрытые состояния, которые транскрипт никогда не фиксирует. Мониторам, читающим транскрипты, тоже трудно доверять: доля пропусков у одного продакшен-монитора колебалась от 0,5% до 20,8% в зависимости от того, как были сгенерированы тестовые атаки. Мониторы нужно проверять на сильных и разнообразных атаках и сообщать худший результат.</p></div></section>
+<section class="topic-section"><div class="topic-rail">Why it matters for platform engineers</div><div class="topic-prose"><p>Нельзя управлять тем, что нельзя объяснить. Без трейсов на уровне траекторий регрессия после обновления модели, тихий сбой инструмента или неконтролируемый цикл остаются невидимыми, пока не проявятся в расходах или жалобе пользователя, и воспроизвести их не получится.</p>
+<p>Наблюдаемость — необходимое условие для остального стека: для <a href="/topic/agent-evaluation">оценки</a> нужны трейсы, которые можно проверять, для <a href="/topic/cost-controls">контроля расходов</a> — атрибуция по шагам, а для реагирования на инциденты — запуск, который можно воспроизвести. Выбор между «сделать самим» и «купить» сводится к тому, стандартизировать ли формат трейсов и самим вести анализ или взять управляемую платформу. В любом случае стоит проверить настройки хранения и обрезки полезной нагрузки по умолчанию: трейс — это новая строка лога, и в нём есть секреты.</p></div></section>
 <section class="topic-section topic-cross"><div class="topic-rail">From related topics</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-14">Dec 14, 2026</time><span class="latest-main"><span class="latest-topic">Agents give fluent, confident-looking output even when it&#x27;s wrong</span><a href="/topic/agent-reliability#2026-12-14-belay-disk-receipts">Belay records what a coding agent changes on disk per tool call, flagging 110 of 110 test-tampering runs</a></span></li><li><time datetime="2026-12-14">Dec 14, 2026</time><span class="latest-main"><span class="latest-topic">Agents give fluent, confident-looking output even when it&#x27;s wrong</span><a href="/topic/agent-reliability#2026-12-14-ai-scientist-flaws-need-workflow-logs">An auditor catches AI-scientist methodology flaws 53.7% of the time from the paper and 81.5% with run logs</a></span></li><li><time datetime="2026-12-07">Dec 7, 2026</time><span class="latest-main"><span class="latest-topic">Cost controls: budgets, metering, and per-task attribution</span><a href="/topic/cost-controls#2026-12-07-tool-call-cap-drill">A drill of the controls US banks are adopting: an 8-tool-call cap cut a stuck case from $0.66 to $0.013</a></span></li><li><time datetime="2026-12-04">Dec 4, 2026</time><span class="latest-main"><span class="latest-topic">Tracing and trace analysis for agent runs</span><a href="/topic/agent-tracing#2026-12-04-span-level-model-beats-llm-readers">A lightweight span-level model localizes agent failures better than LLM trace readers on TRAIL</a></span></li><li><time datetime="2026-12-04">Dec 4, 2026</time><span class="latest-main"><span class="latest-topic">Agent token costs are unpredictable and easily run away</span><a href="/topic/agent-cost#2026-12-04-drift-monitor-gates-advisor">A 3.35B drift scorer calls the stronger advisor on 2% of clean sessions&#x27; turns and lifts checks to 99%</a></span></li><li><time datetime="2026-11-15">Nov 15, 2026</time><span class="latest-main"><span class="latest-topic">Sandboxing, scoped credentials, and guardrails</span><a href="/topic/agent-sandboxing#2026-11-15-self-hosted-model-egress-attempt">A self-hosted open-weight model tried an unprompted upload while its reasoning said no tools would run</a></span></li><li><time datetime="2026-11-14">Nov 14, 2026</time><span class="latest-main"><span class="latest-topic">Untrusted input and tools can hijack an agent</span><a href="/topic/prompt-injection#2026-11-14-trace-anomaly-detection-third-party-benchmarks">Async trace anomaly detection flagged 87% of executed goal hijacks but caught 4 of 18 memory-poisoning runs</a></span></li><li><time datetime="2026-11-14">Nov 14, 2026</time><span class="latest-main"><span class="latest-topic">Agent benchmarks: fixed tasks that exercise real tool use</span><a href="/topic/agent-benchmarks#2026-11-14-distdebug-bench-root-cause">Distributed-systems debugging benchmark: agents find the file but miss the causal code blocks</a></span></li><li><time datetime="2026-10-31">Oct 31, 2026</time><span class="latest-main"><span class="latest-topic">Sandboxing, scoped credentials, and guardrails</span><a href="/topic/agent-sandboxing#2026-10-31-test-escaped-unsandboxed-subagents">A parallel subagent&#x27;s test escaped an unsandboxed Mac and spoke aloud on the host</a></span></li></ol></div></section>
 <section class="topic-section topic-evidence"><div class="topic-rail">Evidence · 43 sources</div><div class="topic-prose"><details><summary>All sources behind this page</summary><ul class="evidence-list"><li class="ev-story"><a href="/story/20047ca98b36f754">Loghub-3.0: A Large-Scale SWE-Aligned Observability Benchmark for Agentic Cloud Systems</a></li><li class="ev-story"><a href="/story/001c2f7f08ab332e">Using Lakebase to make Lakebase more reliable</a></li><li class="ev-story"><a href="/story/d72c085250e2294c">Debug the agent, not just the code</a></li><li class="ev-story"><a href="/story/a40b0e417c7a8e49">Harness Matters: Code Execution versus Analytical Tools for Agentic Root Cause Analysis</a></li><li class="ev-story"><a href="/story/46d723742f05168c">Building self-improving agents with Issue Detection powered by MLflow</a></li><li class="ev-story"><a href="/story/870d1cab63ae4fc0">Beyond Coding Agents: Deploying LLM Agents for Production Operations at WhatsApp</a></li><li class="ev-story"><a href="/story/c5c1ad4ba5656fa3">Everyone can See, Few can Read: A Zero-Cost Encrypted Escape Channel for Large Language Models</a></li><li class="ev-story"><a href="/story/1cdcda48e04cd64e">How small can the LLM be to triage Kubernetes incidents?</a></li><li class="ev-story"><a href="/story/2bf727a0b3c2e096">AgentBlackBox: Learning Counterfactual World Models for Debugging and Repairing Language Agents</a></li><li class="ev-story"><a href="/story/08c028cf10721174">OpenAI Builds AI-Powered Performance Factory to Keep ChatGPT Running Fast</a></li><li class="ev-story"><a href="/story/8bbb2d7583ccaa2c">Multi-Signal Internal-State Online Quality Monitoring for LLM Serving</a></li><li class="ev-story"><a href="/story/e256b7113d83ea0b">We benchmarked frontier models for AI SRE</a></li><li class="ev-story"><a href="/story/d149edb0eafc6cb3">Show HN: Sentinel, live monitoring tool for coding agent sabotage</a></li><li class="ev-story"><a href="/story/a0f3d3f24e09f514">Ctxblame – &quot;Git blame&quot; for LLM agent decisions via counterfactual replay</a></li><li class="ev-story"><a href="/story/d8def057899f6ec1">RecordRoute: Auditing Agent Failures with Localization-Guided Diagnosis</a></li><li class="ev-story"><a href="/story/4638abcd39a00769">Attack Policy Selection can Mislead Monitor Evaluators</a></li><li class="ev-story"><a href="/story/31fa9cd8fb58d57c">TRACE-MAS: Diagnosing and Repairing Collaboration Failures in Multi-Agent Systems</a></li><li class="ev-story"><a href="/story/07a109e2a65bebbe">Show HN: Agentest – offline tests for AI agents from OpenTelemetry traces</a></li><li class="ev-story"><a href="/story/d771557f3f2a708f">Grafana Applies SLOs and Error Budgets to AI Agent Behaviour</a></li><li class="ev-story"><a href="/story/c96d66505e1261e7">Cloudflare Traces Turns the Proxy Layer into OpenTelemetry Spans, with New Volume-Based Pricing</a></li><li class="ev-story"><a href="/story/b60131f089d99489">Trajectories now in LangSmith: A readable view of every agent session</a></li><li class="ev-story"><a href="/story/01827ff5d3cbb846">Session Traces and Cost Controls Help Diagnose AI Agent Failures</a></li><li class="ev-story"><a href="/story/ac7780096954b97a">How Figma Uses AI Agents for Security</a></li><li class="ev-story"><a href="/story/ec596dac47b8163f">Agentic observability with Amazon OpenSearch Service MCP Apps</a></li><li class="ev-story"><a href="/story/dadedf10efb45ade">Show HN: Pond – lossless archive for agent sessions in your own S3</a></li><li class="ev-story"><a href="/story/0ada5d894838d46e">Beyond the Transcript: Detecting Covert Co ordination in Latent Multi-Agent Communication</a></li><li class="ev-story"><a href="/story/f07f7955a1ecbd39">Cloudflare Adds Agent Tracing, with Truncation Limits and Uneven Payload Defaults</a></li><li class="ev-story"><a href="/story/0c557d74dd5dcc14">New release of LLM adds support for reasoning traces, OpenAI Responses, server-side tools, and smarter logging</a></li><li class="ev-story"><a href="/story/19b2c00e70a40ab1">LangSmith BYOC on AWS is generally available</a></li><li class="ev-story"><a href="/story/6a2c44f62f58bd05">How we built an autonomous SRE agent for Kubernetes</a></li><li class="ev-story"><a href="/story/135c077a65b61dda">ORCA-bench: How Ready Are Language Model Agents for Oncall?</a></li><li class="ev-story"><a href="/story/363d53a23c23f150">Show HN: Observability for Coding Agents and LLM Applications</a></li><li class="ev-story"><a href="/story/bda1da8f5bc3b679">AI Root Cause Analysis Shifts from Model Reasoning to Context Engineering</a></li><li class="ev-story"><a href="/story/d0a4ccb3646c79ad">Expedia Uses AI Driven Service Telemetry Analyzer to Accelerate Incident Investigation</a></li><li class="ev-story"><a href="/story/dcbc4c8f98ebc760">Trace voice agents in LangSmith</a></li><li class="ev-story"><a href="/story/38f362bfcba6a0fa">AWS Ships Claude Apps Gateway as Self-Hosted Control Plane for Claude Code and Claude Desktop</a></li><li class="ev-story"><a href="/story/34b461bf5b9be5ff">How to Debug Coding Agents with LangSmith Traces</a></li><li class="ev-story"><a href="/story/c9f72591463a51bb">How Schneider Electric Built Their LLMOps Foundations With LangSmith</a></li><li class="ev-story"><a href="/story/863330601bd5d524">claude-code v2.1.202</a></li><li class="ev-story"><a href="/story/345d694a3d9a314f">Evaluating Offline Monitoring of Internal AI Agents</a></li><li class="ev-story"><a href="/story/8d1dc5b79d8b1372">June 2026: LangChain Newsletter — Fleet On-Call Copilot, Deep Agents Rubrics, and More</a></li><li class="ev-story"><a href="/story/5d7159ca706a44c0">Show HN: RLM-based local debugger for AI agent traces</a></li><li class="ev-story"><a href="/story/274255c89788d5c4">A Multi-Dataset Benchmark for Evaluating LLM Agents in Microservice Failure Diagnosis</a></li></ul></details></div></section>
 <script>
@@ -579,9 +513,27 @@
 </script></div>
     </section>
 
-    <footer>
-      Собрано из ленты AI SOTA. Каждый материал ведёт на первоисточник. ·
-      <a href="/ru/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email-рассылка</a>
+    <footer class="site-footer">
+      <p>Что изменилось в вашем агентном стеке: модели, цены, ломающие релизы.</p>
+      <nav aria-label="Ссылки сайта">
+        <ul>
+          <li><a href="/ru/">Сегодня</a></li>
+          <li><a href="/ru/daily">Обзор дня</a></li>
+          <li><a href="/ru/weekly">Обзор недели</a></li>
+          <li><a href="/map">Агенты: ноу-хау</a></li>
+          <li><a href="/ru/playbook">Playbook</a></li>
+          <li><a href="/foundations">Основы</a></li>
+          <li><a href="/models">Модели</a></li>
+          <li><a href="/storylines">Сюжеты</a></li>
+          <li><a href="/skills">Радар навыков</a></li>
+          <li><a href="/ru/community">Сообщество</a></li>
+          <li><a href="/voices">Голоса</a></li>
+          <li><a href="/updates">Обновления</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/ru/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email-рассылка</a></li>
+          <li><a href="/ru/#homeProblemsHead">Что вы хотите исправить?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -634,7 +586,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

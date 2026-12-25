@@ -33,11 +33,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-ko.js?v=ac55003a08"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-ko.js?v=b3bffcfb55"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -117,7 +117,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -273,28 +272,36 @@
     <header class="site-chrome" data-site-section="/foundations">
       <div class="site-bar">
         <a class="site-brand" href="/ko/" aria-label="LLM Digest 홈"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="사이트 섹션">
+          <a href="/ko/" data-site-bar-destination="/"><span class="site-bar-nav-label">오늘</span></a>
+          <a href="/ko/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">리캡</span></a>
+          <a href="/map" data-site-bar-destination="/map" aria-current="page"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">모델</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ko/subscribe" aria-label="이메일 구독 신청" data-subscribe-channel="email" data-subscribe-placement="header">구독하기</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Editor&#x27;s Desk 열기">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">메뉴</button>
         </div>
       </div>
       <div class="site-page-heading">
-        <h1>Agent Builder Foundations</h1>
+        <h1>Foundations</h1>
         <p id="meta" class="muted">Evidence-tiered mechanisms for agent builders</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/ko/" data-site-destination="/">라이브 피드</a>
-        <a href="/ko/daily" data-site-destination="/daily">데일리 리캡</a>
-        <a href="/ko/weekly" data-site-destination="/weekly">위클리 리캡</a>
-        <a href="/ko/community" data-site-destination="/community">커뮤니티</a>
-        <a href="/storylines" data-site-destination="/storylines">스토리라인</a>
-        <a href="/ko/playbook" data-site-destination="/playbook">플레이북</a>
-        <a href="/map" data-site-destination="/map">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations" aria-current="page">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/ko/subscribe" data-site-destination="/subscribe">이메일 다이제스트</a>
+
+      <nav class="site-nav-fallback" aria-label="메뉴">
+        <div class="site-nav-main">
+          <a href="/ko/" data-site-destination="/"><span class="site-nav-text">오늘</span><span class="site-nav-desc">순위로 정렬한 에이전트 스택 변경 소식</span></a>
+          <a href="/ko/daily" data-site-destination="/daily"><span class="site-nav-text">리캡</span><span class="site-nav-desc">오늘 달라진 점</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">프로덕션 에이전트를 위한 핵심 노하우</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">모델</span><span class="site-nav-desc">모델 가격과 성능</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/ko/playbook" data-site-destination="/playbook"><span class="site-nav-text">플레이북</span><span class="site-nav-desc">바로 적용할 수 있는 엔지니어링 교훈</span></a>
+          <a href="/foundations" data-site-destination="/foundations" aria-current="page"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">오래 쓰는 개념 해설</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">스토리라인</span><span class="site-nav-desc">시간에 따라 전개되는 이야기</span></a>
+          <a href="/ko/weekly" data-site-destination="/weekly"><span class="site-nav-text">위클리 리캡</span><span class="site-nav-desc">이번 주에 놓친 소식</span></a>
+          <a href="/ko/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">이메일 다이제스트</span><span class="site-nav-desc">브리프를 이메일로 받기</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="페이지 작업">
         <a href="/api/foundations?slug=agent-memory-evaluation">JSON으로 보기</a>
@@ -334,9 +341,27 @@
 <section class="foundation-section foundation-evidence" id="evidence"><div class="foundation-rail">Evidence · 9 sources<br>newest first</div><ol class="foundation-evidence-list"><li id="ev-staleworld-2026-derivation-certificate-memory"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2611.40585" target="_blank" rel="noopener">When Nothing Announces the Change: Derivation-Certificate Memory under Silent Environment Drift</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-12-02">added Dec 2, 2026</time> · <a href="/story/41f4145198fd2b3e">in the feed</a></span><p>StaleWorld: 787 AppWorld tasks where databases and APIs change between episodes with no signal. After drift, memory-backed retrieval accuracy fell from 0.834 to 0.184, and agents with prior memory submitted stale answers on 100% of drifted answer episodes. Derivation-Certificate Memory stores read-only premise checks with each note and re-runs them at read time: loss held to 10 points, all 537 stale certificates rejected, 0 of 3,271 noise false alarms, 25.7% cheaper than memoryless re-solving.</p></li><li id="ev-memory-lineage-2026-stale-state-repair"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2611.35443" target="_blank" rel="noopener">When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-12-02">added Dec 2, 2026</time> · <a href="/story/1da85df485389820">in the feed</a></span><p>When a source fact is corrected, conclusions derived from it stay in memory and mislead later answers. In a controlled testbed, LLM-attributed material-support provenance reached 95-100% of stale conclusions while covering only about half of structural descendants; matched-random graphs with the same edge budget reached about two-thirds. On public lookup chains, post-repair accuracy landed within 0.02 of oracle path repair. Repair needs the support behind each conclusion, not the full lineage.</p></li><li id="ev-no-reset-2026-persistent-session-eval"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2611.41417" target="_blank" rel="noopener">No Reset: Evaluating and Training Persistent Agents on Task Sequences</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-12-02">added Dec 2, 2026</time> · <a href="/story/8bfaf06bd0bd34ec">in the feed</a></span><p>Sequential GAIA2 and SWE-Bench Pro: up to 40 tasks in one session with history, memory, and files carried over, tasks and graders unchanged. Opus 4.6 and GPT-5.4 stay near their independent baselines; DeepSeek v4 Pro loses 5.9pp on average. Every model changes behavior, with up to 60% fewer output tokens and less exploration, and carries unchecked assumptions forward. Sequential RL cuts the SWE-Bench Pro gap to 6.0pp versus 21.9 for single-task RL.</p></li><li id="ev-wikitrace-2026-evidence-linked-memory"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2611.14320" target="_blank" rel="noopener">Don&#x27;t Just Trust Your Memory: Evidence-Linked Memory Reduces Memory-Induced Degradation in LLM Agents</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-11-11">added Nov 11, 2026</time> · <a href="/story/6b202536a684fb26">in the feed</a></span><p>Names memory-induced degradation: an agent fails a task it solves without memory because it follows a wrong lesson or misapplies a valid one. Cause: lessons are inferred from pass/fail labels and served without their source trajectory. WikiTrace links each lesson to a success/failure summary and the raw trajectory, and the agent descends those links when a lesson is underspecified, conflicts, or came from a failed task. Outperforms prior memory methods and insights-alone on five agentic benchmarks.</p></li><li id="ev-fgse-2026-falsification-gated-memory"><span class="foundation-evidence-kind">Benchmark</span><a href="http://arxiv.org/abs/2611.14326" target="_blank" rel="noopener">When Should Agents Remember? Falsification-Gated Self-Evolution for LLM Agents</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-11-11">added Nov 11, 2026</time> · <a href="/story/99e35db5c56c4bd6">in the feed</a></span><p>Treats each candidate lesson as a hypothesis with a precondition, behavior change, expected effect, and verifier. It is applied only in temporary state and tested on target-transfer, falsification, and archived-regression probes before being committed, refined, or rejected. Reports 39.8 WebArena success and 78.8 AppWorld completion, with regression damage at 1.3% and harmful committed updates at 3.6%.</p></li><li id="ev-aml-2026-first-cycle-results"><span class="foundation-evidence-kind">Benchmark</span><a href="https://agentmemoryleaderboard.ai/leaderboard/academic/textual" target="_blank" rel="noopener">Agent Memory Leaderboard — first public results (Text Memory)</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-08-26">added Aug 26, 2026</time></span><p>First cycle: 136 registered teams, 69 memory frameworks completed evaluation across Open-Source and Commercial Products tracks. Fixed boundary: the memory system implements Add/Search, the platform runs Answer/Eval. Text Memory spans fact recall, multi-hop, temporal, governance, personalization, rule execution, safety, and privacy. Top Commercial entry MemoraX scored 58.02; MemOS 45.89 and NTES-MEMORY-SMART 44.21. Scores are not comparable across tracks. A second cycle was scheduled for September 20, 2026.</p></li><li id="ev-memtrapbench-2026-cognitive-traps"><span class="foundation-evidence-kind">Benchmark</span><a href="https://arxiv.org/abs/2608.20202" target="_blank" rel="noopener">MemTrapBench: Benchmarking Cognitive Traps in LLM Memory Use</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-08-26">added Aug 26, 2026</time></span><p>Tests reasoning fixation and belief distortion: a memory stored and retrieved correctly still reshapes the model&#x27;s reasoning on the current task and lowers performance. Across two model families and five memory frameworks, every memory strategy underperformed a no-memory baseline, the strongest still dropping more than 10%. The authors&#x27; inference-time fix, AdaptiveMem, tells the model to recognize and avoid the trap, mitigating the drop while holding or improving standard memory-benchmark scores.</p></li><li id="ev-ibm-2026-altk-evolve-memory-dosing"><span class="foundation-evidence-kind">Benchmark</span><a href="https://huggingface.co/blog/ibm-research/altk-evolve-hmm" target="_blank" rel="noopener">How Much Memory Does Your Agent Actually Need? (ALTK-Evolve)</a><span class="foundation-evidence-tier">benchmark/result-backed</span><span class="foundation-evidence-meta"><time datetime="2026-08-26">added Aug 26, 2026</time></span><p>IBM Research extracts behavioral guidelines from an agent&#x27;s own successful and failed trajectories and reinjects them at inference, measured on AppWorld (585 tasks, 9 apps) across eight models. Task Goal Completion gains vary by model: gpt-oss-120b +16.1pp from a curated subset at +5% tokens; DeepSeek-V3.2 +9.5pp (+16.1pp Scenario Goal Completion) from the full set; Claude Opus 4.6 +4.1pp; GLM-5 0.0pp, already saturated. Research blog post from the method&#x27;s authors.</p></li><li id="ev-agent-memory-evaluation-editorial-synthesis"><span class="foundation-evidence-kind">Editorial</span>LLM Digest synthesis<span class="foundation-evidence-tier">editorial inference</span><span class="foundation-evidence-meta"><time datetime="2026-08-26">added Aug 26, 2026</time></span><p>Three independently run 2026 evaluations, none citing the others, attack the same assumption from different angles: the best system on a standardized leaderboard scores under 60/100; correctly retrieved memory can make a model worse than no memory; and one mechanism&#x27;s gain swings from 16 points to zero by model. The shared conclusion — measure memory&#x27;s effect per model and task, never assume it — is LLM Digest&#x27;s synthesis.</p></li></ol></section></div>
     </section>
 
-    <footer>
-      AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다. ·
-      <a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a>
+    <footer class="site-footer">
+      <p>에이전트 스택에서 바뀐 것: 모델, 가격, 브레이킹 릴리스.</p>
+      <nav aria-label="사이트 링크">
+        <ul>
+          <li><a href="/ko/">오늘</a></li>
+          <li><a href="/ko/daily">데일리 리캡</a></li>
+          <li><a href="/ko/weekly">위클리 리캡</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/ko/playbook">플레이북</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">모델</a></li>
+          <li><a href="/storylines">스토리라인</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/ko/community">커뮤니티</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">업데이트</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a></li>
+          <li><a href="/ko/#homeProblemsHead">무엇을 해결하고 있나요?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -389,7 +414,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

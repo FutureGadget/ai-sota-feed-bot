@@ -34,11 +34,11 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/ui-text-ko.js?v=ac55003a08"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/ui-text-ko.js?v=b3bffcfb55"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -118,7 +118,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -391,28 +390,36 @@
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/ko/" aria-label="LLM Digest 홈"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="사이트 섹션">
+          <a href="/ko/" data-site-bar-destination="/"><span class="site-bar-nav-label">오늘</span></a>
+          <a href="/ko/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">리캡</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">모델</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/ko/subscribe" aria-label="이메일 구독 신청" data-subscribe-channel="email" data-subscribe-placement="header">구독하기</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Editor&#x27;s Desk 열기">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">메뉴</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>AI Storyline</h1>
         <p id="meta" class="muted">14 items · 6 sources · 9 days</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/ko/" data-site-destination="/">라이브 피드</a>
-        <a href="/ko/daily" data-site-destination="/daily">데일리 리캡</a>
-        <a href="/ko/weekly" data-site-destination="/weekly">위클리 리캡</a>
-        <a href="/ko/community" data-site-destination="/community">커뮤니티</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">스토리라인</a>
-        <a href="/ko/playbook" data-site-destination="/playbook">플레이북</a>
-        <a href="/map" data-site-destination="/map">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/ko/subscribe" data-site-destination="/subscribe">이메일 다이제스트</a>
+
+      <nav class="site-nav-fallback" aria-label="메뉴">
+        <div class="site-nav-main">
+          <a href="/ko/" data-site-destination="/"><span class="site-nav-text">오늘</span><span class="site-nav-desc">순위로 정렬한 에이전트 스택 변경 소식</span></a>
+          <a href="/ko/daily" data-site-destination="/daily"><span class="site-nav-text">리캡</span><span class="site-nav-desc">오늘 달라진 점</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">프로덕션 에이전트를 위한 핵심 노하우</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">모델</span><span class="site-nav-desc">모델 가격과 성능</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/ko/playbook" data-site-destination="/playbook"><span class="site-nav-text">플레이북</span><span class="site-nav-desc">바로 적용할 수 있는 엔지니어링 교훈</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">오래 쓰는 개념 해설</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">스토리라인</span><span class="site-nav-desc">시간에 따라 전개되는 이야기</span></a>
+          <a href="/ko/weekly" data-site-destination="/weekly"><span class="site-nav-text">위클리 리캡</span><span class="site-nav-desc">이번 주에 놓친 소식</span></a>
+          <a href="/ko/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">이메일 다이제스트</span><span class="site-nav-desc">브리프를 이메일로 받기</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="페이지 작업">
         <a href="/api/storylines?slug=knowledge-context">JSON으로 보기</a>
@@ -425,15 +432,33 @@
     </header>
 
     <section id="recap">
-      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Knowledge Context</h2></div><button id="followBtn" type="button" class="primary" data-slug="knowledge-context" data-last-updated="2026-11-16T17:50:53+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on your Live feed.</p><div class="sl-follow-email" data-follow-email="knowledge-context" hidden></div></div>
+      <div class="sl-hero"><div class="sl-hero-copy"><p class="sl-hero-kicker">Operational story trace</p><h2 class="recap-title">Knowledge Context</h2></div><button id="followBtn" type="button" class="primary" data-slug="knowledge-context" data-last-updated="2026-11-16T17:50:53+00:00" aria-pressed="false" aria-describedby="followHint">+ Follow this story</button><p id="followHint" class="sl-follow-hint" aria-live="polite">Follow in this browser to see new updates on the Today page.</p><div class="sl-follow-email" data-follow-email="knowledge-context" hidden></div></div>
       <!-- range is included in the custom hero -->
 
       <section class="sl-command"><div class="sl-delta-grid"><section class="sl-latest" aria-labelledby="latestChangeLabel"><div class="sl-latest-head"><span class="sl-latest-dot"></span><p id="latestChangeLabel" class="sl-watch-label">Latest change</p></div><p>Jetriever(11월 16일)는 저장된 에이전트 메모리를 임베딩 유사도가 아니라, 현재 질문에 대해 모델이 매긴 유용성 점수로 순위를 매긴다.</p></section><aside class="sl-builder-take"><p class="sl-builder-label">Builder action</p><p>유용한 메모리가 쿼리와 닮지 않았거나 사실이 시간에 따라 바뀐 eval 케이스를 추가하고, 새 메모리 설계를 도입하기 전에 유사도 기반 리트리버만으로는 이를 놓치는지 확인해야 한다.</p></aside></div></section><details class="sl-background"><summary><span class="sl-background-label">Earlier context</span><span class="sl-background-title">The story so far</span></summary><div class="sl-background-body"><p>단일 사건이 아니라 에이전트 메모리와 컨텍스트를 다룬 주로 arXiv 연구들의 느슨한 묶음이다. 10월 말 이후 그래프 및 전이 인식 메모리를 제안하는 논문이 나왔고, InfoQ와 arXiv 논문은 컨텍스트를 인프라로 설계해야 한다고 주장했다.</p></div></details><div class="sl-tabs" role="tablist" aria-label="Storyline views"><button id="arcTab" class="sl-tab is-active" type="button" role="tab" aria-controls="arcView" aria-selected="true" data-view="arc">Evidence trace</button><button id="timelineTab" class="sl-tab" type="button" role="tab" aria-controls="timelineView" aria-selected="false" data-view="timeline">Source timeline</button><span class="sl-tab-note">editor-curated · source-linked</span></div><div id="arcView" role="tabpanel" aria-labelledby="arcTab" data-sl-view="arc"><p class="sl-rail-label">Arc</p><div class="sl-rail"><span class="sl-rail-seg tone-launch-bg"></span><span class="sl-rail-seg tone-rising-bg"></span><span class="sl-rail-seg tone-neutral-bg"></span><span class="sl-rail-seg tone-now-bg"></span></div><div class="sl-rail-ends"><span>Oct 29</span><span>Nov 16 · now</span></div><div class="sl-spine"><details class="sl-beat tone-launch"><summary><span class="sl-node"></span><div class="sl-kicker">구조화된 메모리 · Oct 29 – Nov 7</div><div class="sl-beat-title">정체성과 변경 이력을 보존하는 그래프 및 시간 인식 메모리</div><div class="sl-show">3 sources · <span class="sl-show-link">show sources <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/e519641640234319" data-track="storyline-link">FIRME: Registry-Anchored Memory Graphs for Evolving, Heterogeneous Investor Knowledge</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Oct 29</span></div><p class="art-summary">소스 간 엔티티 정체성과 출처(provenance)를 유지하는, 레지스트리 기반 그래프 메모리.</p></article><article class="sl-card"><h3><a href="/story/d4ec23da5e445584" data-track="storyline-link">ArcRAG: Agentic Compositional Retrieval over Knowledge Graphs</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Nov 4</span></div><p class="art-summary">특정 구축 파이프라인에 묶이지 않은 지식 그래프에서 수행하는 에이전트 기반의 조합형 검색.</p></article><article class="sl-card"><h3><a href="/story/6c6377dea1cd8cea" data-track="storyline-link">TransMem: Transition-Aware Retrieval for Evolving Personal Memory</a></h3><div class="art-meta"><span class="badge">arxiv_llm_reliability</span><span class="badge">Nov 7</span></div><p class="art-summary">대화가 이어지면서 달라지는 사용자의 선호와 목표를 반영하는 검색.</p></article></div></details><details class="sl-beat tone-rising"><summary><span class="sl-node"></span><div class="sl-kicker">인프라로서의 컨텍스트 · Oct 30 – Nov 5</div><div class="sl-beat-title">컨텍스트, 메모리, 지식을 설계 대상 계층으로 규정</div><div class="sl-show">3 sources · <span class="sl-show-link">show sources <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/ce941c554e9fce8e" data-track="storyline-link">Context as Infrastructure: Knowledge Compilation for Retrieval in Agentic Systems with Harnesses</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Oct 30</span></div><p class="art-summary">에이전트 검색 하네스는 대체로 정확도 문제만 해결하며, 과제를 컨텍스트용 지식 컴파일로 옮겨 놓는다고 주장한다.</p></article><article class="sl-card"><h3><a href="/story/744a7a52285cfa40" data-track="storyline-link">Article: Systemic Approach to Memory, Knowledge, and Context in Agentic AI Architectures</a></h3><div class="art-meta"><span class="badge">infoq_ai_ml</span><span class="badge">Nov 2</span></div><p class="art-summary">컨텍스트 엔진 뒤에서 컨텍스트, 메모리, 지식을 분리하는 아키텍처를 다룬 실무자 글.</p></article><article class="sl-card"><h3><a href="/story/464b347f5551c3b2" data-track="storyline-link">Show HN: Thinker – Trim context and cache knowledge to extend agent usage limits</a></h3><div class="art-meta"><span class="badge">hackernews_ai</span><span class="badge">Nov 5</span></div><p class="art-summary">컨텍스트를 줄이고 지식을 캐싱해 코딩 에이전트의 사용량 한도를 늘려 주는 개발자 도구.</p></article></div></details><details class="sl-beat tone-neutral"><summary><span class="sl-node"></span><div class="sl-kicker">신뢰성 · Oct 30 – Nov 13</div><div class="sl-beat-title">모델이 검색된 지식을 실제로 추론에 활용하는지 검증하는 평가</div><div class="sl-show">4 sources · <span class="sl-show-link">show sources <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/1d7852cb09b3031f" data-track="storyline-link">ImplicitHop: Evaluating knowledge integration across context and memory</a></h3><div class="art-meta"><span class="badge">arxiv_cs_ai</span><span class="badge">Oct 30</span></div><p class="art-summary">컨텍스트와 메모리 전반에서 새로운 사실을 통합하는 능력을 측정하는 벤치마크.</p></article><article class="sl-card"><h3><a href="/story/63ff637171c98d2c" data-track="storyline-link">Reasoning over Non-Parametric Memory in Multilingual LLMs: A Cognitive-Based Analysis of Relational Knowledge</a></h3><div class="art-meta"><span class="badge">arxiv_llm_reliability</span><span class="badge">Nov 4</span></div><p class="art-summary">다국어 모델이 컨텍스트 내 관계를 바탕으로 추론하는지, 아니면 암기한 관계에 의존하는지 검증한다.</p></article><article class="sl-card"><h3><a href="/story/590316d609c0ce23" data-track="storyline-link">Knowledge After Collapse: Context and Wording Shape Factual Accessibility in Language Models</a></h3><div class="art-meta"><span class="badge">arxiv_llm_reliability</span><span class="badge">Nov 13</span></div><p class="art-summary">잘못된 정정이 있은 뒤 모델이 사실을 되찾는지는 대화 컨텍스트와 표현에 따라 달라짐을 보여 준다.</p></article><article class="sl-card"><h3><a href="/story/a34f1fafb710e628" data-track="storyline-link">On Private Knowledge Retrieval and Private Inference for secure multi-agent systems</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Nov 10</span></div><p class="art-summary">보안 관점을 더한다: 멀티 에이전트 시스템을 위한 비공개 지식 검색과 추론.</p></article></div></details><details class="sl-beat tone-now"><summary><span class="sl-node"></span><div class="sl-kicker">현재 · Oct 29 – Nov 16</div><div class="sl-beat-title">검색 방식이 유사도에서 유용성 중심으로 이동</div><div class="sl-show">4 sources · <span class="sl-show-link">show sources <span class="ico ico-chevron-down" aria-hidden="true"></span></span></div></summary><div class="sl-cards"><article class="sl-card"><h3><a href="/story/29a5435531059481" data-track="storyline-link">Retrieval as Traversal: Value-Indexed Memory for Stateful Long-Context Agents</a></h3><div class="art-meta"><span class="badge">arxiv_cs_ai</span><span class="badge">Oct 29</span></div><p class="art-summary">매 패스마다 다시 검색하는 대신, 값으로 인덱싱된 메모리를 순회하는 방식으로 검색을 재정의한다.</p></article><article class="sl-card"><h3><a href="/story/35220abd16206ae7" data-track="storyline-link">DAMI: Dual-Axis Memory Initialization for Enhanced Long-Context Retrieval in Gated Linear Attention</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Oct 30</span></div><p class="art-summary">모델 차원의 접근: 게이티드 선형 어텐션에서 긴 컨텍스트 회상을 개선하는 초기화 기법.</p></article><article class="sl-card"><h3><a href="/story/0f8439521ab02185" data-track="storyline-link">From Lookups to Lessons: Turning Retrieved Knowledge into Parametric Memory</a></h3><div class="art-meta"><span class="badge">arxiv_llm_reliability</span><span class="badge">Oct 30</span></div><p class="art-summary">이전에 검색한 지식을 파라미터로 증류해 RAG의 저장 및 추론 비용을 줄인다.</p></article><article class="sl-card"><h3><a href="/story/b5bf234c229cd676" data-track="storyline-link">Jetriever: Shifting Agent Memory Retrieval from Similarity to Utility</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Nov 16</span></div><p class="art-summary">최신: 유사도 검색 대신 전체 메모리 풀에 대한 유용성 점수 산정을 사용한다.</p></article></div></details></div></div><div id="timelineView" role="tabpanel" aria-labelledby="timelineTab" data-sl-view="timeline" hidden><section class="cat"><h2><span class="count">Day 1</span> Thursday, Oct 29, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/e519641640234319" data-track="storyline-link">FIRME: Registry-Anchored Memory Graphs for Evolving, Heterogeneous Investor Knowledge</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Oct 29</span></div><p class="art-summary">소스 간 엔티티 정체성과 출처(provenance)를 유지하는, 레지스트리 기반 그래프 메모리.</p></article><article class="sl-card"><h3><a href="/story/29a5435531059481" data-track="storyline-link">Retrieval as Traversal: Value-Indexed Memory for Stateful Long-Context Agents</a></h3><div class="art-meta"><span class="badge">arxiv_cs_ai</span><span class="badge">Oct 29</span></div><p class="art-summary">매 패스마다 다시 검색하는 대신, 값으로 인덱싱된 메모리를 순회하는 방식으로 검색을 재정의한다.</p></article></div></section><section class="cat"><h2><span class="count">Day 2</span> Friday, Oct 30, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/1d7852cb09b3031f" data-track="storyline-link">ImplicitHop: Evaluating knowledge integration across context and memory</a></h3><div class="art-meta"><span class="badge">arxiv_cs_ai</span><span class="badge">Oct 30</span></div><p class="art-summary">컨텍스트와 메모리 전반에서 새로운 사실을 통합하는 능력을 측정하는 벤치마크.</p></article><article class="sl-card"><h3><a href="/story/ce941c554e9fce8e" data-track="storyline-link">Context as Infrastructure: Knowledge Compilation for Retrieval in Agentic Systems with Harnesses</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Oct 30</span></div><p class="art-summary">에이전트 검색 하네스는 대체로 정확도 문제만 해결하며, 과제를 컨텍스트용 지식 컴파일로 옮겨 놓는다고 주장한다.</p></article><article class="sl-card"><h3><a href="/story/35220abd16206ae7" data-track="storyline-link">DAMI: Dual-Axis Memory Initialization for Enhanced Long-Context Retrieval in Gated Linear Attention</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Oct 30</span></div><p class="art-summary">모델 차원의 접근: 게이티드 선형 어텐션에서 긴 컨텍스트 회상을 개선하는 초기화 기법.</p></article><article class="sl-card"><h3><a href="/story/0f8439521ab02185" data-track="storyline-link">From Lookups to Lessons: Turning Retrieved Knowledge into Parametric Memory</a></h3><div class="art-meta"><span class="badge">arxiv_llm_reliability</span><span class="badge">Oct 30</span></div><p class="art-summary">이전에 검색한 지식을 파라미터로 증류해 RAG의 저장 및 추론 비용을 줄인다.</p></article></div></section><section class="cat"><h2><span class="count">Day 3</span> Monday, Nov 2, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/744a7a52285cfa40" data-track="storyline-link">Article: Systemic Approach to Memory, Knowledge, and Context in Agentic AI Architectures</a></h3><div class="art-meta"><span class="badge">infoq_ai_ml</span><span class="badge">Nov 2</span></div><p class="art-summary">컨텍스트 엔진 뒤에서 컨텍스트, 메모리, 지식을 분리하는 아키텍처를 다룬 실무자 글.</p></article></div></section><section class="cat"><h2><span class="count">Day 4</span> Wednesday, Nov 4, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/d4ec23da5e445584" data-track="storyline-link">ArcRAG: Agentic Compositional Retrieval over Knowledge Graphs</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Nov 4</span></div><p class="art-summary">특정 구축 파이프라인에 묶이지 않은 지식 그래프에서 수행하는 에이전트 기반의 조합형 검색.</p></article><article class="sl-card"><h3><a href="/story/63ff637171c98d2c" data-track="storyline-link">Reasoning over Non-Parametric Memory in Multilingual LLMs: A Cognitive-Based Analysis of Relational Knowledge</a></h3><div class="art-meta"><span class="badge">arxiv_llm_reliability</span><span class="badge">Nov 4</span></div><p class="art-summary">다국어 모델이 컨텍스트 내 관계를 바탕으로 추론하는지, 아니면 암기한 관계에 의존하는지 검증한다.</p></article></div></section><section class="cat"><h2><span class="count">Day 5</span> Thursday, Nov 5, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/464b347f5551c3b2" data-track="storyline-link">Show HN: Thinker – Trim context and cache knowledge to extend agent usage limits</a></h3><div class="art-meta"><span class="badge">hackernews_ai</span><span class="badge">Nov 5</span></div><p class="art-summary">컨텍스트를 줄이고 지식을 캐싱해 코딩 에이전트의 사용량 한도를 늘려 주는 개발자 도구.</p></article></div></section><section class="cat"><h2><span class="count">Day 6</span> Saturday, Nov 7, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/6c6377dea1cd8cea" data-track="storyline-link">TransMem: Transition-Aware Retrieval for Evolving Personal Memory</a></h3><div class="art-meta"><span class="badge">arxiv_llm_reliability</span><span class="badge">Nov 7</span></div><p class="art-summary">대화가 이어지면서 달라지는 사용자의 선호와 목표를 반영하는 검색.</p></article></div></section><section class="cat"><h2><span class="count">Day 7</span> Tuesday, Nov 10, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/a34f1fafb710e628" data-track="storyline-link">On Private Knowledge Retrieval and Private Inference for secure multi-agent systems</a></h3><div class="art-meta"><span class="badge">arxiv_agent_systems_research</span><span class="badge">Nov 10</span></div><p class="art-summary">보안 관점을 더한다: 멀티 에이전트 시스템을 위한 비공개 지식 검색과 추론.</p></article></div></section><section class="cat"><h2><span class="count">Day 8</span> Friday, Nov 13, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/590316d609c0ce23" data-track="storyline-link">Knowledge After Collapse: Context and Wording Shape Factual Accessibility in Language Models</a></h3><div class="art-meta"><span class="badge">arxiv_llm_reliability</span><span class="badge">Nov 13</span></div><p class="art-summary">잘못된 정정이 있은 뒤 모델이 사실을 되찾는지는 대화 컨텍스트와 표현에 따라 달라짐을 보여 준다.</p></article></div></section><section class="cat"><h2><span class="count">Day 9</span> Monday, Nov 16, 2026</h2><div class="articles"><article class="sl-card"><h3><a href="/story/b5bf234c229cd676" data-track="storyline-link">Jetriever: Shifting Agent Memory Retrieval from Similarity to Utility</a></h3><div class="art-meta"><span class="badge">arxiv_cs_cl</span><span class="badge">Nov 16</span></div><p class="art-summary">최신: 유사도 검색 대신 전체 메모리 풀에 대한 유용성 점수 산정을 사용한다.</p></article></div></section></div><div class="sl-watch"><p class="sl-watch-label">What to watch — open questions</p><ul><li>Jetriever 같은 유용성 순위 기반 검색이 비슷한 비용에서 공개 에이전트 메모리 벤치마크의 임베딩 검색을 앞설까?</li><li>에이전트 프레임워크나 벡터 스토어 중 그래프 또는 전이 인식 메모리를 기본 기능으로 내놓는 곳이 나올까?</li><li>지식 통합 평가(ImplicitHop, KAD)가 표준 RAG 회귀 테스트로 채택될까?</li><li>검색된 지식을 가중치로 증류하면 실제 프로덕션 사례에서 RAG 서빙 비용이 줄어드는지 보고될까?</li></ul></div><details class="sl-agents"><summary class="sl-watch-label">How this thread was built</summary><div class="sl-agent-row"><span><b class="a-editor">editor</b> wrote the arc · 4 beats</span></div></details><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>Catch the next turn in the daily brief.</strong><br><span class="muted">The daily brief and weekly recap flag threads that moved, including this one.</span></p><a href="/ko/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="storyline_end" data-subscribe-inline>Get the email digest →</a></aside><p class="sl-note">Storylines are threaded mechanically from the feed: stories that share a distinctive anchor across multiple days and sources. Each item links to its original source. The evidence trace, current state, and open questions are written by the editor routine and refreshed whenever a new beat lands.</p>
     </section>
 
-    <footer>
-      AI SOTA 피드로 만들었습니다. 모든 항목은 원문으로 연결됩니다. ·
-      <a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a>
+    <footer class="site-footer">
+      <p>에이전트 스택에서 바뀐 것: 모델, 가격, 브레이킹 릴리스.</p>
+      <nav aria-label="사이트 링크">
+        <ul>
+          <li><a href="/ko/">오늘</a></li>
+          <li><a href="/ko/daily">데일리 리캡</a></li>
+          <li><a href="/ko/weekly">위클리 리캡</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/ko/playbook">플레이북</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">모델</a></li>
+          <li><a href="/storylines">스토리라인</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/ko/community">커뮤니티</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">업데이트</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/ko/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">이메일 다이제스트</a></li>
+          <li><a href="/ko/#homeProblemsHead">무엇을 해결하고 있나요?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -497,8 +522,8 @@
         btn.textContent = on ? '\u2713 Following' : '+ Follow this story';
         var hint = document.getElementById('followHint');
         if (hint) hint.textContent = on
-          ? 'Following in this browser. New updates will appear on your Live feed.'
-          : 'Follow in this browser to see new updates on your Live feed.';
+          ? 'Following in this browser. New updates will appear on the Today page.'
+          : 'Follow in this browser to see new updates on the Today page.';
       }
       paint();
       btn.addEventListener('click', function () {
@@ -535,7 +560,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,
