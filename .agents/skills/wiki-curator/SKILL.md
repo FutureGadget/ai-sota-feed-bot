@@ -24,8 +24,8 @@ specifics over generalities.
 ## Files
 
 - **Topic pages** `data/wiki/{obstacles,solutions}/<slug>.md` — the short
-  overview (TL;DR, State of the art, Trade-offs, Why it matters) plus the
-  topic's `themes:`. Word-capped.
+  overview (TL;DR, State of the art, Trade-offs, Why it matters), the optional
+  guide (`## What to do`) and the topic's `themes:`. Word-capped.
 - **Entries** `data/wiki/entries/<slug>/<YYYY-MM-DD>-<name>.md` — one dated,
   source-backed development per file, filed under one theme.
 - **Generated, never hand-edit:** `data/wiki/index.json` and
@@ -42,7 +42,8 @@ python .agents/skills/wiki-curator/scripts/build_wiki_input.py
 #   --slug S             add a `focus` dossier: topic S's themes, entries, and every source it cites
 ```
 Writes `data/wiki/input/latest.json`: recent stories, plus every topic with
-its themes and entry counts. `stories[]` holds one row per story with `areas`,
+its themes, entry counts, `has_guide`, and `techniques`, the topic's published
+Playbook cards with the `link` a guide cites. `stories[]` holds one row per story with `areas`,
 the problem areas its text matches. Stories already filed are not in the
 bundle.
 
@@ -95,14 +96,48 @@ For each genuinely new development:
    theme's `summary`) so it still reads as one synthesis within 350 words —
    replace or compress older sentences; never append a running list. Bump the
    page's `updated`. Most entries do not need an overview change.
-5. Declare new obstacle↔solution edges from the obstacle's `solutions:`.
+5. If the topic has a guide (`has_guide`) and the entry changes one of its
+   steps (a better number, a new risk, a changed price, a step that no longer
+   holds or no longer comes in that order), update that step in the same run
+   and cite the new entry. Bump the page's `updated`.
+6. Declare new obstacle↔solution edges from the obstacle's `solutions:`.
 
 Never invent sources: every sid must exist in `data/stories/index.json`, every
 `related_storylines` slug in the storylines index.
 
-### 3. Lint (every run, whole graph)
+### 3. Write or refresh one guide
+Write or refresh at most one guide per run, after ingest. Pick the first that
+applies:
+
+1. a guide that `build_wiki.py --check` rejects;
+2. a guide that contradicts its topic's newest entries, State of the art or
+   `techniques`;
+3. a topic with `has_guide: false` and at least 10 entries and 3 `techniques`,
+   the one with the most `techniques` first.
+
+Skip this step when none applies. To write the guide:
+
+- Set `question:` to the problem as a builder would type it into a search box.
+- Write `## What to do` after the TL;DR in the format of
+  `config/wiki_schema.md`, about 500 words.
+- Make step 1 the measurement that shows which later step pays. Order the rest
+  by saving or gain, safest first. Put the step that can lower quality last.
+- In **Do:**, name the setting, field, threshold or order of operations, and how
+  to check that it worked.
+- In **Saves:**, state the measured result, who measured it, and on what.
+- In **Risk:**, state what gets worse and when to skip the step.
+- Link every number, in its own sentence, to the entry, card or page that states
+  it. Open the source of each number with WebFetch first. Leave the number out
+  when the source does not state it.
+- State a price as a multiple of another price, or with the date you read it.
+- Link at least three steps to one of the topic's `techniques`.
+- Rewrite any State of the art sentence that gives another order or number.
+
+### 4. Lint (every run, whole graph)
 - **Overview drift** — a topic's State of the art no longer reflects its newest
   entries: rewrite it.
+- **Guide drift** — a guide step cites a removed entry or card, or disagrees
+  with a newer entry: fix the step.
 - **Theme health** — a theme over ~15 entries, or two themes that overlap: split
   or merge (edit `themes:` and the affected entries' `theme:`).
 - **Misfiled entries** — an entry that belongs under another topic: move the
@@ -114,13 +149,13 @@ Never invent sources: every sid must exist in `data/stories/index.json`, every
 `build_wiki.py --check` catches the mechanical problems (caps, unknown themes,
 unresolved sids, dangling edges); the judgment calls are yours.
 
-### 4. Log
+### 5. Log
 Append one line to `data/wiki/log.md`, at most 60 words:
 ```text
-YYYY-MM-DD  ingest+lint  <slugs touched>  — <N> entries filed (<entry titles, shortened>); overview rewrites: <slugs or none>; lint: <fixes or clean>.
+YYYY-MM-DD  ingest+lint  <slugs touched>  — <N> entries filed (<entry titles, shortened>); overview rewrites: <slugs or none>; guide: <slug or none>; lint: <fixes or clean>.
 ```
 
-### 5. Compile + validate
+### 6. Compile + validate
 ```bash
 python pipeline/build_wiki.py --check            # or --check --slug <slug> while editing one topic
 python pipeline/build_wiki.py                    # writes data/wiki/index.json + index.md
@@ -128,7 +163,7 @@ python pipeline/build_wiki.py                    # writes data/wiki/index.json +
 Exits non-zero with `WIKI_BUILD_FAIL …` listing every problem. Fix them all and
 re-run until it prints `WIKI_BUILD_OK`.
 
-### 6. Render + publish
+### 7. Render + publish
 ```bash
 python pipeline/render_static_pages.py   # regenerates web/map.html + the topic pages of every language
 git add data/wiki/ web/map.html web/topic/ web/ko/topic/ web/ru/topic/ web/zh-tw/topic/
@@ -150,6 +185,7 @@ own page and `entries/<slug>/` directory, validating with
 ## Where it shows up
 - `/map`: every topic by problem area with a cross-wiki "Recently filed" list.
 - `/story/<sid>`: links back to each topic whose entries cite the story.
-- `/topic/<slug>`: TL;DR, Playbook techniques, Foundations concepts, Latest updates, overview, then entries grouped by
-  theme (newest first, older ones collapsed), each linking to its sources.
+- `/topic/<slug>`: the guide (the TL;DR when there is none), Playbook techniques
+  (the cards the guide cites first), findings (the newest five by title, all
+  entries by theme folded), Foundations concepts, then the overview.
 - API: `/api/topics`, `/api/topics?slug=<slug>`.

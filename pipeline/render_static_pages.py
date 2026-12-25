@@ -1629,6 +1629,16 @@ def render_page(
         if recap_range
         else "<!-- range is included in the custom hero -->"
     )
+    # A page with no ``h1`` carries its own in ``title_html``.
+    page_heading = (
+        f"""
+      <div class="site-page-heading">
+        <h1>{h1}</h1>
+        <p id="meta" class="muted">{escape(meta_line)}</p>
+      </div>"""
+        if h1
+        else ""
+    )
     page = f"""<!doctype html>
 <html lang="{escape(lang)}">
 <head>
@@ -1637,11 +1647,7 @@ def render_page(
 <body>
   <main>
     <header class="site-chrome" data-site-section="{escape(section)}">
-      {chrome["bar"]}
-      <div class="site-page-heading">
-        <h1>{h1}</h1>
-        <p id="meta" class="muted">{escape(meta_line)}</p>
-      </div>
+      {chrome["bar"]}{page_heading}
       {chrome["nav"]}
       {chrome["actions_open"]}{json_link}{share_btn}{language_actions}
         {chrome["theme"]}
@@ -4057,7 +4063,7 @@ WIKI_PAGE_CSS = """\
       color:var(--accent); padding:.3rem 0; }
     .topic-evidence details[open] > summary { margin-bottom:.7rem; }
 
-    /* Latest updates (topic) + Recently filed (map): a dated ledger. */
+    /* Findings (topic) + Recently filed (map): a dated ledger. */
     .wiki-latest { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.5rem; }
     .wiki-latest li { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:.8rem;
       font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
@@ -4068,8 +4074,18 @@ WIKI_PAGE_CSS = """\
     .wiki-latest .latest-topic { display:block; font-family:var(--font-mono);
       font-size: .8125rem; letter-spacing: 0; text-transform: none; color:var(--warm); margin:0 0 .1rem; }
 
-    /* Developments: entries grouped by theme. */
-    .topic-developments { margin:2.6rem 0 0; scroll-margin-top:5rem; }
+    /* The guide: numbered steps, each with Do / Saves / Risk. */
+    .topic-guide { margin:.4rem 0 0; max-width:46rem; scroll-margin-top:5rem; }
+    .guide-step { padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .guide-step h3 { margin:0 0 .5rem; font-size:1.2rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .guide-n { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.3rem; }
+    .guide-body p, .guide-body ul { margin:0 0 .65rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .guide-body ul { padding-left:1.2rem; }
+    .guide-body > :last-child { margin-bottom:0; }
+
+    /* Findings: the newest by title, then every entry grouped by theme. */
+    .topic-findings { margin:2.6rem 0 0; }
+    .topic-developments { scroll-margin-top:5rem; }
     .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
       font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
     .topic-dev-title span { font-family:var(--font-mono); font-size:.8125rem;
@@ -4257,11 +4273,10 @@ def wiki_topic_hero(node: dict) -> str:
         bits.append(f"updated {escape(updated)}")
     readout = '<span class="sep">·</span>'.join(bits)
     title = squeeze(node.get("title")) or node.get("slug", "")
-    kicker = "Agent engineering · know-how"
     return (
         '<section class="wiki-hero">'
-        f'<p class="wiki-kicker">{escape(kicker)}</p>'
-        f'<h2 class="wiki-headline">{escape(title)}</h2>'
+        '<p class="wiki-kicker"><a href="/map">Agent Know-How</a></p>'
+        f'<h1 class="wiki-headline">{escape(title)}</h1>'
         f'<p class="wiki-readout">{readout}</p>'
         "</section>"
     )
@@ -4271,13 +4286,13 @@ def wiki_topic_hero(node: dict) -> str:
 WIKI_THEME_VISIBLE = 3
 # Playbook techniques a topic page shows before the rest collapse.
 TOPIC_TECHNIQUES_VISIBLE = 3
-# Entries in a topic page's "Latest updates" list.
+# Entries a topic page lists by title before the folded rest.
 WIKI_LATEST_ON_TOPIC = 5
 # Entries in /map's cross-wiki "Recently filed" list.
 WIKI_LATEST_ON_MAP = 10
 
 # Opens the collapsed theme group that holds a #entry anchor, so links from
-# "Latest updates" (and shared deep links) land on a visible entry.
+# "Findings" (and shared deep links) land on a visible entry.
 WIKI_ENTRY_ANCHOR_JS = """<script>
 (function () {
   function reveal() {
@@ -4326,6 +4341,21 @@ def wiki_entry_html(entry: dict, nodes: dict) -> str:
         + (f'<ul class="entry-sources">{src_items}</ul>' if src_items else "")
         + also_html
         + "</article>"
+    )
+
+
+def topic_guide_html(node: dict) -> str:
+    """The ordered plan of a topic page (``## What to do`` in its source)."""
+    steps = []
+    for step in node["guide"]["steps"]:
+        number = f'<span class="guide-n">{step["n"]}</span> ' if step.get("n") else ""
+        steps.append(
+            f'<section class="guide-step"><h3>{number}{escape(squeeze(step["title"]))}</h3>'
+            f'<div class="guide-body">{step["html"]}</div></section>'
+        )
+    return (
+        f'<section class="topic-guide" id="what-to-do"{lang_attr(node["guide"].get("lang"))}>'
+        f'<h2 class="topic-dev-title">{escape(squeeze(node.get("question")))}</h2>' + "".join(steps) + "</section>"
     )
 
 
@@ -4402,12 +4432,15 @@ def wiki_latest_list(rows: list[dict], *, with_topic: bool) -> str:
 
 
 def render_topic_body(node: dict, nodes: dict, links: topic_links.TopicLinks = topic_links.TopicLinks()) -> str:
-    """Body for a single /topic/<slug> node: TL;DR lead, the Playbook techniques
-    for it, graph cross-links and Foundations concepts, latest updates, the bounded overview (left-rail dossier), developments
-    grouped by theme, and a collapsed source ledger."""
+    """Body for a single /topic/<slug> node: the guide (or, without one, the
+    TL;DR), the Playbook techniques, the findings, graph cross-links and
+    Foundations concepts, the bounded overview, and a collapsed source ledger."""
     parts: list[str] = []
+    guide = node.get("guide") or {}
+    if guide:
+        parts.append(topic_guide_html(node))
 
-    # Pull the TL;DR out as the lead; the rest become dossier sections.
+    # Without a guide the TL;DR is the lead; the rest become dossier sections.
     sections = node.get("sections") or []
     lead_html = ""
     body_sections = []
@@ -4416,8 +4449,11 @@ def render_topic_body(node: dict, nodes: dict, links: topic_links.TopicLinks = t
         html = sec.get("html") or ""
         if not html:
             continue
-        if not lead_html and heading.lower().rstrip(":").replace(";", "").startswith("tl"):
+        is_summary = not lead_html and heading.lower().rstrip(":").replace(";", "").startswith("tl")
+        if is_summary and not guide:
             lead_html = html
+        elif is_summary:
+            body_sections.append(("The problem", html))
         else:
             body_sections.append((heading, html))
     if lead_html:
@@ -4425,7 +4461,61 @@ def render_topic_body(node: dict, nodes: dict, links: topic_links.TopicLinks = t
 
     techniques = links.techniques.get(str(node.get("slug")), [])
     if techniques:
+        # The cards the guide cites come first, in the order of its steps.
+        cited = guide.get("cards") or []
+        techniques = sorted(techniques, key=lambda t: cited.index(t.id) if t.id in cited else len(cited))
         parts.append(topic_techniques_html(techniques))
+
+    entries = [e for e in (node.get("entries") or []) if e.get("id")]
+    themes = [t for t in (node.get("themes") or []) if t.get("key")]
+
+    # Findings: the newest entries by title, then every entry by theme, folded.
+    if entries:
+        known = {t["key"] for t in themes}
+        groups = [(t, [e for e in entries if e.get("theme") == t["key"]]) for t in themes]
+        stray = [e for e in entries if e.get("theme") not in known]
+        if stray:
+            groups.append(({"key": "other", "title": "Other developments", "summary": ""}, stray))
+        groups = [(t, es) for t, es in groups if es]
+        nav = "".join(
+            f'<li><a href="#theme-{escape(t["key"])}">{escape(squeeze(t.get("title")) or t["key"])}'
+            f'<span class="count">{len(es)}</span></a></li>'
+            for t, es in groups
+        )
+        blocks = []
+        for t, es in groups:
+            shown = "".join(wiki_entry_html(e, nodes) for e in es[:WIKI_THEME_VISIBLE])
+            rest = es[WIKI_THEME_VISIBLE:]
+            more = ""
+            if rest:
+                more = (
+                    '<details class="topic-more">'
+                    f"<summary>Show {len(rest)} earlier entr{'y' if len(rest) == 1 else 'ies'}</summary>"
+                    + "".join(wiki_entry_html(e, nodes) for e in rest)
+                    + "</details>"
+                )
+            summary = squeeze(t.get("summary"))
+            blocks.append(
+                f'<section class="topic-theme" id="theme-{escape(t["key"])}">'
+                '<header class="topic-theme-head">'
+                f'<h3>{escape(squeeze(t.get("title")) or t["key"])}</h3>'
+                f'<span class="topic-theme-meta">{len(es)} entr{"y" if len(es) == 1 else "ies"}'
+                f' · latest {escape(wiki_short_date(es[0].get("date")))}</span>'
+                + (f"<p>{escape(summary)}</p>" if summary else "")
+                + "</header>"
+                f"{shown}{more}</section>"
+            )
+        latest = [dict(e, topic=node.get("slug")) for e in entries[:WIKI_LATEST_ON_TOPIC]]
+        parts.append(
+            '<section class="topic-findings">'
+            f'<h2 class="topic-dev-title">Findings <span>{len(entries)}</span></h2>'
+            f"{wiki_latest_list(latest, with_topic=False)}"
+            '<details class="topic-more topic-developments" id="developments">'
+            f'<summary>Read {"it" if len(entries) == 1 else f"all {len(entries)}"} in full, by theme</summary>'
+            f'<nav class="topic-theme-nav" aria-label="Themes"><ul>{nav}</ul></nav>'
+            + "".join(blocks)
+            + "</details></section>"
+        )
 
     # Graph neighborhood: obstacle -> solutions, solution -> obstacles, plus
     # related storylines. This is the reader's next hop across the graph.
@@ -4463,19 +4553,6 @@ def render_topic_body(node: dict, nodes: dict, links: topic_links.TopicLinks = t
     if xgroups:
         parts.append(f'<aside class="topic-xlinks">{"".join(xgroups)}</aside>')
 
-    entries = [e for e in (node.get("entries") or []) if e.get("id")]
-    themes = [t for t in (node.get("themes") or []) if t.get("key")]
-
-    # What changed lately: derived from entry dates, never hand-written.
-    if entries:
-        latest = [dict(e, topic=node.get("slug")) for e in entries[:WIKI_LATEST_ON_TOPIC]]
-        parts.append(
-            '<section class="topic-section topic-latest">'
-            '<div class="topic-rail">Latest updates</div>'
-            f'<div class="topic-prose">{wiki_latest_list(latest, with_topic=False)}</div>'
-            "</section>"
-        )
-
     # Synthesized state, as a left-rail dossier (label left, prose right).
     for heading, html in body_sections:
         parts.append(
@@ -4483,50 +4560,6 @@ def render_topic_body(node: dict, nodes: dict, links: topic_links.TopicLinks = t
             f'<div class="topic-rail">{escape(heading)}</div>'
             f'<div class="topic-prose">{html}</div>'
             "</section>"
-        )
-
-    # Developments: one dated card per entry, grouped by theme, newest first.
-    if entries:
-        known = {t["key"] for t in themes}
-        groups = [(t, [e for e in entries if e.get("theme") == t["key"]]) for t in themes]
-        stray = [e for e in entries if e.get("theme") not in known]
-        if stray:
-            groups.append(({"key": "other", "title": "Other developments", "summary": ""}, stray))
-        groups = [(t, es) for t, es in groups if es]
-        nav = "".join(
-            f'<li><a href="#theme-{escape(t["key"])}">{escape(squeeze(t.get("title")) or t["key"])}'
-            f'<span class="count">{len(es)}</span></a></li>'
-            for t, es in groups
-        )
-        blocks = []
-        for t, es in groups:
-            shown = "".join(wiki_entry_html(e, nodes) for e in es[:WIKI_THEME_VISIBLE])
-            rest = es[WIKI_THEME_VISIBLE:]
-            more = ""
-            if rest:
-                more = (
-                    '<details class="topic-more">'
-                    f"<summary>Show {len(rest)} earlier entr{'y' if len(rest) == 1 else 'ies'}</summary>"
-                    + "".join(wiki_entry_html(e, nodes) for e in rest)
-                    + "</details>"
-                )
-            summary = squeeze(t.get("summary"))
-            blocks.append(
-                f'<section class="topic-theme" id="theme-{escape(t["key"])}">'
-                '<header class="topic-theme-head">'
-                f'<h3>{escape(squeeze(t.get("title")) or t["key"])}</h3>'
-                f'<span class="topic-theme-meta">{len(es)} entr{"y" if len(es) == 1 else "ies"}'
-                f' · latest {escape(wiki_short_date(es[0].get("date")))}</span>'
-                + (f"<p>{escape(summary)}</p>" if summary else "")
-                + "</header>"
-                f"{shown}{more}</section>"
-            )
-        parts.append(
-            '<section class="topic-developments" id="developments">'
-            f'<h2 class="topic-dev-title">Developments <span>{len(entries)}</span></h2>'
-            f'<nav class="topic-theme-nav" aria-label="Themes"><ul>{nav}</ul></nav>'
-            + "".join(blocks)
-            + "</section>"
         )
 
     # Entries filed under neighbouring topics that list this one in `also`.
@@ -4575,11 +4608,11 @@ def topic_page_html(
     canonical = f"{base_url}/topic/{slug}"
     source_path = f"/topic/{slug}"
     return render_page(
-        title=f"{title} — agent engineering",
+        title=squeeze(node.get("question")) or f"{title} — agent engineering",
         description=description,
         canonical=canonical,
         published=None,
-        h1="Agent Know-How",
+        h1="",
         meta_line="",
         json_href="",
         archive="",
@@ -6940,6 +6973,11 @@ def localized_page_html(
     if surface == "storyline":
         return storyline_page_html(base_url, data, story_sids, i18n_pages, card=page["source"])
     if surface == "topic":
+        guide_fields = [f for f in fields if f == "question" or f.startswith("guide.")]
+        if data.get("guide") and any(i18n_fields.value_at(data, address) == text for address, text in i18n_fields.entries(page["source"], guide_fields)):
+            # A plan half in each language misleads: show the current English one and say so.
+            data["guide"] = {**page["source"]["guide"], "lang": locales.DEFAULT}
+            data["question"] = page["source"]["question"]
         return topic_page_html(base_url, ident, data, wiki.get("nodes") or {}, locale_topic_links(page["locale"]), i18n_pages)
     return foundation_page_html(base_url, ident, data, i18n_pages)
 
@@ -7058,12 +7096,27 @@ def editorial_href(source_path: str) -> str | None:
     return source_path if section in EDITORIAL_PAGE_SECTIONS and source_path.count("/") >= 2 else None
 
 
+TRANSLATION_BEHIND_RE = re.compile(r'\n      <p class="muted translation-behind">.*?</p>')
+
+
+def with_translation_behind(html: str, locale: str, source_path: str) -> str:
+    """Tell the reader, once, that the English page is newer than this translation."""
+    ui = locales.ui(locale)
+    notice = (
+        f'\n      <p class="muted translation-behind">{escape(ui["page.translationBehind"])} '
+        f'<a href="{escape(source_path)}" hreflang="{locales.DEFAULT}">{escape(ui["page.translationBehindLink"])}</a></p>'
+    )
+    marker = '<section id="recap">'
+    return TRANSLATION_BEHIND_RE.sub("", html).replace(marker, marker + notice, 1)
+
+
 def unmark_lagging_i18n_pages(written: set[Path]) -> int:
     """Drop the opened mark from every localized page this run did not render.
 
     A translation whose English source changed is not re-rendered, so its page
     keeps the HTML of its last current render. Opening it must not acknowledge
-    the newer English version.
+    the newer English version. A topic page gives advice, so it also says that
+    the English page is newer.
     """
     removed = 0
     for code in locales.others(locales.DEFAULT):
@@ -7075,6 +7128,8 @@ def unmark_lagging_i18n_pages(written: set[Path]) -> int:
                     continue
                 html = path.read_text(encoding="utf-8")
                 unmarked = with_editorial_opened(html, None)
+                if section == "topic":
+                    unmarked = with_translation_behind(unmarked, code, f"/topic/{path.stem}")
                 if unmarked != html:
                     path.write_text(unmarked, encoding="utf-8")
                     removed += 1

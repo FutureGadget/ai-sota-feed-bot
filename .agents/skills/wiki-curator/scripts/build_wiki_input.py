@@ -5,7 +5,8 @@ Reads the durable story store, keeps the last N days, and lists each story
 whose text matches at least one obstacle area once, with `areas`, every area
 whose keywords it matches. Stories a topic page or entry already cites are
 gated out (`desk_order.rank_bundle`), so the curator sees only what is new.
-Also emits the current topic list with each topic's themes and entry counts.
+Also emits the current topic list with each topic's themes, entry counts,
+published Playbook cards (`techniques`) and whether its page has a guide.
 
 `--slug S` adds a `focus` dossier for one topic: its themes, its entries, and
 every source it cites (title, url, source, dates, summary), for rewriting the
@@ -28,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "pipeline"))
 import desk_order  # noqa: E402
+import topic_links  # noqa: E402
 from deck_quality import deck_summary, load_quality_index, quality_summary  # noqa: E402
 from story_store import load_store, parse_dt  # noqa: E402
 
@@ -36,6 +38,7 @@ import yaml  # noqa: E402
 WIKI_DIR = ROOT / "data" / "wiki"
 ENTRIES_DIR = WIKI_DIR / "entries"
 INPUT_DIR = WIKI_DIR / "input"
+GUIDE_RE = re.compile(r"^## What to do\s*$", re.MULTILINE)
 FRONT_MATTER_RE = re.compile(r"^---\n(.*?)\n---\n?", re.DOTALL)
 
 # Keyword cues per problem area (cheap routing for the curator; not a classifier).
@@ -75,8 +78,26 @@ def as_list(value) -> list[str]:
     return [str(value)] if isinstance(value, str) else [str(v) for v in value]
 
 
+def topic_techniques() -> dict[str, list[dict]]:
+    """Each topic's published Playbook cards, newest first, with the link a guide cites."""
+    out: dict[str, list[dict]] = {}
+    for card_id, card in reversed(topic_links.published_cards(ROOT / "data").items()):
+        out.setdefault(topic_links.card_topic(card), []).append(
+            {
+                "link": f"{card['topic_url']}#{card_id}",
+                "date": card["day"],
+                "title": card.get("title"),
+                "result": card.get("result"),
+                "evidence": (card.get("evidence") or {}).get("kind"),
+                "source_url": card.get("source_url"),
+            }
+        )
+    return out
+
+
 def collect_topics() -> list[dict]:
     topics = []
+    techniques = topic_techniques()
     for sub in ("obstacles", "solutions"):
         d = WIKI_DIR / sub
         for path in sorted(d.glob("*.md")) if d.is_dir() else []:
@@ -117,6 +138,8 @@ def collect_topics() -> list[dict]:
                     "themes": themes,
                     "entry_count": len(entries),
                     "latest_entry_date": entries[0]["date"] if entries else None,
+                    "has_guide": bool(GUIDE_RE.search(path.read_text(encoding="utf-8"))),
+                    "techniques": techniques.get(slug, []),
                     "_page_evidence": as_list(meta.get("evidence")),
                     "_entries": entries,
                 }

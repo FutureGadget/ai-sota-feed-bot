@@ -660,7 +660,9 @@ Source of truth is markdown; `index.json` is the only file served/bundled.
   file: front matter `title`, `date` (= filename date), `theme` (a key on the
   topic page), `evidence` (1-6 story sids), optional `also` (other topic slugs);
   body ≤130 words. The file stem is the entry's anchor on `/topic/<slug>`.
-  Format/invariants in `config/wiki_schema.md`.
+  Format/invariants in `config/wiki_schema.md`. A page with a `## What to do`
+  guide compiles to `question` and `guide: {steps: [{n, title, html}], cards:
+  [card id]}` on its node in `index.json`.
 - `data/wiki/index.json` — compiled by `pipeline/build_wiki.py`: `{generated_at,
   areas:[{area,label,obstacles:[slug],solutions:[slug]}], latest_entries:[{id,topic,topic_title,
   kind,date,title}], nodes:{slug:{slug,kind,title,area,status,summary,

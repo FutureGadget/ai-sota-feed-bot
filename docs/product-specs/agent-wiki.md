@@ -24,11 +24,12 @@ visible.
 - **`/map`** — the index. Eleven problem **areas** (evals, security, memory,
   cost, …), each listing its obstacles and its solutions. Every topic has one
   area. The reader's entry point into the graph.
-- **`/topic/<slug>`** — a single node (obstacle or solution): a short
-  synthesized overview (TL;DR, state of the art, why it matters), a *Latest
-  updates* list, the Playbook techniques to try for the problem, then every development as a dated, sourced **entry** grouped
-  by **theme**, plus cross-links to the other side of the graph, the
-  Foundations concepts behind it and related storylines.
+- **`/topic/<slug>`** — a single node (obstacle or solution). In page order: the
+  **guide** (one ordered plan; the TL;DR stands in on a topic without one), the
+  Playbook techniques, the **findings** (every development as a dated, sourced
+  **entry**: the newest five by title, all of them by **theme** in a fold), links
+  to related topics, Foundations concepts and storylines, then the overview
+  (state of the art, why it matters). See "The guide" below.
 
 ## How it's produced (the loop)
 ```text
@@ -68,6 +69,30 @@ scheduler provisions unrestricted push permission for this repository and
 injects only `.agents/routines/wiki-curator-daily/prompt.md` into agent context.
 The prompt runs a seven-day ingest window plus a full graph lint.
 
+## The guide (2026-12-25)
+A reader arrives with a problem ("my agent costs too much"). A page of
+techniques, an essay and a log of 100+ entries did not say what to do first. A
+topic page can now open with one ordered plan, `## What to do`:
+
+- 3-8 numbered steps, each with **Do**, **Saves** and **Risk**, then *When to
+  stop*. At most 650 words.
+- `build_wiki.py` refuses a digit without a source link in its sentence, a link
+  to an entry or Playbook card that is gone, and a number that the linked entry
+  or card does not state. A number behind an `http(s)` link is not checked by
+  the build; the curator opens the source.
+- `question:` in the front matter is the page's browser title and the guide's
+  heading. The topic's own title is the page's H1.
+- "What to try" shows the cards the guide cites first, in step order.
+- The section is optional. `/topic/agent-cost` has the first one. The
+  wiki-curator updates a step when a new entry changes it, and writes or
+  refreshes at most one guide per run.
+
+Translation: `question` and each step are translated fields, so an edit to one
+step sends only that step. When a current translation lacks any guide string,
+the page shows the whole guide in English (`lang="en"`). While a translation
+lags behind its English page, the page keeps its last text and says at the top
+that the English page is newer, with a link.
+
 ## Links to the other sections
 A topic page is where the sections about one problem meet
 (`pipeline/topic_links.py`, 2026-12-25). No link is stored: each render joins
@@ -76,7 +101,7 @@ adds its links in the same run.
 
 | Link | Comes from | Shown on |
 |---|---|---|
-| Topic → Playbook technique | the card's `topic_url` | "What to try" on the topic page: three techniques, the rest folded. Measured results first, then the newest |
+| Topic → Playbook technique | the card's `topic_url` | "What to try" on the topic page: three techniques, the rest folded. The ones the guide cites first, then measured results, then the newest |
 | Topic → Foundations concept | the concept's `related_topics` | "Understand why" on the topic page |
 | Story → topic or concept | the story ids that entries, cards and concepts cite | "Know-how that builds on this" on the story page |
 
@@ -161,7 +186,7 @@ separates the two jobs:
 
 Reader surfaces built on that split:
 
-- `/topic/<slug>`: status line now counts entries; **Latest updates** (five
+- `/topic/<slug>` (the order changed on 2026-12-25, see "The guide"): status line now counts entries; **Latest updates** (five
   newest entries, dated, deep-linking to `#<entry-id>`); the overview dossier;
   **Developments** — a theme jump nav with counts, then each theme's summary
   and entries newest-first, three visible and the rest behind

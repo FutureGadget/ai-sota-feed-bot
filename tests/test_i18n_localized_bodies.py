@@ -149,6 +149,22 @@ class LocalizedPageTests(unittest.TestCase):
         self.expect_every_translation(html, node, "topic")
         self.assertIn(f'<meta name="description" content="{MARK} ', html)
 
+    def test_an_untranslated_guide_is_shown_in_english_and_marked(self):
+        slug, node = next((slug, node) for slug, node in sorted(self.wiki["nodes"].items()) if node.get("guide"))
+        whole = self.render("topic", slug, node, translated(node, "topic"))
+        self.assertIn('id="what-to-do">', whole)
+        self.assertIn(f"<title>{MARK} {node['question']} | LLM Digest</title>", whole)
+        missing, partial = translated(node, "topic"), translated(node, "topic")
+        del missing["guide"], missing["question"]
+        partial["guide"]["steps"][1]["html"] = "<p>번역</p>"  # lost its links
+        for artifact in (missing, partial):
+            html = self.render("topic", slug, node, artifact)
+            guide = html[html.index('id="what-to-do"'):html.index('id="techniques"')]
+            self.assertIn('id="what-to-do" lang="en">', html)
+            self.assertNotIn(MARK, guide)
+            self.assertIn(node["guide"]["steps"][1]["html"], guide)
+            self.assertIn(f"{MARK} {render.escape(render.squeeze(node['title']))}", html)
+
     def test_a_foundations_page_shows_every_translated_field(self):
         slug, concept = sorted(render.load_foundations()["concepts"].items())[0]
         html = self.render("foundations", slug, concept, translated(concept, "foundations"))

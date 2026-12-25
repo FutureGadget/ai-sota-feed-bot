@@ -184,6 +184,14 @@ class GateTest(unittest.TestCase):
                 _, errors = build_wiki.compile_wiki()
         self.assertIn("`area:` None is not one of", "\n".join(errors.for_slug("mcp")))
 
+    def test_the_wiki_bundle_gives_each_topic_its_cards_as_a_guide_cites_them(self) -> None:
+        topics = {t["slug"]: t for t in wiki_input.collect_topics()}
+        cost = topics["agent-cost"]
+        self.assertTrue(cost["has_guide"])
+        guide = json.loads((ROOT / "data/wiki/index.json").read_text(encoding="utf-8"))["nodes"]["agent-cost"]["guide"]
+        self.assertGreaterEqual(len(guide["cards"]), 3)
+        self.assertLessEqual({f"/topic/agent-cost#{c}" for c in guide["cards"]}, {t["link"] for t in cost["techniques"]})
+
     def test_the_curators_cues_cover_the_areas(self) -> None:
         self.assertEqual(list(wiki_input.AREA_CUES), list(build_wiki.AREA_LABELS))
 

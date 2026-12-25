@@ -13,7 +13,8 @@ No LLM in this path.
 Two kinds of source file:
 
 - **topic pages** ``data/wiki/{obstacles,solutions}/<slug>.md`` — a short,
-  word-capped overview (TL;DR, State of the art, Why it matters, Trade-offs)
+  word-capped overview (TL;DR, State of the art, Why it matters, Trade-offs),
+  an optional ordered guide (What to do) whose numbers each carry a source,
   plus the page's declared ``themes``;
 - **entries** ``data/wiki/entries/<slug>/<YYYY-MM-DD>-<name>.md`` — one dated,
   source-backed development filed under one theme of that topic. New sources
@@ -76,16 +77,22 @@ AREA_LABELS = dict(AREAS)
 # Overview sections allowed on a topic page, with their word caps. The caps keep
 # a page readable in a minute; new material goes into entries, not here.
 WHY_HEADING = "Why it matters for platform engineers"
+GUIDE_HEADING = "What to do"
 SECTION_LIMITS: dict[str, int] = {
     "TL;DR": 80,
+    GUIDE_HEADING: 650,
     "State of the art": 350,
     WHY_HEADING: 150,
     "Trade-offs": 200,
 }
 SECTIONS_BY_KIND = {
-    "obstacle": ["TL;DR", "State of the art", WHY_HEADING],
-    "solution": ["TL;DR", "State of the art", "Trade-offs", WHY_HEADING],
+    "obstacle": ["TL;DR", GUIDE_HEADING, "State of the art", WHY_HEADING],
+    "solution": ["TL;DR", GUIDE_HEADING, "State of the art", "Trade-offs", WHY_HEADING],
 }
+GUIDE_STOP = "When to stop"
+GUIDE_LABELS = ("Do", "Saves", "Risk")
+GUIDE_STEPS = (3, 8)
+QUESTION_MAX_CHARS = 60
 MAX_THEMES = 6
 THEME_TITLE_MAX_CHARS = 80
 THEME_SUMMARY_MAX_WORDS = 45
@@ -211,6 +218,78 @@ def md_to_html(text: str) -> str:
     return "\n".join(blocks)
 
 
+LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)*")
+# A guide sentence ends before a capital, so "GPT-6.3 Astra" and "vs. 27" stay whole.
+SENTENCE_END_RE = re.compile(r"(?<=[.!?])\s+(?=[\"*\[(`]*[A-Z])|\n\s*(?:\n|[-*]\s)")
+
+
+def numbers(text: str) -> set[str]:
+    return {n.replace(",", "") for n in NUMBER_RE.findall(text)}
+
+
+def parse_guide(slug: str, body: str, errors: Errors) -> list[dict]:
+    """The steps of a ``## What to do`` body: ``### 1. Title`` ... ``### When to stop``."""
+    lead, *blocks = re.split(r"^###\s+", body, flags=re.MULTILINE)
+    where = f"'## {GUIDE_HEADING}'"
+    if lead.strip():
+        errors.add(slug, f"{where} starts with text before its first '### 1. <step>'")
+    steps = []
+    for block in blocks:
+        heading, _, text = block.partition("\n")
+        m = re.match(r"^(\d+)\.\s+(.+)$", heading.strip())
+        steps.append({"n": int(m.group(1)) if m else None, "title": m.group(2) if m else heading.strip(), "body": text.strip()})
+    numbered, last = steps[:-1], steps[-1] if steps else None
+    if last is None or last["n"] is not None or last["title"] != GUIDE_STOP or not last["body"]:
+        errors.add(slug, f"{where} must end with '### {GUIDE_STOP}' and its text")
+        numbered = steps
+    if [s["n"] for s in numbered] != list(range(1, len(numbered) + 1)):
+        errors.add(slug, f"{where} steps must be numbered 1, 2, 3 in order, got {[s['n'] for s in numbered]}")
+    if not GUIDE_STEPS[0] <= len(numbered) <= GUIDE_STEPS[1]:
+        errors.add(slug, f"{where} has {len(numbered)} steps ({GUIDE_STEPS[0]}-{GUIDE_STEPS[1]})")
+    for step in numbered:
+        missing = [label for label in GUIDE_LABELS if not re.search(rf"^\*\*{label}:\*\*\s+\S", step["body"], re.MULTILINE)]
+        if missing:
+            errors.add(slug, f"{where} step {step['n']} needs a line for " + ", ".join(f"**{label}:**" for label in missing))
+    return steps
+
+
+def check_guide_sources(slug: str, steps: list[dict], entries: list[dict], cards: dict[str, dict], pages: dict, errors: Errors) -> list[str]:
+    """Check each link and number of a guide; return this topic's cited card ids in step order.
+
+    A number needs a source link in its own sentence. When the sentence links
+    only to entries and cards, one of them must also state the number.
+    """
+    texts = {f"/topic/{slug}#{e['id']}": f"{e['title']} {e['body']}" for e in entries}
+    for card_id, card in cards.items():
+        texts[f"{card['topic_url']}#{card_id}"] = " ".join(str(card.get(k) or "") for k in ("title", "problem", "apply", "result"))
+    cited: list[str] = []
+    for step in steps:
+        where = f"'## {GUIDE_HEADING}' step {step['n'] or repr(step['title'])}"
+        if numbers(step["title"]):
+            errors.add(slug, f"{where}: a step title holds no numbers; put them in the text next to a source link")
+        for sentence in filter(None, (s.strip() for s in SENTENCE_END_RE.split(step["body"]) if s)):
+            sources = []
+            for _, href in LINK_RE.findall(sentence):
+                if href in texts or re.match(r"^https?://[^\s/]+\.[^\s]+$", href):
+                    sources.append(href)
+                    card_id = href.partition("#")[2]
+                    if href.startswith(f"/topic/{slug}#") and card_id in cards and card_id not in cited:
+                        cited.append(card_id)
+                elif not (href.startswith("/topic/") and href.removeprefix("/topic/") in pages):
+                    errors.add(slug, f"{where}: {href} is not an entry of this topic, a published Playbook card (/topic/<its topic>#<card id>), a topic page or an http(s) source")
+            stated = numbers(re.sub(r"`[^`]*`", "", LINK_RE.sub(r"\1", sentence)))
+            if not stated:
+                continue
+            if not sources:
+                errors.add(slug, f"{where}: a number has no source link in its sentence: \"{sentence[:90]}\"")
+            elif all(href in texts for href in sources):
+                unknown = stated - set().union(*(numbers(texts[href]) for href in sources))
+                if unknown:
+                    errors.add(slug, f"{where}: {', '.join(sorted(unknown))} is in none of {', '.join(sources)}")
+    return cited
+
+
 def word_count(text: str) -> int:
     plain = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text or "")
     return len(plain.split())
@@ -288,6 +367,13 @@ def validate_page_body(slug: str, page: dict, errors: Errors) -> None:
             )
     if not any(h == "TL;DR" and b for h, b in page["sections"]):
         errors.add(slug, "missing required TL;DR section")
+    page["_question"] = " ".join(str(page.get("question") or "").split())
+    if len(page["_question"]) > QUESTION_MAX_CHARS:
+        errors.add(slug, f"`question:` is {len(page['_question'])} chars (max {QUESTION_MAX_CHARS})")
+    guide = next((b for h, b in page["sections"] if h == GUIDE_HEADING), None)
+    page["_guide"] = parse_guide(slug, guide, errors) if guide is not None else []
+    if guide is not None and not page["_question"]:
+        errors.add(slug, f"a page with '## {GUIDE_HEADING}' needs `question:`, the problem as a builder would search for it")
 
 
 def parse_themes(slug: str, raw, errors: Errors) -> list[dict]:
@@ -483,6 +569,7 @@ def build_index(
                     }
                 )
 
+    cards = topic_links.published_cards(DATA_DIR)
     nodes: dict[str, dict] = {}
     for slug, p in pages.items():
         own = compiled.get(slug, [])
@@ -504,7 +591,15 @@ def build_index(
                 seen.add(ev["sid"])
                 evidence.append(ev)
 
-        sections = [(h, b) for h, b in p.get("sections", []) if b]
+        sections = [(h, b) for h, b in p.get("sections", []) if b and h != GUIDE_HEADING]
+        guide = {}
+        if p["_guide"]:
+            guide["guide"] = {
+                "steps": [{"n": s["n"], "title": s["title"], "html": md_to_html(s["body"])} for s in p["_guide"]],
+                "cards": check_guide_sources(slug, p["_guide"], entries.get(slug, []), cards, pages, errors),
+            }
+        if p["_question"]:
+            guide["question"] = p["_question"]
         summary = md_plain(next((b for h, b in sections if h == "TL;DR"), ""))
         latest = own[0]["date"] if own else ""
         page_updated = as_date(p.get("updated"))
@@ -522,6 +617,7 @@ def build_index(
             "area": p.get("area"),
             "status": p.get("status") or "active",
             "summary": summary,
+            **guide,
             "sections": [{"heading": h, "html": md_to_html(b)} for h, b in sections],
             "themes": themes,
             "entries": own,

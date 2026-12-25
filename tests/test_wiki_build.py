@@ -73,7 +73,9 @@ def entry(title: str, date: str, theme: str, evidence: list[str], body: str = "A
     return "\n".join(lines + ["---", body, ""])
 
 
-class WikiBuildTest(unittest.TestCase):
+class WikiFixture(unittest.TestCase):
+    """A two-topic wiki on disk that the builder compiles."""
+
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
         root = Path(self.tmp.name)
@@ -123,6 +125,8 @@ class WikiBuildTest(unittest.TestCase):
         _, errors = build_wiki.compile_wiki()
         return errors.for_slug(None)
 
+
+class WikiBuildTest(WikiFixture):
     def test_compiles_entries_newest_first_grouped_by_theme(self) -> None:
         node = self.compile_ok()["nodes"]["agent-evaluation"]
         self.assertEqual([e["id"] for e in node["entries"]], ["2026-09-28-shift", "2026-09-20-trajectory-judging"])
@@ -225,6 +229,95 @@ class WikiBuildTest(unittest.TestCase):
     def test_md_to_html_joins_wrapped_bullets(self) -> None:
         html = build_wiki.md_to_html("- first line\n  continues here\n- second *point*")
         self.assertEqual(html, "<ul><li>first line continues here</li><li>second <em>point</em></li></ul>")
+
+
+GUIDE = """## What to do
+### 1. Measure
+**Do:** Log every run.
+
+**Saves:** One test found [a 100x gap](/topic/agent-evaluation#2026-09-28-shift).
+
+**Risk:** None.
+
+### 2. Judge
+**Do:** Use [the card](/topic/llm-as-judge#pb-judge), then [this one](/topic/agent-evaluation#pb-own).
+
+**Saves:** Cost fell [40%](https://example.com/study) on GPT-6.3 runs.
+
+**Risk:** See [judges](/topic/llm-as-judge).
+
+### 3. Gate
+**Do:** Block the release.
+
+**Saves:** [12% fewer rollbacks](/topic/llm-as-judge#pb-judge).
+
+**Risk:** Slow.
+
+### When to stop
+When scores hold.
+
+"""
+
+
+class GuideTest(WikiFixture):
+    def setUp(self) -> None:
+        super().setUp()
+        self.page = self.wiki / "obstacles" / "agent-evaluation.md"
+        self.write_entry("agent-evaluation", "2026-09-28-shift", entry(
+            "Agents degrade 100x", "2026-09-28", "benchmarks", ["bbbb", "aaaa"]))
+        self.save_cards("pb-judge", "pb-own")
+        self.guide(GUIDE)
+
+    def save_cards(self, *ids: str) -> None:
+        playbook = self.wiki.parent / "playbook"
+        playbook.mkdir(exist_ok=True)
+        topics = {"pb-judge": "/topic/llm-as-judge", "pb-own": "/topic/agent-evaluation"}
+        cards = [{"id": i, "topic_url": topics[i], "title": "T", "result": "12% fewer rollbacks"} for i in ids]
+        (playbook / "2026-09-01.json").write_text(json.dumps({"date": "2026-09-01", "cards": cards}))
+
+    def guide(self, text: str, question: str = 'question: "How do I evaluate my agent?"\n') -> None:
+        page = OBSTACLE.replace("area: evaluation\n", "area: evaluation\n" + question)
+        self.page.write_text(page.replace("## State of the art", text + "## State of the art"), encoding="utf-8")
+
+    def errors_after(self, old: str, new: str) -> str:
+        self.assertIn(old, GUIDE)
+        self.guide(GUIDE.replace(old, new))
+        return "\n".join(self.compile_errors())
+
+    def test_a_guide_compiles_to_ordered_steps_outside_the_overview(self) -> None:
+        nodes = self.compile_ok()["nodes"]
+        node = nodes["agent-evaluation"]
+        self.assertEqual([(s["n"], s["title"]) for s in node["guide"]["steps"]],
+                         [(1, "Measure"), (2, "Judge"), (3, "Gate"), (None, "When to stop")])
+        self.assertEqual(node["guide"]["cards"], ["pb-own"], "only this topic's cards are on its page")
+        self.assertEqual(node["question"], "How do I evaluate my agent?")
+        self.assertNotIn("What to do", [s["heading"] for s in node["sections"]])
+        self.assertNotIn("guide", nodes["llm-as-judge"], "a page without the section stays valid")
+
+    def test_a_removed_entry_or_card_fails_the_build(self) -> None:
+        self.save_cards("pb-own")
+        (self.wiki / "entries" / "agent-evaluation" / "2026-09-28-shift.md").rename(
+            self.wiki / "entries" / "agent-evaluation" / "2026-09-28-renamed.md")
+        errors = "\n".join(self.compile_errors())
+        self.assertIn("step 1: /topic/agent-evaluation#2026-09-28-shift is not an entry of this topic", errors)
+        self.assertIn("step 3: /topic/llm-as-judge#pb-judge is not an entry", errors)
+
+    def test_a_number_needs_a_source_in_its_sentence_that_states_it(self) -> None:
+        self.assertIn('step 1: a number has no source link in its sentence: "**Do:** Log 30 runs."',
+                      self.errors_after("Log every run.", "Log 30 runs."))
+        self.assertIn("step 2: a number has no source link", self.errors_after("See [judges](/topic/llm-as-judge).", "See 3 [judges](/topic/llm-as-judge)."))
+        self.assertIn("step 1: 90 is in none of /topic/agent-evaluation#2026-09-28-shift", self.errors_after("a 100x gap", "a 90x gap"))
+        self.assertIn("step 3: a step title holds no numbers", self.errors_after("### 3. Gate", "### 3. Gate 2 releases"))
+        self.assertEqual(self.errors_after("Log every run.", "Log every run with `n=30`."), "")
+
+    def test_the_format_is_checked(self) -> None:
+        self.assertIn("numbered 1, 2, 3 in order, got [1, 3, 3]", self.errors_after("### 2. Judge", "### 3. Judge"))
+        self.assertIn("step 3 needs a line for **Risk:**", self.errors_after("**Risk:** Slow.", "It is slow."))
+        self.assertIn("must end with '### When to stop'", self.errors_after("### When to stop\nWhen scores hold.\n", ""))
+        self.assertIn("is 703 words (max 650)", self.errors_after("Log every run.", "word " * 650))
+        self.assertIn("http(s) source", self.errors_after("https://example.com/study", "javascript:alert(1)"))
+        self.guide(GUIDE, question="")
+        self.assertIn("needs `question:`", "\n".join(self.compile_errors()))
 
 
 class CommittedIndexTest(unittest.TestCase):

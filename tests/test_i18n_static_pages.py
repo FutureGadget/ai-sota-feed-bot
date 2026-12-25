@@ -515,6 +515,21 @@ class EditorialOpenedMarkTest(unittest.TestCase):
             finally:
                 render.WEB_DIR = previous
 
+    def test_a_topic_translation_that_went_stale_says_so_once(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, patch.object(render, "WEB_DIR", Path(tmp)):
+            page = '<html lang="ko" data-editorial-opened="/topic/a">\n    <section id="recap">\n      옛 글</section>'
+            topic, daily = Path(tmp) / "ko" / "topic" / "a.html", Path(tmp) / "ko" / "daily" / "a.html"
+            for path in (topic, daily):
+                path.parent.mkdir(parents=True)
+                path.write_text(page, encoding="utf-8")
+            render.unmark_lagging_i18n_pages(set())
+            first = topic.read_text(encoding="utf-8")
+            render.unmark_lagging_i18n_pages(set())
+            self.assertEqual(topic.read_text(encoding="utf-8"), first)
+            self.assertEqual(first.count("translation-behind"), 1)
+            self.assertIn('<a href="/topic/a" hreflang="en">최신 영문 페이지 보기</a>', first)
+            self.assertNotIn("translation-behind", daily.read_text(encoding="utf-8"))
+
     def test_only_catalog_pages_get_a_mark(self) -> None:
         self.assertEqual(render.editorial_href("/weekly/2026-W49"), "/weekly/2026-W49")
         self.assertIsNone(render.editorial_href("/story/ee2eab4f35a2124a"))

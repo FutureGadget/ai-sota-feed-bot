@@ -82,6 +82,16 @@ def card_topic(card: dict) -> str:
     return url.removeprefix(TOPIC_PREFIX) if url.startswith(TOPIC_PREFIX) else ""
 
 
+def published_cards(data_dir: Path) -> dict[str, dict]:
+    """Every published card that names a topic, by id, oldest first, with its edition ``day``."""
+    return {
+        str(card.get("id")): {**card, "day": day}
+        for day, edition in _editions(data_dir)
+        for card in _cards(edition)
+        if card_topic(card)
+    }
+
+
 def linked_topics(data_dir: Path) -> dict[str, list[str]]:
     """Each topic a published card or concept links to, with the ids that link to it."""
     out: dict[str, list[str]] = defaultdict(list)
