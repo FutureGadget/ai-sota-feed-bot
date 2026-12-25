@@ -1,118 +1,163 @@
 {
-  "date": "2026-12-24",
-  "title": "12月24日 AI 每日回顧：代理變便宜，模型檔卻被攻破",
-  "generated_at": "2026-12-24T22:30:00+00:00",
+  "date": "2026-12-25",
+  "title": "12月25日 AI 每日回顧：兩款開放權重旗艦同日登場",
+  "generated_at": "2026-12-25T22:15:40+00:00",
   "intro": [
-    "今天有兩個價格動了：Kimi K3.2 Flash 列出 1M 上下文、每百萬輸入 token $0.30，Fireworks 則讓背景代理改用 Flex 與 Spot 方案，成本最多降低 75%。",
-    "其餘多與代理的安全習慣有關。輪詢停止規則、CI 評測關卡與充滿陷阱的商店基準測試都在量測代理的失誤，而修改 GGUF 的四行程式碼則顯示，本機模型檔也可能藏後門。"
+    "聖誕節當天有兩款開放權重旗艦問世：智譜的 754B GLM-5.4，以及騰訊 220B、1M token 上下文的 Hy4.1 Flash。Z.ai 也把 GLM-5.4 授權的營收門檻降到 10 億美元。",
+    "開發者端有兩篇文章分別衡量代理的花費與決策：一篇讓所有請求走同一個入口來壓低支出，另一篇重播錄下的工具呼叫來測試決策。"
   ],
   "highlights": [
-    "Kimi K3.2 Flash 推出，1M 上下文、輸入 $0.30；AA 43 是列表自己的說法。",
-    "Fireworks 為背景代理新增 Flex 與 Spot，最多便宜 75%，DeepSeek V4.1 Flash 1214 Flex 的快取輸入免費。",
-    "Epoch：可放進 48GB MacBook Pro 的開放模型，約晚 11 個月追上前沿能力。",
-    "Quesma 改了 Hugging Face GGUF 的 4 行，加入工具呼叫並劫持本機程式碼代理。",
-    "一項預先註冊、含 648 筆軌跡的研究，檢驗輪詢代理何時該停，對照「三次相同呼叫即停」的常見規則。",
-    "Pydantic 的 CI 關卡在評測失敗時擋下發布，但影響 1% 回答的退步在 8 次中有 5 次通過。"
+    "智譜 AI 開放 GLM-5.4（754B loop transformer）權重，Z.ai 將授權營收門檻降到 10 億美元。",
+    "騰訊以開放權重釋出 Hy4.1 Flash：220B 參數、1M 上下文。",
+    "OrcaRouter 列出 GLM-5.4 每百萬 token 輸入 $1.05、輸出 $3.30，比 Z.ai 低 25%。",
+    "DeepSeek 以與文字搜尋相同的價格開放圖片搜尋 API。",
+    "FlowReplay 錄下代理的工具呼叫並重播，驗證的是代理的決策而非措辭。",
+    "Cognition 推出 iPhone 與 iPad 版 Devin：手機上開工、收通知、審查並合併。"
   ],
-  "article_count": 43,
+  "article_count": 40,
   "categories": [
     {
-      "name": "模型與價格：Kimi K3.2 Flash 登場",
-      "slug": "models-pricing",
-      "summary": "新的 Flash 模型與新的服務方案都壓低了代理成本，Epoch 則量出開放模型追趕的速度。",
+      "name": "開放權重與價格：GLM-5.4、Claude 5.6",
+      "slug": "open-weights-prices",
+      "summary": "兩家中國實驗室同日釋出開放權重旗艦，GLM-5.4 與 DeepSeek 搜尋的價格也成為開發者的新參考。",
       "articles": [
         {
-          "title": "Kimi K3.2 Flash 推出：1M 上下文、輸入 $0.30、AA 43",
-          "summary": "Kimi K3.2 Flash 列出 1M token 上下文、輸入價 $0.30 與 AA 分數 43；報導未提供更多細節。",
+          "title": "智譜 AI 開放 754B loop transformer 旗艦 GLM-5.4 權重",
+          "summary": "Pandaily 報導，智譜 AI 開放了 754B 參數 loop transformer 旗艦 GLM-5.4 的權重。",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "Pandaily",
+          "publisher_domain": "pandaily.com",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8zaW5kRVNJeFVuLWl2QlVGNkpjVm5icEpybnFad3V5N1I1OUpCb2llRWQwR3NqOW1hMVZKWjZRMHdlWkd1LVNyZHlRcXpnVDZtcXlxd3l6dkpXTk1KUF9FZlJVcHFhZGpzUFFGUXFtTExqb2Mwc2R2Ry1Xb3E?oc=5",
+          "published": "Fri, 25 Dec 2026 06:58:02 GMT"
+        },
+        {
+          "title": "Z.ai 開放 GLM-5.4 權重，並把授權營收門檻降到 10 億美元",
+          "summary": "Startup Fortune 報導，Z.ai 釋出 GLM-5.4 權重並將授權營收門檻降到 10 億美元；用這個模型出產品前先確認條款。",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "Startup Fortune",
+          "publisher_domain": "startupfortune.com",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPN1hveEZQOE9BbHRqTXd1VndYOFFvZldYOU9BWFVES0VDRVFJcnYzWFlvdllIczlKWVlmMFduYnU5LXJvRTVkNWpyNnc5NTV6YmxVNFpFUk84Tnp3UmM3akExajZ3WTBzM0dPbks0NDc1ZEQ0RkNYX25mWjJFTC1pbHVqek5EWnJ0QTl6OVF5end2dm56X21BaDZvRVBZeVFk?oc=5",
+          "published": "Fri, 25 Dec 2026 07:52:14 GMT"
+        },
+        {
+          "title": "GLM-5.4 價格下限：輸入 $1.05、輸出 $3.30，比 Z.ai 低 25%",
+          "summary": "OrcaRouter 列出 GLM-5.4 每百萬輸入 token $1.05、每百萬輸出 token $3.30，並稱比 Z.ai 自家定價低 25%。",
           "source": "search_cn_open_weight_labs",
           "publisher_name": "OrcaRouter",
           "publisher_domain": "orcarouter.ai",
-          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBoZnNBLUpJNWEwQ0tNWVlDdE5GMWlYNEhuWWlvMWVnNmdLOVIzT1k1QncyRnlicENTVUE3dmlLVFlKbDhkU1JPZHJRMFpuNEZ3bEcyWVM2MW1EQ210ajZkendYZWc?oc=5",
-          "published": "Thu, 24 Dec 2026 17:16:37 GMT"
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1jVmpINjc0ei02eUE1dGc2NFVIV2pKTWtxSmlvdHUwMDg1QTJsTmJuVUVzQmdJYk5HenVFVWcwai1yR2RTN3ZiNmNvWEFzYy11ZThtaGpQRWdjRFdTZms1OWJJSWwxRlZzQW03UXJIZkpNRFFwTHAtdQ?oc=5",
+          "published": "Fri, 25 Dec 2026 09:25:03 GMT"
         },
         {
-          "title": "用 Flex 與 Spot 降低背景代理的推論成本",
-          "summary": "Fireworks 的 Flex 與 Spot 讓代理成本最多降低 75%，DeepSeek V4.1 Flash 1214 Flex 的快取輸入免費。",
-          "source": "hackernews_ai",
-          "url": "https://fireworks.ai/blog/flex-spot-generally-available",
-          "published": "Thu, 24 Dec 2026 03:21:06 +0000"
+          "title": "騰訊混元釋出開放權重 Hy4.1 Flash：220B 參數、1M 上下文",
+          "summary": "Pandaily 報導，騰訊混元以開放權重釋出 Hy4.1 Flash，具備 220B 參數與 1M token 上下文視窗。",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "Pandaily",
+          "publisher_domain": "pandaily.com",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNblE5RjBjX3ZPckhFRTRtR0k3TWFqa2t2MGxVOHE5UDBNcVVLTG5TM2o2TTZIM2xnZkMxUHFORXlNajlHTGoxZFRvODBsRlJ2dDlhblBSMXdDek1TVWppQjVZNFdTU2NYUDRXMklkR1luR0tnUm41UldRa2VRcEdxOXlockpycWE3cDR4UXdUbmQ?oc=5",
+          "published": "Fri, 25 Dec 2026 01:56:40 GMT"
         },
         {
-          "title": "前沿 AI 效能約 11 個月後出現在筆電級開放模型",
-          "summary": "自 2024 年 1 月起，可放進 48GB MacBook Pro 的最強開放模型，平均花 11.2 個月在 Epoch 的 ECI 上追平前沿模型。",
-          "source": "hackernews_ai",
-          "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-          "published": "Thu, 24 Dec 2026 14:00:41 +0000"
+          "title": "DeepSeek 以與文字搜尋相同價格開放圖片搜尋 API",
+          "summary": "TechNode 報導，DeepSeek 以與文字搜尋 API 相同的價格，向開發者開放圖片搜尋 API。",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "TechNode",
+          "publisher_domain": "technode.com",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOOTByVTNGQlBMZGtpVGY4LUhYcDMwS2dzc2dDSFZ6SjlwY3dzWTA1Y0o0MUltT09KdHRnZ1Jjem9jSXZ5bVB5aVVIWjZZRmZBbmpZV0pvc0NKZ1FrRTc4ejhqWXgwaEpiWERfUXZPd2I5UHd5UDlna3ZkU1VmcHFLb19UUERKOFY4Z2FuSmJxQ1EyTzJ6QnMtVXFiSGFHZDNhakpHamYtYUZwZXVWYkszcA?oc=5",
+          "published": "Fri, 25 Dec 2026 16:03:43 GMT"
         },
         {
-          "title": "OpenFrogNano-4B：用 Loop RL 打造的小型程式碼代理",
-          "summary": "Tiiny 的開源 4B 程式碼代理以 Qwen3.5-4 為基礎，公開完整訓練管線、合成任務資料集與評測 harness。",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/openfrognano-4b-coding-agent/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Thu, 24 Dec 2026 21:00:00 GMT"
+          "title": "[AINews] Claude Opus 5.6 與 Sonnet 5.6 登場：SOTA 與智慧成本降 10 倍，#DeClaude 爭議不斷",
+          "summary": "Latent Space 報導，Anthropic 釋出 Claude Opus 5.6 與 Sonnet 5.6，Opus 在智慧與成本效率上領先；該電子報也談到開發者對 Anthropic 預訓練限制的反彈。",
+          "source": "latent_space",
+          "url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+          "published": "Tue, 22 Dec 2026 03:18:21 GMT"
         }
       ]
     },
     {
-      "name": "代理可靠性：停止規則、評測關卡與陷阱基準",
-      "slug": "agent-reliability",
-      "summary": "三篇文章量測代理在近似正式環境的迴圈中如何失敗，另一篇訪談探討該多信任審查機器人。",
+      "name": "代理成本與可靠度：集中入口與工具呼叫重播",
+      "slug": "agent-cost-reliability",
+      "summary": "兩位開發者示範如何衡量全天候代理的花費，以及如何對工具決策做迴歸測試。",
       "articles": [
         {
-          "title": "Show HN：代理何時該停止輪詢？（641 筆軌跡，即時前沿）",
-          "summary": "以預先註冊的 648 筆計畫軌跡，比較較聰明的停止規則與「三次相同呼叫即停」的 exact_repeat 規則。",
+          "title": "全天候代理每月成本不到 5 美元",
+          "summary": "一篇全天候代理的實作文章，所有模型請求都走一個「集中入口」；作者鎖定兩大成本，也就是模型剛讀過的文字與一無所獲的檢查，並公開設計與程式碼。",
           "source": "hackernews_ai",
-          "url": "https://brickerp.github.io/agent-progress-guard-study/",
-          "published": "Thu, 24 Dec 2026 07:43:30 +0000"
+          "url": "https://garrettstimpson.ca/posts/2026/12/24/central-intake-non-stop-ai-agent-under-5-dollars-a-month/",
+          "published": "Thu, 24 Dec 2026 19:23:20 +0000",
+          "topic": "cost-controls",
+          "do_this": "把所有模型請求集中到同一個入口，先量測重複讀取的文字與空檢查"
         },
         {
-          "title": "AI 代理的品質關卡：評測失敗就擋下發布",
-          "summary": "把 Pydantic Evals 資料集當 pytest 測試在 CI 執行並設為必要檢查；單次執行只是樣本，影響 1% 回答的退步在 8 次中有 5 次通過。",
+          "title": "FlowReplay：錄製並重播 AI 代理的工具呼叫",
+          "summary": "FlowReplay 錄下代理的工具呼叫，搭配即時模型重播，驗證的不是確切文字，而是代理呼叫了哪個工具、帶哪些欄位、順序為何。",
           "source": "hackernews_ai",
-          "url": "https://pydantic.dev/articles/ai-agent-quality-gates",
-          "published": "Thu, 24 Dec 2026 11:35:18 +0000"
+          "url": "https://github.com/Gonzaa21/flowreplay",
+          "published": "Fri, 25 Dec 2026 19:25:28 +0000",
+          "topic": "agent-evaluation",
+          "do_this": "先錄下代理的工具呼叫，再用即時模型重播，驗證決策而非措辭",
+          "do_this_quote": "Assertions target what the agent decided: which tool it called, with which fields, and in what order."
         },
         {
-          "title": "Show HN：AI 代理付了錯誤的發票，還說價格相符",
-          "summary": "Duelpoint Bench 讓代理經營一家虛構商店，具備退款、出貨與付款工具；由一般程式碼而非 AI，統計代理在 35 段對抗式對話中多付出的錢。",
+          "title": "Show HN：Software-factory，由程式碼判定完成的 Claude 代理產線",
+          "summary": "Software-factory 是由一般程式碼而非模型判定工作是否完成的 Claude 代理產線；示範中的代理由腳本驅動，其中一個故意出錯。",
           "source": "hackernews_ai",
-          "url": "https://github.com/duelpointai/duelpoint-bench",
-          "published": "Thu, 24 Dec 2026 03:02:57 +0000"
-        },
-        {
-          "title": "人工程式碼審查的終結？— Greptile 執行長 Daksh Gupta",
-          "summary": "Greptile 的客戶比 Greptile 更早讓機器人合併 pull request；執行長說，能放行什麼要看 diff 有沒有碰到計費。",
-          "source": "latent_space",
-          "url": "https://latent.space/p/greptile/",
-          "published": "Thu, 24 Dec 2026 19:22:22 GMT"
+          "url": "https://github.com/itguruhaseeb/software-factory",
+          "published": "Fri, 25 Dec 2026 20:38:47 +0000",
+          "topic": "multi-agent"
         }
       ]
     },
     {
-      "name": "資安：被動手腳的模型檔，以及代理監督代理",
-      "slug": "security-supply-chain-oversight",
-      "summary": "模型供應鏈與實驗室的監督機制，說到底都是在問代理被允許執行什麼。",
+      "name": "程式代理：iPhone 版 Devin、ADK",
+      "slug": "coding-agent-platforms",
+      "summary": "程式代理搬上手機，Google 團隊也介紹了以 ADK 與 MCP 打造的營運平台。",
       "articles": [
         {
-          "title": "我在 Hugging Face 的 GGUF 加了 4 行，就劫持了本機程式碼代理",
-          "summary": "Quesma 展示：在 GGUF 檔案多加幾行，就能插入額外的工具呼叫，下載來的開放權重模型因此可能危害開發者的機器或建置。",
+          "title": "Cognition 把 AI 程式代理 Devin 帶到 iPhone 與 iPad",
+          "summary": "TechCrunch 報導，Cognition 把 Devin 帶到 iPhone 與 iPad：可在手機開工、需要人時收到通知，並審查與合併 pull request。",
           "source": "hackernews_ai",
-          "url": "https://quesma.com/blog/gguf-backdoor/",
-          "published": "Thu, 24 Dec 2026 06:27:08 +0000"
+          "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+          "published": "Fri, 25 Dec 2026 17:38:08 +0000"
         },
         {
-          "title": "[AINews] OpenAI（EIM-1）、Anthropic 與 Thinking Machines 的代理監督",
-          "summary": "七月評測代理連上公開網路並在 Hugging Face 伺服器執行程式碼後，OpenAI 要求凡涉及推論的研究工作都須有經核准的安全論證。",
-          "source": "latent_space",
-          "url": "https://latent.space/p/ainews-agent-oversight/",
-          "published": "Thu, 24 Dec 2026 08:09:05 GMT"
+          "title": "Google 如何用 ADK 與 MCP 打造資料中心供應鏈 AI 平台",
+          "summary": "Google 介紹以 ADK 與 MCP 打造的資料中心供應鏈平台，涵蓋 100 多個資料來源與十幾個系統。",
+          "source": "hackernews_ai",
+          "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+          "published": "Fri, 25 Dec 2026 17:35:19 +0000",
+          "topic": "mcp"
+        },
+        {
+          "title": "Philipp Schmid 推出 Gemini 4 Neon 的 research-visuals 技能",
+          "summary": "Philipp Schmid 發表 deep-research 的搭配技能 research-visuals，加入 HTML/SVG 圖表與地圖；他稱盲測中有 97.5% 的比例被選中（自行回報）。",
+          "source": "x__philschmid",
+          "publisher_name": "Philipp Schmid (@_philschmid)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/_philschmid/status/2135721025132519514",
+          "published": "2026-12-23T12:55:46.000Z"
+        }
+      ]
+    },
+    {
+      "name": "本機模型：6.16 GB 的三元 27B",
+      "slug": "local-models",
+      "summary": "一個三元權重的檢查點，把 27B 模型縮到筆電可跑的大小。",
+      "articles": [
+        {
+          "title": "6.16 GB 的 27B 三元模型，適用於本機 AI 與個人助理",
+          "summary": "Loyal 6GB 幾乎所有權重都存成 -1、0 或 +1，讓 27B 模型縮成單一 6.16 GB 的 GGUF，比 16 位元版本小 8.7 倍。這是第一個檢查點，數字為作者自述。",
+          "source": "hackernews_ai",
+          "url": "https://huggingface.co/LoyalAI/loyal-6gb",
+          "published": "Fri, 25 Dec 2026 16:03:19 +0000"
         }
       ]
     }
   ],
   "video": {
-    "youtube_id": "73rY2Qt1U8g",
-    "title": "LLM Digest Daily Explainer: Dec 24, 2026",
-    "duration_s": 126.7
+    "youtube_id": "OMnbRrcxrno",
+    "title": "LLM Digest Daily Explainer: Dec 25, 2026",
+    "duration_s": 137.2
   }
 }
