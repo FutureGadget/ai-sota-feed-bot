@@ -179,6 +179,11 @@
   "brief_source": "6d6ea2f195669701",
   "written_at": "2026-12-22T21:37:34.913955+00:00"
  },
+ "d3e91c42d8c7b0a3": {
+  "brief": "The authors show that on the Temporal Graph Benchmark, candidate lists for temporal link prediction can leak the correct answer: for sources with long histories, a positive the source visited before makes the list one candidate longer. An audit confirms this on every query of four shipped test files. Rankers trained on these lists, especially list-aware ones, learn this composition as a shortcut, and their mean reciprocal rank on affected repeat positives drops by up to 66.6 points when the lists hide it. The authors propose a generator that fixes the number of historical candidates, including the positive, and provides a closed-form posterior for the list. A list-aware ranker trained on these lists keeps its accuracy on both list types, and an MLP matches it when its negatives and scores are corrected for sampling probability.",
+  "brief_source": "0700e79209d790fe",
+  "written_at": "2026-12-25T03:09:25.913661+00:00"
+ },
  "d412c07a03debe4c": {
   "brief": "The authors argue that a memory plugin hosted by another agent cannot assume it owns the transcript, so they define losslessness as an occurrence contract: each message in the host transcript must be stored, replays must create no new entries, and ambiguous cases default to a marked copy. Tested against a stub host, the contract reproduced a known shipped loss in which a changed reply lacking a timestamp or message id was not stored. A storage audit of LCM-X v0.30.4 and v0.30.3 printed FAIL on 3 and 2 row pairs respectively, and a later hand check explained all five cases, while a log check found a distinct stored match for each of the 932 prompts sent per version across 938 calls. The leaderboard results cited for LCM-X are from v0.28.0-era rows that ran no compaction or host ingest path and used a different retrieval baseline, so they do not substitute for this audit. The authors also warn that a text matcher found none of one PersonaMem-v2 category's 509 dev gold turns in the delivered context, so those benchmark scores need careful interpretation.",
   "brief_source": "3d3e63b2371000f6",
