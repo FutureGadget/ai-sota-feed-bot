@@ -22,9 +22,10 @@ exact source.
 - exact `source_url` copied from the input bundle
 - matching `source_sid`
 - `problem`, `apply`, and `result`
+- `topic_url`, the Agent Know-How topic whose page lists the card
 - `evidence.kind` and `evidence.note`
 
-`evergreen` cards represent durable wiki guidance. They require `topic_url`,
+`evergreen` cards represent durable wiki guidance. They
 remain visible on `/playbook`, and are not eligible for recap embedding unless
 a future agent run creates a separate source-backed card.
 
@@ -61,5 +62,5 @@ The inline block uses the Playbook hierarchy:
 4. Evidence label and guide link
 
 The article title continues to link to the original source. The guide link uses
-the related `/topic/<slug>` page when present, otherwise the canonical Playbook
-edition.
+the card on its `/topic/<slug>#<card id>` page when present, otherwise the
+canonical Playbook edition.

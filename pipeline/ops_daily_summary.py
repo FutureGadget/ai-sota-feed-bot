@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import home_section_metrics
+import topic_links
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -167,6 +168,15 @@ def home_sections_log_fields(block: dict[str, Any] | None) -> str:
     )
 
 
+def topic_links_log_fields(block: dict[str, Any]) -> str:
+    return (
+        f" topic_links_cards={block['cards']}"
+        f" topic_links_concepts={block['concepts']}"
+        f" topic_links_unlinked={','.join(block['unlinked']) or 'none'}"
+        f" topics_without_links={','.join(block['topics_without_links']) or 'none'}"
+    )
+
+
 def main() -> None:
     processed_idx = load_json(ROOT / "data" / "processed" / "runs_index.json", [])
     ingest_rows = load_jsonl(ROOT / "data" / "health" / "ingest_runs.jsonl")
@@ -210,6 +220,8 @@ def main() -> None:
         datetime.now(timezone.utc).date(),
     )
 
+    summary["topic_links"] = topic_links.coverage(ROOT / "data")
+
     tune = load_json(ROOT / "data" / "feedback" / "source_adjustments.json", None)
     if isinstance(tune, dict):
         adjustments = tune.get("adjustments") or {}
@@ -240,6 +252,7 @@ def main() -> None:
         f"weekly_returning_rate={ns['returning_rate'] if ns else None} "
         f"weekly_single_page_readers={ns.get('single_page_readers') if ns else None}"
         + home_sections_log_fields(summary["home_sections"])
+        + topic_links_log_fields(summary["topic_links"])
     )
 
 

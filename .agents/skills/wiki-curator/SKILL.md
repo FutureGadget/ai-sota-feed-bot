@@ -43,7 +43,7 @@ python .agents/skills/wiki-curator/scripts/build_wiki_input.py
 ```
 Writes `data/wiki/input/latest.json`: recent stories, plus every topic with
 its themes and entry counts. `stories[]` holds one row per story with `areas`,
-the obstacle areas its text matches. Stories already filed are not in the
+the problem areas its text matches. Stories already filed are not in the
 bundle.
 
 Stories are joined to the Jev classification from
@@ -67,7 +67,9 @@ The topic and theme come from the obstacle the source actually demonstrates,
 not from `judge_category`. For each genuinely new development:
 
 1. Pick the topic it belongs to. Create a new topic page only for a
-   substantial cluster that fits no existing topic.
+   substantial cluster that fits no existing topic. A new page, obstacle or
+   solution, needs an `area:` from `config/wiki_schema.md`; it groups the topic
+   on `/map`.
 2. Pick the theme. Add a theme to the page's `themes:` only when no existing
    theme fits and the topic has at most 5 themes.
 3. Write one entry file `data/wiki/entries/<slug>/<today>-<name>.md`:
@@ -94,6 +96,8 @@ Never invent sources: every sid must exist in `data/stories/index.json`, every
   or merge (edit `themes:` and the affected entries' `theme:`).
 - **Misfiled entries** — an entry that belongs under another topic: move the
   file to that topic's directory (keep its filename) and fix `theme:`.
+- **Links from other sections** — never delete or rename a topic page that
+  Playbook cards or Foundations concepts link to; `build_wiki.py` names them.
 - **Graph** — orphan topics (no edges), `stub` pages, contradictions between
   pages.
 `build_wiki.py --check` catches the mechanical problems (caps, unknown themes,
@@ -133,7 +137,8 @@ own page and `entries/<slug>/` directory, validating with
 `build_wiki.py --check --slug <slug>`.
 
 ## Where it shows up
-- `/map`: obstacle→solution map with a cross-wiki "Recently filed" list.
-- `/topic/<slug>`: TL;DR, Latest updates, overview, then entries grouped by
+- `/map`: every topic by problem area with a cross-wiki "Recently filed" list.
+- `/story/<sid>`: links back to each topic whose entries cite the story.
+- `/topic/<slug>`: TL;DR, Playbook techniques, Foundations concepts, Latest updates, overview, then entries grouped by
   theme (newest first, older ones collapsed), each linking to its sources.
 - API: `/api/topics`, `/api/topics?slug=<slug>`.

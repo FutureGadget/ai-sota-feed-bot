@@ -164,6 +164,10 @@ annotations and `apply` is the hero, the `playbook` skill keeps `problem` and
 load-bearing for the rail/coverage index and should be set when clear. See
 `.agents/skills/playbook/SKILL.md`.
 
+Every card names its Agent Know-How topic in `topic_url`, and that topic's page
+lists it under "What to try" (`docs/product-specs/agent-wiki.md`, "Links to the
+other sections").
+
 Regression coverage: `tests/test_playbook_surface.py`.
 
 ## Status / follow-ups

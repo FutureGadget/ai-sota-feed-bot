@@ -81,6 +81,9 @@ numbers are not allowed; editorial inference must be labeled.
 - Map: what problem/solution graph the builder is navigating.
 - Foundations: why the underlying mechanism behaves that way.
 
+Every concept names at least one topic in `related_topics`, and each of those
+topic pages lists it under "Understand why".
+
 Foundations links to `/map`, `/playbook`, storylines, and stories, but its
 source of truth is `data/foundations/concepts/*.md`.
 

@@ -21,14 +21,14 @@ and it is on-brand: anti-hype, one shared deterministic structure, sources
 visible.
 
 ## The two surfaces
-- **`/map`** — the index. Obstacle **areas** (memory, reliability, tool use,
-  cost, …) → obstacles → their linked solutions. The reader's entry point into
-  the graph.
+- **`/map`** — the index. Eleven problem **areas** (evals, security, memory,
+  cost, …), each listing its obstacles and its solutions. Every topic has one
+  area. The reader's entry point into the graph.
 - **`/topic/<slug>`** — a single node (obstacle or solution): a short
   synthesized overview (TL;DR, state of the art, why it matters), a *Latest
-  updates* list, then every development as a dated, sourced **entry** grouped
-  by **theme**, plus cross-links to the other side of the graph and related
-  storylines.
+  updates* list, the Playbook techniques to try for the problem, then every development as a dated, sourced **entry** grouped
+  by **theme**, plus cross-links to the other side of the graph, the
+  Foundations concepts behind it and related storylines.
 
 ## How it's produced (the loop)
 ```text
@@ -49,12 +49,12 @@ web/map.html + web/topic/*.html        /api/topics, /api/topics?slug=
   prose), mirroring `storyline-editor`/`daily-summary`. Committing
   `data/wiki/` *is* publishing.
 - **Serving is deterministic.** `build_wiki.py` validates the schema invariants
-  (`config/wiki_schema.md`) — valid/unique slugs, known obstacle areas, no
+  (`config/wiki_schema.md`) — valid/unique slugs, a known area on every topic, no
   dangling edges, edges symmetrized, and **every evidence sid + storyline slug
   must resolve** — so a broken page fails the build before it can ship.
 
 ## Schema & taxonomy
-The obstacle areas, page format, the three operations (ingest / lint / query),
+The areas, page format, the three operations (ingest / lint / query),
 and the validation invariants live in **`config/wiki_schema.md`** (the contract).
 The maintenance routine is **`.agents/skills/wiki-curator/`**.
 
@@ -64,6 +64,32 @@ Its repository-owned scheduler definition is
 scheduler provisions unrestricted push permission for this repository and
 injects only `.agents/routines/wiki-curator-daily/prompt.md` into agent context.
 The prompt runs a seven-day ingest window plus a full graph lint.
+
+## Links to the other sections
+A topic page is where the sections about one problem meet
+(`pipeline/topic_links.py`, 2026-12-25). No link is stored: each render joins
+them from fields the routines already write, so a routine that adds an item
+adds its links in the same run.
+
+| Link | Comes from | Shown on |
+|---|---|---|
+| Topic → Playbook technique | the card's `topic_url` | "What to try" on the topic page: three techniques, the rest folded. Measured results first, then the newest |
+| Topic → Foundations concept | the concept's `related_topics` | "Understand why" on the topic page |
+| Story → topic or concept | the story ids that entries, cards and concepts cite | "Know-how that builds on this" on the story page |
+
+A missing or broken link is caught in four places:
+
+1. The routine's own build fails: a card without `topic_url`, a concept without
+   `related_topics`, a topic without `area`, or the removal of a topic that
+   published cards or concepts link to.
+2. The routine renders and stages `web/topic/` in every language with its
+   source (`tests/test_routine_staging.py`).
+3. `tests/test_topic_links.py` fails when published data has an unlinked item
+   or a committed topic page lacks one.
+4. The daily ops summary logs `topic_links_unlinked` and
+   `topics_without_links`.
+
+The hourly render skips a link it cannot resolve, so a gap never stops the feed.
 
 ## Relationship to storylines
 Separate graphs, cross-linked. Storylines cluster stories over *time*; the wiki
@@ -85,8 +111,9 @@ hand-edit them.** Each surface spends its one expressive idea differently:
   scannable bipartite graph, not a grid of topic cards, and is *not* a canvas
   visualization (it stacks cleanly on mobile and is fully keyboard/screen-reader
   navigable). A monospace **area legend** at the top doubles as a jump nav and
-  conveys the breadth of the problem space; a trailing **"Solutions in this map"**
-  index keeps every solution node one click away (and crawlable). Entry points:
+  conveys the breadth of the problem space. A solution has a row in its own area
+  too, with the obstacles it addresses on the right (2026-12-25; it replaced a
+  trailing "Solutions in this map" list). Entry points:
   `wiki_map_body` (pure, testable) + `render_map_page`.
 - **`/topic/<slug>` — problem readout.** (Layout below predates the
   2026-10-06 hub/entry split — see that section for the current page order.)

@@ -395,7 +395,7 @@ class PlaybookEdition:
     lang: dict
 
 
-def _playbook_edition(ctx: Context, day: str, source: dict, count: int | None) -> PlaybookEdition:
+def playbook_edition(ctx: Context, day: str, source: dict, count: int | None) -> PlaybookEdition:
     """An edition's title and first ``count`` cards (every card for None) in the page's language.
 
     The translation is shown only when it is current and complete for the title and every card shown.
@@ -423,7 +423,7 @@ def playbook(ctx: Context, cfg: dict) -> Section | None:
     if not found:
         return None
     day, source, updated = found
-    shown = _playbook_edition(ctx, day, source, cfg["cards"])
+    shown = playbook_edition(ctx, day, source, cfg["cards"])
     cards = [
         {"title": c["title"], "area": text(o.get("area")), "problem": c["problem"], "apply": c["apply"], "result": c["result"], "effort": text(o.get("effort"))}
         for o, c in shown.cards
@@ -697,7 +697,7 @@ def _technique_items(ctx: Context, cfg: dict) -> list[LessonItem]:
 
             def entry(day: str = day, source: dict = source, position: int = position) -> dict:
                 if day not in editions:
-                    editions[day] = _playbook_edition(ctx, day, source, None)
+                    editions[day] = playbook_edition(ctx, day, source, None)
                 original, shown = editions[day].cards[position]
                 return {
                     "id": original["id"], **_playbook_links(ctx, day), "title": shown["title"],

@@ -1,0 +1,171 @@
+"""What the other sections hold for each Agent Know-How topic.
+
+Nothing here is stored. Each routine writes one field in its own source file,
+and every render joins them again:
+
+- a Playbook card names its topic in ``topic_url``;
+- a Foundations concept names its topics in ``related_topics``;
+- a wiki entry (or a concept) names the stories it cites in ``evidence``.
+
+``build_playbook_index.py`` and ``build_foundations.py`` reject a card or a
+concept without a topic, and ``build_wiki.py`` rejects a wiki that lost a topic
+others link to (``linked_topics``). The join itself skips a link it cannot
+resolve, so one bad record never stops the hourly render; ``coverage`` counts
+what it skipped for the daily ops summary.
+"""
+
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Iterator
+
+TOPIC_PREFIX = "/topic/"
+# A measured result is worth more to a builder than a claimed one.
+EVIDENCE_ORDER = {"source-measured": 0, "source-claimed": 1}
+
+
+@dataclass(frozen=True)
+class Technique:
+    """One Playbook card as a topic page shows it."""
+
+    id: str
+    day: str
+    text: dict[str, str]  # title, problem, apply and result in the page's language
+    lang: str | None  # "en" on a localized page whose edition has no current translation
+    effort: str
+    evidence: str
+    source: str
+    source_url: str
+
+
+@dataclass(frozen=True)
+class Link:
+    href: str
+    title: str
+    lang: str | None = None
+
+
+@dataclass(frozen=True)
+class TopicLinks:
+    techniques: dict[str, list[Technique]] = field(default_factory=dict)  # topic slug -> cards, best first
+    concepts: dict[str, list[Link]] = field(default_factory=dict)  # topic slug -> Foundations concepts
+    stories: dict[str, list[Link]] = field(default_factory=dict)  # story sid -> pages that build on it
+
+
+def _read(path: Path) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _editions(data_dir: Path) -> Iterator[tuple[str, dict]]:
+    for path in sorted((data_dir / "playbook").glob("[0-9]*.json")):
+        edition = _read(path)
+        if isinstance(edition, dict):
+            yield path.stem, edition
+
+
+def _cards(edition: dict) -> Iterator[dict]:
+    return (c for c in edition.get("cards") or [] if isinstance(c, dict))
+
+
+def _concepts(data_dir: Path) -> dict[str, dict]:
+    return (_read(data_dir / "foundations" / "index.json") or {}).get("concepts") or {}
+
+
+def card_topic(card: dict) -> str:
+    url = str(card.get("topic_url") or "")
+    return url.removeprefix(TOPIC_PREFIX) if url.startswith(TOPIC_PREFIX) else ""
+
+
+def linked_topics(data_dir: Path) -> dict[str, list[str]]:
+    """Each topic a published card or concept links to, with the ids that link to it."""
+    out: dict[str, list[str]] = defaultdict(list)
+    for _day, edition in _editions(data_dir):
+        for card in _cards(edition):
+            if card_topic(card):
+                out[card_topic(card)].append(str(card.get("id")))
+    for slug, concept in _concepts(data_dir).items():
+        for topic in concept.get("related_topics") or []:
+            out[topic["slug"]].append(slug)
+    return dict(out)
+
+
+def load(data_dir: Path, web_dir: Path, locale: str) -> TopicLinks:
+    """The links of every topic and story, in ``locale``'s text where its translation is current."""
+    import home_sections
+
+    ctx = home_sections.Context(locale=locale, data_dir=data_dir, web_dir=web_dir)
+    nodes = (_read(data_dir / "wiki" / "index.json") or {}).get("nodes") or {}
+    techniques: dict[str, list[Technique]] = defaultdict(list)
+    concepts: dict[str, list[Link]] = defaultdict(list)
+    stories: dict[str, list[Link]] = defaultdict(list)
+
+    def cite(sid: str, link: Link) -> None:
+        if sid and link not in stories[sid]:
+            stories[sid].append(link)
+
+    for slug, node in nodes.items():
+        for evidence in node.get("evidence") or []:
+            cite(evidence.get("sid"), Link(f"{TOPIC_PREFIX}{slug}", node["title"]))
+
+    for day, edition in _editions(data_dir):
+        shown = home_sections.playbook_edition(ctx, day, edition, None)
+        for card, text in shown.cards:
+            topic = card_topic(card)
+            if topic not in nodes or not all(text.values()):
+                continue
+            techniques[topic].append(
+                Technique(
+                    id=str(card.get("id")),
+                    day=day,
+                    text=text,
+                    lang=shown.lang.get("lang"),
+                    effort=str(card.get("effort") or ""),
+                    evidence=str((card.get("evidence") or {}).get("kind") or ""),
+                    source=str(card.get("source") or ""),
+                    source_url=str(card.get("source_url") or ""),
+                )
+            )
+            cite(card.get("source_sid"), Link(f"{TOPIC_PREFIX}{topic}", nodes[topic]["title"]))
+    for cards in techniques.values():
+        cards.sort(key=lambda t: (t.day, t.id), reverse=True)
+        # Cards in the page's language come before the ones it can only show in English.
+        cards.sort(key=lambda t: (t.lang is not None, EVIDENCE_ORDER.get(t.evidence, len(EVIDENCE_ORDER))))
+
+    for slug, concept in _concepts(data_dir).items():
+        if concept.get("status") != "active":
+            continue
+        artifact = ctx.translation("foundations", slug, concept)
+        english = {"title": concept["title"]}
+        shown_text, lang = ctx.pick(english, {"title": artifact["title"]} if artifact and artifact.get("title") else None)
+        for topic in concept.get("related_topics") or []:
+            if topic["slug"] in nodes:
+                concepts[topic["slug"]].append(Link(f"/foundations/{slug}", shown_text["title"], lang.get("lang")))
+        for evidence in concept.get("evidence") or []:
+            cite(evidence.get("sid"), Link(f"/foundations/{slug}", concept["title"]))
+    return TopicLinks(dict(techniques), dict(concepts), {sid: links for sid, links in stories.items() if links})
+
+
+def coverage(data_dir: Path) -> dict[str, Any]:
+    """How much of each section is linked, for the daily ops summary."""
+    nodes = (_read(data_dir / "wiki" / "index.json") or {}).get("nodes") or {}
+    cards = [(str(c.get("id")), card_topic(c)) for _day, edition in _editions(data_dir) for c in _cards(edition)]
+    concepts = {
+        slug: [t["slug"] for t in concept.get("related_topics") or []] for slug, concept in _concepts(data_dir).items()
+    }
+    linked = linked_topics(data_dir)
+    return {
+        "cards": len(cards),
+        "concepts": len(concepts),
+        "topics": len(nodes),
+        "unlinked": sorted(
+            [card for card, topic in cards if topic not in nodes]
+            + [slug for slug, topics in concepts.items() if not topics or not set(topics) <= set(nodes)]
+        ),
+        "topics_without_links": sorted(slug for slug in nodes if slug not in linked),
+    }

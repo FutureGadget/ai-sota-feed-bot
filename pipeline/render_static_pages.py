@@ -67,6 +67,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import functools
 import hashlib
 import json
 import math
@@ -74,6 +75,7 @@ import os
 import re
 import sys
 from collections import Counter
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from html import escape, unescape
@@ -91,8 +93,10 @@ import locales  # noqa: E402
 import mechanical_why  # noqa: E402
 import render_home  # noqa: E402
 import source_labels  # noqa: E402
+from build_wiki import AREA_LABELS  # noqa: E402
 from build_storylines import WEAK as STORYLINE_WEAK, title_tokens  # noqa: E402
 from story_store import load_store, parse_dt, story_sid  # noqa: E402
+import topic_links  # noqa: E402
 import watch as watch_entities  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1188,18 +1192,21 @@ def render_intro(recap: dict, label: str = "In 30 seconds") -> str:
 
 
 
+EVIDENCE_LABELS = {
+    "source-measured": "Source measured",
+    "source-claimed": "Source claim",
+    "editorial-inference": "Editorial inference",
+}
+
+
 def render_playbook_takeaway(card: dict, track: str) -> str:
     """Render one validated source-backed Playbook card inside a recap item."""
     evidence = card.get("evidence") if isinstance(card.get("evidence"), dict) else {}
     evidence_kind = str(evidence.get("kind") or "")
-    evidence_label = {
-        "source-measured": "Source measured",
-        "source-claimed": "Source claim",
-        "editorial-inference": "Editorial inference",
-    }.get(evidence_kind, "")
+    evidence_label = EVIDENCE_LABELS.get(evidence_kind, "")
     topic_url = str(card.get("topic_url") or "")
     edition_date = str(card.get("edition_date") or "")
-    primary_url = topic_url if topic_url.startswith("/topic/") else (
+    primary_url = f"{topic_url}#{card.get('id')}" if topic_url.startswith("/topic/") else (
         f"/playbook?date={quote(edition_date)}" if edition_date else "/playbook"
     )
     return (
@@ -2897,7 +2904,7 @@ def story_watch_html(rec: dict) -> str:
     )
 
 
-def render_story_body(rec: dict, index: StoryIndex) -> str:
+def render_story_body(rec: dict, index: StoryIndex, learn: Sequence[topic_links.Link] = ()) -> str:
     parts = []
     context_parts = []
     storyline_of = index.storyline_of
@@ -2943,6 +2950,12 @@ def render_story_body(rec: dict, index: StoryIndex) -> str:
 
     elif img_html:
         parts.append(f'<div class="story-lead">{img_html}</div>')
+
+    if learn:
+        parts.append(
+            '<div class="tldr" style="margin-top:1.2rem"><p class="tldr-label">Know-how that builds on this</p>'
+            f"<ul>{topic_link_items(learn)}</ul></div>"
+        )
 
     if context_parts:
         parts.append(f'<div class="story-context-grid">{"".join(context_parts)}</div>')
@@ -3137,6 +3150,7 @@ def render_story_pages(
     stories: dict[str, dict],
     storyline_of: dict[str, tuple] | None = None,
     i18n_pages: dict[str, list[dict]] | None = None,
+    links: topic_links.TopicLinks = topic_links.TopicLinks(),
 ) -> tuple[list[tuple[str, str | None]], int]:
     """Render web/story/<sid>.html for every stored story.
 
@@ -3221,7 +3235,7 @@ def render_story_pages(
             recap_title="",  # replaced by linked title below
             recap_range="",
             intro_html="",
-            body_html=render_story_body(rec, index),
+            body_html=render_story_body(rec, index, links.stories.get(sid, ())),
             image=image,
             robots="" if indexable else "noindex,follow",
             json_ld=[
@@ -3933,6 +3947,11 @@ def render_storyline_pages(
     return sitemap_entries
 
 
+@functools.cache
+def locale_topic_links(locale: str) -> topic_links.TopicLinks:
+    return topic_links.load(ROOT / "data", WEB_DIR, locale)
+
+
 def load_wiki() -> dict:
     """The compiled agent-engineering wiki (pipeline/build_wiki.py output)."""
     return load_json(WIKI_DIR / "index.json") or {}
@@ -4017,15 +4036,6 @@ WIKI_PAGE_CSS = """\
     .map-solutions a:hover { text-decoration:underline; }
     .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
 
-    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
-    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
-      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
-    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
-    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
-    .map-sol-list a { text-decoration:none; }
-    .map-sol-list a:hover { text-decoration:underline; }
-
     /* ---- /topic : problem readout ---- */
     .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
     .topic-lead p { margin:0; }
@@ -4038,6 +4048,19 @@ WIKI_PAGE_CSS = """\
     .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .topic-xlinks a { text-decoration:none; font-weight:600; }
     .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-techniques { margin:1.8rem 0 0; scroll-margin-top:5rem; }
+    .topic-technique { margin:0; padding:1.05rem 0 1.1rem; border:0; border-top:1px solid var(--border);
+      border-radius:0; background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .topic-technique:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .topic-technique h3 { margin:0 0 .35rem; font-size:1.15rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .topic-technique h3 a { color:inherit; text-decoration:none; }
+    .topic-technique h3 a:hover { color:var(--accent); }
+    .topic-technique p { margin:0 0 .6rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .topic-technique .technique-problem, .topic-technique .technique-result { font-size:.9375rem; color:var(--muted); }
+    .technique-apply > span:first-child, .technique-result > span:first-child { display:block;
+      font-family:var(--font-mono); font-size:.8125rem; font-weight:700; color:var(--accent); }
+    .topic-technique .entry-meta { margin:0; }
 
     .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
       gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
@@ -4240,7 +4263,8 @@ def wiki_topic_hero(node: dict) -> str:
     kind = node.get("kind", "")
     bits = [f'<span class="on">{escape(KIND_BADGE.get(kind, kind))}</span>']
     if node.get("area"):
-        bits.append(escape(str(node["area"])))
+        area = str(node["area"])
+        bits.append(f'<a href="/map#area-{escape(_slugify_area(area))}">{escape(AREA_LABELS.get(area, area))}</a>')
     if node.get("status"):
         bits.append(escape(str(node["status"])))
     n_entries = int(node.get("entry_count") or len(node.get("entries") or []))
@@ -4266,6 +4290,8 @@ def wiki_topic_hero(node: dict) -> str:
 
 # Entries shown per theme before the rest collapse behind "Show N earlier".
 WIKI_THEME_VISIBLE = 3
+# Playbook techniques a topic page shows before the rest collapse.
+TOPIC_TECHNIQUES_VISIBLE = 3
 # Entries in a topic page's "Latest updates" list.
 WIKI_LATEST_ON_TOPIC = 5
 # Entries in /map's cross-wiki "Recently filed" list.
@@ -4324,6 +4350,60 @@ def wiki_entry_html(entry: dict, nodes: dict) -> str:
     )
 
 
+def topic_link_items(links: Sequence[topic_links.Link]) -> str:
+    return "".join(
+        f'<li><a href="{escape(link.href)}"{lang_attr(link.lang)}>{escape(squeeze(link.title))}</a></li>'
+        for link in links
+    )
+
+
+def lang_attr(lang: str | None) -> str:
+    return f' lang="{escape(lang)}"' if lang else ""
+
+
+def topic_technique_html(card: topic_links.Technique) -> str:
+    """One Playbook card on its topic page (anchor = card id)."""
+    cid = escape(card.id)
+    lang = lang_attr(card.lang)
+    meta = [EVIDENCE_LABELS.get(card.evidence, "")]
+    if card.effort:
+        meta.append(f"{card.effort} effort")
+    source = (
+        f'<a href="{escape(card.source_url)}" target="_blank" rel="noopener" data-track="topic-technique-source">'
+        f"{escape(source_label({'source': card.source}, card.source_url))} →</a>"
+        if card.source_url
+        else ""
+    )
+    edition = f'<a href="/playbook/{escape(card.day)}">Playbook, {escape(wiki_short_date(card.day))}</a>'
+    return (
+        f'<article class="topic-technique" id="{cid}">'
+        f'<h3><a href="#{cid}"{lang}>{escape(card.text["title"])}</a></h3>'
+        f'<p class="technique-problem"{lang}>{escape(card.text["problem"])}</p>'
+        f'<p class="technique-apply"><span>Apply</span><span{lang}>{escape(card.text["apply"])}</span></p>'
+        f'<p class="technique-result"><span>Expected</span><span{lang}>{escape(card.text["result"])}</span></p>'
+        f'<p class="entry-meta">{" · ".join(bit for bit in (*map(escape, filter(None, meta)), source, edition) if bit)}</p>'
+        "</article>"
+    )
+
+
+def topic_techniques_html(cards: list[topic_links.Technique]) -> str:
+    shown, rest = cards[:TOPIC_TECHNIQUES_VISIBLE], cards[TOPIC_TECHNIQUES_VISIBLE:]
+    more = ""
+    if rest:
+        more = (
+            f'<details class="topic-more"><summary>Show {len(rest)} more technique{"" if len(rest) == 1 else "s"}</summary>'
+            + "".join(topic_technique_html(c) for c in rest)
+            + "</details>"
+        )
+    return (
+        '<section class="topic-techniques" id="techniques">'
+        f'<h2 class="topic-dev-title">What to try <span>{len(cards)}</span></h2>'
+        + "".join(topic_technique_html(c) for c in shown)
+        + more
+        + "</section>"
+    )
+
+
 def wiki_latest_list(rows: list[dict], *, with_topic: bool) -> str:
     """Compact dated list of entries -> /topic/<slug>#<id>."""
     items = []
@@ -4342,9 +4422,9 @@ def wiki_latest_list(rows: list[dict], *, with_topic: bool) -> str:
     return f'<ol class="wiki-latest">{"".join(items)}</ol>'
 
 
-def render_topic_body(node: dict, nodes: dict) -> str:
-    """Body for a single /topic/<slug> node: TL;DR lead, graph cross-links,
-    latest updates, the bounded overview (left-rail dossier), developments
+def render_topic_body(node: dict, nodes: dict, links: topic_links.TopicLinks = topic_links.TopicLinks()) -> str:
+    """Body for a single /topic/<slug> node: TL;DR lead, the Playbook techniques
+    for it, graph cross-links and Foundations concepts, latest updates, the bounded overview (left-rail dossier), developments
     grouped by theme, and a collapsed source ledger."""
     parts: list[str] = []
 
@@ -4364,6 +4444,10 @@ def render_topic_body(node: dict, nodes: dict) -> str:
     if lead_html:
         parts.append(f'<div class="topic-lead">{lead_html}</div>')
 
+    techniques = links.techniques.get(str(node.get("slug")), [])
+    if techniques:
+        parts.append(topic_techniques_html(techniques))
+
     # Graph neighborhood: obstacle -> solutions, solution -> obstacles, plus
     # related storylines. This is the reader's next hop across the graph.
     if node.get("kind") == "obstacle":
@@ -4372,7 +4456,13 @@ def render_topic_body(node: dict, nodes: dict) -> str:
         linked, link_label = node.get("obstacles") or [], "→ Addresses"
     linked = [l for l in linked if l.get("slug") in nodes]
     storylines = node.get("related_storylines") or []
+    concepts = links.concepts.get(str(node.get("slug")), [])
     xgroups = []
+    if concepts:
+        xgroups.append(
+            '<div class="topic-xgroup topic-concepts"><span class="topic-xgroup-label">Understand why</span>'
+            f"<ul>{topic_link_items(concepts)}</ul></div>"
+        )
     if linked:
         lis = "".join(
             f'<li><a href="/topic/{escape(l["slug"])}">{escape(squeeze(l["title"]))}</a></li>'
@@ -4488,7 +4578,7 @@ def render_topic_body(node: dict, nodes: dict) -> str:
             "</section>"
         )
 
-    if entries:
+    if entries or techniques:
         parts.append(WIKI_ENTRY_ANCHOR_JS)
     return f'<div class="topic">{chr(10).join(parts)}</div>'
 
@@ -4498,6 +4588,7 @@ def topic_page_html(
     slug: str,
     node: dict,
     nodes: dict,
+    links: topic_links.TopicLinks,
     i18n_pages: dict[str, list[dict]] | None = None,
 ) -> str:
     title = squeeze(node.get("title")) or slug
@@ -4517,7 +4608,7 @@ def topic_page_html(
         recap_range="",
         title_html=wiki_topic_hero(node),
         intro_html="",
-        body_html=render_topic_body(node, nodes),
+        body_html=render_topic_body(node, nodes, links),
         extra_css=WIKI_PAGE_CSS,
         json_ld=[
             article_node(
@@ -4541,6 +4632,7 @@ def topic_page_html(
 def render_topic_pages(
     base_url: str,
     wiki: dict,
+    links: topic_links.TopicLinks,
     i18n_pages: dict[str, list[dict]] | None = None,
 ) -> list[tuple[str, str | None]]:
     """Render web/topic/<slug>.html for every wiki node; return sitemap entries."""
@@ -4552,7 +4644,7 @@ def render_topic_pages(
         if not SLUG_RE.match(slug):
             continue
         updated = iso_or_none(node.get("updated")) or node.get("updated") or None
-        html = topic_page_html(base_url, slug, node, nodes, i18n_pages)
+        html = topic_page_html(base_url, slug, node, nodes, links, i18n_pages)
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / f"{slug}.html").write_text(html, encoding="utf-8")
         written.add(f"{slug}.html")
@@ -4623,56 +4715,60 @@ def wiki_universe_section(wiki: dict) -> str:
     )
 
 
-def wiki_map_row_meta(node: dict) -> str:
-    """'12 entries · updated Oct 5, 2026' under an obstacle on /map."""
+def wiki_map_row_meta(node: dict, links: topic_links.TopicLinks) -> str:
+    """'12 entries · 4 techniques · 2 concepts · updated Oct 5, 2026' under a topic on /map."""
     n = int(node.get("entry_count") or 0)
+    techniques = len(links.techniques.get(node["slug"], []))
+    concepts = len(links.concepts.get(node["slug"], []))
     bits = []
     if n:
         bits.append(f"{n} entr{'y' if n == 1 else 'ies'}")
+    if techniques:
+        bits.append(f"{techniques} technique{'' if techniques == 1 else 's'}")
+    if concepts:
+        bits.append(f"{concepts} concept{'' if concepts == 1 else 's'}")
     if node.get("updated"):
         bits.append(f"updated {escape(wiki_short_date(node.get('updated')))}")
     return f'<p class="map-row-meta">{" · ".join(bits)}</p>' if bits else ""
 
 
-def wiki_map_body(wiki: dict) -> str | None:
+def wiki_map_body(wiki: dict, links: topic_links.TopicLinks = topic_links.TopicLinks()) -> str | None:
     """Build the /map body: the knowledge-universe orbit view (progressive
-    enhancement), then an obstacle → solution adjacency map (areas group
-    obstacles; each obstacle links to the solutions that address it — the
-    edges). A scannable bipartite graph, not a grid of cards. None if no nodes."""
+    enhancement), then every topic in its problem area, obstacles before
+    solutions, each beside the topics it links to (the edges). A scannable
+    graph, not a grid of cards. None if no nodes."""
     nodes = wiki.get("nodes") or {}
     areas = wiki.get("areas") or []
     if not nodes:
         return None
 
+    def row(node: dict) -> str:
+        slug = node["slug"]
+        if node.get("kind") == "obstacle":
+            edges, edge_label = node.get("solutions"), "Solved by"
+        else:
+            edges, edge_label = node.get("obstacles"), "Addresses"
+        items = "".join(
+            f'<li><a href="/topic/{escape(e["slug"])}">{escape(squeeze(e["title"]))}</a></li>'
+            for e in edges or []
+            if e.get("slug") in nodes
+        )
+        return (
+            '<article class="map-row">'
+            f'<div class="map-obstacle"><span class="map-tag">{escape(KIND_LABEL[node["kind"]])}</span>'
+            f'<h3><a href="/topic/{escape(slug)}">{escape(squeeze(node.get("title")) or slug)}</a></h3>'
+            f'<p class="map-summary">{escape(clip(squeeze(node.get("summary")), 180))}</p>'
+            f"{wiki_map_row_meta(node, links)}</div>"
+            f'<div class="map-solutions"><span class="map-tag">{edge_label}</span>'
+            + (f"<ul>{items}</ul>" if items else '<p class="map-none">No linked pages yet.</p>')
+            + "</div></article>"
+        )
+
     blocks: list[str] = []
     legend_links: list[str] = []
-    n_obstacles = 0
     for area in areas:
-        rows = []
-        for slug in area.get("obstacles") or []:
-            node = nodes.get(slug)
-            if not node:
-                continue
-            n_obstacles += 1
-            sols = [s for s in (node.get("solutions") or []) if s.get("slug") in nodes]
-            if sols:
-                sol_items = "".join(
-                    f'<li><a href="/topic/{escape(s["slug"])}">{escape(squeeze(s["title"]))}</a></li>'
-                    for s in sols
-                )
-                sol_html = f'<ul>{sol_items}</ul>'
-            else:
-                sol_html = '<p class="map-none">No solution pages linked yet.</p>'
-            rows.append(
-                '<article class="map-row">'
-                '<div class="map-obstacle"><span class="map-tag">Obstacle</span>'
-                f'<h3><a href="/topic/{escape(slug)}">{escape(squeeze(node.get("title")) or slug)}</a></h3>'
-                f'<p class="map-summary">{escape(clip(squeeze(node.get("summary")), 180))}</p>'
-                f"{wiki_map_row_meta(node)}</div>"
-                '<div class="map-solutions"><span class="map-tag">Solved by</span>'
-                f"{sol_html}</div>"
-                "</article>"
-            )
+        slugs = [*(area.get("obstacles") or []), *(area.get("solutions") or [])]
+        rows = [row(nodes[slug]) for slug in slugs if slug in nodes]
         if rows:
             label = squeeze(area.get("label")) or area.get("area") or ""
             anchor = f"area-{_slugify_area(area.get('area') or label)}"
@@ -4681,30 +4777,15 @@ def wiki_map_body(wiki: dict) -> str | None:
             blocks.append(
                 f'<section class="map-area" id="{escape(anchor)}">'
                 f'<div class="map-area-head"><h2>{escape(label)}</h2>'
-                f'<span class="map-area-meta">{n} obstacle{"" if n == 1 else "s"}</span></div>'
+                f'<span class="map-area-meta">{n} topic{"" if n == 1 else "s"}</span></div>'
                 f'{"".join(rows)}</section>'
             )
-
-    # Trailing index: every solution node, one click from the map.
-    solution_nodes = sorted(
-        (n for n in nodes.values() if n.get("kind") == "solution"),
-        key=lambda n: squeeze(n.get("title")) or n.get("slug", ""),
-    )
-    n_solutions = len(solution_nodes)
-    if solution_nodes:
-        sol_lis = "".join(
-            f'<li><a href="/topic/{escape(n["slug"])}">{escape(squeeze(n.get("title")) or n["slug"])}</a></li>'
-            for n in solution_nodes
-        )
-        blocks.append(
-            '<section class="map-solindex"><h2>Solutions in this map</h2>'
-            f'<ul class="map-sol-list">{sol_lis}</ul></section>'
-        )
+    n_topics = len(nodes)
 
     legend = ""
     if legend_links:
         legend = (
-            '<nav class="map-legend" aria-label="Obstacle areas"><b>Areas</b>'
+            '<nav class="map-legend" aria-label="Problem areas"><b>Problems</b>'
             + '<span class="sep">·</span>'.join(legend_links)
             + "</nav>"
         )
@@ -4734,9 +4815,8 @@ def wiki_map_body(wiki: dict) -> str | None:
         'Each planet is a problem you will eventually hit — memory, cost, evals, security — '
         'linked to the solutions the field actually uses. Every claim is grounded in source articles '
         'already in the feed — one shared structure, no hype.</p>'
-        f'<p class="wiki-readout">{n_obstacles} obstacle{"" if n_obstacles == 1 else "s"}'
-        f'<span class="sep">·</span>{n_solutions} solution{"" if n_solutions == 1 else "s"}'
-        f'<span class="sep">·</span>{len(legend_links)} area{"" if len(legend_links) == 1 else "s"}</p>'
+        f'<p class="wiki-readout">{len(legend_links)} problem area{"" if len(legend_links) == 1 else "s"}'
+        f'<span class="sep">·</span>{n_topics} topic{"" if n_topics == 1 else "s"}</p>'
         f"{legend}</section>"
         + recent
         + wiki_universe_section(wiki)
@@ -4747,9 +4827,9 @@ def wiki_map_body(wiki: dict) -> str | None:
     return body
 
 
-def render_map_page(base_url: str, wiki: dict) -> bool:
+def render_map_page(base_url: str, wiki: dict, links: topic_links.TopicLinks) -> bool:
     """Render web/map.html. False if there are no nodes."""
-    body = wiki_map_body(wiki)
+    body = wiki_map_body(wiki, links)
     if body is None:
         return False
 
@@ -6849,7 +6929,7 @@ def localized_page_html(
     if surface == "storyline":
         return storyline_page_html(base_url, data, story_sids, i18n_pages, card=page["source"])
     if surface == "topic":
-        return topic_page_html(base_url, ident, data, wiki.get("nodes") or {}, i18n_pages)
+        return topic_page_html(base_url, ident, data, wiki.get("nodes") or {}, locale_topic_links(page["locale"]), i18n_pages)
     return foundation_page_html(base_url, ident, data, i18n_pages)
 
 
@@ -7989,6 +8069,7 @@ def main() -> None:
         playbook_index = {}
     wiki = load_wiki()
     foundations = load_foundations()
+    links = locale_topic_links(locales.DEFAULT)
     i18n_page_map = collect_i18n_pages(
         stories,
         storyline_details,
@@ -8000,12 +8081,12 @@ def main() -> None:
     days = render_daily_pages(base_url, story_sids, playbook_index, i18n_page_map)
     weeks = render_weekly_pages(base_url, story_sids, playbook_index, i18n_page_map)
     community_pages = render_community_pages(base_url)
-    story_pages, noindexed = render_story_pages(base_url, stories, storyline_of, i18n_page_map)
+    story_pages, noindexed = render_story_pages(base_url, stories, storyline_of, i18n_page_map, links)
     storyline_pages = render_storyline_pages(
         base_url, storyline_details, active_slugs, story_sids, active_members, i18n_page_map
     )
-    topic_pages = render_topic_pages(base_url, wiki, i18n_page_map)
-    has_map = render_map_page(base_url, wiki)
+    topic_pages = render_topic_pages(base_url, wiki, links, i18n_page_map)
+    has_map = render_map_page(base_url, wiki, links)
     foundation_pages = render_foundation_pages(base_url, foundations, i18n_page_map)
     has_foundations = render_foundations_page(base_url, foundations)
     models_artifact = load_models_artifact()

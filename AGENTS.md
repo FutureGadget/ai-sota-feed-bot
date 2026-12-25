@@ -344,6 +344,12 @@ See `docs/status/home-section-metrics.md`.
     `data/wiki/index.json` and the generated `index.md` catalog; enforces the
     overview word caps and theme/entry rules (deterministic; LLM synthesis is
     the `wiki-curator` routine's job)
+  - `topic_links.py` - joins Playbook cards (`topic_url`), Foundations concepts
+    (`related_topics`) and cited stories to their Agent Know-How topics at every
+    render. Nothing is stored; the routines' validators refuse an item without a
+    topic, `coverage` feeds the ops summary, and `tests/test_topic_links.py`
+    fails on a gap (`docs/product-specs/agent-wiki.md`, "Links to the other
+    sections")
   - `build_foundations.py` — compiles Agent Builder Foundations concept pages
     (`data/foundations/concepts/`) into the served `data/foundations/index.json`;
     enforces section word caps and the dated evidence-list rules
@@ -659,7 +665,7 @@ See `docs/status/home-section-metrics.md`.
     see the localized "ranked because" line instead and the feed translator
     never translates them; read by `pipeline/mechanical_why.py`,
     `lib/mechanical-why.js`, and the home pages (`render_home.py`)
-  - `wiki_schema.md` — contract for the agent-engineering wiki (obstacle areas,
+  - `wiki_schema.md` — contract for the agent-engineering wiki (the 11 areas,
     page format, ingest/lint/query ops, `build_wiki.py` invariants)
   - `foundations_schema.md` — contract for Agent Builder Foundations concept
     pages, evidence tiers, and `build_foundations.py` invariants
@@ -778,7 +784,7 @@ See `docs/status/home-section-metrics.md`.
   `/map` and `/topic/<slug>`), `playbook/` (writes dated **Playbook editions** —
   actionable problem→apply→result cards for agent builders — to
   `data/playbook/<date>.json`, validated by `build_playbook_index.py`, which
-  also requires every `topic_url` to name an existing wiki topic; serves
+  also requires a `topic_url` naming an existing wiki topic on every card; serves
   `/playbook`), `foundations-curator/` (writes durable evidence-tiered concept
   explanations to `data/foundations/concepts/*.md`, validated by
   `build_foundations.py`; serves `/foundations`), `add-source/` (add a feed source
