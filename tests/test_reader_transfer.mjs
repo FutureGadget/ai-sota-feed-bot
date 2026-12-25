@@ -124,12 +124,12 @@ test('json: objects join key by key, local wins a clash, arrays join item by ite
 test('json: unparseable incoming is skipped, unparseable or missing local takes incoming, mismatch keeps local', () => {
   const { next } = mergeStores(
     { ai_feed_saved_items_v1: j({ a: 1 }), ai_feed_hidden_items_v1: '{broken', ai_feed_feedback_v1: j([1]) },
-    { ai_feed_saved_items_v1: '{nope', ai_feed_hidden_items_v1: j({ h: 1 }), ai_feed_feedback_v1: j({ f: 1 }), ai_feed_topic_reads_v1: j({ t: 5 }) }
+    { ai_feed_saved_items_v1: '{nope', ai_feed_hidden_items_v1: j({ h: 1 }), ai_feed_feedback_v1: j({ f: 1 }), ai_feed_storyline_email_follows_v1: j({ t: 5 }) }
   );
   assert.equal(next.ai_feed_saved_items_v1, j({ a: 1 }));
   assert.deepEqual(JSON.parse(next.ai_feed_hidden_items_v1), { h: 1 });
   assert.deepEqual(JSON.parse(next.ai_feed_feedback_v1), [1]);
-  assert.deepEqual(JSON.parse(next.ai_feed_topic_reads_v1), { t: 5 });
+  assert.deepEqual(JSON.parse(next.ai_feed_storyline_email_follows_v1), { t: 5 });
 });
 
 test('json: __proto__ never moves', () => {
@@ -278,7 +278,7 @@ test('messages name what moved, in a natural list', () => {
 });
 
 test('the Paste card shows in the iPhone app with no reading data, until Not now', () => {
-  const empty = { ai_feed_anon_user_id: ID_B, ai_feed_onboarding_done_v1: '1', ai_feed_topic_reads_v1: j({ t: 1 }) };
+  const empty = { ai_feed_anon_user_id: ID_B, ai_feed_onboarding_done_v1: '1', ai_feed_storyline_email_follows_v1: j({ t: 1 }) };
   assert.equal(offersPasteCard({ standalone: true, store: empty, dismissed: false }), true);
   assert.equal(offersPasteCard({ standalone: false, store: empty, dismissed: false }), false, 'a browser tab');
   assert.equal(offersPasteCard({ standalone: undefined, store: empty, dismissed: false }), false, 'Android or desktop');
@@ -309,8 +309,8 @@ test('pasting a code imports it, says what arrived, then reloads', async () => {
 
 test('pasting with no code on the clipboard gives directions, not an error, and writes nothing', async () => {
   for (const [inApp, expected] of [
-    [true, "In Safari, open Editor's Desk and tap Copy reading data, then come back."],
-    [false, "Nothing to paste yet. In the other browser, open Editor's Desk and tap Copy reading data, then come back."],
+    [true, "In Safari, open the menu and tap Copy reading data, then come back."],
+    [false, "Nothing to paste yet. In the other browser, open the menu and tap Copy reading data, then come back."],
   ]) {
     const storage = fakeStorage({});
     const { said, say } = collect();

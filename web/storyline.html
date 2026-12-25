@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Storylines — stories as they develop | LLM Digest</title>
+  <title>Storylines: AI stories as they develop | LLM Digest</title>
   <meta name="description" content="Follow AI stories as they develop across days — launches, follow-ups, hands-on posts, and reactions threaded into one timeline." />
   <link rel="canonical" href="https://www.llm-digest.com/storylines" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-title" content="LLM Digest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LLM Digest" />
-  <meta property="og:title" content="AI Storylines" />
+  <meta property="og:title" content="Storylines" />
   <meta property="og:description" content="Follow AI stories as they develop across days — launches, follow-ups, hands-on posts, and reactions threaded into one timeline." />
   <meta property="og:url" content="https://www.llm-digest.com/storylines" />
   <meta property="og:image" content="https://www.llm-digest.com/og-default.png?v=5def1f03" />
@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
   <script>
     (function () {
@@ -33,7 +33,7 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
   <style>
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
     :root, html[data-theme="light"]{
@@ -215,36 +215,43 @@
     @media (prefers-reduced-motion:reduce) {
       * { scroll-behavior:auto !important; }
     }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
   </style>
 </head>
 <body>
   <main>
+    <!-- pipeline/site_chrome.py writes the site bar, the menu, the recap switch and the footer; edit them there. -->
     <header class="site-chrome" data-site-section="/storylines">
       <div class="site-bar">
         <a class="site-brand" href="/" aria-label="LLM Digest home"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="Site sections">
+          <a href="/" data-site-bar-destination="/"><span class="site-bar-nav-label">Today</span></a>
+          <a href="/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">Recaps</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">Models</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor's Desk">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Menu</button>
         </div>
       </div>
       <div class="site-page-heading">
-        <h1>AI Storylines</h1>
+        <h1>Storylines</h1>
         <p id="meta" class="muted">Loading…</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/" data-site-destination="/">Live feed</a>
-        <a href="/daily" data-site-destination="/daily">Daily recap</a>
-        <a href="/weekly" data-site-destination="/weekly">Weekly recap</a>
-        <a href="/community" data-site-destination="/community">Community</a>
-        <a href="/storylines" data-site-destination="/storylines" aria-current="page">Storylines</a>
-        <a href="/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/subscribe" data-site-destination="/subscribe">Email digest</a>
+      <nav class="site-nav-fallback" aria-label="Menu">
+        <div class="site-nav-main">
+          <a href="/" data-site-destination="/"><span class="site-nav-text">Today</span><span class="site-nav-desc">Ranked changes to your agent stack</span></a>
+          <a href="/daily" data-site-destination="/daily"><span class="site-nav-text">Recaps</span><span class="site-nav-desc">What changed today</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">Essential know-how for production agents</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">Models</span><span class="site-nav-desc">Model prices and capability</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">Actionable engineering lessons</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">Durable concept explainers</span></a>
+          <a href="/storylines" data-site-destination="/storylines" aria-current="page"><span class="site-nav-text">Storylines</span><span class="site-nav-desc">Developing stories over time</span></a>
+          <a href="/weekly" data-site-destination="/weekly"><span class="site-nav-text">Weekly recap</span><span class="site-nav-desc">What you missed this week</span></a>
+          <a href="/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">Email digest</span><span class="site-nav-desc">Get the brief by email</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="Page actions">
         <a id="jsonLink" href="/api/storylines">View storylines as JSON</a>
@@ -256,11 +263,29 @@
       <div class="state state-loading">Loading storylines…</div>
     </section>
 
-    <footer>
-      Storylines are threaded mechanically from the feed: stories that share a
-      distinctive anchor across multiple days and sources. Each item links to
-      its original source. Where a thread carries a summary, it was written by
-      an editor to trace what happened across the days.
+    <p class="site-page-note">Storylines are threaded mechanically from the feed: stories that share a distinctive anchor across multiple days and sources. Each item links to its original source. Where a thread carries a summary, it was written by an editor to trace what happened across the days.</p>
+
+    <footer class="site-footer">
+      <p>What changed in your agent stack: models, prices, breaking releases.</p>
+      <nav aria-label="Site links">
+        <ul>
+          <li><a href="/">Today</a></li>
+          <li><a href="/daily">Daily recap</a></li>
+          <li><a href="/weekly">Weekly recap</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/playbook">Playbook</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">Models</a></li>
+          <li><a href="/storylines">Storylines</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">Updates</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a></li>
+          <li><a href="/#homeProblemsHead">What are you trying to fix?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
 
@@ -489,7 +514,7 @@
       }
       const filters = `
         <div class="list-tools">
-          <p>Follow a trace to surface its next change on your Live feed.</p>
+          <p>Follow a trace to surface its next change on the Today page.</p>
           <div class="sl-filters" aria-label="Filter storylines">
             <button class="sl-filter" type="button" data-list-mode="all" aria-pressed="${listMode === 'all'}">All</button>
             <button class="sl-filter" type="button" data-list-mode="following" aria-pressed="${listMode === 'following'}">Following (${activeFollowCount()})</button>
@@ -607,10 +632,10 @@
       'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 5000 }) : setTimeout(go, 2500);
     }
   </script>
-  <!-- "New updates" nav indicators + the feed's "Fresh from the Editor's Desk"
+  <!-- "New updates" nav indicators + the menu's latest updates
        strip — shared logic in /nav-updates.js; see
        docs/product-specs/nav-update-indicators.md. -->
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 </body>
 </html>

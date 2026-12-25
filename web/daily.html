@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Daily Recap | LLM Digest</title>
+  <title>Daily recap | LLM Digest</title>
   <meta name="description" content="What happened in AI today — the day's model releases, research, and tooling news, summarized and categorized in a 3-minute read." />
   <link rel="canonical" href="https://www.llm-digest.com/daily" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-title" content="LLM Digest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="LLM Digest" />
-  <meta property="og:title" content="AI Daily Recap" />
+  <meta property="og:title" content="Daily recap" />
   <meta property="og:description" content="What happened in AI today — the day's model releases, research, and tooling news, summarized and categorized in a 3-minute read." />
   <meta property="og:url" content="https://www.llm-digest.com/daily" />
   <meta property="og:image" content="https://www.llm-digest.com/og-default.png?v=5def1f03" />
@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
   <script>
     (function () {
@@ -33,7 +33,7 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
   <style>
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
     body { margin:0; line-height:calc(1.5 + var(--lead, 0)); overflow-x:clip; background:var(--bg); color:var(--fg);
@@ -72,10 +72,6 @@
       font-size:var(--title-size); font-weight:650; letter-spacing:calc(-.025em * var(--tight, 1)); line-height:max(1.12, var(--lead-floor, 0)); }
     .recap-range { color:var(--muted); margin:0 0 .3rem; font-family:var(--font-mono);
       font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); text-align:right; }
-    .daily-route { display:flex; align-items:center; gap:.65rem; justify-content:flex-end;
-      margin:.7rem 0 0; color:var(--muted); font-size:.8125rem; }
-    .daily-route::before { content:""; width:3.5rem; height:5px;
-      background:linear-gradient(90deg,var(--signal) 0 58%,var(--accent) 58%); }
     .recap-video { display:grid; grid-template-columns:minmax(14rem,.7fr) minmax(0,1.3fr); gap:1.4rem 2.2rem;
       align-items:center; margin:0 0 1.6rem; padding:0 0 1.5rem; border-bottom:1px solid var(--border); }
     .video-label { margin:0 0 .4rem; text-transform: none; letter-spacing: 0; font-size: .8125rem;
@@ -156,14 +152,12 @@
       border-radius: 12px; background:var(--brief-wash); color:var(--brief-ink); }
     .subscribe-cta p { margin: 0; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
     @media (max-width:560px) {
       main { padding-left:1rem; padding-right:1rem; }
       .daily-hero { grid-template-columns:1fr; gap:.8rem; margin-top:1.7rem; }
       .recap-range { text-align:left; }
-      .daily-route { justify-content:flex-start; }
       .intro { grid-template-columns:1fr; gap:1.25rem; }
       .tldr { padding-right:0; }
       .toc a { min-width:50%; border-bottom:1px solid var(--border); }
@@ -200,32 +194,41 @@
 </head>
 <body>
   <main>
+    <!-- pipeline/site_chrome.py writes the site bar, the menu, the recap switch and the footer; edit them there. -->
     <header class="site-chrome" data-site-section="/daily">
 
       <div class="site-bar">
         <a class="site-brand" href="/" aria-label="LLM Digest home"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="Site sections">
+          <a href="/" data-site-bar-destination="/"><span class="site-bar-nav-label">Today</span></a>
+          <a href="/daily" data-site-bar-destination="/daily" aria-current="page"><span class="site-bar-nav-label">Recaps</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">Models</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor's Desk">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Menu</button>
         </div>
       </div>
       <div class="site-page-heading">
-        <h1>AI Daily Recap</h1>
+        <h1>Daily recap</h1>
         <p id="meta" class="muted">Loading…</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/" data-site-destination="/">Live feed</a>
-        <a href="/daily" data-site-destination="/daily" aria-current="page">Daily recap</a>
-        <a href="/weekly" data-site-destination="/weekly">Weekly recap</a>
-        <a href="/community" data-site-destination="/community">Community</a>
-        <a href="/storylines" data-site-destination="/storylines">Storylines</a>
-        <a href="/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/subscribe" data-site-destination="/subscribe">Email digest</a>
+      <nav class="site-recap-switch" aria-label="Recaps"><a href="/daily" aria-current="page">Daily recap</a><a href="/weekly">Weekly recap</a></nav>
+      <nav class="site-nav-fallback" aria-label="Menu">
+        <div class="site-nav-main">
+          <a href="/" data-site-destination="/"><span class="site-nav-text">Today</span><span class="site-nav-desc">Ranked changes to your agent stack</span></a>
+          <a href="/daily" data-site-destination="/daily" aria-current="page"><span class="site-nav-text">Recaps</span><span class="site-nav-desc">What changed today</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">Essential know-how for production agents</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">Models</span><span class="site-nav-desc">Model prices and capability</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">Actionable engineering lessons</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">Durable concept explainers</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">Storylines</span><span class="site-nav-desc">Developing stories over time</span></a>
+          <a href="/weekly" data-site-destination="/weekly"><span class="site-nav-text">Weekly recap</span><span class="site-nav-desc">What you missed this week</span></a>
+          <a href="/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">Email digest</span><span class="site-nav-desc">Get the brief by email</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="Page actions">
         <a id="jsonLink" href="/api/daily">View daily recap as JSON</a>
@@ -249,8 +252,27 @@
       <a href="/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="daily_end">Get the email digest →</a>
     </aside>
 
-    <footer>
-      Built from the AI SOTA feed. Each item links to its original source.
+    <footer class="site-footer">
+      <p>What changed in your agent stack: models, prices, breaking releases.</p>
+      <nav aria-label="Site links">
+        <ul>
+          <li><a href="/">Today</a></li>
+          <li><a href="/daily">Daily recap</a></li>
+          <li><a href="/weekly">Weekly recap</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/playbook">Playbook</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">Models</a></li>
+          <li><a href="/storylines">Storylines</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">Updates</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a></li>
+          <li><a href="/#homeProblemsHead">What are you trying to fix?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
 
@@ -386,7 +408,7 @@
     }
 
     function renderRecap(recap) {
-      document.title = `AI Daily Recap — ${recap.title || recap.date}`;
+      document.title = `Daily recap — ${recap.title || recap.date}`;
       document.getElementById('jsonLink').href = `/api/daily?date=${encodeURIComponent(recap.date)}`;
       const cats = Array.isArray(recap.categories) ? recap.categories : [];
       const totalArticles = cats.reduce((n, c) => n + (c.articles?.length || 0), 0);
@@ -444,7 +466,6 @@
           </div>
           <div>
             <p class="recap-range">${esc(fmtLongDate(recap.date))}<br>${recap.article_count ?? totalArticles} articles · ${cats.length} categories</p>
-            <p class="daily-route">read top to bottom · then stop</p>
           </div>
 
         </section>
@@ -561,9 +582,9 @@
       'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 5000 }) : setTimeout(go, 2500);
     }
   </script>
-  <!-- "New updates" nav indicators + the feed's "Fresh from the Editor's Desk"
+  <!-- "New updates" nav indicators + the menu's latest updates
        strip — shared logic in /nav-updates.js; see
        docs/product-specs/nav-update-indicators.md. -->
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 </body>
 </html>

@@ -152,7 +152,7 @@ class MapBodyTest(unittest.TestCase):
     def test_hero_readout_counts(self) -> None:
         self.assertIn("The essential know-how for production-grade agents", self.body)
         self.assertIn("2 topics", self.body)
-        self.assertIn("1 problem area", self.body)
+        self.assertIn("1 problem<", self.body)
 
 
 class TopicBodyTest(unittest.TestCase):
@@ -270,7 +270,8 @@ class MapRecentTest(unittest.TestCase):
         self.assertIn('href="/topic/agent-memory#2026-09-09-entry-0"', body)
         self.assertNotIn("Ghost", body)
         self.assertIn('<p class="map-row-meta">6 entries · updated Jun 21, 2026</p>', body)
-        self.assertLess(body.index("recently-filed"), body.index("knowledge-universe"))
+        self.assertLess(body.index("map-row"), body.index("recently-filed"))
+        self.assertNotIn("universe", body)
 
 
 if __name__ == "__main__":

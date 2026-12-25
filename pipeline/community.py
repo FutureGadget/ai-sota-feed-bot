@@ -583,7 +583,8 @@ TEASER_CSS = """\
 
 THREAD_CSS = """\
     body { font-family:var(--font-sans); }
-    main { max-width:820px; padding-left:1.35rem; padding-right:1.35rem; }
+    main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
+    main > :not(.site-chrome, .site-footer) { max-width:774px; }
     .community-hero { margin:2.2rem 0 1.3rem; }
     .community-kicker a { color:var(--accent); text-decoration:none; }
     .community-kicker { margin:0 0 .35rem; font-family:var(--font-mono); font-size:.8125rem; font-weight:700; color:var(--accent); }

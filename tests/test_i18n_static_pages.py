@@ -11,6 +11,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from pipeline import render_static_pages as render
+from pipeline import site_chrome
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -479,7 +480,7 @@ class EditorialOpenedMarkTest(unittest.TestCase):
                     with self.subTest(page=f"{code}{source_path}"):
                         self.assertEqual(self.opened(path), source_path if is_current else None)
                     checked[is_current] += 1
-        # No page lags after a full translation run; test_a_translation_that_went_stale_loses_its_mark covers a lagging one.
+        # No page lags after a full translation run; test_a_translation_that_went_stale_loses_its_mark_and_keeps_todays_chrome covers a lagging one.
         self.assertTrue(checked[True], f"some current pages were checked: {checked}")
 
     def test_bare_recap_hubs_mark_the_edition_they_show(self) -> None:
@@ -499,18 +500,29 @@ class EditorialOpenedMarkTest(unittest.TestCase):
         english = ROOT / "web" / "community" / threads[0].parent.name / threads[0].name
         self.assertIsNone(self.opened(english), "an English page marks by its path, not by the attribute")
 
-    def test_a_translation_that_went_stale_loses_its_mark(self) -> None:
+    def test_a_translation_that_went_stale_loses_its_mark_and_keeps_todays_chrome(self) -> None:
         previous = render.WEB_DIR
         with tempfile.TemporaryDirectory() as tmp:
             render.WEB_DIR = Path(tmp)
             try:
-                page = '<!doctype html>\n<html lang="ko" data-editorial-opened="/topic/a">\n<body>x</body>'
+                chrome = '<header class="site-chrome" data-site-section="/map">{bar}{menu}</header>{footer}'
+                old = chrome.format(
+                    bar='<div class="site-bar"><div class="site-bar-actions"><button>Desk</button></div></div>',
+                    menu='<nav class="site-nav-fallback">old</nav>', footer="<footer>old</footer>",
+                )
+                page = f'<!doctype html>\n<html lang="ko" data-editorial-opened="/topic/a">\n<body>{old}</body>'
                 rendered, lagging = Path(tmp) / "ko" / "topic" / "b.html", Path(tmp) / "ko" / "topic" / "a.html"
                 rendered.parent.mkdir(parents=True)
                 rendered.write_text(page.replace("/topic/a", "/topic/b"), encoding="utf-8")
                 lagging.write_text(page, encoding="utf-8")
-                render.unmark_lagging_i18n_pages({rendered})
-                self.assertEqual(lagging.read_text(encoding="utf-8"), '<!doctype html>\n<html lang="ko">\n<body>x</body>')
+                render.refresh_lagging_i18n_pages({rendered})
+                links = render.render_home.localized_links("ko")
+                now = chrome.format(
+                    bar=site_chrome.bar("ko", lambda href: links.get(href, href), "/map"),
+                    menu=site_chrome.menu("ko", lambda href: links.get(href, href), "/map"),
+                    footer=site_chrome.footer("ko", lambda href: links.get(href, href)),
+                )
+                self.assertEqual(lagging.read_text(encoding="utf-8"), f'<!doctype html>\n<html lang="ko">\n<body>{now}</body>')
                 self.assertIn('data-editorial-opened="/topic/b"', rendered.read_text(encoding="utf-8"))
             finally:
                 render.WEB_DIR = previous

@@ -155,7 +155,7 @@ for (const [code, file] of PAGES) {
     let byKey = Object.fromEntries(views.shown().options.map((o) => [o.key, o.text]));
     assert.match(byKey.research, /31/);
     assert.match(byKey.saved, /3/);
-    assert.deepEqual(views.shown().tabs.map((tab) => tab.count), [73, 0]);
+    assert.deepEqual(views.shown().tabs.map((tab) => Object.keys(tab)), [['key', 'pressed'], ['key', 'pressed']], 'the tabs carry none');
     views.choose('research');
     byKey = Object.fromEntries(views.shown().options.map((o) => [o.key, o.text]));
     assert.doesNotMatch(byKey.research, /\d/);

@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from pipeline import render_static_pages as render
+from pipeline import site_chrome
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,28 +31,9 @@ _RETIRED_OAT_SCRIPT_SHELLS = (
     "playbook.html",
     "voices.html",
 )
-DESTINATIONS = (
-    ("/", "Live feed"),
-    ("/daily", "Daily recap"),
-    ("/weekly", "Weekly recap"),
-    ("/community", "Community"),
-    ("/storylines", "Storylines"),
-    ("/playbook", "Playbook"),
-    ("/map", "Agent Know-How"),
-    ("/foundations", "Foundations"),
-    ("/models", "Model Radar"),
-    ("/voices", "Voices"),
-    ("/subscribe", "Email digest"),
-)
-
-
 def assert_destination_order(test: unittest.TestCase, html: str) -> None:
-    positions = []
-    for href, label in DESTINATIONS:
-        marker = f'data-site-destination="{href}"'
-        test.assertIn(marker, html, f"missing {label} destination")
-        positions.append(html.index(marker))
-    test.assertEqual(positions, sorted(positions))
+    expected = [path for path, *_ in (*site_chrome.MENU_MAIN, *site_chrome.MENU_MORE)]
+    test.assertEqual(re.findall(r'data-site-destination="([^"]*)"', html), expected)
 
 
 class SiteChromeContractTest(unittest.TestCase):
@@ -135,8 +117,8 @@ class SiteChromeContractTest(unittest.TestCase):
         for rule in ("flex: 0 1 auto;", "flex-wrap: wrap;", "min-width: 44px;", "height: 44px;", "overflow: hidden;"):
             self.assertIn(rule, brand)
         self.assertNotIn("text-overflow: ellipsis", phone)
-        # At 480px and below the bar keeps Subscribe and the Desk only: the
-        # theme button and the language menu move to the Desk, so the name
+        # At 480px and below the bar keeps Subscribe and the menu only: the
+        # theme button and the language menu move into the menu, so the name
         # fits beside two actions in every language (Russian lost it under
         # about 420px with four).
         narrow = css.split("@media (max-width: 480px) {", 1)[1].split("\n}\n", 1)[0]
@@ -147,13 +129,13 @@ class SiteChromeContractTest(unittest.TestCase):
         self.assertIn("  .site-phone-settings {\n    display: flex;", narrow)
         self.assertNotIn("site-bar-fixed", narrow)
 
-    def test_phone_desk_offers_the_theme_and_languages_the_bar_drops(self) -> None:
+    def test_phone_menu_offers_the_theme_and_languages_the_bar_drops(self) -> None:
         css = (ROOT / "web" / "site-chrome.css").read_text(encoding="utf-8")
         js = (ROOT / "web" / "site-chrome.js").read_text(encoding="utf-8")
 
         # Hidden on wider screens, where both stay in the bar.
         self.assertIn(".site-phone-settings {\n  display: none;", css)
-        # The Desk row toggles through the page's own theme button, so the
+        # The row toggles through the page's own theme button, so the
         # page's applyTheme and stored theme stay the one source of truth.
         self.assertIn("() => themeButton.click()", js)
         self.assertIn("observe(themeButton, { attributes: true, attributeFilter: [\"aria-label\"] })", js)
@@ -164,12 +146,8 @@ class SiteChromeContractTest(unittest.TestCase):
         # chosen language is remembered as from the menu.
         self.assertIn('barLanguageMenu.querySelectorAll(".site-language-current, .site-language-option")', js)
         self.assertIn("rememberLanguage(linkLocale(copy))", js)
-        # The row opens the Desk: under Settings, at the end, a reader
-        # scrolled past every destination to change language. Install is
-        # prepended after it, so it stays the Desk's first row where it shows.
-        self.assertIn("if (phoneSettings.childElementCount) deskContent.prepend(phoneSettings);", js)
-        self.assertLess(js.index("deskContent.prepend(phoneSettings)"), js.index("deskContent.prepend(installRow)"))
-        self.assertNotIn("site-phone-settings-group", js + css)
+        # Destinations first, settings after them.
+        self.assertLess(js.index("deskContent.append(nav)"), js.index("deskContent.append(settingsSection"))
 
     def test_fixed_bar_neither_covers_anchor_targets_nor_moves_the_page(self) -> None:
         css = (ROOT / "web" / "site-chrome.css").read_text(encoding="utf-8")
@@ -197,7 +175,6 @@ class SiteChromeContractTest(unittest.TestCase):
                 self.assertIn(f'src="/site-chrome.js?v={SITE_CHROME_VERSION}"', html)
                 self.assertIn('class="site-chrome"', html)
                 self.assertIn("data-site-browse-open", html)
-                self.assertIn("Open Editor's Desk", html)
                 self.assertIn('class="site-nav-fallback', html)
                 self.assertIn('class="site-actions-fallback', html)
                 assert_destination_order(self, html)
@@ -264,7 +241,7 @@ class SiteChromeContractTest(unittest.TestCase):
 
     def test_update_indicator_script_keeps_core_invariants(self) -> None:
         js = (ROOT / "web" / "nav-updates.js").read_text(encoding="utf-8")
-        # Decorates the semantic nav Editor's Desk adopts.
+        # Decorates the semantic nav the menu adopts.
         self.assertIn("querySelectorAll('.site-nav-fallback a[href]')", js)
         # Identity and version state replaces lossy section-wide timestamps.
         self.assertIn("ai_feed_editorial_state_v2", js)
@@ -365,7 +342,7 @@ class SiteChromeContractTest(unittest.TestCase):
         self.assertIn('class="site-context-disabled"', html)
         assert_destination_order(self, html)
 
-    def test_generated_model_detail_maps_to_model_radar(self) -> None:
+    def test_generated_model_detail_maps_to_models(self) -> None:
         html = render.render_page(
             title="Test model",
             description="Test",
@@ -382,10 +359,7 @@ class SiteChromeContractTest(unittest.TestCase):
         )
 
         self.assertIn('data-site-section="/models"', html)
-        self.assertIn(
-            'data-site-destination="/models" aria-current="page">Model Radar</a>',
-            html,
-        )
+        self.assertIn('data-site-bar-destination="/models" aria-current="page"', html)
         assert_destination_order(self, html)
 
     def test_generated_page_can_emit_browser_matched_language_action(self) -> None:
@@ -423,52 +397,7 @@ class SiteChromeContractTest(unittest.TestCase):
         self.assertIn("languageMenu(languageLinks, preferredLanguageLinks)", js)
         self.assertIn("browseButton.before(barLanguageMenu)", js)
 
-    def test_detail_routes_map_to_parent_destinations(self) -> None:
-        js = (ROOT / "web" / "site-chrome.js").read_text(encoding="utf-8")
-        for prefix in (
-            "/daily/",
-            "/weekly/",
-            "/storyline/",
-            "/topic/",
-            "/foundations/",
-            "/story/",
-            "/playbook/",
-            "/models/",
-        ):
-            self.assertIn(prefix, js)
-
-    def test_editor_desk_dialog_groups_navigation_and_actions(self) -> None:
-        js = (ROOT / "web" / "site-chrome.js").read_text(encoding="utf-8")
-        self.assertIn('["apply", tr("nav.group.apply", "Apply"), ["/playbook"]]', js)
-        self.assertIn('["understand", tr("nav.group.understand", "Understand"), ["/map", "/foundations", "/models", "/skills"]]', js)
-        self.assertIn("site-actions-group", js)
-        self.assertIn('"Editor\'s Desk"', js)
-        self.assertIn('querySelectorAll(":scope > a[data-site-destination]")', js)
-
-    def test_every_site_destination_is_grouped_and_described(self) -> None:
-        """A new nav destination must be added to the Editor's Desk map.
-
-        `/skills` shipped as an ungrouped link with no description, so the dialog
-        rendered it as a bare label at the bottom of the panel. Groups and
-        descriptions are hardcoded in site-chrome.js; this test ties them to
-        SITE_DESTINATIONS so the next page cannot repeat that.
-        """
-        js = (ROOT / "web" / "site-chrome.js").read_text(encoding="utf-8")
-        groups = js.split("const groups = [", 1)[1].split("];", 1)[0]
-        descriptions = js.split("const descriptions = {", 1)[1].split("};", 1)[0]
-
-        for href, label in render.SITE_DESTINATIONS:
-            self.assertIn(f'"{href}"', groups, f"{label} is missing from the Editor's Desk groups")
-            self.assertIn(f'"{href}":', descriptions, f"{label} has no Editor's Desk description")
-
-        for href in re.findall(r'"(/[a-z0-9/-]*)"', groups):
-            self.assertIn(
-                href,
-                {destination for destination, _ in render.SITE_DESTINATIONS},
-                f"Editor's Desk groups an unknown destination: {href}",
-            )
-
-    def test_theme_toggle_is_compact_header_action_not_editor_desk_content(self) -> None:
+    def test_theme_toggle_is_compact_header_action_not_menu_content(self) -> None:
         css = (ROOT / "web" / "site-chrome.css").read_text(encoding="utf-8")
         js = (ROOT / "web" / "site-chrome.js").read_text(encoding="utf-8")
 
