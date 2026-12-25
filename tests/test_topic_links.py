@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -188,9 +189,10 @@ class GateTest(unittest.TestCase):
         topics = {t["slug"]: t for t in wiki_input.collect_topics()}
         cost = topics["agent-cost"]
         self.assertTrue(cost["has_guide"])
-        guide = json.loads((ROOT / "data/wiki/index.json").read_text(encoding="utf-8"))["nodes"]["agent-cost"]["guide"]
-        self.assertGreaterEqual(len(guide["cards"]), 3)
-        self.assertLessEqual({f"/topic/agent-cost#{c}" for c in guide["cards"]}, {t["link"] for t in cost["techniques"]})
+        guide = json.dumps(json.loads((ROOT / "data/wiki/index.json").read_text(encoding="utf-8"))["nodes"]["agent-cost"]["guide"])
+        cited = {f"/topic/{slug}#{card}" for slug, card in re.findall(r"/topic/([a-z0-9-]+)#(pb-[a-z0-9-]+)", guide)}
+        self.assertGreaterEqual(len(cited), 3)
+        self.assertLessEqual(cited, {t["link"] for topic in topics.values() for t in topic["techniques"]})
 
     def test_the_curators_cues_cover_the_areas(self) -> None:
         self.assertEqual(list(wiki_input.AREA_CUES), list(build_wiki.AREA_LABELS))

@@ -89,6 +89,9 @@ SECTIONS_BY_KIND = {
     "obstacle": ["TL;DR", GUIDE_HEADING, "State of the art", WHY_HEADING],
     "solution": ["TL;DR", GUIDE_HEADING, "State of the art", "Trade-offs", WHY_HEADING],
 }
+GUIDE_WEEK = "This week"
+GUIDE_WEEK_LABELS = ["Day one", "Midweek", "End of week", "Later"]
+GUIDE_WEEK_MAX_WORDS = 70
 GUIDE_STOP = "When to stop"
 GUIDE_LABELS = ("Do", "Saves", "Risk")
 GUIDE_STEPS = (3, 8)
@@ -229,20 +232,29 @@ def numbers(text: str) -> set[str]:
 
 
 def parse_guide(slug: str, body: str, errors: Errors) -> list[dict]:
-    """The steps of a ``## What to do`` body: ``### 1. Title`` ... ``### When to stop``."""
+    """The blocks of a ``## What to do`` body: an optional ``### This week``,
+    then ``### 1. Title`` ... ``### When to stop``."""
     lead, *blocks = re.split(r"^###\s+", body, flags=re.MULTILINE)
     where = f"'## {GUIDE_HEADING}'"
     if lead.strip():
-        errors.add(slug, f"{where} starts with text before its first '### 1. <step>'")
+        errors.add(slug, f"{where} starts with text before its first '###' heading")
     steps = []
     for block in blocks:
         heading, _, text = block.partition("\n")
         m = re.match(r"^(\d+)\.\s+(.+)$", heading.strip())
         steps.append({"n": int(m.group(1)) if m else None, "title": m.group(2) if m else heading.strip(), "body": text.strip()})
-    numbered, last = steps[:-1], steps[-1] if steps else None
+    week = steps[0] if steps and steps[0]["n"] is None and steps[0]["title"] == GUIDE_WEEK else None
+    if week:
+        labels = re.findall(r"^- \*\*([^*]+):\*\*\s+\S", week["body"], re.MULTILINE)
+        if labels != GUIDE_WEEK_LABELS or len(re.findall(r"^\S", week["body"], re.MULTILINE)) != len(labels):
+            errors.add(slug, f"'### {GUIDE_WEEK}' must be the bullets " + ", ".join(f"**{label}:**" for label in GUIDE_WEEK_LABELS) + ", in that order")
+        if word_count(week["body"]) > GUIDE_WEEK_MAX_WORDS:
+            errors.add(slug, f"'### {GUIDE_WEEK}' is {word_count(week['body'])} words (max {GUIDE_WEEK_MAX_WORDS})")
+    numbered = steps[1:] if week else steps
+    numbered, last = numbered[:-1], numbered[-1] if numbered else None
     if last is None or last["n"] is not None or last["title"] != GUIDE_STOP or not last["body"]:
         errors.add(slug, f"{where} must end with '### {GUIDE_STOP}' and its text")
-        numbered = steps
+        numbered = [s for s in steps if s is not week]
     if [s["n"] for s in numbered] != list(range(1, len(numbered) + 1)):
         errors.add(slug, f"{where} steps must be numbered 1, 2, 3 in order, got {[s['n'] for s in numbered]}")
     if not GUIDE_STEPS[0] <= len(numbered) <= GUIDE_STEPS[1]:
@@ -254,8 +266,8 @@ def parse_guide(slug: str, body: str, errors: Errors) -> list[dict]:
     return steps
 
 
-def check_guide_sources(slug: str, steps: list[dict], entries: list[dict], cards: dict[str, dict], pages: dict, errors: Errors) -> list[str]:
-    """Check each link and number of a guide; return this topic's cited card ids in step order.
+def check_guide_sources(slug: str, steps: list[dict], entries: list[dict], cards: dict[str, dict], pages: dict, errors: Errors) -> None:
+    """Check each link and number of a guide.
 
     A number needs a source link in its own sentence. When the sentence links
     only to entries and cards, one of them must also state the number.
@@ -263,7 +275,7 @@ def check_guide_sources(slug: str, steps: list[dict], entries: list[dict], cards
     texts = {f"/topic/{slug}#{e['id']}": f"{e['title']} {e['body']}" for e in entries}
     for card_id, card in cards.items():
         texts[f"{card['topic_url']}#{card_id}"] = " ".join(str(card.get(k) or "") for k in ("title", "problem", "apply", "result"))
-    cited: list[str] = []
+    anchors = {f"#step-{s['n']}" for s in steps if s["n"]}
     for step in steps:
         where = f"'## {GUIDE_HEADING}' step {step['n'] or repr(step['title'])}"
         if numbers(step["title"]):
@@ -273,11 +285,8 @@ def check_guide_sources(slug: str, steps: list[dict], entries: list[dict], cards
             for _, href in LINK_RE.findall(sentence):
                 if href in texts or re.match(r"^https?://[^\s/]+\.[^\s]+$", href):
                     sources.append(href)
-                    card_id = href.partition("#")[2]
-                    if href.startswith(f"/topic/{slug}#") and card_id in cards and card_id not in cited:
-                        cited.append(card_id)
-                elif not (href.startswith("/topic/") and href.removeprefix("/topic/") in pages):
-                    errors.add(slug, f"{where}: {href} is not an entry of this topic, a published Playbook card (/topic/<its topic>#<card id>), a topic page or an http(s) source")
+                elif href not in anchors and not (href.startswith("/topic/") and href.removeprefix("/topic/") in pages):
+                    errors.add(slug, f"{where}: {href} is not an entry of this topic, a published Playbook card (/topic/<its topic>#<card id>), a topic page, a step (#step-<n>) or an http(s) source")
             stated = numbers(re.sub(r"`[^`]*`", "", LINK_RE.sub(r"\1", sentence)))
             if not stated:
                 continue
@@ -287,7 +296,6 @@ def check_guide_sources(slug: str, steps: list[dict], entries: list[dict], cards
                 unknown = stated - set().union(*(numbers(texts[href]) for href in sources))
                 if unknown:
                     errors.add(slug, f"{where}: {', '.join(sorted(unknown))} is in none of {', '.join(sources)}")
-    return cited
 
 
 def word_count(text: str) -> int:
@@ -594,10 +602,10 @@ def build_index(
         sections = [(h, b) for h, b in p.get("sections", []) if b and h != GUIDE_HEADING]
         guide = {}
         if p["_guide"]:
-            guide["guide"] = {
-                "steps": [{"n": s["n"], "title": s["title"], "html": md_to_html(s["body"])} for s in p["_guide"]],
-                "cards": check_guide_sources(slug, p["_guide"], entries.get(slug, []), cards, pages, errors),
-            }
+            check_guide_sources(slug, p["_guide"], entries.get(slug, []), cards, pages, errors)
+            blocks = [{"n": s["n"], "title": s["title"], "html": md_to_html(s["body"])} for s in p["_guide"]]
+            week = {"week": {"html": blocks.pop(0)["html"]}} if blocks[0]["title"] == GUIDE_WEEK else {}
+            guide["guide"] = {**week, "steps": blocks}
         if p["_question"]:
             guide["question"] = p["_question"]
         summary = md_plain(next((b for h, b in sections if h == "TL;DR"), ""))

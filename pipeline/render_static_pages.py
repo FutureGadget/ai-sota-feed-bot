@@ -4076,7 +4076,10 @@ WIKI_PAGE_CSS = """\
 
     /* The guide: numbered steps, each with Do / Saves / Risk. */
     .topic-guide { margin:.4rem 0 0; max-width:46rem; scroll-margin-top:5rem; }
-    .guide-step { padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .guide-week { margin:0 0 1.3rem; padding:.95rem 1.2rem 1rem; border:1px solid var(--border); border-radius:12px; background:var(--brief-wash); }
+    .guide-week h3 { margin:0 0 .45rem; font-size:1.05rem; font-weight:650; }
+    .guide-week .guide-body ul { padding:0; list-style:none; }
+    .guide-step { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
     .guide-step h3 { margin:0 0 .5rem; font-size:1.2rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
     .guide-n { color:var(--accent); font-variant-numeric:tabular-nums; margin-right:.3rem; }
     .guide-body p, .guide-body ul { margin:0 0 .65rem; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
@@ -4085,6 +4088,7 @@ WIKI_PAGE_CSS = """\
 
     /* Findings: the newest by title, then every entry grouped by theme. */
     .topic-findings { margin:2.6rem 0 0; }
+    .topic-findings > .wiki-latest a { font-weight:450; }
     .topic-developments { scroll-margin-top:5rem; }
     .topic-dev-title { margin:0 0 .7rem; font-family:var(--font-display);
       font-size:1.7rem; letter-spacing:calc(-.03em * var(--tight, 1)); line-height:calc(1.05 + var(--lead, 0)); }
@@ -4347,10 +4351,13 @@ def wiki_entry_html(entry: dict, nodes: dict) -> str:
 def topic_guide_html(node: dict) -> str:
     """The ordered plan of a topic page (``## What to do`` in its source)."""
     steps = []
+    if node["guide"].get("week"):
+        steps.append(f'<section class="guide-week"><h3>This week</h3><div class="guide-body">{node["guide"]["week"]["html"]}</div></section>')
     for step in node["guide"]["steps"]:
         number = f'<span class="guide-n">{step["n"]}</span> ' if step.get("n") else ""
+        anchor = f' id="step-{step["n"]}"' if step.get("n") else ""
         steps.append(
-            f'<section class="guide-step"><h3>{number}{escape(squeeze(step["title"]))}</h3>'
+            f'<section class="guide-step"{anchor}><h3>{number}{escape(squeeze(step["title"]))}</h3>'
             f'<div class="guide-body">{step["html"]}</div></section>'
         )
     return (
@@ -4395,7 +4402,15 @@ def topic_technique_html(card: topic_links.Technique) -> str:
     )
 
 
-def topic_techniques_html(cards: list[topic_links.Technique]) -> str:
+def topic_techniques_html(cards: list[topic_links.Technique], *, folded: bool = False) -> str:
+    """The Playbook cards of a topic: three and a fold, or all behind one line."""
+    if folded:
+        return (
+            '<details class="topic-more topic-techniques" id="techniques">'
+            f'<summary>Browse {"the technique" if len(cards) == 1 else f"all {len(cards)} techniques"} from the Playbook</summary>'
+            + "".join(topic_technique_html(c) for c in cards)
+            + "</details>"
+        )
     shown, rest = cards[:TOPIC_TECHNIQUES_VISIBLE], cards[TOPIC_TECHNIQUES_VISIBLE:]
     more = ""
     if rest:
@@ -4461,10 +4476,8 @@ def render_topic_body(node: dict, nodes: dict, links: topic_links.TopicLinks = t
 
     techniques = links.techniques.get(str(node.get("slug")), [])
     if techniques:
-        # The cards the guide cites come first, in the order of its steps.
-        cited = guide.get("cards") or []
-        techniques = sorted(techniques, key=lambda t: cited.index(t.id) if t.id in cited else len(cited))
-        parts.append(topic_techniques_html(techniques))
+        # A guide already links to the cards it uses; the rest must not compete with its order.
+        parts.append(topic_techniques_html(techniques, folded=bool(guide)))
 
     entries = [e for e in (node.get("entries") or []) if e.get("id")]
     themes = [t for t in (node.get("themes") or []) if t.get("key")]

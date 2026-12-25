@@ -265,11 +265,11 @@ class TopicGuideTest(unittest.TestCase):
         TOPIC,
         question="How do I give my agent memory?",
         guide={
+            "week": {"html": "<ul><li><strong>Day one:</strong> Log recall.</li></ul>"},
             "steps": [
                 {"n": 1, "title": "Measure recall", "html": "<p><strong>Do:</strong> Ask.</p>"},
                 {"n": None, "title": "When to stop", "html": "<p>When recall holds.</p>"},
             ],
-            "cards": ["pb-c", "pb-b"],
         },
     )
 
@@ -281,10 +281,12 @@ class TopicGuideTest(unittest.TestCase):
         links = render.topic_links.TopicLinks(techniques={"agent-memory": [self.technique(f"pb-{c}") for c in "abcd"]})
         body = render.render_topic_body(self.GUIDED, NODES, links)
         order = [body.index(mark) for mark in (
-            'id="what-to-do"', "Measure recall", "When to stop", 'id="techniques"', 'id="pb-c"', 'id="pb-b"', 'id="pb-a"',
+            'id="what-to-do"', "Log recall.", 'id="step-1"', "Measure recall", "When to stop",
+            'id="techniques"', "Browse all 4 techniques", 'id="pb-a"', 'id="pb-d"',
             "topic-findings", "first-class architecture problem", "State of the art",
         )]
         self.assertEqual(order, sorted(order))
+        self.assertIn('<details class="topic-more topic-techniques" id="techniques">', body)
         self.assertNotIn("topic-lead", body)
 
     def test_the_browser_title_is_the_question_and_the_page_has_one_h1(self) -> None:

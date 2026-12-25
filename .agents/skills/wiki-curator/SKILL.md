@@ -99,7 +99,8 @@ For each genuinely new development:
 5. If the topic has a guide (`has_guide`) and the entry changes one of its
    steps (a better number, a new risk, a changed price, a step that no longer
    holds or no longer comes in that order), update that step in the same run
-   and cite the new entry. Bump the page's `updated`.
+   and cite the new entry. Update `### This week` when the order changes. Bump
+   the page's `updated`.
 6. Declare new obstacle↔solution edges from the obstacle's `solutions:`.
 
 Never invent sources: every sid must exist in `data/stories/index.json`, every
@@ -120,6 +121,8 @@ Skip this step when none applies. To write the guide:
 - Set `question:` to the problem as a builder would type it into a search box.
 - Write `## What to do` after the TL;DR in the format of
   `config/wiki_schema.md`, about 500 words.
+- Open it with `### This week`: one or two plain commands per bullet, in the
+  order of the steps. Put routing, rewrites and other late work in **Later:**.
 - Make step 1 the measurement that shows which later step pays. Order the rest
   by saving or gain, safest first. Put the step that can lower quality last.
 - In **Do:**, name the setting, field, threshold or order of operations, and how
@@ -129,6 +132,7 @@ Skip this step when none applies. To write the guide:
 - Link every number, in its own sentence, to the entry, card or page that states
   it. Open the source of each number with WebFetch first. Leave the number out
   when the source does not state it.
+- Name another step by what it does and link it: `[fix the cache](#step-2)`.
 - State a price as a multiple of another price, or with the date you read it.
 - Link at least three steps to one of the topic's `techniques`.
 - Rewrite any State of the art sentence that gives another order or number.
@@ -186,6 +190,6 @@ own page and `entries/<slug>/` directory, validating with
 - `/map`: every topic by problem area with a cross-wiki "Recently filed" list.
 - `/story/<sid>`: links back to each topic whose entries cite the story.
 - `/topic/<slug>`: the guide (the TL;DR when there is none), Playbook techniques
-  (the cards the guide cites first), findings (the newest five by title, all
+  (all folded when there is a guide), findings (the newest five by title, all
   entries by theme folded), Foundations concepts, then the overview.
 - API: `/api/topics`, `/api/topics?slug=<slug>`.

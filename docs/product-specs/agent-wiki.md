@@ -74,6 +74,8 @@ A reader arrives with a problem ("my agent costs too much"). A page of
 techniques, an essay and a log of 100+ entries did not say what to do first. A
 topic page can now open with one ordered plan, `## What to do`:
 
+- An optional **This week** box: what to do on day one, by midweek, by the end
+  of the week, and later. At most 70 words.
 - 3-8 numbered steps, each with **Do**, **Saves** and **Risk**, then *When to
   stop*. At most 650 words.
 - `build_wiki.py` refuses a digit without a source link in its sentence, a link
@@ -82,12 +84,14 @@ topic page can now open with one ordered plan, `## What to do`:
   the build; the curator opens the source.
 - `question:` in the front matter is the page's browser title and the guide's
   heading. The topic's own title is the page's H1.
-- "What to try" shows the cards the guide cites first, in step order.
+- With a guide, every Playbook technique sits behind one line, "Browse all N
+  techniques from the Playbook": the guide links to the ones it uses, and the
+  others must not compete with its order.
 - The section is optional. `/topic/agent-cost` has the first one. The
   wiki-curator updates a step when a new entry changes it, and writes or
   refreshes at most one guide per run.
 
-Translation: `question` and each step are translated fields, so an edit to one
+Translation: `question`, the This week box and each step are translated fields, so an edit to one
 step sends only that step. When a current translation lacks any guide string,
 the page shows the whole guide in English (`lang="en"`). While a translation
 lags behind its English page, the page keeps its last text and says at the top
@@ -101,7 +105,7 @@ adds its links in the same run.
 
 | Link | Comes from | Shown on |
 |---|---|---|
-| Topic → Playbook technique | the card's `topic_url` | "What to try" on the topic page: three techniques, the rest folded. The ones the guide cites first, then measured results, then the newest |
+| Topic → Playbook technique | the card's `topic_url` | "What to try" on the topic page: three techniques, the rest folded; all folded on a page with a guide. Measured results first, then the newest |
 | Topic → Foundations concept | the concept's `related_topics` | "Understand why" on the topic page |
 | Story → topic or concept | the story ids that entries, cards and concepts cite | "Know-how that builds on this" on the story page |
 

@@ -89,6 +89,12 @@ themes:                       # 1-6 themes; every theme needs >= 1 entry
 One or two sentences: what this problem/solution is, in plain terms.
 
 ## What to do            (optional: the guide)
+### This week           (optional)
+- **Day one:** ...
+- **Midweek:** ...
+- **End of week:** ...
+- **Later:** ...
+
 ### 1. <Step title, no numbers>
 **Do:** how to do it, concretely, and how to check it.
 
@@ -130,6 +136,9 @@ section**: "what's new" is derived from entry dates and rendered as the page's
 
 The one ordered plan for a builder who has the problem now. It opens the page.
 
+- An optional first block, `### This week`: exactly the four bullets
+  `**Day one:**`, `**Midweek:**`, `**End of week:**` and `**Later:**`, in that
+  order, at most 70 words. It counts toward the section's 650.
 - 3-8 steps, `### 1. <title>`, `### 2. <title>` in order, then
   `### When to stop`. A title holds no digits.
 - Each step has a `**Do:**`, a `**Saves:**` and a `**Risk:**` paragraph.
@@ -137,8 +146,8 @@ The one ordered plan for a builder who has the problem now. It opens the page.
   source. Text in `code` marks is not checked.
 - A source is an entry of this topic (`/topic/<this slug>#<entry id>`), a
   published Playbook card (`/topic/<the card's topic>#<card id>`) or an
-  `http(s)` page. A link to a topic page (`/topic/<slug>`) is allowed but is
-  not a source.
+  `http(s)` page. A link to a topic page (`/topic/<slug>`) or to another
+  step (`#step-<n>`) is allowed but is not a source.
 - When a sentence links only to entries and cards, one of them must state each
   number in it.
 - The guide, `State of the art` and the topic's Playbook cards must not
@@ -226,9 +235,9 @@ the `themes:` list and update each affected entry's `theme:`.
 ## Compiled shape (`data/wiki/index.json`)
 
 `{generated_at, areas[], latest_entries[], nodes{slug: node}}`. Each node has
-the overview `sections`, the optional `question` and `guide` (`steps[]` of
-`{n, title, html}`, with `n: null` for *When to stop*, and `cards`, the cited
-cards of this topic in step order), `themes` (with counts), `entries` (newest first, each
+the overview `sections`, the optional `question` and `guide` (the optional
+`week` as `{html}`, and `steps[]` of `{n, title, html}`, with `n: null` for
+*When to stop*), `themes` (with counts), `entries` (newest first, each
 with resolved evidence), `cross_entries` (entries from other topics listing this
 one in `also`), the symmetrized edges, the de-duplicated `evidence` ledger, and
 `updated` = the later of the page's `updated` and its newest entry date.

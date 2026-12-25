@@ -289,7 +289,7 @@ class GuideTest(WikiFixture):
         node = nodes["agent-evaluation"]
         self.assertEqual([(s["n"], s["title"]) for s in node["guide"]["steps"]],
                          [(1, "Measure"), (2, "Judge"), (3, "Gate"), (None, "When to stop")])
-        self.assertEqual(node["guide"]["cards"], ["pb-own"], "only this topic's cards are on its page")
+        self.assertNotIn("week", node["guide"], "the This week block is optional")
         self.assertEqual(node["question"], "How do I evaluate my agent?")
         self.assertNotIn("What to do", [s["heading"] for s in node["sections"]])
         self.assertNotIn("guide", nodes["llm-as-judge"], "a page without the section stays valid")
@@ -309,6 +309,26 @@ class GuideTest(WikiFixture):
         self.assertIn("step 1: 90 is in none of /topic/agent-evaluation#2026-09-28-shift", self.errors_after("a 100x gap", "a 90x gap"))
         self.assertIn("step 3: a step title holds no numbers", self.errors_after("### 3. Gate", "### 3. Gate 2 releases"))
         self.assertEqual(self.errors_after("Log every run.", "Log every run with `n=30`."), "")
+
+    def test_the_week_block_is_four_labelled_lines_before_the_steps(self) -> None:
+        def with_week(text: str) -> None:
+            self.guide(GUIDE.replace("### 1. Measure", f"### This week\n{text}\n\n### 1. Measure"))
+
+        week = "- **Day one:** Log runs.\n- **Midweek:** [Judge](#step-2)\n  them.\n- **End of week:** Gate.\n- **Later:** Tune."
+        with_week(week)
+        guide = self.compile_ok()["nodes"]["agent-evaluation"]["guide"]
+        self.assertIn('<li><strong>Midweek:</strong> <a href="#step-2">Judge</a> them.</li>', guide["week"]["html"])
+        self.assertEqual([s["n"] for s in guide["steps"]], [1, 2, 3, None])
+        for bad, message in (
+            (week.replace("Midweek", "Tuesday"), "'### This week' must be the bullets **Day one:**"),
+            (week + "\nAnd more.", "'### This week' must be the bullets"),
+            (week.replace("Tune.", "word " * 70), "'### This week' is 86 words (max 70)"),
+            (week.replace("Log runs.", "Log 30 runs."), "'This week': a number has no source link"),
+            (week.replace("#step-2", "#step-9"), "'This week': #step-9 is not an entry of this topic"),
+        ):
+            with self.subTest(message=message):
+                with_week(bad)
+                self.assertIn(message, "\n".join(self.compile_errors()))
 
     def test_the_format_is_checked(self) -> None:
         self.assertIn("numbered 1, 2, 3 in order, got [1, 3, 3]", self.errors_after("### 2. Judge", "### 3. Judge"))
