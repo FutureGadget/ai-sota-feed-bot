@@ -574,7 +574,7 @@ TEASER_CSS = """\
     .community-teaser a { display:grid; gap:.3rem; padding:.85rem 1rem; border:1px solid var(--border);
       border-left:4px solid var(--accent); border-radius:6px; background:var(--card); color:inherit; text-decoration:none; }
     .community-teaser a:hover, .community-teaser a:focus-visible { border-color:var(--accent); }
-    .ct-label { font-family:var(--font-mono); font-size:.75rem; font-weight:700; color:var(--accent); }
+    .ct-label { font-family:var(--font-mono); font-size:.75rem; font-weight:700; color:var(--label); }
     .ct-title { font-size:1.02rem; font-weight:700; line-height:calc(1.3 + var(--lead, 0)); }
     .ct-quote { font-size:.875rem; line-height:calc(1.45 + var(--lead, 0)); color:var(--muted); }
     .ct-quote-author { font-weight:600; color:var(--fg); }
@@ -587,8 +587,8 @@ THREAD_CSS = """\
     .community-hero { margin:2.2rem 0 1.3rem; }
     .community-kicker a { color:var(--accent); text-decoration:none; }
     .community-kicker { margin:0 0 .35rem; font-family:var(--font-mono); font-size:.8125rem; font-weight:700; color:var(--accent); }
-    .community-hero h2 { margin:0; font-family:var(--font-display); font-size:calc(clamp(2.2rem,5.6vw,3.4rem) * var(--display-scale, 1));
-      font-weight:700; letter-spacing:calc(-.04em * var(--tight, 1)); line-height:max(.98, var(--lead-floor, 0)); }
+    .community-hero h2 { margin:0; font-family:var(--font-display); font-size:var(--title-size);
+      font-weight:650; letter-spacing:calc(-.025em * var(--tight, 1)); line-height:max(1.12, var(--lead-floor, 0)); }
     .community-dek { margin:.7rem 0 0; color:var(--muted); font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); max-width:44rem; }
     .community-post { border:1px solid var(--border); border-radius:6px; background:var(--card); margin:0 0 1.6rem; }
     .thread-head { display:grid; gap:.35rem; padding:1rem 1.1rem; border-bottom:1px solid var(--border); }
@@ -627,7 +627,7 @@ THREAD_CSS = """\
     .community-row a { display:grid; gap:.3rem; padding:1rem .2rem; border-bottom:1px solid var(--border);
       color:inherit; text-decoration:none; }
     .community-row a:hover .cr-title, .community-row a:focus-visible .cr-title { color:var(--accent); }
-    .cr-kind { font-family:var(--font-mono); font-size:.75rem; font-weight:700; color:var(--accent); }
+    .cr-kind { font-family:var(--font-mono); font-size:.75rem; font-weight:700; color:var(--label); }
     .cr-weekly { color:var(--signal); }
     .cr-title { font-size:1.1rem; font-weight:700; line-height:calc(1.3 + var(--lead, 0)); }
     .cr-meta { font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }

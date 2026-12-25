@@ -648,22 +648,19 @@ class ScriptProfileTest(unittest.TestCase):
                 self.assertFalse(any(family in sans for family in other))
                 self.assertLess(sans.index("Geist"), min(sans.index(f) for f in own if f in sans))
 
-    def test_cjk_labels_keep_mono_digits_and_code_stays_geist_mono(self) -> None:
+    def test_labels_read_in_the_sans_face_and_code_stays_geist_mono(self) -> None:
+        self.assertEqual(self.profiles["default"]["font-mono"], "var(--font-sans)")
+        self.assertTrue(self.profiles["default"]["font-code"].startswith('"Geist Mono"'))
         for profile in ("ko", "zh"):
             with self.subTest(profile=profile):
-                self.assertEqual(self.profiles[profile]["font-mono"], '"Geist Digits", var(--font-sans)')
+                self.assertNotIn("font-mono", self.profiles[profile])
                 self.assertNotIn("font-code", self.profiles[profile])
-        face = self.css.split('font-family: "Geist Digits";', 1)[1].split("}", 1)[0]
-        self.assertIn('url("/fonts/GeistMono-Variable.woff2")', face)
-        ranges = re.search(r"unicode-range:\s*([^;]+);", face).group(1)
-        covered = set()
-        for part in ranges.split(","):
-            lo, _, hi = part.strip()[2:].partition("-")
-            covered.update(range(int(lo, 16), int(hi or lo, 16) + 1))
-        self.assertTrue(set(map(ord, "0123456789")) <= covered)
-        # Letters and the space fall through to the sans face: a mono space
-        # between Hangul words reads as a gap.
-        self.assertFalse(covered & set(map(ord, " abcxyzABCXYZ")))
+
+    def test_code_elements_never_use_the_label_face(self) -> None:
+        rule = re.compile(r"(?:code|pre|kbd|samp)\s*\{[^}]*var\(--font-mono\)")
+        for rel in TYPE_SOURCES + ("web/home-sections.css",):
+            with self.subTest(source=rel):
+                self.assertIsNone(rule.search((ROOT / rel).read_text(encoding="utf-8")))
 
     def test_numeric_tokens_are_the_identity_on_the_default_profile(self) -> None:
         default = self.profiles["default"]
@@ -755,14 +752,8 @@ class WebFontLoadingTest(unittest.TestCase):
         default = _profile_block(self.css, "default")
         for name in ("font-display", "font-serif"):
             self.assertEqual(default[name], "var(--font-sans)")
-        for name in ("font-mono", "font-code"):
-            with self.subTest(token=name):
-                mono = default[name]
-                self.assertTrue(mono.startswith('"Geist Mono", "Geist Mono Fallback",'))
-                # A custom property that names itself is invalid at computed
-                # value time, which silently dropped Geist Mono from every label.
-                self.assertNotIn(f"var(--{name})", mono)
-                self.assertIn("monospace", mono)
+        self.assertTrue(default["font-code"].startswith('"Geist Mono", "Geist Mono Fallback",'))
+        self.assertIn("monospace", default["font-code"])
 
     def test_fallback_faces_are_local_and_size_adjusted(self) -> None:
         for family in ("Geist Fallback", "Geist Mono Fallback"):
@@ -874,6 +865,31 @@ class BroadsheetThemeTest(unittest.TestCase):
                 if ".sep" in body or 'content:"·"' in body:
                     with self.subTest(source=rel, rule=body[:60]):
                         self.assertNotIn("var(--border)", body)
+
+    def test_the_reading_size_has_one_owner(self) -> None:
+        # Every rem scales with :root in site-chrome.css; a page that sets its
+        # own root size would read smaller than the rest of the site.
+        self.assertIn(":root {\n  font-size: 106.25%;", self.css)
+        for rel in THEMED_SOURCES:
+            with self.subTest(source=rel):
+                text = (ROOT / rel).read_text(encoding="utf-8")
+                self.assertIsNone(re.search(r"(?:\bhtml|:root)\s*\{[^}]*?(?<![-\w])font-size", text))
+
+    def test_page_titles_share_one_size(self) -> None:
+        # Every editorial page title uses --title-size; no page brings back a
+        # poster-size headline.
+        for rel in THEMED_SOURCES:
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            for match in re.finditer(r"clamp\([^;{}]*?([\d.]+)rem\)\s*\*\s*var\(--display-scale", text):
+                before = text[: match.start()].rsplit("{", 1)[0].rsplit("}", 1)[-1]
+                if ".feed-title" in before:
+                    continue
+                with self.subTest(source=rel, rule=match.group(0)):
+                    self.assertLessEqual(float(match.group(1)), 3.0)
+
+    def test_links_and_labels_hold_the_quiet_roles(self) -> None:
+        self.assertEqual(self.light.get("link"), "var(--fg)")
+        self.assertEqual(self.light.get("label"), "var(--muted)")
 
     def test_pages_do_not_redefine_shared_tokens(self) -> None:
         # A page-local --bg/--accent would silently fork the palette again.
