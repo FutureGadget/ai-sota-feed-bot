@@ -106,8 +106,8 @@ NARRATIVE_SCHEMA = {
     "covers_last_updated": "the storyline's last_updated this narrative was written "
     "against (used to flag the narrative stale when the thread moves on)",
     "covers_member_sids": "array of member sids the narrative covered (staleness snapshot)",
-    "coherent": "true when the timeline is one story; false vetoes the thread for "
-    "this snapshot (then only 'reason' is required, and no narrative fields)",
+    "coherent": "true when the timeline is one story; false vetoes the thread and "
+    "any later cluster of the same members (then only 'reason' is required, and no narrative fields)",
     "reason": "required when coherent is false: one line on why the items are "
     "unrelated stories",
     "tldr": "2-3 sentence arc of the whole thread: what happened, in order",
