@@ -5,107 +5,101 @@ Focus: AI Platform Engineering
 ## 1. [AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines
 - Type: news | Source: latent_space
 - URL: https://latent.space/p/ainews-agent-oversight/
-- Score: 3.093 | Reliability: 1.0
+- Score: 3.067 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 2. MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution
+## 2. Same Trace, Opposite Outcomes: Auditing Successful Agent Trajectories with Counterfactual Tools
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.41428v1
-- Score: 3.337 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
-
-## 3. Clarification Timing under a Fixed Search Budget
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.41080v1
-- Score: 3.046 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, evaluation.
-
-## 4. ForeGuard: Task-Grounded Predictive Multimodal Safety for Embodied Agents
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.41074v1
-- Score: 3.043 | Reliability: 1.0
+- URL: http://arxiv.org/abs/2612.40487v1
+- Score: 2.779 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 5. GLM-5.4's Price Floor: $1.05 In, $3.30 Out, 25% Under Z.ai
-- Type: news | Source: search_cn_open_weight_labs
-- URL: https://news.google.com/rss/articles/CBMieEFVX3lxTE1jVmpINjc0ei02eUE1dGc2NFVIV2pKTWtxSmlvdHUwMDg1QTJsTmJuVUVzQmdJYk5HenVFVWcwai1yR2RTN3ZiNmNvWEFzYy11ZThtaGpQRWdjRFdTZms1OWJJSWwxRlZzQW03UXJIZkpNRFFwTHAtdQ?oc=5
-- Score: 2.893 | Reliability: 1.0
-- Why it matters: 
+## 3. Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.41435v1
+- Score: 2.673 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
 
-## 6. vllm v0.36.0
-- Type: release | Source: vllm_releases
-- URL: https://github.com/vllm-project/vllm/releases/tag/v0.36.0
-- Score: 2.821 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, claude code.
+## 4. Linear Indexer: Understanding and Accelerating DeepSeek Sparse Attention
+- Type: paper | Source: arxiv_cn_open_weight_reports
+- URL: http://arxiv.org/abs/2612.38694v1
+- Score: 2.628 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
 
-## 7. Some fun reading on persistent agents
-- Type: opinion | Source: x_hwchase17
-- URL: https://x.com/hwchase17/status/2136196729888559206
-- Score: 2.039 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 5. OpenAI's Mashrur Hossain: What Happens After the AI Pilot
+- Type: video | Source: ai_native_dev
+- URL: https://youtu.be/4Az77VWto6k
+- Score: 2.532 | Reliability: 0.667
+- Why it matters: Matches feed focus: agent, codex.
 
-## 8. Lies, Damned Lies, and AI Benchmarks
+## 6. it’s funny how they still haven’t fixed this. How many harness system prompts have all caps forbidding estimates
+- Type: opinion | Source: x_dexhorthy
+- URL: https://x.com/dexhorthy/status/2135978245673943078
+- Score: 1.965 | Reliability: 1.0
+- Why it matters: Matches feed focus: harness.
+
+## 7. Lies, Damned Lies, and AI Benchmarks
 - Type: news | Source: hamel_husain
 - URL: https://hamel.dev/blog/posts/benchmarks/
-- Score: 1.941 | Reliability: 1.0
+- Score: 1.936 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, harness, evaluation.
 
-## 9. codex 0.181.0-alpha.20
-- Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.20
-- Score: 1.844 | Reliability: 1.0
-- Why it matters: Matches feed focus: codex.
-
-## 10. Muse Glimmer 1.5 on vLLM: From DGX Spark to the Datacenter
+## 8. Muse Glimmer 1.5 on vLLM: From DGX Spark to the Datacenter
 - Type: news | Source: vllm_blog
 - URL: https://vllm.ai/blog/2026-12-21-muse-glimmer-1-5
-- Score: 1.777 | Reliability: 1.0
+- Score: 1.769 | Reliability: 1.0
 - Why it matters: 
 
-## 11. Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.41143v1
-- Score: 2.907 | Reliability: 1.0
-- Why it matters: 
-
-## 12. Decomposing the Residue of Deletion Requests in Agent Memory
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.41075v1
-- Score: 2.809 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 13. Quoting Artificial Analysis
+## 9. Quoting Artificial Analysis
 - Type: news | Source: simon_willison
 - URL: https://simonwillison.net/2026/Dec/21/artificial-analysis/
-- Score: 1.768 | Reliability: 1.0
+- Score: 1.758 | Reliability: 1.0
 - Why it matters: 
 
-## 14. Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1
+## 10. Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/
-- Score: 1.742 | Reliability: 1.0
+- Score: 1.738 | Reliability: 1.0
 - Why it matters: 
 
-## 15. claude-agent-sdk-python v0.2.205
+## 11. A Progressively Compensated Linear Indexer for Sparse Attention
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.41318v1
+- Score: 2.517 | Reliability: 1.0
+- Why it matters: 
+
+## 12. codex 0.181.0-alpha.15
+- Type: release | Source: openai_codex_releases
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.15
+- Score: 1.678 | Reliability: 1.0
+- Why it matters: Matches feed focus: codex.
+
+## 13. claude-agent-sdk-python v0.2.205
 - Type: release | Source: claude_agent_sdk_python_releases
 - URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.205
-- Score: 1.328 | Reliability: 1.0
+- Score: 1.288 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 16. claude-code v2.1.358
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.358
-- Score: 1.23 | Reliability: 1.0
-- Why it matters: 
+## 14. Release 2.76.0 corresponding to NGC container 26.12
+- Type: release | Source: triton_releases
+- URL: https://github.com/triton-inference-server/server/releases/tag/v2.76.0
+- Score: 1.254 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 17. tencent/Hy4.1-flash released on Hugging Face
+## 15. tencent/Hy4.1-flash released on Hugging Face
 - Type: release | Source: hf_tencent_hunyuan_releases
 - URL: https://huggingface.co/tencent/Hy4.1-flash
-- Score: 1.227 | Reliability: 1.0
+- Score: 1.218 | Reliability: 1.0
 - Why it matters: 
 
-## 18. langgraph-checkpoint==4.4.2
+## 16. langgraph==1.3.6
 - Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.2
-- Score: 0.986 | Reliability: 1.0
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/1.3.6
+- Score: 1.208 | Reliability: 1.0
+- Why it matters: 
+
+## 17. claude-code v2.1.357
+- Type: release | Source: claude_code_releases
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.357
+- Score: 1.097 | Reliability: 1.0
 - Why it matters:

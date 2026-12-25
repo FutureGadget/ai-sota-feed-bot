@@ -31734,6 +31734,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04034v1"
  },
+ "9c11078875801d2b": {
+  "first_seen": "2026-12-25T13:07:14.861098+00:00",
+  "id": "ef87af66258182aa",
+  "published": "2026-12-24T17:45:53+00:00",
+  "sid": "9c11078875801d2b",
+  "source": "arxiv_cs_ai",
+  "summary": "A few index heads can identify which keys deserve full scoring even when those heads cannot reliably select the final attention set. We exploit this difference in the Progressively Compensated Linear Indexer (PCLI). A linear scan uses activation rates from completed query blocks. The variant PCLI$^\\dagger$ restores nonlinear responses on successively smaller pools, prioritizing heads whose residuals varied most across keys in the preceding block. On 24 held-out LongBench v2 contexts with GLM-5.3, PCLI$^\\dagger$ lowers mean relative attention output error from 0.162% to 0.035% at the same estimated scoring budget as direct reranking. Freezing the first head order gives 0.036% error. These results suggest that a small subset of heads can guide pruning even when final selection still requires all heads.",
+  "summary_1line": "The paper proposes PCLI, a progressively compensated linear indexer for sparse attention that uses a few index heads to pick which keys get full scoring, reducing attention output error on LongBench v2.",
+  "title": "A Progressively Compensated Linear Indexer for Sparse Attention",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41318v1"
+ },
  "9c1f7637487c1e7d": {
   "first_seen": "2026-12-04T11:07:30.509942+00:00",
   "id": "d608044c5a6472f2",
@@ -39889,7 +39901,7 @@
   "published": "2026-12-22T12:27:47+00:00",
   "sid": "c25d7c5d49903765",
   "source": "hf_tencent_hunyuan_releases",
-  "summary": "New model weights from tencent on Hugging Face. Task: image-text-to-text. Likes: 328, downloads: 167.",
+  "summary": "New model weights from tencent on Hugging Face. Task: image-text-to-text. Likes: 331, downloads: 2967.",
   "summary_1line": "Tencent has released the tencent/Hy4.1-flash model weights on Hugging Face for image-text-to-text tasks, with 0 likes and 6 downloads recorded so far.",
   "title": "tencent/Hy4.1-flash released on Hugging Face",
   "type": "release",
@@ -40857,13 +40869,18 @@
  "c6f85a34a3a764be": {
   "first_seen": "2026-12-25T01:13:03.399413+00:00",
   "id": "396cdd1956958ea3",
+  "matched_topics": [
+   "harness"
+  ],
   "published": "2026-12-24T05:57:52+00:00",
   "sid": "c6f85a34a3a764be",
   "source": "x_dexhorthy",
+  "summary": "it’s funny how they still haven’t fixed this. How many harness system prompts have all caps forbidding estimates Quoting dex (@dexhorthy): its so cute that claude suggests a 6 week timeline as if i'm not gonna make you fix this all in the next 2 hours (https://x.com/dexhorthy/status/1932528594200506452)",
   "summary_1line": "dex mocks Claude for suggesting a 6-week timeline, and asks how many harness system prompts use all caps to forbid estimates.",
   "title": "it’s funny how they still haven’t fixed this. How many harness system prompts have all caps forbidding estimates",
   "type": "opinion",
-  "url": "https://x.com/dexhorthy/status/2135978245673943078"
+  "url": "https://x.com/dexhorthy/status/2135978245673943078",
+  "why_it_matters": "Matches feed focus: harness."
  },
  "c7076c194959c115": {
   "content_excerpt": "Robot-use agents (RUAs) built on large proprietary vision-language models (VLMs) generalize beyond specialist visuomotor policies, yet remain too slow for real-time control due to remote APIs, verbose chain-of-thought (CoT) code, and growing visual histories. Compact open-weight VLMs run far faster but lag sharply on manipulation, while direct training over unconstrained coding obscures what drives generalist control. We study the action-and-feedback layer between a VLM and robot hardware, termed the Agent-Robot Interface (ARI), and uncover a bias-variance trade-off. Missing primitives or closed-loop feedback cause approximation bias, whereas redundant APIs and unconstrained coding inflate finite-data learning variance. Balancing both reveals an inverted-U effect of ARIs favoring a Minimal-Complete ARI (Min ARI) regime near expressivity saturation. Within this regime, manipulation reduces to core primitives governed by semantic-spatial grounding, 3D relative motion, and closed-loop self-correction, enabling zero-shot transfer to unseen benchmarks and physical robots. Guided by these findings, we introduce Lento 1.0, an open-weight RUA built on Qwen3.8-27B at a concrete Min ARI via pure-simulation closed-loop SFT on 6.6k trajectories without RL or real-robot data. Lento internalizes all three capabilities without explicit CoT over compact structured inputs and outputs. At runtime, RUAInfer combines cloud and cloud-edge acceleration to cut turn-to-turn latency. Across eight sim",
@@ -48110,6 +48127,22 @@
   "title": "Run Claude on premises via AWS AI Factories",
   "type": "news",
   "url": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories"
+ },
+ "ec6ebbea9dccf2a0": {
+  "first_seen": "2026-12-25T13:07:14.861098+00:00",
+  "id": "11fc9cd7d44cc67b",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-24T07:33:17+00:00",
+  "sid": "ec6ebbea9dccf2a0",
+  "source": "arxiv_agent_systems_research",
+  "summary": "An agent tries several tools, declares a task impossible, and earns full credit. What does this success teach a learner about when to stop? We study a terminal agent in 24 synthetic worlds, eight of which have no solution. After fine-tuning Qwen3.5-9B on 47 selected trajectories, correct first submissions rose from 2 to 15, including seven correct declarations of impossibility. Four of those seven had a failed counterpart in a solvable world with exactly the same recorded interaction through submission. We use this observation to audit individual successes offline. We change one unqueried tool response, preserve every logged return, and recompute the verdict by enumerating the permitted solutions. This search recovers the four observed cases and identifies two more, both from pairs the agent solved on both sides. Each counterexample names a query that would distinguish the two worlds. Across all 15 successes, the six flagged cases comprise five refusals and one solution. For a data curator, the missing query offers a way to review a stopping decision while retaining useful examples of tool use.",
+  "summary_1line": "Researchers audit successful terminal-agent trajectories by altering one unqueried tool response and recomputing the verdict, flagging six of 15 successes where the outcome could flip.",
+  "title": "Same Trace, Opposite Outcomes: Auditing Successful Agent Trajectories with Counterfactual Tools",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.40487v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "ec7555caf6cd090f": {
   "content_excerpt": "GitHub - minpeter/agent-iphone: Let AI agents control a real iPhone from Linux. Read the screen, tap buttons, and type text over USB or Wi-Fi with the CLI or MCP server. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About ",

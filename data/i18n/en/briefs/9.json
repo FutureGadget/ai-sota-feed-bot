@@ -604,6 +604,11 @@
   "brief_source": "991e7851254e4c70",
   "written_at": "2026-12-04T02:08:32.642194+00:00"
  },
+ "9c11078875801d2b": {
+  "brief": "Researchers introduce the Progressively Compensated Linear Indexer (PCLI) for sparse attention, based on the observation that a few index heads can identify which keys deserve full scoring even when they cannot reliably pick the final attention set. A linear scan uses activation rates from completed query blocks, and the PCLI† variant restores nonlinear responses on successively smaller key pools, prioritizing heads whose residuals varied most across keys in the preceding block. On 24 held-out LongBench v2 contexts with GLM-5.3, PCLI† reduces mean relative attention output error from 0.162% to 0.035% at the same estimated scoring budget as direct reranking. Freezing the first head order yields 0.036% error, suggesting that engineers can use a small subset of heads to guide pruning while final selection still requires all heads.",
+  "brief_source": "2c4fe28e2cdc362f",
+  "written_at": "2026-12-25T13:10:55.417813+00:00"
+ },
  "9c1f7637487c1e7d": {
   "brief": "The paper addresses parallel decoding in masked diffusion language models, where unmasking incompatible tokens together can hurt output quality. Existing attention-based samplers only look at direct attention edges between masked positions, ignoring indirect connections. The authors propose GRID, which replaces the direct-edge score with effective resistance, a parameter-free measure that captures both direct and indirect routes, and requires no training. They also release Dep-Bench, a controlled benchmark with five datasets across four graph structures and dependencies at varying depths, on which GRID's advantage over direct-edge methods grows with depth. On ParallelBench GRID reaches up to 2x decoding-step speedup over the fastest competing sampler at a 95% top-1 quality threshold. Across 16 model and reasoning benchmark combinations it gives 3-10x speedup over top-1 decoding and 7-11% gains over the fastest competitor at comparable accuracy.",
   "brief_source": "aa85536119b95a6b",
