@@ -106,7 +106,7 @@ Reader feedback loop (daily):
 published recap/Playbook indexes and their edition records, served storylines
 (including editorial overlays), and compiled wiki/Foundations pages. `/api/updates` returns this catalog alongside its legacy
 section signals. Its explicit R2 key allowlist is part of the producer
-contract. The browser renders it in the Editor's Desk, in-feed desk inserts, section
+contract. The browser renders it in the menu, section
 roots and `/updates`, and stores opened item versions locally.
 
 No producer writes a second shared manifest. Independently scheduled skill

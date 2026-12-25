@@ -17,7 +17,7 @@
 - mobile-site-chrome.md
 - multilingual-pretranslated-pages.md
 - localized-live-feed.md
-- [Model Radar comparison](model-radar-comparison.md)
+- [Models: prices and comparison](model-radar-comparison.md)
 - [Daily explainer video](daily-video.md)
 - [Community](community.md)
 - [Weekly explainer video](weekly-video.md)

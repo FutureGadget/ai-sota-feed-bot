@@ -56,7 +56,7 @@ token already has.
    ```
 
 6. On a phone, open the Home Screen app, tap **Turn on** on the card (or use
-   Editor's Desk, Notifications), and allow notifications.
+   Menu, Notifications), and allow notifications.
 
 7. Run the sender once without sending:
 
