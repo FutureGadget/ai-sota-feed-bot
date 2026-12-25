@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from publish import publish_follows as follows
+from publish import publish_email, publish_follows as follows
 
 # The signing spec both sides implement (tests/test_follow_api.mjs checks the
 # JavaScript signer against the same formula).
@@ -28,7 +28,7 @@ class FollowHelpersTest(unittest.TestCase):
     def test_parse_follows_dedupes_and_drops_junk(self) -> None:
         self.assertEqual(follows.parse_follows("a, b,,a,Bad Slug,c"), ["a", "b", "c"])
 
-    def test_moved_storylines_filters_by_cursor_newest_first(self) -> None:
+    def test_moved_storylines_are_the_narrated_ones_past_the_cursor_newest_first(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "data" / "storylines").mkdir(parents=True)
@@ -36,9 +36,17 @@ class FollowHelpersTest(unittest.TestCase):
                 thread("old", "2026-09-20T00:00:00+00:00"),
                 thread("new", "2026-09-23T00:00:00+00:00"),
                 thread("newer", "2026-09-24T00:00:00+00:00"),
+                thread("rejected", "2026-09-26T00:00:00+00:00"),
+                thread("not-written-up", "2026-09-27T00:00:00+00:00"),
                 {"slug": "../bad", "last_updated": "2026-09-25T00:00:00+00:00"},
             ]}))
-            with mock.patch.object(follows, "ROOT", root):
+            (root / "data" / "storylines" / "narratives").mkdir()
+            for slug, sidecar in {
+                "old": {"tldr": "Old."}, "new": {"tldr": "New."}, "newer": {"coherent": True, "tldr": "Newer."},
+                "rejected": {"coherent": False, "reason": "Unrelated."},
+            }.items():
+                (root / "data" / "storylines" / "narratives" / f"{slug}.json").write_text(json.dumps(sidecar))
+            with mock.patch.object(publish_email, "ROOT", root):
                 moved = follows.moved_storylines("2026-09-21T00:00:00+00:00")
                 latest = follows.latest_storyline_update()
         self.assertEqual([t["slug"] for t in moved], ["newer", "new"])

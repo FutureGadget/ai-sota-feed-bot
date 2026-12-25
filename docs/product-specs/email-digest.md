@@ -134,6 +134,9 @@ successful send.
 }
 ```
 
+A storyline reaches either digest or a follow alert only when the editor wrote
+its narrative and did not reject it (`publish_email.narrated_storylines`).
+
 **Daily** "Continuing threads": a storyline qualifies only when
 `last_updated > storylines.sent_through` **and** it has `member_sids` not in
 `seen_sids`; the cursor advances on each successful daily send.
