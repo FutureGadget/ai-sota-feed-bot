@@ -60,7 +60,7 @@ Split a week of spend:
 [64.5% of spend](/topic/agent-cost#2026-11-17-harness-cost-rank-moves-with-model)
 went to failed runs.
 
-**Risk:** A tight cap kills good runs. Set it above your costliest success.
+**Risk:** A tight cap kills good runs. Start loose, then set it above your costliest success.
 
 ### 2. Make the prompt cache hit
 **Do:** Order each request: tools, system prompt, history, new input.
@@ -126,16 +126,16 @@ and A/B it.
 
 **Saves:** Vendors' own tests:
 
-- LangChain: [7% of turns needed a frontier model, and routing cost 74% less for six points of accuracy](/topic/agent-cost#2026-08-12-switchyard-7-percent-frontier).
+- LangChain: [7% of turns needed a frontier model, and routing cost 74% less but lost six points of accuracy](/topic/agent-cost#2026-08-12-switchyard-7-percent-frontier).
 - LangChain, once per thread: [64% lower median cost, no measurable quality change](/topic/agent-cost#2026-10-02-open-swe-harness-router).
-- Databricks: [82% of sessions ran on a frontier model, 12% needed the best one](/topic/agent-cost#2026-12-10-databricks-smart-router-usage-gap).
+- Databricks: [82% of sessions ran on a frontier model; 12% needed the most capable](/topic/agent-cost#2026-12-10-databricks-smart-router-usage-gap).
 
 **Risk:** Across 66 models, generic routers
 [rarely beat the single best model](/topic/agent-cost#2026-11-27-routeability-audit).
 A switch inside a thread [pays for the history again](/topic/agent-cost#2026-12-08-relay-router-cache-aware-handoff).
 
 ### When to stop
-After each step, compare cost per finished task on the same tasks. Undo the
+After each step, compare cost per finished task. Undo the
 step if the pass rate drops. Stop when the next step saves less than it costs to build.
 
 ## State of the art

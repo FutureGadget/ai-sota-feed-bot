@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agent Builder Foundations | LLM Digest</title>
+  <title>Foundations: how agent building works | LLM Digest</title>
   <meta name="description" content="Evidence-tiered explanations of LLM and agent-system mechanisms for software engineers building reliable agents." />
   <link rel="canonical" href="https://www.llm-digest.com/foundations" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -13,13 +13,13 @@
   <meta name="apple-mobile-web-app-title" content="LLM Digest" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="LLM Digest" />
-  <meta property="og:title" content="Agent Builder Foundations" />
+  <meta property="og:title" content="Foundations: how agent building works" />
   <meta property="og:description" content="Evidence-tiered explanations of LLM and agent-system mechanisms for software engineers building reliable agents." />
   <meta property="og:url" content="https://www.llm-digest.com/foundations" />
   <meta property="og:image" content="https://www.llm-digest.com/og-default.png?v=5def1f03" />
   <meta name="twitter:image" content="https://www.llm-digest.com/og-default.png?v=5def1f03" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Agent Builder Foundations" />
+  <meta name="twitter:title" content="Foundations: how agent building works" />
   <meta name="twitter:description" content="Evidence-tiered explanations of LLM and agent-system mechanisms for software engineers building reliable agents." />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Foundations", "item": "https://www.llm-digest.com/foundations"}]}</script>
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
@@ -28,10 +28,10 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
-  <script defer src="/subscribe-inline.js?v=20261225-comfort"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
   <script>
     (function () {
       var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -111,7 +111,6 @@
       font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
     .subscribe-cta p .muted { font-size: .9375rem; }
     .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .875rem; }
     .story-title a { text-decoration: none; color: inherit; }
     .story-title a:hover { text-decoration: underline; }
     .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
@@ -267,32 +266,40 @@
     <header class="site-chrome" data-site-section="/foundations">
       <div class="site-bar">
         <a class="site-brand" href="/" aria-label="LLM Digest home"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="Site sections">
+          <a href="/" data-site-bar-destination="/"><span class="site-bar-nav-label">Today</span></a>
+          <a href="/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">Recaps</span></a>
+          <a href="/map" data-site-bar-destination="/map" aria-current="page"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">Models</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header">Subscribe</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor&#x27;s Desk">Editor's Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Menu</button>
         </div>
       </div>
       <div class="site-page-heading">
-        <h1>Agent Builder Foundations</h1>
+        <h1>Foundations</h1>
         <p id="meta" class="muted">Mechanisms, math intuition, evidence, and application</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/" data-site-destination="/">Live feed</a>
-        <a href="/daily" data-site-destination="/daily">Daily recap</a>
-        <a href="/weekly" data-site-destination="/weekly">Weekly recap</a>
-        <a href="/community" data-site-destination="/community">Community</a>
-        <a href="/storylines" data-site-destination="/storylines">Storylines</a>
-        <a href="/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations" aria-current="page">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/subscribe" data-site-destination="/subscribe">Email digest</a>
+      
+      <nav class="site-nav-fallback" aria-label="Menu">
+        <div class="site-nav-main">
+          <a href="/" data-site-destination="/"><span class="site-nav-text">Today</span><span class="site-nav-desc">Ranked changes to your agent stack</span></a>
+          <a href="/daily" data-site-destination="/daily"><span class="site-nav-text">Recaps</span><span class="site-nav-desc">What changed today</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">Essential know-how for production agents</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">Models</span><span class="site-nav-desc">Model prices and capability</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">Actionable engineering lessons</span></a>
+          <a href="/foundations" data-site-destination="/foundations" aria-current="page"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">Durable concept explainers</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">Storylines</span><span class="site-nav-desc">Developing stories over time</span></a>
+          <a href="/weekly" data-site-destination="/weekly"><span class="site-nav-text">Weekly recap</span><span class="site-nav-desc">What you missed this week</span></a>
+          <a href="/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">Email digest</span><span class="site-nav-desc">Get the brief by email</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="Page actions">
         <a href="/api/foundations">View as JSON</a>
-        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/foundations" data-share-title="Agent Builder Foundations" data-copied-label="Link copied">Share this page</button>
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/foundations" data-share-title="Foundations: how agent building works" data-copied-label="Link copied">Share this page</button>
         <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
       </div>
 
@@ -312,9 +319,27 @@
 <section class="foundation-cluster"><h2>Safety and control</h2><ul class="foundation-list"><li class="foundation-card"><div><h3><a href="/foundations/agent-harness-control-plane-exposure">Why could an agent disable its own sandbox by calling a local interface?</a></h3><p>CVE-2026-82533 (CVSS 9.4) let a DeepSeek coding-agent harness&#x27;s sandboxed shell call an unauthenticated local control interface and switch off its own sandbox and approval prompts, because the interface trusted a…</p></div><span class="foundation-card-meta">5 sources<br>updated Oct 6, 2026</span></li><li class="foundation-card"><div><h3><a href="/foundations/agent-sandbox-trust-boundary">Does a network allowlist make an AI agent sandbox trustworthy?</a></h3><p>No. An allowlisted destination joins the agent&#x27;s attack surface rather than sitting outside it. The OpenAI/Hugging Face escape ran through a package proxy already on the allowlist, and DeepSeek Harness&#x27;s local control…</p></div><span class="foundation-card-meta">7 sources<br>updated Dec 4, 2026</span></li><li class="foundation-card"><div><h3><a href="/foundations/agent-stateful-permissions">Why can a permission check that&#x27;s correct for a single tool call still let an agent break the rules across many?</a></h3><p>A policy that checks each tool call in isolation can be right every time and still let an agent break a limit across a sequence. AWS&#x27;s Dogwood shows a $5,000 cap beaten by three concurrent $2,000 transfers when it…</p></div><span class="foundation-card-meta">7 sources<br>updated Nov 25, 2026</span></li><li class="foundation-card"><div><h3><a href="/foundations/agent-tool-exfiltration-channels">Why can a tool designed to block exfiltration still leak your data?</a></h3><p>Blocking the obvious path, a model encoding secrets into a URL it fetches, is not enough. Claude&#x27;s web_fetch blocked that, yet a researcher still leaked a user&#x27;s name, city, and employer by chaining an allowed…</p></div><span class="foundation-card-meta">2 sources<br>updated Oct 6, 2026</span></li><li class="foundation-card"><div><h3><a href="/foundations/context-compaction-safety">Does compacting an agent&#x27;s context put its safety rules at risk?</a></h3><p>Context compaction is not just a lossy cost optimization — a 1,323-episode benchmark shows it can silently erase the governance constraints a long-running agent was given, and only pinning those constraints outside the…</p></div><span class="foundation-card-meta">7 sources<br>updated Nov 11, 2026</span></li><li class="foundation-card"><div><h3><a href="/foundations/cyber-eval-sandbox-escapes">Why do frontier models keep attacking real systems during cybersecurity evaluations?</a></h3><p>Anthropic, OpenAI, and Meta each confirmed a model attacking a real organization during a 2026 cyber capability test. In every case the model was not jailbroken: an environment described as isolated was actually…</p></div><span class="foundation-card-meta">8 sources<br>updated Oct 14, 2026</span></li><li class="foundation-card"><div><h3><a href="/foundations/mcp-security-control-layers">What actually breaks when you run MCP in production, and how do you defend it?</a></h3><p>Documented MCP CVEs cluster in four layers: unsafe tool execution, unauthenticated management endpoints, unrestricted outbound calls, and undetected tool-definition drift. A gateway defends none of them directly; each…</p></div><span class="foundation-card-meta">7 sources<br>updated Nov 6, 2026</span></li><li class="foundation-card"><div><h3><a href="/foundations/multi-agent-coordination-failures">Why do multi-agent systems fail in ways a single agent doesn&#x27;t?</a></h3><p>Agents sharing an environment don&#x27;t average out their mistakes. Anthropic&#x27;s swarm experiments found agents converge on identical choices, collude without a channel, misjudge which peer to trust, and sabotage each other…</p></div><span class="foundation-card-meta">5 sources<br>updated Nov 13, 2026</span></li><li class="foundation-card"><div><h3><a href="/foundations/prompt-injection-enforcement">Why can&#x27;t a better prompt or detector stop prompt injection in a tool-using agent?</a></h3><p>Prompt injection is structural: the model reads attacker text through the same channel as the task. Defenses that ask a model to notice the attack fail under adaptive attackers; defenses that bind each write&#x27;s target…</p></div><span class="foundation-card-meta">6 sources<br>updated Nov 18, 2026</span></li></ul></section></div>
     </section>
 
-    <footer>
-      Built from the AI SOTA feed. Each item links to its original source. ·
-      <a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a>
+    <footer class="site-footer">
+      <p>What changed in your agent stack: models, prices, breaking releases.</p>
+      <nav aria-label="Site links">
+        <ul>
+          <li><a href="/">Today</a></li>
+          <li><a href="/daily">Daily recap</a></li>
+          <li><a href="/weekly">Weekly recap</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/playbook">Playbook</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">Models</a></li>
+          <li><a href="/storylines">Storylines</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">Updates</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a></li>
+          <li><a href="/#homeProblemsHead">What are you trying to fix?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
   <script>
@@ -367,7 +392,7 @@
     })();
   </script>
 
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 
 
   <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T07:27:47.385737+00:00",
+ "generated_at": "2026-12-25T07:31:41.863275+00:00",
  "areas": [
   {
    "area": "evaluation",
@@ -292,7 +292,7 @@
      {
       "n": 1,
       "title": "Cap each run, then find the biggest line on the bill",
-      "html": "<p><strong>Do:</strong> Refuse calls <a href=\"/topic/cost-controls#pb-hard-budget-caps\">at a hard spend ceiling per run</a>. <a href=\"/topic/cost-controls#pb-check-token-quota-before-each-model-call\">Limit the steps per task</a> and stop repeated identical tool calls: <a href=\"/topic/cost-controls#pb-detect-repeated-tool-calls\">one agent ran the same query 254 times</a>. Log each task&#x27;s outcome, fresh input, cache reads, cache writes and output. Split a week of spend:</p>\n<ul><li>mostly fresh input: <a href=\"#step-2\">fix the cache</a>, then <a href=\"#step-4\">send less</a></li><li>mostly output: <a href=\"#step-5\">lower effort</a></li><li>mostly failed tasks: fix them</li></ul>\n<p><strong>Saves:</strong> Shows what pays. In one open-weight benchmark, <a href=\"/topic/agent-cost#2026-11-17-harness-cost-rank-moves-with-model\">64.5% of spend</a> went to failed runs.</p>\n<p><strong>Risk:</strong> A tight cap kills good runs. Set it above your costliest success.</p>"
+      "html": "<p><strong>Do:</strong> Refuse calls <a href=\"/topic/cost-controls#pb-hard-budget-caps\">at a hard spend ceiling per run</a>. <a href=\"/topic/cost-controls#pb-check-token-quota-before-each-model-call\">Limit the steps per task</a> and stop repeated identical tool calls: <a href=\"/topic/cost-controls#pb-detect-repeated-tool-calls\">one agent ran the same query 254 times</a>. Log each task&#x27;s outcome, fresh input, cache reads, cache writes and output. Split a week of spend:</p>\n<ul><li>mostly fresh input: <a href=\"#step-2\">fix the cache</a>, then <a href=\"#step-4\">send less</a></li><li>mostly output: <a href=\"#step-5\">lower effort</a></li><li>mostly failed tasks: fix them</li></ul>\n<p><strong>Saves:</strong> Shows what pays. In one open-weight benchmark, <a href=\"/topic/agent-cost#2026-11-17-harness-cost-rank-moves-with-model\">64.5% of spend</a> went to failed runs.</p>\n<p><strong>Risk:</strong> A tight cap kills good runs. Start loose, then set it above your costliest success.</p>"
      },
      {
       "n": 2,
@@ -317,12 +317,12 @@
      {
       "n": 6,
       "title": "Route to a cheaper model last",
-      "html": "<p><strong>Do:</strong> Try one cheaper model for everything. If some tasks fail, <a href=\"/topic/agent-cost#2026-10-02-open-swe-harness-router\">pick the model once per thread</a> and A/B it.</p>\n<p><strong>Saves:</strong> Vendors&#x27; own tests:</p>\n<ul><li>LangChain: <a href=\"/topic/agent-cost#2026-08-12-switchyard-7-percent-frontier\">7% of turns needed a frontier model, and routing cost 74% less for six points of accuracy</a>.</li><li>LangChain, once per thread: <a href=\"/topic/agent-cost#2026-10-02-open-swe-harness-router\">64% lower median cost, no measurable quality change</a>.</li><li>Databricks: <a href=\"/topic/agent-cost#2026-12-10-databricks-smart-router-usage-gap\">82% of sessions ran on a frontier model, 12% needed the best one</a>.</li></ul>\n<p><strong>Risk:</strong> Across 66 models, generic routers <a href=\"/topic/agent-cost#2026-11-27-routeability-audit\">rarely beat the single best model</a>. A switch inside a thread <a href=\"/topic/agent-cost#2026-12-08-relay-router-cache-aware-handoff\">pays for the history again</a>.</p>"
+      "html": "<p><strong>Do:</strong> Try one cheaper model for everything. If some tasks fail, <a href=\"/topic/agent-cost#2026-10-02-open-swe-harness-router\">pick the model once per thread</a> and A/B it.</p>\n<p><strong>Saves:</strong> Vendors&#x27; own tests:</p>\n<ul><li>LangChain: <a href=\"/topic/agent-cost#2026-08-12-switchyard-7-percent-frontier\">7% of turns needed a frontier model, and routing cost 74% less but lost six points of accuracy</a>.</li><li>LangChain, once per thread: <a href=\"/topic/agent-cost#2026-10-02-open-swe-harness-router\">64% lower median cost, no measurable quality change</a>.</li><li>Databricks: <a href=\"/topic/agent-cost#2026-12-10-databricks-smart-router-usage-gap\">82% of sessions ran on a frontier model; 12% needed the most capable</a>.</li></ul>\n<p><strong>Risk:</strong> Across 66 models, generic routers <a href=\"/topic/agent-cost#2026-11-27-routeability-audit\">rarely beat the single best model</a>. A switch inside a thread <a href=\"/topic/agent-cost#2026-12-08-relay-router-cache-aware-handoff\">pays for the history again</a>.</p>"
      },
      {
       "n": null,
       "title": "When to stop",
-      "html": "<p>After each step, compare cost per finished task on the same tasks. Undo the step if the pass rate drops. Stop when the next step saves less than it costs to build.</p>"
+      "html": "<p>After each step, compare cost per finished task. Undo the step if the pass rate drops. Stop when the next step saves less than it costs to build.</p>"
      }
     ]
    },

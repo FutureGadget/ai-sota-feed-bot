@@ -47,7 +47,6 @@ export const TRANSFER_KEYS = {
   ai_feed_storyline_email_follows_v1: { kind: "json" }, // { slug: ISO time }
   ai_feed_watchlist_v1: { kind: "json", label: "watch", maxEntries: 25 }, // { slug: { added_at, seen } }
   ai_feed_watch_email_v1: { kind: "json" }, // { slugs: [slug, ...], at }
-  ai_feed_topic_reads_v1: { kind: "json" }, // { slug: ms }
   ai_feed_editorial_state_v2: { kind: "json", startup: true }, // { schema, baseline, seen }
   ai_feed_email_subscribed_v1: { kind: "flag" },
   ai_feed_subscribe_nudge_done_v1: { kind: "flag" },
@@ -382,8 +381,8 @@ const errorText = (code, inApp) => {
   switch (code) {
     case "not_a_code":
       return inApp
-        ? tr("transfer.noCodeApp", "In Safari, open Editor's Desk and tap Copy reading data, then come back.")
-        : tr("transfer.noCode", "Nothing to paste yet. In the other browser, open Editor's Desk and tap Copy reading data, then come back.");
+        ? tr("transfer.noCodeApp", "In Safari, open the menu and tap Copy reading data, then come back.")
+        : tr("transfer.noCode", "Nothing to paste yet. In the other browser, open the menu and tap Copy reading data, then come back.");
     case "too_large":
       return tr("transfer.errorTooLarge", "That is too large to add.");
     case "newer_version":

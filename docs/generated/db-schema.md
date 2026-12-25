@@ -1118,13 +1118,19 @@ run and the deploy build), after every other page is rendered.
 Static assets the home page reads beside the feed; not in R2, no API reads
 them. No build timestamp: an unchanged repository writes the same bytes.
 
-`{version: 2, locale, problems, lesson}`.
+`{version: 2, locale, problems, topics, lesson}`.
 
 `problems` holds the cells of the row "What are you trying to fix?", in the
 order of `PROBLEMS`: `{id (the wiki area), href, localized_href?, title (the
 phrase in this language), techniques (Playbook cards that name the topic)}`. A
 problem whose topic is not published is left out. The renderer writes the row's
 markup in each home page from the same cells.
+
+`topics` holds every published topic for the home page's search, the ones the
+row opens first: `{id (the slug), href, localized_href?, title, lang?, words}`.
+`words` is the text a search matches: the area's phrase and the title, in this
+language and in English, and the slug. The title is translated while it
+translates today's English title; otherwise it is English with `"lang": "en"`.
 
 In `lesson`, on a language other than the default, an item has `localized_href`
 when its page exists in that language, and `"lang": "en"` when any text field

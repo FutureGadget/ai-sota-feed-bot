@@ -18,15 +18,15 @@ Source assets:
 
 - `web/site-chrome.css` — layout, dialogs, safe areas, focus, responsive and
   no-JavaScript behavior
-- `web/site-chrome.js` — progressive enhancement, destination grouping,
-  current-route state, dialog lifecycle, scroll locking, and focus restoration
-- `pipeline/render_static_pages.py` — generated-page header, canonical
-  destination registry, parent-route mapping, and static archive controls
+- `web/site-chrome.js` — progressive enhancement, the menu sheet,
+  dialog lifecycle, scroll locking, and focus restoration
+- `pipeline/render_static_pages.py` — generated-page header and static archive controls
 
-The canonical Editor's Desk order is Live feed, Daily recap, Weekly recap,
-Storylines, Playbook, Agent Know-How, Foundations, Model Radar, Voices, and
-Email digest. Do not define a page-specific destination subset or reorder these
-links.
+`pipeline/site_chrome.py` is the only place that lists the links of the header,
+the menu and the footer, for every page and language. Do not write a link list
+in a page. A new hand-written page in `web/` takes the bar, menu and footer of
+any other one and an entry in `render_home.SHELLS`; `render_home.py` keeps them
+current, and `tests/test_site_chrome_pages.py` names a page that lacks one.
 
 ### Extension rules
 
@@ -80,7 +80,7 @@ links.
   English fragment for the same fragment in its language, so the two paths
   cannot drift.
 - Product names stay as each dictionary has them: the Korean dictionary keeps
-  "Editor's Desk" in English on purpose.
+  "Agent Know-How" in English on purpose.
 - `tests/test_static_page_language.py` pins all of this.
 
 Product contract:
@@ -300,7 +300,7 @@ lesson. Contract: `docs/product-specs/home-sections.md`.
 
 ## Editorial discovery
 
-`web/nav-updates.js` renders item previews in the Desk, feed and section roots.
+`web/nav-updates.js` renders item previews in the menu and section roots.
 `web/editorial-state.js` owns pure opened-version rules; shared row styling is
 in `web/editorial-updates.css`. `/updates` (`web/updates.html`) provides the
 complete Latest/Unread collection. It is linked as a secondary content action,

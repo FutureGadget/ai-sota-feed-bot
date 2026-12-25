@@ -32,7 +32,6 @@ def sources() -> list[Path]:
         *sorted(web.glob("*.js")),
         *sorted(web.glob("*.mjs")),
         *sorted(p for p in web.glob("*.css") if p.name != "ui.css"),
-        web / "universe" / "universe.js",
         ROOT / "pipeline" / "render_static_pages.py",
         ROOT / "pipeline" / "render_home.py",
         ROOT / "pipeline" / "community.py",

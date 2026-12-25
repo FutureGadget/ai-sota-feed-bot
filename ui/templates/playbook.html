@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script>
     window.UI = {{var:ui_data}};
 
@@ -56,7 +56,7 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
   <style>
     /* Each entry is a change record with a Signal, Apply, Expected spine; Apply
        is the one weighted block (reads like a patch hunk). Hairline rules, no
@@ -159,8 +159,6 @@
       border:1px solid var(--border); margin:1.7rem 0 0; }
     /* Hold the fold until the first render so the footer never paints above it. */
     section:has(> .state-loading) { min-height:100vh; }
-    footer { margin-top:2.2rem; padding-top:.9rem; border-top:1px solid var(--border);
-      color:var(--muted); font-size:.875rem; }
 
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
@@ -182,31 +180,12 @@
 <body>
   <main>
     <header class="site-chrome" data-site-section="/playbook">
-      <div class="site-bar">
-        <a class="site-brand" href="{{href:/}}" aria-label="{{t:chrome.homeLabel}}"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
-        <div class="site-bar-actions">
-          <a class="site-subscribe-action" href="{{href:/subscribe}}" aria-label="{{t:chrome.subscribeLabel}}" data-subscribe-channel="email" data-subscribe-placement="header">{{t:chrome.subscribe}}</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="{{t:chrome.deskOpen}}">{{t:chrome.desk}}</button>
-        </div>
-      </div>
+      {{var:site_bar}}
       <div class="site-page-heading">
-        <h1>{{t:playbook.title}}</h1>
+        <h1>{{t:nav.playbook}}</h1>
         <p id="meta">{{t:playbook.loadingMeta}}</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="{{href:/}}" data-site-destination="/">{{t:nav.feed}}</a>
-        <a href="{{href:/daily}}" data-site-destination="/daily">{{t:nav.daily}}</a>
-        <a href="{{href:/weekly}}" data-site-destination="/weekly">{{t:nav.weekly}}</a>
-        <a href="{{href:/community}}" data-site-destination="/community">{{t:nav.community}}</a>
-        <a href="{{href:/storylines}}" data-site-destination="/storylines">{{t:nav.storylines}}</a>
-        <a href="{{href:/playbook}}" data-site-destination="/playbook" aria-current="page">{{t:nav.playbook}}</a>
-        <a href="{{href:/map}}" data-site-destination="/map">{{t:nav.map}}</a>
-        <a href="{{href:/foundations}}" data-site-destination="/foundations">{{t:nav.foundations}}</a>
-        <a href="{{href:/models}}" data-site-destination="/models">{{t:nav.models}}</a>
-        <a href="{{href:/skills}}" data-site-destination="/skills">{{t:nav.skills}}</a>
-        <a href="{{href:/voices}}" data-site-destination="/voices">{{t:nav.voices}}</a>
-        <a href="{{href:/subscribe}}" data-site-destination="/subscribe">{{t:nav.digest}}</a>
-      </nav>
+      {{var:site_menu}}
       <div class="site-actions-fallback" aria-label="{{t:chrome.pageActions}}">
         <a id="jsonLink" href="/api/playbook{{var:locale_query}}">{{t:playbook.json}}</a>
         {{var:language_switch}}
@@ -225,9 +204,9 @@
       <div class="state state-loading" role="status" aria-live="polite">{{t:playbook.loading}}</div>
     </section>
 
-    <footer>
-      {{t:playbook.footer}}
-    </footer>
+    <p class="site-page-note">{{t:playbook.footer}}</p>
+
+    {{var:site_footer}}
   </main>
 
   <script>
@@ -489,6 +468,6 @@
   </script>
   <!-- "New updates" nav indicators, shared logic in /nav-updates.js; see
        docs/product-specs/nav-update-indicators.md. -->
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
 </body>
 </html>

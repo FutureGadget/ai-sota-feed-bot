@@ -9,8 +9,10 @@ the home page's section modules").
 ## Where it appears
 
 Only on the default view: the Brief over the past 24 hours, on `/` and on each
-`/<locale>/`. All, the views behind More, search and every other date range
-show neither the row nor the lesson.
+`/<locale>/`. All, the views behind More and every other date range show
+neither. Two exceptions show the row alone, on any view: a search that finds no
+story, and a visit through the footer's "What are you trying to fix?" link
+(`/#homeProblemsHead`), which also scrolls to it once the feed is drawn.
 
 Page order on that view:
 
@@ -40,6 +42,20 @@ on that page and on `/map`.
 
 Four columns on a desktop, three on a tablet, one on a phone. The order is the
 same for every reader and holds no reader state.
+
+## Search finds topics
+
+The home search also looks through every Agent Know-How topic and shows up to
+five, above the stories, with a link to all of them. A topic matches when it
+holds every typed word: the phrase of its problem area ("agent costs too much"
+finds the three cost topics), its title, or its slug, in the page's language or
+in English. A typed word matches the start of a word (anywhere in it in Korean
+and Chinese), a final "s" is ignored, and one or two letters find nothing. The
+topics the row opens come first.
+
+The topics come from `topics` in the payload below, written by the hourly run,
+so a new topic or area is found with no step of its own. `matchTopics` in
+`web/home-sections.js` is the rule.
 
 ## How it stays current
 
@@ -153,7 +169,8 @@ nine days would otherwise leave most of a month of lesson days in English.
 
 `pipeline/home_sections.py` builds one payload per language, and the
 static-page renderer writes it to `web/home-sections.json` and
-`web/home-sections-<code>.json`: `problems`, the row's cells, and `lesson`, the
+`web/home-sections-<code>.json`: `problems`, the row's cells, `topics`, what the
+search looks through, and `lesson`, the
 technique and the concept of each day. It holds no build timestamp: an
 unchanged build writes the same bytes. The shape is in
 `docs/generated/db-schema.md`.
@@ -171,6 +188,7 @@ script marks a scripted page and one rule hides that copy there.
 | `home_section_click` | a link in the row is followed | `section` (`problems`), `id` (the problem area, or `all`), `position` (1-based) |
 | `home_lesson_view` | a lesson block is at least half on screen (or covers half the screen) for one unbroken second; once per kind per UTC day in a browser, in the same view log as the row (`lesson:technique`, `lesson:concept`) | `kind` (`technique` or `concept`), `id` (the card's id or the concept's catalog id) |
 | `home_lesson_click` | a lesson link is followed | `kind`, `id`, `target` (`title` or `more`) |
+| `home_search_topic_click` | a topic the search found is followed | `id` (the topic), `position` (1-based) |
 
 `pipeline/home_section_metrics.py` rolls the section events up per week into
 `data/metrics/home_sections.json`, and the daily ops summary prints them

@@ -1,6 +1,6 @@
 # Editorial updates: discovery and reader state
 
-The Editor's Desk, `/updates`, and section roots show actual published
+The menu, `/updates`, and section roots show actual published
 headlines, dates, short source-derived previews, and direct links. Section names alone do not tell a
 reader what changed. This catalog covers future publications automatically.
 
@@ -8,10 +8,10 @@ reader what changed. This catalog covers future publications automatically.
 
 - The home page shows no published-item discovery: nothing between the tab bar
   and the stories, and after the Brief a row of problems that holds no reader
-  state ([home-sections.md](home-sections.md)). The Desk dialog is where a
+  state ([home-sections.md](home-sections.md)). The menu is where a
   reader finds new items.
-- The Desk has three latest items above its existing navigation and a
-  **View all updates** link. Its canonical section order is unchanged.
+- The menu has three latest items after its destinations, with a
+  **View all updates** link.
 - `/updates` lists the complete published catalog with Latest / Unread and
   section filters. There is no arbitrary API result cap that could silently
   omit an unread item. An empty Unread list says the reader is caught up.
@@ -32,7 +32,11 @@ reader what changed. This catalog covers future publications automatically.
   [after, dark](../assets/section-panel-2026-12-08/daily-after-dark.jpg)). If the
   catalog fails, the area stays and says updates are unavailable.
 - Navigation badges count fresh new/updated **items**, including published
-  Skill Lab records under Playbook. The Desk count sums these item counts.
+  Skill Lab records under Playbook. The number on the Menu button sums the
+  counts of the menu's destinations. A header link shows a dot, not a number,
+  when a section under it has a fresh item: Recaps for the daily and weekly
+  recaps, Agent Know-How for topics, Playbook and Foundations. Community has no
+  menu link, so its items show in Latest updates and on `/updates` only.
 
 **New** means an item absent from the browser's initial catalog baseline.
 **Updated** means reader-facing content changed from a known or opened version.
@@ -58,8 +62,8 @@ agent-authored promo copy, or shared mutable publication ledger is introduced.
 | Agent Know-How | `wiki-curator` + `build_wiki.py` → `data/wiki/index.json` | `map:<slug>`; `/topic/<slug>` | Compiled page prose, evidence and relationships |
 | Foundations | `foundations-curator` + `build_foundations.py` → `data/foundations/index.json` | `foundations:<slug>`; `/foundations/<slug>` | Compiled concept prose, evidence and relationships |
 | Community | `community-thread` → `data/community/{daily,weekly}/<edition>.json` | `community:<kind>:<edition>`; `/community/<kind>/<edition>` | The English thread (title, body, comments). Listed only when `data/community/index.json`, which `pipeline/community.py` writes from the posts that validate and have an English thread, lists the post and the post file matches its row (`kind`, `edition`); `period` comes from the row. Another language's thread never changes the version |
-| Model Radar | `models-refresh.yml` → model snapshots | Retains existing Radar discovery; no editorial unread badge | Mechanical price/score refreshes are not editorial publications |
-| Voices | Existing practitioner directory | Retains existing Desk destination; no editorial unread badge | No versioned editorial publication contract today |
+| Models | `models-refresh.yml` → model snapshots | Retains existing Radar discovery; no editorial unread badge | Mechanical price/score refreshes are not editorial publications |
+| Voices | Existing practitioner directory | Footer link; no editorial unread badge | No versioned editorial publication contract today |
 | Live feed / email | Existing ranked feed and recap-based delivery | Retain their own arrival and send cursors | Neither advances editorial opened state |
 
 All indexed editions are read, not just `latest.json`; opening an old edition
@@ -125,8 +129,7 @@ JSON link, not whatever happens to be latest in the catalog. Dynamic Playbook
 and Lab shells announce `editorial:opened` only after successful rendering and
 leave a DOM marker for a late-loading discovery script. Index visits and API
 failures never acknowledge an entire section. Storage events synchronize tabs;
-blocked/corrupt storage still allows content discovery. Existing knowledge
-universe `ai_feed_topic_reads_v1` logging remains compatible.
+blocked/corrupt storage still allows content discovery.
 
 A localized page never acknowledges an item by its path, because its
 translation can lag the English source. It acknowledges exactly one item: the
@@ -145,7 +148,7 @@ unchanged since, by the renderer's own hashes in `lib/i18n-source.js`, and for
 the English edition served where there is no translation). The shell marks the
 edition only on `true`. English pages mark by their path, as before.
 
-The Desk shows an item's title and summary in the page's language from
+The menu shows an item's title and summary in the page's language from
 `data/i18n/<locale>/updates/titles.json` (`pipeline/build_localized_updates.py`).
 A Community item takes that text from its own thread in the language
 (`threads[locale]`) and never goes to the paid translator; without that thread

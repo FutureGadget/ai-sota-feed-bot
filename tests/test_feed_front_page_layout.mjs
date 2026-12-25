@@ -100,7 +100,7 @@ test('search and the other views keep the plain list, with no fold', () => {
 });
 
 test('the finish line counts the stories in the brief', () => {
-  assert.match(page('web/index.html').end(44, 12), /12 stories, read top to bottom/);
+  assert.match(page('web/index.html').end(44, 12), /12 stories\. The next brief/);
   assert.match(page('web/ko/index.html').end(44, 12), /기사 12건/);
 });
 

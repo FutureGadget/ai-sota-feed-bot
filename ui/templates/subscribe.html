@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script>
     window.UI = {{var:ui_data}};
 
@@ -80,7 +80,7 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
   <style>
     /* Email digest: Basecoat (Lyra) + Tailwind utilities, see ui/site.css.
        Only what utilities cannot express lives here. */
@@ -90,31 +90,12 @@
 <body class="overflow-x-clip leading-[calc(1.55_+_var(--lead,0))]">
   <main class="mx-auto my-4 w-full max-w-[1180px] px-[1.1rem] pb-12 sm:px-6">
     <header class="site-chrome" data-site-section="/subscribe">
-      <div class="site-bar">
-        <a class="site-brand" href="{{href:/}}" aria-label="{{t:chrome.homeLabel}}"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
-        <div class="site-bar-actions">
-          <a class="site-subscribe-action" href="{{href:/subscribe}}" aria-label="{{t:chrome.subscribeLabel}}" data-subscribe-channel="email" data-subscribe-placement="header" aria-current="page">{{t:chrome.subscribe}}</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="{{t:chrome.deskOpen}}">{{t:chrome.desk}}</button>
-        </div>
-      </div>
+      {{var:site_bar}}
       <div class="site-page-heading">
         <h1>{{t:subscribe.title}}</h1>
         <p>{{t:subscribe.sub}}</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="{{href:/}}" data-site-destination="/">{{t:nav.feed}}</a>
-        <a href="{{href:/daily}}" data-site-destination="/daily">{{t:nav.daily}}</a>
-        <a href="{{href:/weekly}}" data-site-destination="/weekly">{{t:nav.weekly}}</a>
-        <a href="{{href:/community}}" data-site-destination="/community">{{t:nav.community}}</a>
-        <a href="{{href:/storylines}}" data-site-destination="/storylines">{{t:nav.storylines}}</a>
-        <a href="{{href:/playbook}}" data-site-destination="/playbook">{{t:nav.playbook}}</a>
-        <a href="{{href:/map}}" data-site-destination="/map">{{t:nav.map}}</a>
-        <a href="{{href:/foundations}}" data-site-destination="/foundations">{{t:nav.foundations}}</a>
-        <a href="{{href:/models}}" data-site-destination="/models">{{t:nav.models}}</a>
-        <a href="{{href:/skills}}" data-site-destination="/skills">{{t:nav.skills}}</a>
-        <a href="{{href:/voices}}" data-site-destination="/voices">{{t:nav.voices}}</a>
-        <a href="{{href:/subscribe}}" data-site-destination="/subscribe" aria-current="page">{{t:nav.digest}}</a>
-      </nav>
+      {{var:site_menu}}
       <div class="site-actions-fallback" aria-label="{{t:chrome.pageActions}}">
         {{var:language_switch}}
         <button id="themeToggle" type="button" aria-label="{{t:chrome.themeToggle}}" title="{{t:chrome.themeToggle}}"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
@@ -173,10 +154,9 @@
       </div>
     </section>
 
-    <footer class="mt-10 border-t pt-4 text-sm text-ink-muted">
-      {{t:subscribe.footer}}
-      <a href="{{href:/}}">{{t:subscribe.footerLink}}</a>
-    </footer>
+    <p class="site-page-note">{{t:subscribe.footer}}</p>
+
+    {{var:site_footer}}
   </main>
 
   <script>

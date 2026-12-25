@@ -18,7 +18,8 @@ The template marks it with tokens that this module substitutes:
 ``{{var:name}}``   a per-language value (``lang``, ``canonical``,
                    ``alternate_links``, ``language_switch``, ``ui_data``,
                    ``locale_query``, ``manifest_href``, ``source_names``,
-                   ``source_bios``, ``mechanical_why``)
+                   ``source_bios``, ``mechanical_why``, and the chrome of
+                   ``site_chrome.py``: ``site_bar``, ``site_menu``, ``site_footer``)
 
 ``source_names`` is the source slug -> ``display_name`` map from
 ``config/sources/*.yaml`` (``source_labels.source_names``), so the feed's script
@@ -69,6 +70,7 @@ from typing import NamedTuple
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import locales  # noqa: E402
 import mechanical_why  # noqa: E402
+import site_chrome  # noqa: E402
 import source_labels  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -250,10 +252,13 @@ SOURCE_NAMES_PATH = WEB_DIR / "source-names.json"
 
 
 def _data_files() -> dict[Path, str]:
-    """Generated non-page files: each language's manifest, the source names, and
-    the UI text script of every language but the default."""
+    """Generated files that need no template: each language's manifest, the source
+    names, the hand-written shells with their current chrome, and the UI text
+    script of every language but the default."""
     files = {manifest_path(code): _manifest_text(code) for code in locales.LOCALES}
     files[SOURCE_NAMES_PATH] = json.dumps(source_labels.source_names(), ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    for name in SHELLS:
+        files[WEB_DIR / f"{name}.html"] = render_shell(name)
     for code in locales.others(locales.DEFAULT):
         files[ui_text_path(code)] = ui_text_script(code)
     return files
@@ -441,6 +446,7 @@ def substitute(template: str, code: str, page: str = "index") -> str:
     """Replace every token in ``template`` with its ``code`` value."""
     strings = locales.ui(code)
     links = localized_links(code)
+    link = lambda path: links.get(path, path)  # noqa: E731
     # Computed only for the tokens a template uses: the language switch reads
     # every other language's dictionary.
     values = {
@@ -448,6 +454,9 @@ def substitute(template: str, code: str, page: str = "index") -> str:
         "canonical": lambda: page_url(code, page),
         "alternate_links": lambda: _alternate_links(code, page),
         "language_switch": lambda: _language_switch(code, page),
+        "site_bar": lambda: site_chrome.bar(code, link, PAGES[page].path),
+        "site_menu": lambda: site_chrome.menu(code, link, PAGES[page].path),
+        "site_footer": lambda: site_chrome.footer(code, link, home=page == "index"),
         "locale_query": lambda: "" if code == locales.DEFAULT else f"?locale={code}",
         "manifest_href": lambda: manifest_href(code),
         "source_names": lambda: _script_map(source_labels.source_names()),
@@ -515,6 +524,19 @@ def render(code: str, template: str, *, seeds: Mapping[str, str] | None = None, 
                 html = _with_seed(html, name, seed)
     head, sep, rest = html.partition("\n")
     return f"{head}\n{banner(page)}\n{rest}" if sep else html
+
+
+# The hand-written pages in web/. Everything else in them is edited there; their
+# bar, menu and footer come from site_chrome.py.
+SHELLS = ("daily", "weekly", "storyline", "voices", "updates", "reader-order", "models", "models-compare")
+
+
+def render_shell(name: str) -> str:
+    """A hand-written page with the current bar, menu and footer."""
+    try:
+        return site_chrome.refresh((WEB_DIR / f"{name}.html").read_text(encoding="utf-8"), locales.DEFAULT, lambda path: path)
+    except ValueError as error:
+        raise ValueError(f"web/{name}.html: {error}") from None
 
 
 def write_pages(seeds: Mapping[str, Mapping[str, str]] | None = None) -> list[Path]:

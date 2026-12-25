@@ -1,5 +1,5 @@
-// The home page's rail lesson ("Try this today" and "Concept of the day"), and
-// when the row "What are you trying to fix?" shows and is counted.
+// The home page's rail lesson ("Try this today" and "Concept of the day"), the
+// Agent Know-How topics a search finds, and when the row "What are you trying to fix?" shows and is counted.
 // Spec: docs/product-specs/home-sections.md.
 //
 // - pipeline/home_sections.py writes the row into the page and the lesson's
@@ -156,7 +156,45 @@ export function lessonHtml(lesson, today, ctx) {
   return `${technique ? techniqueHtml(technique, ctx) : ''}${concept ? conceptHtml(concept) : ''}`;
 }
 
+// ----------------------------------------------------------------- search
+
+const TOPICS_SHOWN = 5;
+// Chinese has no spaces and Korean joins particles to words, so there a word
+// may start anywhere in the text.
+const CJK = /[\p{Script=Han}\p{Script=Hangul}]/u;
+const wordsOf = (value) => String(value || '').toLowerCase().replace(/[’']/g, '').match(/[\p{L}\p{N}]+/gu) || [];
+
+// The topics whose words hold every word of the search. A typed word matches
+// the start of a word, and a final "s" is ignored ("agents forget").
+export function matchTopics(topics, query) {
+  const typed = wordsOf(query);
+  if (!Array.isArray(topics) || typed.join('').length < (CJK.test(query) ? 2 : 3)) return [];
+  return topics.filter((topic) => {
+    const words = wordsOf(topic.words);
+    return typed.every((word) => {
+      if (CJK.test(word)) return words.some((w) => w.includes(word));
+      const stem = word.length > 3 ? word.replace(/s$/, '') : word;
+      return words.some((w) => w.startsWith(stem));
+    });
+  });
+}
+
+export function topicsHtml(topics, query, ctx) {
+  const found = matchTopics(topics, query);
+  if (!found.length) return '';
+  const links = found.slice(0, TOPICS_SHOWN).map((topic, i) => {
+    const { attr, tag } = languageMarks(topic);
+    return `<li><a href="${esc(itemHref(topic))}" data-search-topic="${esc(topic.id)}" data-search-topic-pos="${i + 1}"${attr}>${esc(topic.title)}</a>${tag}</li>`;
+  }).join('');
+  return `<nav class="search-topics" aria-labelledby="searchTopicsHead">
+      <h2 id="searchTopicsHead">${esc(tr('search.topics', 'Agent Know-How topics for “{q}”', { q: query }))}</h2>
+      <ul>${links}</ul>
+      <a class="search-topics-all" href="${esc(ctx.localHref('/map'))}">${esc(tr('problems.all', 'All Agent Know-How topics →'))}</a>
+    </nav>`;
+}
+
 // ------------------------------------------------------------------ browser
+
 
 function readJson(key) {
   try {
@@ -234,19 +272,38 @@ export function parsePayload(payload) {
 export function mount(host) {
   const zone = document.getElementById('homeSections');
   if (!zone) return;
+  const topicsSlot = document.getElementById('searchTopics');
   const ctx = { localHref: host.localHref };
   const observeProblems = watchViews(host.capture, problemsView);
   const observeLesson = watchViews(host.capture, lessonView);
   // What the rail slot holds, so an unchanged slot is not rewritten.
   let filled = { slot: null, html: '' };
+  let topicsShown = '';
+  // The row's heading while a link to it holds the page there: the feed above
+  // it is drawn after the browser would have jumped. The reader's first touch
+  // lets go.
+  let heading = host.problemsLinked ? document.getElementById('homeProblemsHead') : null;
+  if (heading) {
+    for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+      addEventListener(type, () => { heading = null; }, { once: true, passive: true });
+    }
+  }
   let payload = null;
 
-  // The row and the lesson show on the default view only. The rail is part of
-  // the feed list, which the page rebuilds, so its slot is filled in again
-  // after each rebuild.
+  // The lesson shows on the default view only, and so does the row, except to
+  // a reader whose search found no story or who followed the footer's link to
+  // it. The rail is part of the feed list, which the page rebuilds, so its
+  // slot is filled in again after each rebuild.
   function sync() {
     const visible = host.onDefaultView();
-    zone.hidden = !visible;
+    const { query, empty } = host.search();
+    zone.hidden = !(visible || (query ? empty : host.problemsLinked));
+    if (heading) heading.scrollIntoView();
+    if (topicsSlot) {
+      const found = query && payload ? topicsHtml(payload.topics, query, ctx) : '';
+      if (topicsShown !== found) topicsSlot.innerHTML = topicsShown = found;
+      topicsSlot.hidden = !found;
+    }
     const slot = document.querySelector('[data-home-lesson]');
     if (!payload || !slot) return;
     const html = visible ? lessonHtml(payload.lesson, localDay(new Date()), ctx) : '';
@@ -260,6 +317,10 @@ export function mount(host) {
   zone.addEventListener('click', (event) => {
     const link = event.target.closest('a[data-problem]');
     if (link) host.capture('home_section_click', { section: 'problems', id: link.dataset.problem, position: Number(link.dataset.problemPos) });
+  });
+  topicsSlot?.addEventListener('click', (event) => {
+    const link = event.target.closest('a[data-search-topic]');
+    if (link) host.capture('home_search_topic_click', { id: link.dataset.searchTopic, position: Number(link.dataset.searchTopicPos) });
   });
   document.addEventListener('click', (event) => {
     const link = event.target.closest?.('[data-home-lesson] a[data-lesson-id]');

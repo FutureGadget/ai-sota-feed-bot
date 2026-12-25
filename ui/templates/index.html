@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script>
     // Strings, language and Korean-page links for this page. The build writes
     // window.UI (pipeline/render_home.py): `strings` holds only the keys the
@@ -76,7 +76,7 @@
         stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
   <script defer src="/subscribe-inline.js?v=20261203-desk-install"></script>
   <style>
     html {
@@ -189,23 +189,6 @@
       cursor: pointer;
       margin-bottom: 0.5rem;
     }
-    .sitefooter {
-      margin-top: 2rem;
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--border);
-      font-size: .875rem;
-      color: var(--muted);
-      text-align: center;
-    }
-    .sitefooter button {
-      background: none;
-      border: 0;
-      padding: 0;
-      font: inherit;
-      color: var(--accent);
-      text-decoration: underline;
-      cursor: pointer;
-    }
     /* Reader-tuning trust banner: surfaces that this feed's ranking is being
        adjusted by aggregate reader feedback — our most differentiating,
        anti-filter-bubble signal. Honest counts only; hidden when none. */
@@ -298,16 +281,6 @@
       border-color: var(--accent);
       color: var(--on-accent);
       font-weight: 600;
-    }
-    /* Per-tab story counts (body.label_counts). Muted so labels stay primary;
-       stays readable on the active pill via the inherit override below. */
-    .sections button .tab-count {
-      color: var(--muted);
-      font-size: .8125rem;
-    }
-    .sections button.active .tab-count {
-      color: inherit;
-      opacity: 0.75;
     }
     .searchbar {
       width: 100%;
@@ -1437,46 +1410,26 @@
       .trust-banner-dismiss { min-width: 40px; min-height: 40px; margin-block: -10px; margin-right: -10px; }
       .catchup-dismiss::after,
       .trust-banner-dismiss::after { inset: 0; }
-      .sitefooter button { min-width: 40px; padding-block: 10px; margin-block: -10px; }
       .pool-toggle,
       .catchup-toggle { position: relative; min-height: 32px; margin-block: -4px; }
       .pool-toggle::after,
       .catchup-toggle::after { content: ""; position: absolute; inset: -4px 0; }
     }
   </style>
-  <link rel="stylesheet" href="/front-page.css?v=20261225-comfort" />
-  <link rel="stylesheet" href="/home-sections.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/front-page.css?v=20261225-menu" />
+  <link rel="stylesheet" href="/home-sections.css?v=20261225-search" />
   <link rel="stylesheet" href="/watchlist.css?v=20261205-glitch" />
 </head>
 <body>
   <a class="skip-link" href="#list">{{t:chrome.skipToStories}}</a>
   <main>
     <header class="site-chrome" data-site-section="/" role="banner">
-      <div class="site-bar">
-        <a class="site-brand" href="{{href:/}}" aria-label="{{t:chrome.homeLabel}}"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
-        <div class="site-bar-actions">
-          <a class="site-subscribe-action" href="{{href:/subscribe}}" aria-label="{{t:chrome.subscribeLabel}}" data-subscribe-channel="email" data-subscribe-placement="header">{{t:chrome.subscribe}}</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="{{t:chrome.deskOpen}}">{{t:chrome.desk}}</button>
-        </div>
-      </div>
+      {{var:site_bar}}
       <div class="site-page-heading">
         <h1>{{t:page.title}}</h1>
         <p class="h1-sub">{{t:page.sub}}</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="{{href:/}}" data-site-destination="/" aria-current="page">{{t:nav.feed}}</a>
-        <a href="{{href:/daily}}" data-site-destination="/daily">{{t:nav.daily}}</a>
-        <a href="{{href:/weekly}}" data-site-destination="/weekly">{{t:nav.weekly}}</a>
-        <a href="{{href:/community}}" data-site-destination="/community">{{t:nav.community}}</a>
-        <a href="{{href:/storylines}}" data-site-destination="/storylines">{{t:nav.storylines}}</a>
-        <a href="{{href:/playbook}}" data-site-destination="/playbook">{{t:nav.playbook}}</a>
-        <a href="{{href:/map}}" data-site-destination="/map">{{t:nav.map}}</a>
-        <a href="{{href:/foundations}}" data-site-destination="/foundations">{{t:nav.foundations}}</a>
-        <a href="{{href:/models}}" data-site-destination="/models">{{t:nav.models}}</a>
-        <a href="{{href:/skills}}" data-site-destination="/skills">{{t:nav.skills}}</a>
-        <a href="{{href:/voices}}" data-site-destination="/voices">{{t:nav.voices}}</a>
-        <a href="{{href:/subscribe}}" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse">{{t:nav.digest}}</a>
-      </nav>
+      {{var:site_menu}}
       <div class="site-actions-fallback" aria-label="{{t:chrome.pageActions}}">
         {{var:language_switch}}
         <button id="themeToggle" type="button" aria-label="{{t:chrome.themeToggle}}" title="{{t:chrome.themeToggle}}"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
@@ -1508,6 +1461,7 @@
 
     <section id="watchHome" class="watch-home" aria-label="{{t:watch.label}}" hidden></section>
     <p id="feedStatus" class="visually-hidden" role="status"></p>
+    <div id="searchTopics" hidden></div>
     <section id="list" tabindex="-1" aria-label="{{t:feed.listLabel}}">
       <!-- feed-seed:start -->
       <!-- feed-seed:end -->
@@ -1536,9 +1490,7 @@
 
     <aside id="readerTuningBanner" class="trust-banner" aria-label="{{t:tuning.label}}" hidden></aside>
 
-    <footer class="sitefooter" role="contentinfo">
-      <button type="button" id="aboutToggle" aria-haspopup="dialog" aria-expanded="false">{{t:footer.about}}</button> · <button type="button" id="shortcutsToggle" aria-haspopup="dialog" aria-expanded="false">{{t:footer.shortcuts}}</button> · <a href="{{href:/daily}}">{{t:nav.daily}}</a> · <a href="{{href:/weekly}}">{{t:nav.weekly}}</a> · <a href="{{href:/storylines}}">{{t:nav.storylines}}</a> · <a href="{{href:/models}}">{{t:nav.models}}</a> · <a href="/rss.xml">RSS</a> · <a href="{{href:/subscribe}}" data-subscribe-channel="email" data-subscribe-placement="footer">{{t:nav.digest}}</a> · <a href="/api/feed{{var:locale_query}}">{{t:footer.jsonFeed}}</a>
-    </footer>
+    {{var:site_footer}}
   </main>
 
   <script>
@@ -2592,7 +2544,9 @@
 
     // What the view controls show for a given view. Counts come from the feed
     // API (body.label_counts) for the current date window only, never search
-    // or the selected labels; Saved counts local saves; All shows none. The
+    // or the selected labels; Saved counts local saves. The tabs show none:
+    // the window's 80-odd stories beside "Brief" read as the brief's length,
+    // which is twelve at most, and the status line gives both numbers. The
     // chosen More option drops its count: the closed select shows that text,
     // it must fit a phone row, and the status line already gives the count.
     function viewControlsModel(currentKey, labelCounts, savedCount) {
@@ -2603,7 +2557,7 @@
       const current = FEED_VIEWS.find((v) => v.key === currentKey);
       return {
         tabs: FEED_VIEWS.filter((v) => v.place === 'tab')
-          .map((v) => ({ key: v.key, count: countOf(v), pressed: v.key === currentKey })),
+          .map((v) => ({ key: v.key, pressed: v.key === currentKey })),
         options: FEED_VIEWS.filter((v) => v.place === 'more').map((v) => {
           const n = v.key === currentKey ? 0 : countOf(v);
           return { key: v.key, text: n ? t('tabs.withCount', { label: t(v.label), n }) : t(v.label) };
@@ -2617,7 +2571,7 @@
       if (!nav) return;
       const titleAttr = (v) => (v.title ? ` title="${esc(t(v.title))}"` : '');
       const tabs = FEED_VIEWS.filter((v) => v.place === 'tab').map((v) =>
-        `<button type="button" data-view="${v.key}" aria-pressed="false"${titleAttr(v)}>${esc(t(v.label))}<span class="tab-count"></span></button>`);
+        `<button type="button" data-view="${v.key}" aria-pressed="false"${titleAttr(v)}>${esc(t(v.label))}</button>`);
       const options = FEED_VIEWS.filter((v) => v.place === 'more').map((v) =>
         `<option value="${v.key}"${titleAttr(v)}>${esc(t(v.label))}</option>`);
       nav.innerHTML = `${tabs.join('')}<select id="viewSelect" aria-label="${esc(t('tabs.more'))}"><option value="" disabled>${esc(t('tabs.more'))}</option>${options.join('')}</select>`;
@@ -2646,7 +2600,6 @@
         if (!btn) continue;
         btn.classList.toggle('active', tab.pressed);
         btn.setAttribute('aria-pressed', tab.pressed ? 'true' : 'false');
-        btn.querySelector('.tab-count').textContent = tab.count ? ` ${tab.count}` : '';
       }
       const select = document.getElementById('viewSelect');
       if (!select) return;
@@ -3187,7 +3140,7 @@
       return `
         <section class="editor-desk" aria-label="${esc(t('desk.storylineLabel'))}">
           <div class="editor-desk-head">
-            <span class="editor-desk-kicker">${esc(t('chrome.desk'))}</span>
+            <span class="editor-desk-kicker">${esc(t('nav.storylines'))}</span>
             <span class="editor-desk-title">${esc(headline)}</span>
             <button type="button" class="catchup-dismiss" data-storyline-notice-dismiss="1" aria-label="${esc(t('desk.markSeenLabel'))}" title="${esc(t('desk.markSeen'))}"><span class="ico ico-x" aria-hidden="true"></span></button>
           </div>
@@ -4394,6 +4347,9 @@
         </div>`;
     }
 
+    // Stories the search left on screen, for the topics block above the list.
+    let searchMatches = 0;
+
     function renderFeedList() {
       const list = document.getElementById('list');
       const { items, runs, freshAdded, runId, totalItems, hasMore } = feedCache;
@@ -4410,6 +4366,7 @@
         if (hidden) hiddenInView++;
         if (showHiddenState || !hidden) visible.push(it);
       }
+      searchMatches = visible.length;
       // The editorial caps split the window into a mixed, finishable brief
       // and the rest of the admitted pool. The rest stays expandable; it is
       // never dropped. Search and the firehose views show everything.
@@ -5274,6 +5231,10 @@
       localHref,
       capture: posthogCapture,
       onDefaultView: onHomeDefaultView,
+      // Read here because the first feed request rewrites the URL without its hash.
+      problemsLinked: location.hash === '#homeProblemsHead',
+      // The words the feed on screen is searched for, and whether no story has them.
+      search: () => ({ query: viewState === 'feed' ? searchQueryState.trim() : '', empty: !searchMatches }),
     };
     refreshFeed();
   </script>
@@ -5289,9 +5250,9 @@
   </script>
   <!-- Published-item discovery and opened-version tracking; see
        docs/product-specs/nav-update-indicators.md. -->
-  <script src="/nav-updates.js?v=20261206-community" defer></script>
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
   <script src="/watchlist.js?v=20261204-home-simplify" defer></script>
-  <script type="module" src="/home-sections.js?v=20261225-problems"></script>
+  <script type="module" src="/home-sections.js?v=20261225-search"></script>
 
   <dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle">
     <div class="about-panel">

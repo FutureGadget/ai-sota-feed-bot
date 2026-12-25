@@ -143,8 +143,9 @@ hand-edit them.** Each surface spends its one expressive idea differently:
   **solutions that address it** on the right, joined by a `→` edge. It reads as a
   scannable bipartite graph, not a grid of topic cards, and is *not* a canvas
   visualization (it stacks cleanly on mobile and is fully keyboard/screen-reader
-  navigable). A monospace **area legend** at the top doubles as a jump nav and
-  conveys the breadth of the problem space. A solution has a row in its own area
+  navigable). The page opens with **the 11 problems** in a builder's words
+  ("My agent costs too much", the phrases of the home page's row), each a jump
+  to its area, whose heading repeats the phrase. A solution has a row in its own area
   too, with the obstacles it addresses on the right (2026-12-25; it replaced a
   trailing "Solutions in this map" list). Entry points:
   `wiki_map_body` (pure, testable) + `render_map_page`.
@@ -199,7 +200,7 @@ Reader surfaces built on that split:
   `also:`; and the full source ledger, collapsed. A tiny inline script opens
   the collapsed group that holds a linked entry.
 - `/map`: a **Recently filed** list (ten newest entries across the wiki, each
-  labelled with its topic) above the orbit view, and each obstacle row shows
+  labelled with its topic) after the areas, and each obstacle row shows
   its entry count and last update.
 - `/updates` and the nav indicators hash `themes` + `entries`, so a new entry
   marks its topic as updated, and the topic's catalog summary is its newest

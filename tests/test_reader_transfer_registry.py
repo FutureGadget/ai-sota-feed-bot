@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODULE = (ROOT / "web" / "reader-transfer.js").read_text(encoding="utf-8")
 
 # Hand-edited shells and scripts, including the ones in web/ subdirectories
-# (mascot, universe). web/index.html and web/subscribe.html are generated from
+# (mascot). web/index.html and web/subscribe.html are generated from
 # the templates, so their keys are already counted there.
 SOURCES = [
     *sorted((ROOT / "web").glob("*.js")),
@@ -72,7 +72,7 @@ class ReaderTransferRegistryTest(unittest.TestCase):
 
     def test_the_scan_finds_the_keys_it_should(self) -> None:
         found = keys_in_code()
-        for key in ("ai_feed_saved_items_v1", "ai_feed_watchlist_v1", "theme", "weekly_view_mode", "ai_feed_topic_reads_v1", "bubbleBuddy"):
+        for key in ("ai_feed_saved_items_v1", "ai_feed_watchlist_v1", "theme", "weekly_view_mode", "bubbleBuddy"):
             self.assertIn(key, found)
 
     def test_no_registry_key_is_dead(self) -> None:

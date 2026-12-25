@@ -1,4 +1,4 @@
-# Model Radar prices and comparison
+# Models: prices and comparison
 
 The Radar helps engineers compare model capability and token spend. `/models`
 keeps the ranked list; `/models/compare` provides the interactive Pareto chart.
