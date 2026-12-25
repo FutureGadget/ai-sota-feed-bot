@@ -706,6 +706,11 @@ Agent-curated concept explanations; markdown is the source of truth and
   evidence dates); excluded from deploys.
 
 ## Model Release Radar (`data/models/`)
+The served copy, `web/models-data.json`, is this artifact joined with
+`pricing.json`. It adds `agent_mix` (the typical agent run from
+`config/models.yaml`) and `primary: true` on the one row per `url_slug` that
+every page shows.
+
 Deterministic model-release data joined from first-party announcements,
 LMArena (keyless), Artificial Analysis (when `AA_API_KEY` is configured),
 and DeepSWE / Datacurve
