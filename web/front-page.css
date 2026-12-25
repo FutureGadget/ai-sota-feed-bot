@@ -1,29 +1,22 @@
-/* Feed front page and story list: a quiet, sectioned reading of the ranked
-   Brief on a 1240px page. "Today in 30 seconds" sets the Brief's first five
-   stories as numbered statements (a lead, then four), each with its one-line
-   why and a mono source line, beside a rail (today's technique and concept,
-   the "Also new" index of the home sections, the latest daily recap, the
-   email signup) that scrolls with them. "The rest of the brief" runs as rows
-   to the twelfth story, with the source in a right column aligned with the
-   rail; every other list uses the same row grid. Share, hide, feedback and
-   the ranking reason sit behind each card's more panel.
+/* The home page. The default view is a short list: the Brief's twelve stories as
+   numbered rows that open in place, one at a time, beside a rail (one technique,
+   one concept, the email signup), then the link to every other story. The view
+   tabs, the date range and the search show once the reader leaves it
+   (html[data-feed-browse], set by the page's script), above lists of cards.
    Shared by every language's home page (web/index.html, web/<locale>/index.html);
    each links it after its inline <style> so these rules win ties with the
    older card styles. Spec: docs/product-specs/feed-front-page.md. */
 
-/* Masthead: the title, the deck and one line of status. The page's own "Live feed"
+/* Masthead: the title and one line of status. The page's own "Live feed"
    heading stays for screen readers; the masthead is its visual title. */
 .site-chrome .site-page-heading { position:absolute; width:1px; height:1px; margin:-1px;
   overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
-.feed-hero { display:block; margin:1.8rem 0 0; padding-bottom:1.4rem; text-align:left; }
+.feed-hero { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.35rem 2rem;
+  margin:1.8rem 0 0; padding-bottom:1.1rem; }
 .feed-title { margin:0; font-family:var(--font-display);
-  font-size:calc(clamp(2rem,4vw,2.75rem) * var(--display-scale, 1)); font-weight:650; letter-spacing:calc(-.028em * var(--tight, 1)); line-height:max(1.1, var(--lead-floor, 0));
+  font-size:calc(clamp(1.625rem,3vw,2.125rem) * var(--display-scale, 1)); font-weight:600; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:max(1.15, var(--lead-floor, 0));
   text-wrap:balance; }
-/* The deck: what the page adds to the news, one line under the title. */
-.feed-deck { max-width:56rem; margin:.55rem 0 0; font-family:var(--font-display);
-  font-size:clamp(1.0625rem, 1.6vw, 1.3rem); font-weight:400; letter-spacing:calc(-.005em * var(--tight, 1));
-  line-height:calc(1.45 + var(--lead, 0)); color:color-mix(in srgb, var(--fg) 70%, var(--bg)); text-wrap:pretty; }
-#meta { margin:.6rem 0 0; color:var(--muted); font-family:var(--font-mono);
+#meta { margin:0; color:var(--muted); font-family:var(--font-mono);
   font-size:.8125rem; line-height:1.7; text-align:left; }
 /* A " · " that the browser drops at a line break: a space whose dot is its
    background. One space plus the word spacing is the width of " · " in the
@@ -51,6 +44,11 @@
 .live-new:hover { text-decoration:underline; }
 .live-sizer, .live-tail[data-live-tail="checked"] > .live-new,
 .live-tail[data-live-tail="new"] > .live-checked { visibility:hidden; }
+/* On the short list the status is the day and the age of the list. The
+   new-stories chip takes the place of the age, so the line stays one line. */
+html:not([data-feed-browse]) :is(.controls-bar, .live-cue:has(~ [data-live-tail="new"]),
+  .live-tail[data-live-tail="checked"], .live-cue + .meta-sep) { display:none; }
+html[data-feed-browse] #meta { flex-basis:100%; }
 .controls-bar { border-top:1px solid var(--border); padding-block:4px; }
 /* The active tab is a boxed pill and the search toggle sits behind a hairline
    divider; the row's vertical padding keeps the pill off the row's rules on
@@ -67,24 +65,9 @@
 #list > .editor-desk { margin:.75rem 0; padding:.95rem 1rem; border:1px solid var(--border);
   border-radius:12px; background:var(--card); }
 
-/* Section headings: a bold title on the left, quiet context on the right. */
-.fp-head { display:flex; align-items:baseline; justify-content:space-between; gap:.4rem 1rem;
-  flex-wrap:wrap; margin:1.8rem 0 1rem; padding-bottom:.6rem; border-bottom:1px solid var(--border); }
-.fp-head h2 { margin:0; font-family:var(--font-sans); font-size:1rem; font-weight:600;
-  letter-spacing:calc(-.015em * var(--tight, 1)); line-height:calc(1.3 + var(--lead, 0)); }
-.fp-head-meta { font-family:var(--font-mono); font-style:normal; font-size:.8125rem; color:var(--muted); }
-/* The masthead deck took some of the first heading's room. */
-#list > .fp-head:first-child { margin-top:1.4rem; }
-.fp-head-more { clear:both; margin-top:2.2rem; margin-bottom:0; }
-/* The fold's count sits beside its Show button, at the right. */
-.pool-marker > h2 { margin-right:auto; }
-/* The rule under the five and the rail closes the top of the page. */
-.fp-head-rest { margin-top:0; padding-top:2.2rem; border-top:1px solid var(--border); }
-
 /* Story list: headline, then one source line with save and more.
-   --fp-body is the secondary text (the why lines), --fp-main the width of the
-   text column, which the five, the rows and the rail all share. */
-#list { --fp-body:color-mix(in srgb, var(--fg) 88%, var(--bg)); --fp-main:calc(100% * 1.6 / 2.6); }
+   --body is the secondary text, --text-col the width of the text column. */
+#list { --body:color-mix(in srgb, var(--fg) 88%, var(--bg)); --text-col:calc(100% * 1.6 / 2.6); }
 #list > article { display:flex; flex-direction:column; padding:1.35rem 0 1.35rem 2.6rem;
   border:0; border-bottom:1px solid var(--border); border-radius:0; background:transparent; box-shadow:none; }
 #list > article:first-of-type { border-top:0; }
@@ -126,13 +109,9 @@
 #list > article .has-bio > * { position:relative; padding-left:var(--meta-sep); }
 #list > article .src-bio { min-width:0; font-family:var(--font-sans);
   font-size:.8125rem; font-weight:400; color:var(--muted); text-wrap:balance; }
-/* The why line: the brief's stories carry it, at reading size. */
-#list > article .why { display:block; -webkit-line-clamp:unset; overflow:visible; margin:.4rem 0 0;
-  max-width:36rem; overflow-wrap:anywhere; font-family:var(--font-sans); font-size:1rem;
-  line-height:calc(1.6 + var(--lead, 0)); color:var(--fp-body); }
 /* An opinion card keeps its summary visible under the headline in every view. */
 #list > article .opinion-summary { margin:.4rem 0 0; max-width:36rem; overflow-wrap:anywhere;
-  font-family:var(--font-sans); font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--fp-body); }
+  font-family:var(--font-sans); font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--body); }
 #list > article .card-top .badge { font-size:.75rem; }
 #list > article .card-actions { gap:.75rem; align-items:center; }
 #list > article .card-actions::before { content:"\200b"; margin-right:-.75rem;
@@ -160,36 +139,11 @@
 .card-thumb:hover::after { background-color:color-mix(in srgb, #000 80%, transparent); }
 /* In a narrow column the still sits beside the headline only and the source
    line runs full width under both, so save and more keep their place. */
-@media (min-width:860px) {
-  #list > article.fp-second.has-thumb { --thumb-w:6rem; }
-  #list > article.fp-second.has-thumb > .card-top { grid-column:1 / -1; }
-  #list > article.fp-second.has-thumb > .card-thumb { grid-row:1 / 2; }
-}
 @media (max-width:640px) {
   #list > article.has-thumb { --thumb-w:6rem; column-gap:.85rem; }
   #list > article.has-thumb > .card-top { grid-column:1 / -1; }
   #list > article.has-thumb > .card-thumb { grid-row:1 / 2; }
-  /* The why line and the brief would be squeezed beside the still for their
-     whole height, so they run full width under the headline. */
-  #list > article.has-thumb:not(.fp-lead) { grid-template-rows:none; }
-  #list > article.has-thumb:not(.fp-lead) > .card-main,
-  #list > article.has-thumb:not(.fp-lead) > .card-main > .card-text { display:contents; }
-  #list > article.has-thumb:not(.fp-lead) h3 { grid-area:1 / 1; }
-  #list > article.has-thumb:not(.fp-lead) .card-text > :not(h3) { grid-column:1 / -1; }
-  #list > article.has-thumb:not(.fp-lead) > .card-top { grid-row:auto; }
 }
-/* The lead keeps its headline first: the still sits beside the headline,
-   under the kicker, and the why line, the brief and the source line run
-   full width. */
-#list > article.fp-lead.has-thumb { --thumb-w:9rem; grid-template-rows:none; }
-#list > article.fp-lead.has-thumb > .card-main,
-#list > article.fp-lead.has-thumb > .card-main > .card-text { display:contents; }
-#list > article.fp-lead.has-thumb .fp-kicker { grid-area:1 / 1 / 2 / -1; }
-#list > article.fp-lead.has-thumb h3 { grid-area:2 / 1; }
-#list > article.fp-lead.has-thumb > .card-thumb { grid-area:2 / 2; margin-top:.3rem; }
-#list > article.fp-lead.has-thumb .card-text > :not(h3):not(.fp-kicker) { grid-column:1 / -1; }
-#list > article.fp-lead.has-thumb > .card-top { grid-area:auto / 1 / auto / -1; }
-@media (max-width:640px) { #list > article.fp-lead.has-thumb { --thumb-w:6rem; } }
 /* The older dark-theme pills outrank the inline override; keep the storyline
    a red link and "New" plain text, as in the light theme. */
 html[data-theme="dark"] #list a.badge-storyline { border:0; background:transparent; color:var(--accent); }
@@ -225,96 +179,102 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
   border-top:1px solid var(--border); }
 #list > article .card-more-panel .fb-btn { opacity:1; color:var(--fg); }
 
-/* Today in 30 seconds: the five, numbered, each a headline, its why and a
-   mono source line. The lead adds a kicker and a display headline. */
-#list:has(> article.fp-lead) { display:flow-root; min-width:0; }
-#list > article:is(.fp-lead,.fp-second) { min-width:0; padding-top:1.4rem; padding-bottom:1.4rem; }
-#list > article.fp-lead { padding-top:.3rem; }
-#list > article.fp-second .rank-no { top:1.85rem; }
-#list > article.fp-lead .rank-no { top:1.1rem; color:var(--accent); font-weight:600; }
-.fp-kicker { margin:0 0 .3rem; font-family:var(--font-sans); font-size:.8125rem; font-weight:700;
-  letter-spacing:0; color:var(--accent); }
-#list > article:is(.fp-lead,.fp-second) h3 { font-size:1.25rem; line-height:calc(1.28 + var(--lead, 0));
-  text-wrap:balance; }
-#list > article.fp-lead h3 { font-size:calc(1.9rem * var(--display-scale, 1));
-  line-height:max(1.2, var(--lead-floor, 0)); letter-spacing:calc(-.02em * var(--tight, 1)); }
-#list > article.fp-lead .why { margin-top:.65rem; font-size:1.0625rem; }
-#list > article:is(.fp-lead,.fp-second) .card-top { margin-top:.6rem; }
-#list:has(> article.fp-lead) > :not(article:is(.fp-lead,.fp-second)):not(.fp-head):not(.fp-rail) { clear:both; }
 /* The selection wash runs into the gutters, with the rule outside it, so
    neither covers the rank. */
 #list > article.card-selected {
   box-shadow:-.6rem 0 0 var(--feed-wash), .6rem 0 0 var(--feed-wash), calc(-.6rem - 3px) 0 0 var(--accent); }
 
-/* Front-page brief: the headline opens it in place. The chevron sits after
-   the last word, which it never wraps away from, and turns up when the brief
-   is open. */
-.brief-tail { white-space:nowrap; }
-.brief-chev { display:inline-block; box-sizing:border-box; width:min(.42em,.7rem); height:min(.42em,.7rem);
-  margin-left:.38em; border:solid var(--muted); border-width:0 clamp(1.5px,.09em,2px) clamp(1.5px,.09em,2px) 0;
-  vertical-align:.2em; transform:translateY(-.1em) rotate(45deg); transition:transform .18s ease; }
-#list > article h3 a:hover .brief-chev { border-color:var(--fg); }
-.brief-cue { display:inline-block; margin-left:.45em; padding:.22em .5em .2em; border:1px solid var(--line-strong);
-  border-radius:999px; font-family:var(--font-sans); font-size:.75rem; font-weight:600; letter-spacing:.02em;
-  line-height:1; color:var(--muted); vertical-align:.18em; }
-.brief-cue .brief-chev { margin-left:.35em; width:.42em; height:.42em; border-width:0 1.5px 1.5px 0; vertical-align:.18em; }
-#list > article h3 a:hover .brief-cue { color:var(--fg); border-color:var(--fg); }
-#list > article h3 a[aria-expanded="true"] .brief-chev { transform:translateY(.14em) rotate(-135deg); }
-#list > article .card-brief { margin:.75rem 0 .1rem; padding-left:.9rem; max-width:36rem;
-  border-left:2px solid var(--line-strong); }
-#list > article .card-brief[hidden] { display:none; }
-#list > article .card-brief p { margin:0; font-family:var(--font-sans); font-size:1rem; line-height:calc(1.6 + var(--lead, 0));
-  color:var(--fg); overflow-wrap:anywhere; }
-#list > article .card-brief a { display:inline-block; margin-top:.45rem; font-size:.875rem; font-weight:600;
-  color:var(--accent); text-decoration:none; }
-#list > article .card-brief a:hover { text-decoration:underline; text-underline-offset:3px; }
-
-/* The rail beside the five. */
-.fp-rail { min-width:0; }
-.fp-recap { display:block; margin-top:.2rem; color:var(--accent); font-size:.9375rem; text-decoration:none; }
-.fp-recap:hover { text-decoration:underline; }
-.fp-mail { margin:1.2rem 0; padding:1rem 1.1rem 1.15rem; border:1px solid var(--border); border-radius:12px;
-  background:var(--card); }
-.fp-mail-t { margin:0; color:var(--fg); font-size:1.0625rem; font-weight:600; letter-spacing:calc(-.01em * var(--tight, 1)); }
-.fp-mail-s { margin:.25rem 0 .85rem; color:var(--fp-body); font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
-.fp-mail-btn { display:inline-block; padding:.5rem 1rem; border:1px solid var(--accent); border-radius:999px;
-  background:var(--bg); color:var(--accent); font-size:.9375rem; font-weight:600; text-decoration:none; }
-.fp-mail-btn:hover { background:var(--accent); color:var(--on-accent); }
-
 @media (min-width:761px) {
-  /* The five float down the text column; the rail is the block beside them,
-     after them in reading order. Each draws the column rule on its side, so
-     the rule runs as long as the taller of the two. */
-  #list > article:is(.fp-lead,.fp-second) { float:left; clear:left; width:var(--fp-main); padding-right:2rem;
-    border-right:1px solid var(--border); }
-  #list > article:is(.fp-lead,.fp-second):has(+ .fp-rail) { border-bottom:0; }
-  /* The wash stays inside the column rule. */
-  #list > article:is(.fp-lead,.fp-second).card-selected {
-    box-shadow:-.6rem 0 0 var(--feed-wash), calc(-.6rem - 3px) 0 0 var(--accent); }
-  #list > .fp-rail { margin-left:calc(var(--fp-main) - 1px); padding:0 0 0 2rem; border-left:1px solid var(--border); }
-  /* Rows: the headline and why in the text column, the source in the rail's
-     column. Every list (the rest of the brief, the other views, search)
-     uses this grid. */
-  #list > article:not(.fp-lead):not(.fp-second) { display:grid; grid-template-columns:var(--fp-main) minmax(0,1fr);
+  /* Cards: the headline in the text column, the source beside it. */
+  #list > article:not(.story-row) { display:grid; grid-template-columns:var(--text-col) minmax(0,1fr);
     align-items:start; padding-left:0; }
-  #list > article:not(.fp-lead):not(.fp-second) > .card-main { grid-area:1 / 1; padding:0 2rem 0 2.6rem; }
-  #list > article:not(.fp-lead):not(.fp-second) > .card-top { grid-area:1 / 2; margin:0; padding:.2rem 0 0 2rem; }
-  #list > article:not(.fp-lead):not(.fp-second) .card-byline { display:contents; }
-  #list > article:not(.fp-lead):not(.fp-second) .card-byline > * { position:relative; padding-left:var(--meta-sep); }
-  #list > article:not(.fp-lead):not(.fp-second) .card-top .src { flex-basis:100%; margin-bottom:.1rem;
+  #list > article:not(.story-row) > .card-main { grid-area:1 / 1; padding:0 2rem 0 2.6rem; }
+  #list > article:not(.story-row) > .card-top { grid-area:1 / 2; margin:0; padding:.2rem 0 0 2rem; }
+  #list > article:not(.story-row) .card-byline { display:contents; }
+  #list > article:not(.story-row) .card-byline > * { position:relative; padding-left:var(--meta-sep); }
+  #list > article:not(.story-row) .card-top .src { flex-basis:100%; margin-bottom:.1rem;
     font-family:var(--font-sans); font-size:.9375rem; font-weight:500; color:var(--fg); }
-  /* A video row keeps its still at the right of the text column, so the
-     source column stays where it is on every row. */
-  #list > article.has-thumb:not(.fp-lead):not(.fp-second) { column-gap:0; }
-  #list > article.has-thumb:not(.fp-lead):not(.fp-second) > .card-main { padding-right:calc(3rem + var(--thumb-w)); }
-  #list > article.has-thumb:not(.fp-lead):not(.fp-second) > .card-thumb { grid-area:1 / 1; justify-self:end;
+  /* A video keeps its still at the right of the text column, so the source
+     column stays where it is on every card. */
+  #list > article.has-thumb:not(.story-row) { column-gap:0; }
+  #list > article.has-thumb:not(.story-row) > .card-main { padding-right:calc(3rem + var(--thumb-w)); }
+  #list > article.has-thumb:not(.story-row) > .card-thumb { grid-area:1 / 1; justify-self:end;
     width:var(--thumb-w); margin-right:2rem; }
 }
 
+/* The short list. A row is its number, headline, source and chevron; the panel
+   under them opens in place. The headline's link covers the closed row. Scroll
+   anchoring is off because the script keeps the pressed row in place itself. */
+.home-main { display:grid; grid-template-columns:minmax(0,1fr); }
+.home-main > #list { min-width:0; margin-top:0; }
+#list.short-list { display:block; overflow-anchor:none; border-top:1px solid var(--border); }
+#list > .story-row { position:relative; display:grid; grid-template-columns:1.9rem minmax(0,1fr) minmax(0,13rem) 1rem;
+  gap:0 .75rem; align-items:baseline; padding:.85rem 0; }
+#list > .story-row .rank-no { position:static; width:auto; font-family:var(--font-sans); font-size:.9375rem;
+  font-variant-numeric:tabular-nums; }
+#list > .story-row h3 { font-size:1.0625rem; text-wrap:pretty; }
+#list > .story-row h3 a::after { content:""; position:absolute; inset:0; }
+#list > .story-row.is-open h3 a::after { bottom:auto; height:3.2rem; }
+#list > .story-row h3 a:hover { text-decoration:none; }
+#list > .story-row:hover .row-chev { border-color:var(--fg); }
+#list > .story-row:first-of-type h3 { font-size:calc(1.5rem * var(--display-scale, 1)); line-height:max(1.22, var(--lead-floor, 0));
+  letter-spacing:calc(-.018em * var(--tight, 1)); text-wrap:balance; }
+.row-by { margin:0; color:var(--muted); font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-align:right; }
+.row-by > :not(.meta-sep) { display:inline-block; overflow:visible; vertical-align:baseline; }
+#list .row-by :is(.src, .when, .badge) { padding:0; font:inherit; letter-spacing:0; color:inherit; }
+#list .row-by .badge-new { color:var(--accent); }
+.row-chev { align-self:start; justify-self:end; width:.5rem; height:.5rem; margin-top:.45rem; border:solid var(--muted);
+  border-width:0 1.5px 1.5px 0; transform:rotate(45deg); transition:transform .18s ease; }
+.is-open > .row-chev { transform:translateY(.25rem) rotate(-135deg); }
+.row-panel { grid-column:2 / -1; min-width:0; padding:.6rem 0 .5rem; }
+.row-panel[hidden], .card-brief[hidden] { display:none; }
+#list > .story-row .row-panel p { max-width:38rem; margin:0 0 .75rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0));
+  color:var(--body); overflow-wrap:anywhere; -webkit-line-clamp:unset; }
+#list > .story-row .row-panel .src-bio { margin-bottom:.3rem; font-size:.875rem; color:var(--muted); }
+.row-panel .card-thumb { width:9rem; margin:0 0 .85rem; }
+.row-actions .badge { color:var(--muted); font-family:var(--font-sans); font-size:.875rem; }
+/* The more panel opens from the start of the row's controls, so a phone holds it. */
+.row-actions details.card-more { position:static; }
+.row-actions .card-more-panel { left:0; right:auto; width:min(21rem, 100%); }
+.row-actions { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
+.row-source, .row-brief { display:inline-flex; align-items:center; min-height:2.35rem; margin:0; padding:0 1rem;
+  border:1px solid var(--fg); border-radius:999px; font-size:.9375rem; font-weight:600; text-decoration:none; cursor:pointer; }
+.row-source { background:var(--fg); color:var(--bg); }
+.row-source:hover { color:var(--bg); opacity:.86; }
+.row-brief { border-color:var(--line-strong); background:transparent; color:var(--fg); }
+.row-brief:hover { border-color:var(--fg); background:transparent; }
+.row-brief[aria-expanded="true"] { background:var(--card); }
+#list > .story-row .row-actions a.badge-storyline { min-height:2.35rem; font-size:.875rem; }
+.more-stories { margin:1.1rem 0 0; }
+.more-stories a { display:inline-block; padding:.4rem 0; color:var(--accent); font-weight:600; text-decoration:none; }
+.more-stories a:hover { text-decoration:underline; text-underline-offset:.16em; }
+
+/* The rail: one technique, one concept, the email signup. */
+.home-rail { min-width:0; }
+html[data-feed-browse] .home-rail { display:none; }
+.home-mail h2 { margin:0 0 .7rem; font-family:var(--font-sans); font-size:1.0625rem; font-weight:600;
+  letter-spacing:calc(-.01em * var(--tight, 1)); line-height:calc(1.3 + var(--lead, 0)); }
+.home-mail-btn { display:inline-block; padding:.5rem 1rem; border:1px solid var(--accent); border-radius:999px;
+  color:var(--accent); font-size:.9375rem; font-weight:600; text-decoration:none; }
+.home-mail-btn:hover { background:var(--accent); color:var(--on-accent); }
+.home-mail .subscribe-inline-label { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden;
+  clip:rect(0,0,0,0); white-space:nowrap; }
+@media (min-width:861px) {
+  html:not([data-feed-browse]) .home-main { grid-template-columns:minmax(0,2.3fr) minmax(0,1fr); gap:0 3.5rem; }
+}
+@media (max-width:860px) { .home-rail { margin-top:2.2rem; } }
+
+/* Until the feed arrives a scripted reader sees the snapshot as plain rows of
+   about the height of the list that replaces it. */
+html[data-scripted] .feed-seed { gap:0; border-top:1px solid var(--border); }
+html[data-scripted] :is(.feed-seed > :not(.seed-item), .seed-item > :not(h3), .seed-item:nth-of-type(n+13)) { display:none; }
+html[data-scripted] .seed-item { padding:.85rem 0 .85rem 2.65rem; border:0; border-bottom:1px solid var(--border);
+  border-radius:0; background:transparent; }
+html[data-scripted] .seed-item h3 { margin:0; font-size:1.0625rem; }
+html[data-scripted] .seed-item h3 a { color:var(--fg); text-decoration:none; }
+
 /* A boxed module between story rows needs air above and below. */
 #list > .onboard { margin:1rem 0; }
-.end-marker-title { font-family:var(--font-display); letter-spacing:calc(-.025em * var(--tight, 1)); }
-
 /* Reader-tuning note: a footnote under the finish line. */
 .trust-banner { margin:1.4rem 0 0; padding:.9rem 0 0; border-top:1px solid var(--border);
   border-bottom:0; color:var(--muted); font-size:.875rem; }
@@ -322,10 +282,12 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
 @media (max-width:760px) {
   #list > article { padding-left:1.75rem; }
   #list > article .rank-no { width:1.6rem; }
-  #list > article:is(.fp-lead,.fp-second) h3 { font-size:1.1875rem; }
-  /* Never under the second story's size, whatever the script's display scale. */
-  #list > article.fp-lead h3 { font-size:max(1.3rem, calc(1.5rem * var(--display-scale, 1))); }
-  #list > article.fp-lead .why { font-size:1rem; }
+  /* A row on a phone: the source goes under the headline. */
+  #list > .story-row { grid-template-columns:1.4rem minmax(0,1fr) 1rem; gap:0 .5rem; padding-left:0; }
+  #list > .story-row .row-by { grid-area:2 / 2; margin-top:.2rem; text-align:left; }
+  #list > .story-row .row-chev { grid-area:1 / 3; }
+  #list > .story-row:first-of-type h3 { font-size:max(1.25rem, calc(1.375rem * var(--display-scale, 1))); }
+  html[data-scripted] .seed-item { padding-left:1.9rem; }
 }
 
 @media (max-width:640px) {
@@ -335,17 +297,13 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
   .controls-bar #rangeSelect { padding-left:.42rem; font-size:.8125rem; }
   .controls-bar #searchToggle { min-width:40px; }
   .feed-hero { margin-top:.9rem; padding-bottom:.9rem; }
-  /* The status line takes two lines on a phone (the counts, then the live
-     cue); hold them from the first paint so "Updating the brief..." being
-     replaced does not push the list down. */
-  #meta { min-height:calc(2 * 1.7em); }
-  .feed-title { font-size:calc(1.9rem * var(--display-scale, 1)); }
-  .feed-deck { font-size:1rem; }
-  .fp-head h2 { font-size:1rem; }
-  .fp-head-meta { font-size:.75rem; }
+  /* Above the cards the status line takes two lines on a phone (the counts,
+     then the live cue); hold them so the list does not move. */
+  html[data-feed-browse] #meta { min-height:calc(2 * 1.7em); }
   /* The storyline badge does not fit beside source and time on a phone. Give
      it its own line; its dot falls in the clipped slot. */
   #list > article .card-meta a.badge-storyline { flex-basis:100%; justify-content:flex-start; min-height:2rem; }
 }
 
-.end-marker { border-radius:12px; }
+.end-marker { display:block; margin:1.6rem 0 0; padding:1rem 0; border:0; color:var(--muted); font-size:1rem; }
+.end-marker::before { display:none; }

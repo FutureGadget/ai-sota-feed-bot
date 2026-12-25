@@ -48,7 +48,7 @@ class SubscriptionSurfaceTest(unittest.TestCase):
             )
         )
 
-        for placement in ("feed_finish", "daily_end", "weekly_end"):
+        for placement in ("feed_rail", "daily_end", "weekly_end"):
             with self.subTest(placement=placement):
                 self.assertIn(f'data-subscribe-placement="{placement}"', combined)
 
@@ -95,7 +95,7 @@ class SubscriptionSurfaceTest(unittest.TestCase):
         self.assertIn('<script defer src="/subscribe-inline.js?v={SITE_CHROME_ASSET_VERSION}"></script>', source)
 
         feed = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('data-subscribe-placement="feed_finish" data-subscribe-inline', feed)
+        self.assertIn('data-subscribe-placement="feed_rail" data-subscribe-inline', feed)
         self.assertIn('<script defer src="/subscribe-inline.js?v=', feed)
 
     def test_inline_signup_script_reuses_the_subscribe_contract(self) -> None:

@@ -1,24 +1,22 @@
 /* The home page's row "What are you trying to fix?" after the Brief, and
-   today's lesson in the rail beside the top five. pipeline/home_sections.py
+   today's lesson in the rail beside the short list. pipeline/home_sections.py
    writes the row, web/home-sections.js the lesson; colours and type tokens
    come from site-chrome.css. Spec: docs/product-specs/home-sections.md. */
 
-/* Four across, so eleven problems and the link to every topic fill three
-   lines; the cells share one hairline grid. */
-.home-problems { margin:3.5rem 0 1rem; padding-top:2.2rem; border-top:1px solid var(--fg); }
-.home-problems h2 { margin:0; font-family:var(--font-display); font-size:max(1.4rem, calc(1.75rem * var(--display-scale, 1)));
-  font-weight:650; letter-spacing:calc(-.02em * var(--tight, 1)); line-height:max(1.2, var(--lead-floor, 0)); }
-.home-problems p { margin:.45rem 0 0; color:var(--muted); font-size:1rem; line-height:calc(1.5 + var(--lead, 0)); }
-.home-problems ul { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:0 1.75rem; margin:1.4rem 0 0;
+/* Three across, so eleven problems and the link to every topic fill four lines. */
+.home-problems { margin:3.2rem 0 1rem; }
+.home-problems h2 { margin:0; font-family:var(--font-display); font-size:max(1.25rem, calc(1.4rem * var(--display-scale, 1)));
+  font-weight:600; letter-spacing:calc(-.018em * var(--tight, 1)); line-height:max(1.2, var(--lead-floor, 0)); }
+.home-problems ul { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0 2.5rem; margin:.9rem 0 0;
   padding:0; list-style:none; }
 .home-problems li { margin:0; border-top:1px solid var(--border); }
-.home-problems a { display:flex; flex-direction:column; gap:.4rem; height:100%;
-  padding:.9rem 0 1.1rem; color:var(--fg); font-family:var(--font-sans); text-decoration:none; }
-.home-problems .hp-t { font-size:1.0625rem; font-weight:600; letter-spacing:calc(-.012em * var(--tight, 1));
-  line-height:calc(1.35 + var(--lead, 0)); text-wrap:balance; }
+.home-problems a { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; height:100%;
+  padding:.85rem 0; color:var(--fg); font-family:var(--font-sans); text-decoration:none; }
+.home-problems .hp-t { font-size:1rem; font-weight:600; letter-spacing:calc(-.01em * var(--tight, 1));
+  line-height:calc(1.35 + var(--lead, 0)); }
 .home-problems a:hover .hp-t, .home-problems .hp-all a:hover { text-decoration:underline; text-decoration-thickness:1px;
   text-underline-offset:.16em; }
-.home-problems .hp-n { color:var(--muted); font-size:.875rem; line-height:calc(1.5 + var(--lead, 0)); }
+.home-problems .hp-n { flex:none; color:var(--muted); font-size:.875rem; line-height:calc(1.5 + var(--lead, 0)); }
 .home-problems .hp-all a { color:var(--accent); font-size:1rem; font-weight:600; }
 
 /* The topics a search finds, above the stories it finds. */
@@ -38,52 +36,28 @@
   color:var(--muted); font-family:var(--font-sans); font-size:.75rem; font-weight:400; letter-spacing:0;
   line-height:calc(1.5 + var(--lead, 0)); white-space:nowrap; }
 
-/* Today's lesson, first in the rail: a technique and a concept, each in full.
-   The rail is a size container so the definition list can stack its labels
-   when the rail is narrow. */
-.fp-rail-in { container-type:inline-size; }
-.fp-lesson[hidden] { display:none; }
-.fp-ls + .fp-ls,
-.fp-lesson:not([hidden]) + .fp-recap { margin-top:1.3rem; padding-top:1.3rem; border-top:1px solid var(--border); }
-.fp-ls-k { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.2rem 1rem; }
-.fp-ls-k h2 { margin:0; font-family:var(--font-sans); font-size:.8125rem; font-weight:700; letter-spacing:0;
-  line-height:calc(1.5 + var(--lead, 0)); color:var(--accent); }
-.fp-ls-src { color:var(--muted); font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.5 + var(--lead, 0)); }
-.fp-ls-t { margin:.45rem 0 0; font-family:var(--font-display); font-size:1.25rem; font-weight:600;
-  letter-spacing:calc(-.018em * var(--tight, 1)); line-height:calc(1.28 + var(--lead, 0)); text-wrap:balance;
-  overflow-wrap:anywhere; }
-.fp-ls-t a { color:var(--fg); text-decoration:none; }
-.fp-ls-t a:hover { text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:.16em; }
-.fp-ls-t .hs-tag { margin-left:.45rem; vertical-align:.15em; }
-.fp-ls-par { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.6rem .9rem; margin:.8rem 0 0; }
-.fp-ls-par dt { padding-top:.2rem; color:var(--muted); font-family:var(--font-mono); font-size:.75rem; font-weight:400;
-  line-height:calc(1.5 + var(--lead, 0)); }
-.fp-ls-par dd { margin:0; color:var(--fp-body); font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); text-wrap:pretty; }
-.fp-ls-par dd.fp-ls-apply { color:var(--fg); }
-.fp-ls :is(.fp-ls-t, .fp-ls-par) code { padding:0 .2em; border:0; border-radius:4px; background:var(--card);
+/* Today's lesson, first in the rail: a technique with its problem, and a
+   concept as a question. */
+[data-home-lesson][hidden] { display:none; }
+.home-ls { margin:0 0 1.5rem; padding:0 0 1.5rem; border-bottom:1px solid var(--border); }
+.home-ls h2 { margin:0; font-family:var(--font-sans); font-size:.875rem; font-weight:400; letter-spacing:0;
+  line-height:calc(1.5 + var(--lead, 0)); color:var(--muted); }
+.home-ls h3 { margin:.25rem 0 0; font-family:var(--font-display); font-size:1.0625rem; font-weight:600;
+  letter-spacing:calc(-.01em * var(--tight, 1)); line-height:calc(1.35 + var(--lead, 0)); overflow-wrap:anywhere; }
+.home-ls h3 a { color:var(--fg); text-decoration:none; }
+.home-ls h3 a:hover { text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:.16em; }
+.home-ls .hs-tag { margin-left:.45rem; vertical-align:.15em; }
+.home-ls p { margin:.4rem 0 0; font-size:1rem; line-height:calc(1.5 + var(--lead, 0)); text-wrap:pretty; }
+.home-ls code { padding:0 .2em; border:0; border-radius:4px; background:var(--card);
   font-family:var(--font-code); font-size:.85em; overflow-wrap:anywhere; }
-.fp-ls-a { margin:.6rem 0 0; color:var(--fp-body); font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0)); text-wrap:pretty; }
-.fp-ls-more { display:inline-block; margin-top:.7rem; color:var(--accent); font-size:.875rem; font-weight:600; text-decoration:none; }
-.fp-ls-more:hover { text-decoration:underline; text-underline-offset:3px; }
-@media (pointer:coarse) { .fp-ls-more { padding:.6rem 0; margin-block:calc(.7rem - .6rem) -.6rem; } }
-@container (max-width:22rem) {
-  .fp-ls-par { grid-template-columns:minmax(0,1fr); gap:.1rem 0; }
-  .fp-ls-par dt { padding-top:0; }
-  .fp-ls-par dd + dt { margin-top:.55rem; }
-}
-/* Beside the five, the first label sits on the lead story's kicker line
-   (the lead's own top padding in front-page.css). */
-@media (min-width:761px) { .fp-lesson { padding-top:.3rem; } }
+.home-ls-more { display:inline-block; margin-top:.4rem; padding:.3rem 0; color:var(--accent); font-size:.9375rem;
+  font-weight:600; text-decoration:none; }
+.home-ls-more:hover { text-decoration:underline; text-underline-offset:3px; }
 
 @media (max-width:1024px) {
-  .home-problems ul { grid-template-columns:repeat(3, minmax(0,1fr)); }
+  .home-problems ul { grid-template-columns:repeat(2, minmax(0,1fr)); }
 }
 @media (max-width:760px) {
-  .home-problems { margin-top:2.5rem; padding-top:1.8rem; }
-  .home-problems h2 { font-size:max(1.35rem, calc(1.5rem * var(--display-scale, 1))); }
-  .home-problems ul { grid-template-columns:minmax(0,1fr); margin-top:1rem; }
-  .home-problems a { flex-direction:row; align-items:baseline; justify-content:space-between; gap:1rem; padding:.8rem 0; }
-  .home-problems .hp-n { flex:none; }
-  /* One column: the lesson follows story 05, whose bottom rule it sits under. */
-  .fp-lesson { padding-top:1.4rem; }
+  .home-problems { margin-top:2.5rem; }
+  .home-problems ul { grid-template-columns:minmax(0,1fr); }
 }

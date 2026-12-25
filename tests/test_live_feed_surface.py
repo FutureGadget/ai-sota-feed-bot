@@ -72,18 +72,15 @@ class LiveFeedSurfaceTest(unittest.TestCase):
         self.assertIn("} else if (presetDaysState !== '1') {", self.html)
         self.assertNotIn("Number(presetDaysState || 7)", self.html)
 
-    def test_catchup_band_is_collapsed_and_overflow_stays_visible(self) -> None:
+    def test_catchup_band_is_collapsed_and_later_stories_stay_reachable(self) -> None:
         # The new-arrival band is opt-in so it cannot push the stable body
-        # down, and cap-overflow stories continue below an explicit fold
-        # instead of disappearing when a newer story arrives.
+        # down, and the short list links every story after it.
         self.assertIn('data-catchup-toggle="1"', self.html)
         self.assertIn('id="catchup-new-list"', self.html)
         self.assertIn('data-catchup-open=', self.html)
-        self.assertIn('data-pool-toggle="1"', self.html)
-        self.assertIn("t('pool.moreFrom', { range: where })", self.html)
-        self.assertIn("folded-card", self.html)
+        self.assertIn("html: moreStoriesHtml(moreCount)", self.html)
         self.assertIn("beyond_cap", self.html)
-        # The 24-hour Brief folds at its first story with no seat.
+        # The 24-hour Brief ends at its first story with no seat.
         self.assertIn("it.beyond_cap || it.reader_seat === 'ranked'", self.html)
 
     def test_empty_window_widens_once(self) -> None:
@@ -171,25 +168,24 @@ class LiveFeedSurfaceTest(unittest.TestCase):
         self.assertEqual(json.loads(embedded.group(1)), config)
         self.assertIn(".trust-banner[hidden]", self.html)
 
-    def test_front_page_only_on_the_unsearched_brief(self) -> None:
+    def test_short_list_only_on_the_unsearched_brief(self) -> None:
         # The split itself is tested in tests/test_feed_front_page_layout.mjs.
         render = _extract_js_function(self.html, "renderFeedList")
-        self.assertIn("briefLayout(visible, !q && activeSection() === 'brief')", render)
-        self.assertIn("frontPage: frontPage && i < overflowStart ? frontPageRole(i) : ''", render)
-        # Companions never split the brief.
-        self.assertIn("const companionAfter = overflowStart;", render)
-        self.assertIn("for (const insert of feedInserts) insert.after = companionAfter;", render)
-        self.assertIn("html: frontPageRuleHtml(restOfBrief)", render)
-        self.assertIn("html: frontPageRailHtml()", render)
+        self.assertIn("const briefLens = !q && activeSection() === 'brief';", render)
+        self.assertIn("briefLayout(visible, briefLens)", render)
+        # Companions never split the short list.
+        for insert in ("html: promo", "html: storylineNoticeHtml()", "html: hiddenBarHtml(hiddenInView)"):
+            with self.subTest(insert=insert):
+                line = next(line for line in render.splitlines() if insert in line)
+                self.assertIn("after: shortList ? shown :", line)
 
-    def test_front_page_lead_has_a_standfirst(self) -> None:
+    def test_a_row_falls_back_to_the_first_sentence_of_the_article(self) -> None:
         css = (ROOT / "web" / "front-page.css").read_text(encoding="utf-8")
         self.assertNotIn("text-transform:uppercase", css)  # Precision: sentence case
         self.assertIn("function leadExcerpt(it)", self.html)
-        # The English excerpt is the fallback standfirst, never under a translated
+        # The English excerpt is the fallback summary, never under a translated
         # headline, and never for an opinion (tests/test_feed_opinion_card.mjs).
-        self.assertIn("if (!summaryRaw && frontPage === 'lead' && !isOpinion && !(it.i18n && it.i18n.translated)) summaryRaw = leadExcerpt(it);", self.html)
-        self.assertIn("const FRONT_PAGE_CATEGORY_LABELS = {", self.html)
+        self.assertIn("if (!summaryRaw && row && !isOpinion && !(it.i18n && it.i18n.translated)) summaryRaw = leadExcerpt(it);", self.html)
         clean = _extract_js_function(self.html, "cleanText")
         keywords = _extract_js_function(self.html, "looksLikeKeywordList")
         debris = _extract_js_function(self.html, "stripExcerptDebris")
@@ -206,23 +202,18 @@ class LiveFeedSurfaceTest(unittest.TestCase):
             "A design skill for Claude Code, Codex, Cursor and OpenCode that refuses to look AI-generated.",
         )
 
-    def test_front_page_cards_stay_direct_list_children(self) -> None:
+    def test_rows_stay_direct_list_children(self) -> None:
         # Selection, swipe and focus restore all query `#list > article`, so
-        # the front page is a CSS reflow of ordinary cards, never a wrapper.
-        # Slice by position: the destructured signature defeats the brace
-        # matcher in _extract_js_function.
+        # a row is an article in the list, never in a wrapper.
+        render = _extract_js_function(self.html, "renderFeedList")
+        self.assertIn("interleaveFeedCards(storyCards, feedInserts)", render)
         card = self.html.split("function cardHtml(", 1)[1].split("function matchesQuery(", 1)[0]
-        self.assertIn("frontPage ? `fp-${frontPage}` : ''", card)
-        self.assertIn('class="fp-kicker"', card)
-        css = (ROOT / "web" / "front-page.css").read_text(encoding="utf-8")
-        self.assertIn("#list:has(> article.fp-lead) { display:flow-root; min-width:0; }", css)
+        self.assertIn('<article class="${rowClass}" data-item-key="${itemId}">', card)
 
     def test_story_cards_are_a_headline_and_one_source_line(self) -> None:
         card = self.html.split("function cardHtml(", 1)[1].split("function matchesQuery(", 1)[0]
-        # The brief's stories carry their why line and opinions their
-        # summary; thumbnails are gone.
-        self.assertIn("const summaryClass = frontPage ? 'why' : isOpinion ? 'opinion-summary' : '';", card)
-        self.assertIn("${summary && summaryClass ? `<p class=\"${summaryClass}\"${enAttr}>${summary}</p>` : ''}", card)
+        # Only an opinion shows its summary on a card.
+        self.assertIn("${isOpinion && summary ? `<p class=\"opinion-summary\"${enAttr}>${summary}</p>` : ''}", card)
         self.assertNotIn('class="thumb"', card)
         # Save and share stay one tap away, in that order, with one share per
         # card; everything else sits in the card's "⋯" panel.

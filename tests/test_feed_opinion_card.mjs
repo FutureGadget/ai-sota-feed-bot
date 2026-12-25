@@ -1,7 +1,8 @@
 // Opinion cards (2026-12-03): an X post from a watched practitioner renders
-// with the author's name and their curated credential line (2026-12-05), an "Opinion" badge (the kicker on a front-page lead),
-// and its summary always under the headline. It never opens a brief, even on
-// the front page, so its headline stays a plain link to the post.
+// with the author's name and their curated credential line (2026-12-05), an
+// "Opinion" badge, and its summary under the headline. As a row of the short
+// list it says "Opinion" while closed, and opens to the credential and the
+// summary, never to a brief.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,11 +35,11 @@ const PURE = [
   'trimGnewsSiteTail', 'suffixPatterns', 'trimTitleSuffix', 'sourceDisplayName', 'isOpinionItem', 'opinionAuthor',
   'cardSourceLabel', 'isMechanicalWhy', 'whyItMattersText', 'rankedBecauseText', 'normalizeEcho', 'stripVersionTokens',
   'echoesTitle', 'cleanReleaseSummary', 'isGenericReleaseNotes', 'stripExcerptDebris', 'leadExcerpt',
-  'languageMarks', 'titleWithChevronHtml', 'youtubeVideoId', 'cardHtml',
+  'languageMarks', 'youtubeVideoId', 'cardHtml',
 ];
 const CONSTS = [
   'SOURCE_NAMES', 'SOURCE_BIOS', 'SOURCE_ACRONYMS', 'GNEWS_SITE_TAIL_RE', 'MECHANICAL_WHY', 'SLOT_LABELS',
-  'FRONT_PAGE_CATEGORY_LABELS', 'TYPE_BADGE_LABELS', 'FEEDBACK_THANKS', 'YOUTUBE_ID_RE',
+  'TYPE_BADGE_LABELS', 'FEEDBACK_THANKS', 'YOUTUBE_ID_RE',
 ];
 
 function render(page) {
@@ -101,19 +102,18 @@ assert.doesNotMatch(cardHtml({ ...opinion, source: 'x_unlisted' }, { rank: 7 }),
 assert.doesNotMatch(cardHtml({ ...story, source: 'x_thorstenball' }, { rank: 7 }), /src-bio|has-bio/);
 assert.match(render('ko/index.html')(opinion, { rank: 7 }), /<span class="src-bio">코딩 에이전트 Amp 공동 개발자<\/span>/);
 
-// On the front page an opinion never carries the brief, beside the lead or as the lead.
-// In the brief its summary is the card's why line, as on every brief story.
-const second = cardHtml(opinion, { rank: 3, frontPage: 'second' });
-assert.doesNotMatch(second, /data-brief-toggle|card-brief|brief-chev/);
-assert.match(second, /<p class="why">Thorsten Ball urges developers/);
-const lead = cardHtml(opinion, { rank: 1, frontPage: 'lead' });
-assert.doesNotMatch(lead, /data-brief-toggle|card-brief/);
-assert.match(lead, /<p class="fp-kicker">Opinion<\/p>/);
-assert.match(lead, /<p class="why">Thorsten Ball urges developers/);
-assert.doesNotMatch(lead, /<span class="badge">Opinion<\/span>/, 'the kicker already names it');
+// In the short list the closed row says whose words these are, and the panel
+// holds the credential and the summary, never a brief.
+const row = cardHtml(opinion, { rank: 3, row: true });
+const [closed, panel] = row.split('class="row-panel"');
+assert.match(closed, /<span class="badge">Opinion<\/span><span class="meta-sep"> <\/span><span class="src" title="@thorstenball">Thorsten Ball<\/span>/);
+assert.doesNotMatch(closed, /src-bio|urges developers/);
+assert.match(panel, /<p class="src-bio">Co-creator of the Amp coding agent<\/p>/);
+assert.match(panel, /<p class="why">Thorsten Ball urges developers/);
+assert.doesNotMatch(row, /data-brief-toggle|card-brief/);
 
 // A summary that only echoes the post is dropped, and nothing replaces it.
-const bare = cardHtml({ ...opinion, summary_1line: 'Hell yes!', content_excerpt: 'Hell yes! Agents should prove their work before anyone merges it.' }, { rank: 1, frontPage: 'lead' });
+const bare = cardHtml({ ...opinion, summary_1line: 'Hell yes!', content_excerpt: 'Hell yes! Agents should prove their work before anyone merges it.' }, { rank: 1, row: true });
 assert.doesNotMatch(bare, /class="why"|opinion-summary/);
 assert.doesNotMatch(cardHtml({ ...opinion, summary_1line: '' }, { rank: 4 }), /opinion-summary/);
 
@@ -121,20 +121,23 @@ assert.doesNotMatch(cardHtml({ ...opinion, summary_1line: '' }, { rank: 4 }), /o
 const unnamed = cardHtml({ ...opinion, publisher_name: '', url: 'https://x.com/HamelHusain/status/1' }, { rank: 5 });
 assert.deepEqual(byline(unnamed).slice(1), ['', '@HamelHusain']);
 
-// The five keep their brief; the rows of the brief carry no brief; a story
-// outside the brief shows no summary.
-const news = cardHtml(story, { rank: 2, frontPage: 'second' });
-assert.match(news, /data-brief-toggle aria-controls="fp-brief-2"/);
-assert.doesNotMatch(news, /opinion-summary/);
+// A story's row opens to its summary and offers its brief; a story outside the
+// short list shows neither.
+const news = cardHtml(story, { rank: 2, row: true });
+assert.match(news, /<h3><a href="https:\/\/openai\.com\/index\/agents"[^>]* data-row-toggle aria-controls="row-2" aria-expanded="false">/);
+assert.match(news, /<div class="row-panel" id="row-2" hidden>/);
 assert.match(news, /<p class="why">OpenAI describes how it runs agents/);
-const row = cardHtml(story, { rank: 7, frontPage: 'row' });
-assert.match(row, /<p class="why">OpenAI describes how it runs agents/);
-assert.doesNotMatch(row, /data-brief-toggle|card-brief|fp-kicker/);
-assert.doesNotMatch(cardHtml(story, { rank: 9 }), /opinion-summary|class="why"|<span class="badge">/);
+assert.match(news, /<button type="button" class="row-brief" data-brief-toggle [^>]*aria-controls="row-brief-2" aria-expanded="false">Summary<\/button>/);
+assert.match(news, /<div class="card-brief" id="row-brief-2" hidden>/);
+const opened = cardHtml(story, { rank: 2, row: true, open: true });
+assert.match(opened, /class="story-row is-open"/);
+assert.match(opened, /aria-expanded="true"/);
+assert.match(opened, /<div class="row-panel" id="row-2">/);
+assert.doesNotMatch(cardHtml({ ...story, brief: '' }, { rank: 7, row: true }), /data-brief-toggle|card-brief/);
+assert.doesNotMatch(cardHtml(story, { rank: 9 }), /opinion-summary|class="why"|data-row-toggle|<span class="badge">/);
 
-// Translated editions use their own words for the badge and the kicker.
-const koLead = render('ko/index.html')(opinion, { rank: 1, frontPage: 'lead' });
-assert.match(koLead, /<p class="fp-kicker">오피니언<\/p>/);
+// Translated editions use their own words for the badge.
+assert.match(render('ko/index.html')(opinion, { rank: 1, row: true }), /<span class="badge">오피니언<\/span>/);
 assert.match(render('zh-tw/index.html')(opinion, { rank: 6 }), /<span class="badge">觀點<\/span>/);
 
 console.log('feed opinion card OK');

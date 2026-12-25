@@ -1,5 +1,6 @@
 // Video cards (2026-12-05): a YouTube item shows the video's still beside its
-// headline in every position. The still is a pointer-only duplicate of the
+// headline on a card, and in the panel of
+// a short-list row. The still is a pointer-only duplicate of the
 // headline link and carries the same tracking.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -33,11 +34,11 @@ const PURE = [
   'trimGnewsSiteTail', 'suffixPatterns', 'trimTitleSuffix', 'sourceDisplayName', 'isOpinionItem', 'opinionAuthor',
   'cardSourceLabel', 'isMechanicalWhy', 'whyItMattersText', 'rankedBecauseText', 'normalizeEcho', 'stripVersionTokens',
   'echoesTitle', 'cleanReleaseSummary', 'isGenericReleaseNotes', 'stripExcerptDebris', 'leadExcerpt',
-  'languageMarks', 'titleWithChevronHtml', 'youtubeVideoId', 'cardHtml',
+  'languageMarks', 'youtubeVideoId', 'cardHtml',
 ];
 const CONSTS = [
   'SOURCE_NAMES', 'SOURCE_ACRONYMS', 'GNEWS_SITE_TAIL_RE', 'MECHANICAL_WHY', 'SLOT_LABELS',
-  'FRONT_PAGE_CATEGORY_LABELS', 'TYPE_BADGE_LABELS', 'FEEDBACK_THANKS', 'YOUTUBE_ID_RE',
+  'TYPE_BADGE_LABELS', 'FEEDBACK_THANKS', 'YOUTUBE_ID_RE',
 ];
 
 function render(page) {
@@ -83,10 +84,10 @@ assert.match(link, / href="https:\/\/youtu\.be\/bDeg7BJWVFU" target="_blank" rel
 assert.match(link, / data-track="item-link" data-item-id="[^"]+" data-source="yt_ai_native_dev" data-rank="11" data-run-id="r1"/);
 assert.equal(img, 'src="https://i.ytimg.com/vi/bDeg7BJWVFU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"');
 
-// The lead's still is on the first screen, so it loads eagerly.
-const lead = cardHtml(video, { rank: 1, frontPage: 'lead' });
-assert.match(lead, /<article class="has-thumb fp-lead"/);
-assert.equal(thumb(lead)[2], 'src="https://i.ytimg.com/vi/bDeg7BJWVFU/mqdefault.jpg" alt="" width="320" height="180" decoding="async"');
+// A row of the short list keeps the still inside the panel the row opens.
+const row = cardHtml(video, { rank: 1, row: true });
+assert.match(row, /<article class="story-row" data-item-key=/);
+assert.ok(row.indexOf('card-thumb') > row.indexOf('class="row-panel"'), 'a closed row shows no image');
 
 // Any link that names one video gets its still; anything else gets none.
 for (const url of [

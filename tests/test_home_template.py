@@ -57,7 +57,7 @@ class GeneratedPagesTest(unittest.TestCase):
 
 
 class FirstScreenTest(unittest.TestCase):
-    """Masthead, tabs, then the Front page: nothing else sits above the stories."""
+    """Masthead, then the short list: nothing else sits above the stories."""
 
     REMOVED = (
         'id="skillsStrip"', "/skills-strip.", "/skills-top.json",
@@ -81,7 +81,7 @@ class FirstScreenTest(unittest.TestCase):
             with self.subTest(code=code):
                 html = render_home.output_path(code).read_text(encoding="utf-8")
                 body = html.split("<body>", 1)[1]
-                between = body.split("</header>", 1)[1].split('<section id="list"', 1)[0]
+                between, main = body.split("</header>", 1)[1].split('<div class="home-main">', 1)
                 tags = [(tag, re.search(r'id="(\w+)"', attrs)) for tag, attrs in re.findall(r"<(\w+)([^>]*)>", between)]
                 self.assertEqual(
                     [(tag, found.group(1) if found else None) for tag, found in tags],
@@ -89,6 +89,18 @@ class FirstScreenTest(unittest.TestCase):
                 )
                 self.assertRegex(between, r'<section id="watchHome"[^>]*\shidden>')
                 self.assertIn('<div id="searchTopics" hidden></div>', between)
+                self.assertTrue(main.lstrip().startswith('<section id="list"'))
+
+    def test_the_rail_beside_the_list_holds_the_lesson_slot_and_the_signup(self) -> None:
+        from pipeline import locales
+
+        for code in locales.LOCALES:
+            with self.subTest(code=code):
+                html = render_home.output_path(code).read_text(encoding="utf-8")
+                rail = html.split('<aside class="home-rail"', 1)[1].split("</aside>", 1)[0]
+                self.assertRegex(rail, r"<div data-home-lesson hidden></div>\s*<div class=\"subscribe-cta home-mail\">")
+                self.assertIn('data-subscribe-placement="feed_rail" data-subscribe-inline', rail)
+                self.assertIn(f'href="{render_home.localize(code, "/subscribe")}"', rail)
 
 
 class TokenTest(unittest.TestCase):
