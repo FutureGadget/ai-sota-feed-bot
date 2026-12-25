@@ -90,7 +90,7 @@ If the renderer updates unrelated generated English pages, restore them before
 committing unless the user asked for a full render refresh:
 
 ```bash
-git restore -- web/daily web/weekly web/story web/storyline web/topic web/foundations web/og web/index.html web/map.html web/foundations.html web/sitemap.xml
+git restore -- web/daily web/weekly web/story web/storyline web/topic web/foundations web/og web/index.html web/map.html web/foundations.html
 ```
 
 Then keep only the localized artifacts/pages needed for the requested
@@ -101,7 +101,7 @@ Use the same routine hygiene as other page-publishing skills:
 
 ```bash
 git status --short
-git add data/i18n/<locale>/<surface>/<id>.json web/<locale>/<surface>/<id>.html web/sitemap.xml
+git add data/i18n/<locale>/<surface>/<id>.json web/<locale>/<surface>/<id>.html
 git diff --staged --check
 git -c user.name="Claude" -c user.email="noreply@anthropic.com" \
   commit -m "i18n: add <locale> <surface> <id>"

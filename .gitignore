@@ -42,6 +42,11 @@ data/quality/transcript_cache.json
 # ledgers themselves are committed runtime artifacts.
 data/brief/.*.json
 
+# Rebuilt in full by every render (scripts/build_site.py runs one per deploy).
+# Never commit it: any two writers that overlap conflict on it, which failed the
+# hourly feed run on 2026-12-23, 12-24 and 12-25.
+web/sitemap.xml
+
 # Deploy-time precompute (scripts/build_served_data.mjs). Never commit it: the
 # API handlers prefer these files over the source data, so a checked-in copy
 # is served instead of the live ledger.

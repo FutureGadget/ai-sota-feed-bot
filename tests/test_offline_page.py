@@ -6,7 +6,10 @@ import hashlib
 import html as htmllib
 import json
 import re
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 from pipeline import locales, render_home
 from pipeline import render_static_pages as render
@@ -32,7 +35,9 @@ class OfflinePageTest(unittest.TestCase):
                     self.assertIn(htmllib.escape(strings[key], quote=True), html)
 
     def test_the_page_is_not_in_the_sitemap(self) -> None:
-        self.assertNotIn("offline", re.sub(r"<!--.*?-->", "", (ROOT / "web" / "sitemap.xml").read_text(encoding="utf-8")))
+        with tempfile.TemporaryDirectory() as tmp, patch.object(render, "WEB_DIR", Path(tmp)):
+            render.write_sitemap("https://example.com", [], [])
+            self.assertNotIn("offline", (Path(tmp) / "sitemap.xml").read_text(encoding="utf-8"))
 
     def test_offline_routes_exist_in_the_worker_table(self) -> None:
         self.assertIn("[/^\\/offline\\/?$/, '/web/offline.html']", WORKER)

@@ -27,7 +27,6 @@ RECAP_FILES = (
     "web/ko/daily/index.html",
     "web/ru/community/daily/2026-12-05.html",
     "web/community/index.html",
-    "web/sitemap.xml",
 )
 
 

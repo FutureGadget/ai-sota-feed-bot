@@ -71,7 +71,7 @@ python $S/build_weekly_input.py     # 1. bundle the week's unique news items -> 
 #                                     2. agent reads the bundle, writes data/weekly/<week>.json
 python $S/build_weekly_index.py     # 3. validate + rebuild data/weekly/{index,latest}.json
 #                                      (also re-renders static /weekly pages + sitemap, see below)
-# 4. git add data/weekly/ web/weekly/ web/sitemap.xml && git commit && git push
+# 4. git add data/weekly/ web/weekly/ && git commit && git push
 ```
 - Page: `/weekly` (latest), `/weekly/<week>` (archive). API: `/api/weekly[?week=|?list=1]`.
 - Smoke-test the UI with a placeholder recap: `bash $S/run_weekly.sh --seed`
@@ -205,14 +205,14 @@ pre-renders every published recap into fully static, indexable pages:
 - `web/daily/<date>.html` → served at `/daily/<date>`
 - `web/weekly/<week>.html` → served at `/weekly/<week>`
 - `web/story/<sid>.html` → served at `/story/<sid>` (story permalinks, below)
-- `web/sitemap.xml` → `/sitemap.xml`, `web/robots.txt` → `/robots.txt`
+- `web/sitemap.xml` → `/sitemap.xml` (built by every deploy, not committed), `web/robots.txt` → `/robots.txt`
 
 Each page carries a real title, meta description, canonical URL, Open
 Graph/Twitter cards, JSON-LD, and RSS autodiscovery, and mirrors the dynamic
 pages' design. The index builders (`build_daily_index.py` /
 `build_weekly_index.py`) invoke the renderer automatically, so publishing a
-recap always refreshes the static pages — commit `web/daily/`, `web/weekly/`,
-`web/story/`, and `web/sitemap.xml` alongside `data/`. Base URL override:
+recap always refreshes the static pages — commit `web/daily/`, `web/weekly/`
+and `web/story/` alongside `data/`. Base URL override:
 `--base-url` or `SITE_BASE_URL` (default `https://www.llm-digest.com`).
 Vercel also runs `scripts/vercel_build.py` as its `buildCommand`; it invokes the
 renderer and stages `web/` into the configured `public/` output directory.

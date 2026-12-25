@@ -77,7 +77,7 @@ moved. Quote the rejection in the completion report.
 2. Fetch `origin main`, rebase the branch onto the current tip, and push
    again.
 3. Resolve a rebase conflict in a *generated* file (a build output such as
-   `data/wiki/index.json`, `web/sitemap.xml`, `web/topic/*.html`, or anything
+   `data/wiki/index.json`, `web/topic/*.html`, or anything
    else a `pipeline/*.py` script writes) by taking either side and re-running
    that script, not by hand-editing conflict markers.
 4. Resolve a rebase conflict in hand-authored source (a routine's own

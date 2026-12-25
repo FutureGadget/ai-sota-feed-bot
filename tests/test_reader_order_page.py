@@ -33,7 +33,6 @@ class ReaderOrderPageTest(unittest.TestCase):
         self.assertIn('<meta name="robots" content="noindex, nofollow">', html)
         self.assertNotIn('rel="canonical"', html)
         surfaces = [
-            ROOT / "web" / "sitemap.xml",
             ROOT / "web" / "llms.txt",
             ROOT / "web" / "site-chrome.js",
             ROOT / "web" / "nav-updates.js",

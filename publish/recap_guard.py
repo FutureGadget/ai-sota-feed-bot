@@ -157,7 +157,7 @@ def recap_path_pattern(kind: str) -> re.Pattern[str]:
     codes = "|".join(re.escape(code) for code in locales.others("en"))
     return re.compile(
         rf"^(?:data/{kind}/|data/i18n/(?:{codes})/{kind}/|data/community/"
-        rf"|web/(?:(?:{codes})/)?(?:{kind}|community)/|web/sitemap\.xml$|web/robots\.txt$)"
+        rf"|web/(?:(?:{codes})/)?(?:{kind}|community)/|web/robots\.txt$)"
     )
 
 

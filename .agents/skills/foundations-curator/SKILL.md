@@ -182,7 +182,6 @@ web/topic/
 web/ko/topic/
 web/ru/topic/
 web/zh-tw/topic/
-web/sitemap.xml
 ```
 
 If the renderer changed shared generated pages, include only the generated files

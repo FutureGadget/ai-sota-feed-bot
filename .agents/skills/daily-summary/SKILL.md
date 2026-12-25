@@ -229,13 +229,13 @@ python .agents/skills/daily-summary/scripts/build_daily_index.py
 ```
 Validates every recap against the schema and rebuilds
 `data/daily/index.json` + `data/daily/latest.json`, then re-renders the static
-`/daily/<date>` pages + sitemap (`web/daily/`, `web/sitemap.xml`) via
+`/daily/<date>` pages (`web/daily/`) via
 `pipeline/render_static_pages.py`. It exits non-zero on a malformed recap —
 fix and re-run until clean. (`--check` validates without writing.)
 
 ### 7. Post it (commit + push)
 ```bash
-git add data/daily/ web/daily/ web/sitemap.xml web/robots.txt \
+git add data/daily/ web/daily/ web/robots.txt \
   data/i18n/ko/daily/ web/ko/daily/ data/i18n/ru/daily/ web/ru/daily/ \
   data/i18n/zh-tw/daily/ web/zh-tw/daily/ \
   data/community/ web/community/ web/ko/community/ web/ru/community/ web/zh-tw/community/
