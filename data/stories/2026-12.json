@@ -6836,6 +6836,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.31934v1"
  },
+ "24d2bfdfaeb65e49": {
+  "content_excerpt": "An operating system written in Rust, with an agent built into the system: use it as a desktop, or hand it the screen. Two modes · Screenshots · Quick start · Make an app agentic · Architecture · Documentation Say \"Hey Veda, switch my wallpaper to the dunes\" and it is done. The agent works in every application through the same code as your keyboard and mouse, and asks you before anything that is hard to undo. Everything here is Rust, from the UEFI bootloader and the microkernel to the window system and the applications. The two pictures above are the same request, \"Write a Rust program that counts the words in a text file, and tell me which of my photos you like best\" , on the same system. Super+A switches between them, and so does asking; nothing closes, and your windows come back as you left them. In either mode the agent asks before anything that is hard to undo, and only the shell's own buttons answer. Agentic Mode describes the workspace and how it is built. Veda builds on an x86-64 Linux machine with KVM. Install Rust and the build tools: The driver VM also needs KVM's nested virtualization ( kvm_intel nested=1 ); see how to turn it on . The agent thinks, listens and speaks on the computer itself. Fetch a language model in Settings → Agent → Language model (Veda suggests the one that suits the computer), then press Super+A for Agentic Mode and write to it. For a conversation by voice, fetch the voice in Settings → Agent , then say \"Hey Veda\" , click the ring on the taskb",
+  "first_seen": "2026-12-25T16:08:06.355380+00:00",
+  "id": "94af5ef0f673ec2d",
+  "published": "2026-12-25T15:40:11+00:00",
+  "sid": "24d2bfdfaeb65e49",
+  "source": "hackernews_ai",
+  "summary_1line": "Veda 0.2.0 is a Rust operating system with a built-in agent that runs a local language model, speech-to-text and text-to-speech on the computer itself.",
+  "title": "Veda 0.2.0 Runs Local LLM, TTS, and STT",
+  "type": "news",
+  "url": "https://github.com/vahmoh/Veda"
+ },
  "24d738a481607819": {
   "first_seen": "2026-12-03T06:05:58.816045+00:00",
   "id": "08920e0e58041357",
@@ -12488,6 +12500,18 @@
   "type": "research",
   "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models"
  },
+ "414d06010e291d04": {
+  "content_excerpt": "Preface: This appendix is an unofficial addition to the original Grug Brained Developer guide. The original wisdom was shared by the enlightened grug brain developer themselves. This humble addition on LLM tools is offered by a fellow grug who has suffered through the AI revolution and lived to tell the tale. Original grug deserves all credit for showing the way of the grug. because LLM make very easy create LOTS of code very fast! code everywhere! files everywhere! when grug need write same boring test 50 times with small change, LLM help. good! when grug need understand what crazy big brain developer write 5 year ago with no comments, LLM help explain. very good! but grug notice pattern: LLM best when grug already know answer but just lazy or forget exact spelling then grug realize: last 30% take more time than would take grug write whole thing from start because LLM code look right but not quite right. like reflection in water: look like real thing but when grug reach for it, just splash LLM write authentication code, forget edge case where token expire during request LLM write database query, not consider what happen when table have 10 million row fixing these things harder than writing from scratch because grug brain must first understand what LLM brain was thinking, then understand why wrong, then fix LLM learn from internet code. you know what on internet? lots of bad code! stackoverflow answers from 2012! tutorials that say \"disable security for now, we fix later\" (sp",
+  "first_seen": "2026-12-25T16:10:57.021309+00:00",
+  "id": "954b5f16195afe7d",
+  "published": "2026-12-25T14:59:14+00:00",
+  "sid": "414d06010e291d04",
+  "source": "hackernews_ai",
+  "summary_1line": "An unofficial appendix to the Grug Brained Developer guide offers a humorous, experience-based list of tips on when LLM coding tools help engineers and when they cause problems.",
+  "title": "The Grug Brained AI-Developer: An LLM Appendix",
+  "type": "news",
+  "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a"
+ },
  "414dababb147851a": {
   "content_excerpt": "A dialogue judge can identify a factual error yet miss what the user reported about the answer. We tested whether judges follow explicit rules for four observable outcomes in scripted dialogues about Earth's seasons and IPv6 address length. On the evaluation wording of a 2,304-response pilot, GPT-4.1 mini judged factual correctness accurately in 1,126 of 1,152 responses and the outcome in 496. Unnecessary abstentions accounted for 554 of its 656 outcome errors. Changing an irrelevant fact card to a relevant one resolved 30 abstentions on user reports and introduced three errors in 96 pairs, with the reports held fixed. On 48 previously evaluated inputs without cards, removing two abstention warnings left every outcome verdict unchanged. In a separate comparison on those inputs under the original prompt, GPT-4.1 mini abstained on all 64 judgments for which the evidence settled the outcome. GPT-4.1 abstained on 18 of 64, but made 13 unsupported assertions in 32 judgments with insufficient evidence. In a separate test of three nested rules on 24 state records, mini made ten errors. All ten were verdicts on records from a source the rule excluded.",
   "first_seen": "2026-12-11T02:06:59.452148+00:00",
@@ -13922,6 +13946,18 @@
   "url": "http://arxiv.org/abs/2612.34920v1",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "4637619f00312d79": {
+  "content_excerpt": "26.90B parameters · 262K context · Ternary weights · Thinking and tool calls · First checkpoint Loyal 6GB is a 27B ternary model built for local AI: a personal assistant that runs on your own computer. Almost every weight is stored as -1, 0 or +1, so the whole model, tokenizer and chat template included, is one 6.16 GB GGUF, 8.7 times smaller than the same model at 16 bits (53.8 GB). That is small enough to run on a laptop next to your other apps, so what you ask it stays on your machine. We built it for the work an assistant does: following your instructions, calling the right tools and seeing a job through. It keeps the full 262K context window, thinks before it answers, and calls tools in the same format as Loyal. Next to Bonsai 2.5 27B, another ternary 27B, and to Qwen 3.8 27B at full 16-bit size, the model both are built on: The file stores its ternary weights in a rotated basis, so it needs a llama.cpp build that applies the matching transform at load time. Build llama.cpp at the commit in runtime/llama-cpp-base-commit.txt with the patch in runtime/llama-cpp-explicit-post.patch : For conversations with tool calls, start with a presence penalty of 1.5 . We used this setting for the τ²-bench run with the ternary weights expanded to BF16. Keep temperature at 1.0, top-p at 0.95, top-k at 20 and min-p at 0. A presence penalty discourages the model from repeating tokens it has already used. If the model starts changing names, IDs or code that it needs to repeat exactly, lower",
+  "first_seen": "2026-12-25T16:08:06.355380+00:00",
+  "id": "a7c2acb43c1e714e",
+  "published": "2026-12-25T16:03:19+00:00",
+  "sid": "4637619f00312d79",
+  "source": "hackernews_ai",
+  "summary_1line": "Loyal 6GB is a 27B ternary-weight model packaged as a single 6.16 GB GGUF file, 8.7 times smaller than its 16-bit version, built for running a personal assistant locally.",
+  "title": "A 6.16 GB 27B ternary model for local AI and personal assistants",
+  "type": "news",
+  "url": "https://huggingface.co/LoyalAI/loyal-6gb"
+ },
  "4639ffcf26d29910": {
   "first_seen": "2026-12-17T22:05:19.914856+00:00",
   "id": "d30a57c7c9d5c883",
@@ -14935,6 +14971,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.31173v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
+ "4b71c1cea26a9620": {
+  "content_excerpt": "We compared our server logs with the robots.txt files of the companies that collect the web for AI. Several of them ask others not to do the same to their own sites. Between 20 and 25 December, a program called meta-externalagent asked the NewsCompass server for something 7,660 times. It went through 3,885 different addresses on our site. Meta says this crawler collects web pages for uses “such as training foundation AI models”. Facebook belongs to Meta too. Its own file of instructions for such programs begins with a warning: collecting data on Facebook “through automated means is prohibited unless you have express written permission”. Below that comes a list of AI crawlers that are told to stay away. Meta’s own is on it. We read the same file on the sites of other companies that gather the web for artificial intelligence. Amazon, TikTok, Microsoft’s LinkedIn and X all ask AI bots to keep out of their pages. Amazon and ByteDance, the company that created TikTok, run such bots themselves, and both turned up in our logs. The file is called robots.txt. Nearly every large website has one, and anyone can read it by typing the name after the address, as in facebook.com/robots.txt . It tells automated visitors which pages they may open. It is a sign and not a lock. The internet standard that describes it says the rules “are not a form of access authorization”. On 25 December we downloaded the files of 41 websites run by AI companies and large platforms. We looked for crawlers that ",
+  "first_seen": "2026-12-25T16:10:57.021309+00:00",
+  "id": "09b4b86eb73bdcde",
+  "published": "2026-12-25T15:44:32+00:00",
+  "sid": "4b71c1cea26a9620",
+  "source": "hackernews_ai",
+  "summary_1line": "NewsCompass logged 7,660 requests from Meta's meta-externalagent crawler over 20 to 25 December, and a check of 41 company robots.txt files found AI crawlers barred on many sites.",
+  "title": "Meta's AI bot hit us 7,660 times in 6 days. Facebook tells such bots: keep out",
+  "type": "news",
+  "url": "https://newscompass.live/metas-ai-bot-came-to-us-7660-times-in-six-days-facebook-tells-such-bots-to-keep-out"
  },
  "4b75e62517cd8308": {
   "first_seen": "2026-12-16T22:05:39.438649+00:00",
@@ -22697,13 +22745,18 @@
  "6e6f5a77a858467d": {
   "first_seen": "2026-12-25T01:13:03.399413+00:00",
   "id": "543cea50cb4c27e3",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-23T19:36:09+00:00",
   "sid": "6e6f5a77a858467d",
   "source": "x_bcherny",
+  "summary": "1/ I do 95% of my work in Projects, and 5% in Tag In the past, I used a bunch of terminal tabs with many checkouts of the same repo, cycling between them to keep my Claudes unblocked. But those of us used to working like that know it can become tedious: it fragments your attention, and you spend all your time switching between tabs rather than doing the work. Projects help with this, and are my favorite way to write code these days. I work on a few Projects at a time, and I give them big tasks (like \"build a local egress proxy\" in the screenshot). Claude then orchestrates subagents to do the work, and bubbles up to me when it needs help. It does more work at a time than a single session would have, so I don't need to constantly unblock it. When I'm not using Projects, I use Tag in Slack. I don't use CLI much anymore, though many colleagues still prefer it. There's no one size fits all approach -- everyone is different. To try it, create a project from the Code tab in the Claude desktop app.",
   "summary_1line": "Boris Cherny says he does 95% of his work in Projects, which let Claude orchestrate subagents on big tasks and reduce the tab-switching of his earlier terminal workflow.",
   "title": "1/ I do 95% of my work in Projects, and 5% in Tag",
   "type": "opinion",
-  "url": "https://x.com/bcherny/status/2135821783450460597"
+  "url": "https://x.com/bcherny/status/2135821783450460597",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "6e720a665ec56d08": {
   "content_excerpt": "Perplexity’s users get long-horizon work done with GPT‑6 Astra and GPT‑6 Sol, while its engineers build with Codex and Daybreak. Perplexity ⁠ (opens in a new window) is a work agent that aims to help users “get to done,” says Nate Kupp, Perplexity’s VP of Engineering for Enterprise and Infrastructure. To support that mission, he’s helping build Perplexity’s agentic platform for knowledge work: Computer. Computer coordinates models, including GPT‑6 Astra ⁠ and GPT‑6 Sol ⁠ , to help users complete tasks from writing software to creating documents. Perplexity’s team uses Codex and GPT‑6 models to build its software, while Daybreak helps find security issues across systems. “Our goal is to help users get to done, even with very complex, long-range work that may take hours and days,” says Nate. To do that work, Computer gives users a choice of models, including GPT‑6 Astra and GPT‑6 Sol. Users can also have Computer select models for them, matching the level of intelligence to the demands of the task. Perplexity strives to give users access to the newest model capabilities, and Nate welcomes the launch of GPT‑6.1 Sol. “We’re always trying to push the frontier of performance and quality and lower costs,” he says. Ultrafast mode offers another way for Perplexity to improve the user experience, particularly in finance, legal, and other workflows where Nate says performance is especially important. Perplexity’s engineering team uses Codex ⁠ and OpenAI models like GPT‑6 Astra for all s",
@@ -39545,6 +39598,18 @@
   "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
   "type": "research",
   "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts"
+ },
+ "bfd59dfd3d6cea32": {
+  "first_seen": "2026-12-25T16:08:06.355380+00:00",
+  "id": "ffb96c80f0c8cd61",
+  "published": "2026-12-25T16:03:43+00:00",
+  "sid": "bfd59dfd3d6cea32",
+  "source": "search_cn_open_weight_labs",
+  "summary": "DeepSeek opens image search API to developers at the same price as text search TechNode",
+  "summary_1line": "According to a TechNode report, DeepSeek has opened its image search API to developers at the same price as its text search API.",
+  "title": "DeepSeek opens image search API to developers at the same price as text search",
+  "type": "news",
+  "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOOTByVTNGQlBMZGtpVGY4LUhYcDMwS2dzc2dDSFZ6SjlwY3dzWTA1Y0o0MUltT09KdHRnZ1Jjem9jSXZ5bVB5aVVIWjZZRmZBbmpZV0pvc0NKZ1FrRTc4ejhqWXgwaEpiWERfUXZPd2I5UHd5UDlna3ZkU1VmcHFLb19UUERKOFY4Z2FuSmJxQ1EyTzJ6QnMtVXFiSGFHZDNhakpHamYtYUZwZXVWYkszcA?oc=5"
  },
  "bfdcafdc453db840": {
   "content_excerpt": "What is the 95th percentile of hourly rates charged by therapists in the greater Seattle area I went back and forth with ChatGPT trying to figure out what was wrong. It insisted its methodology was correct, until I asked it to tell me exactly what it had searched for. You’d expect the agent to search for rate surveys, billing data, or therapist directories, pull real numbers, and either do the math or admit the answer isn’t there. But here is what GPT Astra 6.2, Gemini Carbon, and Claude Fable 5.2 typed into the search box: This is search smuggling : guessing an answer, then searching for websites that support your guess. It seems to show up when you ask a question that requires the LLM to gather data to form a conclusion. It gathers the data - but it searches harder for data that matches its guess. This is a cardinal sin of research: searching for information that conforms to your expectations. Ask a search engine for Seattle therapists who charge $250, and it will happily find you lots of them. Search engines are very good at that. What they will not tell you is whether $250 is low, average, or high. They will filter the internet for pages that agree with whatever you ask them for - and that’s what your agent is telling them to do. To see how common this is, I ran that exact prompt 1 across 11 models with a coding agent and examined every raw search query: I ran each model 25 times at four thinking levels (Low, Medium, High, and XHigh where available), for 1,075 completed r",
