@@ -50,9 +50,9 @@
       "kind": "source-backed",
       "title": "Audit agent transcripts for silent prompt-cache breaks",
       "area": "Cost & latency",
-      "problem": "Adding or removing a tool, or touching the system prompt, invalidates the LLM provider's prompt cache, and the resulting re-billed tokens show up nowhere as an error — just a bigger invoice.",
-      "apply": "Diff consecutive turns in your agent transcripts for tool-list, system-prompt, or model changes, and flag the turn where a cache break occurs; that turn tells you exactly which change in your own harness triggered the invalidation.",
-      "result": "One operator found $620 re-billed across 123 sessions — 105M tokens charged twice, 4% of total spend — traced entirely to cache-breaking tool-list changes.",
+      "problem": "A changed prefix or an edited earlier turn breaks the LLM provider's prompt cache. The re-billed tokens raise no error, only a bigger invoice.",
+      "apply": "Diff consecutive turns in your agent transcripts for changes to the tool list, system prompt, model or earlier messages, and flag the turn where a cache break occurs. That turn shows which change in your harness caused it.",
+      "result": "One operator's 982 sessions re-read 151.2M tokens at cache-write prices: $737.41 at list price, 3.6% of $20,302.52 in total spend.",
       "effort": "low",
       "source": "hackernews_ai",
       "source_url": "https://replay.doctor/",
@@ -60,7 +60,7 @@
       "topic_url": "/topic/agent-cost",
       "evidence": {
         "kind": "source-measured",
-        "note": "The author reports these figures from auditing their own billed sessions."
+        "note": "The author's audit of their own sessions on one machine, at list price. Figures as the page stated them on December 25, 2026."
       },
       "published": "2026-09-14T02:38:58Z"
     },

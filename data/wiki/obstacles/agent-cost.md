@@ -39,87 +39,95 @@ misbehaving run or one topology choice can multiply spend before anyone sees
 the invoice.
 
 ## What to do
+### This week
+- **Day one:** Cap each run. Log tokens and pass or fail for every task.
+- **Midweek:** Fix the prompt cache. Move overnight jobs to batch.
+- **End of week:** Cut old rules and bulky tool output, then test lower effort.
+- **Later:** Route between models.
+
 ### 1. Cap each run, then find the biggest line on the bill
 **Do:** Refuse calls [at a hard spend ceiling per run](/topic/cost-controls#pb-hard-budget-caps).
-Log task ID, model, fresh input, cache reads, cache writes and output on every
-call. Split a week of spend:
+[Limit the steps per task](/topic/cost-controls#pb-check-token-quota-before-each-model-call)
+and stop repeated identical tool calls: [one agent ran the same query 254 times](/topic/cost-controls#pb-detect-repeated-tool-calls).
+Log each task's outcome, fresh input, cache reads, cache writes and output.
+Split a week of spend:
 
-- mostly fresh input: steps two and four
-- mostly output: step five
-- mostly failed runs: fix those first
+- mostly fresh input: [fix the cache](#step-2), then [send less](#step-4)
+- mostly output: [lower effort](#step-5)
+- mostly failed tasks: fix them
 
-**Saves:** Shows which step pays. In one benchmark of open-weight models,
+**Saves:** Shows what pays. In one open-weight benchmark,
 [64.5% of spend](/topic/agent-cost#2026-11-17-harness-cost-rank-moves-with-model)
 went to failed runs.
 
 **Risk:** A tight cap kills good runs. Set it above your costliest success.
 
 ### 2. Make the prompt cache hit
-**Do:** Order each request: tools, system prompt, history, then whatever changes.
-Append to history, never edit it. A timestamp near the top, a changed tool list,
-a model switch and, on some models, a changed effort setting all break the prefix.
+**Do:** Order each request: tools, system prompt, history, new input.
+Append to history, don't edit it. A timestamp near the top, a changed tool list,
+a model switch or a new effort setting can break the prefix.
 
 - **Price:** Claude charges 1.25x the input price to write a five-minute cache,
   2x for one hour, and 0.1x or less to read
   ([Claude docs, December 25, 2026](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)).
-  GPT-5.6 and later charge 1.25x to write for 30 minutes and 0.1x or less to read
+  GPT-5.6 and later: 1.25x for 30 minutes, same read price
   ([OpenAI docs, December 23, 2026](https://developers.openai.com/api/docs/guides/prompt-caching)).
-- **Check:** hit rate is cached tokens over all input tokens. Claude:
+- **Hit rate:** On Claude,
   `cache_read_input_tokens / (cache_read_input_tokens + cache_creation_input_tokens + input_tokens)`.
-  OpenAI: `cached_tokens / input_tokens`.
-  [Alert when it stays near zero](/topic/agent-cost#pb-audit-prompt-cache-integration).
+  On OpenAI, `cached_tokens / input_tokens`. Alert when it drops:
+  [misses raise no error](/topic/agent-cost#2026-10-29-cachelint-silent-misintegration).
 
 **Saves:** Anthropic prices [2.8M input tokens at $11.20 uncached and $1.62 at a 90% hit rate](/topic/agent-cost#2026-09-23-opus-55-task-cost)
-(Opus 5.5 list price, input only).
+(Opus 5.5). Writing
+the other 10% [at 1.25x](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) makes it about $1.90.
 
-**Risk:** Quality is safe, but [misses raise no error](/topic/agent-cost#2026-10-29-cachelint-silent-misintegration),
-and a pause past the cache lifetime pays for a full write again.
+**Risk:** [Caching does not change answers](https://platform.claude.com/docs/en/build-with-claude/prompt-caching).
+A pause past its lifetime pays for a full write.
 
 ### 3. Batch the work nobody waits for
 **Do:** Send nightly evals and bulk summaries to a batch API.
 
 **Saves:** [50% on Claude](https://platform.claude.com/docs/en/build-with-claude/batch-processing).
 
-**Risk:** Results can take [up to 24 hours](https://platform.claude.com/docs/en/build-with-claude/batch-processing),
-too slow for a live loop.
+**Risk:** Results take [up to 24 hours](https://platform.claude.com/docs/en/build-with-claude/batch-processing).
 
 ### 4. Send less: old rules first, then bulky tool output
-**Do:** Remove [one old rule, reviewer or forced re-check at a time](/topic/agent-cost#pb-audit-harness-for-stale-scaffolding)
-and rerun your evals. Then replace
+**Do:** Remove [one old rule, reviewer or forced re-check at a time](/topic/agent-cost#pb-audit-harness-for-stale-scaffolding),
+then rerun evals. Replace
 [tool results over 1,500 tokens with a preview](/topic/context-compaction#pb-truncate-tool-output-keep-archive)
-as they arrive, plus a tool that fetches the rest.
+as they arrive, and keep the rest fetchable. Clear old results rarely, in bulk:
+[each clearing breaks the cache](https://platform.claude.com/docs/en/build-with-claude/context-editing).
 
 **Saves:** A reviewer on every tool call added
 [about 89% to cost with no accuracy gain](/topic/agent-cost#2026-12-09-harness-rituals-cost)
-(Anthropic's small test). Previews plus history
-summaries cut input tokens
+(Anthropic's small test). Previews plus summaries cut input tokens
 [46% over 642 coding tasks](/topic/context-compaction#pb-truncate-tool-output-keep-archive)
 (Strands' benchmark).
 
 **Risk:** Shortened output can
 [raise the cost of the whole task](/topic/agent-cost#2026-09-05-copilot-shorter-output-costs-more)
-when the agent fetches the missing part again. Leave source code whole.
+if the agent refetches it. Leave source code whole.
 
 ### 5. Lower reasoning effort where it changes nothing
-**Do:** Test your tasks at low, medium and high effort. Keep the lowest that
-passes per task type, and hold it for the whole conversation.
+**Do:** Test each task type at each effort level. Keep the lowest that passes,
+for the whole conversation.
 
 **Saves:** At the lowest setting, four of seven top models kept
 [at least 80% of their score for half the cost or less](/topic/agent-cost#2026-12-13-reasoning-effort-before-model-switch)
 (Vals AI).
 
-**Risk:** Hard work suffers. Legal research
+**Risk:** Hard work loses: legal research
 [gained 19 points from more reasoning](/topic/agent-cost#2026-12-13-reasoning-effort-before-model-switch).
 
 ### 6. Route to a cheaper model last
 **Do:** Try one cheaper model for everything. If some tasks fail,
-[pick the model once per thread](/topic/agent-cost#pb-route-models-in-harness)
-and A/B it on finished tasks.
+[pick the model once per thread](/topic/agent-cost#2026-10-02-open-swe-harness-router)
+and A/B it.
 
-**Saves:** These vendors measured their own agents:
+**Saves:** Vendors' own tests:
 
-- LangChain: [only 7% of turns needed a frontier model, and routing cost 74% less for six points of accuracy](/topic/agent-cost#2026-08-12-switchyard-7-percent-frontier).
-- LangChain, one choice per thread: [64% lower median cost, no measurable quality change](/topic/agent-cost#2026-10-02-open-swe-harness-router).
+- LangChain: [7% of turns needed a frontier model, and routing cost 74% less for six points of accuracy](/topic/agent-cost#2026-08-12-switchyard-7-percent-frontier).
+- LangChain, once per thread: [64% lower median cost, no measurable quality change](/topic/agent-cost#2026-10-02-open-swe-harness-router).
 - Databricks: [82% of sessions ran on a frontier model, 12% needed the best one](/topic/agent-cost#2026-12-10-databricks-smart-router-usage-gap).
 
 **Risk:** Across 66 models, generic routers
@@ -127,11 +135,8 @@ and A/B it on finished tasks.
 A switch inside a thread [pays for the history again](/topic/agent-cost#2026-12-08-relay-router-cache-aware-handoff).
 
 ### When to stop
-After each step, compare cost per finished task on the same tasks, not token
-price. Undo the step if the pass rate drops. Stop when the next step saves less
-than it takes to build. If failed runs lead the bill, work on success: caching
-cut one team's cost per pull request about threefold, yet
-[45% of spend still bought no merge](/topic/agent-cost#2026-12-07-mergecrew-cache-reads).
+After each step, compare cost per finished task on the same tasks. Undo the
+step if the pass rate drops. Stop when the next step saves less than it costs to build.
 
 ## State of the art
 **Per-token prices are falling, but per-task spend is not.** Frontier and
@@ -145,7 +150,7 @@ Teams pull five levers. The plan above orders them by safety first:
 - **Cache the stable prefix.** An agent re-sends its system prompt, tool
   schemas, and history every turn. Production setups report 90-99% cache
   hits, and Anthropic's worked example shows one session at $11.20 uncached
-  versus $1.62 cached.
+  versus $1.62 cached, before cache-write charges.
 - **Shrink what the agent re-reads.** Fewer standing rules, validated
   compaction, leaner fetched content, and batching independent tasks into
   one verified request attack the per-step bill. Code graphs can replace
@@ -153,7 +158,7 @@ Teams pull five levers. The plan above orders them by safety first:
   what was cut, so keep the full copy retrievable.
 - **Lower reasoning effort per task type.** The cheapest setting often keeps
   most of the score, but hard tasks lose.
-- **Route per task.** One benchmark found only 7% of agent turns needed a
+- **Route once per thread.** One benchmark found only 7% of agent turns needed a
   frontier model, and routing cut its cost 74% for six points of accuracy.
   Across 66 LLMs, generic routers rarely beat the single best model.
 - **Downshift with guardrails.** Boundary contracts and harness tuning let
