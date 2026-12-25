@@ -332,7 +332,7 @@ See `docs/status/home-section-metrics.md`.
     and writes `web/home-sections[-<code>].json` plus the row and a crawler
     copy of the lesson in each home page
     (`<!-- sections-seed:start/end -->`). A new area needs an entry in
-    `PROBLEMS` and a `problems.*` phrase per language. The same payload carries `lesson`,
+    `PROBLEMS` and a `problems.*` phrase and `search.words.*` search words per language. The same payload carries `lesson`,
     the Playbook technique and the Foundations concept the rail's "Today's
     lesson" shows on each day: the days on record in `data/lesson/shown.json`,
     then the days planned after them. `record` (the hourly run, its only

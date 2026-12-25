@@ -31,7 +31,7 @@ Nothing sits between the view bar and the list
 One cell per Agent Know-How problem area, in the order of `/map`, then a link
 to all topics. A cell holds the problem in a builder's words ("My agent costs
 too much") and how many Playbook techniques its page has. The phrases are UI
-text (`problems.*` in `config/ui/<code>.json`), so they exist in every language.
+text (`problems.*` in `config/ui/<code>.json`), so they exist in every language. The search words of each area are `search.words.*` in the same files.
 
 A cell opens one topic page of its area, not the area on `/map`: the topic page
 opens with "What to try", and it exists in every language while `/map` is

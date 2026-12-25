@@ -93,7 +93,7 @@ test('a topic is found by words of its title, and by how a reader types a phrase
 
 test('the words readers use for a problem find a topic, in every language', () => {
   const searches = {
-    'home-sections.json': ['rag', 'hallucination', 'caching', 'prompt cache', 'context window', 'security', 'jailbreak', 'tool calling', 'how to cut the cost'],
+    'home-sections.json': ['rag', 'hallucination', 'caching', 'prompt cache', 'context window', 'security', 'jailbreak', 'tool calling', 'the cost of an agent'],
     'home-sections-ko.json': ['메모리', '프롬프트 인젝션', '지연', '보안', '캐시', '환각', '샌드박스'],
     'home-sections-ru.json': ['память', 'безопасность', 'затраты', 'задержка'],
     'home-sections-zh-tw.json': ['記憶', '提示詞注入', '安全', '延遲'],

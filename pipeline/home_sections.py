@@ -170,27 +170,28 @@ class Context:
 
 @dataclass(frozen=True)
 class Problem:
-    """One cell of the row: a problem area, the topic page it opens and the key of its phrase in ``config/ui``."""
+    """One cell of the row: a problem area, the topic page it opens, and the keys of its phrase and search words in ``config/ui``."""
 
     area: str
     topic: str
     phrase: str
+    words: str
 
 
 # One per area of build_wiki.AREAS, in its order. The topic is the page in the
 # area that answers the phrase and has techniques to open with.
 PROBLEMS = (
-    Problem("evaluation", "agent-evaluation", "problems.evaluation"),
-    Problem("security", "prompt-injection", "problems.security"),
-    Problem("orchestration", "agent-orchestration", "problems.orchestration"),
-    Problem("memory", "agent-memory", "problems.memory"),
-    Problem("cost", "agent-cost", "problems.cost"),
-    Problem("latency", "agent-latency", "problems.latency"),
-    Problem("tool-use", "tool-use", "problems.toolUse"),
-    Problem("reliability", "agent-reliability", "problems.reliability"),
-    Problem("observability", "agent-tracing", "problems.observability"),
-    Problem("grounding", "grounding", "problems.grounding"),
-    Problem("drift", "version-pinning", "problems.drift"),
+    Problem("evaluation", "agent-evaluation", "problems.evaluation", "search.words.evaluation"),
+    Problem("security", "prompt-injection", "problems.security", "search.words.security"),
+    Problem("orchestration", "agent-orchestration", "problems.orchestration", "search.words.orchestration"),
+    Problem("memory", "agent-memory", "problems.memory", "search.words.memory"),
+    Problem("cost", "agent-cost", "problems.cost", "search.words.cost"),
+    Problem("latency", "agent-latency", "problems.latency", "search.words.latency"),
+    Problem("tool-use", "tool-use", "problems.toolUse", "search.words.toolUse"),
+    Problem("reliability", "agent-reliability", "problems.reliability", "search.words.reliability"),
+    Problem("observability", "agent-tracing", "problems.observability", "search.words.observability"),
+    Problem("grounding", "grounding", "problems.grounding", "search.words.grounding"),
+    Problem("drift", "version-pinning", "problems.drift", "search.words.drift"),
 )
 
 
@@ -227,15 +228,13 @@ def search_topics(ctx: Context) -> list[dict]:
     search words (``search.words.*`` in ``config/ui/<code>.json``) and the
     title, in the page's language and in English, and the slug.
     """
-    phrases = {p.area: p.phrase for p in PROBLEMS}
+    keys = {p.area: (p.phrase, p.words) for p in PROBLEMS}
     row = [p.topic for p in PROBLEMS]
     out = []
     for slug, source in _catalog_records(ctx, "wiki/index.json", "nodes"):
         translated = _topic_title(ctx, slug, source["title"])
         shown, lang = ctx.pick({"title": text(source["title"])}, {"title": text(translated)} if translated else None)
-        phrase = phrases.get(source.get("area"))
-        keys = [phrase, phrase.replace("problems.", "search.words.", 1)] if phrase else []
-        spoken = [locales.ui(code)[key] for code in (ctx.locale, locales.DEFAULT) for key in keys]
+        spoken = [locales.ui(code)[key] for code in (ctx.locale, locales.DEFAULT) for key in keys.get(source.get("area"), ())]
         words = dict.fromkeys([*spoken, shown["title"], text(source["title"]), slug.replace("-", " ")])
         out.append({"id": slug, **ctx.links(f"/topic/{slug}"), **shown, **lang, "words": " · ".join(words)})
     return sorted(out, key=lambda topic: (topic["id"] not in row, topic["id"]))
