@@ -84,7 +84,7 @@ Schema: `config/wiki_schema.md`.
   - theme `compressed-serving` — Buying back accuracy lost to compression (4)
 
 ### cost
-- [agent-cost](obstacles/agent-cost.md) — Agent token costs are unpredictable and easily run away (108 entries, updated 2026-12-23)
+- [agent-cost](obstacles/agent-cost.md) — Agent token costs are unpredictable and easily run away (108 entries, updated 2026-12-25)
   → solutions: agent-orchestration, context-compaction, cost-controls
   - theme `harness-and-context` — Harness, environment, and topology drive the per-step bill (22)
   - theme `trimming-context` — Trimming context and reasoning without breaking the task (9)
