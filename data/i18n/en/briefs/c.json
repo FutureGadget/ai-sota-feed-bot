@@ -544,6 +544,11 @@
   "brief_source": "6adc9e11bc3a2c3f",
   "written_at": "2026-12-16T11:11:03.668519+00:00"
  },
+ "cb5ba8a5da8dc979": {
+  "brief": "Most existing benchmarks evaluate deep research agents on single-turn tasks with fixed requirements, which leaves their handling of changing user needs largely unmeasured. The authors built EvolvingResearch on DRACO tasks and their original rubrics, applying predefined update rules to create 150 multi-turn tasks covering deepening, requirement withdrawal, direction switching, and mixed scenarios. Each agent receives the same user-query sequence and is scored turn by turn on continuing requirement satisfaction, newly applicable requirement satisfaction, and scope compliance. Tests of five frontier models in a shared ReAct harness found incomplete and uneven adaptation, with scope compliance a common weakness, especially when directions switch. The code and benchmark are released on GitHub so engineers can analyze adaptation failures that single-turn evaluation misses.",
+  "brief_source": "ad46251e58503547",
+  "written_at": "2026-12-25T05:11:45.315027+00:00"
+ },
  "cb6bfe1b81150682": {
   "brief": "The study tests whether language models using symbolic tools benefit from the call itself, ignore the output, or actually copy or verify it. Researchers saved each model's first tool call and replayed it with real, empty, wrong, and model-simulated outputs across six configurations of four open models on multiplication and retrieval tasks. Empty calls gave no material gain on factual retrieval, and five configurations lost accuracy on arithmetic, with the one exception attributed solely to a token limit. Models without thinking adopted 96% to 100% of subtle wrong products, and Qwen3-8B with thinking adopted all 40 wrong products at 12 total digits despite solving 91.7% of those problems alone. Two thinking models recomputed only on small products, models resisted known wrong facts, and a second arithmetic call tested agreement with the earlier result rather than its truth.",
   "brief_source": "26b9e9e88a26a8d9",
@@ -598,6 +603,11 @@
   "brief": "Cloudflare Workers AI previously separated prefill and decode stages, but tokenization and multimodal preprocessing still competed for resources and raised time to first token. The company now runs tokenization on CPUs and vision encoding on GPUs as independently scalable services, a design it calls tokenize-encode-prefill-decode (TEPD) disaggregation. The architecture was first implemented and benchmarked on its DeepSeek-V4.1-Flash-1214 deployment, with four single-GPU encoder replicas serving the full production load. The post reports that in production p95 TTFT fell by 51.9% while prompt token throughput rose 24.2%. The design also allows KV cache-aware routing without session affinity hints and skips redundant image preprocessing and encoding for cached requests.",
   "brief_source": "1302035f4dea219c",
   "written_at": "2026-12-23T21:11:32.591883+00:00"
+ },
+ "cc8d138f71e087f4": {
+  "brief": "The paper argues that current sign language production scores, namely distance to a reference motion and back-translation accuracy, are reported as absolute numbers with no baseline indicating what counts as learnt signing. The authors test these metrics with control signals whose linguistic content is known by construction, spanning negative, graded and positive cases. They report that two state-of-the-art models can achieve competitive scores from outputs that do not necessarily carry the intended content, so reported gains are hard to interpret. They propose a protocol that reports every model score alongside the control scores and measures content with a shared translation model.",
+  "brief_source": "c8ba4eebe7b932e3",
+  "written_at": "2026-12-25T05:11:59.099322+00:00"
  },
  "cc931dd6e735c474": {
   "brief": "The paper argues that existing training-free LLM rerankers rely on query-key attention, which tends to favor passages that repeat query terms rather than those the model actually uses. OVHead instead prompts a frozen LLM for a brief answer, derives an answer direction by comparing hidden states with and without the passages, and scores each passage with positive output-value projections from selected attention heads. Tested on three open-weight LLMs across BEIR and BRIGHT-Pro, it consistently beats training-free baselines in single-turn reranking and multi-round agentic search. On dense retrieval candidates it also surpasses strong supervised rerankers. For engineers, the result suggests that measuring which passages influence the answer can serve as a reranking signal without any training.",

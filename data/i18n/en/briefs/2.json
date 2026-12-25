@@ -194,6 +194,11 @@
   "brief_source": "b8f4f9ae4789fe1e",
   "written_at": "2026-12-22T09:09:38.271111+00:00"
  },
+ "2459a7e3bdb83b1e": {
+  "brief": "TalkTrace lets website visitors click a button, narrate bugs aloud, and point at problems, with the SDK capturing the microphone audio, an rrweb DOM replay with mouse cursor, PII-masked cursor-annotated screenshots, clicked CSS selectors, and console and network errors. The data is processed by Google Gemini using the user's own key (BYOK) or by local Ollama and stored in DuckDB, producing audio notes, GitHub and Jira tickets, and Coding Agent Fix Prompts. Engineers deploy it with a production Dockerfile that runs as a non-root user, sets APP_ENV=production and ENABLE_DEMO_MODE=false, and fails at startup unless strong, independent secrets are configured. Because DuckDB takes an exclusive single-process write lock, the deployment must keep --workers 1 and one replica per database file. Sites are registered in a Super Admin console with allowed origins, plan tier and monthly quota, and embedded with a data-site-key attribute plus optional endpoint, position, label and max-duration settings.",
+  "brief_source": "85923b64f54d37f6",
+  "written_at": "2026-12-25T05:11:47.284795+00:00"
+ },
  "247c07cb144257c0": {
   "brief": "Veyl is designed so that autonomous AI agents, such as n8n workflows, custom Python or Node bots, and background scripts, do not hold raw production API keys for services like Stripe, OpenAI, or GitHub. The project argues that a prompt injection or a hallucinated loop could otherwise leak credentials or drain account balances. It is distributed as a single Go binary of about 10 MB with no external dependencies, and it embeds its own React interface and a pure-Go SQLite store. The tool sits between agents and the services they call, holding the secrets itself and adding a human approval step for sensitive actions. Engineers running agents can therefore keep credentials out of agent code and configuration while still allowing controlled access.",
   "brief_source": "7dfb10531191d2da",
@@ -443,6 +448,11 @@
   "brief": "The divemakeup repository on GitHub presents an open-source alternative to OpenAI Skydive, built in Go at roughly 30 MB. It supports macOS 14 and later, Windows and Linux, and adds real-time voice, click-through screen annotation, and a read-only default mode. Users can bring their own keys for Qwen, Gemini Live, OpenAI or Ollama, and the project supports MCP. The repository has about 1.0k stars, 66 forks and 56 commits, with one open issue listed.",
   "brief_source": "11ce3f90bdf093a2",
   "written_at": "2026-12-20T00:07:49.294599+00:00"
+ },
+ "2a2a7739e5b8bc18": {
+  "brief": "The paper addresses a trade-off in off-policy reinforcement learning for large language models, where gains in task accuracy can come at the cost of general capability, measured by perplexity on general pre-training text. Existing methods such as GRPO and Score Centering variants are reported to become unstable in this setting, with task accuracy collapsing and general-text perplexity drifting. The authors introduce NPO, derived from Policy Mirror Descent, which regularizes updates toward an anchor policy maintained by slow parameter averaging with lookahead. Under FP4 asynchronous training on reasoning and multi-environment agentic benchmarks, NPO is reported to prevent collapse, improve task accuracy over strong off-policy baselines, and keep general-text perplexity close to the base model. Code is available at github.com/callsys/NPO.",
+  "brief_source": "e7c03b83267d266c",
+  "written_at": "2026-12-25T05:11:48.926686+00:00"
  },
  "2a314de7e8671607": {
   "brief": "The author fine-tuned Nemotron 3.5 Decision to act as a readiness detector inside the Switchyard system, which lets a capable model start a coding task and then hand off all remaining requests to a more efficient model. After each tool turn, Nemotron scores a READY probability from the task, the full tool history, and earlier NOT_READY decisions, and handoff occurs once that score passes a threshold the user tunes. On Terminal-Bench 2.1 the approach cut actor API spend by 44.2% with a similar solve rate, and on DeepSWE 1.1 it cut spend by 39.0% with a solve rate 2.95 percentage points lower. The training data came from 1,727 coding trajectories over 1,338 SWE-rebench tasks, where a teacher labeled the earliest turn a smaller model could take over and each tool turn became one example using only the history available at that point. The work builds on AgentBaton from NVIDIA Research, which reported that a single well-timed handoff preserves most accuracy.",
