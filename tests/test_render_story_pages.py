@@ -3,6 +3,7 @@ from __future__ import annotations
 import unittest
 
 from pipeline import render_static_pages as render
+from source_labels import source_name
 
 
 class StoryPageRenderingTest(unittest.TestCase):
@@ -106,94 +107,64 @@ class StoryPageRenderingTest(unittest.TestCase):
         self.assertLessEqual(len(brief), render.STORY_BRIEF_MAX_CHARS)
         self.assertTrue(brief.endswith("…"))
 
-    def test_related_stories_reject_same_source_and_one_broad_topic(self) -> None:
-        current = {
-            "sid": "aaaaaaaaaaaaaaaa",
-            "title": "Claude Fable is relentlessly proactive",
+    def _body(self, rec: dict, others: list[dict], storyline_of: dict | None = None) -> str:
+        stories = {item["sid"]: item for item in (rec, *others)}
+        return render.render_story_body(rec, render.StoryIndex.build(stories, storyline_of))
+
+    def _story(self, sid: str, title: str, day: int, **fields) -> dict:
+        return {
+            "sid": sid * 16,
+            "title": title,
+            "url": f"https://example.com/{sid}",
             "source": "example",
             "type": "news",
-            "matched_topics": ["agent", "claude code"],
-            "published": "2026-06-11T12:00:00+00:00",
-        }
-        unrelated = {
-            "sid": "bbbbbbbbbbbbbbbb",
-            "title": "Evaluate agents with a generic benchmark",
-            "source": "example",
-            "type": "news",
-            "matched_topics": ["agent", "claude code"],
-            "published": "2026-06-10T12:00:00+00:00",
+            "published": f"2026-06-{day:02d}T12:00:00+00:00",
+            **fields,
         }
 
-        related = render.related_stories(
-            current,
-            render.StoryIndex.build({current["sid"]: current, unrelated["sid"]: unrelated}),
-        )
+    def test_a_shared_title_word_links_nothing(self) -> None:
+        current = self._story("a", "Claude Fable is relentlessly proactive", 11, matched_topics=["agent"])
+        same_word = self._story("b", "Initial impressions of Claude Fable 5", 10, matched_topics=["agent"])
 
-        self.assertEqual(related, [])
+        body = self._body(current, [same_word])
 
-    def test_storyline_related_stories_only_show_thread_history(self) -> None:
-        current = {
-            "sid": "aaaaaaaaaaaaaaaa",
-            "title": "Claude Fable is relentlessly proactive",
-            "source": "source_a",
-            "type": "news",
-            "published": "2026-06-11T12:00:00+00:00",
-        }
-        anchor_match = {
-            "sid": "bbbbbbbbbbbbbbbb",
-            "title": "Initial impressions of Claude Fable 5",
-            "source": "source_b",
-            "type": "news",
-            "published": "2026-06-10T12:00:00+00:00",
-        }
-        thread_match = {
-            "sid": "cccccccccccccccc",
-            "title": "Access changes after the model launch",
-            "source": "source_c",
-            "type": "news",
-            "published": "2026-06-09T12:00:00+00:00",
-        }
-        storyline_of = {
-            current["sid"]: ("claude-fable", "Claude Fable"),
-            thread_match["sid"]: ("claude-fable", "Claude Fable"),
-        }
+        self.assertNotIn("Earlier", body)
+        self.assertNotIn(same_word["title"], body)
 
-        related = render.related_stories(
-            current,
-            render.StoryIndex.build(
-                {
-                    current["sid"]: current,
-                    anchor_match["sid"]: anchor_match,
-                    thread_match["sid"]: thread_match,
-                },
-                storyline_of,
-            ),
-        )
+    def test_a_storyline_member_shows_only_earlier_members_of_its_thread(self) -> None:
+        current = self._story("a", "Claude Fable is relentlessly proactive", 11)
+        same_word = self._story("b", "Initial impressions of Claude Fable 5", 10)
+        member = self._story("c", "Access changes after the model launch", 9, source="search_cn_open_weight_labs")
+        later = self._story("d", "Access returns", 12)
+        thread = {item["sid"]: ("claude-fable", "Claude Fable") for item in (current, member, later)}
 
-        self.assertEqual([item["sid"] for item in related], [thread_match["sid"]])
+        body = self._body(current, [same_word, member, later], thread)
 
-    def test_non_storyline_related_stories_keep_specific_anchor(self) -> None:
-        current = {
-            "sid": "aaaaaaaaaaaaaaaa",
-            "title": "Claude Fable is relentlessly proactive",
-            "source": "source_a",
-            "type": "news",
-            "published": "2026-06-11T12:00:00+00:00",
-        }
-        anchor_match = {
-            "sid": "bbbbbbbbbbbbbbbb",
-            "title": "Initial impressions of Claude Fable 5",
-            "source": "source_b",
-            "type": "news",
-            "published": "2026-06-10T12:00:00+00:00",
-        }
+        self.assertIn("Earlier in this storyline", body)
+        self.assertIn(member["title"], body)
+        self.assertNotIn(same_word["title"], body)
+        self.assertNotIn(later["title"], body)
+        self.assertNotIn("search_cn_open_weight_labs", body)
+        self.assertIn(source_name("search_cn_open_weight_labs"), body)
 
-        related = render.related_stories(
-            current,
-            render.StoryIndex.build({current["sid"]: current, anchor_match["sid"]: anchor_match}),
-        )
+    def test_a_release_shows_earlier_releases_of_the_same_repository(self) -> None:
+        def release(sid: str, day: int, repo: str) -> dict:
+            url = f"https://github.com/{repo}/releases/tag/v{day}"
+            return self._story(sid, f"{repo} v{day}", day, type="release", url=url, source="simon_willison")
 
-        self.assertEqual([item["sid"] for item in related], [anchor_match["sid"]])
+        current = release("a", 11, "openai/codex")
+
+        body = self._body(current, [release("b", 10, "openai/codex"), release("c", 9, "simonw/llm"), release("d", 12, "openai/codex")])
+
+        self.assertIn("Earlier releases of this project", body)
+        self.assertIn("openai/codex v10", body)
+        self.assertNotIn("simonw/llm", body)
+        self.assertNotIn("openai/codex v12", body)
+
+    def test_a_story_page_does_not_link_to_the_feed_for_a_story_it_no_longer_holds(self) -> None:
+        body = self._body(self._story("a", "A story", 11), [])
+
+        self.assertNotIn("/?item=", body)
 
     def test_storyline_body_prioritizes_latest_change_and_builder_action(self) -> None:
         storyline = {

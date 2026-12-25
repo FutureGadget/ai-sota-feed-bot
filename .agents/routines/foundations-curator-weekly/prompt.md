@@ -32,7 +32,6 @@ web/topic/
 web/ko/topic/
 web/ru/topic/
 web/zh-tw/topic/
-web/sitemap.xml
 ```
 
 `render_static_pages.py` writes every file under `web/`; edit only

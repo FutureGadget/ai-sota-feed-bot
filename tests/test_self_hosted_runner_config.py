@@ -43,26 +43,6 @@ class HostedRunnerConfigTest(unittest.TestCase):
             "AUTO_PUSH_RUNTIME: ${{ inputs.dry_run && '0' || '1' }}", workflow
         )
 
-    def test_full_publish_fails_when_runtime_git_operations_fail(self):
-        script = (
-            ROOT
-            / "skills"
-            / "ai-feed-digest-local"
-            / "scripts"
-            / "run_full.sh"
-        ).read_text()
-        self.assertNotIn("git add data/ web/ || true", script)
-        self.assertNotIn(
-            'git commit -m "chore(data): refresh feed artifacts '
-            '$(date +%F\\ %H:%M)" || true',
-            script,
-        )
-        self.assertIn("git rev-parse --is-inside-work-tree", script)
-        self.assertIn("git push origin HEAD:main", script)
-        self.assertIn("runtime_push_failed=true", script)
-        failure_marker = script.index("runtime_push_failed=true")
-        self.assertIn("exit 1", script[failure_marker:])
-
     def test_runner_image_pins_and_verifies_the_official_release(self):
         dockerfile = (ROOT / "infra" / "actions-runner" / "Dockerfile").read_text()
         self.assertIn(

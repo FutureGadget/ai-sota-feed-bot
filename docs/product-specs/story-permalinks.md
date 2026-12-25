@@ -10,10 +10,13 @@ does it fit?** They are concise source briefs, not article mirrors.
 3. **Supporting context** — editorial why-it-matters and storyline continuity,
    when available.
 4. **Feed lens** — relevant topic labels without ranking diagnostics.
-5. **Continue reading** — the original source is the primary action; Live feed
-   and the matching daily brief are secondary.
-6. **Earlier in this thread** — precise related history, not generic
-   recommendations.
+5. **Continue reading** — the original source is the primary action; the
+   matching daily brief is secondary. No link to the live feed: it holds 24
+   hours, so it no longer had the story on about 99% of pages.
+6. **Earlier in this storyline** or **Earlier releases of this project** — up to
+   four older members of the narrated storyline the story belongs to, or older
+   releases of the same GitHub repository. Nothing else qualifies: a shared
+   title word or feed is not a relation, and a page without either has no block.
 
 The page must never reproduce the full RSS/article body. Thin historical pages
 still explain their source and direct the reader outward.

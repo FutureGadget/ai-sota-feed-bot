@@ -36,6 +36,12 @@ Most frequent conflicts are rolling files:
 
 When rebasing with conflicts, prefer **keeping local generated artifacts** after rerun.
 
+`scripts/git_commit_runtime.sh`, which also publishes the hourly feed run,
+settles a conflict under `web/` itself: it keeps the version already on `main`
+(`runtime_rebase_kept_published=true file=...`), because every deploy and the
+next feed run rebuild the file. A conflict in `data/` still fails the run
+(`runtime_rebase_conflict=true`). `web/sitemap.xml` is not committed at all.
+
 ## Rules
 - Never mix large runtime-data changes into logic commits.
 - Re-run pipeline after rebases that touched runtime data.

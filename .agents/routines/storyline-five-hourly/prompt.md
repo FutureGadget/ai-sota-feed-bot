@@ -50,7 +50,6 @@ web/storyline/
 web/ko/storyline/
 web/ru/storyline/
 web/zh-tw/storyline/
-web/sitemap.xml
 ```
 
 Discard every other file the renderer changed, and create one data-only

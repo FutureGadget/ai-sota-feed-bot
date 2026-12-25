@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr
 from pathlib import Path
+from unittest.mock import patch
 
 from pipeline import render_static_pages as render
 
@@ -211,13 +212,30 @@ class I18nStaticPagesTest(unittest.TestCase):
         self.assertIn(("ko", f"{BASE_URL}/ko/daily/2026-07-04"), daily_alternates)
         self.assertIn(("x-default", f"{BASE_URL}/daily/2026-07-04"), daily_alternates)
 
-    def test_sitemap_and_worker_routes_expose_korean_pages(self) -> None:
-        sitemap = (ROOT / "web" / "sitemap.xml").read_text(encoding="utf-8")
+    def test_the_sitemap_lists_only_served_storylines_in_every_language(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, patch.object(render, "WEB_DIR", Path(tmp)):
+            render.write_sitemap(
+                BASE_URL,
+                [],
+                [],
+                storylines=[("served", None)],
+                i18n_pages=[
+                    (path, None)
+                    for code in ("ko", "ru", "zh-tw")
+                    for path in (f"/{code}/storyline/served", f"/{code}/storyline/aged-out", f"/{code}/daily/2026-07-04")
+                ],
+            )
+            sitemap = (Path(tmp) / "sitemap.xml").read_text(encoding="utf-8")
+
+        self.assertNotIn("aged-out", sitemap)
+        self.assertIn(f"<loc>{BASE_URL}/storyline/served</loc>", sitemap)
+        for code in ("ko", "ru", "zh-tw"):
+            self.assertIn(f"<loc>{BASE_URL}/{code}/storyline/served</loc>", sitemap)
+            self.assertIn(f"<loc>{BASE_URL}/{code}/daily/2026-07-04</loc>", sitemap)
+
+    def test_worker_routes_expose_korean_pages(self) -> None:
         # The Worker owns page routing now (no vercel.json); assert its table.
         worker = (ROOT / "worker" / "src" / "index.js").read_text(encoding="utf-8")
-
-        for artifact in self.artifacts:
-            self.assertIn(f"<loc>{BASE_URL}/ko{artifact['source_path']}</loc>", sitemap)
 
         self.assertIn("/web/ko/daily/", worker)
         self.assertIn("/web/ko/weekly/", worker)

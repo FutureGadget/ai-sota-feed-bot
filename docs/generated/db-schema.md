@@ -406,8 +406,11 @@ accumulated ranked pool (calendar ranges):
   sidecar (the editorial source of truth; never written by the pipeline, only
   overlaid). Carries a `covers_last_updated` + `covers_member_sids` staleness
   snapshot and a `coherent` bool. `coherent: false` with a `reason` is a veto:
-  no narrative fields, and the build drops the thread while the snapshot
-  matches. Written by the `storyline-editor` routine
+  no narrative fields, and the build drops every cluster that shares 80% of its
+  members with it. Written by the `storyline-editor` routine
+- `data/storylines/rejected/grown.json` - `{<veto sidecar slug>: [sid, ...]}`,
+  the members a rejected thread gained after its verdict and that are still in
+  the window. Written by `build_storylines.py`; never served
 - `data/storylines/input/latest.json` — bundle of storylines needing a narrative
   (new or stale), each with its timeline and prior narrative; what the agent
   reads on the inline path (excluded from deploys)
