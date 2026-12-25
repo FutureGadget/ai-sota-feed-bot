@@ -5460,6 +5460,22 @@
   "url": "http://arxiv.org/abs/2612.15417v1",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "1e46333236c0bd12": {
+  "first_seen": "2026-12-25T11:10:51.786765+00:00",
+  "id": "3e48252f44a8caca",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-24T18:59:21+00:00",
+  "sid": "1e46333236c0bd12",
+  "source": "arxiv_cs_ai",
+  "summary": "World models predict how a scene progresses given actions, instructions, or goals. Much of this progression can be effectively modeled in text, yet today's video world models mostly use language as a shallow prompt or a plan written once per clip. We define language centricity along two dimensions: language granularity, measured by text tokens per frame and text update frequency, and language integration, how closely the language model and video generator work together. Arguing that language is a more effective way than pixels for a world model to handle cause and effect, we push language centricity along both dimensions: every few frames, a language model generates the next dense state, a fine-grained description that tries to capture as much as possible, and a flow-matching video generator acts only as a renderer for whatever the text leaves out. The two share attention over the interleaved history and are trained jointly, narrowing the information gap between text and video. We evaluate on the two central challenges of world models, rollout stability (drifting) and memory, and find that this strongly language-centric design greatly improves both.",
+  "summary_1line": "The paper proposes a world model where a language model writes a dense text state every few frames and a flow-matching video generator renders the rest, jointly trained with shared attention.",
+  "title": "Strongly Language-Centric Causal World Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41447v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "1e5cf0187db80052": {
   "content_excerpt": "A trace store for AI agents. Full-text search over prompts and replies, whole-trace queries and token/cost sums, in one Rust engine built on Tantivy . Status: release 0.1.0 (2026-12-06), the first release. Read the limits before you use it in production. Get magpie-server for macOS or Linux from the release (the commands: quick start, \"Download\" ), or run the Docker image (amd64 and arm64): Or build it from this repo (stable Rust), then send a sample agent run from a second terminal and open the viewer: The library, with no server (it runs in your app, like SQLite): cargo add magpiedb , npm install magpiedb or pip install magpiedb ( quick start, part 5 ). Next: queries and operations (keys, TLS, tenants, retention, masking, backups) before you expose the server to other machines. Every published number has a source file and an answer checked against a known count; losses are published next to wins. The full record is in docs/FINDINGS.md . The same data and the same 8 queries for Magpie and 13 other engines (SQLite, DuckDB, Tantivy, LanceDB, chDB, ClickHouse, Quickwit, GreptimeDB, Postgres, ParadeDB, Elasticsearch, OpenObserve, Doris), one engine at a time, every answer checked. Each engine ran the best settings its own docs give for its version, with result caches off. Machine: one AWS m7gd.4xlarge (16 vCPU Graviton3, 64 GiB, local NVMe, Linux), nothing else running. Server engines ran in a container with 6 GiB and 8 CPUs each; engines that run inside the app (Magpie, SQLite,",
   "first_seen": "2026-12-07T19:13:06.844284+00:00",
@@ -15020,6 +15036,22 @@
   "url": "https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2",
   "why_it_matters": "Matches feed focus: agent, claude code."
  },
+ "4bf1df8bd1caea36": {
+  "first_seen": "2026-12-25T11:10:51.786765+00:00",
+  "id": "d55ca45b138f0db8",
+  "matched_topics": [
+   "agentic"
+  ],
+  "published": "2026-12-24T11:00:35+00:00",
+  "sid": "4bf1df8bd1caea36",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Personal data is shared across organisations, borders, and increasingly, AI agents and models, under laws that differ by jurisdiction and sector but share a common foundation: a stated purpose, a lawful basis, rights of withdrawal, and accountability. Protocols such as HTTP and India's Unified Payments Interface (UPI) demonstrate how shared specifications enable interoperability across independently developed systems and applications.We propose a similar approach for consent-bound data exchange, enabling interoperable data exchange platforms, data controllers, processors and recipients to implement a common Data Flow Protocol across Digital Public Infrastructure (DPI) ecosystems, including systems involved in AI-driven data processing and derivation.We view consent as a privilege associated with the data we own, and granting consent for data sharing as extending the privilege attached to that data. Consent is commonly treated as a checklist maintained by the data collector. Machine-readable representation of data-flow semantics, encompassing exchange conditions, jurisdictional constraints, obligations, artifact metadata and security requirements, is rarely supported across independently operating systems. This limitation becomes particularly significant in an agentic Web, where agents request and transfer data, and models may subsequently be trained on it.In this paper, we demonstrate how AnumatiDPI, a consent-bound data exchange protocol built on the X-node architecture, can",
+  "summary_1line": "Researchers propose a common Data Flow Protocol for consent-bound personal data exchange across DPI ecosystems, AI systems and agents, formalising AnumatiDPI on the X-node architecture.",
+  "title": "Can Data Flows Be Tracked and Governed Across Systems? Towards an Interoperable Data Flow Protocol for Digital Public Infrastructures, Distributed Systems and AI Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.40764v1",
+  "why_it_matters": "Matches feed focus: agentic."
+ },
  "4bfb9fdf57e4e339": {
   "content_excerpt": "Deploying open-weight large language models on book-length documents, large codebases, and extended reasoning traces is central to modern AI workflows, yet standard Transformer attention scales quadratically in compute and linearly in memory, overwhelming commodity GPUs as inputs grow. Existing linear-time alternatives force a steep trade-off: state-space models require pretraining from scratch, while retrofit methods such as attention distillation or token pruning either demand costly backbone fine-tuning or sacrifice exact factual recall. LinTree bridges this gap with a plug-and-play linearization adapter that converts frozen open-weight models into constant-trunk-cost systems without modifying base parameters. Attached after the first layer, LinTree uses a query-guided hierarchical tree to compress long inputs into a fixed $256$-token prefix, keeping downstream backbone compute constant regardless of context length and supporting split-compute deployments. Phase-synchronized positional indexing and a local copy-pointer mechanism preserve token order and verbatim recall without retraining the trunk. Adapting a frozen 27B model takes $\\sim 2.5$ hours ($1{,}000$ steps) on one 80GB GPU using $8$K-token sequences. Across Gemma-3-27B-IT, Mistral-7B, and Qwen3-14B variants, LinTree extrapolates to $128$K tokens: where full-context baselines exhaust memory or lose retrieval ability, it sustains high needle-in-a-haystack accuracy in under two seconds ($3.6\\times$--$15.1\\times$ fast",
   "first_seen": "2026-12-22T07:10:03.728108+00:00",
@@ -22997,6 +23029,17 @@
   "type": "paper",
   "url": "https://arxiv.org/abs/2612.29300",
   "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "6fe4488dc0f43cb3": {
+  "first_seen": "2026-12-25T11:13:21.998517+00:00",
+  "id": "8fc56f321b6a472d",
+  "published": "2026-12-23T15:00:21+00:00",
+  "sid": "6fe4488dc0f43cb3",
+  "source": "x_bholmesdev",
+  "summary_1line": "Ben Holmes argues that property testing libraries like fast-check suffice for most software, while reserving formal verification languages like Bend for mission-critical code.",
+  "title": "99% of software doesn't need formal verification languages like Bend. Property testing libraries like fast-check can…",
+  "type": "opinion",
+  "url": "https://x.com/BHolmesDev/status/2135752378062361023"
  },
  "6fe8e344e7f08953": {
   "content_excerpt": "Coding agents often meet similar failures across sessions, yet a new session usually starts without what earlier sessions learned. We present the self-evolution layer of S-Code, an open-source coding harness that turns an agent's verified repairs into short reusable lessons, called Experiences, while model weights and agent code stay fixed. The harness distills a candidate Experience when a failing check passes after an edit and admits it to later sessions only after approval; a published Skill reaches other agents once two evaluators other than its publisher report qualifying results. On recurring coding and terminal tasks, Experiences raised success over no memory by 10.6 and 12.0 percentage points at two call budgets, both significant after Holm correction, and used 22 to 23% fewer model calls per solved task. Their success also exceeded that of a summary memory built from the same source runs in every suite and at both budgets. Gains were largest on targets that share the source procedure and smaller on adapted subsets of nine public benchmarks. A coding agent's verified repairs can thus become lessons that it and its team reuse under explicit control. Project page: https://al2wang.github.io/s-code/",
@@ -39797,7 +39840,7 @@
   "published": "2026-12-22T12:27:47+00:00",
   "sid": "c25d7c5d49903765",
   "source": "hf_tencent_hunyuan_releases",
-  "summary": "New model weights from tencent on Hugging Face. Task: image-text-to-text. Likes: 325, downloads: 167.",
+  "summary": "New model weights from tencent on Hugging Face. Task: image-text-to-text. Likes: 328, downloads: 167.",
   "summary_1line": "Tencent has released the tencent/Hy4.1-flash model weights on Hugging Face for image-text-to-text tasks, with 0 likes and 6 downloads recorded so far.",
   "title": "tencent/Hy4.1-flash released on Hugging Face",
   "type": "release",
@@ -40645,14 +40688,24 @@
   "content_excerpt": "[CI/Build] Mirror release images to the Hugging Face container regist…",
   "first_seen": "2026-12-24T23:10:33.208931+00:00",
   "id": "f2f623c48cbac716",
+  "matched_topics": [
+   "agent",
+   "claude code"
+  ],
   "published": "2026-12-24T22:26:14+00:00",
+  "release_highlights": [
+   "New models & multimodal support : Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes ( #71659 , #71866 , #60650 , #7436...",
+   "Attention, KV cache & speculative decoding : Native FP8-KV attention on Hopper SM90 via FlashAttention 4 ; NVFP4 KV cache for full attention paired with FP8...",
+   "Major NVIDIA performance wins : GLM-5.3-Flash full specialized decode on Hopper (+11.8–12.0% E2E throughput, #70003 ) and grouped CuTeDSL MoE (+4.2% E2E thro..."
+  ],
   "sid": "c65fdced01abb526",
   "source": "vllm_releases",
-  "summary": "[CI/Build] Mirror release images to the Hugging Face container regist…",
-  "summary_1line": "The vLLM v0.36.0 release adds a mirror of its release images to the Hugging Face container registry, per a CI/Build change in the release notes.",
+  "summary": "v0.36.0 Highlights This release features 1,055 commits from 427 contributors (107 new)! New models & multimodal support : Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU with RedHat NVFP4 and DGX Spark recipes ( #71659 , #71866 , #60650 , #74366 ); Amazon-FMR Ergo on NVIDIA and AMD MI350X/MI355X with Hopper Humming MXFP4xBlockFP8, fused QK-norm/RoPE/KV-insert, and specialized decode ( #71117 , #71232 , #72370 , #72928 , #72980 , #73069 ); Molmo3 multimodal ( #73788 ); Cohere Transcribe 2.0 and Sirocco-ASR-v1 ( #73094 , #71707 ); SigLIP2 NaFlex embeddings ( #72034 , #74548 ); Alpamayo 2 Edge ( #67585 ); OmniEVIE-4B ( #71616 ); Kanana-2-v-decide ( #68878 ) and NemotronForDecision ( #69723 ); Inkling 2 Small on ROCm ( #67685 ); and Nemotron 3 Nano Omni on CPU ( #74172 ). Attention, KV cache & speculative decoding : Native FP8-KV attention on Hopper SM90 via FlashAttention 4 ( #63139 ); NVFP4 KV cache for full attention paired with FP8 for sliding-window layers ( #69031 ); --attention-backend CAKE (FlashInfer Cake FMHA) ( #71023 ); Intel XPU XPU_ATTN backend and Extensible KV Cache ( #69588 , #65280 ); ZAYA1.5-8B-Diffusion self-speculative decoding ( #73426 ), standalone Cohere DSpark drafts ( #73757 ), hierarchical LM heads ( #67300 ), and Nemotron-3.5-Transcribe ReplaySSM ( #65520 ); plus KV cache sizing warmup writing to the null block ( #72725 , #75342 ) and bounded-chunk eager vision tower forward for MiniMax-M3 ( #77106 ). Major NVIDIA performance wins : GLM-5.3-Flash full",
+  "summary_1line": "vLLM v0.36.0 is a release with 1,055 commits from 427 contributors, adding new model support, attention and KV cache changes, NVIDIA and AMD performance work, and Rust frontend API endpoints.",
   "title": "vllm v0.36.0",
   "type": "release",
-  "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0"
+  "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+  "why_it_matters": "Matches feed focus: agent, claude code."
  },
  "c675fde0bdd2f4e8": {
   "first_seen": "2026-12-13T06:07:06.509895+00:00",
@@ -44599,6 +44652,31 @@
   "url": "http://arxiv.org/abs/2612.39708v1",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "db36a13d158b563e": {
+  "also_covered": [
+   {
+    "source": "arxiv_agent_systems_research",
+    "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+    "url": "http://arxiv.org/abs/2612.41332v1"
+   }
+  ],
+  "first_seen": "2026-12-25T11:10:51.786765+00:00",
+  "id": "fc0550cb9cacd599",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41332.png",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-23T19:00:00+00:00",
+  "sid": "db36a13d158b563e",
+  "source": "huggingface_daily_papers",
+  "summary": "Multimodal large language models are increasingly deployed as agents for professional work, making it essential to evaluate whether advances in their capabilities translate into reliable completion of workflows traditionally carried out by human experts. We study this question through computer-aided design (CAD), a representative productivity domain that demands visual-spatial reasoning and long-horizon tool use while providing explicit constraints for reliable evaluation. However, existing CAD benchmarks largely focus on simple parts and isolated operations, leaving complete professional workflows underexplored. We therefore introduce CADFlow, a benchmark of 130 professional CAD assignments spanning five domains, from mechanical design and architecture to circuit and PCB design. Each assignment pairs a detailed engineering brief with heterogeneous materials, such as drawings, specifications, and existing native CAD projects, requiring agents to coordinate interdependent operations in native CAD environments to deliver a coherent design. To evaluate these open-ended deliverables, we combine programmatic checks of explicit constraints with independent agent inspection, scoring functional correctness, engineering quality, and visual quality separately. Experiments across twelve frontier (M)LLMs show that even the strongest agent reaches only 71.93 out of 100, and most score below 50. While current models can often construct plausible basic geometry, they struggle to maintain co",
+  "summary_1line": "CADFlow is a benchmark of 130 professional CAD assignments across five domains, where the strongest of twelve tested multimodal LLM agents scores 71.93 out of 100.",
+  "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.41332",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
  "db591836cb757384": {
   "content_excerpt": "A personal AI assistant must answer questions whose evidence lies scattered across years of its user's photographs, videos, and emails. On ATM-Bench, the first benchmark for this setting, state-of-the-art memory systems obtain answer-quality scores (QS) below 20, as assessed by the benchmark's LLM judge, on such multi-evidence questions. We show the bottleneck is not retrieval alone. Our hybrid, query-adaptive retriever sets a new state of the art on both benchmark splits. LLM agents that replace it fail at search itself. Even oracle retrieval leaves most multi-evidence questions unanswered, indicating that answer generation falls short as well. We therefore equip rather than replace. REMMI is an agent that organises relevant memory into events at question time, calling the optimised retriever as a tool alongside its own search. REMMI raises multi-evidence QS from 32.8 to 49.8 with a strong agent model (Hard split, n=31; three runs per configuration), while reducing tokens per QS point by roughly 30%. Our results yield a placement principle: retrieval pipelines are suited to finding single pieces of evidence, agents to composing many, and tool use connects the two. Code is available at https://github.com/Lancel0tz/REMMI.",
   "first_seen": "2026-12-08T04:07:42.290143+00:00",
@@ -45765,13 +45843,18 @@
  "e1d277fdcb3695cd": {
   "first_seen": "2026-12-25T01:13:03.399413+00:00",
   "id": "0e4a35daa58b96ba",
+  "matched_topics": [
+   "codex"
+  ],
   "published": "2026-12-24T00:54:59+00:00",
   "sid": "e1d277fdcb3695cd",
   "source": "x_trq212",
+  "summary": "really great for making games! if you want more control over the sound, try giving Codex a recording of a beat or effect as a reference (even just you making funny noises with your mouth) Quoting OpenAI Developers (@OpenAIDevs): We’ve improved sound generation in ChatGPT and Codex. Generate and layer realistic audio effects, ambience, instrumental music, and speech in high-fidelity stereo for your games, videos, and worlds. Headphones on 🔊 (https://x.com/OpenAIDevs/status/2135893530501685493)",
   "summary_1line": "Thariq says Codex's new sound generation is great for games and suggests giving it a reference recording, such as a mouth-made noise, for more control over the sound.",
   "title": "really great for making games!",
   "type": "opinion",
-  "url": "https://x.com/trq212/status/2135902019483480122"
+  "url": "https://x.com/trq212/status/2135902019483480122",
+  "why_it_matters": "Matches feed focus: codex."
  },
  "e1e43659fddaa82b": {
   "content_excerpt": "Spatiotemporal perception is central to physical intelligence. Existing approaches focus primarily on the spatial structure of observations and adopt clock time as the time coordinate. In essence, clock time is measured by reference to physical processes external to the system being modeled, historically the rotation of the Earth and, in modern timekeeping, atomic transitions in cesium-133. A key limitation of using clock time is that the elapsed time does not necessarily reflect the magnitude of state changes in the physical system. To address this limitation, we introduce an intrinsic time coordinate whose increments depend on the magnitude of the system's own state changes. Specifically, we employ a state-space model to estimate these increments from noisy observations and accumulate them to model the intrinsic time coordinate. We then combine this intrinsic time coordinate with spatial coordinates to construct SpatiotemporalPE, a positional encoding method that allows Transformers to better perceive spatiotemporal changes. To verify the effectiveness of SpatiotemporalPE, we conduct experiments across two distinct physical scales: molecular systems at the microscopic scale and videos at the macroscopic scale. Across three multi-trajectory molecular dynamics benchmarks, SpatiotemporalPE achieves the best results on all four metrics and reduces mean absolute error by up to 10.9% relative to the strongest baseline on each benchmark. For video action recognition, Spatiotempora",
