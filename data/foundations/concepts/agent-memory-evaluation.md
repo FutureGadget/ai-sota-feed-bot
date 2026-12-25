@@ -5,12 +5,19 @@ question: "Does adding memory to an agent actually make it better?"
 summary: "Independent 2026 evaluations agree agent memory is not a universal win: gains swing from 16 points to zero by model, correct memory can score below none, and silently stale memory collapses accuracy. Provenance, tested writes, and read-time premise checks reduce the harm."
 status: active
 cluster: evaluation
-updated: 2026-12-02
+updated: 2026-12-26
 audience: "strong-software-engineer"
 related_topics: [agent-memory, agent-evaluation]
 related_playbook_cards: []
 related_storylines: []
 evidence:
+  - id: token-budget-2026-memory-retrieval
+    kind: benchmark-result
+    title: "What Matters Under a Token Budget? An Empirical Study of Conversational Memory Retrieval"
+    url: "http://arxiv.org/abs/2612.40094"
+    sid: "a3b4cf989cbaa878"
+    added: 2026-12-26
+    note: "Accenture Research preprint on LongMemEval and LoCoMo with history budgets of 512-8192 tokens. At 512 tokens, cross-encoder reranking of a hybrid top-50 pool raised answer accuracy 22.6pp on LongMemEval and 11.0pp on LoCoMo. Supervised fine-tuning showed no advantage over zero-shot reranking in any of four conditions. At 2048 tokens on LoCoMo the top-50 pool underfilled the budget; top-100 lifted accuracy from 60.0% to 66.0%."
   - id: staleworld-2026-derivation-certificate-memory
     kind: benchmark-result
     title: "When Nothing Announces the Change: Derivation-Certificate Memory under Silent Environment Drift"
@@ -117,13 +124,14 @@ The mitigation that worked, AdaptiveMem, tells the model at inference time to re
 ## How to apply
 - **Measure against a no-memory control on your own model and task.** A +16.1pp-to-0.0pp spread on one mechanism means someone else's result tells you little about yours.
 - **Don't stop at recall accuracy.** Add a check for whether retrieved memory changes behavior on tasks it is otherwise unrelated to; correct retrieval can still make the agent worse.
-- **Size the memory payload to the model.** A compact core plus targeted retrieval beat the full guideline set for some models; "more memory" is not a safe default even when memory helps.
-- **Treat a leaderboard rank as a starting point.** The best public score is 58.02/100, and cross-track comparisons are explicitly invalid, so a top rank doesn't transfer to your task.
-- **Re-test after a model swap.** Memory payoff is model-specific, so upgrading or switching the model invalidates a prior memory A/B result.
+- **Rerank before you buy fine-tuning.** Under a tight token budget, a zero-shot cross-encoder reranker gained 11.0-22.6pp at 512 tokens and fine-tuning added nothing; widen the candidate pool when the budget is not filled.
+- **Size the memory payload to the model.** A compact core plus targeted retrieval beat the full guideline set for some models.
+- **Treat a leaderboard rank as a starting point.** The best public score is 58.02/100; a top rank doesn't transfer to your task.
+- **Re-test after a model swap.** Memory payoff is model-specific, so a swap invalidates a prior A/B result.
 - **Keep each lesson's provenance.** Store the trajectory ID and outcome next to the lesson so the agent, or you, can check it.
 - **Gate memory writes with a regression probe.** Replay archived tasks with the candidate lesson in temporary state before committing it.
 - **Store premises with each note and recheck them on read.** A read-only query such as "does this record still hold this value?" catches silent drift; on StaleWorld, premise-checked repair beat a TTL by 19 points.
-- **Evaluate in sequences, not resets.** Run tasks back to back in one session; DeepSeek v4 Pro lost 5.9pp that per-task evals hide.
+- **Evaluate in sequences, not resets.** DeepSeek v4 Pro lost 5.9pp that per-task evals hide.
 
 ## Failure modes
 - **Shipping on someone else's number:** adopting a memory layer on a vendor's rank or a paper's aggregate claim without a no-memory control on your own model and task.

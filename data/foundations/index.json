@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T18:04:31.406198+00:00",
+  "generated_at": "2026-12-25T18:04:19.086359+00:00",
   "clusters": [
     {
       "slug": "prompting",
@@ -73,6 +73,15 @@
   ],
   "recent_evidence": [
     {
+      "concept": "agent-memory-evaluation",
+      "concept_title": "Does adding memory to an agent actually make it better?",
+      "id": "token-budget-2026-memory-retrieval",
+      "title": "What Matters Under a Token Budget? An Empirical Study of Conversational Memory Retrieval",
+      "tier": "benchmark/result-backed",
+      "kind": "benchmark-result",
+      "added": "2026-12-26"
+    },
+    {
       "concept": "llm-cache-integrity",
       "concept_title": "Why do LLM caches fail silently?",
       "id": "arxiv-2612-29390-prefix-cache-thrashing",
@@ -131,15 +140,6 @@
       "concept_title": "Why do reusable skills sometimes make an agent worse?",
       "id": "evoskillqa-2026-regression-gated-skills",
       "title": "EvoSkillQA: Failure-Driven, Regression-Gated Evolution of Web Question Answering Skill Libraries",
-      "tier": "benchmark/result-backed",
-      "kind": "benchmark-result",
-      "added": "2026-12-11"
-    },
-    {
-      "concept": "agent-skill-regressions",
-      "concept_title": "Why do reusable skills sometimes make an agent worse?",
-      "id": "assay-2026-harness-edit-testing",
-      "title": "ASSAY: Testing Harness Edits Where the Agent Fails",
       "tier": "benchmark/result-backed",
       "kind": "benchmark-result",
       "added": "2026-12-11"
@@ -800,8 +800,8 @@
       "status": "active",
       "cluster": "evaluation",
       "cluster_label": "Evals and reliability",
-      "updated": "2026-12-02",
-      "latest_evidence_added": "2026-12-02",
+      "updated": "2026-12-26",
+      "latest_evidence_added": "2026-12-26",
       "audience": "strong-software-engineer",
       "math_depth": "",
       "sections": [
@@ -823,7 +823,7 @@
         },
         {
           "heading": "How to apply",
-          "html": "<ul><li><strong>Measure against a no-memory control on your own model and task.</strong> A +16.1pp-to-0.0pp spread on one mechanism means someone else&#x27;s result tells you little about yours.</li><li><strong>Don&#x27;t stop at recall accuracy.</strong> Add a check for whether retrieved memory changes behavior on tasks it is otherwise unrelated to; correct retrieval can still make the agent worse.</li><li><strong>Size the memory payload to the model.</strong> A compact core plus targeted retrieval beat the full guideline set for some models; &quot;more memory&quot; is not a safe default even when memory helps.</li><li><strong>Treat a leaderboard rank as a starting point.</strong> The best public score is 58.02/100, and cross-track comparisons are explicitly invalid, so a top rank doesn&#x27;t transfer to your task.</li><li><strong>Re-test after a model swap.</strong> Memory payoff is model-specific, so upgrading or switching the model invalidates a prior memory A/B result.</li><li><strong>Keep each lesson&#x27;s provenance.</strong> Store the trajectory ID and outcome next to the lesson so the agent, or you, can check it.</li><li><strong>Gate memory writes with a regression probe.</strong> Replay archived tasks with the candidate lesson in temporary state before committing it.</li><li><strong>Store premises with each note and recheck them on read.</strong> A read-only query such as &quot;does this record still hold this value?&quot; catches silent drift; on StaleWorld, premise-checked repair beat a TTL by 19 points.</li><li><strong>Evaluate in sequences, not resets.</strong> Run tasks back to back in one session; DeepSeek v4 Pro lost 5.9pp that per-task evals hide.</li></ul>"
+          "html": "<ul><li><strong>Measure against a no-memory control on your own model and task.</strong> A +16.1pp-to-0.0pp spread on one mechanism means someone else&#x27;s result tells you little about yours.</li><li><strong>Don&#x27;t stop at recall accuracy.</strong> Add a check for whether retrieved memory changes behavior on tasks it is otherwise unrelated to; correct retrieval can still make the agent worse.</li><li><strong>Rerank before you buy fine-tuning.</strong> Under a tight token budget, a zero-shot cross-encoder reranker gained 11.0-22.6pp at 512 tokens and fine-tuning added nothing; widen the candidate pool when the budget is not filled.</li><li><strong>Size the memory payload to the model.</strong> A compact core plus targeted retrieval beat the full guideline set for some models.</li><li><strong>Treat a leaderboard rank as a starting point.</strong> The best public score is 58.02/100; a top rank doesn&#x27;t transfer to your task.</li><li><strong>Re-test after a model swap.</strong> Memory payoff is model-specific, so a swap invalidates a prior A/B result.</li><li><strong>Keep each lesson&#x27;s provenance.</strong> Store the trajectory ID and outcome next to the lesson so the agent, or you, can check it.</li><li><strong>Gate memory writes with a regression probe.</strong> Replay archived tasks with the candidate lesson in temporary state before committing it.</li><li><strong>Store premises with each note and recheck them on read.</strong> A read-only query such as &quot;does this record still hold this value?&quot; catches silent drift; on StaleWorld, premise-checked repair beat a TTL by 19 points.</li><li><strong>Evaluate in sequences, not resets.</strong> DeepSeek v4 Pro lost 5.9pp that per-task evals hide.</li></ul>"
         },
         {
           "heading": "Failure modes",
@@ -835,6 +835,16 @@
         }
       ],
       "evidence": [
+        {
+          "id": "token-budget-2026-memory-retrieval",
+          "kind": "benchmark-result",
+          "tier": "benchmark/result-backed",
+          "title": "What Matters Under a Token Budget? An Empirical Study of Conversational Memory Retrieval",
+          "note": "Accenture Research preprint on LongMemEval and LoCoMo with history budgets of 512-8192 tokens. At 512 tokens, cross-encoder reranking of a hybrid top-50 pool raised answer accuracy 22.6pp on LongMemEval and 11.0pp on LoCoMo. Supervised fine-tuning showed no advantage over zero-shot reranking in any of four conditions. At 2048 tokens on LoCoMo the top-50 pool underfilled the budget; top-100 lifted accuracy from 60.0% to 66.0%.",
+          "added": "2026-12-26",
+          "url": "http://arxiv.org/abs/2612.40094",
+          "sid": "a3b4cf989cbaa878"
+        },
         {
           "id": "staleworld-2026-derivation-certificate-memory",
           "kind": "benchmark-result",
