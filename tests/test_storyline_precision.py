@@ -167,6 +167,19 @@ class StorylinePrecisionTest(unittest.TestCase):
 
         self.assertEqual([s["slug"] for s in self._build(news + others)["storylines"]], [accepted["slug"]])
 
+    def test_a_real_thread_once_inside_a_rejected_cluster_goes_back_to_the_editor(self) -> None:
+        thread = self._build(self._launches(0, 3))["storylines"][0]
+        others = [
+            _record("x1", "Quantized tokenizer for Welsh", "blog_a", "news", 3),
+            _record("x2", "Postgres planner regression", "blog_b", "news", 3),
+            _record("x3", "Browser extension hijacks cookies", "blog_c", "news", 3),
+            _record("x4", "Datacenter cooling contract signed", "blog_d", "news", 3),
+            _record("x5", "Robotics startup raises funding", "blog_e", "news", 3),
+        ]
+        self._veto("junk", {**thread, "member_sids": [*thread["member_sids"], *(r["sid"] for r in others)]})
+
+        self.assertEqual(len(self._build(self._launches(0, 3) + others)["storylines"]), 1)
+
     def test_a_retired_slug_is_not_handed_to_an_unrelated_thread(self) -> None:
         old = self._build(self._PHRASE_THREAD)["storylines"][0]
         page = (self.out / f"{old['slug']}.json").read_text(encoding="utf-8")

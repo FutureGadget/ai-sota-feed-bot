@@ -376,6 +376,7 @@ _NUMBER_WORD_RE = re.compile(
 _WORD_FIGURES = (
     (r"half|halv\w+", "50% 2x"), (r"doubl\w+|twice", "2x 100%"), (r"tripl\w+", "3x 200%"),
     (r"thirds?", "33%"), (r"quarter", "25%"), (r"tenfold|order of magnitude", "10x"),
+    (r"eightfold", "8x"), (r"zero|no", "0"), (r"a hundred", "100"), (r"a million", "1000000"),
 )
 _DATE_OR_RELEASE_RE = re.compile(r"\b\d{4}-\d{2}(?:-\d{2})?\b|\b\d+(?:\.\d+){2,}\b|\b24/7\b")
 _NUMBER_RE = re.compile(r"(?P<usd>\$)?(?<![\w.@^])(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)")

@@ -142,6 +142,13 @@ def _is_str(v: Any) -> bool:
     return isinstance(v, str)
 
 
+# A summary that calls its own items unrelated is a veto written as a narrative.
+NOT_A_STORY_RE = re.compile(
+    r"\bunrelated\b|\bnot (?:one|a single) (?:developing )?(?:story|event)\b|\bshares? only\b|\bloose (?:cluster|grouping|thread)\b",
+    re.IGNORECASE,
+)
+
+
 def validate_narrative(
     data: Any,
     *,
@@ -190,6 +197,8 @@ def validate_narrative(
         errors.append("missing required field: tldr (non-empty string)")
     elif len(tldr) > MAX_TLDR:
         errors.append(f"'tldr' is too long ({len(tldr)} > {MAX_TLDR} chars)")
+    elif coherent is True and NOT_A_STORY_RE.search(tldr):
+        errors.append("'tldr' says the items are not one story: write the veto ('coherent': false plus 'reason') instead")
 
     for field in ("whats_new", "why_it_matters"):
         v = data.get(field)

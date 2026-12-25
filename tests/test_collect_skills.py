@@ -401,6 +401,14 @@ def test_velocity_uses_the_baseline_seven_days_back():
     assert cs.velocity(history, "a/missing", NOW) is None
 
 
+def test_velocity_over_a_longer_span_is_scaled_to_a_week() -> None:
+    history = {
+        (NOW.date() - timedelta(days=14)).isoformat(): {"a/x": {"stars": 100}},
+        NOW.date().isoformat(): {"a/x": {"stars": 240}},
+    }
+    assert cs.velocity(history, "a/x", NOW) == 70
+
+
 def test_novelty_decays():
     assert cs.novelty_score(NOW.date().isoformat(), NOW) == 1.0
     assert cs.novelty_score((NOW - timedelta(days=9)).date().isoformat(), NOW) < 0.2

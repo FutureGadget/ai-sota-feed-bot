@@ -88,6 +88,15 @@ class StorylineNarrativeValidationTest(unittest.TestCase):
 
         self.assertNotEqual(validate_narrative(narrative), [])
 
+    def test_a_summary_that_calls_its_items_unrelated_must_be_a_veto(self) -> None:
+        narrative = self._narrative()
+        narrative["coherent"] = True
+        self.assertEqual(validate_narrative(narrative), [])
+
+        narrative["tldr"] = "This is a loose cluster of three unrelated papers, not one event."
+
+        self.assertIn("veto", " ".join(validate_narrative(narrative)))
+
 
 if __name__ == "__main__":
     unittest.main()

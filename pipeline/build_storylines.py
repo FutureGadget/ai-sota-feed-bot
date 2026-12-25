@@ -85,6 +85,10 @@ MAX_STORYLINES = 12
 # A candidate sharing this fraction of its members with a rejected thread is
 # that thread.
 REJECTED_OVERLAP = 0.8
+# ...unless it holds less than this fraction of that thread's members in the
+# window. A real story caught in a junk cluster goes back to the editor when it
+# forms a thread of its own.
+REJECTED_SHARE = 0.5
 # A cluster keeps a slug only when it shares this fraction of members both ways
 # with the thread that held it. Of 2,001 slugs carried over 200 builds to
 # 2026-12-25, 23 fell below it and 21 of those had become another story.
@@ -446,6 +450,9 @@ def drop_rejected(clusters: list[dict], narratives: dict[str, dict], window: set
     members between two builds brings it back, under a new slug, for the editor
     to judge again in the same routine run.
 
+    A cluster with less than ``REJECTED_SHARE`` of the rejected thread is kept,
+    for the editor to judge.
+
     When a thread the editor accepted covers the cluster too, the closer match
     decides: a junk cluster that once swallowed a real thread must not hide it.
     """
@@ -462,10 +469,12 @@ def drop_rejected(clusters: list[dict], narratives: dict[str, dict], window: set
             (len(sids & members) / len(sids | members), is_rejected(narratives[slug]), slug)
             for slug, members in judged.items()
             if len(sids & members) >= REJECTED_OVERLAP * len(sids)
+            and (not is_rejected(narratives[slug]) or len(sids & members) >= REJECTED_SHARE * len(members))
         ]
         _, rejected, slug = max(matches, default=(0.0, False, ""))
         if rejected:
             judged[slug] |= sids
+            print(f"storyline_rejected=true slug={slug} label={c.get('label', '')!r} items={len(sids)}")
         else:
             kept.append(c)
     state = {

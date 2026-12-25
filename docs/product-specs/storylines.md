@@ -25,6 +25,11 @@ applies two rules on top of the anchor-pair floor:
   the editor again, under a new slug, in the same routine run. When an accepted
   thread covers the cluster too, the closer match by members decides.
 
+A cluster that holds less than half of the rejected thread is not dropped, so a
+real story once caught in a junk cluster gets its own hearing. Each drop prints
+`storyline_rejected=true slug=... items=...`. A narrative with `coherent: true`
+whose summary calls its items unrelated fails validation and must be a veto.
+
 ## Slugs (2026-12-25)
 
 A cluster keeps a slug when it shares at least 40% of the members in the window

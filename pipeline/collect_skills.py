@@ -1290,7 +1290,8 @@ def velocity(history: dict[str, Any], full_name: str, now: datetime, days: int =
 
     ``history`` is ``{date: {full_name: {stars, forks, skills}}}``. The baseline
     is the newest snapshot at or before the target date, so a missed run on a
-    quiet day does not zero the whole board.
+    quiet day does not zero the whole board. A longer span than ``days`` is
+    scaled down to it.
     """
     dates = sorted(history or {})
     if not dates:
@@ -1309,7 +1310,9 @@ def velocity(history: dict[str, Any], full_name: str, now: datetime, days: int =
     baseline = (history[baseline_dates[-1]] or {}).get(full_name)
     if not baseline:
         return None
-    return float(current.get("stars", 0)) - float(baseline.get("stars", 0))
+    gained = float(current.get("stars", 0)) - float(baseline.get("stars", 0))
+    span = (date.fromisoformat(current_dates[-1]) - date.fromisoformat(baseline_dates[-1])).days
+    return gained * min(1.0, days / span) if span else gained
 
 
 def family_records(
