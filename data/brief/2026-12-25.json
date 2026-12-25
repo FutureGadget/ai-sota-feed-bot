@@ -1,42 +1,39 @@
 {
  "date": "2026-12-25",
  "diagnostics": {
-  "admitted": 1,
-  "candidates": 459,
+  "admitted": 3,
+  "candidates": 463,
   "duplicate_url": 6,
-  "items": 89,
-  "keeps": 236,
-  "new": 1,
+  "items": 92,
+  "keeps": 239,
+  "new": 3,
   "off_topic": 43,
-  "prior_story": 41,
+  "prior_story": 42,
   "rejected_gate": {
    "insufficient_evidence": 18,
    "judge_drop": 29,
    "off_topic": 43,
-   "score_low": 102
+   "score_low": 103
   },
   "rejected_quota": {
-   "role_quota": 95,
-   "source_quota": 2
+   "role_quota": 96
   },
   "rejected_quota_jobs": {
-   "role_quota:new": 95,
-   "source_quota:new": 1,
-   "source_quota:noise": 1
+   "role_quota:new": 96
   },
   "releases": 33,
-  "reviews": 116,
+  "reviews": 117,
   "role_counts": {
-   "community": 1
+   "community": 3
   },
   "role_quota_exempted": 3,
   "run_candidates": 140,
   "source_quota_exempted": 5,
   "stale_story": 35,
   "stamped_previous_day": 0,
-  "stories": 266,
+  "stories": 269,
   "unjudged": 19,
-  "updated": 12,
+  "updated": 11,
   "written": true
  },
  "items": {
@@ -102,6 +99,71 @@
    "utility_basis": "reader",
    "v2_slot": "skill_launches",
    "why_it_matters": "Matches feed focus: agent, claude code."
+  },
+  "model:claude|title:software factory a claude agent line where code decides what is done": {
+   "admission_rank": 90,
+   "admitted_at": "2026-12-25T22:11:37.338890+00:00",
+   "also_covered": [],
+   "brief": "The project is an autonomous software factory that takes a backlog item and produces tested, inspected work on a factory/ branch for a person or CI to merge. A separate inspector agent and a code-based gate judge the work, so the builder never grades its own output, and a diff check and command guard block risky tool calls. The bundled demo runs without a model or API key, with a scripted agent that misbehaves on purpose to show the three controls. Its evaluation reports the guard blocking 42 of 44 required calls and allowing all 34 permitted ones, and the gate catching 4 of 6 planted defects with hidden tests catching the other 2. The guard is explicitly not a security boundary, so the authors advise running the factory inside a container, microVM or cloud sandbox, and starting with a narrow task type such as dependency updates or flaky tests.",
+   "content_excerpt": "An autonomous software factory with Claude, with the controls that make it safe to leave running. A backlog item goes in. Tested, inspected work comes out on a branch, ready for a pull request. People set the rules and read a sample of merged work. Agents do the work. Plain code decides what counts as done. If this repo helps you, give it a star. Stars tell us which parts to build next and help other teams find it. No model, no API key, no cost. The demo runs the real factory on a sample project. Only the agents are scripted, and one of them misbehaves on purpose. Three bad tries, three different controls: the inspector, the gate, and the diff check. The demo leaves the project on disk with its run log, audit log and a one-page report. The builder never grades its own work. The gate is code, so no agent can talk its way past it. You need Python 3.11+, git, Node.js (for the Claude Code CLI that the Agent SDK runs) and an Anthropic API key, or Claude on Amazon Bedrock or Google Vertex AI. The first run writes the plan. Every run after that picks the next failing features, builds them in parallel worktrees, runs the gate and the inspector, and leaves a factory/<feature-id> branch for each feature that passes. A person or CI merges it. Start small. Point the factory at one narrow kind of work first, such as dependency updates or flaky tests, and widen it only when the inspector's fails match yours. v0.3.1 is a release tag, so every run uses the same version of the factory. Use @main for the newest code. docs/deploy.md covers containers, protected branches, Bedrock and Vertex, and every setting in factory.toml . Put a wall around the agent first. The guard below stops accidents and explains each refusal. It is not a security boundary, and a git worktree is not one either. Run the factory inside a container, a microVM or a cloud sandbox, and test that wall with sandbox/wall_check.py . Evaluate the factory itself. eval/ holds a sample application, ten tasks with hidden tests, six planted defects and a replay of 78 tool calls through the guard. Three of its four parts need no model: Today that prints: the guard blocks 42 of 44 calls that must be blocked and allows all 34 that must be allowed. The gate catches 4 of 6 planted defects, and the hidden tests catch the other 2. The two guard misses are limits of any guard that reads commands ( issue 27 ). The test suite pins these numbers, so a change that moves one fails CI until someone updates the expected file on pu",
+   "first_seen": "2026-12-25T22:11:37.338890+00:00",
+   "id": "94f4428d63053c82",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.9,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-25T21:09:29.399098+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.94,
+   "judge_signals": {
+    "corporate_marketing": 0.04,
+    "keep": 0.94,
+    "platform_relevant": 0.98,
+    "release_lane": 0.12
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-25T22:11:37.338890+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.828,
+   "published": "Fri, 25 Dec 2026 20:38:47 +0000",
+   "rank_at_first_seen": 90,
+   "reader": {
+    "actionable": 0.75,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.97,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.2508,
+   "release_tier": null,
+   "score_at_first_seen": 0.2508,
+   "seen_count": 2,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": 0.0,
+   "story_cluster_id": "a2d748be1feb5fdf",
+   "story_key": "model:claude|title:software factory a claude agent line where code decides what is done",
+   "summary_1line": "Software-factory is an open-source Python tool, released as v0.3.0, that runs Claude agents to build backlog features on branches, with code-enforced gates and an inspector deciding what counts as done.",
+   "time_decay_factor": 0.978,
+   "title": "Show HN: Software-factory, a Claude agent line where code decides what is done",
+   "traction": {
+    "github_stars": 5,
+    "hn_comments": 0,
+    "hn_points": 2
+   },
+   "type": "news",
+   "url": "https://github.com/itguruhaseeb/software-factory",
+   "utility": 0.2508,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent."
   },
   "model:claude|ver:5.6|title:ainews claude opus 5 6 and sonnet 5 6 deliver sota llm and 10x drop in cost of i": {
    "admission_rank": 59,
@@ -260,7 +322,7 @@
     "release_lane": 0.97
    },
    "judge_verdict": "drop",
-   "last_seen": "2026-12-25T20:11:50.488827+00:00",
+   "last_seen": "2026-12-25T22:11:37.338890+00:00",
    "llm_category": "release",
    "matched_topics": [
     "codex"
@@ -278,7 +340,7 @@
    "reader_score": 0.0084,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "agent_tooling_releases",
    "source": "openai_codex_releases",
    "source_count": 1,
@@ -616,7 +678,7 @@
     "platform_relevant": 0.82
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-25T21:09:54.849828+00:00",
+   "last_seen": "2026-12-25T22:11:37.338890+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.121,
@@ -633,7 +695,7 @@
    "reader_score": 0.3382,
    "release_tier": null,
    "score_at_first_seen": 0.3382,
-   "seen_count": 21,
+   "seen_count": 22,
    "slot": "practitioner_posts",
    "source": "x__philschmid",
    "source_count": 1,
@@ -1026,7 +1088,7 @@
     "platform_relevant": 0.7
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-25T21:09:54.849828+00:00",
+   "last_seen": "2026-12-25T22:11:37.338890+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.191,
@@ -1043,7 +1105,7 @@
    "reader_score": 0.0265,
    "release_tier": null,
    "score_at_first_seen": 0.0265,
-   "seen_count": 21,
+   "seen_count": 22,
    "slot": "practitioner_posts",
    "source": "x_bcherny",
    "source_count": 1,
@@ -1145,7 +1207,7 @@
     "platform_relevant": 0.11
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-25T21:09:54.849828+00:00",
+   "last_seen": "2026-12-25T22:11:37.338890+00:00",
    "llm_category": "",
    "matched_topics": [],
    "prefilter_score": 1.159,
@@ -1162,7 +1224,7 @@
    "reader_score": 0.1318,
    "release_tier": null,
    "score_at_first_seen": 0.1318,
-   "seen_count": 11,
+   "seen_count": 12,
    "slot": "practitioner_posts",
    "source": "x_bholmesdev",
    "source_count": 1,
@@ -1420,6 +1482,71 @@
    "utility_basis": "reader",
    "v2_slot": "practitioner_posts",
    "why_it_matters": ""
+  },
+  "story|title:atlas on device wikipedia and on device ai": {
+   "admission_rank": 91,
+   "admitted_at": "2026-12-25T22:11:37.338890+00:00",
+   "also_covered": [],
+   "brief": "The developer released Atlas, an offline iPhone app that stores 1 million of the most popular Wikipedia articles from the last three months on-device, compressed with brotli and with images re-encoded as AVIF. Articles sit in SQLite with BM25 search, and the agent can search, fetch whole articles or specific segments, and evaluate JavaScript for simple math. The app runs on Apple Foundation Model 3 Core and Advanced or Gemma 4 e2b and e4b, with no account creation, tracking or in-app purchases. The author says these models handle tool calls, fetching and summarizing reasonably but reach their limits quickly compared with larger cloud models. Gemma 4 e2b and e4b weigh under 5GB, and the author argues the e4b model with Wikipedia and JavaScript access is more capable than early ChatGPT was without web access.",
+   "content_excerpt": "",
+   "first_seen": "2026-12-25T22:11:37.338890+00:00",
+   "id": "16b5bf5e312ec0bf",
+   "image_url": null,
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.63,
+   "judge_evidence_chars": 2349,
+   "judge_judged_at": "2026-12-25T22:11:04.340457+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.58,
+   "judge_signals": {
+    "corporate_marketing": 0.11,
+    "keep": 0.58,
+    "platform_relevant": 0.87,
+    "release_lane": 0.11
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-25T22:11:37.338890+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent",
+    "eval"
+   ],
+   "prefilter_score": 1.952,
+   "published": "Fri, 25 Dec 2026 21:23:34 +0000",
+   "rank_at_first_seen": 91,
+   "reader": {
+    "actionable": 0.35,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.24,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.0992,
+   "release_tier": null,
+   "score_at_first_seen": 0.0992,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": 0.0,
+   "story_cluster_id": "540bae8efa9510fa",
+   "story_key": "story|title:atlas on device wikipedia and on device ai",
+   "summary_1line": "Atlas is an iOS app bundling a curated offline Wikipedia snapshot of 1M articles with Apple Foundation Model or Gemma 4 on-device AI, with no account or tracking.",
+   "time_decay_factor": 0.989,
+   "title": "Show HN: Atlas: on-device Wikipedia and on-device AI",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 4
+   },
+   "type": "news",
+   "url": "https://apps.apple.com/at/app/atlas-library/id6849308820",
+   "utility": 0.0992,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent, eval."
   },
   "story|title:auditing llm as a judge biases in decision models": {
    "admission_rank": 60,
@@ -2003,7 +2130,7 @@
     "release_lane": 0.02
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-25T21:09:54.849828+00:00",
+   "last_seen": "2026-12-25T22:11:37.338890+00:00",
    "llm_category": "evaluation_reliability",
    "matched_topics": [],
    "prefilter_score": 1.982,
@@ -2020,7 +2147,7 @@
    "reader_score": 0.2414,
    "release_tier": null,
    "score_at_first_seen": 0.2414,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "community_signal",
    "source": "hackernews_ai",
    "source_count": 1,
@@ -2283,7 +2410,7 @@
    "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
    "traction": {
     "hn_comments": 1,
-    "hn_points": 13
+    "hn_points": 28
    },
    "type": "news",
    "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
@@ -2291,6 +2418,70 @@
    "utility_basis": "reader",
    "v2_slot": "community_signal",
    "why_it_matters": ""
+  },
+  "story|title:i stopped reading code from vs code to agent apps conjoined triangles": {
+   "admission_rank": 92,
+   "admitted_at": "2026-12-25T22:11:37.338890+00:00",
+   "also_covered": [],
+   "brief": "The author switched from working in VS Code to using agent applications, where the interface is a conversation with no file tree or code shown. Without reading code, they answer whether a change works, whether it breaks unrelated behaviour, and whether it can be changed later through running the system, writing plain-language tests that an agent must watch fail before passing, and limiting the agent's permissions over credentials, production data and irreversible commands. A second model or session is used as a reviewer but is not treated as a substitute for these checks. The author argues the responsibility for what ships now sits at the level of explaining system behaviour and how to roll it back, and cites a METR study showing developers felt faster while measuring slower as a reason to track cycle time and post-merge defects instead of relying on perceived speed.",
+   "content_excerpt": "The editor was the centre of the job for so long that leaving it sounds like a stunt. It isn't one. I moved from VS Code to agent applications, and the thing on my screen is now a conversation. No file tree, no tabs, no code. I describe what I want, the agent does it, we talk about the result. Yes, if you move your attention somewhere else. No, if you only remove the editor and keep everything else the same. Reading code was never the goal. It was how I answered three questions: does this do what I asked, does it break something I didn't ask about, and will I be able to change it later? An editor lets you answer all three by looking. A chat window doesn't, so each one needs another source of evidence. Behaviour. Run the thing. Click it, call it, feed it the input you are afraid of. A working result is stronger evidence than code that reads well. Tests you can state in plain words. \"A user without permission gets a 403\" is a sentence I can judge without opening a file. Ask the agent to write that test, watch it fail without the change, then watch it pass. A test the agent wrote and only the agent has seen pass proves very little. Blast radius. Ask what was touched and why. Keep credentials, production data and irreversible commands behind permissions the agent does not have. A prompt is a request, a permission is a limit. I wrote about that after the Replit incident . A second reader. Another model or another session reviewing the change is useful, mostly because it has not already talked itself into the solution. It is not a substitute for the checks above. In February I wrote that if you can't explain what a piece of code does and why it's correct, don't merge it , and that the engineer reviews the diff. Working this way, that sentence no longer describes how I work, and it would be dishonest to pretend otherwise. The part I still hold is the reason behind it: somebody has to own what ships. The object of that ownership moves up a level. I need to be able to explain what the system does, what it must never do, how I would know it had, and how to undo it. If I can't, not reading the code is just not knowing. I don't trust the feeling, mine included. The METR study found experienced developers who felt faster while measuring slower. That was early-2025 tooling and a different way of working, so it says little about agent apps either way. It does say that the sense of speed is not a measurement. Track cycle time and the defects that show up after merge, then",
+   "first_seen": "2026-12-25T22:11:37.338890+00:00",
+   "id": "bcb0ed8b78383920",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.94,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-25T20:11:10.011574+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.82,
+   "judge_signals": {
+    "corporate_marketing": 0.05,
+    "keep": 0.82,
+    "platform_relevant": 0.9,
+    "release_lane": 0.03
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-25T22:11:37.338890+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.781,
+   "published": "Fri, 25 Dec 2026 19:47:34 +0000",
+   "rank_at_first_seen": 92,
+   "reader": {
+    "actionable": 0.57,
+    "distance": "core",
+    "job": "noise",
+    "measured": 0.11,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.0099,
+   "release_tier": null,
+   "score_at_first_seen": 0.0099,
+   "seen_count": 3,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": 0.0,
+   "story_cluster_id": "f1b3558151589002",
+   "story_key": "story|title:i stopped reading code from vs code to agent apps conjoined triangles",
+   "summary_1line": "A developer describes moving from VS Code to agent applications and no longer reading code, instead verifying work through behaviour tests, permission limits, and second-reader reviews.",
+   "time_decay_factor": 0.966,
+   "title": "I stopped reading code: from VS Code to agent apps – Conjoined Triangles",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://thisisfatih.com/posts/i-stopped-reading-code-vs-code-to-agent-apps",
+   "utility": 0.0099,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent."
   },
   "story|title:improving attacks on agents with adversarial decision support": {
    "admission_rank": 43,
@@ -2618,7 +2809,7 @@
     "platform_relevant": 0.94
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-25T21:09:54.849828+00:00",
+   "last_seen": "2026-12-25T22:11:37.338890+00:00",
    "llm_category": "",
    "matched_topics": [],
    "prefilter_score": 1.18,
@@ -2635,7 +2826,7 @@
    "reader_score": 0.1264,
    "release_tier": null,
    "score_at_first_seen": 0.1264,
-   "seen_count": 7,
+   "seen_count": 8,
    "slot": "practitioner_posts",
    "source": "x_dexhorthy",
    "source_count": 1,
@@ -3601,7 +3792,7 @@
     "platform_relevant": 0.19
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-25T21:09:54.849828+00:00",
+   "last_seen": "2026-12-25T22:11:37.338890+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.263,
@@ -3618,7 +3809,7 @@
    "reader_score": 0.003,
    "release_tier": null,
    "score_at_first_seen": 0.003,
-   "seen_count": 21,
+   "seen_count": 22,
    "slot": "practitioner_posts",
    "source": "x_trq212",
    "source_count": 1,
@@ -4157,7 +4348,7 @@
     "platform_relevant": 0.6
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-25T21:09:54.849828+00:00",
+   "last_seen": "2026-12-25T22:11:37.338890+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.289,
@@ -4174,7 +4365,7 @@
    "reader_score": 0.0132,
    "release_tier": null,
    "score_at_first_seen": 0.0132,
-   "seen_count": 21,
+   "seen_count": 22,
    "slot": "practitioner_posts",
    "source": "x_poteto",
    "source_count": 1,
@@ -4332,7 +4523,7 @@
     "platform_relevant": 0.93
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-25T21:09:54.849828+00:00",
+   "last_seen": "2026-12-25T22:11:37.338890+00:00",
    "llm_category": "",
    "matched_topics": [],
    "prefilter_score": 1.121,
@@ -4349,7 +4540,7 @@
    "reader_score": 0.2085,
    "release_tier": null,
    "score_at_first_seen": 0.2085,
-   "seen_count": 21,
+   "seen_count": 22,
    "slot": "practitioner_posts",
    "source": "x__philschmid",
    "source_count": 1,
@@ -4574,7 +4765,7 @@
     "platform_relevant": 0.96
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-25T21:09:54.849828+00:00",
+   "last_seen": "2026-12-25T22:11:37.338890+00:00",
    "llm_category": "",
    "matched_topics": [],
    "prefilter_score": 1.185,
@@ -4591,7 +4782,7 @@
    "reader_score": 0.0124,
    "release_tier": null,
    "score_at_first_seen": 0.0124,
-   "seen_count": 21,
+   "seen_count": 22,
    "slot": "practitioner_posts",
    "source": "x_hwchase17",
    "source_count": 1,
@@ -5351,7 +5542,7 @@
     "platform_relevant": 0.87
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-25T21:09:54.849828+00:00",
+   "last_seen": "2026-12-25T22:11:37.338890+00:00",
    "llm_category": "",
    "matched_topics": [],
    "prefilter_score": 1.044,
@@ -5368,7 +5559,7 @@
    "reader_score": 0.4176,
    "release_tier": null,
    "score_at_first_seen": 0.4176,
-   "seen_count": 21,
+   "seen_count": 22,
    "slot": "practitioner_posts",
    "source": "x_kzdagoof",
    "source_count": 1,
@@ -5452,5 +5643,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-25T21:09:54.849828+00:00"
+ "updated_at": "2026-12-25T22:11:37.338890+00:00"
 }
