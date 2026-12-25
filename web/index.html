@@ -330,64 +330,9 @@
         "search.noMatch": "No items match “{q}” in {scope}.",
         "search.scope": "{tab}, from {range}",
         "search.selectedTopics": "selected topics",
-        "sections.added": "Added",
         "sections.apply": "Apply",
-        "sections.colCapability": "Capability",
-        "sections.colModel": "Model",
-        "sections.colPrice": "$/1M",
-        "sections.colReleased": "Released",
-        "sections.colScore": "Score",
-        "sections.colSkill": "Skill repo",
-        "sections.colStars": "Stars",
-        "sections.collapse": "Collapse",
-        "sections.collapseLabel": "Collapse {name}",
-        "sections.commentsMany": "{n} comments",
-        "sections.commentsOne": "{n} comment",
-        "sections.countEdition": "new edition",
-        "sections.countMoved": "{n} moved",
-        "sections.countNewModelsMany": "{n} new models",
-        "sections.countNewModelsOne": "{n} new model",
-        "sections.countNewRows": "{n} new",
-        "sections.countNewSkillsMany": "{n} new skills",
-        "sections.countNewSkillsOne": "{n} new skill",
-        "sections.countRecap": "new recap",
-        "sections.countThread": "new thread",
-        "sections.countUpdated": "{n} updated",
-        "sections.dataSource": "Data: {sources}",
-        "sections.dateRange": "{start} - {end}",
-        "sections.entriesMany": "{n} entries",
-        "sections.entriesOne": "{n} entry",
-        "sections.firstSeen": "first seen {date}",
-        "sections.indexSub": "New for you, further down this page.",
-        "sections.indexTitle": "Also new",
-        "sections.models": "Newest models",
-        "sections.moreCommunity": "All threads →",
-        "sections.moreFoundations": "All concepts →",
-        "sections.moreMap": "Open the map →",
-        "sections.morePlaybook": "Full playbook →",
-        "sections.moreRadar": "Open the radar →",
-        "sections.moreStorylines": "All storylines →",
-        "sections.moreWeekly": "All weekly recaps →",
-        "sections.open": "Open",
-        "sections.openLabel": "Open {name}",
-        "sections.playbookMeta": "Edition of {date} · {shown} of {n} cards",
-        "sections.playbookMetaAll": "Edition of {date} · {n} cards",
         "sections.problem": "Problem",
-        "sections.radar": "Model Radar and Skill Radar",
-        "sections.reasonClosed": "closed",
-        "sections.reasonRead": "you’re up to date",
-        "sections.reasonStale": "no update since {date}",
         "sections.result": "Result",
-        "sections.rhythmDaily": "Daily",
-        "sections.rhythmSixHours": "Every 6 hours",
-        "sections.rhythmWeekly": "Weekly",
-        "sections.skills": "Skills rising",
-        "sections.skillsSource": "Data: GitHub stars, sampled every 6 hours",
-        "sections.storylineMeta": "day {day} · {n} stories",
-        "sections.sub": "Storylines, the radars, the recaps and the reference pages, newest first in each.",
-        "sections.title": "Beyond today",
-        "sections.topComment": "top comment",
-        "sections.weekly": "This week",
         "share.copied": "Link copied",
         "share.copyFailed": "Could not copy the link",
         "share.copyFailedTitle": "Copy failed - long-press the story link to share",
@@ -1603,14 +1548,12 @@
        an empty feed column. */
     .feed-seed { display: grid; gap: 0.75rem; }
     .feed-seed h2 { margin: 0 0 0.25rem; font-size: 1.05rem; }
-    /* Crawler/no-JS copy of the home sections (pipeline/home_sections.py).
-       Scripted readers never see it (data-scripted is set in <head>): only
-       the zone web/home-sections.js draws (.hs-live) shows for them. */
-    .home-sections { display: grid; gap: 1.25rem; margin-top: 2rem; }
-    html[data-scripted] .home-sections:not(.hs-live) { display: none; }
-    .home-sections > h2 { margin: 0; font-size: 1.05rem; }
-    .home-section h2, .home-section h3 { margin: 0 0 0.35rem; font-size: 1rem; }
-    .home-section ul { margin: 0; }
+    /* Crawler/no-JS copy of the rail's lesson (pipeline/home_sections.py).
+       Scripted readers never see it (data-scripted is set in <head>): the
+       rail draws the lesson for them. */
+    .home-lesson { margin-top: 1.25rem; }
+    html[data-scripted] .home-lesson { display: none; }
+    .home-lesson h2, .home-lesson h3 { margin: 0 0 0.35rem; font-size: 1rem; }
     .seed-item {
       padding: 1rem;
       border: 1px solid var(--border);
@@ -1943,7 +1886,7 @@
     }
   </style>
   <link rel="stylesheet" href="/front-page.css?v=20261207-lesson" />
-  <link rel="stylesheet" href="/home-sections.css?v=20261207-lesson" />
+  <link rel="stylesheet" href="/home-sections.css?v=20261225-problems" />
   <link rel="stylesheet" href="/watchlist.css?v=20261205-glitch" />
 </head>
 <body>
@@ -2051,22 +1994,31 @@
       </noscript>
     </section>
 
-    <!-- Not hidden: crawlers and no-JS readers read this copy; the html[data-scripted] rule hides it from scripted readers. -->
-    <section id="homeSections" class="home-sections" aria-labelledby="homeSectionsHead">
-      <h2 id="homeSectionsHead">Beyond today</h2>
+    <div id="homeSections">
       <!-- sections-seed:start -->
       <!-- Generated by pipeline/home_sections.py, the same data as web/home-sections*.json. Do not hand-edit between these markers. -->
       <section class="home-lesson" data-lesson="technique"><h2>Try this today</h2><h3><a href="/playbook/2026-12-15">Check the token budget inside the loop, before every model call</a></h3><dl><dt>Problem</dt><dd>Billing data can lag by hours, so a looping agent runs up its bill before any cost alarm fires.</dd><dt>Apply</dt><dd>Publish a usage event after each turn (token counts, model id, dollar cost) to a metrics table. In a pre-model-call hook on the orchestrator and every sub-agent, check that table against per-session, per-user and per-agent ceilings, and cap iterations and output tokens. When a limit trips, stop the run with a note naming the limit. AWS's open-source Agent Tokenomics Framework is a reference build on Strands and Bedrock AgentCore.</dd><dt>Result</dt><dd>A runaway run stops at its own ceiling within one model call instead of at the next billing alert. AWS publishes no savings figures for the sample app.</dd></dl></section>
       <section class="home-lesson" data-lesson="concept"><h2>Concept of the day</h2><h3><a href="/foundations/agent-model-routing">When should an agent route a call to a cheaper model instead of the frontier model?</a></h3><p>Production routers converge on one shape: classify each call or thread cheaply, default to a smaller model, and escalate to frontier only on a specific signal. Reported cost cuts run 30-74%, but the classifier's own cost can eat a fifth of the savings.</p></section>
-      <section class="home-section" data-section="storylines"><h2><a href="/storylines">Storylines</a></h2><ul><li><a href="/storyline/thinking-machines">Thinking Machines</a></li><li><a href="/storyline/gpt-6-3-astra-2026-12-11-2026-12-11">DeepSeek Flash</a></li><li><a href="/storyline/software-factories">Software Factories</a></li></ul></section>
-      <section class="home-section" data-section="radar"><h2><a href="/models">Model Radar</a></h2><ul><li><a href="/models/dfs-flash1">dfs-flash1</a></li><li><a href="/models/claude-opus-5-6">Claude Opus 5.6</a></li><li><a href="/models/claude-sonnet-5-6">Claude Sonnet 5.6</a></li></ul><h3><a href="/skills">Skill Radar</a></h3><ul><li><a href="/skills/mcncarl-yichen-research-skill">mcncarl/yichen-research-skill</a></li><li><a href="/skills/xingrui7878-crypto-lokospace-ai-desktop">xingrui7878-crypto/LokoSpace-AI-Desktop</a></li><li><a href="/skills/nolan2628-zve10-plugin">nolan2628/ZVE10-Plugin</a></li></ul></section>
-      <section class="home-section" data-section="weekly"><h2><a href="/weekly">Weekly recap</a></h2><ul><li><a href="/weekly/2026-W51">What happened in AI this week: Dec 14-20, 2026</a></li></ul></section>
-      <section class="home-section" data-section="playbook"><h2><a href="/playbook">Playbook</a></h2><ul><li><a href="/playbook/2026-12-18">Hand off only after the hard model resolves the uncertainty</a></li><li><a href="/playbook/2026-12-18">Make tool errors return the next safe command</a></li><li><a href="/playbook/2026-12-18">Train one adapter across every reasoning level</a></li></ul></section>
-      <section class="home-section" data-section="map"><h2><a href="/map">Agent Know-How</a></h2><ul><li><a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></li><li><a href="/topic/agent-sandboxing">Sandboxing, scoped credentials, and guardrails</a></li><li><a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></li></ul></section>
-      <section class="home-section" data-section="foundations"><h2><a href="/foundations">Foundations</a></h2><ul><li><a href="/foundations/llm-cache-integrity">Why do prompt caches and KV caches fail without raising an error, and how do you catch it?</a></li><li><a href="/foundations/agent-context-lifecycle">Why does adding more context sometimes hurt an agent?</a></li><li><a href="/foundations/agent-skill-regressions">Why do reusable skills sometimes make an agent worse?</a></li></ul></section>
-      <section class="home-section" data-section="community"><h2><a href="/community">Community</a></h2><ul><li><a href="/community/daily/2026-12-24">I read 43 items today and the scariest one was four lines in a GGUF</a></li></ul></section>
+      <nav class="home-problems" data-section="problems" aria-labelledby="homeProblemsHead">
+        <h2 id="homeProblemsHead">What are you trying to fix?</h2>
+        <p>Pick a problem. Each page opens with techniques to try.</p>
+        <ul>
+          <li><a href="/topic/agent-evaluation" data-problem="evaluation" data-problem-pos="1"><span class="hp-t">I can’t tell if my agent works</span><span class="hp-n">31 techniques</span></a></li>
+          <li><a href="/topic/prompt-injection" data-problem="security" data-problem-pos="2"><span class="hp-t">My agent can be hijacked</span><span class="hp-n">14 techniques</span></a></li>
+          <li><a href="/topic/agent-orchestration" data-problem="orchestration" data-problem-pos="3"><span class="hp-t">My agent falls apart mid-task</span><span class="hp-n">14 techniques</span></a></li>
+          <li><a href="/topic/agent-memory" data-problem="memory" data-problem-pos="4"><span class="hp-t">My agent forgets things</span><span class="hp-n">18 techniques</span></a></li>
+          <li><a href="/topic/agent-cost" data-problem="cost" data-problem-pos="5"><span class="hp-t">My agent costs too much</span><span class="hp-n">24 techniques</span></a></li>
+          <li><a href="/topic/agent-latency" data-problem="latency" data-problem-pos="6"><span class="hp-t">My agent is too slow</span><span class="hp-n">15 techniques</span></a></li>
+          <li><a href="/topic/tool-use" data-problem="tool-use" data-problem-pos="7"><span class="hp-t">My agent’s tool calls keep failing</span><span class="hp-n">9 techniques</span></a></li>
+          <li><a href="/topic/agent-reliability" data-problem="reliability" data-problem-pos="8"><span class="hp-t">My agent sounds sure when it’s wrong</span><span class="hp-n">24 techniques</span></a></li>
+          <li><a href="/topic/agent-tracing" data-problem="observability" data-problem-pos="9"><span class="hp-t">I can’t see why my agent did that</span><span class="hp-n">8 techniques</span></a></li>
+          <li><a href="/topic/grounding" data-problem="grounding" data-problem-pos="10"><span class="hp-t">My agent retrieves the wrong thing</span><span class="hp-n">12 techniques</span></a></li>
+          <li><a href="/topic/version-pinning" data-problem="drift" data-problem-pos="11"><span class="hp-t">A model update broke my agent</span><span class="hp-n">4 techniques</span></a></li>
+          <li class="hp-all"><a href="/map" data-problem="all" data-problem-pos="12">All Agent Know-How topics →</a></li>
+        </ul>
+      </nav>
       <!-- sections-seed:end -->
-    </section>
+    </div>
 
     <aside id="readerTuningBanner" class="trust-banner" aria-label="Reader-tuned ranking" hidden></aside>
 
@@ -4960,15 +4912,13 @@
       return { frontPage, overflowStart, overflowCount };
     }
 
-    // The rail beside the five: today's lesson and the "Also new" index of
-    // the home sections (both filled by web/home-sections.js), the latest
-    // daily recap and the email signup.
+    // The rail beside the five: today's lesson (filled by
+    // web/home-sections.js), the latest daily recap and the email signup.
     function frontPageRailHtml() {
       return `
         <aside class="fp-rail" aria-label="${esc(t('rail.label'))}">
           <div class="fp-rail-in">
             <div class="fp-lesson" data-home-lesson hidden></div>
-            <nav class="fp-index" data-home-index aria-labelledby="fpIndexHead" hidden></nav>
             <a class="fp-recap" href="${esc(localHref('/daily'))}">${esc(t('rail.recap'))}</a>
             <div class="subscribe-cta fp-mail">
               <p class="fp-mail-t">${esc(t('rail.mailTitle'))}</p>
@@ -4979,7 +4929,7 @@
         </aside>`;
     }
 
-    // The home sections and their rail index show on the default view only:
+    // The row of problems and the lesson show on the default view only:
     // the Brief over the past 24 hours, with no search and no date range.
     function onHomeDefaultView() {
       return viewState === 'feed'
@@ -5908,13 +5858,11 @@
     document.getElementById('meta').textContent = t('meta.updating');
     document.getElementById('list')?.classList.add('feed-updating');
     // What web/home-sections.js needs from this page. Its payload is fetched
-    // here, alongside the feed; a failure leaves the crawler copy in place.
+    // here, alongside the feed; a failure leaves the rail without a lesson.
     window.homeSectionsHost = {
       payload: fetch(window.UI.locale === window.UI.defaultLocale ? '/home-sections.json' : `/home-sections-${encodeURIComponent(window.UI.locale)}.json`, { headers: { accept: 'application/json' } })
         .then((response) => (response.ok ? response.json() : null))
         .catch(() => null),
-      lastVisit: visitLastMs,
-      relTime: fmtRelTime,
       localHref,
       capture: posthogCapture,
       onDefaultView: onHomeDefaultView,
@@ -5935,7 +5883,7 @@
        docs/product-specs/nav-update-indicators.md. -->
   <script src="/nav-updates.js?v=20261206-community" defer></script>
   <script src="/watchlist.js?v=20261204-home-simplify" defer></script>
-  <script type="module" src="/home-sections.js?v=20261208-global"></script>
+  <script type="module" src="/home-sections.js?v=20261225-problems"></script>
 
   <dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle">
     <div class="about-panel">
