@@ -40,11 +40,10 @@ mirrors the markup and styles of the dynamic pages so the reader experience is
 identical.
 
 Off-topic story pages (no AI/platform signal, not a release/paper/research item
-and not part of a storyline; see ``is_on_topic``) — and genuinely thin pages
-that have no body content and aren't part of a storyline — are still rendered
-so shared links resolve, but get ``robots=noindex,follow`` and are kept out of
-the sitemap to protect topical authority. Storyline members always carry an
-up-link to their thread, so they stay substantive (and indexable). A summary
+and not part of a storyline; see ``is_on_topic``) — and thin pages that nothing
+on the site cites (see ``cited_stories`` and ``STORY_INDEX_MIN_WORDS``) — are
+still rendered so shared links resolve, but get ``robots=noindex,follow`` and
+are kept out of the sitemap. A summary
 that merely echoes the title is treated as no content (it would render the
 title twice), and the meta/OG description falls back to a synthesized line
 rather than repeating the headline.
@@ -90,7 +89,9 @@ import community  # noqa: E402
 import i18n_fields  # noqa: E402
 import home_sections  # noqa: E402
 import locales  # noqa: E402
+import llms_txt  # noqa: E402
 import mechanical_why  # noqa: E402
+import page_seeds  # noqa: E402
 import render_home  # noqa: E402
 import site_chrome  # noqa: E402
 import source_labels  # noqa: E402
@@ -133,6 +134,8 @@ SLUG_HTML_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}\.html$")
 
 EARLIER_STORIES_MAX = 4
 STORY_BRIEF_MAX_CHARS = 320
+# A story no page of the site cites is indexed only with this much text of its own.
+STORY_INDEX_MIN_WORDS = 50
 
 # Topical-authority gate: the feed lets through occasional off-topic posts from
 # otherwise-relevant sources (e.g. a frontier lab's consumer/PR announcement).
@@ -1446,16 +1449,20 @@ def article_node(
     base_url: str,
     image: str = "",
     source_url: str = "",
+    modified: str | None = None,
 ) -> dict:
     """schema.org Article/NewsArticle node for a recap, story, or storyline."""
     node: dict = {
         "@type": type_,
         "headline": title,
         "description": description,
-        "datePublished": published,
         "mainEntityOfPage": canonical,
         "publisher": publisher_node(base_url),
     }
+    if published:
+        node["datePublished"] = published
+    if modified:
+        node["dateModified"] = modified
     if image.startswith(("http://", "https://")):
         node["image"] = image
     if source_url.startswith(("http://", "https://")):
@@ -1888,6 +1895,9 @@ DAILY_RECAP_CSS = RECAP_VIDEO_CSS + """\
       .toc a { min-width:50%; border-bottom:1px solid var(--border); }
       article { grid-template-columns:1fr; gap:.55rem; }
       article h3, .art-meta, .art-summary, .art-brief, .art-do, .art-topic, .playbook-takeaway { grid-column:1; grid-row:auto; }
+    }
+    @media (max-width:560px), (pointer:coarse) {
+      .badge-link { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; margin-block:-8px; }
     }
     @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
 """ + RECAP_READABLE_CSS
@@ -3058,19 +3068,41 @@ def story_hero(rec: dict) -> str:
 
 
 
+def story_words(rec: dict) -> int:
+    """How many words of its own a story page shows, its headline aside."""
+    highlights = [squeeze(h) for h in rec.get("release_highlights") or []]
+    return len(" ".join([story_why(rec), *(highlights or [story_brief(rec)])]).split())
+
+
+def cited_stories(links: topic_links.TopicLinks, storylines: dict[str, set[str]]) -> set[str]:
+    """The stories another page of the site builds on: a daily or weekly recap,
+    a topic, a Playbook card or a Foundations concept (``links``), or one of
+    ``storylines``, the member sids of the active narrated threads."""
+    cited = set(links.stories).union(*storylines.values())
+    for directory, file_re in ((DAILY_DIR, DATE_FILE_RE), (WEEKLY_DIR, WEEK_FILE_RE)):
+        for path in directory.glob("*.json"):
+            recap = load_json(path) if file_re.match(path.name) else None
+            for category in (recap or {}).get("categories") or []:
+                cited.update(story_sid(a["url"]) for a in category.get("articles") or [] if a.get("url"))
+    return cited
+
+
 def render_story_pages(
     base_url: str,
     stories: dict[str, dict],
     storyline_of: dict[str, tuple] | None = None,
     i18n_pages: dict[str, list[dict]] | None = None,
     links: topic_links.TopicLinks = topic_links.TopicLinks(),
+    cited: set[str] = frozenset(),
 ) -> tuple[list[tuple[str, str | None]], int]:
     """Render web/story/<sid>.html for every stored story.
 
-    Every story still gets a page (so shared links keep resolving), but
-    off-topic OR genuinely thin (no body content) stories are rendered with
-    robots=noindex,follow and excluded from the returned sitemap list — we don't
-    advertise a contentless shell to crawlers. ``storyline_of`` maps a member
+    Every story still gets a page (so shared links keep resolving), but an
+    off-topic story, and one that is not in ``cited`` and holds fewer than
+    ``STORY_INDEX_MIN_WORDS`` words of its own, is rendered with
+    robots=noindex,follow and excluded from the returned sitemap list: a search
+    engine that finds thousands of near-empty pages ranks the full ones lower.
+    ``storyline_of`` maps a member
     sid to its ``(slug, label)``; membership keeps a story on-topic and threads
     the up-link/related boost. Returns (sitemap_entries, noindexed_count) where
     sitemap_entries are (sid, lastmod) pairs newest first.
@@ -3096,13 +3128,8 @@ def render_story_pages(
         kind = squeeze(rec.get("type"))
         member = storyline_of.get(sid)
         # A summary that just echoes the title is not real content (see
-        # render_story_body) — exclude it from both the body-content signal and
-        # the meta/OG description so neither shows the title twice.
+        # render_story_body): the meta/OG description never repeats the title.
         title_cf = title.casefold()
-        why = story_why(rec)
-        highlights = [h for h in rec.get("release_highlights") or [] if squeeze(h)]
-        body_summary = story_brief(rec)
-        has_content = bool(why or highlights or body_summary)
         # Description: first non-title-echo candidate, else a synthesized line so
         # the social/search snippet never just repeats the headline.
         desc_src = next(
@@ -3124,9 +3151,8 @@ def render_story_pages(
             ) + " — tracked on LLM Digest"
         meta_bits = [b for b in (source and gnews_source_badge_label(rec), fmt_story_date(story_dt(rec)), kind) if b]
         image = str(rec.get("image_url") or "")
-        # Members are substantive (storyline up-link + co-thread related), so they
-        # stay indexable; a non-member with no body is a thin shell -> noindex.
-        indexable = is_on_topic(rec, storyline_of) and (has_content or bool(member))
+        # An editor's citation says more than the keyword test.
+        indexable = sid in cited or (is_on_topic(rec, storyline_of) and story_words(rec) >= STORY_INDEX_MIN_WORDS)
         if member:
             crumbs = [
                 ("Home", "/"),
@@ -4493,6 +4519,24 @@ def render_topic_body(node: dict, nodes: dict, links: topic_links.TopicLinks = t
     return f'<div class="topic">{chr(10).join(parts)}</div>'
 
 
+# Words of a topic slug that are written in capitals.
+SLUG_ACRONYMS = frozenset({"ai", "api", "kb", "llm", "mcp", "rag", "roi"})
+
+
+def topic_search_title(node: dict) -> str:
+    """A topic page's <title>: its question, else a title that opens with the
+    term people search for. A solution's own title does. An obstacle's is a
+    sentence ("Untrusted input and tools can hijack an agent"), so the term
+    comes from its slug: "Prompt injection: Untrusted input ..."."""
+    title = squeeze(node.get("title")) or str(node.get("slug") or "")
+    if squeeze(node.get("question")):
+        return squeeze(node["question"])
+    if node.get("kind") != "obstacle":
+        return title
+    term = " ".join(w.upper() if w in SLUG_ACRONYMS else w for w in str(node["slug"]).split("-"))
+    return title if term.casefold() in title.casefold() else f"{term[0].upper()}{term[1:]}: {title}"
+
+
 def topic_page_html(
     base_url: str,
     slug: str,
@@ -4505,11 +4549,27 @@ def topic_page_html(
     description = clip(squeeze(node.get("summary")) or title, 250)
     canonical = f"{base_url}/topic/{slug}"
     source_path = f"/topic/{slug}"
+    modified = iso_or_none(node.get("updated"))
+    published = iso_or_none(min((str(e["date"]) for e in node.get("entries") or [] if e.get("date")), default=None))
+    english = nodes.get(slug) or node
+    area = str(english.get("area") or "")
+    og_rel = og_cards.ensure(
+        "topic",
+        slug,
+        kicker="Agent Know-How" + (f" · {AREA_LABELS.get(area, area)}" if area else ""),
+        title=squeeze(english.get("question")) or squeeze(english.get("title")) or slug,
+        # No counts or dates: they change with every entry, and each change
+        # would commit a new image.
+        stats="Techniques, findings and their sources",
+        dek=clip(squeeze(english.get("summary")), 200),
+    )
+    image = f"{base_url}{og_rel}" if og_rel else ""
     return render_page(
-        title=squeeze(node.get("question")) or f"{title} — agent engineering",
+        title=topic_search_title({"slug": slug, **node}),
         description=description,
         canonical=canonical,
-        published=None,
+        published=published,
+        image=image,
         h1="",
         meta_line="",
         json_href="",
@@ -4526,8 +4586,10 @@ def topic_page_html(
                 title=title,
                 description=description,
                 canonical=canonical,
-                published=None,
+                published=published,
+                modified=modified,
                 base_url=base_url,
+                image=image,
             ),
             breadcrumb_node(
                 base_url,
@@ -6033,6 +6095,21 @@ def write_models_static_json(artifact: dict) -> int:
     return full_path.stat().st_size
 
 
+def model_description(primary: dict, title: str, org: str) -> str:
+    """The figures people search a model for, each only while it is known."""
+    offer = primary.get("pricing") or {}
+    facts = []
+    if primary.get("price_input_per_1m") is not None and primary.get("price_output_per_1m") is not None:
+        costs = (fmt_model_price(primary[k]).removesuffix("/1M") for k in ("price_input_per_1m", "price_output_per_1m"))
+        facts.append("{} input and {} output per 1M tokens".format(*costs))
+    if offer.get("context_length"):
+        facts.append(f"{page_seeds.tokens(offer['context_length'])} context")
+    if primary.get("aa_intelligence_index") is not None:
+        facts.append(f"intelligence index {fmt_index_value(primary['aa_intelligence_index'])}")
+    lead = f"{title} by {org}" if org else title
+    return clip(f"{lead}: {', '.join(facts) or 'price and scores pending'}. Compare its cost and benchmarks with every other tracked model.", 250)
+
+
 def render_model_pages(base_url: str, artifact: dict) -> list[tuple[str, str | None]]:
     """Render web/models/<url_slug>.html for every distinct base model in
     data/models/latest.json; return sitemap entries. Stale pages for models
@@ -6052,15 +6129,11 @@ def render_model_pages(base_url: str, artifact: dict) -> list[tuple[str, str | N
         primary = primary_by_slug[slug]
         title = squeeze(primary.get("display_name")) or squeeze(primary.get("name")) or slug
         org = squeeze(primary.get("organization"))
-        description = clip(
-            f"{title} on the price/capability frontier: benchmark scores, cost, and community "
-            "signal" + (f" from {org}." if org else "."),
-            250,
-        )
+        description = model_description(primary, title, org)
         canonical = f"{base_url}/models/{slug}"
         published = iso_or_none(primary.get("release_date"))
         html = render_page(
-            title=f"{title} - Models",
+            title=title if "price and scores pending" in description else f"{title}: API pricing, context window and benchmarks",
             description=description,
             canonical=canonical,
             published=published,
@@ -6280,8 +6353,10 @@ def _feed_seed_block(story_sids: set[str], code: str = locales.DEFAULT) -> tuple
     return block, len(cards)
 
 
-def seed_feed_shell(base_url: str, story_sids: set[str]) -> int:
-    """Regenerate the home pages with the latest feed snapshot and home sections spliced in.
+def seed_feed_shell(base_url: str, story_sids: set[str], models: dict | None = None) -> int:
+    """Regenerate the pages of ``render_home`` with their data spliced in: the feed
+    snapshot and home sections, the Playbook, and from ``models`` and the
+    storylines index the pages their scripts draw (``page_seeds``).
 
     Writes ``web/home-sections*.json`` first; it runs after every other page
     is rendered, so a section links only localized pages that exist. Idempotent:
@@ -6290,8 +6365,13 @@ def seed_feed_shell(base_url: str, story_sids: set[str]) -> int:
     """
     seeds = {code: _feed_seed_block(story_sids, code) for code in locales.LOCALES}
     sections = home_sections.write()
+    drawn = page_seeds.build(ROOT / "data", models or {}, load_json(STORYLINES_DIR / "index.json"))
     render_home.write_pages({
-        code: {"sections": home_sections.seed_block(sections[code], code), **({"feed": seeds[code][0]} if seeds[code] else {})}
+        code: {
+            "sections": home_sections.seed_block(sections[code], code),
+            **({"feed": seeds[code][0]} if seeds[code] else {}),
+            **drawn.get(code, {}),
+        }
         for code in locales.LOCALES
     })
     default_seed = seeds[locales.DEFAULT]
@@ -7051,6 +7131,31 @@ def write_i18n_recap_hubs(hubs: dict[tuple[str, str], tuple[str, str]]) -> set[P
     return written
 
 
+def section_dates(
+    days: list[str], weeks: list[str], wiki: dict, foundations: dict, models: dict, skills: dict, storylines: dict
+) -> dict[str, str]:
+    """The day the content behind each section page last changed, from the data."""
+
+    def latest(*values) -> str:
+        return max((str(v)[:10] for v in values if v), default="")
+
+    prices = ((models.get("sources") or {}).get("openrouter") or {}).get("catalog_checked_at")
+    models_day = latest(models.get("generated_at"), prices)
+    edition = load_json(PLAYBOOK_DIR / "latest.json") or {}
+    dates = {
+        "/daily": latest(*days),
+        "/weekly": latest(*map(week_end_date, weeks)),
+        "/storylines": latest(*(sl.get("last_updated") for sl in storylines.get("storylines") or [])),
+        "/playbook": latest(edition.get("date"), edition.get("generated_at"), edition.get("updated_at")),
+        "/map": latest(*(node.get("updated") for node in (wiki.get("nodes") or {}).values())),
+        "/foundations": latest(*(concept.get("updated") for concept in (foundations.get("concepts") or {}).values())),
+        "/models": models_day,
+        "/models/compare": models_day,
+        "/skills": latest(skills.get("generated_at")),
+    }
+    return {path: day for path, day in dates.items() if day}
+
+
 def write_sitemap(
     base_url: str,
     days: list[str],
@@ -7063,18 +7168,27 @@ def write_sitemap(
     i18n_pages: list[tuple[str, str | None]] | None = None,
     skills: list[tuple[str, str | None]] | None = None,
     community_pages: list[tuple[str, str | None]] | None = None,
+    section_dates: dict[str, str] | None = None,
 ) -> int:
     """Write web/sitemap.xml; return the number of URLs.
 
-    ``storylines`` are the ones in the served index. A localized storyline is
-    listed under the same rule: its page outlives the index, its entry does not.
+    ``storylines`` are the ones in the served index and ``stories`` the indexed
+    ones. A localized storyline or story is listed under the same rule: its page
+    outlives the index, its entry does not. ``section_dates`` is when each
+    section page's content last changed (:func:`section_dates`); a page without
+    one, such as a hand-written page, says no date instead of a wrong one.
     """
-    listed = {slug for slug, _ in storylines or []}
-    i18n_pages = [
-        (path, lastmod)
-        for path, lastmod in i18n_pages or []
-        if "/storyline/" not in path or path.rpartition("/")[2] in listed
-    ]
+    listed = {
+        "storyline": {slug for slug, _ in storylines or []},
+        "story": {sid for sid, _ in stories or []},
+    }
+
+    def is_listed(path: str) -> bool:
+        kind, ident = path.split("/")[-2:]
+        return kind not in listed or ident in listed[kind]
+
+    i18n_pages = [(path, lastmod) for path, lastmod in i18n_pages or [] if is_listed(path)]
+    dated = (section_dates or {}).get
     today = datetime.now(timezone.utc).date().isoformat()
     entries: list[tuple[str, str | None, str | None]] = [
         (f"{base_url}/", today, "hourly"),
@@ -7082,32 +7196,32 @@ def write_sitemap(
             (f"{base_url}{locales.get(code).path_prefix}/", today, "hourly")
             for code in locales.others(locales.DEFAULT)
         ),
-        (f"{base_url}/daily", today, "daily"),
-        (f"{base_url}/weekly", today, "weekly"),
-        (f"{base_url}/subscribe", today, "monthly"),
-        (f"{base_url}/storylines", today, "daily"),
-        (f"{base_url}/voices", today, "monthly"),
-        (f"{base_url}/playbook", today, "daily"),
+        (f"{base_url}/daily", dated("/daily"), "daily"),
+        (f"{base_url}/weekly", dated("/weekly"), "weekly"),
+        (f"{base_url}/subscribe", dated("/subscribe"), "monthly"),
+        (f"{base_url}/storylines", dated("/storylines"), "daily"),
+        (f"{base_url}/voices", dated("/voices"), "monthly"),
+        (f"{base_url}/playbook", dated("/playbook"), "daily"),
     ]
     if topics:
-        entries.append((f"{base_url}/map", today, "weekly"))
+        entries.append((f"{base_url}/map", dated("/map"), "weekly"))
         entries += [
             (f"{base_url}/topic/{slug}", lastmod, "weekly") for slug, lastmod in topics
         ]
     if foundations:
-        entries.append((f"{base_url}/foundations", today, "weekly"))
+        entries.append((f"{base_url}/foundations", dated("/foundations"), "weekly"))
         entries += [
             (f"{base_url}/foundations/{slug}", lastmod, "monthly")
             for slug, lastmod in foundations
         ]
     if models:
-        entries.append((f"{base_url}/models", today, "daily"))
-        entries.append((f"{base_url}/models/compare", today, "daily"))
+        entries.append((f"{base_url}/models", dated("/models"), "daily"))
+        entries.append((f"{base_url}/models/compare", dated("/models/compare"), "daily"))
         entries += [
             (f"{base_url}/models/{slug}", lastmod, "weekly") for slug, lastmod in models
         ]
     if skills:
-        entries.append((f"{base_url}/skills", today, "daily"))
+        entries.append((f"{base_url}/skills", dated("/skills"), "daily"))
         entries += [
             (f"{base_url}{path}", lastmod, "daily") for path, lastmod in skills
         ]
@@ -7993,7 +8107,14 @@ def main() -> None:
     days = render_daily_pages(base_url, story_sids, playbook_index, i18n_page_map)
     weeks = render_weekly_pages(base_url, story_sids, playbook_index, i18n_page_map)
     community_pages = render_community_pages(base_url)
-    story_pages, noindexed = render_story_pages(base_url, stories, storyline_of, i18n_page_map, links)
+    story_pages, noindexed = render_story_pages(
+        base_url,
+        stories,
+        storyline_of,
+        i18n_page_map,
+        links,
+        cited_stories(links, {slug: sids for slug, sids in active_members.items() if slug in narrated}),
+    )
     storyline_pages = render_storyline_pages(
         base_url,
         storyline_details,
@@ -8028,9 +8149,11 @@ def main() -> None:
         i18n_pages,
         skills=skill_pages,
         community_pages=community_pages,
+        section_dates=section_dates(days, weeks, wiki, foundations, models_artifact, skills_artifact, index),
     )
     write_robots(base_url)
-    seeded = seed_feed_shell(base_url, story_sids)
+    seeded = seed_feed_shell(base_url, story_sids, models_artifact)
+    llms_txt.write(ROOT / "data", WEB_DIR, base_url, models_artifact)
     og_cards.prune()
     print(
         f"static pages rendered: {len(days)} daily, {len(weeks)} weekly, "

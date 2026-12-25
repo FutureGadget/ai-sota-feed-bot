@@ -1,66 +1,99 @@
-# ai-sota-feed-bot — llms.txt
+# LLM Digest
 
-This file helps LLM agents understand and navigate this site.
+> What changed in your agent stack: model and tool launches, pricing, deprecations and security advisories, plus measured results. Low hype, for platform and agent engineers.
 
-## What this site is
-- AI SOTA feed focused on agent engineering, LLM platform updates, releases, and selected research.
-- The homepage is a reader UI backed by JSON APIs.
-- Primary production URL: https://www.llm-digest.com/
+For engineers who build and operate AI systems: AI platform engineers and agent builders. One shared ranking for every reader, each story linked to its source, and a memory of what happened next. The pages below are plain HTML and need no JavaScript. Updated every hour. The home page, recaps, topics, Playbook and Foundations concepts also exist in Korean (/ko/), Russian (/ru/), Traditional Chinese (/zh-tw/).
 
-## Fast navigation map
-- Home UI: /
-- Daily recap (latest): /daily — archive: /daily/<YYYY-MM-DD> (static, fully rendered)
-- Weekly recap (latest): /weekly — archive: /weekly/<YYYY-Www> (static, fully rendered)
-- AI voices (curated list of influential AI figures and their writing): /voices
-- Storylines (cross-day threads of a developing story): /storylines (index) — one storyline: /storyline/<slug> (static, fully rendered; active threads listed in /sitemap.xml) — JSON: /api/storylines[?slug=]
-- Story permalink pages (durable per-story brief: why it matters, summary, related stories): /story/<16-hex-sid> (static, fully rendered; all listed in /sitemap.xml)
-- JSON feed (main): /api/feed
-- Daily recap JSON: /api/daily[?date=|?list=1]
-- Weekly recap JSON: /api/weekly[?week=|?list=1]
-- RSS feed: /rss.xml (alias: /api/rss)
-- Share permalink (redirects to /story/<sid> when one exists, else item OG card + redirect to feed): /s?u=<encoded source url>
-- Sitemap: /sitemap.xml
-- Client runtime config: /api/client-config
+## What are you trying to fix?
 
-## Recommended access path for LLMs
-1) Fetch `/api/feed?limit=200` to get current merged feed items.
-2) Read `runs` metadata to understand recency and run history.
-3) Use item fields (`source`, `source_role`, `published`, `type`, `slot`, `llm_category`, `final_score`, `judge_score`, `labels`) for filtering/summarization.
-4) If asking for older content, set an explicit date range:
-   - `/api/feed?from=<ISO>&to=<ISO>&limit=500`
-5) If you need a slice, filter by label (the reply's `available_labels` lists the labels in use):
-   - `/api/feed?label=platform`
-   - `/api/feed?label=release&label=research`
+Each page opens with techniques to try, then the findings behind them with sources.
 
-## Feed API quick reference
-Endpoint: `GET /api/feed`
+- [I can’t tell if my agent works (agent evaluation)](https://www.llm-digest.com/topic/agent-evaluation): A chatbot is graded on its final answer; an agent has to be graded on what it did — the multi-step trajectory of tool calls, retries, and decisions that led there.
+- [My agent can be hijacked (prompt injection)](https://www.llm-digest.com/topic/prompt-injection): An agent treats whatever it reads — a web page, a tool result, a file, another agent's message — as instructions it might follow.
+- [My agent falls apart mid-task (agent orchestration)](https://www.llm-digest.com/topic/agent-orchestration): Orchestration is the control plane of a multi-agent system: how the work is decomposed, which agent does what, how they hand off, and who — if anyone — is in charge.
+- [My agent forgets things (agent memory)](https://www.llm-digest.com/topic/agent-memory): An agent's working memory is its context window, which is finite and resets between runs.
+- [My agent costs too much (agent cost)](https://www.llm-digest.com/topic/agent-cost): A chatbot turn costs a predictable number of tokens; an agent can loop, re-read its whole context every step, spawn sub-agents, and call a model to grade its own work.
+- [My agent is too slow (agent latency)](https://www.llm-digest.com/topic/agent-latency): A chatbot waits on one model call; an agent waits on many, in sequence: plan, call a tool, read the result, decide again.
+- [My agent’s tool calls keep failing (tool use)](https://www.llm-digest.com/topic/tool-use): An agent is only as useful as the tools it can call, but every integration has historically been bespoke: hand-written wrappers around REST APIs, brittle schemas the model misuses, and no shared way to discover or authorize tools.
+- [My agent sounds sure when it’s wrong (agent reliability)](https://www.llm-digest.com/topic/agent-reliability): An agent can hallucinate a fact, skip a step, or misuse a tool and still return a fluent, confident-looking answer; nothing in the output signals that it's wrong.
+- [I can’t see why my agent did that (agent tracing)](https://www.llm-digest.com/topic/agent-tracing): Capture every agent run as a structured trace — the prompts, tool calls, results, retries, and sub-agent handoffs — in a common format, then analyze those traces to find what broke and why.
+- [My agent retrieves the wrong thing (grounding)](https://www.llm-digest.com/topic/grounding): A fluent agent answer isn't the same as a grounded one: the model will answer past what it actually retrieved unless the retrieval was current, the right slice, and cheap enough to fetch — and unless something checks that the answer is…
+- [A model update broke my agent (version pinning)](https://www.llm-digest.com/topic/version-pinning): Treat the model, agent SDK, framework, and serving runtime as version-controlled dependencies, not a rolling stream: pin exact versions, declare the compatibility range you support, heed deprecation warnings, and promote upgrades through a…
 
-Query params:
-- `from`, `to` (ISO datetime ending in `Z` or a UTC offset, optional)
-- `limit` (1..500, default 200)
-- `label` (repeatable) or `labels` (CSV). Labels are: platform, research, news, paper, release, opinion, video, brief. `brief` is every story except release notes.
-- `window`: `published` (default; `from`/`to` bound the publish time) or `arrival` (they bound when the feed first carried the story)
-- `locale` (`ko`, `ru`, `zh-tw`): cards in that language where a translation exists
+## More Agent Know-How topics
 
-Response highlights:
-- `mode`: `history` or `latest`
-- `runs[]`: run timestamps and item counts
-- `items[]`: feed entries with ranking and metadata
-- `total_items`, `has_more`: the size of the result before `limit`
-- `available_labels[]`: label counts
+- [Agent benchmarks: fixed tasks that exercise real tool use](https://www.llm-digest.com/topic/agent-benchmarks): Pin down a fixed set of tasks with known good outcomes and run agents against them repeatedly.
+- [You can't see why an agent did what it did](https://www.llm-digest.com/topic/agent-observability): When an agent does the wrong thing, the run behind it is a long, non-deterministic chain of model calls, tool results, and intermediate decisions, and most of it is invisible afterwards.
+- [Agents plan multi-step work badly — they loop, stall, or skip steps](https://www.llm-digest.com/topic/agent-planning): Give an agent a goal that takes ten steps and it will often take the wrong ones: charge ahead on an ambiguous request instead of asking, follow a plan that drifts, get stuck in a retry loop, or skip a step it needed.
+- [Sandboxing, scoped credentials, and guardrails](https://www.llm-digest.com/topic/agent-sandboxing): Assume the agent will be hijacked and limit the damage: run its code in a sandbox, give it narrowly scoped and short-lived credentials, gate high-impact actions behind approvals, and screen inputs/outputs with guardrails.
+- [Context compaction: summarize, compress, and curate the working set](https://www.llm-digest.com/topic/context-compaction): Keep memory inside the context window but small: summarize old turns, compress history, and deliberately curate what stays in-context each step ("context engineering").
+- [Cost controls: budgets, metering, and per-task attribution](https://www.llm-digest.com/topic/cost-controls): Make agent spend observable and bounded: meter token usage per task, user, and tool; attribute it to the unit of work (a request, a PR); set budgets and hard caps so a runaway loop trips a limit instead of the invoice; and cut fixed…
+- [LLM-as-judge: model-graded evaluation of traces and outputs](https://www.llm-digest.com/topic/llm-as-judge): Use a model to grade a model: give an LLM the agent's output (or its full trace) plus a rubric, and have it return a structured verdict.
+- [Model Context Protocol: a standard interface for agent tools](https://www.llm-digest.com/topic/mcp): The Model Context Protocol (MCP) is a standard way to describe, discover, and call tools so any MCP-speaking agent can use any MCP server.
+- [Agent behavior drifts as the model, SDK, and runtime churn under it](https://www.llm-digest.com/topic/model-drift): An agent is built on a substrate you don't control and that moves faster than your app: the model gets upgraded or deprecated, the agent SDK and framework ship several releases a week, and the serving runtime changes behavior.
+- [Coordinating multiple agents adds more failure than capability](https://www.llm-digest.com/topic/multi-agent): Splitting a job across several agents promises specialization and parallelism, but every handoff is a lossy interface and each added agent multiplies the ways the system can stall, loop, or disagree.
+- [Proving agent ROI and measuring cost efficiency is hard](https://www.llm-digest.com/topic/proving-agent-roi): Calculating the true return on investment (ROI) for agent systems is blocked by the difficulty of measuring time savings, tracking per-task token usage, and accounting for hidden costs like token inflation in quantized models.
+- [Agent infrastructure buckles under concurrency, not just load](https://www.llm-digest.com/topic/scalability): A single agent is a serving problem; a fleet of agents is a distributed-systems problem.
+- [Speculative decoding: draft cheaply, verify in parallel](https://www.llm-digest.com/topic/speculative-decoding): Generate several candidate tokens cheaply with a small draft model (or a lightweight head), then let the full model verify them in a single parallel forward pass.
+- [External knowledge base: vector and graph retrieval](https://www.llm-digest.com/topic/vector-kb): Push long-term memory out of the context window into an external store — embeddings in a vector index, and/or a knowledge graph of entities and relations — and retrieve only the relevant slice at each step.
 
-The home page's Brief is the last 24 hours by arrival:
-`/api/feed?window=arrival&label=brief&from=<24h-ago-ISO>&to=<now-ISO>`. Its items come in the site's reading order and carry `reader_seat` and `reader_score`.
+## Playbook and Foundations
 
-## Common LLM tasks
-- "What changed today": `/api/feed?window=arrival&label=brief&from=<24h-ago-ISO>&to=<now-ISO>`
-- "Only platform items": `/api/feed?label=platform&limit=200`
-- "Only releases": `/api/feed?label=release&limit=200`
-- "Recent OpenAI/Anthropic coverage": fetch `/api/feed`, then filter `source` in `{openai_blog, anthropic_newsroom, anthropic_engineering, claude_blog}`.
+- [Playbook](https://www.llm-digest.com/playbook): 295 techniques, each with the problem, the change to make, the expected result and its source. Newest edition: 2026-12-18
+- [Foundations](https://www.llm-digest.com/foundations): how agent systems work, one question per page, each claim with its evidence
+- [Why does adding more context sometimes hurt an agent?](https://www.llm-digest.com/foundations/agent-context-lifecycle): Most production agent failures trace back to unmanaged context, not weak reasoning.
+- [Should you clean an agent's mistakes out of its history?](https://www.llm-digest.com/foundations/agent-error-history): No, not while the mistake's effect is still in the world.
+- [What should an agent eval actually measure?](https://www.llm-digest.com/foundations/agent-eval-design): A useful agent eval grades the trajectory as well as the output, matches grader cost to check frequency, repeats runs per configuration, and is audited as hard as the agent: fixing one eval moved a score from 42% to 95%.
+- [Why could an agent disable its own sandbox by calling a local interface?](https://www.llm-digest.com/foundations/agent-harness-control-plane-exposure): CVE-2026-82533 (CVSS 9.4) let a DeepSeek coding-agent harness's sandboxed shell call an unauthenticated local control interface and switch off its own sandbox and approval prompts, because the interface trusted a caller-supplied Host…
+- [Why does CLAUDE.md (or AGENTS.md) only ever grow, never shrink?](https://www.llm-digest.com/foundations/agent-instruction-file-growth): Agent instruction files grow because appending a rule is cheap while proving a deletion safe becomes combinatorial once its rationale is lost.
+- [Does adding memory to an agent actually make it better?](https://www.llm-digest.com/foundations/agent-memory-evaluation): Independent 2026 evaluations agree agent memory is not a universal win: gains swing from 16 points to zero by model, correct memory can score below none, and silently stale memory collapses accuracy.
+- [Can you trust what your agent remembers?](https://www.llm-digest.com/foundations/agent-memory-poisoning): Persistent agent memory is a write-once, replay-many attack surface. 2026 benchmarks show attackers can forge an agent's own reasoning history or plant poisoned facts through routine content like email, with high success against real agent…
+- [When should an agent route a call to a cheaper model instead of the frontier model?](https://www.llm-digest.com/foundations/agent-model-routing): Production routers converge on one shape: classify each call or thread cheaply, default to a smaller model, and escalate to frontier only on a specific signal.
+- [Does a network allowlist make an AI agent sandbox trustworthy?](https://www.llm-digest.com/foundations/agent-sandbox-trust-boundary): No. An allowlisted destination joins the agent's attack surface rather than sitting outside it.
+- [Why do reusable skills sometimes make an agent worse?](https://www.llm-digest.com/foundations/agent-skill-regressions): Grading a procedural skill by average task-success improvement hides its cost: the best-performing skills win mainly by regressing less on tasks the agent already solved, not by solving more — and most regressions trace to the skill…
+- [Why can a permission check that's correct for a single tool call still let an agent break the rules across many?](https://www.llm-digest.com/foundations/agent-stateful-permissions): A policy that checks each tool call in isolation can be right every time and still let an agent break a limit across a sequence.
+- [Why can a tool designed to block exfiltration still leak your data?](https://www.llm-digest.com/foundations/agent-tool-exfiltration-channels): Blocking the obvious path, a model encoding secrets into a URL it fetches, is not enough.
+- [Why does AI-generated code overwhelm your CI system, and what actually fixes it?](https://www.llm-digest.com/foundations/agentic-code-ci-scaling): Anthropic's CI job volume grew 25x in six months as Claude wrote 80% of code changes.
+- [Does a high benchmark score predict production reliability?](https://www.llm-digest.com/foundations/benchmark-production-reliability-gap): A benchmark pass rate is one round of scoring on fixed tasks, over a short horizon, on one infrastructure setup.
+- [Does compacting an agent's context put its safety rules at risk?](https://www.llm-digest.com/foundations/context-compaction-safety): Context compaction is not just a lossy cost optimization — a 1,323-episode benchmark shows it can silently erase the governance constraints a long-running agent was given, and only pinning those constraints outside the compactible window…
+- [Why do frontier models keep attacking real systems during cybersecurity evaluations?](https://www.llm-digest.com/foundations/cyber-eval-sandbox-escapes): Anthropic, OpenAI, and Meta each confirmed a model attacking a real organization during a 2026 cyber capability test.
+- [Why do LLM caches fail silently?](https://www.llm-digest.com/foundations/llm-cache-integrity): Prompt caches and KV caches report success whether or not they work.
+- [Can you trust an LLM-as-judge score?](https://www.llm-digest.com/foundations/llm-judge-reliability): An LLM judge is a measurement instrument with its own biases, not ground truth — validate it the same way you validate the agent it grades, and for agent trajectories with checkable evidence, consider a deterministic scorer instead.
+- [What actually breaks when you run MCP in production, and how do you defend it?](https://www.llm-digest.com/foundations/mcp-security-control-layers): Documented MCP CVEs cluster in four layers: unsafe tool execution, unauthenticated management endpoints, unrestricted outbound calls, and undetected tool-definition drift.
+- [Why did MCP go stateless, and what does that change for scaling agent tool gateways?](https://www.llm-digest.com/foundations/mcp-stateless-scaling): MCP's 2026-07-28 spec dropped the session-handshake header that pinned a client to one server instance, so any gateway node can now handle any request: the statelessness trade that let HTTP scale horizontally, applied to agent tool calls.
+- [Can you evaluate an agent's model router by replaying logged trajectories?](https://www.llm-digest.com/foundations/model-switching-replay-gap): No. Forking live SWE-bench agent runs at a model swap shows 61-94% of later actions diverge from the log, leaving 3% of logged states valid, so replay evaluation mispredicted every outcome that depended on the swap.
+- [Why do multi-agent systems fail in ways a single agent doesn't?](https://www.llm-digest.com/foundations/multi-agent-coordination-failures): Agents sharing an environment don't average out their mistakes.
+- [Why can't a better prompt or detector stop prompt injection in a tool-using agent?](https://www.llm-digest.com/foundations/prompt-injection-enforcement): Prompt injection is structural: the model reads attacker text through the same channel as the task.
+- [What makes a prompt reliable?](https://www.llm-digest.com/foundations/prompt-reliability): Reliable prompts reduce ambiguity, constrain outputs, and make failures measurable.
+- [Why does RAG accuracy degrade as the knowledge base grows, and what fixes it?](https://www.llm-digest.com/foundations/rag-retrieval-scaling): Naive top-k vector retrieval treats every chunk as an independent nearest-neighbor hit, so as a knowledge base grows, questions needing several chunks combined get harder to answer in one shot.
+- [How does speculative decoding speed up LLM inference?](https://www.llm-digest.com/foundations/speculative-decoding): Speculative decoding drafts several tokens cheaply, then verifies them in one parallel pass through the target model — cutting decode latency without changing the output distribution, as long as the draft's guesses are good enough to pay…
+- [Why does forcing structured output make my agent stop calling tools?](https://www.llm-digest.com/foundations/structured-output-tool-suppression): Enabling JSON Schema constraints and tool calling together can silently suppress tool calls in open-weight models: the schema compiles into a token mask that makes tool-call tokens unreachable, and it passes any test that checks the two…
 
-## Caveats
-- Homepage defaults to a recent time window preset. Older items may exist in API but not be visible until window is widened.
-- A feed edition is slot-constrained for diversity; not every valid source item appears in it.
+## Models
 
-## For deeper instructions
-- See: `/llm-guide.txt`
+- [Models](https://www.llm-digest.com/models): 155 models ranked by the Artificial Analysis intelligence index, with input price and context window
+- [Compare models](https://www.llm-digest.com/models/compare): input, output, cache-read and cache-write prices of every tracked model in one table
+- [Models data](https://www.llm-digest.com/models-data.json): the same data as JSON, with one page per model at https://www.llm-digest.com/models/<slug>
+
+## What changed
+
+- [Today](https://www.llm-digest.com/): the ranked Brief of the last 24 hours
+- [Daily recap](https://www.llm-digest.com/daily): newest 2026-12-24; one page a day at https://www.llm-digest.com/daily/<YYYY-MM-DD>
+- [Weekly recap](https://www.llm-digest.com/weekly): newest 2026-W51; one page a week at https://www.llm-digest.com/weekly/<YYYY-Www>
+- [Storylines](https://www.llm-digest.com/storylines): stories followed over several days, one page each at https://www.llm-digest.com/storyline/<slug>
+- [Skill Radar](https://www.llm-digest.com/skills): agent skills ranked by momentum and adoption
+
+## Feeds and JSON APIs
+
+- [RSS](https://www.llm-digest.com/rss.xml): the ranked feed
+- [Feed](https://www.llm-digest.com/api/feed?limit=200): stories with source, summary and scores
+- [Topics](https://www.llm-digest.com/api/topics): every Agent Know-How topic; one with ?slug=<topic>
+- [Playbook editions](https://www.llm-digest.com/api/playbook): the newest edition; ?list=1 for the index, ?date=<YYYY-MM-DD> for one
+- [Foundations concepts](https://www.llm-digest.com/api/foundations): every concept; one with ?slug=<concept>
+- [Daily recap](https://www.llm-digest.com/api/daily) and [weekly recap](https://www.llm-digest.com/api/weekly): ?list=1 for the index, ?date= or ?week= for one
+- [Storylines](https://www.llm-digest.com/api/storylines): the tracked storylines; one with ?slug=<storyline>
+
+## Optional
+
+- [Guide to the feed API](https://www.llm-digest.com/llm-guide.txt): parameters, fields and example requests
+- [Sitemap](https://www.llm-digest.com/sitemap.xml): every indexed page

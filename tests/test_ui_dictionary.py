@@ -178,8 +178,9 @@ class KeyUsageTest(unittest.TestCase):
             named |= set(re.findall(r"""ui\[['"]([\w.]+)['"]\]""", python_side))
         # Notification text the push sender writes in each reader's language, the
         # headings of the home sections' crawler copy, and the web app manifests'
-        # shortcut and screenshot labels, and the bar, menu and footer.
-        for writer in ("push_notify.py", "home_sections.py", "render_home.py", "site_chrome.py"):
+        # shortcut and screenshot labels, the bar, menu and footer, and the page
+        # content drawn at build time.
+        for writer in ("push_notify.py", "home_sections.py", "render_home.py", "site_chrome.py", "page_seeds.py"):
             named |= literal_keys((ROOT / "pipeline" / writer).read_text(encoding="utf-8"))
         dead =sorted(set(locales.ui(DEFAULT)) - named)
         self.assertEqual(dead, [], "remove keys nothing uses from config/ui/*.json")

@@ -191,3 +191,16 @@ Regression coverage: `tests/test_playbook_surface.py`.
   synchronization remains an external operational step.
 - Not yet wired: static per-edition SEO pages and an "add to Playbook"
   affordance from a feed item. These are deliberate fast-follows.
+
+## The page without JavaScript (2026-12-25)
+
+`pipeline/page_seeds.py` writes the newest edition into the HTML of `/playbook`
+in every language, with the markup `renderEdition()` draws, so the script
+replaces it with the same content and nothing moves. Below it, a closed "All
+techniques, by topic" block links every technique on its topic page. It takes
+the place of a list of editions, because `?date=` needs the script. A link to
+another edition shows the loading line at once and never the newest edition.
+Every deploy renders the regions again (`PAGE_SEEDS` in
+`pipeline/render_home.py`); the committed copy can be older than the data.
+`tests/test_page_seeds.py` runs the page's own script in Node and fails when
+its markup differs from the Python copy: change both together.

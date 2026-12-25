@@ -294,7 +294,8 @@ class SiteChromeContractTest(unittest.TestCase):
 
     def test_client_rendered_shells_hold_the_fold_while_loading(self) -> None:
         # Without the reserve the footer paints under a one-line placeholder and
-        # the first render shoves it off screen (CLS 0.53-0.74 measured).
+        # the first render shoves it off screen (CLS 0.53-0.74 measured). The
+        # HTML holds the default view; a link to another one waits in the state.
         shells = {
             "storyline.html": "content",
             "models.html": "radar",
@@ -305,10 +306,8 @@ class SiteChromeContractTest(unittest.TestCase):
             with self.subTest(filename=filename):
                 html = (ROOT / "web" / filename).read_text(encoding="utf-8")
                 self.assertIn("section:has(> .state-loading) { min-height:100vh; }", html)
-                self.assertRegex(
-                    html,
-                    rf'<section id="{section}"[^>]*>\s*<div class="state state-loading"',
-                )
+                self.assertRegex(html, rf'<section id="{section}"[^>]*><!-- [\w-]+-seed:start --><(?!div class="state)')
+                self.assertRegex(html, rf"getElementById\('{section}'\)\.innerHTML = '<div class=\"state state-loading\"")
 
     def test_generated_page_uses_shared_chrome(self) -> None:
         html = render.render_page(

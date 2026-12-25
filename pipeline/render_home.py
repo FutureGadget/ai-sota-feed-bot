@@ -80,21 +80,37 @@ WEB_DIR = ROOT / "web"
 SITE_URL = "https://www.llm-digest.com"
 MANIFEST_BASE_PATH = ROOT / "config" / "webmanifest.json"
 
+
+def seed_markers(name: str) -> tuple[str, str]:
+    """The comments that open and close a page's generated region ``name``."""
+    return f"<!-- {name}-seed:start -->", f"<!-- {name}-seed:end -->"
+
+
+def seed(name: str, html: str) -> str:
+    """``html`` as region ``name``, markers included."""
+    start, end = seed_markers(name)
+    return f"{start}{html}{end}"
+
+
 # The crawler-visible feed snapshot lives between these markers inside
 # ``<section id="list">``. ``render_static_pages.py`` owns its content (it
 # changes with every feed run); the template only carries the empty region.
-FEED_SEED_START = "<!-- feed-seed:start -->"
-FEED_SEED_END = "<!-- feed-seed:end -->"
+FEED_SEED_START, FEED_SEED_END = seed_markers("feed")
 # The crawler-visible copy of the home sections, inside ``<section
 # id="homeSections">``; ``home_sections.py`` writes it from the same payload as
 # ``web/home-sections*.json``.
-SECTIONS_SEED_START = "<!-- sections-seed:start -->"
-SECTIONS_SEED_END = "<!-- sections-seed:end -->"
+SECTIONS_SEED_START, SECTIONS_SEED_END = seed_markers("sections")
 # Generated regions of the home page, by name. Like the feed snapshot, each is
 # data: a template-only rebuild keeps what the page already has.
-SEED_REGIONS = {
-    "feed": (FEED_SEED_START, FEED_SEED_END),
-    "sections": (SECTIONS_SEED_START, SECTIONS_SEED_END),
+SEED_REGIONS = {name: seed_markers(name) for name in ("feed", "sections")}
+# The same of every page that has them. ``page_seeds.py`` writes the content of
+# the pages other than home.
+PAGE_SEEDS = {
+    "index": tuple(SEED_REGIONS),
+    "playbook": ("playbook-meta", "playbook", "playbook-topics"),
+    "models": ("models-meta", "models"),
+    "models-compare": ("compare-mix", "compare-coverage", "compare-prices", "compare-freshness"),
+    "storyline": ("storylines-meta", "storylines"),
 }
 
 class Page(NamedTuple):
@@ -106,14 +122,13 @@ class Page(NamedTuple):
     needs_data: str | None = None
 
 
-# The home page alone carries the feed snapshot.
 PAGES = {
     "index": Page("index.html", "index.html", "/"),
     "subscribe": Page("subscribe.html", "subscribe.html", "/subscribe"),
     # What the service worker (web/sw.js) shows when a page navigation has no
     # network. Self-contained, noindex, and never in the sitemap.
     "offline": Page("offline.html", "offline.html", "/offline"),
-    # A client shell over /api/playbook. In a language with no translated
+    # Draws /api/playbook over the edition in its HTML. In a language with no translated
     # editions it would show English cards under that language's chrome.
     "playbook": Page("playbook.html", "playbook.html", "/playbook", needs_data="playbook"),
 }
@@ -251,14 +266,14 @@ def _manifest_text(code: str) -> str:
 SOURCE_NAMES_PATH = WEB_DIR / "source-names.json"
 
 
-def _data_files() -> dict[Path, str]:
+def _data_files(seeds: Mapping[str, str] | None = None) -> dict[Path, str]:
     """Generated files that need no template: each language's manifest, the source
     names, the hand-written shells with their current chrome, and the UI text
     script of every language but the default."""
     files = {manifest_path(code): _manifest_text(code) for code in locales.LOCALES}
     files[SOURCE_NAMES_PATH] = json.dumps(source_labels.source_names(), ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     for name in SHELLS:
-        files[WEB_DIR / f"{name}.html"] = render_shell(name)
+        files[WEB_DIR / f"{name}.html"] = render_shell(name, seeds)
     for code in locales.others(locales.DEFAULT):
         files[ui_text_path(code)] = ui_text_script(code)
     return files
@@ -490,8 +505,8 @@ def template_path(page: str = "index") -> Path:
 
 
 def seed_region(html: str, name: str = "feed") -> str | None:
-    """The marker-delimited region ``name`` of ``SEED_REGIONS`` in ``html``, markers included."""
-    start_marker, end_marker = SEED_REGIONS[name]
+    """The marker-delimited region ``name`` of ``PAGE_SEEDS`` in ``html``, markers included."""
+    start_marker, end_marker = seed_markers(name)
     start = html.find(start_marker)
     end = html.find(end_marker)
     if start == -1 or end == -1 or end < start:
@@ -499,42 +514,47 @@ def seed_region(html: str, name: str = "feed") -> str | None:
     return html[start : end + len(end_marker)]
 
 
-def _with_seed(html: str, name: str, seed: str) -> str:
+def _with_seed(html: str, name: str, block: str) -> str:
     region = seed_region(html, name)
     if region is None:
-        raise ValueError(f"home template has no {name}-seed markers")
-    return html.replace(region, seed, 1)
+        raise ValueError(f"the page has no {name}-seed markers")
+    return html.replace(region, block, 1)
 
 
 def render(code: str, template: str, *, seeds: Mapping[str, str] | None = None, page: str = "index") -> str:
     """One language's page.
 
-    ``seeds`` maps a ``SEED_REGIONS`` name to its block (markers included): the
+    ``seeds`` maps a ``PAGE_SEEDS`` name to its block (markers included): the
     feed snapshot from ``render_static_pages.py``, the sections copy from
-    ``home_sections.py``. A region with no block keeps what the generated file
+    ``home_sections.py``, the Playbook from ``page_seeds.py``. A region with no block keeps what the generated file
     already has, so a template-only rebuild never blanks it.
     """
     html = substitute(template, code, page)
-    if page == "index":
-        path = output_path(code)
+    if page in PAGE_SEEDS:
+        path = output_path(code, page)
         current = path.read_text(encoding="utf-8") if path.is_file() else ""
-        for name in SEED_REGIONS:
-            seed = (seeds or {}).get(name) or seed_region(current, name)
-            if seed is not None:
-                html = _with_seed(html, name, seed)
+        for name in PAGE_SEEDS[page]:
+            block = (seeds or {}).get(name) or seed_region(current, name)
+            if block is not None:
+                html = _with_seed(html, name, block)
     head, sep, rest = html.partition("\n")
     return f"{head}\n{banner(page)}\n{rest}" if sep else html
 
 
 # The hand-written pages in web/. Everything else in them is edited there; their
-# bar, menu and footer come from site_chrome.py.
+# bar, menu and footer come from site_chrome.py and their seeds from page_seeds.py.
 SHELLS = ("daily", "weekly", "storyline", "voices", "updates", "reader-order", "models", "models-compare")
 
 
-def render_shell(name: str) -> str:
-    """A hand-written page with the current bar, menu and footer."""
+def render_shell(name: str, seeds: Mapping[str, str] | None = None) -> str:
+    """A hand-written page with the current bar, menu and footer, and its
+    ``PAGE_SEEDS`` regions from ``seeds``. A region with no block stays as it is."""
+    html = (WEB_DIR / f"{name}.html").read_text(encoding="utf-8")
     try:
-        return site_chrome.refresh((WEB_DIR / f"{name}.html").read_text(encoding="utf-8"), locales.DEFAULT, lambda path: path)
+        for region in PAGE_SEEDS.get(name, ()):
+            if (seeds or {}).get(region):
+                html = _with_seed(html, region, seeds[region])
+        return site_chrome.refresh(html, locales.DEFAULT, lambda path: path)
     except ValueError as error:
         raise ValueError(f"web/{name}.html: {error}") from None
 
@@ -542,10 +562,10 @@ def render_shell(name: str) -> str:
 def write_pages(seeds: Mapping[str, Mapping[str, str]] | None = None) -> list[Path]:
     """Write every page in every language; returns the paths that changed.
 
-    ``seeds`` holds each language's home page regions (see :func:`render`).
+    ``seeds`` holds each language's page regions (see :func:`render`).
     """
     changed: list[Path] = []
-    for path, text in _data_files().items():
+    for path, text in _data_files((seeds or {}).get(locales.DEFAULT)).items():
         if not path.is_file() or path.read_text(encoding="utf-8") != text:
             path.write_text(text, encoding="utf-8")
             changed.append(path)
@@ -553,8 +573,7 @@ def write_pages(seeds: Mapping[str, Mapping[str, str]] | None = None) -> list[Pa
         template = template_path(page).read_text(encoding="utf-8")
         for code in page_locales(page):
             path = output_path(code, page)
-            seed = (seeds or {}).get(code) if page == "index" else None
-            html = render(code, template, seeds=seed, page=page)
+            html = render(code, template, seeds=(seeds or {}).get(code), page=page)
             if path.is_file() and path.read_text(encoding="utf-8") == html:
                 continue
             path.parent.mkdir(parents=True, exist_ok=True)

@@ -336,7 +336,8 @@ are redone: old story and recap pages by those translators stay as they are.
   the target locale matches the browser language.
 - Korean pages always show the `EN` action.
 - The sitemap includes localized URLs only when translations are fresh, and a
-  localized storyline only while the storyline is in the served index.
+  localized storyline only while the storyline is in the served index. A
+  localized story is listed only when its English page is indexed.
 - Translation validation fails on lost URLs, placeholders, model names, or stale
   `source_hash` values.
 

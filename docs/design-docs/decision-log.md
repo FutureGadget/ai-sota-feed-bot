@@ -1,5 +1,13 @@
 # Decision Log
 
+## 2026-12-25 (Page content in the HTML; only story pages with substance are indexed)
+
+- **Decision:** `pipeline/page_seeds.py` writes the content of `/playbook`, `/models`, `/models/compare` and `/storylines` into the HTML, and the page scripts draw the same markup over it. `pipeline/llms_txt.py` generates `llms.txt` and `llm-guide.txt`. A story page is indexed only when an editor's page cites it, or when it is on topic and shows 50 words of its own.
+- **Context / Problem:** Those four pages held 57 to 77 words without JavaScript, so crawlers and AI assistants saw empty pages. About 96% of 12,800 story pages held under 50 words.
+- **Rationale:** One set of data makes both copies, and `tests/test_page_seeds.py` compares them. The rule runs at each render, so a story that a recap cites tomorrow is indexed tomorrow.
+- **Impact:** About 7,000 fewer sitemap URLs. Pages are 13 to 58 KB larger. Search impressions may drop at first.
+- **Rollback:** Revert the commit; the next deploy restores the pages.
+
 ## 2026-12-25 (One header, menu and footer)
 
 - **Decision:** `pipeline/site_chrome.py` owns every site link. The header always shows Today, Recaps, Agent Know-How and Models; the menu lists destinations first; every page has the same footer. Home search finds Agent Know-How topics by problem phrase. The 3D view on `/map` is removed. Skill Radar, Community, Voices and Updates are in the footer only.

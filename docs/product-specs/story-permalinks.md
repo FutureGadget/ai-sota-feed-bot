@@ -30,3 +30,18 @@ two-column ruled layout on wide screens and stacks on mobile.
 
 Light/dark themes, visible keyboard focus, 44 px actions, and reduced-motion
 behavior follow the site-wide accessibility contract.
+
+## Which story pages search engines index (2026-12-25)
+
+Every stored story keeps its page, so a shared link always opens. A page is in
+the sitemap and open to indexing only when one of these is true:
+
+- A daily or weekly recap, a topic, a Playbook card, a Foundations concept or
+  an active narrated storyline cites it (`cited_stories`).
+- It is on topic and shows at least 50 words of its own, headline aside
+  (`STORY_INDEX_MIN_WORDS`, `story_words`).
+
+Every other page says `noindex,follow` and is left out of the sitemap, in every
+language. The rule runs at each render, so a story that a recap cites tomorrow
+is indexed tomorrow. Code: `render_story_pages` in
+`pipeline/render_static_pages.py`; test: `tests/test_search_surface.py`.
