@@ -52,6 +52,9 @@ web/map.html + web/topic/*.html        /api/topics, /api/topics?slug=
   (`config/wiki_schema.md`) — valid/unique slugs, a known area on every topic, no
   dangling edges, edges symmetrized, and **every evidence sid + storyline slug
   must resolve** — so a broken page fails the build before it can ship.
+- **The source is opened before an entry is written.** The curator reads the page
+  behind every story it cites, not the feed summary, and files nothing it cannot
+  open or that does not support the claim.
 
 ## Schema & taxonomy
 The areas, page format, the three operations (ingest / lint / query),
