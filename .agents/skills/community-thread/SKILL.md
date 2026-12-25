@@ -188,8 +188,7 @@ Fix every `COMMUNITY_INVALID` line and re-run until `COMMUNITY_OK`. A
 `literal translation` line names a phrase from the table above: rewrite that
 Korean line in your own words, not by swapping in the suggestion blindly. The calling
 recap skill's index rebuild then renders `/community`, the post pages
-(`/community/<kind>/<id>`, `/ko/community/<kind>/<id>`), and the teaser on the
-recap page. The email digest picks the post up from the same file.
+(`/community/<kind>/<id>`, `/ko/community/<kind>/<id>`).
 
 ## Commit
 Stage `data/community/` (the post and the `index.json` the rebuild rewrites),

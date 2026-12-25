@@ -19,7 +19,7 @@ import argparse
 import subprocess
 import sys
 
-from daily_common import DATE_FILE_RE, DAILY_DIR, ROOT, load_json, validate_recap, write_json
+from daily_common import DATE_FILE_RE, DAILY_DIR, ROOT, load_json, topic_choices, validate_recap, write_json
 
 
 def main() -> None:
@@ -33,9 +33,11 @@ def main() -> None:
 
     entries = []
     errors_total = 0
+    # Only the recap being written must name a live topic; an older one may outlive its topic.
+    topics = {t["topic"] for t in topic_choices()}
     for path in recap_files:
         data = load_json(path, None)
-        errs = validate_recap(data)
+        errs = validate_recap(data, topics if path == recap_files[-1] else None)
         if errs:
             errors_total += len(errs)
             print(f"[invalid] {path.name}:", file=sys.stderr)

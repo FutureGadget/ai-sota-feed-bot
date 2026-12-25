@@ -7,6 +7,7 @@ caps:
     recap:
       max_cards_by_role: {community: 6}
       since: "2026-11-25"   # recaps dated before this are not checked
+      max_actions: 3        # cards with a `do_this` (pipeline/recap_fields.py)
 
 Roles come from ``pipeline/editorial.py`` ``source_role`` (the same map the
 feed's caps use). A recap whose date id sorts before ``since`` is left alone,
@@ -39,6 +40,7 @@ def recap_caps(deck: str, cfg: dict[str, Any] | None = None) -> dict[str, Any]:
     return {
         "max_cards_by_role": {str(k): int(v) for k, v in (spec.get("max_cards_by_role") or {}).items()},
         "since": str(spec.get("since") or ""),
+        "max_actions": int(spec.get("max_actions") or 0),
     }
 
 

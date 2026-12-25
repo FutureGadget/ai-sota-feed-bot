@@ -434,6 +434,13 @@ accumulated ranked pool (calendar ranges):
   bundles the agent reads (excluded from deploys). Recap input and output
   articles preserve optional `publisher_name` and `publisher_domain` fields so
   renderers can credit the syndicated outlet instead of the aggregator feed.
+  An output article may also carry `do_this`, `do_this_quote` and `topic`
+  (`pipeline/recap_fields.py`; rules in
+  `docs/product-specs/recap-playbook-integration.md`). An input bundle offers
+  the slugs in `topics[]` (`topic`, `area`, `title`, `summary`), marks an
+  article one of the last three recaps carried with `previously_covered` (the
+  recap id) and `previous_title`, and counts those in its own
+  `previously_covered`.
   Input bundles carry `late_arrivals` (articles flagged `late_arrival: true`:
   published up to 3 days before the window and first seen in a feed run the
   previous bundle did not read, which is a run after its `runs_through`,
@@ -501,7 +508,7 @@ accumulated ranked pool (calendar ranges):
   `pipeline/recap_i18n.py` (same artifact format as the other surfaces:
   `locale`, `source_path`, `source_hash`, `translated_at`, `model`,
   `review_status`, `title`, `description`, `intro`, `highlights`,
-  `categories[].{name,summary,articles[].{url,title,summary}}`). Read by the
+  `categories[].{name,summary,articles[].{url,title,summary,do_this?}}`). Read by the
   `/ko/` recap pages and the Korean email edition. `source_hash` ignores the
   recap's `video` field.
 - `data/community/daily/<YYYY-MM-DD>.json`, `data/community/weekly/<YYYY-Www>.json` —
@@ -510,8 +517,7 @@ accumulated ranked pool (calendar ranges):
   {style: "dcinside", …}}}`. Each thread has `board`, `title`, `author`, optional
   `tag`/`score`, `body`, `refs` (recap article URLs only), and `comments[]`
   (`author`, `tag?`, `score?`, `body`, `refs?`, `is_op?`, one level of
-  `replies`). Validated and rendered by `pipeline/community.py`; read by
-  `publish/publish_email.py`; not synced to R2. Spec:
+  `replies`). Validated and rendered by `pipeline/community.py`; not synced to R2. Spec:
   `docs/product-specs/community.md`
 - `data/community/index.json` - the published Community posts: those
   `community.validate()` accepts that have an English thread, as a list of

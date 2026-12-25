@@ -605,8 +605,10 @@ def compile_wiki() -> tuple[dict, Errors]:
     entries = load_entries(pages, errors)
     symmetrize(pages, errors)
     index = build_index(pages, entries, errors)
-    for slug, sources in sorted(topic_links.linked_topics(DATA_DIR).items()):
+    linked, recaps = topic_links.linked_topics(DATA_DIR), topic_links.recap_topics(DATA_DIR)
+    for slug in sorted(linked.keys() | recaps.keys()):
         if slug not in pages:
+            sources = linked.get(slug, []) + recaps.get(slug, [])
             errors.add(
                 slug,
                 f"no topic page, but {len(sources)} published item(s) link to it ({', '.join(sources[:3])}); "

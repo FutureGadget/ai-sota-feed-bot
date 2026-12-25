@@ -174,6 +174,16 @@ class GateTest(unittest.TestCase):
                 _, errors = build_wiki.compile_wiki()
         self.assertRegex("\n".join(errors.for_slug("mcp")), r"mcp: no topic page, but \d+ published item\(s\) link to it")
 
+    def test_the_wiki_build_refuses_to_lose_a_topic_a_recap_names(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp)
+            (data / "daily").mkdir()
+            recap = {"categories": [{"articles": [{"title": "T", "topic": "retired"}, {"title": "U"}]}]}
+            (data / "daily" / "2026-12-24.json").write_text(json.dumps(recap), encoding="utf-8")
+            with patch.object(build_wiki, "DATA_DIR", data):
+                _, errors = build_wiki.compile_wiki()
+        self.assertRegex("\n".join(errors.for_slug("retired")), r"link to it \(2026-12-24\)")
+
     def test_the_wiki_build_refuses_a_topic_without_an_area(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             wiki = Path(tmp) / "wiki"

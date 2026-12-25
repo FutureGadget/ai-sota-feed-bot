@@ -351,21 +351,25 @@ family but is a **conversion utility first** — clarity and trust outrank novel
   `· {N} picks, ~{mins} min`; the weekly's first highlight then
   `· Your AI week, {range}` (Korean: `· {N}개, 약 {mins}분`, `· AI 위클리 {range}`).
 - **Order (2026-12-05):** the daily is masthead (readable date), title and
-  counts, 30-second summary, video link, the themes, the community card,
+  counts, 30-second summary, video link, the themes,
   "Storylines that moved today", the "caught up" marker, a "Forward it" mailto
   link, and the footer. The weekly is masthead, title, video link,
-  Highlights, By theme, the community card, reader favorites, storylines,
+  Highlights, By theme, reader favorites, storylines,
   know-how, Skill Lab, the "caught up" marker, "Forward it" and the footer.
-  The news comes first; the community card is a different kind of content and
-  follows it.
 - **Say it once:** the recap's `intro` paragraphs restate its highlights, so
   both emails render the intro only when the recap has no highlights. Every
   email still opens with a lead.
+- **Action and topic (2026-12-25):** a story whose recap card has a `do_this`
+  shows it under the summary as "Do this", and the first story of each topic in
+  a theme links its Agent Know-How page ("Topic: …") under the source line. The
+  plain-text part carries both. Rules:
+  `docs/product-specs/recap-playbook-integration.md`.
 - **Length:** each theme shows its first `daily.full_items_per_theme`
   (`config/email.yaml`, 1 since 2026-12-05) items with their brief, in the edition's
   language, from `data/i18n/<locale>/briefs/` (English included), or with the
-  recap summary when the story has no brief; the rest are one-line headlines
-  under "Also in this theme". A brief keeps as many whole sentences as fit in
+  recap summary when the story has no brief; the rest carry the
+  recap's one-line summary (220 characters at most) under "Also in this theme".
+  The weekly's stories carry theirs the same way. A brief keeps as many whole sentences as fit in
   the language's `brief_chars` (`config/locales.json`: 480 for English and
   Russian, 240 for Korean and Chinese). Only a first sentence longer than the
   limit is cut, at a word, with "…". Sentences end at ". ", "! ", "? " and at
@@ -390,15 +394,15 @@ family but is a **conversion utility first** — clarity and trust outrank novel
   double rule (3px, then 1px) in the text colour. The title follows at 30px,
   heavy. Daily stories are numbered 01 to N straight through every theme in a
   narrow left column (`publish_email.render_daily`), the number in the accent
-  colour on the theme's lead story and muted on headline rows; title, brief
+  colour on the theme's lead story and muted on the other rows; title, brief
   and source sit in the right column. Each theme opens with a progress rule,
   one segment per theme, filled in the text colour through the current theme
   and in the border colour after it (`email_design.progress_rule`), then the
   accent kicker ("Theme 2 of 5 · 4 items"), the 22px theme title and its
   summary. The 30-second summary and the weekly highlights are a real list
   with small accent squares (`bullet_list`). Items are separated by hairlines
-  in the border colour, not boxes; the community and Skill Lab cards keep a
-  wash card because they are a different kind of content. The weekly's
+  in the border colour, not boxes; the Skill Lab card keeps a
+  wash card because it is a different kind of content. The weekly's
   sections (Highlights, By theme, storylines, know-how) and the daily's
   storylines open on a 2px rule and a heavy heading (`section_head`). Both
   digests end on "You're caught up" between a 1px and a 3px rule
@@ -441,8 +445,8 @@ family but is a **conversion utility first** — clarity and trust outrank novel
   weekly's "New agent know-how" rows follow the same rule.
 - **Click attribution:** every tracked site link carries `utm_medium=email`,
   `utm_campaign=<kind>-<id>-<locale>` (e.g. `daily-2026-11-18-ko`) and
-  `utm_content` for its section: `story` (items with a summary), `headline`
-  (one-line items), `community`, `storylines`, `wiki`, `video`, `footer`.
+  `utm_content` for its section: `story` (a theme's lead story and the weekly's
+  stories), `headline` (the other stories), `topic`, `storylines`, `wiki`, `video`, `footer`.
   PostHog records these on the landing page view, so per-issue and
   per-section clicks are a breakdown away; feedback links keep their `fb=`.
 - **Dark mode:** the email is a full HTML document that declares
@@ -561,13 +565,12 @@ single source; the Korean edition reads the agent-written translation of it.
   `weekly-summary` routines translate their own recap in the same run
   (`.agents/skills/recap-translation/`) into
   `data/i18n/ko/<kind>/<id>.json`, the artifact the `/ko/daily` and
-  `/ko/weekly` pages already render. The community post's `ko` thread fills
-  the community block. Storyline and Agent Know-How rows use their Korean page
+  `/ko/weekly` pages already render. Storyline and Agent Know-How rows use their Korean page
   translation when one is fresh, and stay in English otherwise. Nothing is
   translated at send time.
 - **Template.** Same layout as English with Korean labels, subject
   (`{top} · {n}개, 약 {mins}분` / the Korean weekly title),
-  and links to `/ko/daily/<date>`, `/ko/weekly/<week>`, `/ko/community/...`,
+  and links to `/ko/daily/<date>`, `/ko/weekly/<week>`,
   `/ko/`, and the footer's weekly link to `/ko/weekly`. Story links stay on
   the English `/story/<sid>` permalink.
 - **Korean line breaking.** The Korean edition's outer container carries

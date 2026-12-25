@@ -32,6 +32,7 @@ from weekly_common import (
     iso_week_id,
     judge_category_hint,
     load_json,
+    mark_previously_covered,
     prepare_articles,
     previous_bundle_cutoff,
     rank_desk,
@@ -40,6 +41,7 @@ from weekly_common import (
     recap_articles,
     runs_through,
     week_bounds,
+    topic_choices,
     write_json,
 )
 
@@ -137,6 +139,7 @@ def main() -> None:
 
     articles, must_consider, order_diag = rank_desk(articles, start_dt, end_dt, now)
     deck_filters.update(order_diag.pop("deck_filters"))
+    previously_covered = mark_previously_covered(articles, week)
 
     # The judge categories replace the single type-based "Industry News"
     # bucket when an item was judged. The agent still owns the final grouping.
@@ -155,9 +158,11 @@ def main() -> None:
         "article_count": len(articles),
         "must_consider": must_consider,
         "desk_order": order_diag,
+        "previously_covered": previously_covered,
         "late_arrivals": sum(1 for a in articles if a.get("late_arrival")),
         "late_arrival_cutoff": late_after.isoformat() if late_after else None,
         "runs_through": read_through.isoformat() if read_through else None,
+        "topics": topic_choices(),
         "category_hint": category_hint,
         "judge_category_hint": judge_category_hint(articles),
         "quality": deck_quality_summary(articles),

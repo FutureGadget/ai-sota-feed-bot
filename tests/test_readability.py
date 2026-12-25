@@ -43,7 +43,7 @@ class KoreanTypographyTest(unittest.TestCase):
         for css in (render.DAILY_RECAP_CSS, render.WEEKLY_RECAP_CSS):
             self.assertTrue(css.endswith(render.RECAP_READABLE_CSS))
         self.assertIn(".toc a { font-family:var(--font-sans)", render.RECAP_READABLE_CSS)
-        for name, css in (("recap", render.RECAP_READABLE_CSS), ("teaser", community.TEASER_CSS), ("community", community.THREAD_CSS)):
+        for name, css in (("recap", render.RECAP_READABLE_CSS), ("community", community.THREAD_CSS)):
             with self.subTest(css=name):
                 self.assertNotIn('html[lang="ko"]', css)
 

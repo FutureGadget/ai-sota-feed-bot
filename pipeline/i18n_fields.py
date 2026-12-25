@@ -32,8 +32,9 @@ SURFACE_CONTRACTS = {
             "categories[].summary",
             "categories[].articles[].title",
             "categories[].articles[].summary",
+            "categories[].articles[].do_this",
         ],
-        "preserve_fields": ["url", "source", "published", "slug", "story links"],
+        "preserve_fields": ["url", "source", "published", "slug", "story links", "topic", "do_this_quote"],
     },
     "weekly": {
         "artifact_path": "data/i18n/<locale>/weekly/<YYYY-Www>.json",
@@ -46,8 +47,9 @@ SURFACE_CONTRACTS = {
             "categories[].summary",
             "categories[].articles[].title",
             "categories[].articles[].summary",
+            "categories[].articles[].do_this",
         ],
-        "preserve_fields": ["url", "source", "published", "slug", "story links"],
+        "preserve_fields": ["url", "source", "published", "slug", "story links", "topic", "do_this_quote"],
     },
     "playbook": {
         "artifact_path": "data/i18n/<locale>/playbook/<YYYY-MM-DD>.json",

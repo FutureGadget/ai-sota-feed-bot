@@ -135,6 +135,9 @@
       font-weight:500; border:0; border-radius: var(--radius-control); color:var(--muted); background:transparent; white-space:nowrap; }
     .badge + .badge::before { content:"·"; margin-right:.65rem; color:var(--separator); }
     .art-summary { margin:0; font-size:.9375rem; line-height:calc(1.58 + var(--lead, 0)); }
+    .art-do { margin:.45rem 0 0; font-size:.9375rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .art-do strong { margin-right:.3rem; color:var(--accent); }
+    .art-topic { margin:.45rem 0 0; color:var(--muted); font-size:.8125rem; line-height:calc(1.5 + var(--lead, 0)); }
     .playbook-takeaway { margin:.75rem 0 0; padding:.8rem .9rem;
       border:0; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
     .playbook-takeaway p { margin:0 0 .45rem; font-size:.8125rem; line-height:calc(1.48 + var(--lead, 0)); }
@@ -385,6 +388,21 @@
       </aside>`;
     }
 
+    // Slug -> topic from /api/topics, loaded only when an article names one.
+    let topics = {};
+
+    function renderAction(a) {
+      return a.do_this ? `<p class="art-do"><strong>Do this:</strong> ${esc(a.do_this)}</p>` : '';
+    }
+
+    // One link per topic in a category, as pipeline/recap_fields.py topic_links.
+    function renderTopic(a, seen) {
+      const topic = !seen.has(a.topic) && Object.hasOwn(topics, a.topic || '') ? topics[a.topic] : null;
+      seen.add(a.topic);
+      return topic
+        ? `<p class="art-topic">Topic: <a href="/topic/${esc(topic.slug)}" data-track="recap-topic">${esc(topic.title)}</a></p>` : '';
+    }
+
     function renderRecap(recap) {
       document.title = `AI Daily Recap — ${recap.title || recap.date}`;
       document.getElementById('jsonLink').href = `/api/daily?date=${encodeURIComponent(recap.date)}`;
@@ -401,10 +419,11 @@
       let playbookRendered = 0;
       const playbookSeen = new Set();
       const sections = cats.map((c) => {
+        const topicsSeen = new Set();
         const arts = (c.articles || []).map((a) => {
           const href = safeUrl(a.url);
           const date = fmtDate(a.published);
-          const card = playbookRendered < PLAYBOOK_CAP && !playbookSeen.has(a.url)
+          const card = !a.do_this && playbookRendered < PLAYBOOK_CAP && !playbookSeen.has(a.url)
             ? playbookByUrl.get(a.url) : null;
           if (card) {
             playbookRendered += 1;
@@ -420,6 +439,8 @@
                   ${date ? `<span class="badge">${esc(date)}</span>` : ''}
                 </div>
                 ${a.summary ? `<p class="art-summary">${esc(a.summary)}</p>` : ''}
+                ${renderAction(a)}
+                ${renderTopic(a, topicsSeen)}
                 ${renderPlaybookTakeaway(card)}
               </div>
             </article>`;
@@ -501,6 +522,16 @@
       }
     }
 
+    async function loadTopics(recap) {
+      if (!(recap.categories || []).some((c) => (c.articles || []).some((a) => a.topic))) return {};
+      try {
+        const res = await fetch('/api/topics');
+        return res.ok ? (await res.json()).nodes || {} : {};
+      } catch {
+        return {};
+      }
+    }
+
     async function loadPlaybookIndex() {
       try {
         let res = await fetch('/api/playbook?sources=1');
@@ -539,6 +570,7 @@
         const [recap, sourceCards, names] = await Promise.all([res.json(), loadPlaybookIndex(), namesLoaded]);
         playbookByUrl = sourceCards;
         sourceNames = names;
+        topics = await loadTopics(recap);
         renderRecap(recap);
         await loadArchive(recap.date);
       } catch (err) {
