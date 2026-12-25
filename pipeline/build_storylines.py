@@ -21,7 +21,8 @@ and draws on multiple sources — single-day echo bursts and one-source columns
 ("Quoting …") don't qualify. Only non-paper items count toward that floor; an
 arXiv paper joins a thread that news started but never starts one. The
 storyline editor can veto a thread it judges to be unrelated stories
-(``coherent: false`` in its narrative sidecar).
+(``coherent: false`` in its narrative sidecar); the veto holds for the thread's
+members, not its slug (``drop_rejected``).
 
 Outputs (consumed by ``api/storylines.js`` and the /storyline pages):
 
@@ -31,7 +32,8 @@ Outputs (consumed by ``api/storylines.js`` and the /storyline pages):
 
 Detail files are never pruned: shared /storyline/<slug> links must keep
 working after the thread ages out of the index window. Slugs are carried
-over between runs by member overlap so follows survive recluster jitter.
+over between runs by member overlap so follows survive recluster jitter, and a
+slug a thread once held is never handed to a different thread.
 
 Stdlib only, like the rest of the pipeline. Run after ``story_store.py sync``:
 
@@ -60,6 +62,9 @@ NARRATIVE_DIR = OUT_DIR / "narratives"
 # so a link only surfaces if its nodes clear MIN_ITEMS/DAYS/SOURCES.
 SCOUT_DIR = OUT_DIR / "scout"
 LINKS_FILE = SCOUT_DIR / "links.json"
+# Members a rejected thread gained after the editor's verdict, by sidecar slug.
+# In its own directory because every top-level *.json here is a served thread.
+REJECTED_FILE = OUT_DIR / "rejected" / "grown.json"
 # Sentinel namespace for a scout candidate's key, kept out of the token space so
 # it can never collide with (or be treated as) a real anchor token.
 SCOUT_NS = "\x00scout"
@@ -77,6 +82,17 @@ SCOUT_MIN_ITEMS = 2
 # A cluster absorbs a smaller candidate when they share this fraction of items.
 MERGE_OVERLAP = 0.6
 MAX_STORYLINES = 12
+# A candidate sharing this fraction of its members with a rejected thread is
+# that thread.
+REJECTED_OVERLAP = 0.8
+# ...unless it holds less than this fraction of that thread's members in the
+# window. A real story caught in a junk cluster goes back to the editor when it
+# forms a thread of its own.
+REJECTED_SHARE = 0.5
+# A cluster keeps a slug only when it shares this fraction of members both ways
+# with the thread that held it. Of 2,001 slugs carried over 200 builds to
+# 2026-12-25, 23 fell below it and 21 of those had become another story.
+SLUG_OVERLAP = 0.4
 
 # Same-event re-syndication merge (dedup_nodes pass 3). A re-run of one story
 # carries a shorter headline that is nearly a *subset* of the fuller one; a new
@@ -403,31 +419,122 @@ def load_json(path: Path, fallback):
         return fallback
 
 
-def carry_over_slugs(clusters: list[dict]) -> None:
-    """Reuse the previous run's slug for the cluster sharing the most members,
-    so follows and shared links survive recluster jitter."""
-    prev = load_json(OUT_DIR / "index.json", {})
-    prev_members = {
+def cluster_sids(cluster: dict) -> set[str]:
+    return {sid for n in cluster["items"] for sid in n["sids"]}
+
+
+def load_narratives() -> dict[str, dict]:
+    """Every narrative sidecar by slug."""
+    loaded = ((path.stem, load_json(path, None)) for path in sorted(NARRATIVE_DIR.glob("*.json")))
+    return {slug: narr for slug, narr in loaded if isinstance(narr, dict)}
+
+
+def is_rejected(narrative: dict | None) -> bool:
+    return isinstance(narrative, dict) and narrative.get("coherent") is False
+
+
+def is_narrated(narrative: dict | None) -> bool:
+    """True for a thread the editor wrote up and did not reject. Only these
+    reach the emails, the follow alerts and the story pages."""
+    return isinstance(narrative, dict) and bool(narrative.get("tldr")) and not is_rejected(narrative)
+
+
+def drop_rejected(clusters: list[dict], narratives: dict[str, dict], window: set[str]) -> list[dict]:
+    """The clusters that are not a thread the editor rejected.
+
+    A cluster is a rejected thread when at least ``REJECTED_OVERLAP`` of its
+    members belong to it, whatever slug or label it has now. The members it
+    gained since are then added to the rejection (``REJECTED_FILE``), so a
+    thread that grows a few stories per build, or whose first members age out
+    of the window, stays rejected. Only a jump of more than a fifth of its
+    members between two builds brings it back, under a new slug, for the editor
+    to judge again in the same routine run.
+
+    A cluster with less than ``REJECTED_SHARE`` of the rejected thread is kept,
+    for the editor to judge.
+
+    When a thread the editor accepted covers the cluster too, the closer match
+    decides: a junk cluster that once swallowed a real thread must not hide it.
+    """
+    grown = load_json(REJECTED_FILE, {})
+    judged = {
+        slug: (set(narr.get("covers_member_sids") or []) | set(grown.get(slug) or [])) & window
+        for slug, narr in narratives.items()
+        if is_rejected(narr) or narr.get("coherent") is True
+    }
+    kept = []
+    for c in clusters:
+        sids = cluster_sids(c)
+        matches = [
+            (len(sids & members) / len(sids | members), is_rejected(narratives[slug]), slug)
+            for slug, members in judged.items()
+            if len(sids & members) >= REJECTED_OVERLAP * len(sids)
+            and (not is_rejected(narratives[slug]) or len(sids & members) >= REJECTED_SHARE * len(members))
+        ]
+        _, rejected, slug = max(matches, default=(0.0, False, ""))
+        if rejected:
+            judged[slug] |= sids
+            print(f"storyline_rejected=true slug={slug} label={c.get('label', '')!r} items={len(sids)}")
+        else:
+            kept.append(c)
+    state = {
+        slug: sorted(members - set(narratives[slug].get("covers_member_sids") or []))
+        for slug, members in sorted(judged.items())
+        if is_rejected(narratives[slug])
+    }
+    REJECTED_FILE.parent.mkdir(parents=True, exist_ok=True)
+    REJECTED_FILE.write_text(
+        json.dumps({slug: sids for slug, sids in state.items() if sids}, indent=1) + "\n", encoding="utf-8"
+    )
+    return kept
+
+
+def carry_over_slugs(clusters: list[dict], narratives: dict[str, dict], window: set[str]) -> None:
+    """Give each cluster the slug of the thread it continues, else a new one.
+
+    The thread can come from the previous index or, when it left the index and
+    returned, from its detail file. It must share ``SLUG_OVERLAP`` of the
+    members still in the window, both ways. Every other slug that ever had a
+    detail file or a sidecar is retired, so an old link never opens a different
+    story.
+    """
+    prev = {
         s["slug"]: set(s.get("member_sids") or [])
-        for s in (prev.get("storylines") or [])
+        for s in load_json(OUT_DIR / "index.json", {}).get("storylines") or []
         if isinstance(s, dict) and s.get("slug")
     }
+    held: dict[str, set[str]] = {}
+    for path in sorted(OUT_DIR.glob("*.json")):
+        if path.name != "index.json":
+            days = load_json(path, {}).get("days") or []
+            held[path.stem] = {it["sid"] for d in days for it in d.get("items") or [] if it.get("sid")}
+    held.update(prev)
+    retired = set(held) | set(narratives)
+
+    pairs = []
+    for i, c in enumerate(clusters):
+        sids = cluster_sids(c)
+        for slug, members in held.items():
+            members = members & window
+            shared = len(sids & members)
+            if shared < 2 or is_rejected(narratives.get(slug)):
+                continue
+            if shared >= SLUG_OVERLAP * len(sids) and shared >= SLUG_OVERLAP * len(members):
+                pairs.append((slug not in prev, -shared, slug, i))
     taken = set()
-    for c in clusters:
-        sids = {sid for n in c["items"] for sid in n["sids"]}
-        best, best_n = None, 0
-        for slug, members in prev_members.items():
-            n = len(sids & members)
-            if slug not in taken and n > best_n:
-                best, best_n = slug, n
-        if best and best_n >= 2:
-            c["slug"] = best
-            taken.add(best)
+    for _, _, slug, i in sorted(pairs):
+        if slug not in taken and "slug" not in clusters[i]:
+            clusters[i]["slug"] = slug
+            taken.add(slug)
     for c in clusters:
         if "slug" not in c:
-            slug = slugify(c["label"])
-            while slug in taken:
-                slug += "-" + c["items"][0]["_dt"].strftime("%Y-%m-%d")
+            base = slug = slugify(c["label"])
+            if slug in taken | retired:
+                base = slug = f"{base}-{c['items'][0]['_dt']:%Y-%m-%d}"
+            for n in itertools.count(2):
+                if slug not in taken | retired:
+                    break
+                slug = f"{base}-{n}"
             c["slug"] = slug
             taken.add(slug)
 
@@ -455,17 +562,6 @@ def narrative_covers(narr: dict, last_updated, sids) -> bool:
         narr.get("covers_last_updated") == last_updated
         and set(narr.get("covers_member_sids") or []) == set(sids)
     )
-
-
-def editor_vetoed(cluster: dict) -> bool:
-    """True when the storyline editor judged this exact membership to be
-    unrelated stories (``coherent: false`` in its sidecar). A thread that
-    gains or loses members is shown again, so the editor re-judges it."""
-    narr = load_json(NARRATIVE_DIR / f"{cluster['slug']}.json", None)
-    if not isinstance(narr, dict) or narr.get("coherent") is not False:
-        return False
-    sids = [sid for n in cluster["items"] for sid in n["sids"]]
-    return narrative_covers(narr, cluster["items"][-1]["_dt"].isoformat(), sids)
 
 
 def apply_narrative(slug: str, detail: dict, entry: dict) -> None:
@@ -550,12 +646,13 @@ def build() -> dict:
             c["label"] = cluster_label(c["items"], c["keys"])
         else:
             c["label"] = c.get("scout_hint") or (c["items"][-1].get("title") or "Storyline")
-    # Most recently updated storylines first. Slugs are assigned before the cap
-    # because the editor's veto is keyed by slug; a vetoed thread frees its
-    # seat for the next one.
+    # Most recently updated storylines first. Rejected threads leave before the
+    # slugs and the cap, so they hold neither an address nor a seat.
     clusters.sort(key=lambda c: c["items"][-1]["_dt"], reverse=True)
-    carry_over_slugs(clusters)
-    clusters = [c for c in clusters if not editor_vetoed(c)][:MAX_STORYLINES]
+    narratives = load_narratives()
+    window = {rec["sid"] for rec in recs if rec.get("sid")}
+    clusters = drop_rejected(clusters, narratives, window)[:MAX_STORYLINES]
+    carry_over_slugs(clusters, narratives, window)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     index_entries = []

@@ -165,7 +165,7 @@ cards. If the only intended output is a localized page, restore unrelated
 generated output before staging:
 
 ```bash
-git restore -- web/daily web/weekly web/story web/storyline web/topic web/foundations web/og web/index.html web/map.html web/foundations.html web/sitemap.xml
+git restore -- web/daily web/weekly web/story web/storyline web/topic web/foundations web/og web/index.html web/map.html web/foundations.html
 ```
 
 Do not restore the intended `web/<locale>/...` page.

@@ -106,8 +106,8 @@ NARRATIVE_SCHEMA = {
     "covers_last_updated": "the storyline's last_updated this narrative was written "
     "against (used to flag the narrative stale when the thread moves on)",
     "covers_member_sids": "array of member sids the narrative covered (staleness snapshot)",
-    "coherent": "true when the timeline is one story; false vetoes the thread for "
-    "this snapshot (then only 'reason' is required, and no narrative fields)",
+    "coherent": "true when the timeline is one story; false vetoes the thread and "
+    "any later cluster of the same members (then only 'reason' is required, and no narrative fields)",
     "reason": "required when coherent is false: one line on why the items are "
     "unrelated stories",
     "tldr": "2-3 sentence arc of the whole thread: what happened, in order",
@@ -140,6 +140,13 @@ MAX_QUESTIONS = 6
 
 def _is_str(v: Any) -> bool:
     return isinstance(v, str)
+
+
+# A summary that calls its own items unrelated is a veto written as a narrative.
+NOT_A_STORY_RE = re.compile(
+    r"\bunrelated\b|\bnot (?:one|a single) (?:developing )?(?:story|event)\b|\bshares? only\b|\bloose (?:cluster|grouping|thread)\b",
+    re.IGNORECASE,
+)
 
 
 def validate_narrative(
@@ -190,6 +197,8 @@ def validate_narrative(
         errors.append("missing required field: tldr (non-empty string)")
     elif len(tldr) > MAX_TLDR:
         errors.append(f"'tldr' is too long ({len(tldr)} > {MAX_TLDR} chars)")
+    elif coherent is True and NOT_A_STORY_RE.search(tldr):
+        errors.append("'tldr' says the items are not one story: write the veto ('coherent': false plus 'reason') instead")
 
     for field in ("whats_new", "why_it_matters"):
         v = data.get(field)

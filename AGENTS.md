@@ -33,7 +33,7 @@ pipeline/traction.py refresh           -> data/processed/traction.json + each Br
 pipeline/story_store.py sync           -> data/stories/ (durable, append-only store)
 pipeline/watch.py build                -> data/watch/index.json + web/watch-data.json (watchlist entities)
 pipeline/home_sections.py record       -> data/lesson/shown.json (the home page's technique and concept of today and tomorrow)
-pipeline/render_static_pages.py        -> web/{daily,weekly,story}/*.html + sitemap.xml
+pipeline/render_static_pages.py        -> web/{daily,weekly,story}/*.html + sitemap.xml (gitignored; every deploy builds it)
                                           + web/home-sections[-<code>].json (pipeline/home_sections.py)
 pipeline/render_home.py                -> web/{index,subscribe,offline,playbook}.html + web/<locale>/{index,subscribe,offline}.html (every language, from ui/templates/; web/<locale>/playbook.html only where data/i18n/<locale>/playbook/ exists) + web/site[-<code>].webmanifest (one web app manifest per language, listing its install dialog screenshots from web/install/) + web/source-names.json (source display names for the recap shells) + web/ui-text-<code>.js (window.UI and t() for the shared scripts on generated static pages in that language)
 pipeline/build_foundations.py          -> data/foundations/index.json (deterministic concept compiler)
@@ -107,7 +107,9 @@ rows lowered on the last three), and `must_consider`, the top of that order
 The agent still chooses the cards (`docs/product-specs/desk-order.md`). The **Playbook**
 (`.agents/skills/playbook/` → `/playbook`) follows the same shape — the agent
 writes dated editions of actionable problem→apply→result cards to
-`data/playbook/<date>.json`, validated by `build_playbook_index.py` (no static
+`data/playbook/<date>.json`, validated by `build_playbook_index.py` (a
+source-backed card needs `evidence.quote`, and the build refuses a number the
+quote lacks; no static
 render; the `/playbook` shell reads `/api/playbook`). The index builder also
 writes `data/playbook/source-index.json`; recap renderers use it to overlay
 exact-source Playbook takeaways without duplicating editorial content.
@@ -120,7 +122,8 @@ why-it-matters, per-item notes). The 5-hour routine runs
 the served files. A `covers_*` snapshot in each sidecar lets the routine detect
 and refresh a narrative once the thread moves on. The editor can also veto a
 thread it judges to be unrelated stories (`coherent: false` + `reason`); the
-build drops it while the snapshot matches. arXiv papers never seed a thread on
+build drops any candidate that shares 80% of a rejected thread's members, under
+any slug, and records members it gains in `data/storylines/rejected/grown.json`. arXiv papers never seed a thread on
 their own: only non-paper items count toward the clustering floor.
 
 Storyline **recall** is a second routine (`.agents/skills/storyline-scout/`): the
@@ -1201,7 +1204,7 @@ the reader order, `lib/reader-order.js`; spec
 - The ranking engine was renamed from "v2" to the only path: module is
   `pipeline/ranking.py`, config is `config/ranking.yaml`. Any reference to
   `ranking_v2.yaml` or `pipeline/ranking_v2.py` is historical.
-- `web/story/`, `web/daily/`, `web/weekly/`, `web/sitemap.xml` are build
+- `web/sitemap.xml` is gitignored: never stage it. `web/story/`, `web/daily/`, `web/weekly/` are build
   outputs of `render_static_pages.py` — regenerate, never hand-edit. So are
   `web/index.html` and `web/<locale>/index.html` (`render_home.py`).
 - **An API only sees the data keys it preloads.** Add the key to

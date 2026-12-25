@@ -207,13 +207,13 @@ python .agents/skills/weekly-summary/scripts/build_weekly_index.py
 ```
 Validates every recap against the schema and rebuilds
 `data/weekly/index.json` + `data/weekly/latest.json`, then re-renders the
-static `/weekly/<week>` pages + sitemap (`web/weekly/`, `web/sitemap.xml`) via
+static `/weekly/<week>` pages (`web/weekly/`) via
 `pipeline/render_static_pages.py`. It exits non-zero on a malformed recap —
 fix and re-run until clean. (`--check` validates without writing.)
 
 ### 7. Post it (commit + push)
 ```bash
-git add data/weekly/ web/weekly/ web/sitemap.xml web/robots.txt \
+git add data/weekly/ web/weekly/ web/robots.txt \
   data/i18n/ko/weekly/ web/ko/weekly/ data/i18n/ru/weekly/ web/ru/weekly/ \
   data/i18n/zh-tw/weekly/ web/zh-tw/weekly/ \
   data/community/ web/community/ web/ko/community/ web/ru/community/ web/zh-tw/community/

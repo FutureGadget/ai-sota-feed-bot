@@ -802,9 +802,9 @@
     "kind": "source-backed",
     "title": "Measure what share of your agent's turns actually need a frontier model",
     "area": "Cost & latency",
-    "problem": "Most agent deployments default every turn to the frontier model, even though most turns are simple.",
-    "apply": "Benchmark your own traffic the way NVIDIA did with NeMo Switchyard: classify each turn by task type before routing, and send only the turns that need frontier-level reasoning to the frontier model. Route the rest to a cheaper model.",
-    "result": "In NVIDIA's 145-task benchmark, only 7% of turns needed a frontier model; routing the rest to cheaper models cut cost 74% for a 6-point accuracy trade-off.",
+    "problem": "Sending every agent turn to the frontier model pays frontier prices for turns a cheaper model can handle.",
+    "apply": "Benchmark your own traffic the way LangChain did with NVIDIA NeMo Switchyard: start every task on the cheaper model, let a small judge model review each completed turn, and move a task to the frontier model after two consecutive negative verdicts.",
+    "result": "In LangChain's 145-task benchmark, only 7% of turns needed a frontier model; routing cut cost 74% for a 6-point accuracy trade-off.",
     "effort": "medium",
     "source": "langchain_blog",
     "source_url": "https://www.langchain.com/blog/switchyard-agent-routing-benchmark",
@@ -812,7 +812,7 @@
     "topic_url": "/topic/cost-controls",
     "evidence": {
       "kind": "source-measured",
-      "note": "NVIDIA NeMo Switchyard benchmark across 145 agent tasks, reported by LangChain."
+      "note": "LangChain's benchmark of NVIDIA NeMo Switchyard across 145 agent tasks."
     },
     "edition_date": "2026-08-14"
   },
@@ -879,8 +879,8 @@
     "title": "Cap generative AI function spend before running LLM calls over whole tables",
     "area": "Cost & latency",
     "problem": "A single SQL query that calls an LLM per row can quietly run up a large bill.",
-    "apply": "Set per-query and per-project cost limits on BigQuery generative AI functions and test the query on a small sample to estimate spend before running it on the full table.",
-    "result": "Bulk classification jobs stop at a known ceiling instead of surprising you on the invoice.",
+    "apply": "Lower the daily token quotas for BigQuery generative AI functions, per project and per user, from their defaults to match your budget. Size the input with AI.COUNT_TOKENS and check a small sample run before running the query on the full table.",
+    "result": "Once a daily quota runs out, BigQuery stops sending new LLM calls, so a bulk job stops near a known ceiling instead of surprising you on the invoice. Rows it skipped get no generated value.",
     "effort": "low",
     "source": "google_cloud_blog",
     "source_url": "https://cloud.google.com/blog/products/data-analytics/using-bigquerys-generative-ai-cost-management-features/",
@@ -888,7 +888,7 @@
     "topic_url": "/topic/cost-controls",
     "evidence": {
       "kind": "editorial-inference",
-      "note": "Editorial inference from Google Cloud's announcement of cost management for generative AI functions."
+      "note": "Editorial inference from Google Cloud's description of how the daily token quotas are enforced."
     },
     "edition_date": "2026-10-16"
   },
@@ -2244,11 +2244,11 @@
   "6d8abedbe0ad0261": {
     "id": "pb-deep-agents-production-scale",
     "kind": "source-backed",
-    "title": "Split a monolithic production agent into specialized sub-agents before you scale it",
+    "title": "Build new production agents on one shared harness with reusable skills",
     "area": "Orchestration",
-    "problem": "A single agent handling every step of a complex workflow gets harder to debug, extend, and trust as the number of production agents grows.",
-    "apply": "Move to a deep-agents pattern, a lead agent that delegates to specialized, separately traced sub-agents, the way Toyota North America restructured over 50 production agents with LangSmith.",
-    "result": "Toyota reports cutting delivery time for new agents from 6 months to 4 days after making this move, alongside per-agent AI ROI tracking.",
+    "problem": "Rebuilding the infrastructure and domain knowledge for each agent makes every new production agent slow to ship.",
+    "apply": "Put your agents on one shared harness and keep domain knowledge in reusable skills injected at runtime, the way Toyota North America runs its 50+ production agents on Deep Agents and LangGraph.",
+    "result": "Toyota reports that shipping a new agent now takes 4 days and 1 engineer, down from 6 months and 6 engineers.",
     "effort": "high",
     "source": "langchain_blog",
     "source_url": "https://www.langchain.com/blog/how-toyota-north-america-put-enterprise-ai-on-the-balance-sheet-with-deep-agents-and-langsmith",
@@ -4220,19 +4220,19 @@
   "c42746ce976fd829": {
     "id": "pb-byzantine-tolerant-rag-defense",
     "kind": "source-backed",
-    "title": "Score source credibility before pooling retrieval across agents",
+    "title": "Score each retrieved document's credibility before it reaches the model",
     "area": "Retrieval",
-    "problem": "Multi-agent RAG systems that pool retrieval across sources are vulnerable to knowledge corruption — one compromised or malicious source can poison what every downstream agent treats as ground truth.",
-    "apply": "Score each retrieved source's credibility dynamically with a graph-neural-network validator before it reaches the model, instead of trusting every source in the pool equally, so a poisoned or Byzantine source gets down-weighted or filtered rather than blended into the answer.",
-    "result": "This design shape is intended to hold up multi-agent RAG accuracy even when some contributing sources are actively adversarial, without requiring every source in the pool to be trusted.",
+    "problem": "RAG systems that pool retrieval across sources are vulnerable to knowledge corruption — one compromised or malicious source can poison the documents the model answers from.",
+    "apply": "Score the credibility of each query's retrieved documents with a graph neural network, discard the ones below a threshold, and track a reliability score per source, instead of trusting every source in the pool equally.",
+    "result": "The paper reports that this design stays robust to poisoned documents when fewer than half of the sources are malicious.",
     "effort": "high",
     "source": "arxiv_llm_reliability",
     "source_url": "http://arxiv.org/abs/2608.04366v1",
     "source_sid": "c42746ce976fd829",
     "topic_url": "/topic/vector-kb",
     "evidence": {
-      "kind": "editorial-inference",
-      "note": "The paper's abstract describes the defense mechanism and its goal; specific quantitative benchmark results were not available in the reviewed excerpt."
+      "kind": "source-claimed",
+      "note": "The authors' own evaluation of their SecureCollaRAG framework."
     },
     "edition_date": "2026-08-11"
   },

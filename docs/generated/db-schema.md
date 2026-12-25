@@ -406,8 +406,11 @@ accumulated ranked pool (calendar ranges):
   sidecar (the editorial source of truth; never written by the pipeline, only
   overlaid). Carries a `covers_last_updated` + `covers_member_sids` staleness
   snapshot and a `coherent` bool. `coherent: false` with a `reason` is a veto:
-  no narrative fields, and the build drops the thread while the snapshot
-  matches. Written by the `storyline-editor` routine
+  no narrative fields, and the build drops every cluster that shares 80% of its
+  members with it. Written by the `storyline-editor` routine
+- `data/storylines/rejected/grown.json` - `{<veto sidecar slug>: [sid, ...]}`,
+  the members a rejected thread gained after its verdict and that are still in
+  the window. Written by `build_storylines.py`; never served
 - `data/storylines/input/latest.json` — bundle of storylines needing a narrative
   (new or stale), each with its timeline and prior narrative; what the agent
   reads on the inline path (excluded from deploys)
@@ -526,13 +529,15 @@ accumulated ranked pool (calendar ranges):
   batch of actionable cards for agent builders. Every card has
   `{id, kind, title, problem, apply, result, topic_url}`. `source-backed` cards additionally
   require `{source_url, source_sid, evidence}` and may be embedded in recaps;
+  `evidence` is `{kind, note}`, plus `quote` (the source's words) in editions
+  from 2026-12-26;
   `evergreen` cards remain Playbook-only. `topic_url` must name a topic in
   `data/wiki/index.json`; that topic's page lists the card
   (`pipeline/topic_links.py`). `index.json` +
   `latest.json` rebuilt by `.agents/skills/playbook/scripts/build_playbook_index.py`;
   `input/` holds the article bundles the agent reads (excluded from deploys;
   they carry `must_consider`, `desk_order` and `deck_filters` as the recap
-  bundles do, plus `topics`, the `topic_url` choices; rows carry no `reader`
+  bundles do, plus `topics`, the `topic_url` choices, each with its `published_cards`; rows carry no `reader`
   fields). Served at `/playbook` via `/api/playbook`
 - `data/playbook/source-index.json` — deterministic lookup keyed by durable
   story `source_sid`. Contains only validated source-backed cards plus their
@@ -706,6 +711,11 @@ Agent-curated concept explanations; markdown is the source of truth and
   evidence dates); excluded from deploys.
 
 ## Model Release Radar (`data/models/`)
+The served copy, `web/models-data.json`, is this artifact joined with
+`pricing.json`. It adds `agent_mix` (the typical agent run from
+`config/models.yaml`) and `primary: true` on the one row per `url_slug` that
+every page shows.
+
 Deterministic model-release data joined from first-party announcements,
 LMArena (keyless), Artificial Analysis (when `AA_API_KEY` is configured),
 and DeepSWE / Datacurve

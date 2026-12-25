@@ -35,7 +35,7 @@ and `weekly-summary`, but the unit is a **storyline** (a slug like
 ## Why a sidecar (read this once)
 
 `pipeline/build_storylines.py` rebuilds `data/storylines/<slug>.json` and
-`index.json` **every hour** from the durable story store. If you wrote your
+`index.json` **on every routine run** from the durable story store. If you wrote your
 narrative into those files it would be **clobbered** on the next pipeline run.
 
 So you write to a separate, durable file — the **narrative sidecar**
@@ -93,7 +93,11 @@ If the items are not one story, write a veto and skip every narrative field:
   "reason": "One line naming the unrelated stories, e.g. three separate GA launches that share the phrase."
 }
 ```
-The build drops a vetoed thread until its members change.
+The build keeps a vetoed thread off the site by its members, under any slug or
+label, and never reuses its slug. A cluster that shares members with a vetoed
+thread but gained more than a fifth new ones at once arrives under a new slug
+with no prior narrative: judge it as a new thread. Never delete a veto sidecar
+or change its `covers_member_sids`.
 
 If the items are one story, write the narrative with `"coherent": true`.
 When `reason` is `unreviewed`, the prior narrative is current but predates

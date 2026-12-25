@@ -24,6 +24,7 @@ from weekly_common import (
     ROOT,
     WEEKLY_DIR,
     WEEKLY_INPUT_DIR,
+    close_gap,
     collect_week_articles,
     deck_category_hint,
     deck_quality_summary,
@@ -89,6 +90,7 @@ def main() -> None:
     if args.week:
         week = args.week
         start_d, end_d = week_bounds(week)
+        start_d = close_gap(week, start_d)
     else:
         # Default mode: a 7-day trailing window ending today, not strictly
         # Monday-Sunday. Because the production routine always runs Friday
@@ -100,7 +102,7 @@ def main() -> None:
         # trade-off for not dropping a week's worth of weekend coverage.
         end_d = date.fromisoformat(args.end) if args.end else datetime.now(timezone.utc).date()
         week = iso_week_id(end_d)
-        start_d = end_d - timedelta(days=args.days - 1)
+        start_d = close_gap(week, end_d - timedelta(days=args.days - 1))
 
     start_dt = datetime.combine(start_d, time.min, tzinfo=timezone.utc)
     end_dt = datetime.combine(end_d, time.max, tzinfo=timezone.utc)

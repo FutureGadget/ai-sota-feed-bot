@@ -48,7 +48,6 @@ web/zh-tw/daily/
   web/ko/community/
 web/ru/community/
 web/zh-tw/community/
-  web/sitemap.xml
   web/robots.txt
   ```
 

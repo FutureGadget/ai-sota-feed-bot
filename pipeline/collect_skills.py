@@ -140,20 +140,6 @@ def parse_dt(text: str | None) -> datetime | None:
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
 
 
-def load_latest_history(today: date | None = None) -> dict[str, Any]:
-    """Newest history snapshot at or before today, so a board run on a quiet
-    day still has a velocity baseline."""
-    today = today or utc_now().date()
-    try:
-        files = sorted(HISTORY_DIR.glob("*.json"))
-    except OSError:
-        return {}
-    for path in reversed(files):
-        if path.stem <= today.isoformat():
-            return read_json(path, {}) or {}
-    return {}
-
-
 # --------------------------------------------------------------------------- #
 # GitHub client
 # --------------------------------------------------------------------------- #
@@ -1295,12 +1281,17 @@ def percentile_map(values: dict[str, float]) -> dict[str, float]:
     return percentiles
 
 
+# Twice the velocity window, so missed runs still leave a baseline.
+VELOCITY_HISTORY_DAYS = 14
+
+
 def velocity(history: dict[str, Any], full_name: str, now: datetime, days: int = 7) -> float | None:
     """Star delta over the trailing window, from dated snapshots.
 
     ``history`` is ``{date: {full_name: {stars, forks, skills}}}``. The baseline
     is the newest snapshot at or before the target date, so a missed run on a
-    quiet day does not zero the whole board.
+    quiet day does not zero the whole board. A longer span than ``days`` is
+    scaled down to it.
     """
     dates = sorted(history or {})
     if not dates:
@@ -1319,7 +1310,9 @@ def velocity(history: dict[str, Any], full_name: str, now: datetime, days: int =
     baseline = (history[baseline_dates[-1]] or {}).get(full_name)
     if not baseline:
         return None
-    return float(current.get("stars", 0)) - float(baseline.get("stars", 0))
+    gained = float(current.get("stars", 0)) - float(baseline.get("stars", 0))
+    span = (date.fromisoformat(current_dates[-1]) - date.fromisoformat(baseline_dates[-1])).days
+    return gained * min(1.0, days / span) if span else gained
 
 
 def family_records(
@@ -1478,7 +1471,7 @@ def rank_board(repo_artifacts: dict[str, Any], cfg: dict[str, Any], now: datetim
     today = utc_date(now)
     repos = repo_artifacts.get("repos") or {}
     families = repo_artifacts.get("families") or {}
-    history = load_latest_history(now.date())
+    history = load_history_window(now, VELOCITY_HISTORY_DAYS)
 
     # Assign here rather than trusting the caller: a board grouped by capability
     # is meaningless if the artifacts were written without labels.

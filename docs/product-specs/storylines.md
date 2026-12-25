@@ -15,11 +15,39 @@ applies two rules on top of the anchor-pair floor:
   arXiv feeds every day, so they formed topic threads such as "Reinforcement
   Learning" (64 of its 67 items were papers on 2026-12-02).
 - The storyline editor can veto a thread by writing `coherent: false` and a
-  `reason` in its sidecar. The build drops a vetoed thread while its members
-  and `last_updated` match the sidecar's `covers_*` snapshot, and the next
-  thread takes its seat. When the thread changes, it is shown again and the
-  editor judges it again in the same routine run. Followers of a vetoed thread
-  get no more alerts for it. Its `/storyline/<slug>` page keeps working.
+  `reason` in its sidecar. The rejection holds for the members, not the slug:
+  the build drops every cluster that shares at least 80% of its members with a
+  rejected thread, and the next thread takes its seat. Members the cluster
+  gained are added to the rejection on each build
+  (`data/storylines/rejected/grown.json`), so a thread that grows slowly, or
+  whose first members leave the 21-day window, stays rejected. Only a cluster
+  that gains more than a fifth of its members between two builds is shown to
+  the editor again, under a new slug, in the same routine run. When an accepted
+  thread covers the cluster too, the closer match by members decides.
+
+A cluster that holds less than half of the rejected thread is not dropped, so a
+real story once caught in a junk cluster gets its own hearing. Each drop prints
+`storyline_rejected=true slug=... items=...`. A narrative with `coherent: true`
+whose summary calls its items unrelated fails validation and must be a veto.
+
+## Slugs (2026-12-25)
+
+A cluster keeps a slug when it shares at least 40% of the members in the window
+with the thread that held it, both ways; a thread that left the index and
+returns gets its slug back from its detail file. Every other slug that ever had
+a detail file or a sidecar is retired, and a rejected thread's slug always is. A
+different thread with the same label gets a dated slug
+(`deep-research-2026-12-20`), so an old link never opens another story.
+
+## Which threads reach a reader (2026-12-25)
+
+- **Served index:** the only storylines in the sitemap, in every language.
+- **Aged out of the index:** the page keeps working, unlisted.
+- **Rejected:** the address answers with a short "This storyline was withdrawn"
+  page (`noindex`, every language, `storyline.withdrawn*` in `config/ui/`) and
+  shows none of the stories as one thread.
+- **Story pages, digests, follow alerts and push** use only threads with a
+  written narrative that are not rejected (`build_storylines.is_narrated`).
 
 The index can show fewer than 12 storylines.
 
@@ -144,6 +172,6 @@ permission for this repository and injects only
 The prompt runs `storyline-scout` before `storyline-editor`, validates both
 sidecar types, rebuilds deterministic storyline outputs, renders the static
 pages, and publishes one data-only commit (`data/storylines/`,
-`web/storyline/`, `web/sitemap.xml`) directly to `main`. It retries push races up to three times;
+`web/storyline/` and its localized copies) directly to `main`. It retries push races up to three times;
 generated-output conflicts are handled by preserving agent-authored sidecars
 and rebuilding rather than manually merging generated JSON.

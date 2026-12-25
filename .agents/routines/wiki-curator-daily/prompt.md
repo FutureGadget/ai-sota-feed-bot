@@ -48,7 +48,6 @@ web/topic/
 web/ko/topic/
 web/ru/topic/
 web/zh-tw/topic/
-web/sitemap.xml
 ```
 
 Discard every other file the renderer changed. Keep the commit data-only and

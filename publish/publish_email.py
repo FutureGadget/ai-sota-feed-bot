@@ -49,6 +49,7 @@ import brief_archive  # noqa: E402
 import community  # noqa: E402
 import locales  # noqa: E402
 import recap_i18n  # noqa: E402
+from build_storylines import is_narrated  # noqa: E402
 from source_labels import item_source_name, source_name  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import email_editions  # noqa: E402
@@ -409,25 +410,39 @@ def narrative_copy(slug: str, thread_last_updated: str, latest_title: str) -> st
     return latest_title or ""
 
 
+def narrated_storylines() -> list[dict]:
+    """The served storylines the editor wrote up and did not reject.
+
+    The one list the digests, the follow alerts and push read, so none of them
+    announces a thread nobody has judged to be one story.
+    """
+    folder = ROOT / "data" / "storylines"
+
+    def load(path: Path) -> dict:
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+        return data if isinstance(data, dict) else {}
+
+    return [
+        row
+        for row in load(folder / "index.json").get("storylines") or []
+        if isinstance(row, dict) and is_narrated(load(folder / "narratives" / f"{row.get('slug')}.json"))
+    ]
+
+
 def storyline_deltas(state: dict, limit: int | None) -> list[dict]:
     """Threads that moved since the last send: ``last_updated`` advanced past the
     cursor AND the thread gained sids we have not already mailed. Sorted newest
     first; ``limit`` caps the daily brief (weekly passes None for the full set).
     """
-    idx_path = ROOT / "data" / "storylines" / "index.json"
-    if not idx_path.exists():
-        return []
-    try:
-        idx = json.loads(idx_path.read_text(encoding="utf-8"))
-    except Exception:
-        return []
-
     cur = state.get("storylines", {})
     sent_through = cur.get("sent_through") or ""
     seen = set(cur.get("seen_sids") or [])
 
     out: list[dict] = []
-    for s in idx.get("storylines", []):
+    for s in narrated_storylines():
         last_updated = s.get("last_updated") or ""
         member_sids = s.get("member_sids") or []
         new_sids = [x for x in member_sids if x not in seen]
@@ -455,15 +470,8 @@ def storylines_in_window(start: str, end: str, limit: int | None) -> list[dict]:
     cursor-based weekly. A thread re-appearing in both a daily and the Friday
     roundup is intended: "new today" vs. "what happened this week".
     """
-    idx_path = ROOT / "data" / "storylines" / "index.json"
-    if not idx_path.exists():
-        return []
-    try:
-        idx = json.loads(idx_path.read_text(encoding="utf-8"))
-    except Exception:
-        return []
     out: list[dict] = []
-    for s in idx.get("storylines", []):
+    for s in narrated_storylines():
         last_updated = s.get("last_updated") or ""
         if start <= last_updated[:10] <= end:
             out.append(

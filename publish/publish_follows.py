@@ -59,6 +59,7 @@ from publish.email_design import (  # noqa: E402
 from publish.publish_email import (  # noqa: E402
     load_config,
     load_state,
+    narrated_storylines,
     narrative_copy,
     save_state,
     storyline_url,
@@ -102,15 +103,10 @@ def unfollow_url(cfg: dict, api_key: str, contact_id: str, slug: str, kind: str 
 
 
 def moved_storylines(since: str) -> list[dict]:
-    """Storylines whose ``last_updated`` is after ``since``, newest first."""
-    p = ROOT / "data" / "storylines" / "index.json"
-    try:
-        rows = json.loads(p.read_text(encoding="utf-8")).get("storylines") or []
-    except Exception:
-        return []
+    """Narrated storylines whose ``last_updated`` is after ``since``, newest first."""
     moved = [
-        r for r in rows
-        if isinstance(r, dict) and SLUG_RE.match(str(r.get("slug") or ""))
+        r for r in narrated_storylines()
+        if SLUG_RE.match(str(r.get("slug") or ""))
         and str(r.get("last_updated") or "") > since
     ]
     return sorted(moved, key=lambda r: str(r.get("last_updated") or ""), reverse=True)

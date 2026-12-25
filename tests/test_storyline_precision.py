@@ -36,6 +36,7 @@ class StorylinePrecisionTest(unittest.TestCase):
             patch.object(build_storylines, "OUT_DIR", out),
             patch.object(build_storylines, "NARRATIVE_DIR", out / "narratives"),
             patch.object(build_storylines, "LINKS_FILE", out / "links.json"),
+            patch.object(build_storylines, "REJECTED_FILE", out / "rejected" / "grown.json"),
         ]
         for p in self._patches:
             p.start()
@@ -99,7 +100,7 @@ class StorylinePrecisionTest(unittest.TestCase):
 
         self.assertEqual(index["storylines"], [])
 
-    def test_veto_lapses_when_the_thread_gains_items(self) -> None:
+    def test_a_thread_that_gains_many_items_at_once_is_judged_again_under_a_new_slug(self) -> None:
         first = self._build(self._PHRASE_THREAD)
         self._veto(first["storylines"][0]["slug"], first["storylines"][0])
 
@@ -110,6 +111,97 @@ class StorylinePrecisionTest(unittest.TestCase):
 
         self.assertEqual(self._labels(index), ["General Availability"])
         self.assertEqual(len(index["storylines"][0]["member_sids"]), 4)
+        self.assertNotEqual(index["storylines"][0]["slug"], "general-availability")
+
+    _VENDORS = "Alder Birch Cedar Dogwood Elm Fir Ginkgo Hazel Ivy Juniper Kapok Larch Maple Nutmeg Oak Pine".split()
+
+    # A store large enough that a phrase in 16 titles still counts as rare.
+    _BACKGROUND = [_record(f"b{n}", f"Background{n}", "infoq", "news", 5) for n in range(800)]
+
+    def _launches(self, first: int, last: int) -> list[dict]:
+        """Unrelated launches number ``first`` to ``last`` that share one phrase."""
+        return [
+            _record(f"v{n}", f"{self._VENDORS[n]} reaches general availability", f"blog_{n % 3}", "news", 18 - n)
+            for n in range(first, last + 1)
+        ]
+
+    def test_a_rejected_thread_stays_rejected_whatever_slug_it_would_take_next(self) -> None:
+        first = self._build(self._launches(0, 4))["storylines"][0]
+        self._veto(first["slug"], first)
+
+        for _ in range(3):
+            self.assertEqual(self._build(self._launches(0, 4))["storylines"], [])
+
+    def test_a_rejected_thread_does_not_come_back_by_growing_slowly(self) -> None:
+        first = self._build(self._launches(0, 4))["storylines"][0]
+        self._veto(first["slug"], first)
+
+        for last in range(5, 16):
+            # From the tenth launch on the oldest ones age out, until no member
+            # of the thread the editor read is left.
+            launches = self._launches(max(0, last - 9), last)
+            index = self._build(self._BACKGROUND + launches)
+            self.assertEqual(index["storylines"], [], f"back with launch {last}")
+
+        # The same ten stories are a thread to everyone but this editor.
+        (self.out / "narratives" / f"{first['slug']}.json").unlink()
+        self.assertEqual(len(self._build(self._BACKGROUND + launches)["storylines"]), 1)
+
+    def test_a_rejected_thread_does_not_hide_the_accepted_one_inside_it(self) -> None:
+        news = [
+            _record("n1", "Vera Rubin day-0 serving results", "vllm_blog", "news", 4),
+            _record("n2", "CoreWeave MLPerf run on Vera Rubin", "coreweave_blog", "news", 3),
+            _record("n3", "Vera Rubin reaches EC2 capacity blocks", "nvidia_blog", "news", 2),
+        ]
+        accepted = self._build(news)["storylines"][0]
+        sidecar = {
+            "slug": accepted["slug"],
+            "covers_last_updated": accepted["last_updated"],
+            "covers_member_sids": accepted["member_sids"],
+            "coherent": True,
+            "tldr": "Vera Rubin shipped.",
+        }
+        (self.out / "narratives" / f"{accepted['slug']}.json").write_text(json.dumps(sidecar), encoding="utf-8")
+        others = self._launches(0, 1)
+        self._veto("junk", {**accepted, "member_sids": [*accepted["member_sids"], *(r["sid"] for r in others)]})
+
+        self.assertEqual([s["slug"] for s in self._build(news + others)["storylines"]], [accepted["slug"]])
+
+    def test_a_real_thread_once_inside_a_rejected_cluster_goes_back_to_the_editor(self) -> None:
+        thread = self._build(self._launches(0, 3))["storylines"][0]
+        others = [
+            _record("x1", "Quantized tokenizer for Welsh", "blog_a", "news", 3),
+            _record("x2", "Postgres planner regression", "blog_b", "news", 3),
+            _record("x3", "Browser extension hijacks cookies", "blog_c", "news", 3),
+            _record("x4", "Datacenter cooling contract signed", "blog_d", "news", 3),
+            _record("x5", "Robotics startup raises funding", "blog_e", "news", 3),
+        ]
+        self._veto("junk", {**thread, "member_sids": [*thread["member_sids"], *(r["sid"] for r in others)]})
+
+        self.assertEqual(len(self._build(self._launches(0, 3) + others)["storylines"]), 1)
+
+    def test_a_retired_slug_is_not_handed_to_an_unrelated_thread(self) -> None:
+        old = self._build(self._PHRASE_THREAD)["storylines"][0]
+        page = (self.out / f"{old['slug']}.json").read_text(encoding="utf-8")
+
+        index = self._build(self._launches(3, 7))
+
+        self.assertEqual(self._labels(index), ["General Availability"])
+        self.assertNotEqual(index["storylines"][0]["slug"], old["slug"])
+        self.assertEqual((self.out / f"{old['slug']}.json").read_text(encoding="utf-8"), page)
+
+    def test_a_cluster_that_swallows_a_thread_does_not_take_its_slug(self) -> None:
+        self._build(self._PHRASE_THREAD)
+
+        index = self._build(self._BACKGROUND + self._PHRASE_THREAD + self._launches(0, 9))
+
+        self.assertNotEqual(index["storylines"][0]["slug"], "general-availability")
+
+    def test_a_thread_that_left_the_index_returns_to_its_slug(self) -> None:
+        first = self._build(self._PHRASE_THREAD)["storylines"][0]
+        self.assertEqual(self._build([])["storylines"], [])
+
+        self.assertEqual(self._build(self._PHRASE_THREAD)["storylines"][0]["slug"], first["slug"])
 
 
 if __name__ == "__main__":

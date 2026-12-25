@@ -132,6 +132,15 @@ Good first topics are builder questions:
 
 ### 3. Edit source pages
 
+**Open the source before you cite it.** The bundle's `summary` is a teaser; use
+it only to pick stories. Open the `url` of every evidence entry you add with
+WebFetch and ask for the sentences, word for word, that state the finding and
+each number, who measured it, and under what conditions. For an X post, read
+its full text in `data/browsed/x/<date>.json` instead. Write the `note` and any
+section it changes from those sentences only, with the source's numbers and
+units. Do not add the entry when the page does not open or does not support the
+claim; name it and the reason in your final run report.
+
 **Adding evidence to an existing concept:**
 
 1. Add one evidence entry per new source with `added:` set to today and a
@@ -182,7 +191,6 @@ web/topic/
 web/ko/topic/
 web/ru/topic/
 web/zh-tw/topic/
-web/sitemap.xml
 ```
 
 If the renderer changed shared generated pages, include only the generated files

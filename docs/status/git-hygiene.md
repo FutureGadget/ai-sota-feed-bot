@@ -34,7 +34,13 @@ Most frequent conflicts are rolling files:
 - `data/health/*.json`
 - `data/health/ingest_runs.jsonl`
 
-When rebasing with conflicts, prefer **keeping local generated artifacts** after rerun.
+When rebasing with conflicts, keep the version on `main` of a generated page and render again.
+
+`scripts/git_commit_runtime.sh`, which also publishes the hourly feed run,
+settles a conflict under `web/` itself: it keeps the version already on `main`
+(`runtime_rebase_kept_published=true file=...`), because every deploy and the
+next feed run rebuild the file. A conflict in `data/` still fails the run
+(`runtime_rebase_conflict=true`). `web/sitemap.xml` is not committed at all.
 
 ## Rules
 - Never mix large runtime-data changes into logic commits.

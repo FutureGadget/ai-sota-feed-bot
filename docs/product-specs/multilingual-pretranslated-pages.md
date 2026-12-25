@@ -197,7 +197,8 @@ weekly pages render from localized recap objects so nested recap content is
 translated. Storyline, topic and foundations pages render from the English
 source with the artifact's translated fields in place (see "Translated page
 bodies" below). Story pages adapt the complete English static page for that
-URL. Fresh localized URLs are added to `web/sitemap.xml`.
+URL. Fresh localized URLs are added to `web/sitemap.xml`, except a storyline
+that is no longer in the served index: its page stays, its entry does not.
 
 Recap Playbook overlays are locale-specific content. Today
 `data/playbook/source-index.json` is English-only and there is no
@@ -334,7 +335,8 @@ are redone: old story and recap pages by those translators stay as they are.
 - English pages with fresh translations expose a compact language action when
   the target locale matches the browser language.
 - Korean pages always show the `EN` action.
-- The sitemap includes localized URLs only when translations are fresh.
+- The sitemap includes localized URLs only when translations are fresh, and a
+  localized storyline only while the storyline is in the served index.
 - Translation validation fails on lost URLs, placeholders, model names, or stale
   `source_hash` values.
 

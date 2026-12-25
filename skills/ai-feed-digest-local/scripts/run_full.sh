@@ -120,14 +120,8 @@ if [ "${AUTO_PUSH_RUNTIME:-1}" = "1" ]; then
   if git diff --cached --quiet; then
     echo "runtime_push_skipped=true reason=no_runtime_changes"
   else
-    git commit -m "chore(data): refresh feed artifacts $(date +%F\ %H:%M)"
-    git pull --rebase origin main
-    if git push origin HEAD:main; then
-      echo "runtime_commit_done=true"
-    else
-      echo "runtime_push_failed=true" >&2
-      exit 1
-    fi
+    # Commits what is staged, rebases over what the routines published meanwhile, and retries the push.
+    bash scripts/git_commit_runtime.sh "chore(data): refresh feed artifacts $(date +%F\ %H:%M)"
   fi
 fi
 

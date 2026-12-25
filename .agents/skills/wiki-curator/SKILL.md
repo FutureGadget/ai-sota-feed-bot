@@ -64,7 +64,18 @@ reports judged coverage.
 Work only from stories that are on-brand and carry real content (skip
 title-only aggregator redirects, version-bump changelogs, and business news).
 The topic and theme come from the obstacle the source actually demonstrates,
-not from `judge_category`. For each genuinely new development:
+not from `judge_category`.
+
+**Open the source before you write an entry.** The bundle's `summary` is a
+teaser; use it only to pick stories. Open the `url` of every story the entry
+cites with WebFetch and ask for the sentences, word for word, that state the
+claim and each number, who measured it, and against what baseline. For an X
+post, read its full text in `data/browsed/x/<date>.json` instead. State only
+what the page states, and write each number with the source's unit ("65%" is
+not "65x"). Do not file the story when the page does not open or does not
+support the claim; name it and the reason in your final run report.
+
+For each genuinely new development:
 
 1. Pick the topic it belongs to. Create a new topic page only for a
    substantial cluster that fits no existing topic. A new page, obstacle or
@@ -120,7 +131,7 @@ re-run until it prints `WIKI_BUILD_OK`.
 ### 6. Render + publish
 ```bash
 python pipeline/render_static_pages.py   # regenerates web/map.html + the topic pages of every language
-git add data/wiki/ web/map.html web/topic/ web/ko/topic/ web/ru/topic/ web/zh-tw/topic/ web/sitemap.xml
+git add data/wiki/ web/map.html web/topic/ web/ko/topic/ web/ru/topic/ web/zh-tw/topic/
 # Pin the agent identity so the commit signature can't inherit the machine's
 # ambient git config (sets both author and committer).
 git -c user.name="Claude" -c user.email="noreply@anthropic.com" \

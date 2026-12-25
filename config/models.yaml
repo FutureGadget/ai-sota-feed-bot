@@ -2,6 +2,17 @@
 # Config-driven per repo rules: endpoints, pagination, and the join alias map
 # all live here so tuning never requires a code change.
 
+# The token mix of a typical agent run: long prompts, mostly read from cache.
+# The only definition of it. It picks the provider offer behind each headline
+# price (pipeline/model_pricing.py) and fills the default workload of
+# /models/compare, whose input ids are these keys.
+agent_mix:
+  inputTokens: 1000000
+  outputTokens: 250000
+  promptTokens: 32000
+  readPercent: 90
+  writePercent: 10
+
 sources:
   openrouter:
     enabled: true

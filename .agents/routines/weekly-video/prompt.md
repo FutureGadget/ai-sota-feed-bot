@@ -33,7 +33,6 @@ web/weekly/
 web/ko/weekly/
 web/ru/weekly/
 web/zh-tw/weekly/
-web/sitemap.xml
 web/robots.txt
 ```
 

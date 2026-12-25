@@ -25,6 +25,7 @@ from playbook_common import (
     PLAYBOOK_DIR,
     build_source_index,
     load_json,
+    repeated_card_ids,
     validate_edition,
     wiki_topics,
     write_json,
@@ -71,6 +72,10 @@ def main() -> None:
         errors_total += len(source_errors)
         for error in source_errors:
             print(f"[invalid] source-index: {error}", file=sys.stderr)
+    id_errors = repeated_card_ids(editions)
+    errors_total += len(id_errors)
+    for error in id_errors:
+        print(f"[invalid] {error}", file=sys.stderr)
 
     # An index without the invalid editions would unpublish them, so nothing is written.
     if errors_total:

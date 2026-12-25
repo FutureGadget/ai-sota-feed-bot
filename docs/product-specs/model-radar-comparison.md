@@ -64,8 +64,14 @@ per-token values are multiplied by 1,000,000. Zero is a real rate; null means
 unknown. Published discounts are not applied again. `tiers` retains prompt-length
 overrides as complete rate sets. `request_usd` stays in USD per request.
 
-The selected offer prefers the originating provider, then the cheapest input
-rate among standard endpoints, breaking ties by output rate and endpoint tag.
+The selected offer prefers the originating provider, then the standard endpoint
+with the lowest cost for a typical agent run, breaking ties by endpoint tag.
+The run is `agent_mix` in `config/models.yaml`, its only definition: the build
+writes it to `web/models-data.json`, and the comparison page fills its default
+workload from there. In this ranking a missing cache rate, or a write rate with
+an unverified basis, counts as the input rate, so an offer cannot win on a price
+it left out. The lowest input rate alone is not used: a host charged $0.01 for
+input and $0.09 for a cache read.
 The tag identifies quantization where published. Regional, flex, priority and
 unrecognized endpoint qualifiers are excluded. All rates belong to one offer.
 This compares the disclosed OpenRouter serving offer, not a claim that all
@@ -102,8 +108,13 @@ Anthropic and OpenAI's published write rates have a verified replacement basis.
 They replace the ordinary input charge, rather than adding to it. The default
 write duration is 5 minutes for Anthropic and 30 minutes for OpenAI models with
 an explicit write rate. One-hour writes use the separate published field.
-No write multiplier, included-write price, or storage fee is inferred from a
-missing field. Other providers' write semantics remain unverified until audited.
+When an offer lists a cache-read rate and no write rate of any duration, the
+default-duration estimate assumes writes cost the input rate. The comparison
+table, selection and coverage line, and the detail page, mark the value as
+assumed. The assumption is not applied when the read rate is missing too, when
+a write rate is listed, or to one-hour writes. The provider may charge more:
+rates that are listed are usually 1.25 times input. No write multiplier or
+storage fee is inferred. Other providers' write semantics remain unverified until audited.
 Google's write field has unresolved storage-time semantics and cannot be used
 as a total write rate. It displays as **Unverified**, with raw data retained.
 
@@ -125,7 +136,25 @@ model page and a shared link all open the list the reader left:
 `?frontier=1` for Frontier only and `?all=1` for Show all. An unknown sort
 key reads as the default order, and `frontier=1` is ignored when no model is
 on the frontier. The page updates the URL with `history.replaceState`, so the
-controls add no history entries.
+controls add no history entries. `?tools=1` and `?context=200000` (or 500000,
+1000000) hold the two filters below; another context value reads as Any.
+
+Each model has one chosen row, the same on the list, its detail page and the
+comparison: the highest intelligence index, then the most complete row.
+`render_static_pages.mark_primary_models` stamps it `primary` in the served JSON
+and fills license, weights, official link and release date from a sibling row
+when it lacks them. The list and the detail page name its effort level beside
+the score. `tests/test_model_radar_agreement.py` compares the three pages for
+every committed model.
+
+The list shows a context-length column and two filters, "Accepts tools" and
+minimum context (any, 200K, 500K, 1M). Both read the endpoint whose price the
+row shows, as OpenRouter lists it (`context_length`, and `tools` in
+`supported_parameters`). A model without a matched endpoint is left out while a
+filter is on, and the summary says so. The page makes no claim about how well a
+model calls tools. In every order, models without an intelligence score come
+after the scored ones, so an unscored $0 model cannot lead the price order. A
+per-request fee is shown beside the input rate. Unknown weights show nothing.
 
 The ranked list labels input rates explicitly. The old $4 Sonnet
 value was a 3:1 input/output blend; it is retained only where explicitly labeled

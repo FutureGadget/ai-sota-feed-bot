@@ -77,12 +77,12 @@
     <form id="scenario" class="controls" aria-label="Cost assumptions">
       <div class="metric-fixed"><span>Capability</span><strong>AA intelligence index</strong></div>
       <label>Workload<select id="preset"><option value="cold">Uncached</option><option value="warm" selected>Cache-heavy</option><option value="custom">Custom mix</option></select></label>
-      <label>Input tokens<input id="inputTokens" type="number" min="1" max="1000000000" step="1" value="1000000" required></label>
-      <label>Output tokens<input id="outputTokens" type="number" min="0" max="1000000000" step="1" value="250000" required></label>
-      <label>Cache reads (% of input)<input id="readPercent" type="number" min="0" max="100" step="1" value="90" required></label>
-      <label>Cache writes (% of input)<input id="writePercent" type="number" min="0" max="100" step="1" value="10" required></label>
+      <label>Input tokens<input id="inputTokens" type="number" min="1" max="1000000000" step="1" required></label>
+      <label>Output tokens<input id="outputTokens" type="number" min="0" max="1000000000" step="1" required></label>
+      <label>Cache reads (% of input)<input id="readPercent" type="number" min="0" max="100" step="1" required></label>
+      <label>Cache writes (% of input)<input id="writePercent" type="number" min="0" max="100" step="1" required></label>
       <label>Write duration<select id="writeDuration"><option value="default">Default (5m / 30m)</option><option value="1h">1 hour</option></select></label>
-      <label>Prompt tokens per request<input id="promptTokens" type="number" min="1" max="10000000" step="1" value="32000" required><small>Determines the context price tier.</small></label>
+      <label>Prompt tokens per request<input id="promptTokens" type="number" min="1" max="10000000" step="1" required><small>Determines the context price tier.</small></label>
     </form>
     <p id="assumptions">Loading model prices…</p>
     <p id="validation" role="alert" hidden></p>
@@ -100,8 +100,9 @@
       <li>These are fixed-token estimates, not measured coding-task costs. Models consume different numbers of tokens. <a href="/models">Model detail pages</a> keep measured DeepSWE task costs separate.</li>
       <li>Prices come from one named OpenRouter provider endpoint per model. The originating provider is preferred where available; otherwise we use a standard endpoint with a disclosed provider. Flex, priority, regional offers, taxes and credit-purchase fees are outside this comparison. Benchmark scores may come from a different serving configuration.</li>
       <li>Missing prices are unknown, never zero. A model is excluded only when this scenario needs an unknown rate, unverified write basis, unsupported context length or stale price. Google cache-write storage semantics are not yet verified.</li>
+      <li>When a provider lists a cache-read rate and no cache-write rate, the estimate assumes cache writes cost the normal input rate and marks the value as assumed. The provider may charge more, or charge for storage.</li>
       <li>Capability scores are from <a href="https://artificialanalysis.ai/">Artificial Analysis</a>. Each point names the highest-scoring measured effort for that metric. New releases stay unscored until benchmark data arrives.</li>
     </ul></section>
     <footer><a href="/models-data.json">Inspect the data</a> · <a href="https://openrouter.ai/docs/guides/overview/models">OpenRouter model API</a> · <a href="/models">Model Radar</a></footer>
     <noscript>This comparison needs JavaScript. <a href="/models-data.json">download the data</a>.</noscript>
-</main><script type="module" src="/model-comparison.mjs?v=20261203-desk-install"></script></body></html>
+</main><script type="module" src="/model-comparison.mjs?v=20261225-radar"></script></body></html>

@@ -74,7 +74,6 @@ import math
 import os
 import re
 import sys
-from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
@@ -94,7 +93,7 @@ import mechanical_why  # noqa: E402
 import render_home  # noqa: E402
 import source_labels  # noqa: E402
 from build_wiki import AREA_LABELS  # noqa: E402
-from build_storylines import WEAK as STORYLINE_WEAK, title_tokens  # noqa: E402
+from build_storylines import is_narrated, is_rejected  # noqa: E402
 from story_store import load_store, parse_dt, story_sid  # noqa: E402
 import topic_links  # noqa: E402
 import watch as watch_entities  # noqa: E402
@@ -130,7 +129,7 @@ SID_HTML_RE = re.compile(r"^[0-9a-f]{16}\.html$")
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}$")
 SLUG_HTML_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}\.html$")
 
-RELATED_STORIES_MAX = 4
+EARLIER_STORIES_MAX = 4
 STORY_BRIEF_MAX_CHARS = 320
 
 # Topical-authority gate: the feed lets through occasional off-topic posts from
@@ -2764,113 +2763,59 @@ def is_on_topic(rec: dict, storyline_sids) -> bool:
     return any(term in haystack for term in AI_TERMS)
 
 
+GITHUB_RELEASE_RE = re.compile(r"^https?://github\.com/([^/]+/[^/]+)/releases/", re.IGNORECASE)
+
+
+def release_project(rec: dict) -> str:
+    """The GitHub repository a release belongs to, "" for any other story."""
+    if str(rec.get("type") or "").lower() != "release":
+        return ""
+    match = GITHUB_RELEASE_RE.match(str(rec.get("url") or ""))
+    return match.group(1).lower() if match else ""
+
+
 @dataclass(frozen=True)
 class StoryIndex:
-    """What a story page reads about the other stories, computed once per render.
+    """What a story page reads about the other stories, computed once per render."""
 
-    ``related_stories`` compares a story with the stories sharing a rare title
-    word, a release feed or a storyline, found through the lookups here. It
-    used to tokenize every title in the store for every page, 106 million
-    calls for 10,300 stories, which was most of a full render.
-    """
-
-    stories: tuple[dict, ...]  # store order: it breaks ties between equal scores
-    dates: tuple[datetime, ...]
-    topics: tuple[frozenset[str], ...]
-    rare_tokens: dict[str, frozenset[str]]  # by sid
-    by_token: dict[str, tuple[int, ...]]
-    releases_by_source: dict[Any, tuple[int, ...]]
-    by_slug: dict[str, tuple[int, ...]]
     storyline_of: dict[str, tuple]
+    by_storyline: dict[str, tuple[dict, ...]]  # members by slug, newest first
+    by_project: dict[str, tuple[dict, ...]]  # releases by repository, newest first
 
     @classmethod
     def build(cls, stories: dict[str, dict], storyline_of: dict[str, tuple] | None = None) -> "StoryIndex":
         storyline_of = storyline_of or {}
-        ordered = tuple(stories.values())
-        token_map = {str(item.get("sid") or ""): title_tokens(item.get("title")) for item in ordered}
-        token_df = Counter(tok for tokens in token_map.values() for tok in tokens)
-        # Related cards are a precision surface, so use a stricter rarity cap than
-        # storyline discovery (1.5% vs 2% of the store). This keeps generic terms
-        # such as "learning" from linking otherwise-unrelated papers.
-        rare_cap = max(5, round(len(stories) * 0.015))
-        rare_tokens = {
-            sid: frozenset(tok for tok in tokens if tok not in STORYLINE_WEAK and token_df[tok] <= rare_cap)
-            for sid, tokens in token_map.items()
-        }
-        by_token: dict[str, list[int]] = {}
-        releases_by_source: dict[Any, list[int]] = {}
-        by_slug: dict[str, list[int]] = {}
-        for i, item in enumerate(ordered):
-            sid = str(item.get("sid") or "")
-            for tok in rare_tokens[sid]:
-                by_token.setdefault(tok, []).append(i)
-            if str(item.get("type") or "").lower() == "release":
-                releases_by_source.setdefault(item.get("source"), []).append(i)
-            slug = (storyline_of.get(sid) or (None,))[0]
+        by_storyline: dict[str, list[dict]] = {}
+        by_project: dict[str, list[dict]] = {}
+        for item in sorted(stories.values(), key=story_dt, reverse=True):
+            slug = (storyline_of.get(str(item.get("sid") or "")) or (None,))[0]
             if slug:
-                by_slug.setdefault(slug, []).append(i)
+                by_storyline.setdefault(slug, []).append(item)
+            project = release_project(item)
+            if project:
+                by_project.setdefault(project, []).append(item)
         return cls(
-            stories=ordered,
-            dates=tuple(story_dt(item) for item in ordered),
-            topics=tuple(_story_topics(item) for item in ordered),
-            rare_tokens=rare_tokens,
-            by_token={tok: tuple(found) for tok, found in by_token.items()},
-            releases_by_source={source: tuple(found) for source, found in releases_by_source.items()},
-            by_slug={slug: tuple(found) for slug, found in by_slug.items()},
             storyline_of=storyline_of,
+            by_storyline={slug: tuple(found) for slug, found in by_storyline.items()},
+            by_project={project: tuple(found) for project, found in by_project.items()},
         )
 
 
-def _story_topics(item: dict) -> frozenset[str]:
-    return frozenset(squeeze(t).casefold() for t in item.get("matched_topics") or [] if squeeze(t))
+def earlier_stories(rec: dict, index: StoryIndex) -> tuple[str, list[dict]]:
+    """``(heading, stories)`` of what came before this story, newest first.
 
-
-def related_stories(rec: dict, index: StoryIndex) -> list[dict]:
-    """Strongly related stories published at/before this story.
-
-    Storyline members show only their own thread history. Other pages require a
-    rare shared title anchor or continuity within one release feed. Same-source
-    alone and ranked-topic overlap are deliberately insufficient: they produced
-    unrelated arXiv papers and generic "agent" recommendations. Looking
-    backward keeps rendered pages stable as new stories arrive.
+    Only a storyline the story belongs to, or the same project's releases,
+    counts. A shared title word does not: it linked unrelated stories on most
+    pages. Looking backward keeps rendered pages stable as new stories arrive.
     """
-    sid = str(rec.get("sid") or "")
-    my_slug = (index.storyline_of.get(sid) or (None,))[0]
-    topics = _story_topics(rec)
-    strong_title = index.rare_tokens.get(sid, frozenset())
-    is_release = str(rec.get("type") or "").lower() == "release"
-    if my_slug:
-        candidates = set(index.by_slug.get(my_slug, ()))
+    slug = (index.storyline_of.get(str(rec.get("sid") or "")) or (None,))[0]
+    if slug:
+        heading, found = "Earlier in this storyline", index.by_storyline.get(slug, ())
     else:
-        candidates = {i for tok in strong_title for i in index.by_token.get(tok, ())}
-        if is_release:
-            candidates.update(index.releases_by_source.get(rec.get("source"), ()))
+        heading, found = "Earlier releases of this project", index.by_project.get(release_project(rec), ())
     cutoff = story_dt(rec)
-    scored = []
-    for i in sorted(candidates):
-        other = index.stories[i]
-        if other.get("sid") == rec.get("sid") or index.dates[i] > cutoff:
-            continue
-        shared_topics = topics & index.topics[i]
-        shared_title = strong_title & index.rare_tokens.get(str(other.get("sid") or ""), frozenset())
-        release_series = (
-            other.get("source") == rec.get("source")
-            and is_release
-            and str(other.get("type") or "").lower() == "release"
-        )
-        other_slug = (index.storyline_of.get(str(other.get("sid") or "")) or (None,))[0]
-        co_thread = bool(my_slug and other_slug == my_slug)
-        qualifies = co_thread if my_slug else bool(shared_title or release_series)
-        if qualifies:
-            score = (
-                100 * int(co_thread)
-                + 20 * len(shared_title)
-                + 2 * len(shared_topics)
-                + 3 * int(release_series)
-            )
-            scored.append((score, index.dates[i], other))
-    scored.sort(key=lambda t: (t[0], t[1]), reverse=True)
-    return [other for _, _, other in scored[:RELATED_STORIES_MAX]]
+    earlier = [other for other in found if other.get("sid") != rec.get("sid") and story_dt(other) <= cutoff]
+    return heading, earlier[:EARLIER_STORIES_MAX]
 
 
 WATCH_ASSET_VERSION = "20261110-watch"
@@ -2987,11 +2932,9 @@ def render_story_body(rec: dict, index: StoryIndex, learn: Sequence[topic_links.
             f'<div class="chips">{chips}</div></div>'
         )
 
-    feed_link = f"/?item={quote(url, safe='')}&utm_source=story"
     actions = [
         f'<a class="primary" href="{escape(url)}" target="_blank" rel="noopener" '
         f'data-track="story-source">Read the original at {escape(source_domain(url))} →</a>',
-        f'<a href="{escape(feed_link)}">Open in live feed</a>',
     ]
     day = story_dt(rec).date().isoformat()
     if (DAILY_DIR / f"{day}.json").is_file():
@@ -3008,8 +2951,8 @@ def render_story_body(rec: dict, index: StoryIndex, learn: Sequence[topic_links.
         rows = []
         for c in covered:
             href = safe_http_url(c.get("url"))
-            label = squeeze(c.get("title")) or squeeze(c.get("source")) or href
-            src = squeeze(c.get("source"))
+            src = squeeze(c.get("source")) and source_labels.item_source_name(c)
+            label = squeeze(c.get("title")) or src or href
             suffix = f' <span class="muted">({escape(src)})</span>' if src else ""
             rows.append(
                 f'<li><a href="{escape(href)}" target="_blank" rel="noopener" data-track="story-covered">'
@@ -3021,13 +2964,13 @@ def render_story_body(rec: dict, index: StoryIndex, learn: Sequence[topic_links.
             f'<ul>{"".join(rows)}</ul></div>'
         )
 
-    related = related_stories(rec, index)
-    if related:
+    heading, earlier = earlier_stories(rec, index)
+    if earlier:
         cards = []
-        for other in related:
+        for other in earlier:
             meta = []
             if other.get("source"):
-                meta.append(f'<span class="badge">{escape(str(other["source"]))}</span>')
+                meta.append(f'<span class="badge">{escape(source_labels.item_source_name(other))}</span>')
             meta.append(f'<span class="badge">{escape(fmt_story_date(story_dt(other)))}</span>')
             cards.append(
                 '<article>'
@@ -3037,7 +2980,7 @@ def render_story_body(rec: dict, index: StoryIndex, learn: Sequence[topic_links.
             )
 
         parts.append(
-            '<section class="cat story-related"><h2>Earlier in this thread '
+            f'<section class="cat story-related"><h2>{heading} '
             f'<span class="count">{len(cards)} item{"" if len(cards) == 1 else "s"}</span></h2>'
             f'<div class="articles">{"".join(cards)}</div></section>'
         )
@@ -3824,6 +3767,36 @@ def render_redirect_page(base_url: str, slug: str, target_slug: str) -> str:
     )
 
 
+def storyline_slugs_where(judged) -> set[str]:
+    """Slugs whose narrative sidecar passes ``judged`` (``is_narrated``, ``is_rejected``)."""
+    return {path.stem for path in (STORYLINES_DIR / "narratives").glob("*.json") if judged(load_json(path))}
+
+
+def render_withdrawn_storyline_page(base_url: str, slug: str, lang: str) -> str:
+    """The page at a rejected storyline's address: its links work, its stories are not shown as one."""
+    ui = locales.ui(lang)
+    title, body = ui["storyline.withdrawnTitle"], ui["storyline.withdrawnBody"]
+    return render_page(
+        title=title,
+        description=body,
+        canonical=f"{base_url}{locales.path(lang, f'/storyline/{slug}')}",
+        published=None,
+        h1=ui["nav.storylines"],
+        meta_line="",
+        json_href="",
+        archive="",
+        recap_title=title,
+        recap_range="",
+        intro_html="",
+        body_html=(
+            f"<p>{escape(body)}</p>"
+            f'<p><a class="primary" href="/storylines">{escape(ui["storyline.withdrawnLink"])}</a></p>'
+        ),
+        robots="noindex,follow",
+        lang=lang,
+    )
+
+
 def storyline_page_html(
     base_url: str,
     sl: dict,
@@ -3902,13 +3875,15 @@ def render_storyline_pages(
     story_sids: set[str],
     active_members: dict[str, set[str]] | None = None,
     i18n_pages: dict[str, list[dict]] | None = None,
+    rejected_slugs: set[str] = frozenset(),
 ) -> list[tuple[str, str | None]]:
     """Render web/storyline/<slug>.html for every storyline timeline file.
 
     Active storylines (still in the index window) are returned for the sitemap;
     aged-out threads stay rendered so shared links keep working, just unlisted.
     A superseded slug-fork redirects to its live thread instead of serving a
-    duplicate (see ``_redirect_target``).
+    duplicate (see ``_redirect_target``), and a rejected one says that it was
+    withdrawn.
     """
     active_members = active_members or {}
     out_dir = WEB_DIR / "storyline"
@@ -3928,6 +3903,14 @@ def render_storyline_pages(
                 # localized copy of the stub as a canonical page.
                 for localized in WEB_DIR.glob(f"*/storyline/{slug}.html"):
                     localized.write_text(stub, encoding="utf-8")
+                written.add(f"{slug}.html")
+                continue
+            if slug in rejected_slugs:
+                out_dir.mkdir(parents=True, exist_ok=True)
+                for code in (locales.DEFAULT, *locales.others(locales.DEFAULT)):
+                    page = WEB_DIR / locales.path(code, f"/storyline/{slug}.html").lstrip("/")
+                    if code == locales.DEFAULT or page.is_file():
+                        page.write_text(render_withdrawn_storyline_page(base_url, slug, code), encoding="utf-8")
                 written.add(f"{slug}.html")
                 continue
         first_seen = iso_or_none(sl.get("first_seen"))
@@ -5477,16 +5460,32 @@ def model_completeness_score(m: dict) -> tuple:
 
 
 def pick_primary_model(group: list[dict]) -> dict:
-    """The row a /models/<slug> page's identity/scores are drawn from - the
-    most complete row in the group (see model_completeness_score), first
-    encountered on ties so the choice is stable given a stable input order."""
-    best = group[0]
-    best_score = model_completeness_score(best)
-    for m in group[1:]:
-        score = model_completeness_score(m)
-        if score > best_score:
-            best, best_score = m, score
-    return best
+    """The one row that stands for a model everywhere: its detail page, the
+    /models list and /models/compare. The highest intelligence index wins, then
+    the most complete row (see model_completeness_score), then input order."""
+    def rank(m: dict) -> tuple:
+        index = m.get("aa_intelligence_index")
+        return (-1 if index is None else index, model_completeness_score(m))
+
+    return max(group, key=rank)
+
+
+def mark_primary_models(models: list[dict]) -> None:
+    """Stamp `primary` on each model's chosen row, the row both client pages
+    read, so no page chooses for itself. Facts about the model rather than the
+    effort level come from its most complete sibling when that row lacks them."""
+    for group in group_models_by_url_slug(models).values():
+        primary = pick_primary_model(group)
+        primary["primary"] = True
+        for field in ("license", "open_weights", "official_url", "release_date"):
+            if primary.get(field) is None:
+                known = [m for m in group if m.get(field) is not None]
+                if known:
+                    primary[field] = max(known, key=model_completeness_score)[field]
+        # A variant the collector could not strip only ever lengthens the name.
+        names = [m["display_name"] for m in group if m.get("display_name")]
+        if names:
+            primary["display_name"] = min(names, key=len)
 
 
 def model_hero(primary: dict) -> str:
@@ -5790,8 +5789,7 @@ def model_deepswe_cost_table(primary: dict) -> str:
     entry = model_metric_frontier(primary, "deepswe_pass_at_1")
     on = entry.get("on_frontier") if entry else None
     # When the model is on the frontier, report the variant that earned it
-    # rather than whichever row `pick_primary_model` chose for identity
-    # completeness. The two heuristics disagreed, so /models and this page
+    # rather than whichever row `pick_primary_model` chose. The two heuristics disagreed, so /models and this page
     # published different costs beside the same claim. compute_frontier
     # records the qualifying run; the CI/run-count belong to `primary`'s own
     # row, so they are dropped when we switch to a different variant.
@@ -5858,7 +5856,10 @@ def model_scores_section(primary: dict) -> str:
     aa_rows: list[tuple[str, str]] = []
     value = primary.get("aa_intelligence_index")
     if value is not None:
-        aa_rows.append((benchmark_label("aa_intelligence_index"), fmt_index_value(value)))
+        label = benchmark_label("aa_intelligence_index")
+        if primary.get("variant_label"):
+            label += f" ({variant_label_text(primary['variant_label']).lower()})"
+        aa_rows.append((label, fmt_index_value(value)))
 
     if aa_rows:
         aa_body = "".join(
@@ -6007,6 +6008,15 @@ def model_sources_section(sources: dict, group: list[dict]) -> str:
     return f'<aside class="md-sources"><h2>Sources and attribution</h2><ul>{"".join(items)}</ul></aside>'
 
 
+def assumes_write_rate(rates: dict) -> bool:
+    """Same rule as `assumesWriteRate` in web/model-comparison.mjs."""
+    return (
+        rates.get("cache_read") is not None
+        and rates.get("cache_write") is None
+        and rates.get("cache_write_1h") is None
+    )
+
+
 def model_pricing_section(primary: dict) -> str:
     offer = primary.get("pricing")
     if not offer:
@@ -6022,6 +6032,8 @@ def model_pricing_section(primary: dict) -> str:
             text = "Unknown" if value is None else f"${value:,.6f}".rstrip("0").rstrip(".")
             if key.startswith("cache_write") and value is not None and offer["write_basis"] != "replacement":
                 text = "Unverified basis"
+            if key == "cache_write" and assumes_write_rate(rates):
+                text = f"Not listed. Estimates assume the input rate, ${rates['input']:,.6f}".rstrip("0").rstrip(".")
             cells.append(f'<tr><th scope="row">{escape(label)}</th><td>{escape(text)}</td></tr>')
         stale = " Last successful snapshot is over 24 hours old; excluded from estimates." if offer.get("stale") else ""
         tiers = " Long-context tiers apply; use the comparison page for a prompt length estimate." if offer.get("tiers") else ""
@@ -6132,7 +6144,9 @@ def load_models_artifact() -> dict:
     data.setdefault("models", [])
     from collect_models import load_config
     from model_pricing import apply_pricing, read_prices
-    return apply_pricing(data, read_prices(MODELS_DIR / "pricing.json"), load_config())
+    artifact = apply_pricing(data, read_prices(MODELS_DIR / "pricing.json"), load_config())
+    mark_primary_models(artifact["models"])
+    return artifact
 
 
 def write_models_static_json(artifact: dict) -> int:
@@ -6148,6 +6162,7 @@ def write_models_static_json(artifact: dict) -> int:
     payload = {
         "generated_at": artifact.get("generated_at"),
         "sources": artifact.get("sources") or {},
+        "agent_mix": artifact.get("agent_mix"),
         "models": artifact.get("models") or [],
     }
     full_path = WEB_DIR / "models-data.json"
@@ -6503,7 +6518,7 @@ def i18n_hash_matches(artifact_hash: str, source: dict) -> bool:
 
 
 def superseded_storyline_slugs(storyline_details: list[dict], index: dict | None = None) -> set[str]:
-    """Slugs whose English page is a redirect stub to a live thread."""
+    """Slugs whose English page is not the thread: a redirect to a live one, or withdrawn."""
     if index is None:
         index = load_json(STORYLINES_DIR / "index.json") or {}
     active_members = {
@@ -6511,13 +6526,14 @@ def superseded_storyline_slugs(storyline_details: list[dict], index: dict | None
         for s in (index.get("storylines") or [])
         if isinstance(s, dict) and s.get("slug")
     }
+    rejected = storyline_slugs_where(is_rejected)
     return {
         str(sl.get("slug"))
         for sl in storyline_details
         if isinstance(sl, dict)
         and sl.get("slug")
         and str(sl.get("slug")) not in active_members
-        and _redirect_target(sl, active_members)
+        and (str(sl.get("slug")) in rejected or _redirect_target(sl, active_members))
     }
 
 
@@ -6542,8 +6558,9 @@ def collect_i18n_pages(
 ) -> dict[str, list[dict]]:
     """Return fresh pre-translated artifacts grouped by English source path.
 
-    A storyline merged into another thread serves a redirect, so its
-    translation is not published even when its source hash is still fresh.
+    A storyline merged into another thread or rejected by the editor no longer
+    shows its stories, so its translation is not published even when its source
+    hash is still fresh.
     """
     if superseded_storylines is None:
         superseded_storylines = superseded_storyline_slugs(storyline_details)
@@ -7161,7 +7178,18 @@ def write_sitemap(
     i18n_pages: list[tuple[str, str | None]] | None = None,
     skills: list[tuple[str, str | None]] | None = None,
     community_pages: list[tuple[str, str | None]] | None = None,
-) -> None:
+) -> int:
+    """Write web/sitemap.xml; return the number of URLs.
+
+    ``storylines`` are the ones in the served index. A localized storyline is
+    listed under the same rule: its page outlives the index, its entry does not.
+    """
+    listed = {slug for slug, _ in storylines or []}
+    i18n_pages = [
+        (path, lastmod)
+        for path, lastmod in i18n_pages or []
+        if "/storyline/" not in path or path.rpartition("/")[2] in listed
+    ]
     today = datetime.now(timezone.utc).date().isoformat()
     entries: list[tuple[str, str | None, str | None]] = [
         (f"{base_url}/", today, "hourly"),
@@ -7207,7 +7235,7 @@ def write_sitemap(
         for slug, lastmod in storylines or []
     ]
     entries += [(f"{base_url}/story/{sid}", lastmod, None) for sid, lastmod in stories or []]
-    entries += [(f"{base_url}{path}", lastmod, "weekly") for path, lastmod in i18n_pages or []]
+    entries += [(f"{base_url}{path}", lastmod, "weekly") for path, lastmod in i18n_pages]
     entries += [
         (f"{base_url}{path}", lastmod, "daily" if lastmod is None else None)
         for path, lastmod in community_pages or []
@@ -7228,6 +7256,7 @@ def write_sitemap(
         + "\n</urlset>\n"
     )
     (WEB_DIR / "sitemap.xml").write_text(xml, encoding="utf-8")
+    return len(entries)
 
 
 def write_robots(base_url: str) -> None:
@@ -8059,7 +8088,8 @@ def main() -> None:
         for s in (index.get("storylines") or [])
         if isinstance(s, dict) and s.get("slug")
     }
-    storyline_of = storyline_membership(storyline_details)
+    narrated = storyline_slugs_where(is_narrated)
+    storyline_of = storyline_membership([sl for sl in storyline_details if str(sl.get("slug")) in narrated])
 
     playbook_index = load_json(PLAYBOOK_DIR / "source-index.json") or {}
     if not isinstance(playbook_index, dict):
@@ -8080,7 +8110,13 @@ def main() -> None:
     community_pages = render_community_pages(base_url)
     story_pages, noindexed = render_story_pages(base_url, stories, storyline_of, i18n_page_map, links)
     storyline_pages = render_storyline_pages(
-        base_url, storyline_details, active_slugs, story_sids, active_members, i18n_page_map
+        base_url,
+        storyline_details,
+        active_slugs,
+        story_sids,
+        active_members,
+        i18n_page_map,
+        storyline_slugs_where(is_rejected),
     )
     topic_pages = render_topic_pages(base_url, wiki, links, i18n_page_map)
     has_map = render_map_page(base_url, wiki, links)
@@ -8095,7 +8131,7 @@ def main() -> None:
     if has_skills:
         write_skills_static_json(skills_artifact)
     i18n_pages = render_i18n_pages(base_url, i18n_page_map, story_sids, playbook_index, wiki)
-    write_sitemap(
+    n_urls = write_sitemap(
         base_url,
         days,
         weeks,
@@ -8122,12 +8158,6 @@ def main() -> None:
         "-> web/daily/, web/weekly/, web/story/, web/storyline/, web/topic/, web/foundations/, web/models/"
     )
     print(f"feed_seed_items={seeded} og_cards_dir=web/og")
-    n_urls = 7 + len(days) + len(weeks) + len(story_pages) + len(storyline_pages)
-    n_urls += (1 + len(topic_pages)) if topic_pages else 0
-    n_urls += (1 + len(foundation_pages)) if foundation_pages else 0
-    n_urls += (1 + len(model_pages)) if model_pages else 0
-    n_urls += len(i18n_pages)
-    n_urls += len(community_pages)
     print(f"sitemap: web/sitemap.xml ({n_urls} urls), robots: web/robots.txt")
     if not days and not weeks and not story_pages and not storyline_pages:
         print("warning: no recaps or stories found; nothing rendered", file=sys.stderr)
