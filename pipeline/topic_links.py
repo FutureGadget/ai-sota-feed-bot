@@ -17,7 +17,7 @@ what it skipped for the daily ops summary.
 from __future__ import annotations
 
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterator
@@ -65,7 +65,7 @@ def _read(path: Path) -> Any:
 def _editions(data_dir: Path) -> Iterator[tuple[str, dict]]:
     for path in sorted((data_dir / "playbook").glob("[0-9]*.json")):
         edition = _read(path)
-        if isinstance(edition, dict):
+        if isinstance(edition, dict) and edition.get("status") not in ("draft", "withdrawn"):
             yield path.stem, edition
 
 
@@ -93,6 +93,11 @@ def linked_topics(data_dir: Path) -> dict[str, list[str]]:
         for topic in concept.get("related_topics") or []:
             out[topic["slug"]].append(slug)
     return dict(out)
+
+
+def technique_counts(data_dir: Path) -> dict[str, int]:
+    """How many Playbook cards name each topic."""
+    return Counter(card_topic(card) for _day, edition in _editions(data_dir) for card in _cards(edition))
 
 
 def load(data_dir: Path, web_dir: Path, locale: str) -> TopicLinks:

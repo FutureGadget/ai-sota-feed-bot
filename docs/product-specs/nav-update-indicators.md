@@ -6,13 +6,10 @@ reader what changed. This catalog covers future publications automatically.
 
 ## Reader surfaces
 
-- The home page draws nothing between the tab bar and the stories. After the
-  Brief, the home sections ([home-sections.md](home-sections.md)) show what
-  each section published and read this state through
-  `window.llmDigestUpdates.status(id)` and the `editorial:state` event: an item
-  is marked "New" or "Updated", a section whose items the reader opened all
-  shrinks to one line, and the rail's "Also new" index lists the sections with
-  news. The Desk dialog is where a reader on another page finds them.
+- The home page shows no published-item discovery: nothing between the tab bar
+  and the stories, and after the Brief a row of problems that holds no reader
+  state ([home-sections.md](home-sections.md)). The Desk dialog is where a
+  reader finds new items.
 - The Desk has three latest items above its existing navigation and a
   **View all updates** link. Its canonical section order is unchanged.
 - `/updates` lists the complete published catalog with Latest / Unread and

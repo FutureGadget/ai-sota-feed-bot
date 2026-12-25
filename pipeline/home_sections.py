@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""The home page's section modules ("Beyond today"), one JSON file per language.
+"""The home page's row of problems and its lesson, one JSON file per language.
 
-``build(locale, data_dir, web_dir)`` returns the payload the home page reads
-after the Brief: one entry per section of ``config/home_sections.yaml``, in its
-order, each holding the newest content of that part of the site. :func:`write`
-writes ``web/home-sections.json`` (the default language) and
+``build(locale, data_dir, web_dir)`` returns ``problems`` ("What are you trying
+to fix?": one Agent Know-How topic per problem area, :data:`PROBLEMS`) and
+``lesson`` (the technique and the concept of each day in the rail).
+:func:`write` writes ``web/home-sections.json`` (the default language) and
 ``web/home-sections-<code>.json`` (every other language), and :func:`seed_block`
-returns the crawler and no-JS copy that ``render_static_pages.py`` splices into
-every home page. Layout: ``docs/generated/db-schema.md``.
+returns the markup that ``render_static_pages.py`` splices into every home page:
+the row every reader sees, and a copy of the lesson for crawlers and no-JS
+readers. Layout: ``docs/generated/db-schema.md``.
 
-Every id in a section's ``tracked`` list is an id ``lib/editorial-catalog.js``
-emits: a section lists only what the catalog publishes (the same slug and date
-patterns, the same non-empty checks, no draft or withdrawn record).
+Both are joined from the published artifacts at every render, so a card or a
+topic a routine adds shows up on the next one with no step of its own.
 
-On a non-default language an item shows its translation only when a current
-translation exists for every text field the item shows; otherwise the whole
-item is English and carries ``"lang": "en"``. A field a current artifact holds
-in English (``translation_of``) is not a translation.
+On a non-default language a lesson item shows its translation only when a
+current translation exists for every text field the item shows; otherwise the
+whole item is English and carries ``"lang": "en"``. A field a current artifact
+holds in English (``translation_of``) is not a translation.
 
 The output holds no build clock: an unchanged repository writes the same bytes.
 
@@ -37,19 +37,18 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import community  # noqa: E402
 import locales  # noqa: E402
 import render_home  # noqa: E402
+import topic_links  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 CONFIG_PATH = ROOT / "config" / "home_sections.yaml"
-VERSION = 1
+VERSION = 2
 
 # The patterns of lib/editorial-catalog.js.
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,120}$")
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-WEEK = re.compile(r"^\d{4}-W\d{2}$")
 UNPUBLISHED = ("draft", "withdrawn")
 
 
@@ -69,8 +68,6 @@ MARKDOWN = (
     (re.compile(r"\*(\S(?:.*?\S)?)\*"), r"\1"),
     (re.compile(r"`([^`]+)`"), r"\1"),
 )
-# A sentence ends at . ! ? (and any closing quote or bracket) before a space, or at CJK end punctuation.
-SENTENCE_END = re.compile(r"[.!?][\"'”’)\]]*(?=\s)|[。！？]")
 
 
 def plain(value: Any) -> str:
@@ -79,18 +76,6 @@ def plain(value: Any) -> str:
     for pattern, repl in MARKDOWN:
         out = pattern.sub(repl, out)
     return out
-
-
-def sentences(value: Any, limit: int) -> str:
-    """``value`` whole when it fits ``limit``, else up to its last sentence end within it.
-
-    With no sentence end inside the limit, it is cut at a word and ends with an ellipsis.
-    """
-    body = text(value)
-    if len(body) <= limit:
-        return body
-    ends = [m.end() for m in SENTENCE_END.finditer(body) if m.end() <= limit]
-    return body[: ends[-1]] if ends else _render().clip(body, limit)
 
 
 def rows(value: Any) -> list:
@@ -106,11 +91,6 @@ def when(value: Any) -> datetime | None:
     if parsed is None:
         return None
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
-
-
-def newest(values: list[Any]) -> str | None:
-    found = [v for v in values if when(v)]
-    return max(found, key=when) if found else None
 
 
 def newest_first(records: list, key: Callable[[Any], Any], ident: Callable[[Any], str]) -> list:
@@ -187,195 +167,59 @@ class Context:
 
 
 @dataclass(frozen=True)
-class Section:
-    href: str
-    updated_at: str
-    tracked: list[str]
-    body: dict
+class Problem:
+    """One cell of the row: a problem area, the topic page it opens and the key of its phrase in ``config/ui``."""
+
+    area: str
+    topic: str
+    phrase: str
 
 
-# --- Section builders ---------------------------------------------------------
-
-
-def storylines(ctx: Context, cfg: dict) -> Section | None:
-    found = []
-    for entry in rows((ctx.read("storylines/index.json") or {}).get("storylines")):
-        slug = entry.get("slug") if isinstance(entry, dict) else None
-        source = ctx.read(f"storylines/{slug}.json") if isinstance(slug, str) and SLUG.match(slug) else None
-        if not isinstance(source, dict) or source.get("slug") != slug or not rows(source.get("days")):
-            continue
-        editorial = source.get("editorial") if isinstance(source.get("editorial"), dict) else {}
-        updated = newest([source.get("last_updated"), editorial.get("generated_at")])
-        if text(source.get("label")) and updated and source.get("status") not in UNPUBLISHED:
-            found.append((slug, source, editorial, entry, updated))
-    items = []
-    for slug, source, editorial, entry, updated in newest_first(found, lambda f: when(f[4]), lambda f: f[0])[: cfg["items"]]:
-        # The catalog's summary choice: a stale narrative falls back to the newest headline.
-        field = next((f for f in ("whats_new", "tldr") if not editorial.get("stale") and text(editorial.get(f))), None)
-        english = {"label": text(source.get("label")), "whats_new": text(editorial.get(field)) if field else text(entry.get("latest_title"))}
-        artifact = ctx.translation("storyline", slug, source)
-        translated = None
-        if artifact and field:
-            translated = translation_of(
-                english,
-                {"label": text(artifact.get("label")), "whats_new": text((artifact.get("editorial") or {}).get(field))},
-                ("whats_new",),
-            )
-        shown, lang = ctx.pick(english, translated)
-        days = [d["date"] for d in rows(source.get("days")) if isinstance(d, dict) and DAY.match(str(d.get("date") or ""))]
-        items.append({
-            "id": f"storylines:{slug}", **ctx.links(f"/storyline/{slug}"), "label": shown["label"],
-            "day_count": len(days), "item_count": int(source.get("item_count") or 0), "days": days[-cfg["days"]:],
-            "whats_new": shown["whats_new"], "updated_at": updated, **lang,
-        })
-    if not items:
-        return None
-    return Section("/storylines", newest([i["updated_at"] for i in items]), [i["id"] for i in items], {"items": items})
-
-
-# The scores a model row can show, preferred first: (field, score_label, source key).
-SCORES = (
-    ("aa_intelligence_index", "AA index", "artificial_analysis"),
-    ("arena_elo_overall", "LMArena Elo", "lmarena"),
+# One per area of build_wiki.AREAS, in its order. The topic is the page in the
+# area that answers the phrase and has techniques to open with.
+PROBLEMS = (
+    Problem("evaluation", "agent-evaluation", "problems.evaluation"),
+    Problem("security", "prompt-injection", "problems.security"),
+    Problem("orchestration", "agent-orchestration", "problems.orchestration"),
+    Problem("memory", "agent-memory", "problems.memory"),
+    Problem("cost", "agent-cost", "problems.cost"),
+    Problem("latency", "agent-latency", "problems.latency"),
+    Problem("tool-use", "tool-use", "problems.toolUse"),
+    Problem("reliability", "agent-reliability", "problems.reliability"),
+    Problem("observability", "agent-tracing", "problems.observability"),
+    Problem("grounding", "grounding", "problems.grounding"),
+    Problem("drift", "version-pinning", "problems.drift"),
 )
-# Every price /models shows is an OpenRouter provider offer (pipeline/model_pricing.py).
-PRICE_SOURCE = "openrouter"
 
 
-def _attribution(sources: dict, used: set[str], config: dict) -> list[dict]:
-    """The sources of the shown numbers, named as /models names them, linked to the sites in ``config``."""
-    out = []
-    for key in [s for _, _, s in SCORES] + [PRICE_SOURCE]:
-        source = sources.get(key) if isinstance(sources.get(key), dict) else {}
-        # "Artificial Analysis (https://artificialanalysis.ai/) - independent benchmarking" -> "Artificial Analysis"
-        name = re.sub(r"\s*\(https?://[^)]*\)", "", text(source.get("attribution")).split(" - ", 1)[0])
-        url = str((config.get(key) or {}).get("attribution_url") or "")
-        if key in used and name and url.startswith("https://"):
-            out.append({"name": name, "url": url})
-    return out
+def missing_problems(data_dir: Path) -> list[str]:
+    """The problems whose topic is not published, for the daily ops summary."""
+    published = {slug for slug, _ in _catalog_records(Context(locales.DEFAULT, data_dir, render_home.WEB_DIR), "wiki/index.json", "nodes")}
+    return [p.area for p in PROBLEMS if p.topic not in published]
 
 
-def _models(ctx: Context, count: int) -> dict | None:
-    from model_pricing import apply_pricing, read_prices
-    import collect_models
-
-    latest = ctx.read("models/latest.json")
-    if not isinstance(latest, dict):
-        return None
-    config = collect_models.load_config()
-    # The prices /models shows, joined the way render_static_pages.load_models_artifact joins them.
-    data = apply_pricing({"sources": {}, "models": [], **latest}, read_prices(ctx.data_dir / "models" / "pricing.json"), config)
-    variants: dict[str, list[dict]] = {}
-    for row in rows(data.get("models")):
-        if isinstance(row, dict) and DAY.match(str(row.get("release_date") or "")):
-            variants.setdefault(str(row.get("base_slug") or row.get("slug")), []).append(row)
-
-    def strength(row: dict) -> tuple:
-        aa, elo = row.get("aa_intelligence_index"), row.get("arena_elo_overall")
-        return (isinstance(aa, (int, float)), aa or 0, elo or 0)
-
-    # One row per base model: its newest release date, shown with its strongest variant.
-    bases = [(max(v["release_date"] for v in group), base, max(group, key=strength)) for base, group in variants.items()]
-    out, used = [], set()
-    for released, _, row in newest_first(bases, lambda b: b[0], lambda b: b[1])[:count]:
-        field, label, source = next(((f, l, s) for f, l, s in SCORES if isinstance(row.get(f), (int, float))), (None, "", None))
-        score = row.get(field) if field else None
-        price = row.get("price_blended_per_1m")
-        used.update(s for s in (source, PRICE_SOURCE if isinstance(price, (int, float)) else None) if s)
-        slug = str(row.get("url_slug") or "")
-        detail = SLUG.match(slug) and (ctx.web_dir / "models" / f"{slug}.html").is_file()
-        out.append({
-            "name": text(row.get("display_name") or row.get("name")), "organization": text(row.get("organization")),
-            "release_date": released, "price_blended_per_1m": price,
-            "score": score, "score_label": label,
-            "open_weights": row["open_weights"] if isinstance(row.get("open_weights"), bool) else None,
-            "href": f"/models/{slug}" if detail else "/models",
-        })
-    if not out:
-        return None
-    sources = data.get("sources") if isinstance(data.get("sources"), dict) else {}
-    return {"href": "/models", "updated_at": data.get("generated_at"), "attribution": _attribution(sources, used, config.get("sources") or {}), "rows": out}
+def problems(ctx: Context) -> list[dict]:
+    """The row's cells. A problem whose topic is not published is left out, so the row never links a missing page."""
+    missing = missing_problems(ctx.data_dir)
+    counts = topic_links.technique_counts(ctx.data_dir)
+    return [
+        {"id": p.area, **ctx.links(f"/topic/{p.topic}"), "title": locales.ui(ctx.locale)[p.phrase], "techniques": counts.get(p.topic, 0)}
+        for p in PROBLEMS
+        if p.area not in missing
+    ]
 
 
-def _skills(ctx: Context, count: int) -> dict | None:
-    data = ctx.read("skills/latest.json")
-    if not isinstance(data, dict):
-        return None
-    out = []
-    for row in rows((data.get("lanes") or {}).get("rising")):
-        if len(out) == count:
-            break
-        if not isinstance(row, dict) or not SLUG.match(str(row.get("id") or "")):
-            continue
-        family = (ctx.web_dir / "skills" / f"{row['id']}.html").is_file()
-        first_seen = row.get("first_seen")
-        # No language has a translated /skills page, so the capability label is English everywhere and carries no `lang`.
-        out.append({
-            "id": row["id"], "lead": text(row.get("lead")), "stars": int(row.get("stars") or 0),
-            "capability_label": _render()._skill_capability_label(str(row.get("dominant_capability") or "")),
-            "first_seen": first_seen if DAY.match(str(first_seen or "")) else None,
-            "href": f"/skills/{row['id']}" if family else "/skills",
-        })
-    if not out:
-        return None
-    return {"href": "/skills", "updated_at": data.get("generated_at"), "rows": out}
-
-
-def radar(ctx: Context, cfg: dict) -> Section | None:
-    parts = {k: v for k, v in (("models", _models(ctx, cfg["models"])), ("skills", _skills(ctx, cfg["skills"]))) if v}
-    if not parts:
-        return None
-    return Section(next(iter(parts.values()))["href"], newest([p["updated_at"] for p in parts.values()]) or "", [], parts)
-
-
-def _editions(ctx: Context, section: str, field: str, pattern: re.Pattern) -> Iterator[tuple[str, dict, str]]:
-    """The published weekly or Playbook editions, newest first: ``(key, source, updated)``."""
-    order = "end" if section == "weekly" else "date"
-    entries = [e for e in rows(ctx.read(f"{section}/index.json")) if isinstance(e, dict)]
-    for entry in sorted(entries, key=lambda e: str(e.get(order) or ""), reverse=True):
-        key = entry.get(field)
-        source = ctx.read(f"{section}/{key}.json") if isinstance(key, str) and pattern.match(key) else None
-        if not isinstance(source, dict) or source.get(field) != key or not text(source.get("title")):
-            continue
-        if section == "playbook":
-            if not rows(source.get("cards")):
-                continue
-        elif not any(rows(c.get("articles")) for c in rows(source.get("categories")) if isinstance(c, dict)):
+def _editions(ctx: Context) -> Iterator[tuple[str, dict]]:
+    """The published Playbook editions, newest first: ``(day, source)``."""
+    entries = [e for e in rows(ctx.read("playbook/index.json")) if isinstance(e, dict)]
+    for entry in sorted(entries, key=lambda e: str(e.get("date") or ""), reverse=True):
+        day = entry.get("date")
+        source = ctx.read(f"playbook/{day}.json") if isinstance(day, str) and DAY.match(day) else None
+        if not isinstance(source, dict) or source.get("date") != day or not text(source.get("title")) or not rows(source.get("cards")):
             continue
         updated = next((v for v in (source.get("updated_at"), source.get("generated_at"), entry.get("generated_at")) if v), None)
         if when(updated) and source.get("status") not in UNPUBLISHED:
-            yield key, source, updated
-
-
-def _edition(ctx: Context, section: str, field: str, pattern: re.Pattern) -> tuple[str, dict, str] | None:
-    return next(_editions(ctx, section, field, pattern), None)
-
-
-def weekly(ctx: Context, cfg: dict) -> Section | None:
-    found = _edition(ctx, "weekly", "week", WEEK)
-    if not found:
-        return None
-    week, source, updated = found
-    highlights = [text(h) for h in rows(source.get("highlights"))[: cfg["highlights"]]]
-    english = {"title": text(source.get("title")), "highlights": highlights}
-    artifact = ctx.translation("weekly", week, source)
-    translated = None
-    if artifact and len(rows(artifact.get("highlights"))) >= len(highlights):
-        translated = complete({"title": text(artifact.get("title")), "highlights": [text(h) for h in artifact["highlights"][: len(highlights)]]})
-    shown, lang = ctx.pick(english, translated)
-    edition = {
-        "id": f"weekly:{week}", **ctx.links(f"/weekly/{week}"), "title": shown["title"], "week": week,
-        "start": source.get("start"), "end": source.get("end"),
-        # The count the /weekly page states.
-        "article_count": source.get("article_count") or sum(len(rows(c.get("articles"))) for c in rows(source.get("categories")) if isinstance(c, dict)),
-        "highlights": shown["highlights"],
-    }
-    if (ctx.web_dir / "og" / f"weekly-{week}.png").is_file():
-        edition["image"] = f"/og/weekly-{week}.png"
-    video = source.get("video") if isinstance(source.get("video"), dict) else {}
-    if video.get("youtube_id"):
-        edition["video"] = {"youtube_id": video["youtube_id"], "duration_s": video.get("duration_s")}
-    return Section("/weekly", updated, [edition["id"]], {"edition": {**edition, **lang}})
+            yield day, source
 
 
 PLAYBOOK_TEXT = ("title", "problem", "apply", "result")
@@ -418,23 +262,6 @@ def _playbook_links(ctx: Context, day: str) -> dict:
     return ctx.links(f"/playbook/{day}", localized="/playbook")
 
 
-def playbook(ctx: Context, cfg: dict) -> Section | None:
-    found = _edition(ctx, "playbook", "date", DAY)
-    if not found:
-        return None
-    day, source, updated = found
-    shown = playbook_edition(ctx, day, source, cfg["cards"])
-    cards = [
-        {"title": c["title"], "area": text(o.get("area")), "problem": c["problem"], "apply": c["apply"], "result": c["result"], "effort": text(o.get("effort"))}
-        for o, c in shown.cards
-    ]
-    edition = {
-        "id": f"playbook:{day}", **_playbook_links(ctx, day), "title": shown.title,
-        "date": day, "card_count": len(rows(source.get("cards"))), "cards": cards, **shown.lang,
-    }
-    return Section("/playbook", updated, [edition["id"]], {"edition": edition})
-
-
 def _catalog_records(ctx: Context, file: str, key: str) -> list[tuple[str, dict]]:
     """The wiki topics or Foundations concepts the catalog publishes."""
     records = (ctx.read(file) or {}).get(key)
@@ -445,34 +272,6 @@ def _catalog_records(ctx: Context, file: str, key: str) -> list[tuple[str, dict]
         if text(source.get("title") or source.get("label")) and when(source.get("updated") or source.get("generated_at")) and source.get("status") not in UNPUBLISHED:
             out.append((source["slug"], source))
     return out
-
-
-def map_topics(ctx: Context, cfg: dict) -> Section | None:
-    found = []
-    for slug, source in _catalog_records(ctx, "wiki/index.json", "nodes"):
-        entries = [e for e in rows(source.get("entries")) if isinstance(e, dict) and DAY.match(str(e.get("date") or "")) and text(e.get("title"))]
-        if entries:
-            found.append((slug, source, max(entries, key=lambda e: e["date"])))
-    items = []
-    for slug, source, latest in newest_first(found, lambda f: f[2]["date"], lambda f: f[0])[: cfg["items"]]:
-        english = {"title": text(source.get("title")), "added": text(latest.get("title"))}
-        artifact = ctx.translation("topic", slug, source)
-        translated = None
-        if artifact:
-            # A translation holds each entry at the place the English topic holds it.
-            place = rows(source.get("entries")).index(latest)
-            entry = (rows(artifact.get("entries")) + [None] * (place + 1))[place]
-            added = text(entry.get("title")) if isinstance(entry, dict) else ""
-            translated = translation_of(english, {"title": text(artifact.get("title")), "added": added}, ("title", "added"))
-        shown, lang = ctx.pick(english, translated)
-        items.append({
-            "id": f"map:{slug}", **ctx.links(f"/topic/{slug}"), "title": shown["title"], "area": text(source.get("area")),
-            "added": shown["added"], "date": latest["date"],
-            "entry_count": int(source.get("entry_count") or len(rows(source.get("entries")))), **lang,
-        })
-    if not items:
-        return None
-    return Section("/map", max(i["date"] for i in items), [i["id"] for i in items], {"items": items})
 
 
 def _concepts(ctx: Context) -> list[tuple[str, dict]]:
@@ -496,58 +295,6 @@ def _concept(ctx: Context, slug: str, source: dict) -> tuple[dict, dict]:
         )
     shown, lang = ctx.pick(english, translated)
     return {"id": f"foundations:{slug}", **ctx.links(f"/foundations/{slug}"), **shown}, lang
-
-
-def foundations(ctx: Context, cfg: dict) -> Section | None:
-    items = []
-    for slug, source in _concepts(ctx)[: cfg["items"]]:
-        concept, lang = _concept(ctx, slug, source)
-        items.append({**concept, "updated": source["updated"], **lang})
-    if not items:
-        return None
-    return Section("/foundations", max(i["updated"] for i in items), [i["id"] for i in items], {"items": items})
-
-
-def community_thread(ctx: Context, cfg: dict) -> Section | None:
-    found = []
-    for row in ctx.read("community/index.json") or []:
-        kind, edition = row.get("kind"), row.get("edition")
-        spec = community.KINDS.get(kind)
-        if not spec or not spec["id_re"].match(str(edition)):
-            continue
-        post = ctx.read(f"community/{kind}/{edition}.json")
-        if (isinstance(post, dict) and post.get("kind") == kind and post.get("edition") == edition
-                and community.thread_for(post, locales.DEFAULT) and when(post.get("generated_at"))):
-            found.append((post["generated_at"], f"{kind}:{edition}", kind, edition, post))
-    if not found:
-        return None
-    generated, _, kind, edition, post = newest_first(found, lambda f: when(f[0]), lambda f: f[1])[0]
-    english = community.thread_for(post, locales.DEFAULT)
-
-    def fields(thread: dict) -> dict:
-        top = community.top_comment(thread)
-        return {
-            "title": text(thread.get("title")), "board": text(thread.get("board")), "score": thread.get("score"),
-            "comment_count": community.comment_count(thread.get("comments")),
-            **({"top_comment": {"author": text(top.get("author")), "score": top.get("score"), "body": sentences(top.get("body"), cfg["comment_chars"])}} if top else {}),
-        }
-
-    # A post carries each language's thread itself; no translation artifact is involved.
-    local = community.thread_for(post, ctx.locale) if ctx.localized else None
-    shown, lang = ctx.pick(fields(english), fields(local) if local else None)
-    thread = {"id": f"community:{kind}:{edition}", **ctx.links(f"/community/{kind}/{edition}"), **shown, **lang}
-    return Section("/community", generated, [thread["id"]], {"thread": thread})
-
-
-BUILDERS: dict[str, Callable[[Context, dict], Section | None]] = {
-    "storylines": storylines,
-    "radar": radar,
-    "weekly": weekly,
-    "playbook": playbook,
-    "map": map_topics,
-    "foundations": foundations,
-    "community": community_thread,
-}
 
 
 # --- Today's lesson -------------------------------------------------------------
@@ -688,7 +435,7 @@ def _technique_items(ctx: Context, cfg: dict) -> list[LessonItem]:
     too_heavy = EFFORTS[EFFORTS.index(cfg["max_effort"]) + 1:]
     editions: dict[str, PlaybookEdition] = {}
     items = []
-    for day, source, _ in _editions(ctx, "playbook", "date", DAY):
+    for day, source in _editions(ctx):
         for position, card in enumerate(_cards(source)):
             ident = card.get("id")
             if (not isinstance(ident, str) or not ident or not all(text(card.get(f)) for f in PLAYBOOK_TEXT)
@@ -809,14 +556,6 @@ def _read_config(path: Path) -> dict:
     return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
 
 
-def load_config(path: Path = CONFIG_PATH) -> list[dict]:
-    sections = _read_config(path).get("sections") or []
-    unknown = [s.get("id") for s in sections if s.get("id") not in BUILDERS]
-    if unknown:
-        raise ValueError(f"config/home_sections.yaml: no builder for {unknown}")
-    return sections
-
-
 def load_lesson_config(path: Path = CONFIG_PATH) -> dict:
     """The lesson settings: the days the payload holds, the effort cap, and how many of the newest items a day picks from."""
     cfg = _read_config(path).get("lesson") or {}
@@ -829,22 +568,12 @@ def build(
     locale: str,
     data_dir: Path = DATA_DIR,
     web_dir: Path = render_home.WEB_DIR,
-    config: list[dict] | None = None,
     lesson_config: dict | None = None,
 ) -> dict:
-    """The home sections payload for one language. A section with no content is left out, and so is an empty lesson."""
+    """The payload for one language. An empty lesson is left out."""
     ctx = Context(locale, Path(data_dir), Path(web_dir))
-    sections = []
-    for cfg in load_config() if config is None else config:
-        section = BUILDERS[cfg["id"]](ctx, cfg)
-        if section is not None:
-            sections.append({
-                "id": cfg["id"], "href": section.href, "updated_at": section.updated_at,
-                "period_days": cfg["period_days"], "stale_collapses": bool(cfg["stale_collapses"]),
-                "tracked": section.tracked, **section.body,
-            })
     days = lesson(ctx, load_lesson_config() if lesson_config is None else lesson_config)
-    return {"version": VERSION, "locale": locale, "sections": sections, **({"lesson": days} if days else {})}
+    return {"version": VERSION, "locale": locale, "problems": problems(ctx), **({"lesson": days} if days else {})}
 
 
 def output_path(code: str, web_dir: Path = render_home.WEB_DIR) -> Path:
@@ -857,55 +586,17 @@ def dumps(payload: dict) -> str:
 
 def write(data_dir: Path = DATA_DIR, web_dir: Path = render_home.WEB_DIR) -> dict[str, dict]:
     """Write every language's file, each only when it changed; returns the payloads by language."""
-    config, lesson_config = load_config(), load_lesson_config()
+    lesson_config = load_lesson_config()
     payloads = {}
     for code in locales.LOCALES:
-        payloads[code] = build(code, data_dir, web_dir, config, lesson_config)
+        payloads[code] = build(code, data_dir, web_dir, lesson_config)
         path, body = output_path(code, web_dir), dumps(payloads[code])
         if not path.is_file() or path.read_text(encoding="utf-8") != body:
             path.write_text(body, encoding="utf-8")
     return payloads
 
 
-# --- Crawler and no-JS copy -----------------------------------------------------
-
-HEADINGS = {
-    "storylines": "nav.storylines",
-    "radar": "nav.models",
-    "weekly": "nav.weekly",
-    "playbook": "nav.playbook",
-    "map": "nav.map",
-    "foundations": "nav.foundations",
-    "community": "nav.community",
-}
-
-
-def _entries(section: dict) -> list[tuple[dict, str]]:
-    """(linked record, link text) for each line a section lists."""
-    if "items" in section:
-        return [(i, i.get("label") or i.get("title") or i.get("question")) for i in section["items"]]
-    if "edition" in section:
-        edition = section["edition"]
-        return [(edition, card["title"]) for card in edition.get("cards") or []] or [(edition, edition["title"])]
-    if "thread" in section:
-        return [(section["thread"], section["thread"]["title"])]
-    return [(row, row["name"]) for row in section.get("models", {}).get("rows", [])]
-
-
-def _list(entries: list[tuple[dict, str]]) -> str:
-    if not entries:
-        return ""
-    links = []
-    for record, label in entries:
-        href = html.escape(record.get("localized_href") or record["href"])
-        lang = ' lang="en"' if record.get("lang") == "en" else ""
-        links.append(f'<li><a href="{href}"{lang}>{html.escape(label, quote=False)}</a></li>')
-    return f"<ul>{''.join(links)}</ul>"
-
-
-def _heading(tag: str, code: str, key: str, href: str) -> str:
-    label = html.escape(locales.ui(code)[key], quote=False)
-    return f'<{tag}><a href="{html.escape(render_home.localize(code, href))}">{label}</a></{tag}>'
+# --- Markup spliced into the home pages ------------------------------------------
 
 
 def _lesson_seed(lesson: dict, code: str) -> str:
@@ -939,20 +630,45 @@ def _lesson_seed(lesson: dict, code: str) -> str:
     return out
 
 
+def _problems_html(cells: list[dict], code: str) -> str:
+    """The row itself: a link per problem, then the link to every topic."""
+    if not cells:
+        return ""
+    strings = locales.ui(code)
+
+    def esc(key: str) -> str:
+        return html.escape(strings[key], quote=False)
+
+    links = []
+    for position, cell in enumerate(cells, 1):
+        count = cell["techniques"]
+        label = strings["problems.techniquesOne" if count == 1 else "problems.techniquesMany"].replace("{n}", str(count))
+        meta = f'<span class="hp-n">{html.escape(label, quote=False)}</span>' if count else ""
+        href = html.escape(cell.get("localized_href") or cell["href"])
+        links.append(
+            f'          <li><a href="{href}" data-problem="{cell["id"]}" data-problem-pos="{position}">'
+            f'<span class="hp-t">{html.escape(cell["title"], quote=False)}</span>{meta}</a></li>\n'
+        )
+    every = html.escape(render_home.localize(code, "/map"))
+    return (
+        '      <nav class="home-problems" data-section="problems" aria-labelledby="homeProblemsHead">\n'
+        f'        <h2 id="homeProblemsHead">{esc("problems.title")}</h2>\n'
+        f'        <p>{esc("problems.sub")}</p>\n'
+        "        <ul>\n"
+        + "".join(links)
+        + f'          <li class="hp-all"><a href="{every}" data-problem="all" data-problem-pos="{len(cells) + 1}">{esc("problems.all")}</a></li>\n'
+        "        </ul>\n"
+        "      </nav>\n"
+    )
+
+
 def seed_block(payload: dict, code: str) -> str:
-    """The lesson and the sections as plain text and links for crawlers and no-JS readers, markers included."""
-    blocks = [_lesson_seed(payload.get("lesson") or {}, code)]
-    for section in payload["sections"]:
-        body = _list(_entries(section))
-        skills = section.get("skills")
-        if skills:
-            body += _heading("h3", code, "nav.skills", skills["href"]) + _list([(row, row["lead"]) for row in skills["rows"]])
-        heading = _heading("h2", code, HEADINGS[section["id"]], section["href"])
-        blocks.append(f'      <section class="home-section" data-section="{section["id"]}">{heading}{body}</section>\n')
+    """The lesson's crawler copy and the row of problems, markers included."""
     return (
         f"{render_home.SECTIONS_SEED_START}\n"
         "      <!-- Generated by pipeline/home_sections.py, the same data as web/home-sections*.json. Do not hand-edit between these markers. -->\n"
-        + "".join(blocks)
+        + _lesson_seed(payload.get("lesson") or {}, code)
+        + _problems_html(payload["problems"], code)
         + f"      {render_home.SECTIONS_SEED_END}"
     )
 
@@ -966,7 +682,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"lesson_record day={today} {picks}")
         return 0
     for code, payload in write().items():
-        print(f"home_sections locale={code} sections={len(payload['sections'])}")
+        print(f"home_sections locale={code} problems={len(payload['problems'])}")
     return 0
 
 

@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import home_section_metrics
+import home_sections
 import topic_links
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -221,6 +222,7 @@ def main() -> None:
     )
 
     summary["topic_links"] = topic_links.coverage(ROOT / "data")
+    summary["home_problems_missing"] = home_sections.missing_problems(ROOT / "data")
 
     tune = load_json(ROOT / "data" / "feedback" / "source_adjustments.json", None)
     if isinstance(tune, dict):
@@ -253,6 +255,7 @@ def main() -> None:
         f"weekly_single_page_readers={ns.get('single_page_readers') if ns else None}"
         + home_sections_log_fields(summary["home_sections"])
         + topic_links_log_fields(summary["topic_links"])
+        + f" home_problems_missing={','.join(summary['home_problems_missing']) or 'none'}"
     )
 
 

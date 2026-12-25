@@ -41,8 +41,7 @@ sign in.
   and `web/ko/community/` and adds the pages to the sitemap.
 - The same render writes `data/community/index.json`, the list of posts that
   got an English page (`kind`, `edition`, `period`, `generated_at`). The
-  editorial catalog and the home sections read that list, never the post
-  folder, so `community.validate()` stays the only publish rule.
+  editorial catalog reads that list, never the post folder, so `community.validate()` stays the only publish rule.
 - An invalid post is skipped with a warning; the recap page, the email, and the
   rest of the site still render.
 - The Korean thread is written as a native 갤 post, not translated from the

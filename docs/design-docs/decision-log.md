@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-25 (One row of problems replaces the home page's section modules)
+
+- **Decision:** After the Brief the home page shows one row, "What are you trying to fix?": a link for each of the 11 Agent Know-How areas, worded as a builder's problem, to the topic page that opens with techniques. The seven "Beyond today" modules (storylines, radar, weekly, Playbook, Know-How, Foundations, Community) and the rail's "Also new" index are removed. The rail keeps today's lesson. This replaces "Section modules return to the home page, after the Brief" (2026-12-06). Owner-approved. The menu, the footer and every section's own page are unchanged.
+- **Context / Problem:** The modules took 42% of the home page's height on a desktop and showed Playbook and Foundations twice, in the rail and in the zone. In the two full weeks to 2026-12-20, no reader clicked the Playbook or the Foundations module. The modules were split by format, while a builder arrives with a problem.
+- **Options considered:** Linking each problem to its group on `/map` (rejected: one more click before any advice, and `/map` is English only). Picking each area's topic by its number of techniques at render time (rejected: a new card could switch the page under a fixed phrase). Letting a routine write the row (rejected: the row is a join of what the routines already publish).
+- **Rationale:** The areas, the topics and the cards already exist and are kept by the routines, so the row needs no writer. The phrases are UI text, checked per language by the tests.
+- **Impact:** `pipeline/home_sections.py` (payload version 2), `pipeline/topic_links.py` (counts, and drafts or withdrawn editions no longer reach topic pages), `web/home-sections.{js,css}`, `ui/templates/index.html`, `config/ui/*.json`, `config/home_sections.yaml` (lesson only), `pipeline/home_section_metrics.py` (`problems` under review, the seven kept in the history), `pipeline/ops_daily_summary.py` (`home_problems_missing`). The reader's collapse state (`ai_feed_home_sections_v1`) is no longer read. A home page left open across the deploy shows no lesson until it is reloaded.
+- **Rollback:** Revert the commit and re-render.
+
 ## 2026-12-25 (Topic pages gather the Playbook, Foundations and the stories behind them)
 
 - **Decision:** Each Agent Know-How topic page lists the Playbook cards and Foundations concepts about its problem, each story page links to the topics and concepts that cite it, and `/map` groups all 25 topics into 11 areas. The links are joined at every render by `pipeline/topic_links.py` from fields the routines write (`topic_url`, `related_topics`, evidence story ids) and are stored nowhere. `topic_url`, `related_topics` and `area` became required.
