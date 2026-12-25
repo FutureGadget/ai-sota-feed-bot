@@ -1,53 +1,46 @@
 {
- "generated_at": "2026-12-24T18:06:19.933768+00:00",
+ "generated_at": "2026-12-25T02:38:50.328800+00:00",
  "areas": [
   {
-   "area": "reliability",
-   "label": "Reliability & correctness",
+   "area": "evaluation",
+   "label": "Evals",
    "obstacles": [
-    "agent-reliability"
+    "agent-evaluation"
+   ],
+   "solutions": [
+    "agent-benchmarks",
+    "llm-as-judge"
+   ]
+  },
+  {
+   "area": "security",
+   "label": "Security",
+   "obstacles": [
+    "prompt-injection"
+   ],
+   "solutions": [
+    "agent-sandboxing"
+   ]
+  },
+  {
+   "area": "orchestration",
+   "label": "Orchestration and planning",
+   "obstacles": [
+    "agent-planning",
+    "multi-agent"
+   ],
+   "solutions": [
+    "agent-orchestration"
    ]
   },
   {
    "area": "memory",
-   "label": "Memory & context",
+   "label": "Memory and context",
    "obstacles": [
     "agent-memory"
-   ]
-  },
-  {
-   "area": "planning",
-   "label": "Planning & reasoning",
-   "obstacles": [
-    "agent-planning"
-   ]
-  },
-  {
-   "area": "tool-use",
-   "label": "Tool use & interop",
-   "obstacles": [
-    "tool-use"
-   ]
-  },
-  {
-   "area": "grounding",
-   "label": "Grounding & knowledge",
-   "obstacles": [
-    "grounding"
-   ]
-  },
-  {
-   "area": "evaluation",
-   "label": "Evaluation",
-   "obstacles": [
-    "agent-evaluation"
-   ]
-  },
-  {
-   "area": "multi-agent",
-   "label": "Multi-agent coordination",
-   "obstacles": [
-    "multi-agent"
+   ],
+   "solutions": [
+    "context-compaction"
    ]
   },
   {
@@ -56,41 +49,68 @@
    "obstacles": [
     "agent-cost",
     "proving-agent-roi"
+   ],
+   "solutions": [
+    "cost-controls"
    ]
   },
   {
    "area": "latency",
-   "label": "Latency & throughput",
+   "label": "Latency",
    "obstacles": [
     "agent-latency"
+   ],
+   "solutions": [
+    "speculative-decoding"
    ]
+  },
+  {
+   "area": "tool-use",
+   "label": "Tools and MCP",
+   "obstacles": [
+    "tool-use"
+   ],
+   "solutions": [
+    "mcp"
+   ]
+  },
+  {
+   "area": "reliability",
+   "label": "Reliability and scale",
+   "obstacles": [
+    "agent-reliability",
+    "scalability"
+   ],
+   "solutions": []
   },
   {
    "area": "observability",
-   "label": "Observability & debugging",
+   "label": "Observability",
    "obstacles": [
     "agent-observability"
+   ],
+   "solutions": [
+    "agent-tracing"
    ]
   },
   {
-   "area": "security",
-   "label": "Security & safety",
+   "area": "grounding",
+   "label": "Retrieval",
    "obstacles": [
-    "prompt-injection"
-   ]
-  },
-  {
-   "area": "scalability",
-   "label": "Scalability & state",
-   "obstacles": [
-    "scalability"
+    "grounding"
+   ],
+   "solutions": [
+    "vector-kb"
    ]
   },
   {
    "area": "drift",
-   "label": "Drift & maintenance",
+   "label": "Model changes",
    "obstacles": [
     "model-drift"
+   ],
+   "solutions": [
+    "version-pinning"
    ]
   }
  ],
@@ -12504,7 +12524,7 @@
    "slug": "agent-planning",
    "kind": "obstacle",
    "title": "Agents plan multi-step work badly — they loop, stall, or skip steps",
-   "area": "planning",
+   "area": "orchestration",
    "status": "active",
    "summary": "Give an agent a goal that takes ten steps and it will often take the wrong\nones: charge ahead on an ambiguous request instead of asking, follow a plan\nthat drifts, get stuck in a retry loop, or skip a step it needed. Planning,\nturning a goal into the right ordered actions and knowing when to stop or ask,\nis a distinct failure mode from tool use or memory.",
    "sections": [
@@ -17757,7 +17777,7 @@
    "slug": "multi-agent",
    "kind": "obstacle",
    "title": "Coordinating multiple agents adds more failure than capability",
-   "area": "multi-agent",
+   "area": "orchestration",
    "status": "active",
    "summary": "Splitting a job across several agents promises specialization and parallelism,\nbut every handoff is a lossy interface and each added agent multiplies the ways\nthe system can stall, loop, or disagree. Coordination overhead routinely eats\nthe gains — the hard part isn't building the agents, it's getting them to work\ntogether without costing more than one good agent would.",
    "sections": [
@@ -23155,7 +23175,7 @@
    "slug": "scalability",
    "kind": "obstacle",
    "title": "Agent infrastructure buckles under concurrency, not just load",
-   "area": "scalability",
+   "area": "reliability",
    "status": "active",
    "summary": "A single agent is a serving problem; a fleet of agents is a distributed-systems\nproblem. Every agent that spins up a sandbox, holds a serving slot, or opens a\nsession adds concurrent, short-lived state. The coordination layer that tracks\nthat state, not raw compute, is what breaks first at agent-native scale.",
    "sections": [
@@ -25323,7 +25343,7 @@
    "slug": "agent-benchmarks",
    "kind": "solution",
    "title": "Agent benchmarks: fixed tasks that exercise real tool use",
-   "area": null,
+   "area": "evaluation",
    "status": "active",
    "summary": "Pin down a fixed set of tasks with known good outcomes and run agents against\nthem repeatedly. Unlike model benchmarks, agent benchmarks have to exercise\ntool use and multi-step trajectories (booking, querying, fixing,\ncoordinating), so they double as integration tests for the whole agent, not\njust the model.",
    "sections": [
@@ -27710,7 +27730,7 @@
    "slug": "agent-orchestration",
    "kind": "solution",
    "title": "Orchestration patterns: topologies, handoffs, and harnesses",
-   "area": null,
+   "area": "orchestration",
    "status": "active",
    "summary": "Orchestration is the control plane of a multi-agent system: how the work is\ndecomposed, which agent does what, how they hand off, and who — if anyone — is\nin charge. The pattern you pick (central orchestrator vs. decentralized, a fixed\ngraph vs. one generated per task) sets the cost, latency, and reliability\nceiling of the whole system.",
    "sections": [
@@ -29040,7 +29060,7 @@
    "slug": "agent-sandboxing",
    "kind": "solution",
    "title": "Sandboxing, scoped credentials, and guardrails",
-   "area": null,
+   "area": "security",
    "status": "active",
    "summary": "Assume the agent will be hijacked and limit the damage: run its code in a\nsandbox, give it narrowly scoped and short-lived credentials, gate high-impact\nactions behind approvals, and screen inputs/outputs with guardrails. None of\nthese stops injection on its own — together they shrink the blast radius of one\nthat gets through.",
    "sections": [
@@ -31665,7 +31685,7 @@
    "slug": "agent-tracing",
    "kind": "solution",
    "title": "Tracing and trace analysis for agent runs",
-   "area": null,
+   "area": "observability",
    "status": "active",
    "summary": "Capture every agent run as a structured trace — the prompts, tool calls, results,\nretries, and sub-agent handoffs — in a common format, then analyze those traces to\nfind what broke and why. Tracing is the substrate that makes an agent debuggable,\nevaluable, and operable instead of a black box that occasionally misbehaves.",
    "sections": [
@@ -32150,7 +32170,7 @@
    "slug": "context-compaction",
    "kind": "solution",
    "title": "Context compaction: summarize, compress, and curate the working set",
-   "area": null,
+   "area": "memory",
    "status": "active",
    "summary": "Keep memory inside the context window but small: summarize old turns,\ncompress history, and deliberately curate what stays in-context each step\n(\"context engineering\"). The agent forgets less because the working set is\nchosen, not just truncated.",
    "sections": [
@@ -33093,7 +33113,7 @@
    "slug": "cost-controls",
    "kind": "solution",
    "title": "Cost controls: budgets, metering, and per-task attribution",
-   "area": null,
+   "area": "cost",
    "status": "active",
    "summary": "Make agent spend observable and bounded: meter token usage per task, user, and\ntool; attribute it to the unit of work (a request, a PR); set budgets and hard\ncaps so a runaway loop trips a limit instead of the invoice; and cut fixed\noverhead with caching. These guardrails sit around an agent, complementing\nthe architectural levers that reduce the underlying token count.",
    "sections": [
@@ -33892,7 +33912,7 @@
    "slug": "llm-as-judge",
    "kind": "solution",
    "title": "LLM-as-judge: model-graded evaluation of traces and outputs",
-   "area": null,
+   "area": "evaluation",
    "status": "active",
    "summary": "Use a model to grade a model: give an LLM the agent's output (or its full\ntrace) plus a rubric, and have it return a structured verdict. It scales the\njudgment human raters can't keep up with — every production trace, every CI\nrun — and is the practical backbone of agent evaluation when answers are\nopen-ended.",
    "sections": [
@@ -35116,7 +35136,7 @@
    "slug": "mcp",
    "kind": "solution",
    "title": "Model Context Protocol: a standard interface for agent tools",
-   "area": null,
+   "area": "tool-use",
    "status": "active",
    "summary": "The Model Context Protocol (MCP) is a standard way to describe, discover, and\ncall tools so any MCP-speaking agent can use any MCP server. It collapses the\nN×M problem of bespoke integrations into one interface: the agent equivalent\nof \"speak HTTP\" instead of writing a custom client per service.",
    "sections": [
@@ -36541,7 +36561,7 @@
    "slug": "speculative-decoding",
    "kind": "solution",
    "title": "Speculative decoding: draft cheaply, verify in parallel",
-   "area": null,
+   "area": "latency",
    "status": "active",
    "summary": "Generate several candidate tokens cheaply with a small draft model (or a\nlightweight head), then let the full model verify them in a single parallel\nforward pass. Accepted tokens come \"for free,\" so latency drops without\nchanging the output distribution. It attacks the strictly sequential,\none-token-at-a-time decode that dominates an agent's wall-clock.",
    "sections": [
@@ -37082,7 +37102,7 @@
    "slug": "vector-kb",
    "kind": "solution",
    "title": "External knowledge base: vector and graph retrieval",
-   "area": null,
+   "area": "grounding",
    "status": "active",
    "summary": "Push long-term memory out of the context window into an external store —\nembeddings in a vector index, and/or a knowledge graph of entities and\nrelations — and retrieve only the relevant slice at each step. This is how an\nagent \"remembers\" more than fits in a prompt.",
    "sections": [
@@ -37625,7 +37645,7 @@
    "slug": "version-pinning",
    "kind": "solution",
    "title": "Version pinning, compatibility ranges, and staged upgrades",
-   "area": null,
+   "area": "drift",
    "status": "active",
    "summary": "Treat the model, agent SDK, framework, and serving runtime as version-controlled\ndependencies, not a rolling stream: pin exact versions, declare the\ncompatibility range you support, heed deprecation warnings, and promote\nupgrades through a staged, tested path instead of tracking latest. It doesn't\nstop the substrate from changing; it stops the change reaching production\nunnoticed.",
    "sections": [

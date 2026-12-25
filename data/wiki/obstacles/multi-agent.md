@@ -2,7 +2,7 @@
 slug: multi-agent
 kind: obstacle
 title: "Coordinating multiple agents adds more failure than capability"
-area: multi-agent
+area: orchestration
 status: active
 solutions: [agent-orchestration, agent-benchmarks, agent-tracing]
 obstacles: []

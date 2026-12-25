@@ -48,6 +48,7 @@ SOLUTION = """\
 slug: llm-as-judge
 kind: solution
 title: "LLM-as-judge"
+area: evaluation
 status: active
 obstacles: []
 updated: 2026-08-01
@@ -92,6 +93,7 @@ class WikiBuildTest(unittest.TestCase):
         self.write_entry("llm-as-judge", "2026-07-01-cheap-judge", entry(
             "A 100x cheaper trace judge", "2026-07-01", "cost", ["cccc"]))
         self.patches = [
+            patch.object(build_wiki, "DATA_DIR", root),
             patch.object(build_wiki, "WIKI_DIR", self.wiki),
             patch.object(build_wiki, "ENTRIES_DIR", self.wiki / "entries"),
             patch.object(build_wiki, "STORIES_INDEX", stories),

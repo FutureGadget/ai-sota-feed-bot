@@ -2,6 +2,7 @@
 slug: agent-benchmarks
 kind: solution
 title: "Agent benchmarks: fixed tasks that exercise real tool use"
+area: evaluation
 status: active
 obstacles: [agent-evaluation]
 related_storylines: []

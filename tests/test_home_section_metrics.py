@@ -36,7 +36,7 @@ FIXTURE = [
 
 
 def _week(sections: dict[str, dict], week_start: str) -> dict:
-    full = {s: dict.fromkeys(hsm.COUNTS, 0) for s in hsm.SECTIONS}
+    full = {s: dict.fromkeys(hsm.COUNTS, 0) for s in hsm.COUNTED}
     for section, counts in sections.items():
         full[section].update(counts)
     return {"week_start": week_start, "non_reader_events": 0, "sections": full}
@@ -121,6 +121,16 @@ class SyncTest(unittest.TestCase):
 
 
 class RollupTest(unittest.TestCase):
+    def test_a_resync_keeps_the_retired_sections_beside_the_row(self):
+        # Catches: the weeks around the change losing the old sections' counts,
+        # or the review still judging sections the page no longer has.
+        rows = FIXTURE + [(WEEK, "alice", "home_section_view", "problems", None, 1)]
+        week = hsm.rollup_weeks(rows)[WEEK]
+        self.assertEqual(week["sections"]["problems"]["view_readers"], 1)
+        self.assertEqual(week["sections"]["storylines"]["view_readers"], 2)
+        review = hsm.review_sections([week], date(2026, 12, 7), date(2026, 12, 28))
+        self.assertEqual(review["sections"], {"problems": hsm.SEEN_NEVER_CLICKED})
+
     def test_unknown_sections_are_dropped(self):
         # Catches: a typo or a future section id growing the file and the
         # review with a section no config names.
@@ -132,7 +142,7 @@ class RollupTest(unittest.TestCase):
         self.assertEqual(hsm.rollup_weeks(rows), {})
         rows.append((WEEK, "alice", "home_section_view", "map", None, 1))
         week = hsm.rollup_weeks(rows)[WEEK]
-        self.assertEqual(set(week["sections"]), set(hsm.SECTIONS))
+        self.assertEqual(set(week["sections"]), set(hsm.COUNTED))
         self.assertEqual(week["sections"]["map"]["view_readers"], 1)
         self.assertEqual(week["non_reader_events"], 0)
 
@@ -158,6 +168,12 @@ HISTORY = [
 
 
 class ReviewTest(unittest.TestCase):
+    def setUp(self):
+        # Several sections under review, as before 2026-12-25, exercise every state.
+        patch = mock.patch.object(hsm, "SECTIONS", hsm.RETIRED)
+        patch.start()
+        self.addCleanup(patch.stop)
+
     def test_three_states_since_release(self):
         # Catches: a pre-release click saving a section, an index click or a
         # collapse counting as "seen" or "clicked", and a seen section that a
@@ -204,6 +220,9 @@ class OpsSummaryTest(unittest.TestCase):
         self.dir = Path(tmp.name)
         self.history = self.dir / "home_sections.json"
         self.config = self.dir / "home_section_metrics.yaml"
+        patch = mock.patch.object(hsm, "SECTIONS", hsm.RETIRED)
+        patch.start()
+        self.addCleanup(patch.stop)
 
     def block(self, release: str, today: date):
         self.config.write_text(f"release_date: {release}\nreview_after_weeks: 3\n")

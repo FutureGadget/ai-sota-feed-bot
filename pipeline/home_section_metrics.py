@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Weekly reach of the home page section modules, and the retirement review.
+"""Weekly reach of the home page's sections, and the retirement review.
 
-The home page shows section modules after the Brief. The owner's rule: once
+After the Brief the home page shows one section, `problems` ("What are you
+trying to fix?"). Until 2026-12 it showed the seven in RETIRED; their counts
+stay in the history and leave the review. The owner's rule: once
 `review_after_weeks` full weeks have passed since `release_date`
 (config/home_section_metrics.yaml), a section that readers saw and never
 clicked loses its home slot. With a few dozen returning readers the rule is
@@ -9,12 +11,13 @@ clicked loses its home slot. With a few dozen returning readers the rule is
 only reports.
 
 Events (sent by the home page through web/posthog-client.js):
-  home_section_view      {section}  open, half on screen for 1s, once per reader per UTC day
-  home_section_click     {section, id, position}
+  home_section_view      {section}  half on screen for 1s, once per reader per UTC day
+  home_section_click     {section, id, position}  id is the problem, or "all"
+Sent for the retired sections only:
   home_section_collapse  {section, collapsed}  by hand only
   home_index_click       {section}  the rail's "Also new" index line
 
-Per completed ISO week and per section in SECTIONS, a row holds:
+Per completed ISO week and per section in SECTIONS and RETIRED, a row holds:
   view_readers   readers with a home_section_view
   click_readers  readers with a home_section_click
   clicks         home_section_click events
@@ -22,7 +25,7 @@ Per completed ISO week and per section in SECTIONS, a row holds:
   index_clicks   home_index_click events
 `clicked` in the review means a home_section_click; an index click is a
 click on the rail, not on the section's slot, so it never saves a section.
-Events whose `section` is not in SECTIONS are dropped.
+Events whose `section` is in neither are dropped.
 
 A reader is the north-star reader (pipeline/north_star_metric.py,
 docs/status/north-star-metric.md): a `distinct_id` with at least
@@ -62,7 +65,9 @@ ROOT = Path(__file__).resolve().parents[1]
 HISTORY_PATH = ROOT / "data" / "metrics" / "home_sections.json"
 CONFIG_PATH = ROOT / "config" / "home_section_metrics.yaml"
 
-SECTIONS = ("storylines", "radar", "weekly", "playbook", "map", "foundations", "community")
+SECTIONS = ("problems",)
+RETIRED = ("storylines", "radar", "weekly", "playbook", "map", "foundations", "community")
+COUNTED = SECTIONS + RETIRED
 
 VIEW = "home_section_view"
 CLICK = "home_section_click"
@@ -105,7 +110,7 @@ def rollup_weeks(
         key = (week, str(distinct_id))
         if event in PAGEVIEW_EVENTS:
             pageviews[key] = pageviews.get(key, 0) + nsm._as_count(count)
-        elif event in SECTION_EVENTS and section in SECTIONS:
+        elif event in SECTION_EVENTS and section in COUNTED:
             section_rows.append((key, event, section, collapsed, nsm._as_count(count)))
 
     weeks: dict[str, dict] = {}
@@ -117,7 +122,7 @@ def rollup_weeks(
             {
                 "week_start": week,
                 "non_reader_events": 0,
-                "sections": {s: dict.fromkeys(COUNTS, 0) for s in SECTIONS},
+                "sections": {s: dict.fromkeys(COUNTS, 0) for s in COUNTED},
             },
         )
         if pageviews.get((week, reader), 0) < min_pageviews:

@@ -1108,14 +1108,12 @@
        an empty feed column. */
     .feed-seed { display: grid; gap: 0.75rem; }
     .feed-seed h2 { margin: 0 0 0.25rem; font-size: 1.05rem; }
-    /* Crawler/no-JS copy of the home sections (pipeline/home_sections.py).
-       Scripted readers never see it (data-scripted is set in <head>): only
-       the zone web/home-sections.js draws (.hs-live) shows for them. */
-    .home-sections { display: grid; gap: 1.25rem; margin-top: 2rem; }
-    html[data-scripted] .home-sections:not(.hs-live) { display: none; }
-    .home-sections > h2 { margin: 0; font-size: 1.05rem; }
-    .home-section h2, .home-section h3 { margin: 0 0 0.35rem; font-size: 1rem; }
-    .home-section ul { margin: 0; }
+    /* Crawler/no-JS copy of the rail's lesson (pipeline/home_sections.py).
+       Scripted readers never see it (data-scripted is set in <head>): the
+       rail draws the lesson for them. */
+    .home-lesson { margin-top: 1.25rem; }
+    html[data-scripted] .home-lesson { display: none; }
+    .home-lesson h2, .home-lesson h3 { margin: 0 0 0.35rem; font-size: 1rem; }
     .seed-item {
       padding: 1rem;
       border: 1px solid var(--border);
@@ -1448,7 +1446,7 @@
     }
   </style>
   <link rel="stylesheet" href="/front-page.css?v=20261207-lesson" />
-  <link rel="stylesheet" href="/home-sections.css?v=20261207-lesson" />
+  <link rel="stylesheet" href="/home-sections.css?v=20261225-problems" />
   <link rel="stylesheet" href="/watchlist.css?v=20261205-glitch" />
 </head>
 <body>
@@ -1532,12 +1530,10 @@
       </noscript>
     </section>
 
-    <!-- Not hidden: crawlers and no-JS readers read this copy; the html[data-scripted] rule hides it from scripted readers. -->
-    <section id="homeSections" class="home-sections" aria-labelledby="homeSectionsHead">
-      <h2 id="homeSectionsHead">{{t:sections.title}}</h2>
+    <div id="homeSections">
       <!-- sections-seed:start -->
       <!-- sections-seed:end -->
-    </section>
+    </div>
 
     <aside id="readerTuningBanner" class="trust-banner" aria-label="{{t:tuning.label}}" hidden></aside>
 
@@ -4325,15 +4321,13 @@
       return { frontPage, overflowStart, overflowCount };
     }
 
-    // The rail beside the five: today's lesson and the "Also new" index of
-    // the home sections (both filled by web/home-sections.js), the latest
-    // daily recap and the email signup.
+    // The rail beside the five: today's lesson (filled by
+    // web/home-sections.js), the latest daily recap and the email signup.
     function frontPageRailHtml() {
       return `
         <aside class="fp-rail" aria-label="${esc(t('rail.label'))}">
           <div class="fp-rail-in">
             <div class="fp-lesson" data-home-lesson hidden></div>
-            <nav class="fp-index" data-home-index aria-labelledby="fpIndexHead" hidden></nav>
             <a class="fp-recap" href="${esc(localHref('/daily'))}">${esc(t('rail.recap'))}</a>
             <div class="subscribe-cta fp-mail">
               <p class="fp-mail-t">${esc(t('rail.mailTitle'))}</p>
@@ -4344,7 +4338,7 @@
         </aside>`;
     }
 
-    // The home sections and their rail index show on the default view only:
+    // The row of problems and the lesson show on the default view only:
     // the Brief over the past 24 hours, with no search and no date range.
     function onHomeDefaultView() {
       return viewState === 'feed'
@@ -5273,13 +5267,11 @@
     document.getElementById('meta').textContent = t('meta.updating');
     document.getElementById('list')?.classList.add('feed-updating');
     // What web/home-sections.js needs from this page. Its payload is fetched
-    // here, alongside the feed; a failure leaves the crawler copy in place.
+    // here, alongside the feed; a failure leaves the rail without a lesson.
     window.homeSectionsHost = {
       payload: fetch(window.UI.locale === window.UI.defaultLocale ? '/home-sections.json' : `/home-sections-${encodeURIComponent(window.UI.locale)}.json`, { headers: { accept: 'application/json' } })
         .then((response) => (response.ok ? response.json() : null))
         .catch(() => null),
-      lastVisit: visitLastMs,
-      relTime: fmtRelTime,
       localHref,
       capture: posthogCapture,
       onDefaultView: onHomeDefaultView,
@@ -5300,7 +5292,7 @@
        docs/product-specs/nav-update-indicators.md. -->
   <script src="/nav-updates.js?v=20261206-community" defer></script>
   <script src="/watchlist.js?v=20261204-home-simplify" defer></script>
-  <script type="module" src="/home-sections.js?v=20261208-global"></script>
+  <script type="module" src="/home-sections.js?v=20261225-problems"></script>
 
   <dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle">
     <div class="about-panel">

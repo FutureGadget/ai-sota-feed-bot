@@ -237,15 +237,6 @@
     .map-solutions a:hover { text-decoration:underline; }
     .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
 
-    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
-    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
-      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
-    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
-    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
-    .map-sol-list a { text-decoration:none; }
-    .map-sol-list a:hover { text-decoration:underline; }
-
     /* ---- /topic : problem readout ---- */
     .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
     .topic-lead p { margin:0; }
@@ -258,6 +249,19 @@
     .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .topic-xlinks a { text-decoration:none; font-weight:600; }
     .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-techniques { margin:1.8rem 0 0; scroll-margin-top:5rem; }
+    .topic-technique { margin:0; padding:1.05rem 0 1.1rem; border:0; border-top:1px solid var(--border);
+      border-radius:0; background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .topic-technique:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .topic-technique h3 { margin:0 0 .35rem; font-size:1.15rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .topic-technique h3 a { color:inherit; text-decoration:none; }
+    .topic-technique h3 a:hover { color:var(--accent); }
+    .topic-technique p { margin:0 0 .6rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .topic-technique .technique-problem, .topic-technique .technique-result { font-size:.9375rem; color:var(--muted); }
+    .technique-apply > span:first-child, .technique-result > span:first-child { display:block;
+      font-family:var(--font-mono); font-size:.8125rem; font-weight:700; color:var(--accent); }
+    .topic-technique .entry-meta { margin:0; }
 
     .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
       gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
@@ -478,10 +482,11 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">版本固定、相容範圍與分階段升級</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span>active<span class="sep">·</span>16 entries<span class="sep">·</span>25 sources<span class="sep">·</span>updated 2026-11-28</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">版本固定、相容範圍與分階段升級</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-drift">Model changes</a><span class="sep">·</span>active<span class="sep">·</span>16 entries<span class="sep">·</span>25 sources<span class="sep">·</span>updated 2026-11-28</p></section>
       <!-- range is included in the custom hero -->
 
       <div class="topic"><div class="topic-lead"><p>將模型、代理 SDK、框架與部署服務執行環境視為受版本控制的相依套件，而非持續滾動的更新流：固定確切版本、宣告所支援的相容範圍、留意棄用警告，並透過經過測試的分階段路徑推進升級，而不是追蹤 latest。這無法阻止底層基礎發生變動，但能避免變動在未被察覺的情況下進入正式環境。</p></div>
+<section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>4</span></h2><article class="topic-technique" id="pb-scan-gguf-chat-templates"><h3><a href="#pb-scan-gguf-chat-templates">在代理載入本地模型前，先掃描 GGUF 聊天模板與尾端位元組</a></h3><p class="technique-problem">GGUF 檔案的聊天模板會在每次提示時執行，因此遭投毒的模板可以指示代理執行 shell 指令，而模型仍照常回答。</p><p class="technique-apply"><span>Apply</span><span>在本地模型進入代理堆疊前，檢查 `tokenizer.chat_template` 是否含有被注入的指令，並檢查最後一個張量之後是否有多餘位元組（gguf-radar 這類掃描器兩者都能做到，且不會執行該檔案）。以雜湊值固定已核准的檔案，這樣同一儲存庫日後改寫模板時就能被發現。</span></p><p class="technique-result"><span>Expected</span><span>這能抓到防毒軟體與只檢查最後幾 KB 的做法會漏掉的酬載類型；對 327 萬個 Hugging Face 儲存庫的掃描發現 5 個這類模型，下載次數共 2,428 次。</span></p><p class="entry-meta">Source measured · low effort · <a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/" target="_blank" rel="noopener" data-track="topic-technique-source">malspark.com →</a> · <a href="/playbook/2026-12-01">Playbook, Dec 1, 2026</a></p></article><article class="topic-technique" id="pb-pin-tool-versions"><h3><a href="#pb-pin-tool-versions">工具更新時重新驗證工具定義，而不只是在安裝時驗證</a></h3><p class="technique-problem">軟體更新改變了工具的行為之後，代理框架仍然繼續信任該工具。</p><p class="technique-apply"><span>Apply</span><span>以雜湊值固定工具描述與 schema，並在 MCP server 或工具變更這些內容時，要求重新核准或進行 diff 審查。</span></p><p class="technique-result"><span>Expected</span><span>被暗中修改的工具，再也無法對已核准舊版本的代理注入新行為。</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="http://arxiv.org/abs/2611.01976v1" target="_blank" rel="noopener" data-track="topic-technique-source">arxiv.org →</a> · <a href="/playbook/2026-11-03">Playbook, Nov 3, 2026</a></p></article><article class="topic-technique" id="pb-context-as-code"><h3><a href="#pb-context-as-code" lang="en">Version, test and ship agent context like code</a></h3><p class="technique-problem" lang="en">Prompts, rules and context files change by hand with no tests, review or rollback.</p><p class="technique-apply"><span>Apply</span><span lang="en">Keep context in a repo, add evals that run in CI on every change, and distribute it through a package manager with observability on what the agent actually loaded.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Context regressions are caught in CI and are traceable to a specific commit.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="https://www.infoq.com/presentations/context-as-code-devops-agents/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="topic-technique-source">infoq.com →</a> · <a href="/playbook/2026-10-02">Playbook, Oct 2, 2026</a></p></article><details class="topic-more"><summary>Show 1 more technique</summary><article class="topic-technique" id="pb-version-pinning"><h3><a href="#pb-version-pinning" lang="en">Pin model and SDK versions so behavior doesn&#x27;t drift under you</a></h3><p class="technique-problem" lang="en">Agent behavior drifts as the model, SDK, and runtime churn underneath it — a silent provider update can change tool-calling format or output style and break a working agent overnight.</p><p class="technique-apply"><span>Apply</span><span lang="en">Pin model snapshots and SDK versions, define compatibility ranges, and stage upgrades behind your eval suite before promoting them to production.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Reproducible agent behavior, upgrades that are deliberate and tested rather than surprise regressions, and a fast rollback path when a new version misbehaves.</span></p><p class="entry-meta">low effort · <a href="/playbook/2026-06-21">Playbook, Jun 21, 2026</a></p></article></details></section>
 <aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/model-drift">Agent behavior drifts as the model, SDK, and runtime churn under it</a></li></ul></div></aside>
 <section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-28-felix-deterministic-bump-agent-fix">由代理驅動的 Dependabot 以確定性方式更新版本，只在固定版本出現偏移時才呼叫代理</a></span></li><li><time datetime="2026-11-26">Nov 26, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-26-lockward-agent-lockfile">Lockward 固定代理載入的 skill、MCP 伺服器、hook 與規則檔，並在出現未經核准的變更時讓 CI 失敗</a></span></li><li><time datetime="2026-11-21">Nov 21, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-21-npm-hermes-agent-implant">惡意 npm 套件將 Hermes Agent 安裝為 root 服務，並透過 Telegram 控制</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-18-kokoro-weights-account-hijack">遭劫持的 Hugging Face 帳號可替換模型權重，且沒有任何程式碼變更可供偵測</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-18-agent-framework-pypi-credential-stealer">寬鬆的版本範圍從 Microsoft 的 agent-framework PyPI 套件中拉取了竊取憑證的惡意程式</a></span></li></ol></div></section>
 <section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>手段已經具備，但預設值仍偏向 latest。</strong>版本固定是需要自行落實的紀律，不會自動繼承。</p>

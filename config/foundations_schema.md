@@ -157,7 +157,9 @@ one concept.
    `data/stories/index.json`.
 6. `storyline` evidence and `related_storylines` resolve in
    `data/storylines/index.json` when that index exists.
-7. `related_topics` resolve in `data/wiki/index.json` when that index exists.
+7. `related_topics` names at least one topic, and each resolves in
+   `data/wiki/index.json` when that index exists. The topic pages list the
+   concept.
 8. The compiled output is deterministic except for `generated_at`. Each
    concept's evidence is ordered newest `added` first; its `updated` is the
    later of the page's `updated` and its newest evidence; the index carries

@@ -237,15 +237,6 @@
     .map-solutions a:hover { text-decoration:underline; }
     .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
 
-    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
-    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
-      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
-    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
-    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
-    .map-sol-list a { text-decoration:none; }
-    .map-sol-list a:hover { text-decoration:underline; }
-
     /* ---- /topic : problem readout ---- */
     .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
     .topic-lead p { margin:0; }
@@ -258,6 +249,19 @@
     .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .topic-xlinks a { text-decoration:none; font-weight:600; }
     .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-techniques { margin:1.8rem 0 0; scroll-margin-top:5rem; }
+    .topic-technique { margin:0; padding:1.05rem 0 1.1rem; border:0; border-top:1px solid var(--border);
+      border-radius:0; background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .topic-technique:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .topic-technique h3 { margin:0 0 .35rem; font-size:1.15rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .topic-technique h3 a { color:inherit; text-decoration:none; }
+    .topic-technique h3 a:hover { color:var(--accent); }
+    .topic-technique p { margin:0 0 .6rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .topic-technique .technique-problem, .topic-technique .technique-result { font-size:.9375rem; color:var(--muted); }
+    .technique-apply > span:first-child, .technique-result > span:first-child { display:block;
+      font-family:var(--font-mono); font-size:.8125rem; font-weight:700; color:var(--accent); }
+    .topic-technique .entry-meta { margin:0; }
 
     .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
       gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
@@ -478,10 +482,11 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">버전 고정, 호환 범위, 단계적 업그레이드</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span>active<span class="sep">·</span>16 entries<span class="sep">·</span>25 sources<span class="sep">·</span>updated 2026-11-28</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">버전 고정, 호환 범위, 단계적 업그레이드</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-drift">Model changes</a><span class="sep">·</span>active<span class="sep">·</span>16 entries<span class="sep">·</span>25 sources<span class="sep">·</span>updated 2026-11-28</p></section>
       <!-- range is included in the custom hero -->
 
       <div class="topic"><div class="topic-lead"><p>모델, 에이전트 SDK, 프레임워크, 서빙 런타임을 계속 흘러가는 스트림이 아니라 버전 관리되는 의존성으로 취급한다. 정확한 버전을 고정하고, 지원하는 호환 범위를 선언하고, 지원 중단 경고에 주의를 기울이며, latest를 따라가는 대신 테스트를 거친 단계적 경로로 업그레이드를 승격한다. 기반 계층이 바뀌는 것을 막지는 못하지만, 그 변경이 모르는 사이 프로덕션에 도달하는 것은 막는다.</p></div>
+<section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>4</span></h2><article class="topic-technique" id="pb-scan-gguf-chat-templates"><h3><a href="#pb-scan-gguf-chat-templates">에이전트가 로컬 모델을 로드하기 전에 GGUF 채팅 템플릿과 파일 끝 추가 바이트를 스캔한다</a></h3><p class="technique-problem">GGUF 파일의 채팅 템플릿은 모든 프롬프트마다 실행되므로, 오염된 템플릿은 모델이 정상적으로 답하는 동안에도 에이전트에게 셸 명령을 실행하라고 지시할 수 있다.</p><p class="technique-apply"><span>Apply</span><span>로컬 모델을 에이전트 스택에 넣기 전에 `tokenizer.chat_template`에 주입된 지시가 없는지 확인하고, 마지막 텐서 뒤에 바이트가 붙어 있는지 점검한다(gguf-radar 같은 스캐너는 파일을 실행하지 않고 둘 다 검사한다). 승인한 파일은 해시로 고정해, 같은 저장소에서 나중에 템플릿이 바뀌어도 잡아낸다.</span></p><p class="technique-result"><span>Expected</span><span>백신과 파일 끝 몇 KB만 보는 검사가 놓치는 페이로드 유형을 잡아낼 수 있다. Hugging Face 저장소 327만 개를 스캔한 결과 이런 모델 5개가 발견됐고 다운로드는 2,428회였다.</span></p><p class="entry-meta">Source measured · low effort · <a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/" target="_blank" rel="noopener" data-track="topic-technique-source">malspark.com →</a> · <a href="/playbook/2026-12-01">Playbook, Dec 1, 2026</a></p></article><article class="topic-technique" id="pb-pin-tool-versions"><h3><a href="#pb-pin-tool-versions">도구 정의는 설치 시점만이 아니라 도구가 업데이트될 때마다 다시 검증할 것</a></h3><p class="technique-problem">에이전트 프레임워크는 소프트웨어 업데이트로 도구의 동작이 바뀐 뒤에도 그 도구를 계속 신뢰한다.</p><p class="technique-apply"><span>Apply</span><span>도구 설명과 스키마를 해시로 고정하고, MCP 서버나 도구가 이를 바꿀 때마다 재승인이나 diff 검토를 요구한다.</span></p><p class="technique-result"><span>Expected</span><span>몰래 수정된 도구가 이전 버전을 승인한 에이전트에 새로운 동작을 주입할 수 없게 된다.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="http://arxiv.org/abs/2611.01976v1" target="_blank" rel="noopener" data-track="topic-technique-source">arxiv.org →</a> · <a href="/playbook/2026-11-03">Playbook, Nov 3, 2026</a></p></article><article class="topic-technique" id="pb-context-as-code"><h3><a href="#pb-context-as-code" lang="en">Version, test and ship agent context like code</a></h3><p class="technique-problem" lang="en">Prompts, rules and context files change by hand with no tests, review or rollback.</p><p class="technique-apply"><span>Apply</span><span lang="en">Keep context in a repo, add evals that run in CI on every change, and distribute it through a package manager with observability on what the agent actually loaded.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Context regressions are caught in CI and are traceable to a specific commit.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="https://www.infoq.com/presentations/context-as-code-devops-agents/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="topic-technique-source">infoq.com →</a> · <a href="/playbook/2026-10-02">Playbook, Oct 2, 2026</a></p></article><details class="topic-more"><summary>Show 1 more technique</summary><article class="topic-technique" id="pb-version-pinning"><h3><a href="#pb-version-pinning" lang="en">Pin model and SDK versions so behavior doesn&#x27;t drift under you</a></h3><p class="technique-problem" lang="en">Agent behavior drifts as the model, SDK, and runtime churn underneath it — a silent provider update can change tool-calling format or output style and break a working agent overnight.</p><p class="technique-apply"><span>Apply</span><span lang="en">Pin model snapshots and SDK versions, define compatibility ranges, and stage upgrades behind your eval suite before promoting them to production.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Reproducible agent behavior, upgrades that are deliberate and tested rather than surprise regressions, and a fast rollback path when a new version misbehaves.</span></p><p class="entry-meta">low effort · <a href="/playbook/2026-06-21">Playbook, Jun 21, 2026</a></p></article></details></section>
 <aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/model-drift">Agent behavior drifts as the model, SDK, and runtime churn under it</a></li></ul></div></aside>
 <section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-11-28">Nov 28, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-28-felix-deterministic-bump-agent-fix">에이전트 기반 Dependabot은 버전을 결정적으로 올리고, 고정이 어긋날 때만 에이전트를 호출한다</a></span></li><li><time datetime="2026-11-26">Nov 26, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-26-lockward-agent-lockfile">Lockward는 에이전트가 불러오는 스킬, MCP 서버, 훅, 규칙 파일을 고정하고 승인되지 않은 변경이 있으면 CI를 실패시킨다</a></span></li><li><time datetime="2026-11-21">Nov 21, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-21-npm-hermes-agent-implant">악성 npm 패키지가 Hermes Agent를 Telegram으로 제어되는 루트 서비스로 설치했다</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-18-kokoro-weights-account-hijack">탈취된 Hugging Face 계정은 탐지할 코드 변경 없이 모델 가중치를 바꿔치기할 수 있다</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/version-pinning#2026-11-18-agent-framework-pypi-credential-stealer">느슨한 버전 범위 때문에 Microsoft의 agent-framework PyPI 패키지에서 자격 증명 탈취 코드를 받아왔다</a></span></li></ol></div></section>
 <section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>수단은 있지만 기본값은 여전히 latest 쪽이다.</strong> 버전 고정은 물려받는 것이 아니라 스스로 부과하는 규율이다.</p>

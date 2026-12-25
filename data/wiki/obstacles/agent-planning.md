@@ -2,7 +2,7 @@
 slug: agent-planning
 kind: obstacle
 title: "Agents plan multi-step work badly — they loop, stall, or skip steps"
-area: planning
+area: orchestration
 status: active
 solutions: [agent-orchestration]
 obstacles: []

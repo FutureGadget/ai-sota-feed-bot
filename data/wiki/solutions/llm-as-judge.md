@@ -2,6 +2,7 @@
 slug: llm-as-judge
 kind: solution
 title: "LLM-as-judge: model-graded evaluation of traces and outputs"
+area: evaluation
 status: active
 obstacles: [agent-evaluation]
 related_storylines: []

@@ -2,6 +2,7 @@
 slug: agent-orchestration
 kind: solution
 title: "Orchestration patterns: topologies, handoffs, and harnesses"
+area: orchestration
 status: active
 obstacles: [multi-agent]
 related_storylines: []

@@ -237,15 +237,6 @@
     .map-solutions a:hover { text-decoration:underline; }
     .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
 
-    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
-    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
-      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
-    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
-    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
-    .map-sol-list a { text-decoration:none; }
-    .map-sol-list a:hover { text-decoration:underline; }
-
     /* ---- /topic : problem readout ---- */
     .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
     .topic-lead p { margin:0; }
@@ -258,6 +249,19 @@
     .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .topic-xlinks a { text-decoration:none; font-weight:600; }
     .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-techniques { margin:1.8rem 0 0; scroll-margin-top:5rem; }
+    .topic-technique { margin:0; padding:1.05rem 0 1.1rem; border:0; border-top:1px solid var(--border);
+      border-radius:0; background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .topic-technique:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .topic-technique h3 { margin:0 0 .35rem; font-size:1.15rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .topic-technique h3 a { color:inherit; text-decoration:none; }
+    .topic-technique h3 a:hover { color:var(--accent); }
+    .topic-technique p { margin:0 0 .6rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .topic-technique .technique-problem, .topic-technique .technique-result { font-size:.9375rem; color:var(--muted); }
+    .technique-apply > span:first-child, .technique-result > span:first-child { display:block;
+      font-family:var(--font-mono); font-size:.8125rem; font-weight:700; color:var(--accent); }
+    .topic-technique .entry-meta { margin:0; }
 
     .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
       gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
@@ -478,11 +482,12 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">推測式解碼：以低成本起草，平行驗證</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span>active<span class="sep">·</span>21 entries<span class="sep">·</span>21 sources<span class="sep">·</span>updated 2026-12-22</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">推測式解碼：以低成本起草，平行驗證</h2><p class="wiki-readout"><span class="on">Solution</span><span class="sep">·</span><a href="/map#area-latency">Latency</a><span class="sep">·</span>active<span class="sep">·</span>21 entries<span class="sep">·</span>21 sources<span class="sep">·</span>updated 2026-12-22</p></section>
       <!-- range is included in the custom hero -->
 
       <div class="topic"><div class="topic-lead"><p>先用小型<em>草稿</em>模型（或輕量 head）以低成本產生多個候選 token，再讓完整模型在單次平行前向傳遞中驗證。被接受的 token 等於「免費」取得，因此延遲下降，輸出分布也不會改變。它針對的是嚴格循序、一次產生一個 token 的解碼階段，而這正是代理實際耗時的主要來源。</p></div>
-<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></li></ul></div></aside>
+<section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>2</span></h2><article class="topic-technique" id="pb-vllm-gpu-suffix-decoding"><h3><a href="#pb-vllm-gpu-suffix-decoding">在 vLLM 0.34 中為重複性高的代理輸出啟用 GPU suffix decoding</a></h3><p class="technique-problem">以草稿模型做推測解碼會多出一個要部署與服務的模型，而較早的 suffix decoder 在高負載下落後於一般解碼。</p><p class="technique-apply"><span>Apply</span><span>升級到 vLLM v0.34.0，並在 Model Runner V2 上啟用具適應性驗證的 suffix decoding；它搭配非同步排程在 GPU 上執行，並不再依賴 Arctic Inference。上線前請以實際的並行量做基準測試。</span></p><p class="technique-result"><span>Expected</span><span>vLLM 測得在最多 64 個並行請求下，離線吞吐量為 1.05–1.22 倍，在 128–256 個並行請求下為 1.19–1.33 倍，在高負載下仍領先不使用推測解碼的情況。</span></p><p class="entry-meta">Source measured · low effort · <a href="https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2" target="_blank" rel="noopener" data-track="topic-technique-source">vllm.ai →</a> · <a href="/playbook/2026-12-01">Playbook, Dec 1, 2026</a></p></article><article class="topic-technique" id="pb-spec-decode-vllm-latency"><h3><a href="#pb-spec-decode-vllm-latency" lang="en">Turn on speculative decoding in vLLM to cut agent token latency</a></h3><p class="technique-problem" lang="en">Agents that stream long tool-call chains pay full autoregressive decode latency on every response, even when most predicted tokens are easy to guess.</p><p class="technique-apply"><span>Apply</span><span lang="en">If you self-host inference through vLLM, enable one of its speculative decoding drafters (MTP, EAGLE-3, DFlash, or DSpark) instead of plain autoregressive decoding; vLLM&#x27;s guide covers configuration and tuning for each on AMD GPUs.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Draft-and-verify decoding produces the same output distribution while generating several tokens per forward pass, cutting time-to-completion for long agent responses.</span></p><p class="entry-meta">Editorial inference · medium effort · <a href="https://vllm.ai/blog/2026-08-23-speculative-decoding-amd-gpus" target="_blank" rel="noopener" data-track="topic-technique-source">vllm.ai →</a> · <a href="/playbook/2026-08-25">Playbook, Aug 25, 2026</a></p></article></section>
+<aside class="topic-xlinks"><div class="topic-xgroup topic-concepts"><span class="topic-xgroup-label">Understand why</span><ul><li><a href="/foundations/speculative-decoding">推測式解碼如何加速 LLM 推論？</a></li></ul></div><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-latency">Agent loops multiply per-call latency into slow, expensive runs</a></li></ul></div></aside>
 <section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-22">Dec 22, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-22-lfm3-dflash2-edge-drafters">Liquid AI 推出針對 4 位元調校的草稿模型，用於 LFM3 的裝置端推測式解碼</a></span></li><li><time datetime="2026-12-15">Dec 15, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-15-coda-lossless-kv-offload">Coda 結合自我推測解碼與主機記憶體 KV 卸載，每次驗證階段只載入一次完整快取</a></span></li><li><time datetime="2026-12-14">Dec 14, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-14-draft-length-flips-with-concurrency">在 Qwen3.8-27B 上，草稿長度 7 在單一串流下最快，但在高並行度下不敵長度 2</a></span></li><li><time datetime="2026-12-11">Dec 11, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-11-zaya-single-forward-self-speculation">同一組權重以擴散方式起草、以自回歸方式驗證，僅需一次前向傳遞</a></span></li><li><time datetime="2026-12-08">Dec 8, 2026</time><span class="latest-main"><a href="/topic/speculative-decoding#2026-12-08-loopmax-looped-self-draft">循環式 Transformer 可利用自身的淺層循環進行草稿生成，據報解碼速度提升 9.9 倍</a></span></li></ol></div></section>
 <section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p>推測式解碼如今已成為開放模型發布內容的一部分。Kimi K3.1 Pro 等兆級參數模型發布時，會一併提供 DSpark 與 DFlash2 草稿模型，vLLM 也在新模型的 day-0 支援中內建推測功能。</p>
 <p><strong>草稿方法依工作負載而定。</strong>原生 MTP head、EAGLE-3、平行草稿器（DFlash、DSpark）以及無需草稿模型的後綴解碼，都能在 NVIDIA 與 AMD 上透過 vLLM 執行。一般加速幅度為 1.6 至 2.9 倍；廠商宣稱最高 15 倍只是上限，不能當作規劃依據。</p>

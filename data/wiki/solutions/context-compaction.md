@@ -2,6 +2,7 @@
 slug: context-compaction
 kind: solution
 title: "Context compaction: summarize, compress, and curate the working set"
+area: memory
 status: active
 obstacles: [agent-memory]
 related_storylines: []

@@ -236,15 +236,6 @@
     .map-solutions a:hover { text-decoration:underline; }
     .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
 
-    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
-    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
-      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
-    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
-    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
-    .map-sol-list a { text-decoration:none; }
-    .map-sol-list a:hover { text-decoration:underline; }
-
     /* ---- /topic : problem readout ---- */
     .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
     .topic-lead p { margin:0; }
@@ -257,6 +248,19 @@
     .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .topic-xlinks a { text-decoration:none; font-weight:600; }
     .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-techniques { margin:1.8rem 0 0; scroll-margin-top:5rem; }
+    .topic-technique { margin:0; padding:1.05rem 0 1.1rem; border:0; border-top:1px solid var(--border);
+      border-radius:0; background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .topic-technique:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .topic-technique h3 { margin:0 0 .35rem; font-size:1.15rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .topic-technique h3 a { color:inherit; text-decoration:none; }
+    .topic-technique h3 a:hover { color:var(--accent); }
+    .topic-technique p { margin:0 0 .6rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .topic-technique .technique-problem, .topic-technique .technique-result { font-size:.9375rem; color:var(--muted); }
+    .technique-apply > span:first-child, .technique-result > span:first-child { display:block;
+      font-family:var(--font-mono); font-size:.8125rem; font-weight:700; color:var(--accent); }
+    .topic-technique .entry-meta { margin:0; }
 
     .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
       gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
@@ -479,10 +483,11 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">Agents plan multi-step work badly — they loop, stall, or skip steps</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span>planning<span class="sep">·</span>active<span class="sep">·</span>51 entries<span class="sep">·</span>52 sources<span class="sep">·</span>updated 2026-12-23</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">Agents plan multi-step work badly — they loop, stall, or skip steps</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-orchestration">Orchestration and planning</a><span class="sep">·</span>active<span class="sep">·</span>51 entries<span class="sep">·</span>52 sources<span class="sep">·</span>updated 2026-12-23</p></section>
       <!-- range is included in the custom hero -->
       
       <div class="topic"><div class="topic-lead"><p>Give an agent a goal that takes ten steps and it will often take the wrong ones: charge ahead on an ambiguous request instead of asking, follow a plan that drifts, get stuck in a retry loop, or skip a step it needed. Planning, turning a goal into the right ordered actions and knowing when to stop or ask, is a distinct failure mode from tool use or memory.</p></div>
+<section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>1</span></h2><article class="topic-technique" id="pb-octomind-external-plan-manager"><h3><a href="#pb-octomind-external-plan-manager">Stop letting agents self-certify their own task completion</a></h3><p class="technique-problem">A self-managed checklist lets an agent mark its own work &#x27;done&#x27; without proving it actually finished — appearing done isn&#x27;t the same as being done.</p><p class="technique-apply"><span>Apply</span><span>Remove any tool that lets the agent update its own progress or plan state. Route completion decisions to a separate, cheaper external plan manager that tracks evidence per phase and is the only party allowed to mark a phase complete, after deterministic checks (tests, linters, builds) run.</span></p><p class="technique-result"><span>Expected</span><span>Octomind reports completion becomes tamper-proof — a verified pass closes every remaining phase it satisfies atomically instead of forcing busywork re-runs — and that dropping the self-managed plan schema from every turn cuts token overhead.</span></p><p class="entry-meta">Source claim · medium effort · <a href="https://octomind.run/blog/octomind-0-44-2-release" target="_blank" rel="noopener" data-track="topic-technique-source">octomind.run →</a> · <a href="/playbook/2026-08-21">Playbook, Aug 21, 2026</a></p></article></section>
 <aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/agent-orchestration">Orchestration patterns: topologies, handoffs, and harnesses</a></li></ul></div></aside>
 <section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-12-23">Dec 23, 2026</time><span class="latest-main"><a href="/topic/agent-planning#2026-12-23-harnessmm-decision-graphs">Executable decision graphs let a harness skip the model call after each tool result</a></span></li><li><time datetime="2026-12-13">Dec 13, 2026</time><span class="latest-main"><a href="/topic/agent-planning#2026-12-13-prospect-progress-state">ProSPECT checks each action against an external progress state and returns localized feedback</a></span></li><li><time datetime="2026-12-11">Dec 11, 2026</time><span class="latest-main"><a href="/topic/agent-planning#2026-12-11-searchevo-locked-eval-layers">Evolving a search harness one layer at a time, with the judge locked, cuts tool calls up to 6.9x</a></span></li><li><time datetime="2026-12-11">Dec 11, 2026</time><span class="latest-main"><a href="/topic/agent-planning#2026-12-11-intervened-partial-replay">A second agent&#x27;s single instruction, inserted where a run starts failing, repairs long-horizon trajectories</a></span></li><li><time datetime="2026-12-07">Dec 7, 2026</time><span class="latest-main"><a href="/topic/agent-planning#2026-12-07-reasoning-on-demand">Running an upfront plan and calling the LLM only on anomalies matched ReAct quality at about 40% lower cost</a></span></li></ol></div></section>
 <section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>Robust planning comes from structure around the loop, not a better prompt.</strong> The ReAct loop (reason, act, observe, repeat) is the shared base, and the field now treats it as engineered infrastructure: framework APIs with persisted state and detached turns, portable loop libraries, and hooks that change an agent&#x27;s tools mid-run. LangGraph, GitHub, and OpenAI describe the same practice under different names: graph, loop, or harness engineering.</p>

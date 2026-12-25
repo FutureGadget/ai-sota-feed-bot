@@ -9,16 +9,19 @@ ROOT = Path(__file__).resolve().parents[1]
 ROUTINES = ROOT / ".agents" / "routines"
 
 
-# A section whose English source a routine edits, and the directory of its
-# rendered pages. The renderer writes the same directory under web/<code>/ for
-# every other language.
+# A section whose English source a routine edits, and the directories of the
+# pages that show it. The renderer writes the same directories under
+# web/<code>/ for every other language. A topic page also shows the Playbook
+# cards and the Foundations concepts linked to it (pipeline/topic_links.py).
 PAGES_OF = {
-    "data/daily/": "web/daily/",
-    "data/weekly/": "web/weekly/",
-    "data/storylines/": "web/storyline/",
-    "data/wiki/": "web/topic/",
-    "data/foundations/": "web/foundations/",
+    "data/daily/": ("web/daily/",),
+    "data/weekly/": ("web/weekly/",),
+    "data/storylines/": ("web/storyline/",),
+    "data/wiki/": ("web/topic/",),
+    "data/foundations/": ("web/foundations/", "web/topic/"),
+    "data/playbook/": ("web/topic/",),
 }
+PAGE_DIRS = sorted({pages for dirs in PAGES_OF.values() for pages in dirs})
 
 
 def staged_paths(prompt: Path) -> set[str]:
@@ -35,10 +38,11 @@ class RoutineStagingTest(unittest.TestCase):
         owners = dict.fromkeys(PAGES_OF, 0)
         for prompt in sorted(ROUTINES.glob("*/prompt.md")):
             staged = staged_paths(prompt)
-            for source, pages in PAGES_OF.items():
+            for source, dirs in PAGES_OF.items():
                 if source in staged:
                     owners[source] += 1
-                    self.assertIn(pages, staged, f"{prompt.relative_to(ROOT)} stages {source} without {pages}")
+                    for pages in dirs:
+                        self.assertIn(pages, staged, f"{prompt.relative_to(ROOT)} stages {source} without {pages}")
         self.assertEqual([source for source, count in owners.items() if not count], [], "every section has a routine that stages its source")
 
     def test_a_routine_that_stages_english_pages_also_stages_every_localized_one(self) -> None:
@@ -50,10 +54,10 @@ class RoutineStagingTest(unittest.TestCase):
         # test_committed_pages_carry_the_mark_exactly_when_current fails
         # (recap videos since 2026-11-23, storylines on 2026-12-07).
         locales = [loc["code"] for loc in json.loads((ROOT / "config" / "locales.json").read_text(encoding="utf-8"))["locales"][1:]]
-        localized = {pages: 0 for pages in PAGES_OF.values()}
+        localized = dict.fromkeys(PAGE_DIRS, 0)
         for prompt in sorted(ROUTINES.glob("*/prompt.md")):
             staged = staged_paths(prompt)
-            for pages in PAGES_OF.values():
+            for pages in PAGE_DIRS:
                 if pages not in staged:
                     continue
                 section = pages.removeprefix("web/")

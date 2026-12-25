@@ -2,6 +2,7 @@
 slug: vector-kb
 kind: solution
 title: "External knowledge base: vector and graph retrieval"
+area: grounding
 status: active
 obstacles: [agent-memory]
 related_storylines: []

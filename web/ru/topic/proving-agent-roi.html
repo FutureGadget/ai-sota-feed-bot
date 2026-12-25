@@ -237,15 +237,6 @@
     .map-solutions a:hover { text-decoration:underline; }
     .map-none { color:var(--muted); font-size:.875rem; font-style:italic; }
 
-    .map-solindex { margin:3rem 0 0; padding:1.1rem 0 0; border-top:1px solid var(--border); }
-    .map-solindex h2 { margin:0 0 .8rem; font-family:var(--font-display);
-      font-size:1.25rem; line-height:calc(1.25 + var(--lead, 0)); }
-    .map-sol-list { margin:0; padding:0; list-style:none; display:grid;
-      grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.4rem 1.5rem; }
-    .map-sol-list li { position:relative; font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
-    .map-sol-list a { text-decoration:none; }
-    .map-sol-list a:hover { text-decoration:underline; }
-
     /* ---- /topic : problem readout ---- */
     .topic-lead { max-width:44rem; margin:.4rem 0 0; font-size:1.18rem; line-height:calc(1.55 + var(--lead, 0)); }
     .topic-lead p { margin:0; }
@@ -258,6 +249,19 @@
     .topic-xlinks li { font-size:1rem; line-height:calc(1.4 + var(--lead, 0)); }
     .topic-xlinks a { text-decoration:none; font-weight:600; }
     .topic-xlinks a:hover { text-decoration:underline; }
+
+    .topic-techniques { margin:1.8rem 0 0; scroll-margin-top:5rem; }
+    .topic-technique { margin:0; padding:1.05rem 0 1.1rem; border:0; border-top:1px solid var(--border);
+      border-radius:0; background:transparent; box-shadow:none; scroll-margin-top:5rem; max-width:46rem; }
+    .topic-technique:target { background:var(--brief-wash); box-shadow:-.8rem 0 0 var(--brief-wash), .8rem 0 0 var(--brief-wash); }
+    .topic-technique h3 { margin:0 0 .35rem; font-size:1.15rem; line-height:calc(1.35 + var(--lead, 0)); font-weight:650; }
+    .topic-technique h3 a { color:inherit; text-decoration:none; }
+    .topic-technique h3 a:hover { color:var(--accent); }
+    .topic-technique p { margin:0 0 .6rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .topic-technique .technique-problem, .topic-technique .technique-result { font-size:.9375rem; color:var(--muted); }
+    .technique-apply > span:first-child, .technique-result > span:first-child { display:block;
+      font-family:var(--font-mono); font-size:.8125rem; font-weight:700; color:var(--accent); }
+    .topic-technique .entry-meta { margin:0; }
 
     .topic-section { display:grid; grid-template-columns:minmax(10rem,.32fr) minmax(0,1.68fr);
       gap:.4rem 2.2rem; padding:1.6rem 0; border-bottom:1px solid var(--border); }
@@ -478,10 +482,11 @@
     </header>
 
     <section id="recap">
-      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">Доказать ROI агентов и измерить экономическую эффективность сложно</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span>cost<span class="sep">·</span>active<span class="sep">·</span>12 entries<span class="sep">·</span>12 sources<span class="sep">·</span>updated 2026-11-20</p></section>
+      <section class="wiki-hero"><p class="wiki-kicker">Agent engineering · know-how</p><h2 class="wiki-headline">Доказать ROI агентов и измерить экономическую эффективность сложно</h2><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-cost">Cost</a><span class="sep">·</span>active<span class="sep">·</span>12 entries<span class="sep">·</span>12 sources<span class="sep">·</span>updated 2026-11-20</p></section>
       <!-- range is included in the custom hero -->
 
       <div class="topic"><div class="topic-lead"><p>Рассчитать реальную окупаемость инвестиций (ROI) агентных систем мешает то, что трудно измерить сэкономленное время, отследить расход токенов на задачу и учесть скрытые издержки, например инфляцию токенов в квантизированных моделях. Платформенным инженерам нужно перейти от общих заявлений о продуктивности к учёту стоимости задачи с инструментированием и к измерению результатов на основе данных.</p></div>
+<section class="topic-techniques" id="techniques"><h2 class="topic-dev-title">What to try <span>2</span></h2><article class="topic-technique" id="pb-track-pr-throughput-not-agent-usage-alone"><h3><a href="#pb-track-pr-throughput-not-agent-usage-alone" lang="en">Measure coding-agent rollout by merged-PR lift and peer adoption, not raw usage logs</a></h3><p class="technique-problem" lang="en">Coding-agent rollouts are usually judged by seat counts or session logs, which don&#x27;t say whether the tool changed anyone&#x27;s output, and usage alone doesn&#x27;t predict who keeps using it.</p><p class="technique-apply"><span>Apply</span><span lang="en">Track a concrete output proxy — Microsoft&#x27;s study used merged pull requests — before and after adoption, segmented by whether a developer&#x27;s teammates already used the tool. Expect retention to track existing coding activity more than seniority or team, and treat visible peer use, not mandates, as the lever that drives sustained adoption.</span></p><p class="technique-result"><span>Expected</span><span lang="en">Microsoft&#x27;s four-month study of tens of thousands of engineers found adopters merged about 24% more pull requests than they otherwise would have, with the lift holding steady rather than fading as a novelty effect.</span></p><p class="entry-meta">Source measured · low effort · <a href="https://arxiv.org/abs/2607.01418" target="_blank" rel="noopener" data-track="topic-technique-source">arxiv.org →</a> · <a href="/playbook/2026-07-10">Playbook, Jul 10, 2026</a></p></article><article class="topic-technique" id="pb-agent-code-review-budget"><h3><a href="#pb-agent-code-review-budget" lang="en">Optimize review for minimum human time that doesn&#x27;t raise reverts</a></h3><p class="technique-problem" lang="en">Agents produce code faster than humans can review it, so review becomes the bottleneck.</p><p class="technique-apply"><span>Apply</span><span lang="en">Raise automated test coverage and add deep automated review first, then shrink human review to the smallest slice that keeps your revert rate flat, using reverts as the guardrail metric.</span></p><p class="technique-result"><span>Expected</span><span lang="en">The Claude Code team claims this cuts human review time without raising reverts.</span></p><p class="entry-meta">Source claim · medium effort · <a href="https://claude.dev/blog/solving-code-review-at-anthropic/" target="_blank" rel="noopener" data-track="topic-technique-source">claude.dev →</a> · <a href="/playbook/2026-10-20">Playbook, Oct 20, 2026</a></p></article></section>
 <aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/cost-controls">Cost controls: budgets, metering, and per-task attribution</a></li><li><a href="/topic/llm-as-judge">LLM-as-judge: model-graded evaluation of traces and outputs</a></li></ul></div></aside>
 <section class="topic-section topic-latest"><div class="topic-rail">Latest updates</div><div class="topic-prose"><ol class="wiki-latest"><li><time datetime="2026-11-20">Nov 20, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-11-20-fleet-feature-optimization-ab-lift">Агентный оптимизатор признаков для продакшен-моделей ранжирования повысил основную онлайн-метрику на 0,20% в A/B-тестах</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-11-18-langsmith-spend-per-merged-pr">LangSmith относит расходы кодинг-агентов на pull request, включая расходы, которые так и не привели к PR</a></span></li><li><time datetime="2026-11-18">Nov 18, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-11-18-coding-agents-shift-bottleneck-to-review">В 718 компаниях кодинг-агенты увеличили объём кода на 30%, время ревью выросло на 49%, а объём выпущенной работы не изменился</a></span></li><li><time datetime="2026-09-18">Sep 18, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-09-18-databricks-frontier-rollout-spend">Внедрение передовой модели для кода в Databricks увеличило общие расходы на кодинг примерно на 60%</a></span></li><li><time datetime="2026-09-15">Sep 15, 2026</time><span class="latest-main"><a href="/topic/proving-agent-roi#2026-09-15-langchain-gtm-agent-outcomes">GTM-агент LangChain показывает рост конверсии на 250% и 40 сэкономленных часов на сотрудника</a></span></li></ol></div></section>
 <section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>Язык разговора об ROI сходится к стоимости успешно выполненной задачи.</strong> Финансовый директор OpenAI предлагает использовать её как ключевую метрику отчётности, а Anthropic советует покупателям выбирать модели по стоимости задачи, опираясь на собственные оценки (evals), а не на лидерборд. Чтобы доказать ROI, нужно относить расходы и результат к одной и той же единице работы.</p>

@@ -74,7 +74,7 @@ Read `data/playbook/input/latest.json`. Each entry in `articles[]` has `title`,
 `judge_verdict`, `judge_category`, `judge_score`,
 `judge_category_confidence`, `deck_category`, and `summary_source`. Every
 article carries `credible`, and may carry `traction`, `hn_points` and
-`hn_comments`. The bundle also carries `date`, `range_label`, `article_count`, `area_hints`,
+`hn_comments`. The bundle also carries `date`, `range_label`, `article_count`, `area_hints`, `topics`,
 `judge_category_hint`, and `quality` (judged coverage and verdict mix).
 
 **Desk order.**
@@ -123,14 +123,18 @@ Write `data/playbook/<date>.json` (e.g. `data/playbook/2026-06-21.json`):
   `source_url` exactly from the bundle and copy its supplied `source_sid`. Never
   invent, shorten, normalize, or guess the source URL.
 - Use `kind: "evergreen"` only for durable wiki guidance that cannot honestly
-  be attributed to one input article. It requires `topic_url` and appears on
-  `/playbook`, but is deliberately ineligible for recap embedding.
-- Set `topic_url` only to `/topic/<slug>` of a topic in `data/wiki/index.json`.
+  be attributed to one input article. It appears on `/playbook` and its topic
+  page, but is deliberately ineligible for recap embedding.
+- Every card needs `topic_url`: the `topic_url` of the one entry in the
+  bundle's `topics[]` whose problem the card's `apply` helps with. Decide from
+  the topic's `title` and `summary`, not from the card's `area`. When two fit,
+  take the narrower one. When none fits well, take the nearest and name the
+  card in your final run report. The card appears on that topic's page.
 - Every card needs a stable `id` beginning with `pb-`. When correcting an
   existing edition, preserve a card's `id` if it still represents the same
   takeaway.
-- Required per card: `id`, `kind`, `title`, `problem`, `apply`, `result`.
-  Optional:
+- Required per card: `id`, `kind`, `title`, `topic_url`, `problem`, `apply`,
+  `result`. Optional:
   `area` (use the `area_hints` — Memory, Tool use, Orchestration, Evals,
   Reliability, Cost & latency, Safety, Retrieval), `effort` (`low`/`medium`/
   `high`), `published`, `tags`.
@@ -181,9 +185,10 @@ writing.) These three files are generated — never hand-edit them; edit the
 dated edition file under `data/playbook/<date>.json` and rerun this script
 instead.
 
-### 5. Post it (commit + push)
+### 5. Render + post it (commit + push)
 ```bash
-git add data/playbook/
+python pipeline/render_static_pages.py   # puts the new cards on their topic pages, in every language
+git add data/playbook/ web/map.html web/topic/ web/ko/topic/ web/ru/topic/ web/zh-tw/topic/
 git -c user.name="Claude" -c user.email="noreply@anthropic.com" \
   commit -m "playbook: edition <date>"
 git push
@@ -196,4 +201,5 @@ git push
 
 ## Where it shows up
 - Page: `/playbook` (latest) and `/playbook?date=<date>` (archive dropdown)
+- Topic pages: `/topic/<slug>`, under "What to try" (measured results first, then newest)
 - API: `/api/playbook`, `/api/playbook?date=<date>`, `/api/playbook?list=1`

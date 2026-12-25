@@ -308,7 +308,7 @@ PLAYBOOK_SCHEMA = {
             "source": "source name",
             "source_url": "required for source-backed cards; copied verbatim from the bundle",
             "source_sid": "required for source-backed cards; sha256(normalized source_url)[:16]",
-            "topic_url": "required for evergreen cards; optional for source-backed cards",
+            "topic_url": "required: '/topic/<slug>' of the Agent Know-How topic the card helps with",
             "evidence": {
                 "kind": "'source-measured' | 'source-claimed' | 'editorial-inference'",
                 "note": "short explanation of the evidence basis",
@@ -346,6 +346,15 @@ def wiki_topics() -> frozenset[str]:
     """The slugs of the wiki topics that have a page at ``/topic/<slug>``."""
     index = load_json(ROOT / "data" / "wiki" / "index.json", {})
     return frozenset((index.get("nodes") or {}) if isinstance(index, dict) else ())
+
+
+def topic_choices() -> list[dict[str, Any]]:
+    """The topics a card's ``topic_url`` may name, for the input bundle."""
+    index = load_json(ROOT / "data" / "wiki" / "index.json", {})
+    return [
+        {"topic_url": f"/topic/{slug}", "area": node.get("area"), "title": node.get("title"), "summary": node.get("summary")}
+        for slug, node in sorted((index.get("nodes") or {}).items())
+    ]
 
 
 def _valid_topic_url(value: Any, topics: Collection[str]) -> bool:
@@ -432,10 +441,11 @@ def validate_edition(data: Any, topics: Collection[str]) -> list[str]:
         eff = card.get("effort")
         if eff is not None and str(eff).lower() not in VALID_EFFORT:
             errors.append(f"cards[{i}] 'effort' must be one of {sorted(VALID_EFFORT)}")
-        if kind == "evergreen":
-            if not _valid_topic_url(card.get("topic_url"), topics):
-                errors.append(f"cards[{i}] evergreen card needs a 'topic_url' of an existing wiki topic")
-            continue
+        if not _valid_topic_url(card.get("topic_url"), topics):
+            errors.append(
+                f"cards[{i}] needs a 'topic_url' of an existing wiki topic, not {card.get('topic_url')!r}; "
+                f"use /topic/ and one of: {', '.join(sorted(topics))}"
+            )
         if kind != "source-backed":
             continue
         source_url = str(card.get("source_url") or "").strip()
@@ -444,9 +454,6 @@ def validate_edition(data: Any, topics: Collection[str]) -> list[str]:
         expected_sid = source_sid(source_url) if source_url else ""
         if str(card.get("source_sid") or "") != expected_sid:
             errors.append(f"cards[{i}] 'source_sid' does not match 'source_url'")
-        topic_url = card.get("topic_url")
-        if topic_url and not _valid_topic_url(topic_url, topics):
-            errors.append(f"cards[{i}] 'topic_url' names no existing wiki topic: {topic_url}")
         evidence = card.get("evidence")
         if not isinstance(evidence, dict):
             errors.append(f"cards[{i}] source-backed card needs an 'evidence' object")

@@ -156,12 +156,13 @@ too, and counting them as readers inflated `total_readers` 15x in October 2026
 (see the 2026-10-31 ADR).
 
 **Home section reach:** `pipeline/home_section_metrics.py sync` counts the
-home page section events (`home_section_view`, `home_section_click`,
-`home_section_collapse`, `home_index_click`) per week and section into
-`data/metrics/home_sections.json`, with the same reader (2 pageviews in the
-week) and the same PostHog read. Three full weeks after `release_date`
-(`config/home_section_metrics.yaml`), the ops summary lists sections readers
-saw and never clicked; the owner decides whether they leave the home page.
+home page's section events (`home_section_view`, `home_section_click`) per
+week into `data/metrics/home_sections.json`, with the same reader (2 pageviews
+in the week) and the same PostHog read. `problems` is the row "What are you
+trying to fix?"; the seven modules it replaced on 2026-12-25 stay in the
+history. Three full weeks after `release_date`
+(`config/home_section_metrics.yaml`), the ops summary says whether readers saw
+the row and never clicked it; the owner decides.
 See `docs/status/home-section-metrics.md`.
 
 ## Repository Structure Index
@@ -315,13 +316,13 @@ See `docs/status/home-section-metrics.md`.
     count of bare `<strong>` and `<em>` may differ);
     `is_complete` makes the exporter list an artifact again when its field
     record lacks a field the contract names
-  - `home_sections.py` - the home page's "Beyond today" modules (storylines,
-    model and skill radar, weekly, Playbook, Agent Know-How, Foundations,
-    Community): `build(locale)` reads the published artifacts with the
-    editorial catalog's publication checks and writes
-    `web/home-sections[-<code>].json`, plus the crawler copy in each home page
-    (`<!-- sections-seed:start/end -->`). A registry of one builder per section
-    id, in `config/home_sections.yaml` order. The same payload carries `lesson`,
+  - `home_sections.py` - the home page's row "What are you trying to fix?" and
+    the rail's lesson: `build(locale)` joins `PROBLEMS` (one topic and one
+    phrase per `build_wiki.AREAS` area) with the published wiki and Playbook,
+    and writes `web/home-sections[-<code>].json` plus the row and a crawler
+    copy of the lesson in each home page
+    (`<!-- sections-seed:start/end -->`). A new area needs an entry in
+    `PROBLEMS` and a `problems.*` phrase per language. The same payload carries `lesson`,
     the Playbook technique and the Foundations concept the rail's "Today's
     lesson" shows on each day: the days on record in `data/lesson/shown.json`,
     then the days planned after them. `record` (the hourly run, its only
@@ -344,6 +345,12 @@ See `docs/status/home-section-metrics.md`.
     `data/wiki/index.json` and the generated `index.md` catalog; enforces the
     overview word caps and theme/entry rules (deterministic; LLM synthesis is
     the `wiki-curator` routine's job)
+  - `topic_links.py` - joins Playbook cards (`topic_url`), Foundations concepts
+    (`related_topics`) and cited stories to their Agent Know-How topics at every
+    render. Nothing is stored; the routines' validators refuse an item without a
+    topic, `coverage` feeds the ops summary, and `tests/test_topic_links.py`
+    fails on a gap (`docs/product-specs/agent-wiki.md`, "Links to the other
+    sections")
   - `build_foundations.py` — compiles Agent Builder Foundations concept pages
     (`data/foundations/concepts/`) into the served `data/foundations/index.json`;
     enforces section word caps and the dated evidence-list rules
@@ -524,13 +531,12 @@ See `docs/status/home-section-metrics.md`.
   watch something) between them. On the default Brief the list opens with
   "Today in 30 seconds" (the first five stories, each with its why line,
   beside a rail that scrolls with them and holds today's lesson (one Playbook
-  technique and one Foundations concept, in full), the home sections' "Also
-  new" index, the daily recap link and the email signup), then "The rest of the brief" to its last
+  technique and one Foundations concept, in full), the daily recap link and the email signup), then "The rest of the brief" to its last
   story, then the rest of the window under a collapsed fold. After the finish
-  line, `home-sections.js` + `home-sections.css` (ES module, loaded by the home
-  pages only) draw the "Beyond today" zone from `web/home-sections[-<code>].json`
-  (`pipeline/home_sections.py`) and the reader state: one band per editorial
-  section, collapsed to a line once read, stale or closed by hand
+  line comes the row "What are you trying to fix?", 11 problems that link to
+  Agent Know-How pages (written by `pipeline/home_sections.py`, styled by
+  `home-sections.css`); `home-sections.js` (ES module, loaded by the home
+  pages only) hides it off the default view and draws the rail's lesson
   (`docs/product-specs/home-sections.md`). The 24-hour Brief ends at its first
   `ranked` card (a labelled story with no seat), twelve at most, so a thin day
   shows fewer than twelve; every list row puts the source in a right
@@ -582,11 +588,11 @@ See `docs/status/home-section-metrics.md`.
   output (`tests/test_home_template.py` fails on a stale page). Each carries a
   generated `<!-- feed-seed:start/end -->` region (crawler/no-JS snapshot of the
   top ranked items) that `render_static_pages.py` owns, and a
-  `<!-- sections-seed:start/end -->` region (the newest technique and concept,
-  then the home sections as plain links)
+  `<!-- sections-seed:start/end -->` region (a crawler copy of today's
+  technique and concept, then the row of problems every reader sees)
   that `pipeline/home_sections.py` writes from the same payload as
   `web/home-sections*.json`. The head's inline script sets `data-scripted` on
-  `<html>` and one rule hides that region from scripted readers.
+  `<html>` and one rule hides the lesson copy from scripted readers.
   `web/og/` holds per-edition Open Graph share cards from `pipeline/og_cards.py`
   (Pillow-optional; degrades to the committed/default card where absent).
   `sw.js` is the offline-fallback service worker: page navigations only, it
@@ -659,7 +665,7 @@ See `docs/status/home-section-metrics.md`.
     see the localized "ranked because" line instead and the feed translator
     never translates them; read by `pipeline/mechanical_why.py`,
     `lib/mechanical-why.js`, and the home pages (`render_home.py`)
-  - `wiki_schema.md` — contract for the agent-engineering wiki (obstacle areas,
+  - `wiki_schema.md` — contract for the agent-engineering wiki (the 11 areas,
     page format, ingest/lint/query ops, `build_wiki.py` invariants)
   - `foundations_schema.md` — contract for Agent Builder Foundations concept
     pages, evidence tiers, and `build_foundations.py` invariants
@@ -687,14 +693,12 @@ See `docs/status/home-section-metrics.md`.
     and opinion gates, the release tier utilities, and the flood-guard quotas
     (daily; per role and per source per six hours, both skipping `changed`
     and `proven` stories)
-  - `home_section_metrics.yaml` - `release_date` of the home section
-    modules (null until they ship) and `review_after_weeks`, read by
+  - `home_section_metrics.yaml` - `release_date` of the home page's row
+    of problems (null until a section ships) and `review_after_weeks`, read by
     `pipeline/home_section_metrics.py` and `ops_daily_summary.py`
-  - `home_sections.yaml` - the home sections: their order, each one's rhythm
-    (`period_days`), whether it collapses once stale, item counts and the comment
-    cap, and `lesson`: how many days of the rail lesson the payload holds, the
-    heaviest effort a technique may carry (`max_effort`) and how many of the
-    newest cards and concepts a day picks from
+  - `home_sections.yaml` - `lesson`: how many days of the rail lesson the
+    payload holds, the heaviest effort a technique may carry (`max_effort`) and
+    how many of the newest cards and concepts a day picks from
   - `push.yaml` - Web Push guardrails: daily cap, quiet hours, held-event
     age, TTL, front-page size, VAPID subject (the English copy names the quiet
     hours; `tests/test_push_notify.py` keeps them equal)
@@ -778,7 +782,7 @@ See `docs/status/home-section-metrics.md`.
   `/map` and `/topic/<slug>`), `playbook/` (writes dated **Playbook editions** —
   actionable problem→apply→result cards for agent builders — to
   `data/playbook/<date>.json`, validated by `build_playbook_index.py`, which
-  also requires every `topic_url` to name an existing wiki topic; serves
+  also requires a `topic_url` naming an existing wiki topic on every card; serves
   `/playbook`), `foundations-curator/` (writes durable evidence-tiered concept
   explanations to `data/foundations/concepts/*.md`, validated by
   `build_foundations.py`; serves `/foundations`), `add-source/` (add a feed source
@@ -926,9 +930,9 @@ See `docs/status/home-section-metrics.md`.
 - `data/community/{daily,weekly}/<id>.json` - agent-written Community posts
   (one per recap, `en` + `ko` threads with comments), and `index.json`, the
   posts that publish (written by `render_static_pages.py` through
-  `community.write_index`). Static pages read the posts; the home sections and
-  the editorial catalog (precomputed into `served/updates.json` at deploy)
-  read the index. Not in R2. Spec: `docs/product-specs/community.md`
+  `community.write_index`). Static pages read the posts; the
+  editorial catalog (precomputed into `served/updates.json` at deploy) reads
+  the index. Not in R2. Spec: `docs/product-specs/community.md`
 - `data/foundations/` — Agent Builder Foundations: `concepts/*.md` source pages
   (agent-curated source of truth: word-capped explanation sections plus up to
   12 dated, noted evidence entries), `index.json` compiled by
@@ -994,8 +998,8 @@ See `docs/status/home-section-metrics.md`.
   alerts, the second the Watch chips and the feed's watchlist module, which a
   reader sees only once they watch something (`web/watchlist.js`).
   Spec: `docs/product-specs/watchlist.md`
-- `web/home-sections.json` + `web/home-sections-<code>.json` - the home
-  sections and the rail lesson's days per language (`pipeline/home_sections.py`, config
+- `web/home-sections.json` + `web/home-sections-<code>.json` - the row
+  of problems and the rail lesson's days per language (`pipeline/home_sections.py`, config
   `config/home_sections.yaml`), written with the static pages; no build
   timestamp. Schema: `docs/generated/db-schema.md`
 - `data/feedback/` — `events.jsonl`, `ctr_clicks.json`, `source_adjustments.json`

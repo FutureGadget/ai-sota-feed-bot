@@ -38,23 +38,27 @@ ENTRIES_DIR = WIKI_DIR / "entries"
 INPUT_DIR = WIKI_DIR / "input"
 FRONT_MATTER_RE = re.compile(r"^---\n(.*?)\n---\n?", re.DOTALL)
 
-# Keyword cues per obstacle area (cheap routing for the curator; not a classifier).
-# Keep loosely aligned with config/wiki_schema.md areas + config/profile.yaml.
+# Keyword cues per problem area (cheap routing for the curator; not a classifier).
+# The keys are the areas of config/wiki_schema.md (tests/test_topic_links.py).
 AREA_CUES: dict[str, list[str]] = {
-    "reliability": ["hallucinat", "mistake", "self-correct", "verifier", "guardrail", "reliab", "faithful"],
-    "memory": ["memory", "context window", "long-term", "forget", "recall", "compaction", "summariz"],
-    "planning": ["planning", "reasoning", "decompos", "react", "plan-and-execute", "loop"],
-    "tool-use": ["tool use", "tool call", "function call", "mcp", "tool selection", "interop"],
-    "grounding": ["rag", "retrieval", "grounding", "embedding", "knowledge base", "citation", "vector"],
     "evaluation": ["eval", "benchmark", "regression", "judge", "trajectory"],
-    "multi-agent": ["multi-agent", "multi agent", "orchestrat", "handoff", "swarm"],
+    "security": ["prompt injection", "exfiltrat", "sandbox", "permission", "jailbreak", "security"],
+    "orchestration": [
+        "planning", "reasoning", "decompos", "react", "plan-and-execute", "loop",
+        "multi-agent", "multi agent", "orchestrat", "handoff", "swarm",
+        "human-in-the-loop", "approval", "interrupt", "escalation", "steering",
+    ],
+    "memory": ["memory", "context window", "long-term", "forget", "recall", "compaction", "summariz"],
     "cost": ["token cost", "cost", "cheaper", "budget", "caching", "kv cache"],
     "latency": ["latency", "throughput", "serving", "vllm", "tgi", "triton", "speculative"],
+    "tool-use": ["tool use", "tool call", "function call", "mcp", "tool selection", "interop"],
+    "reliability": [
+        "hallucinat", "mistake", "self-correct", "verifier", "guardrail", "reliab", "faithful",
+        "retries", "idempoten", "checkpoint", "recovery", "determinism",
+        "scalab", "concurren", "horizontal", "durable", "queue", "state",
+    ],
     "observability": ["observability", "tracing", "debug", "logging", "telemetry"],
-    "security": ["prompt injection", "exfiltrat", "sandbox", "permission", "jailbreak", "security"],
-    "prod-reliability": ["retries", "idempoten", "checkpoint", "recovery", "determinism"],
-    "scalability": ["scalab", "concurren", "horizontal", "durable", "queue", "state"],
-    "human-control": ["human-in-the-loop", "approval", "interrupt", "escalation", "steering"],
+    "grounding": ["rag", "retrieval", "grounding", "embedding", "knowledge base", "citation", "vector"],
     "drift": ["drift", "regression", "upgrade", "deprecat", "version"],
 }
 

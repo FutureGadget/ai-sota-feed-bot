@@ -27,8 +27,16 @@ web/foundations/
 web/ko/foundations/
 web/ru/foundations/
 web/zh-tw/foundations/
+web/map.html
+web/topic/
+web/ko/topic/
+web/ru/topic/
+web/zh-tw/topic/
 web/sitemap.xml
 ```
+
+`render_static_pages.py` writes every file under `web/`; edit only
+`data/foundations/` by hand. Discard every other file the renderer changed.
 
 You may read `data/stories/`, `data/storylines/`, `data/wiki/`, and
 `data/playbook/` as evidence or cross-link material. Do not edit those

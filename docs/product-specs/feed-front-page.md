@@ -42,12 +42,12 @@ an opinion.
 | Between the lens row and the front page | Nothing for a first-time reader. A reader who watches at least one entity sees the watchlist module ([watchlist](watchlist.md)); a returning reader with new stories sees Catch me up at the top of the list |
 | Section heading | "Today in 30 seconds" on the left in small semibold type; date · Morning/Afternoon/Evening/Late edition on the right in Geist Mono; 1px rule |
 | Ranks 1-5 | The left column, `minmax(0,1.6fr)` of the page, with a 1px rule between it and the rail. Each story: a mono rank (red for 01), the headline, the why line (16px, at most about 36rem wide, in `color-mix(in srgb, var(--fg) 80%, var(--bg))`), then a mono source line with ☆ save and "⋯". **Story 01** adds a red sentence-case kicker (the judge category) and a 2.375rem display headline, with a 17px why line. Stories 02-05 use 1.25rem headlines |
-| Rail | The right column, `minmax(0,1fr)`. First today's lesson ([home-sections.md](home-sections.md#todays-lesson-in-the-rail)): "Try this today", one Playbook technique with its problem, apply and result, and "Concept of the day", one Foundations concept with its question and summary, each in full. Then the "Also new" index of the home sections: one line per section with something new for this reader, each a jump to that section; a reader with nothing new sees no index and no empty heading. Then "Read the latest daily recap →", then an email card ("Tomorrow's five, by email") whose button is the in-page signup CTA (`data-subscribe-inline`, placement `feed_rail`). A rule with space on each side separates the two lesson blocks and whatever follows the lesson; the recap has a rule above it only under the index. A reader this browser already subscribed sees no email card. The rail scrolls with the page: it is as tall as its own content, and the column rule between it and the five runs the height of the taller of the two |
+| Rail | The right column, `minmax(0,1fr)`. First today's lesson ([home-sections.md](home-sections.md#todays-lesson-in-the-rail)): "Try this today", one Playbook technique with its problem, apply and result, and "Concept of the day", one Foundations concept with its question and summary, each in full. Then "Read the latest daily recap →", then an email card ("Tomorrow's five, by email") whose button is the in-page signup CTA (`data-subscribe-inline`, placement `feed_rail`). A rule with space on each side separates the two lesson blocks and whatever follows the lesson. A reader this browser already subscribed sees no email card. The rail scrolls with the page: it is as tall as its own content, and the column rule between it and the five runs the height of the taller of the two |
 | Ranks 6 to the end of the brief | "The rest of the brief" (with its count), as rows: rank, headline (1.125rem) and why line in the text column; on desktop the source name, then age and badges, in the right column aligned with the rail. No brief control |
 | After the brief | Under the collapsed "More from the past 24 hours" fold, as plain rows (no why line) |
 | Pool fold | After the brief's last story: "More from the past 24 hours" and the count beside a Show/Hide control. The 24-hour Brief folds at its first `ranked` card, a labelled story that holds no seat. On a calendar date range the Brief lens still arrives capped, and the fold starts at the first over-cap (`beyond_cap`) card. Either way it starts after story 12 at the latest |
 | Finish line | "You're caught up on the brief", "{n} stories, read top to bottom. The next brief arrives by email each morning." and the email CTA. `{n}` is the brief's length |
-| After the finish line | On the 24-hour Brief with no search or range, the "Beyond today" zone of the home sections ([home-sections.md](home-sections.md)), a sibling of `#list` that a feed re-render never rebuilds |
+| After the finish line | On the 24-hour Brief with no search or range, the row "What are you trying to fix?" ([home-sections.md](home-sections.md)), a sibling of `#list` that a feed re-render never rebuilds |
 | Reader-tuning note | A footnote under the finish line, not a banner above the list |
 
 Below 761px everything is one column: the five, then the rail (the lesson,
@@ -272,7 +272,7 @@ the front page; they use the same rows. Feed companions (the first-visit
 prompt, the subscribe nudge, the followed-storyline notice) follow the brief's
 last story, so nothing interrupts the brief. The page then runs: the last
 Brief story, those companions, the collapsed "More from the past 24 hours"
-row, the pool when open, the finish line, then the home sections.
+row, the pool when open, the finish line, then the row of problems.
 
 ## Interaction contract
 

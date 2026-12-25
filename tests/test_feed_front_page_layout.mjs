@@ -106,7 +106,7 @@ test('the finish line counts the stories in the brief', () => {
 
 test('the rail holds the recap link and the signup, and no storylines', () => {
   const rail = page('web/index.html').rail();
-  assert.doesNotMatch(rail, /storyline/i, 'storylines live in the home sections, not the rail');
+  assert.doesNotMatch(rail, /storyline/i, 'the rail links no storylines');
   assert.match(rail, /class="fp-recap" href="\/daily"/);
   assert.match(rail, /data-subscribe-placement="feed_rail" data-subscribe-inline/);
 });
@@ -115,12 +115,11 @@ test('the rail links the recap in the reader’s language', () => {
   assert.match(page('web/ko/index.html').rail(), /class="fp-recap" href="\/ko\/daily"/);
 });
 
-test('the rail opens with an empty, hidden slot for the home sections index, above the recap', () => {
-  const rail = page('web/index.html').rail();
-  assert.match(rail, /<nav class="fp-index" data-home-index aria-labelledby="fpIndexHead" hidden><\/nav>\s*<a class="fp-recap"/);
+test('the rail opens with an empty, hidden slot for the lesson, above the recap', () => {
+  assert.match(page('web/index.html').rail(), /<div class="fp-lesson" data-home-lesson hidden><\/div>\s*<a class="fp-recap"/);
 });
 
-test('the home sections show on the 24-hour Brief only', () => {
+test('the row of problems and the lesson show on the 24-hour Brief only', () => {
   const source = fs.readFileSync(new URL('web/index.html', ROOT), 'utf8');
   const shown = (state) => {
     const context = vm.createContext({ ...state });
