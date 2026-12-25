@@ -93,6 +93,9 @@ jobs:
           # Unpublished usage cannot be omitted from the next paid request.
           # A no-push dry run cannot durably record paid usage either.
           STATIC_I18N_RECOVERY_BLOCKED: ${{ (inputs.dry_run || steps.recovery.outcome == 'failure') && '1' || '0' }}
+          # Send translations nobody is waiting for as half-price batches
+          # (pipeline/translation_batches.py). Remove to translate everything at once.
+          TRANSLATION_BATCHES: ${{ inputs.dry_run && '0' || '1' }}
           # Jev quality gate (pipeline/editorial_judge.py via OpenRouter
           # System One). Optional: when unset the build logs
           # judge_skipped reason=not_configured and runs deterministically.

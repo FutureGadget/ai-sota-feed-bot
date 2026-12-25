@@ -379,8 +379,14 @@ See `docs/status/home-section-metrics.md`.
     Each save also records every brief in `brief_archive.py`
     (`data/i18n/<locale>/briefs/`, English under `en`, never pruned), which
     the recap pages in every language and the daily email read
-  - `translator.py` - the only module that calls the Anthropic API:
-    `request_json` is the one call site; one
+  - `translation_batches.py` - half-price translation through the Message
+    Batches API (`TRANSLATION_BATCHES=1`, set by the feed and translation
+    workflows): feed cards below the front page, Editor's Desk items and static
+    pages. A pending batch is a record on the branch `i18n-batch/<batch id>` of
+    origin; the ledger's `settled_batches` says which are done; `prune` (hourly)
+    deletes their branches. See `docs/how-to/translation-budget-and-quota.md`, 2c
+  - `translator.py` - builds every Anthropic API request and makes the
+    immediate calls: `request_json` is their one call site; one
     Messages call per `Job`, or one per part when its fields are longer: a part
     carries at most `MAX_PART_CHARS` (8,000) source characters, so its output
     limit is twice its expected reply at one token per character, and a single

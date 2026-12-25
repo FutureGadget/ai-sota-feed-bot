@@ -7,8 +7,9 @@ Spend"); ledger schema: `docs/generated/db-schema.md`; decision:
 `docs/design-docs/decision-log.md` ("Translation moves from Google Translate to
 Claude").
 
-Every Claude caller goes through `pipeline/translator.py`, the only module that
-calls the Anthropic API (`request_json` is its one call site):
+Every Claude caller goes through `pipeline/translator.py` (`request_json`, for an
+immediate answer) or `pipeline/translation_batches.py` (the same requests as a
+half-price batch, section 2c):
 
 | Caller | Surface in `config/translation.json` | Job |
 |---|---|---|
@@ -34,6 +35,8 @@ feed translation, the static run and the card summaries:
 {"month": "2026-11", "usd": 1.2345, "history": [{"at": "…", "key": "…", "surface": "feed", "usd": 0.003}]}
 ```
 
+- `settled_batches` lists the last 500 message batches whose cost is counted
+  (section 2c). A `history` entry from a batch has `"batch": true`.
 - `usd` is the spend this UTC month. It resets to 0 when the month changes.
 - `history` keeps the last 200 calls. Use it to see which surface spent what.
 - The file is re-read on every operation, so a stale view cannot undercount.
@@ -208,6 +211,52 @@ $2.12 on 300,000 source characters, about $7 per million characters; a whole
   77,000 characters) a language costs about $0.65 a day.
 - Assumptions: the per-character price of Korean holds for Russian and
   Chinese; topic edits stay one entry.
+
+## 2c. Half-price batches
+
+Anthropic's [Message Batches API](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
+bills every token at half price and answers within 24 hours, usually within one.
+The two production workflows set `TRANSLATION_BATCHES=1`; without it (local runs,
+dry runs, tests) everything is translated immediately.
+
+| Text | How it is translated |
+|---|---|
+| Feed cards on the front page: the short list, at most 12 (`build_localized_feed.front_page`) | Immediately, in the run that finds them |
+| Every other feed card, Releases included | Batch; a later hourly run collects it, usually the next |
+| Editor's Desk items | Batch, the same way |
+| Playbook, storyline, foundations and topic pages | One batch per language; the run waits up to `surfaces.static.batch_wait_minutes` (120), then leaves the rest to the next run |
+| English card summaries | Immediately (about a dollar a month) |
+| Text a batch did not answer (error, expiry, unreadable reply) | Immediately, in the run that collects the batch |
+
+How a batch survives a run that dies:
+
+1. Right after sending, the run pushes a record of the batch (its texts' keys,
+   hashes and languages) to the branch `i18n-batch/<batch id>` of origin. If that
+   push fails, the batch is canceled.
+2. Every run reads the records first. Text in a batch that has not ended is not
+   sent again, except a story that reached the front page.
+3. The run that collects a batch writes the translations, then its cost and its
+   id (`settled_batches`) to the ledger. Both reach main together. Until then,
+   each run collects the batch again, which is free: results stay for 29 days.
+4. `python pipeline/translation_batches.py prune`, at the end of the hourly feed
+   run, deletes the branch of every batch that main's ledger has settled.
+
+A static answer is matched to a page by the hash of its English, so it still fits
+after the page's entries have moved.
+
+Log lines: `translation_batch_submitted`, `translation_batch_collected` (with
+`incomplete=` and `usd=`), `translation_batch_unreadable`,
+`translate_static_batches waiting_pages=`, `translation_batches_pruned=`.
+
+To see what is pending: `git ls-remote origin 'refs/heads/i18n-batch/*'`. To go
+back to immediate translation, remove `TRANSLATION_BATCHES` from both workflows;
+answers still pending then are never collected, and their texts are translated
+again.
+
+Expected effect, an estimate from 2026-12-08 to 12-25: about $84 a month before
+(feed cards and desk items $67, static pages $16, summaries $1), and $20 to $35
+less with batches. It is a range because the cached system prompt is found by only
+30% to 98% of a batch's requests.
 
 ## 3. Credentials: workload identity, no API key
 
@@ -390,8 +439,8 @@ again. The checkpoint branch replaced the artifact in response.
   stopping` in the feed run's log. An API limit there means the key's limit was
   reached: raise it in the Anthropic Console, or wait for it to reset. Read
   `history` in `data/i18n/translation_spend.json` for which surface spent what.
-  Otherwise the cards are new since the last run, or a card failed and will be
-  retried.
+  Otherwise the cards below the front page are waiting in a batch (section 2c),
+  or a card failed and will be retried.
 - **Turn the Korean cards off.** Set `LOCALIZED_FEED_ENABLED=0` in
   `worker/wrangler.jsonc` and deploy. `/api/feed?locale=ko` then returns plain
   English. `run_full.sh` skips the builder when `LOCALIZED_FEED_ENABLED` is not `1` in the pipeline's

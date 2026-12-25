@@ -152,6 +152,10 @@ jobs:
           INPUT_LIMIT: ${{ inputs.limit }}
           INPUT_DAYS: ${{ inputs.days }}
           INPUT_MAX_MINUTES: ${{ inputs.max_minutes }}
+          # Half-price batches (pipeline/translation_batches.py): the step waits
+          # up to surfaces.static.batch_wait_minutes for them before the
+          # per-language minutes start. Remove to translate at once.
+          TRANSLATION_BATCHES: "1"
         run: |
           # A push and the schedule run the same way, so either can stand in
           # for the other in the queue.

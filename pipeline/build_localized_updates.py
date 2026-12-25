@@ -22,7 +22,8 @@ Each text comes from the first source that has it:
    goes to the translator: its post already holds a thread written in each
    language (``threads[locale]``), which is its only source. Spend is metered in USD by
    the shared ``translator.Ledger``; at the monthly cap the run keeps what it has
-   and ends normally.
+   and ends normally. In production these calls go into a half-price batch
+   (``translation_batches``) that a later run, usually the next, collects.
 
 An item with a missing field gets no entry and stays English.
 """
@@ -40,15 +41,17 @@ from pathlib import Path
 from typing import Any, TypedDict
 
 try:
-    from . import locales, render_static_pages as render, translator
+    from . import locales, render_static_pages as render, translation_batches, translator
 except ImportError:
     import locales
     import render_static_pages as render
+    import translation_batches
     import translator
 
 ROOT = Path(__file__).resolve().parent.parent
 FIELDS = ("title", "summary")
 MAX_TRANSLATIONS = 24
+BATCH_KIND = "updates"
 # The desk shows the newest items of each section (the strip and "Latest updates"
 # take the top three overall, each section panel the top three of its section),
 # so only these are worth paying to translate.
@@ -350,6 +353,46 @@ def run(locale: str, *, dry_run: bool = False, client=None) -> None:
         print(f"  Would translate: {len(to_translate)} of {len(queue)} items (max {MAX_TRANSLATIONS} per run)")
         return
 
+    def keep(item: dict[str, Any], fields: list[str], result: translator.Result, by: str) -> None:
+        texts, origin = resolved[item["id"]]
+        for field in fields:
+            texts[field], origin[field] = clean(result.fields.get(field) or item[field]), by
+
+    collected = translation_batches.Collected()
+    if translation_batches.enabled():
+        try:
+            client = client or translator.make_client()
+            collected = translation_batches.gather(ROOT, BATCH_KIND, locale, ledger, client=client)
+            queued = {(item["id"], source_hash(item)): (item, fields) for item, fields in queue}
+            settled, unanswered = set(), set()
+            for answer in collected.answers:
+                item, fields = queued.get((answer.job.key, answer.job.source), (None, []))
+                if item is None:
+                    continue  # the item left the desk, its English changed, or its page is translated now
+                # The batch may have asked for fewer fields than are missing now.
+                if answer.complete and all(field in answer.fields or not translator.LATIN.search(item[field]) for field in fields):
+                    keep(item, fields, answer.result, answer.record.model)
+                    settled.add(item["id"])
+                else:
+                    unanswered.add(item["id"])
+            in_flight = collected.in_flight()
+            open_items = [(item, fields) for item, fields in queue if item["id"] not in settled]
+            sent = [
+                (item, fields) for item, fields in open_items
+                if item["id"] not in unanswered and (item["id"], source_hash(item)) not in in_flight
+            ][:MAX_TRANSLATIONS]
+            record = translation_batches.submit(
+                ROOT, BATCH_KIND, locale, "feed",
+                [(item_job(item, fields), source_hash(item)) for item, fields in sent], client=client,
+            )
+            batched = {job.key for job in record.jobs} if record else set()
+            # An item the batch left out needs no call, or fails with its reason.
+            now_ids = unanswered | ({item["id"] for item, _ in sent} - batched)
+            to_translate = [(item, fields) for item, fields in open_items if item["id"] in now_ids][:MAX_TRANSLATIONS]
+        except Exception as exc:
+            print(f" Batch step FAILED: {exc}", file=sys.stderr)
+            to_translate = []
+
     translated = 0
     if to_translate:
         print(f"Translating {len(to_translate)} items (max {MAX_TRANSLATIONS})...")
@@ -369,13 +412,11 @@ def run(locale: str, *, dry_run: bool = False, client=None) -> None:
             except Exception as exc:
                 print(f" Translation FAILED, stopping: {exc}", file=sys.stderr)
                 break
-            texts, origin = resolved[item["id"]]
-            for field in fields:
-                texts[field], origin[field] = clean(result.fields.get(field)), model
+            keep(item, fields, result, model)
             translated += 1
         print(f" Translated {translated} items.")
     else:
-        print("No desk item needs a translation.")
+        print("No desk item needs an immediate translation.")
 
     items: dict[str, Entry] = {}
     for item in catalog:
@@ -397,9 +438,10 @@ def run(locale: str, *, dry_run: bool = False, client=None) -> None:
     links = localized_links(catalog, locale, ROOT)
     if items == stored and links == load_links(path):
         print(f"{len(items)} desk items unchanged in {path.relative_to(ROOT)}")
-        return
-    save_store(path, locale, items, links, now)
-    print(f"Wrote {len(items)} of {len(catalog)} desk items to {path.relative_to(ROOT)}")
+    else:
+        save_store(path, locale, items, links, now)
+        print(f"Wrote {len(items)} of {len(catalog)} desk items to {path.relative_to(ROOT)}")
+    collected.settle(ledger)
 
 
 if __name__ == "__main__":
