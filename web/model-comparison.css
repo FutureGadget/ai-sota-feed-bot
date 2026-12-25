@@ -115,9 +115,11 @@ input,select {
 .legend b {
   color:var(--signal);
 }
+/* The size renderChart() draws, held from the start so the table never moves. */
 #chart {
   margin:.4rem 0;
-  min-height:220px;
+  min-height:440px;
+  aspect-ratio:1100 / 440;
 }
 svg {
   display:block;
@@ -204,8 +206,10 @@ caption.sr-only {
 .table-note + .table-wrap {
   margin-top:.5rem;
 }
-/* Model names open the detail panel; style them as links, not form buttons. */
-td button[data-inspect] {
+/* Model names open the detail panel; style them as links, not form buttons.
+   In the HTML, before the script draws the table, they are links. */
+td [data-inspect] {
+  display:inline-flex;
   min-height:0;
   padding:.4rem 0;
   border:0;
@@ -217,12 +221,12 @@ td button[data-inspect] {
   text-decoration-color:var(--line-strong);
   text-underline-offset:3px;
 }
-td button[data-inspect]:hover {
+td [data-inspect]:hover {
   color:var(--accent);
   text-decoration-color:currentColor;
 }
 @media (pointer: coarse) {
-  td button[data-inspect] { min-width:40px; }
+  td [data-inspect] { min-width:40px; }
 }
 th,td {
   padding:.8rem .65rem;
@@ -304,5 +308,12 @@ td small {
   }
   h2 {
     font-size:calc(2.35rem * var(--display-scale, 1));
+  }
+}
+/* Under 600px of chart, as renderChart() measures it. */
+@media(max-width:631px) {
+  #chart {
+    min-height:380px;
+    aspect-ratio:auto;
   }
 }

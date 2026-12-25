@@ -20,7 +20,7 @@ PROBE = """
 import fs from 'node:fs';
 import { compareModels, estimateCost } from %(module)s;
 const html = fs.readFileSync(%(page)s, 'utf8');
-const lib = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)][1][1].replace(/initThemeToggle\\(\\);\\s*run\\(\\);/, '');
+const lib = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map((m) => m[1]).sort((a, b) => b.length - a.length)[0].replace(/initThemeToggle\\(\\);\\s*run\\(\\);/, '');
 const { collapseVariants, renderRow, SORT_OPTIONS } = new Function(lib + '; return { collapseVariants, renderRow, SORT_OPTIONS };')();
 const data = JSON.parse(fs.readFileSync(%(data)s, 'utf8'));
 const mix = { ...data.agent_mix, writeDuration: 'default' };

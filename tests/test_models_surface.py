@@ -29,7 +29,8 @@ class ModelsSurfaceTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
-        cls.html = (ROOT / "web" / "models.html").read_text(encoding="utf-8")
+        # The seeded rows are data (source links, model names), not the page's own markup.
+        cls.html = re.sub(r"<!-- ([\w-]+)-seed:start -->.*?<!-- \1-seed:end -->", "", (ROOT / "web" / "models.html").read_text(encoding="utf-8"), flags=re.S)
 
     # ---- shared chrome ----
 
@@ -322,11 +323,11 @@ class ModelsRankedListBehaviorTest(unittest.TestCase):
     def setUpClass(cls) -> None:
         html = (ROOT / "web" / "models.html").read_text(encoding="utf-8")
         scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
-        # The second inline <script> holds all function/const declarations.
+        # The longest inline <script> holds all function/const declarations.
         # Strip the trailing top-level `initThemeToggle(); run();` calls -
         # everything else is a declaration, safe to eval without a real DOM.
         assert len(scripts) >= 2, "expected the main behavior <script> block"
-        lib = scripts[1].replace("initThemeToggle();\n    run();", "")
+        lib = max(scripts, key=len).replace("initThemeToggle();\n    run();", "")
         assert "initThemeToggle();" not in lib
         cls._lib = lib
 
@@ -769,7 +770,7 @@ class ModelsDisplayNamePresentationTest(unittest.TestCase):
         html = (ROOT / "web" / "models.html").read_text(encoding="utf-8")
         scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
         assert len(scripts) >= 2, "expected the main behavior <script> block"
-        lib = scripts[1].replace("initThemeToggle();\n    run();", "")
+        lib = max(scripts, key=len).replace("initThemeToggle();\n    run();", "")
         assert "initThemeToggle();" not in lib
         cls._lib = lib
 

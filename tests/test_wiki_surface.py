@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from unittest import mock
 
 from pipeline import render_static_pages as render
 
@@ -290,8 +291,9 @@ class TopicGuideTest(unittest.TestCase):
         self.assertNotIn("topic-lead", body)
 
     def test_the_browser_title_is_the_question_and_the_page_has_one_h1(self) -> None:
-        for node, title in ((self.GUIDED, "How do I give my agent memory?"), (TOPIC, f'{TOPIC["title"]} — agent engineering')):
-            html = render.topic_page_html("https://example.test", "agent-memory", node, NODES, render.topic_links.TopicLinks())
+        for node, title in ((self.GUIDED, "How do I give my agent memory?"), (TOPIC, f'Agent memory: {TOPIC["title"]}')):
+            with mock.patch.object(render.og_cards, "ensure", return_value=None):
+                html = render.topic_page_html("https://example.test", "agent-memory", node, NODES, render.topic_links.TopicLinks())
             self.assertIn(f"<title>{title} | LLM Digest</title>", html)
             self.assertEqual(html.count("<h1"), 1)
             self.assertIn(f'<h1 class="wiki-headline">{TOPIC["title"]}</h1>', html)

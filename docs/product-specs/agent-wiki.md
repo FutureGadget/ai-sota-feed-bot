@@ -217,3 +217,18 @@ Seeded end-to-end with the **memory** cluster (`agent-memory` →
 `vector-kb`, `context-compaction`) to prove build → render → serve. The next step
 is scaling ingestion across the obstacle areas via the `wiki-curator` routine.
 See ADR `docs/design-docs/decision-log.md` (2026-06-18).
+
+## Topic pages in search and share previews (2026-12-25)
+
+- The browser title is the topic's question. Without one, an obstacle's title
+  opens with the term people search for ("Prompt injection: Untrusted input
+  and tools can hijack an agent"). The page keeps one `h1`, its title.
+- `datePublished` is the date of the oldest entry and `dateModified` is the
+  topic's `updated` date.
+- Each topic has a share card, `web/og/topic-<slug>.png`. It names the area, the
+  question and the summary, with no count or date, so a new entry does not
+  redraw it.
+- `web/llms.txt` and `web/llm-guide.txt` list every topic, the problems of
+  `home_sections.PROBLEMS` first. `pipeline/llms_txt.py` writes them at each
+  render from the templates `ui/templates/llms.txt` and `llm-guide.txt`: edit
+  the templates, never the output.

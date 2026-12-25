@@ -429,7 +429,7 @@ class ModelPageRenderingTest(unittest.TestCase):
         models = [_row(slug="a1", url_slug="model-a", display_name="Model A")]
         render.render_model_pages("https://example.com", self._artifact(models))
         html = (self._tmp / "models" / "model-a.html").read_text(encoding="utf-8")
-        self.assertIn("<title>Model A - Models | LLM Digest</title>", html)
+        self.assertIn("<title>Model A: API pricing, context window and benchmarks | LLM Digest</title>", html)
         self.assertIn('href="https://example.com/models/model-a"', html)
         # Scoped to the model page's own markup: the shared site chrome
         # injected into EVERY generated page carries a pre-existing em dash in

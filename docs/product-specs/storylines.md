@@ -175,3 +175,9 @@ pages, and publishes one data-only commit (`data/storylines/`,
 `web/storyline/` and its localized copies) directly to `main`. It retries push races up to three times;
 generated-output conflicts are handled by preserving agent-authored sidecars
 and rebuilding rather than manually merging generated JSON.
+
+## The index without JavaScript (2026-12-25)
+
+The HTML of `/storylines` holds the list of the served index, written by
+`pipeline/page_seeds.py` at each deploy with the markup the page's script
+draws. `tests/test_page_seeds.py` compares the two.

@@ -175,7 +175,14 @@
       * { scroll-behavior:auto !important; }
       menu a[role="button"], .archive select { transition:none; }
     }
+
+    /* Every technique by topic: the way to an older one without the script. */
+    .pb-all { margin:2.4rem 0 0; }
+    .pb-all h3 { margin:1.4rem 0 .5rem; font-size:1rem; }
+    .pb-all h3:first-child { margin-top:0; }
+    .pb-all li { font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
   </style>
+  <noscript><style>.site-context, #themeToggle { display:none !important; }</style></noscript>
 </head>
 <body>
   <main>
@@ -183,7 +190,7 @@
       {{var:site_bar}}
       <div class="site-page-heading">
         <h1>{{t:nav.playbook}}</h1>
-        <p id="meta">{{t:playbook.loadingMeta}}</p>
+        <p id="meta"><!-- playbook-meta-seed:start -->{{t:playbook.loadingMeta}}<!-- playbook-meta-seed:end --></p>
       </div>
       {{var:site_menu}}
       <div class="site-actions-fallback" aria-label="{{t:chrome.pageActions}}">
@@ -200,9 +207,24 @@
       </div>
     </header>
 
-    <section id="edition">
-      <div class="state state-loading" role="status" aria-live="polite">{{t:playbook.loading}}</div>
-    </section>
+    <!-- The newest edition, written by pipeline/page_seeds.py with the markup renderEdition() below draws over it. -->
+    <section id="edition"><!-- playbook-seed:start --><div class="state state-loading" role="status">{{t:playbook.loading}}</div><!-- playbook-seed:end --></section>
+    <script>
+      // The HTML holds the newest edition. A link to another one waits for it.
+      function dateFromLocation() {
+        const q = new URLSearchParams(window.location.search).get('date');
+        if (q) return q;
+        const m = window.location.pathname.match(/\/playbook\/(\d{4}-\d{2}-\d{2})/);
+        return m ? m[1] : null;
+      }
+      if (dateFromLocation()) {
+        document.getElementById('meta').textContent = t('playbook.loadingMeta');
+        document.getElementById('edition').innerHTML = '<div class="state state-loading" role="status"></div>';
+        document.querySelector('#edition .state').textContent = t('playbook.loading');
+      }
+    </script>
+
+    <!-- playbook-topics-seed:start --><!-- playbook-topics-seed:end -->
 
     <p class="site-page-note">{{t:playbook.footer}}</p>
 
@@ -244,7 +266,9 @@
       if (!u) return '#';
       try {
         const url = new URL(u, window.location.origin);
-        return (url.protocol === 'http:' || url.protocol === 'https:') ? url.href : '#';
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') return '#';
+        // An absolute link stays as the edition wrote it, as in the HTML from page_seeds.py.
+        return esc(/^https?:\/\//.test(u) ? u : url.href);
       } catch { return '#'; }
     }
 
@@ -254,13 +278,6 @@
       return Number.isNaN(d.getTime())
         ? String(v)
         : d.toLocaleDateString(INTL_LOCALE, { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' });
-    }
-
-    function dateFromLocation() {
-      const q = new URLSearchParams(window.location.search).get('date');
-      if (q) return q;
-      const m = window.location.pathname.match(/\/playbook\/(\d{4}-\d{2}-\d{2})/);
-      return m ? m[1] : null;
     }
 
     const isLocal = () => /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
@@ -349,7 +366,8 @@
     }
 
     function renderEdition(edition) {
-      document.title = `${edition.title || t('playbook.title')} | LLM Digest`;
+      // Without a date the page keeps the title it came with, the one searches show.
+      if (dateFromLocation()) document.title = `${edition.title || t('playbook.title')} | LLM Digest`;
       document.getElementById('jsonLink').href = apiUrl(`date=${encodeURIComponent(edition.date)}`);
       const cards = Array.isArray(edition.cards) ? edition.cards : [];
       const n = cards.length;
@@ -447,6 +465,7 @@
         loadArchive(edition.date);
       } catch (err) {
         console.error(err);
+        if (!date && document.querySelector('#edition .pb-list')) return; // the edition in the HTML stays
         document.getElementById('meta').textContent = t('playbook.unavailableMeta');
         document.getElementById('edition').innerHTML =
           `<div class="state">${esc(t('playbook.unavailable'))}</div>`;

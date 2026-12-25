@@ -1,0 +1,63 @@
+# LLM Digest: guide to the JSON APIs
+
+What the site is and which page answers what: {{base}}/llms.txt
+
+## Pick the right source
+
+- A problem with an agent ({{areas}}): the topic page or `/api/topics?slug=<topic>`
+- A technique to apply: `/api/playbook`
+- How a mechanism works: `/api/foundations`
+- Model prices, context windows and scores: `/models-data.json`
+- What happened on a day or in a week: `/api/daily?date=<YYYY-MM-DD>` or `/api/weekly?week=<YYYY-Www>`
+- What happened next in one story: `/api/storylines?slug=<storyline>`
+- Everything new: `/api/feed`
+
+Topics: {{topic_slugs}}.
+
+Foundations concepts: {{concept_slugs}}.
+
+## The feed
+
+Endpoint: `GET {{base}}/api/feed`
+
+Query parameters:
+- `from`, `to`: ISO datetimes that end in `Z` or a UTC offset
+- `limit`: 1 to 500, default 200
+- `label` (repeatable) or `labels` (comma separated). Labels are: platform, research, news, paper, release, opinion, video, brief. `brief` is every story except release notes.
+- `window`: `published` (default; `from` and `to` bound the publish time) or `arrival` (they bound when the feed first carried the story)
+- `locale` ({{locales}}): cards in that language where a translation exists
+
+Reply:
+- `mode`: `history` or `latest`
+- `runs`: run times and item counts; `runs[0].run_at` says how fresh the reply is
+- `items`: the stories
+- `total_items` / `has_more`: the size of the result before `limit`
+- `available_labels`: label counts
+
+Useful item fields (`source`, `source_role`, `published`, `type`, `slot`, `summary_1line`, `why_it_matters`, `final_score`, `judge_score`, `labels`):
+- `summary_1line`: one sentence on the story
+- `why_it_matters`: empty when there is nothing real to say
+- `source_role`: the kind of source (first_party, practitioner, community, research, aggregator, ...)
+- `slot`: the lane the ranker chose
+- `final_score`: the ranking score
+- `judge_score`: the quality judge's score, 0 to 1; absent when the item was not judged
+- `first_seen` / `last_seen`: when the feed first and last carried it
+- `reader_seat` / `reader_score`: the place in the 24-hour Brief, only with `window=arrival`
+
+`also_covered` lists other sources that carried the same story. Release items may carry `release_highlights` (changelog bullets).
+
+## Requests to copy
+
+- What changed today, in the site's reading order: `/api/feed?window=arrival&label=brief&from=<24h-ago-ISO>&to=<now-ISO>`
+- A date range: `/api/feed?from=<ISO>&to=<ISO>&limit=500`
+- Only platform stories: `/api/feed?label=platform&limit=200`
+- Only releases: `/api/feed?label=release&limit=200`
+- One source: fetch `/api/feed`, then filter on `source`
+
+## When a story is missing
+
+1. Widen `from` and `to`, and raise `limit`.
+2. A feed edition limits how many stories one source or lane can hold, so not every valid story is in it.
+3. Check `runs[0].run_at`: the feed is rebuilt every hour.
+
+Cite the original source, linked as `url` on every item. A story's own page is {{base}}/story/<sid>.

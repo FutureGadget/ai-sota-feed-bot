@@ -188,3 +188,13 @@ JSON and adds no serverless function.
 - Open the list, Sonnet detail, and comparison with live-generated data at
   desktop and 390px widths. Exercise cache duration, invalid shares, workload
   presets, long-context tiers, search, keyboard points and dark mode.
+
+## The pages without JavaScript (2026-12-25)
+
+The HTML of `/models` holds the ranked list the script first draws, and
+`/models/compare` holds the price table for the default token mix with every
+tracked model. `pipeline/page_seeds.py` writes both from the catalog behind
+`web/models-data.json` at each deploy. The script draws the same rows over them;
+the chart and the token form need it. `model-prices-refresh.yml` updates only
+the JSON, so a price in the HTML can be as old as the last deploy.
+`tests/test_page_seeds.py` compares the Python markup with the page scripts.

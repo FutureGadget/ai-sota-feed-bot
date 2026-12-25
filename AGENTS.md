@@ -241,6 +241,12 @@ See `docs/status/home-section-metrics.md`.
     `render_home.py` refreshes the hand-written shells (`SHELLS`) and
     `render_static_pages.py` every generated page;
     `tests/test_site_chrome_pages.py` names a page that lacks one
+  - `page_seeds.py` - the content of `/playbook`, `/models`, `/models/compare`
+    and `/storylines` in the HTML, for readers and crawlers without
+    JavaScript. Its markup must equal what the page's script draws
+    (`tests/test_page_seeds.py`): change both together
+  - `llms_txt.py` - generates `web/llms.txt` and `web/llm-guide.txt` from the
+    published data; edit the wording in `ui/templates/`, never the output
   - `recap_fields.py` - validates a recap article's optional `do_this`,
     `do_this_quote` and `topic` (daily and weekly); `source_quotes.py` - the
     number-in-the-quote check it shares with the Playbook

@@ -1,56 +1,63 @@
-AI SOTA Feed Bot — LLM Navigation Guide
+# LLM Digest: guide to the JSON APIs
 
-Purpose
-- This guide explains how an LLM should reliably extract, filter, and summarize content from this site.
+What the site is and which page answers what: https://www.llm-digest.com/llms.txt
 
-1) Entry points
-- Start at: https://www.llm-digest.com/api/feed?limit=200
-- Optional RSS fallback: /api/rss
+## Pick the right source
 
-2) Reading strategy
-- Always inspect `runs[0].run_at` first to confirm freshness.
-- Use API fields over HTML scraping whenever possible.
-- Prefer `items[].summary_1line` and `why_it_matters` for concise summaries.
-- `why_it_matters` is empty when there is no real signal; do not expect it on every item.
-- Release items may carry `release_highlights` (changelog bullets) and `matched_topics` (ranking keywords that matched).
-- `also_covered` lists other sources that carried the same story — a useful importance signal.
+- A problem with an agent (Evals, Security, Orchestration and planning, Memory and context, Cost, Latency, Tools and MCP, Reliability and scale, Observability, Retrieval, Model changes): the topic page or `/api/topics?slug=<topic>`
+- A technique to apply: `/api/playbook`
+- How a mechanism works: `/api/foundations`
+- Model prices, context windows and scores: `/models-data.json`
+- What happened on a day or in a week: `/api/daily?date=<YYYY-MM-DD>` or `/api/weekly?week=<YYYY-Www>`
+- What happened next in one story: `/api/storylines?slug=<storyline>`
+- Everything new: `/api/feed`
 
-3) Filtering strategy
-A. By label
-- Use `label` repeatedly or `labels` CSV.
-- Labels are: platform, research, news, paper, release, opinion, video, brief. `brief` is every story except release notes.
+Topics: agent-benchmarks, agent-cost, agent-evaluation, agent-latency, agent-memory, agent-observability, agent-orchestration, agent-planning, agent-reliability, agent-sandboxing, agent-tracing, context-compaction, cost-controls, grounding, llm-as-judge, mcp, model-drift, multi-agent, prompt-injection, proving-agent-roi, scalability, speculative-decoding, tool-use, vector-kb, version-pinning.
 
-B. By source
-- Filter items by `source` field client-side.
-- Common frontier sources:
-  - openai_blog
-  - anthropic_newsroom
-  - anthropic_engineering
-  - claude_blog
+Foundations concepts: agent-context-lifecycle, agent-error-history, agent-eval-design, agent-harness-control-plane-exposure, agent-instruction-file-growth, agent-memory-evaluation, agent-memory-poisoning, agent-model-routing, agent-sandbox-trust-boundary, agent-skill-regressions, agent-stateful-permissions, agent-tool-exfiltration-channels, agentic-code-ci-scaling, benchmark-production-reliability-gap, context-compaction-safety, cyber-eval-sandbox-escapes, llm-cache-integrity, llm-judge-reliability, mcp-security-control-layers, mcp-stateless-scaling, model-switching-replay-gap, multi-agent-coordination-failures, prompt-injection-enforcement, prompt-reliability, rag-retrieval-scaling, speculative-decoding, structured-output-tool-suppression.
 
-C. By time
-- Use `from`/`to` query params in ISO format.
-- If user says "missing", first widen to all-time window and higher limit.
+## The feed
 
-4) Diagnosing "missing item" cases
-Checklist:
-1. Check if the homepage preset window excludes it.
-2. Check if the ranked edition excludes it due to slot caps/diversity constraints.
-3. Confirm production deployment is on the latest run (`runs[0].run_at`).
+Endpoint: `GET https://www.llm-digest.com/api/feed`
 
-5) Interpreting key fields
-- `slot`: lane chosen by the ranker (frontier_official, practitioner_analysis, community_signal, research_watch, ...)
+Query parameters:
+- `from`, `to`: ISO datetimes that end in `Z` or a UTC offset
+- `limit`: 1 to 500, default 200
+- `label` (repeatable) or `labels` (comma separated). Labels are: platform, research, news, paper, release, opinion, video, brief. `brief` is every story except release notes.
+- `window`: `published` (default; `from` and `to` bound the publish time) or `arrival` (they bound when the feed first carried the story)
+- `locale` (`ko`, `ru`, `zh-tw`): cards in that language where a translation exists
+
+Reply:
+- `mode`: `history` or `latest`
+- `runs`: run times and item counts; `runs[0].run_at` says how fresh the reply is
+- `items`: the stories
+- `total_items` / `has_more`: the size of the result before `limit`
+- `available_labels`: label counts
+
+Useful item fields (`source`, `source_role`, `published`, `type`, `slot`, `summary_1line`, `why_it_matters`, `final_score`, `judge_score`, `labels`):
+- `summary_1line`: one sentence on the story
+- `why_it_matters`: empty when there is nothing real to say
 - `source_role`: the kind of source (first_party, practitioner, community, research, aggregator, ...)
-- `final_score`: the edition's ranking score
-- `judge_score`: the quality judge's score, 0 to 1 (absent when the item was not judged)
-- `labels`: derived labels for quick filtering
-- `first_seen` / `last_seen`: recency and persistence across runs
-- `reader_seat` / `reader_score`: the item's place in the 24-hour Brief (only with `window=arrival`)
+- `slot`: the lane the ranker chose
+- `final_score`: the ranking score
+- `judge_score`: the quality judge's score, 0 to 1; absent when the item was not judged
+- `first_seen` / `last_seen`: when the feed first and last carried it
+- `reader_seat` / `reader_score`: the place in the 24-hour Brief, only with `window=arrival`
 
-6) Safe output format for end users
-- Prefer short, factual summaries.
-- Include why an item may not be visible (time window vs ranking vs deployment lag).
-- Avoid exposing internal-only debugging details unless requested.
+`also_covered` lists other sources that carried the same story. Release items may carry `release_highlights` (changelog bullets).
 
-7) Suggested prompt template for downstream LLM tools
-"Fetch /api/feed with a wide window and summarize top items by `final_score`. Group by `slot`, and highlight first-party updates (`source_role` first_party). If a requested URL is missing, diagnose by checking date window, slot caps, and production run freshness."
+## Requests to copy
+
+- What changed today, in the site's reading order: `/api/feed?window=arrival&label=brief&from=<24h-ago-ISO>&to=<now-ISO>`
+- A date range: `/api/feed?from=<ISO>&to=<ISO>&limit=500`
+- Only platform stories: `/api/feed?label=platform&limit=200`
+- Only releases: `/api/feed?label=release&limit=200`
+- One source: fetch `/api/feed`, then filter on `source`
+
+## When a story is missing
+
+1. Widen `from` and `to`, and raise `limit`.
+2. A feed edition limits how many stories one source or lane can hold, so not every valid story is in it.
+3. Check `runs[0].run_at`: the feed is rebuilt every hour.
+
+Cite the original source, linked as `url` on every item. A story's own page is https://www.llm-digest.com/story/<sid>.
