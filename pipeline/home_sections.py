@@ -223,8 +223,9 @@ def _topic_title(ctx: Context, slug: str, english: str) -> str | None:
 def search_topics(ctx: Context) -> list[dict]:
     """Every published topic, for the home page's search, the topics the row of problems opens first.
 
-    ``words`` is what a search matches: the area's phrase and the title, in
-    the page's language and in English, and the slug.
+    ``words`` is what a search matches: the area's phrase, the area's other
+    search words (``search.words.*`` in ``config/ui/<code>.json``) and the
+    title, in the page's language and in English, and the slug.
     """
     phrases = {p.area: p.phrase for p in PROBLEMS}
     row = [p.topic for p in PROBLEMS]
@@ -233,7 +234,8 @@ def search_topics(ctx: Context) -> list[dict]:
         translated = _topic_title(ctx, slug, source["title"])
         shown, lang = ctx.pick({"title": text(source["title"])}, {"title": text(translated)} if translated else None)
         phrase = phrases.get(source.get("area"))
-        spoken = [locales.ui(code)[phrase] for code in (ctx.locale, locales.DEFAULT)] if phrase else []
+        keys = [phrase, phrase.replace("problems.", "search.words.", 1)] if phrase else []
+        spoken = [locales.ui(code)[key] for code in (ctx.locale, locales.DEFAULT) for key in keys]
         words = dict.fromkeys([*spoken, shown["title"], text(source["title"]), slug.replace("-", " ")])
         out.append({"id": slug, **ctx.links(f"/topic/{slug}"), **shown, **lang, "words": " · ".join(words)})
     return sorted(out, key=lambda topic: (topic["id"] not in row, topic["id"]))

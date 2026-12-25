@@ -516,9 +516,12 @@ html {
   padding: 0.1rem 0 0.9rem;
 }
 
-/* Empty on wide screens in a browser that cannot install the site. */
-.site-settings-group:not(:has(.site-install-row:not([hidden]))) {
-  display: none;
+/* Empty on wide screens in a browser that cannot install the site. Below
+   481px the group holds the languages and the theme, so it always shows. */
+@media (min-width: 481px) {
+  .site-settings-group:not(:has(.site-install-row:not([hidden]))) {
+    display: none;
+  }
 }
 
 /* A square at the end of the first row of languages: its label, the bar
@@ -1674,10 +1677,6 @@ html {
 
   .site-phone-settings {
     display: flex;
-  }
-
-  .site-settings-group:has(.site-phone-settings > *) {
-    display: block;
   }
 }
 

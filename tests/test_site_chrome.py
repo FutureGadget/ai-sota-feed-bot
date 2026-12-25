@@ -133,6 +133,11 @@ class SiteChromeContractTest(unittest.TestCase):
         css = (ROOT / "web" / "site-chrome.css").read_text(encoding="utf-8")
         js = (ROOT / "web" / "site-chrome.js").read_text(encoding="utf-8")
 
+        # The empty-group rule must not reach the widths where the group holds them.
+        self.assertIn(
+            "@media (min-width: 481px) {\n  .site-settings-group:not(:has(.site-install-row:not([hidden]))) {", css
+        )
+
         # Hidden on wider screens, where both stay in the bar.
         self.assertIn(".site-phone-settings {\n  display: none;", css)
         # The row toggles through the page's own theme button, so the

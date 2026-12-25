@@ -91,8 +91,20 @@ test('a topic is found by words of its title, and by how a reader types a phrase
   assert.ok(found('비용', PAYLOADS['home-sections-ko.json']).includes('agent-cost'));
 });
 
+test('the words readers use for a problem find a topic, in every language', () => {
+  const searches = {
+    'home-sections.json': ['rag', 'hallucination', 'caching', 'prompt cache', 'context window', 'security', 'jailbreak', 'tool calling', 'how to cut the cost'],
+    'home-sections-ko.json': ['메모리', '프롬프트 인젝션', '지연', '보안', '캐시', '환각', '샌드박스'],
+    'home-sections-ru.json': ['память', 'безопасность', 'затраты', 'задержка'],
+    'home-sections-zh-tw.json': ['記憶', '提示詞注入', '安全', '延遲'],
+  };
+  for (const [file, queries] of Object.entries(searches)) {
+    for (const query of queries) assert.ok(found(query, PAYLOADS[file]).length, `${file}: ${query}`);
+  }
+});
+
 test('words no topic has, one or two letters, and a payload without topics find nothing', () => {
-  for (const query of ['', 'my', 'kubernetes pricing', 'agent zzz']) assert.deepEqual(found(query), []);
+  for (const query of ['', 'my', 'the', 'how to', 'kubernetes pricing', 'agent zzz']) assert.deepEqual(found(query), []);
   assert.deepEqual(matchTopics(undefined, 'agent cost'), []);
   assert.equal(topicsHtml(EN.topics, 'zzz', ctx()), '');
 });

@@ -162,12 +162,14 @@ const TOPICS_SHOWN = 5;
 // Chinese has no spaces and Korean joins particles to words, so there a word
 // may start anywhere in the text.
 const CJK = /[\p{Script=Han}\p{Script=Hangul}]/u;
+// Words that say nothing about a topic; a search for only these finds none.
+const STOP_WORDS = new Set('a an and are for how i in is it my of on the to why with'.split(' '));
 const wordsOf = (value) => String(value || '').toLowerCase().replace(/[’']/g, '').match(/[\p{L}\p{N}]+/gu) || [];
 
 // The topics whose words hold every word of the search. A typed word matches
 // the start of a word, and a final "s" is ignored ("agents forget").
 export function matchTopics(topics, query) {
-  const typed = wordsOf(query);
+  const typed = wordsOf(query).filter((word) => !STOP_WORDS.has(word));
   if (!Array.isArray(topics) || typed.join('').length < (CJK.test(query) ? 2 : 3)) return [];
   return topics.filter((topic) => {
     const words = wordsOf(topic.words);

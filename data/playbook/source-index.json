@@ -537,7 +537,7 @@
     "title": "Set reasoning effort per call type instead of one global setting",
     "area": "Cost & latency",
     "problem": "Running every agent call at maximum reasoning effort burns tokens on steps where extra reasoning barely moves accuracy.",
-    "apply": "Set an explicit low/medium/high reasoning-effort level per call type instead of one global setting — reserve high effort for tasks where the accuracy gap over medium is real, and default routine tool-calling or classification steps to medium or low.",
+    "apply": "Set an explicit low/medium/high reasoning-effort level per call type instead of one global setting — reserve high effort for tasks where the accuracy gap over medium is real, and default routine tool-calling or classification steps to medium or low. Keep one level inside a conversation that relies on a prompt cache: a new effort setting can break the cached prefix.",
     "result": "The article shows token use and accuracy both rising with effort, so lower effort on routine steps costs less. It also reports that Kimi's Toggle training method cut generated tokens by about 25-30% with little change in benchmark scores.",
     "effort": "low",
     "source": "sebastian_raschka",
