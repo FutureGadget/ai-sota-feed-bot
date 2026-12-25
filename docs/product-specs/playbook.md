@@ -49,7 +49,10 @@ build_playbook_index.py   -> data/playbook/{index,latest}.json (validated; serve
 - **Input bundle:** `build_playbook_input.py` aggregates the unique, deduped
   articles from the feed over a lookback window (default 3 days; includes
   papers/releases where most applicable learnings live). Items already cited in
-  an earlier edition are dropped so editions don't repeat.
+  an earlier edition are dropped so editions don't repeat. Each entry in
+  `topics[]` lists the topic's `published_cards` (`id | title | result`), and
+  the agent publishes a card on a topic only when it adds a new step or a
+  stronger result.
 - **Editorial work (agent only):** the `playbook` skill
   (`.agents/skills/playbook/SKILL.md`) reads the bundle and writes
   `data/playbook/<date>.json`. Curate hard — 4–8 strong cards beat 20 weak ones.
@@ -57,7 +60,11 @@ build_playbook_index.py   -> data/playbook/{index,latest}.json (validated; serve
   change, cut the item.
 - **Validate + serve:** `build_playbook_index.py` validates every edition
   against the schema (`playbook_common.validate_edition`) and rebuilds
-  `index.json` + `latest.json`. It exits non-zero on a malformed edition.
+  `index.json` + `latest.json`. It exits non-zero on a malformed edition. From
+  the 2026-12-26 edition on it also refuses a source-backed card without a
+  source quote, or with a number the quote does not hold
+  (`recap-playbook-integration.md`, "Source quotes"), and a card id an earlier
+  edition uses.
 - **Cadence:** `.agents/routines/playbook-weekly/harness.yaml` is the
   repository-owned scheduler definition. It runs every Friday at 19:00
   `Asia/Seoul`. The scheduler provisions the harness and injects only
@@ -118,8 +125,9 @@ routine refuses to overwrite an existing one.
   ]
 }
 ```
-Required per card: `title`, `problem`, `apply`, `result`, `url`. `effort`, when
-present, must be `low` | `medium` | `high`.
+The required fields are in `playbook_common.PLAYBOOK_SCHEMA`; the card kinds and
+evidence rules are in `recap-playbook-integration.md`. `effort`, when present,
+must be `low` | `medium` | `high`.
 
 ## Surface design (redesigned 2026-06-21)
 The page belongs to the site's **AI operations instrument** family (shared cool

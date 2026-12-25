@@ -84,6 +84,25 @@ article carries `credible`, and may carry `traction`, `hn_points` and
 - `credible` is true when the source needs no outside vouch, the URL is a known publisher's own site, or outside pickup (HN points, GitHub stars, Hugging Face upvotes, venue acceptance) reached the site's threshold. When two rows tell the same story, cite the credible one. Do not skip a relevant row only because it is not credible: a new paper usually is not yet.
 - Read `must_consider` first: the first 8 rows of the order with `judge_score` >= 0.6 or unjudged, one per event. Give each entry a card unless it is off the audience lens, already covered, or lacks the evidence a problem, apply, result card needs. List each skipped entry with a one-line reason in your final run report.
 
+**Open the source before you write a source-backed card.** The bundle's
+`summary` is a teaser; use it only to pick rows.
+1. Open `source_url` with WebFetch. Ask which sentences state the technique and
+   each result, word for word, who measured it, and against what baseline.
+   For an X post, read its full text in `data/browsed/x/<date>.json` instead.
+2. Copy into `evidence.quote`, word for word, the sentence that supports the
+   card and every sentence that holds a number you use in `title` or `result`.
+   Join passages with ` … `. Never quote the bundle's `summary` or a paraphrase.
+3. Write `problem`, `apply` and `result` from the page only: name who did the
+   work, and describe its actual mechanism, limits and baseline. Do not add a
+   step, a limit or a cause the page does not state.
+4. Write no card when the page does not open or does not support the claim.
+   Name the row and the reason in your final run report.
+
+**Do not repeat a published card.** Each entry in `topics[]` lists its
+`published_cards` as `id | title | result`, newest first. Read the list of the
+card's topic before you write. Publish only a card that adds a new step or a
+stronger result, under a new `id`.
+
 Write `data/playbook/<date>.json` (e.g. `data/playbook/2026-06-21.json`):
 ```json
 {
@@ -110,7 +129,8 @@ Write `data/playbook/<date>.json` (e.g. `data/playbook/2026-06-21.json`):
       "topic_url": "/topic/tool-use",
       "evidence": {
         "kind": "source-measured",
-        "note": "The source measured the result in its published benchmark."
+        "note": "The source measured the result in its published benchmark.",
+        "quote": "The source's own sentence, word for word. … A second one, when a number needs it."
       },
       "published": "2026-06-21T17:44:18Z"
     }
@@ -130,11 +150,13 @@ Write `data/playbook/<date>.json` (e.g. `data/playbook/2026-06-21.json`):
   the topic's `title` and `summary`, not from the card's `area`. When two fit,
   take the narrower one. When none fits well, take the nearest and name the
   card in your final run report. The card appears on that topic's page.
-- Every card needs a stable `id` beginning with `pb-`. When correcting an
+- Every card needs a stable `id` beginning with `pb-` that no earlier edition
+  uses. When correcting an
   existing edition, preserve a card's `id` if it still represents the same
   takeaway.
 - Required per card: `id`, `kind`, `title`, `topic_url`, `problem`, `apply`,
-  `result`. Optional:
+  `result`; for a source-backed card also `source_url`, `source_sid` and
+  `evidence` with `kind`, `note` and `quote`. Optional:
   `area` (use the `area_hints` — Memory, Tool use, Orchestration, Evals,
   Reliability, Cost & latency, Safety, Retrieval), `effort` (`low`/`medium`/
   `high`), `published`, `tags`.
@@ -146,13 +168,16 @@ Write `data/playbook/<date>.json` (e.g. `data/playbook/2026-06-21.json`):
   not a restatement of the headline. If you can't name a concrete change, the
   item doesn't belong in the Playbook.
 - **`result` is the promise** — what changes once they apply it. Quantify when
-  the source gives numbers; otherwise describe the qualitative win honestly.
+  the source gives numbers, written with the source's number and unit;
+  otherwise describe the qualitative win honestly.
 - Source-backed cards require `evidence.kind`:
   - `source-measured`: the primary source reports a measured result.
   - `source-claimed`: a vendor/project claims the result; word it as a claim.
   - `editorial-inference`: a qualitative expected outcome inferred by the
     editor. Never put percentages, multipliers, latency figures, benchmark
-    scores, or guarantees in an inferred result.
+    scores, or guarantees in an inferred result. Its `evidence.quote` is the
+    sentence the technique comes from; a number in its `title` or `problem`
+    must be in that quote.
 - Keep the audience bar: "would an AI platform/agent engineer change something
   on Monday because of this card?" If not, cut it.
 - Favor cards that document a measured cost or time delta (e.g., token reduction, latency improvement, or developer productivity hours saved) to support cost-efficiency coverage.
@@ -180,7 +205,9 @@ python .agents/skills/playbook/scripts/build_playbook_index.py
 Validates every edition against the schema and rebuilds
 `data/playbook/index.json` + `data/playbook/latest.json` and the recap lookup
 `data/playbook/source-index.json`. Exits non-zero on a
-malformed edition — fix and re-run until clean. (`--check` validates without
+malformed edition, including a missing `evidence.quote`, a number the quote
+does not hold, and a card `id` an earlier edition uses — fix and re-run until
+clean. Fix a quote error by reopening the source, never by rewording the quote. (`--check` validates without
 writing.) These three files are generated — never hand-edit them; edit the
 dated edition file under `data/playbook/<date>.json` and rerun this script
 instead.

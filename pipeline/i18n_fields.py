@@ -73,6 +73,7 @@ SURFACE_CONTRACTS = {
             "cards[].source_sid",
             "cards[].published",
             "cards[].evidence.kind",
+            "cards[].evidence.quote",
         ],
     },
     "story": {
