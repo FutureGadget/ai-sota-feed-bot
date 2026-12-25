@@ -1,8 +1,8 @@
 {
   "locale": "zh-tw",
   "source_path": "/topic/agent-cost",
-  "source_hash": "d558015659bc812ae959bda8fd5b752e1af35378414313f0c13b1b91ac63be3e",
-  "translated_at": "2026-12-25T07:33:36.971082+00:00",
+  "source_hash": "d41c6b65d3238ca60cbd8b9fb2c0e18b4aba6aea033c686d177fbbb34530190c",
+  "translated_at": "2026-12-25T09:02:49.726177+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "agent-cost",
@@ -11,6 +11,49 @@
   "area": "cost",
   "status": "active",
   "summary": "聊天機器人每一輪對話消耗的 token 數量是可預期的；但 AI 代理可能陷入迴圈，每一步都重新讀取完整上下文，還會衍生子代理，甚至呼叫模型為自己的工作評分。費用取決於代理的行為，而非請求次數，因此一次失控的執行，或一個拓撲架構的選擇，都可能在帳單送到之前就讓支出成倍增加。",
+  "guide": {
+    "week": {
+      "html": "<ul><li><strong>第一天：</strong>為每次執行設定上限。記錄每項任務的 token 用量與通過或失敗結果。</li><li><strong>週中：</strong>修正提示詞快取。將夜間工作移到批次處理。</li><li><strong>週末：</strong>移除過時的規則與冗長的工具輸出，然後測試較低的推理強度。</li><li><strong>之後：</strong>在不同模型之間做路由。</li></ul>"
+    },
+    "steps": [
+      {
+        "n": 1,
+        "title": "為每次執行設定上限，然後找出帳單中最大的一項",
+        "html": "<p><strong>做法：</strong>在<a href=\"/topic/cost-controls#pb-hard-budget-caps\">每次執行達到硬性花費上限時</a>拒絕呼叫。<a href=\"/topic/cost-controls#pb-check-token-quota-before-each-model-call\">限制每項任務的步數</a>，並中止重複且相同的工具呼叫：<a href=\"/topic/cost-controls#pb-detect-repeated-tool-calls\">曾有一個代理把同一個查詢執行了 254 次</a>。記錄每項任務的結果、新輸入、快取讀取、快取寫入與輸出。將一週的花費拆開來看：</p>\n<ul><li>以新輸入為主：<a href=\"#step-2\">修正快取</a>，再<a href=\"#step-4\">減少送出的內容</a></li><li>以輸出為主：<a href=\"#step-5\">降低強度</a></li><li>以失敗任務為主：修正這些任務</li></ul>\n<p><strong>節省：</strong>能看出錢花在哪裡才有價值。在一項開放權重基準測試中，<a href=\"/topic/agent-cost#2026-11-17-harness-cost-rank-moves-with-model\">64.5% 的花費</a>用在失敗的執行上。</p>\n<p><strong>風險：</strong>上限太緊會中斷原本成功的執行。建議先寬鬆設定，再訂在比最昂貴的成功案例略高的水準。</p>"
+      },
+      {
+        "n": 2,
+        "title": "讓提示詞快取命中",
+        "html": "<p><strong>做法：</strong>依固定順序組成每個請求：工具、系統提示詞、歷史紀錄、新輸入。只在歷史紀錄後面追加，不要修改。靠近開頭的時間戳記、變動的工具清單、切換模型或新的強度設定，都可能破壞前綴。</p>\n<ul><li><strong>價格：</strong>Claude 寫入五分鐘快取收取輸入價格的 1.25 倍，一小時快取為 2 倍，讀取則為 0.1 倍或更低（<a href=\"https://platform.claude.com/docs/en/build-with-claude/prompt-caching\">Claude 文件，2026 年 12 月 25 日</a>）。GPT-5.6 及之後的版本：30 分鐘為 1.25 倍，讀取價格相同（<a href=\"https://developers.openai.com/api/docs/guides/prompt-caching\">OpenAI 文件，2026 年 12 月 23 日</a>）。</li><li><strong>命中率：</strong>在 Claude 上為 <code>cache_read_input_tokens / (cache_read_input_tokens + cache_creation_input_tokens + input_tokens)</code>。在 OpenAI 上為 <code>cached_tokens / input_tokens</code>。命中率下降時應發出警示：<a href=\"/topic/agent-cost#2026-10-29-cachelint-silent-misintegration\">未命中不會產生錯誤</a>。</li></ul>\n<p><strong>節省：</strong>Anthropic 的定價顯示，<a href=\"/topic/agent-cost#2026-09-23-opus-55-task-cost\">280 萬個輸入 token 在未快取時為 11.20 美元，命中率 90% 時為 1.62 美元</a>（Opus 5.5）。其餘 10% 以<a href=\"https://platform.claude.com/docs/en/build-with-claude/prompt-caching\"> 1.25 倍</a>寫入，總計約 1.90 美元。</p>\n<p><strong>風險：</strong><a href=\"https://platform.claude.com/docs/en/build-with-claude/prompt-caching\">快取不會改變回答內容</a>。若暫停超過快取有效期，就得支付完整的寫入費用。</p>"
+      },
+      {
+        "n": 3,
+        "title": "將不必等待結果的工作改為批次處理",
+        "html": "<p><strong>做法：</strong>將夜間評估與大量摘要工作送到批次 API。</p>\n<p><strong>節省：</strong>在 Claude 上可省下 <a href=\"https://platform.claude.com/docs/en/build-with-claude/batch-processing\">50%</a>。</p>\n<p><strong>風險：</strong>結果最久需要<a href=\"https://platform.claude.com/docs/en/build-with-claude/batch-processing\"> 24 小時</a>。</p>"
+      },
+      {
+        "n": 4,
+        "title": "減少送出的內容：先處理舊規則，再處理冗長的工具輸出",
+        "html": "<p><strong>做法：</strong><a href=\"/topic/agent-cost#pb-audit-harness-for-stale-scaffolding\">一次移除一條舊規則、一個審查者或一次強制複查</a>，然後重新執行評估。工具結果若<a href=\"/topic/context-compaction#pb-truncate-tool-output-keep-archive\">超過 1,500 個 token，就在送達時換成預覽</a>，其餘內容保留為可再取得。清除舊結果的頻率要低，並採批次進行：<a href=\"https://platform.claude.com/docs/en/build-with-claude/context-editing\">每次清除都會破壞快取</a>。</p>\n<p><strong>節省：</strong>在每次工具呼叫都加上審查者，會讓成本<a href=\"/topic/agent-cost#2026-12-09-harness-rituals-cost\">增加約 89%，準確度卻沒有提升</a>（Anthropic 的小型測試）。預覽加上摘要，在 642 項程式開發任務中讓輸入 token <a href=\"/topic/context-compaction#pb-truncate-tool-output-keep-archive\">減少 46%</a>（Strands 的基準測試）。</p>\n<p><strong>風險：</strong>若代理需要重新取得被縮短的輸出，這種做法反而可能<a href=\"/topic/agent-cost#2026-09-05-copilot-shorter-output-costs-more\">提高整項任務的成本</a>。原始碼應保持完整。</p>"
+      },
+      {
+        "n": 5,
+        "title": "在不影響結果的地方降低推理強度",
+        "html": "<p><strong>做法：</strong>在每個強度等級下測試各類任務。整段對話都採用能通過測試的最低等級。</p>\n<p><strong>節省：</strong>在最低設定下，七個頂尖模型中有四個<a href=\"/topic/agent-cost#2026-12-13-reasoning-effort-before-model-switch\">以一半或更低的成本，保留了至少 80% 的分數</a>（Vals AI）。</p>\n<p><strong>風險：</strong>困難的工作會吃虧：法律研究<a href=\"/topic/agent-cost#2026-12-13-reasoning-effort-before-model-switch\">因更多推理而提高了 19 分</a>。</p>"
+      },
+      {
+        "n": 6,
+        "title": "最後才改用較便宜的模型",
+        "html": "<p><strong>做法：</strong>先試用一個較便宜的模型處理所有工作。若部分任務失敗，就<a href=\"/topic/agent-cost#2026-10-02-open-swe-harness-router\">每個執行緒只選一次模型</a>，並進行 A/B 測試。</p>\n<p><strong>節省：</strong>以下為廠商自行進行的測試：</p>\n<ul><li>LangChain：<a href=\"/topic/agent-cost#2026-08-12-switchyard-7-percent-frontier\">7% 的回合需要前沿模型，路由讓成本降低 74%，但準確度下降六個百分點</a>。</li><li>LangChain，每個執行緒只選一次：<a href=\"/topic/agent-cost#2026-10-02-open-swe-harness-router\">成本中位數降低 64%，品質沒有可測量的變化</a>。</li><li>Databricks：<a href=\"/topic/agent-cost#2026-12-10-databricks-smart-router-usage-gap\">82% 的工作階段使用前沿模型，其中 12% 需要能力最強的模型</a>。</li></ul>\n<p><strong>風險：</strong>在 66 個模型中，通用路由器<a href=\"/topic/agent-cost#2026-11-27-routeability-audit\">很少勝過單一最佳模型</a>。在同一個執行緒內切換模型，<a href=\"/topic/agent-cost#2026-12-08-relay-router-cache-aware-handoff\">會讓歷史紀錄被重複計費</a>。</p>"
+      },
+      {
+        "n": null,
+        "title": "何時該停手",
+        "html": "<p>每完成一個步驟，就比較每項完成任務的成本。若通過率下降，就撤銷該步驟。當下一步省下的錢少於實作成本時，就可以停手。</p>"
+      }
+    ]
+  },
+  "question": "如何降低 AI 代理的成本？",
   "sections": [
     {
       "heading": "TL;DR",
@@ -18,7 +61,7 @@
     },
     {
       "heading": "State of the art",
-      "html": "<p><strong>每個 token 的價格持續下降，但每項任務的支出並未跟著下降。</strong>前沿模型與開放權重模型的價格同步走低，但 Gartner 預測，到 2028 年為止，每個代理式工作流程的成本將上升超過五倍，原因是支出會隨步驟數與工具呼叫次數而增加。真正需要的產出是每項任務的成本模型，而不是一份價目表。</p>\n<p>團隊通常會採取四種做法，依效益大致由高到低排列如下：</p>\n<ul><li><strong>快取穩定的前綴。</strong>代理每一輪都會重新送出系統提示詞、工具 schema 與對話歷史。正式環境的部署回報快取命中率達 90% 至 99%，Anthropic 的實例顯示，同一個工作階段在未快取時花費 $11.20，快取後只需 $1.62。</li><li><strong>依任務路由。</strong>基準測試發現，只有約 7% 的代理回合需要前沿模型；在 harness 內部做路由，可將成本降低 64% 至 74%。但應先做稽核：在 66 個 LLM 的測試中，通用路由器很少能勝過單一最佳模型。</li><li><strong>縮減代理重複讀取的內容。</strong>經過驗證的壓縮、更精簡的工具指示、更精瘦的擷取內容，以及將彼此獨立的任務合併成一次經驗證的請求，都能降低每個步驟的花費。程式碼圖譜可用針對特定符號與呼叫路徑的查詢，取代重複掃描整個儲存庫。粗暴截斷反而會適得其反：代理會把被截掉的內容重新擷取一次。</li><li><strong>搭配護欄降級模型。</strong>邊界契約與 harness 調校，能讓便宜的模型以低上數倍的成本，達到與前沿模型相當的執行結果。</li></ul>\n<p><strong>評估每次降級時，應以總 token 數而非標價為準。</strong>量化後的推理模型會產生更多 token，較便宜的模型更容易產生幻覺，而截斷會引發重試，這些都可能抵消折扣。帳單資料也支持路由的做法：一個推出僅數週的前沿模型，只占某供應商一家客戶支出的 3.5%。</p>\n<p><strong>尚未解決的問題，是以正確的單位進行成本核算。</strong>多數回報的節省數字是由供應商量測、離線測得，或僅來自單一客戶。對話進行到一半時的重新路由仍無解，而在沒有強制上限的情況下，支出失控仍是預設結果（參見<a href=\"/topic/cost-controls\">成本控制</a>）。自行代管的團隊也面臨類似的下限：GPU 使用率、KV 快取的配置位置與執行階段計費，往往比牌價更重要。</p>"
+      "html": "<p><strong>每個 token 的價格持續下降，但每項任務的支出並未下降。</strong>前沿模型與開放權重模型的價格同步走低，但 Gartner 預測，截至 2028 年，每個代理式工作流程的成本將上升逾五倍，因為支出會隨步驟數與工具呼叫次數成長。真正該交付的是以任務為單位的成本模型，而不是價格表。</p>\n<p>團隊通常採取五種手段。上方的計畫依安全性由高到低排序：</p>\n<ul><li><strong>快取穩定的前綴。</strong>代理每一輪都會重新送出系統提示詞、工具 schema 與歷史紀錄。實際生產環境回報的快取命中率達 90-99%，Anthropic 的範例顯示，一個工作階段未使用快取時成本為 $11.20，使用快取則為 $1.62，且尚未計入快取寫入費用。</li><li><strong>減少代理重複讀取的內容。</strong>精簡常駐規則、經過驗證的壓縮、更精簡的擷取內容，以及把彼此獨立的任務合併成一次經驗證的請求，都能降低每一步的費用。程式碼圖譜可取代重複的程式庫掃描。單純截斷反而會適得其反：代理會重新擷取被截掉的內容，因此應保留完整副本以供取回。</li><li><strong>依任務類型降低推理強度。</strong>最便宜的設定通常能保住大部分分數，但困難任務的表現會下滑。</li><li><strong>每個對話串只路由一次。</strong>一項基準測試發現，只有 7% 的代理輪次需要前沿模型，路由讓成本降低 74%，代價是準確率少 6 個百分點。在 66 個 LLM 的比較中，通用路由器很少勝過單一最佳模型。</li><li><strong>搭配防護機制降級模型。</strong>邊界契約與 harness 調校可讓便宜的模型達到前沿模型的執行表現，成本則低數倍。</li></ul>\n<p><strong>評估每次降級時，應以總 token 數而非標價計算成本。</strong>量化後的推理模型會產生更多 token，較便宜的模型更容易產生幻覺，截斷則會引發重試，這些都可能抵銷折扣。帳單資料也支持路由的做法：一款上市才數週的前沿模型，就占了某供應商 3.5% 的支出。</p>\n<p><strong>尚未解決的問題是以正確的單位進行成本核算。</strong>多數已公布的節省幅度由供應商自行測量、屬於離線測試或僅限單一客戶。對話進行中的重新路由仍未解決，若沒有強制執行的上限，支出失控仍是常態（見<a href=\"/topic/cost-controls\">成本控制</a>）。自行架設者則面臨另一種下限：GPU 使用率、KV 快取的配置與執行階段計費，往往比牌價更重要。</p>"
     },
     {
       "heading": "Why it matters for platform engineers",
@@ -47,7 +90,7 @@
     {
       "key": "routing",
       "title": "將每一輪對話路由到能勝任的最便宜模型",
-      "summary": "基準測試發現，多數代理回合不需要前沿模型；在 harness 內依對話串路由可降低 64-74% 的成本，路由策略的線上調校也開始出現。",
+      "summary": "多項供應商測試發現，多數代理輪次不需要前沿模型，並回報成本降低 42-74%，其中一項以準確率少 6 個百分點為代價；通用路由器往往無法勝過單一最佳模型。",
       "count": 23
     },
     {
@@ -1726,9 +1769,9 @@
       "id": "2026-07-18-reasoning-effort-dial",
       "topic": "agent-cost",
       "date": "2026-07-18",
-      "title": "推理強度正成為可訓練的調節旋鈕，可使 token 用量增減 25–50%",
+      "title": "推理強度正成為可訓練的調節旋鈕；Kimi 的 Toggle 訓練使 token 用量減少 25-30%",
       "theme": "cheaper-models",
-      "html": "<p>Sebastian Raschka 整理了模型學習低／中／高推理模式的各種做法：系統提示詞條件設定、使用逐 token 成本係數的 RL、混合思考與非思考範例的 SFT，或是把多個不同推理深度的專家蒸餾成單一模型。</p>\n<p>不同推理強度之間，token 消耗<strong>大約有 25-50% 的差距</strong>，而且較小的模型在高強度下可能與較大模型在低強度下表現相當。模型大小與推理強度必須一併調校，推理強度也會成為依任務複雜度決定的逐請求路由決策。</p>",
+      "html": "<p>Sebastian Raschka 整理了模型學習低／中／高推理模式的幾種方式：以系統提示詞設定條件、採用帶有每 token 成本係數的 RL、以混合思考與非思考範例的 SFT，或是將多個不同推理深度的專家模型蒸餾成單一模型。</p>\n<p>token 用量會隨強度等級上升，而較小的模型在較高強度下，有時可與較大的模型在較低強度下的表現相當。Kimi 的 <strong>Toggle</strong> 訓練方法使產生的 token 減少約 <strong>25-30%</strong>，基準測試分數變化不大（供應商報告，於 K2 Thinking 上測得）。同時調整模型大小與推理強度後，推理強度便成為依任務複雜度而定的單次請求路由決策。</p>",
       "evidence": [
         {
           "sid": "1e95bee9c26709cb",
@@ -2972,14 +3015,30 @@
       "title": "DeLM cuts multi-agent task costs without a central orchestrator"
     }
   ],
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "translated_from": {
     "version": 1,
     "fields": {
       "title": "10ce4468aa744d3b",
+      "question": "2a08dd6fbc2b2671",
       "summary": "c8f7882192ed60d7",
+      "guide.week.html": "5104ff7abe8dff4f",
+      "guide.steps[0].title": "36b06e1fe17e4263",
+      "guide.steps[1].title": "d84ed34ec85a3d92",
+      "guide.steps[2].title": "73055fa85a8d8539",
+      "guide.steps[3].title": "c33d2af617976037",
+      "guide.steps[4].title": "d07145b50c6c14d0",
+      "guide.steps[5].title": "325f39a4860cc879",
+      "guide.steps[6].title": "ffebd06a71cc3979",
+      "guide.steps[0].html": "756750a9cd3e4557",
+      "guide.steps[1].html": "0c1862685df95e91",
+      "guide.steps[2].html": "6707ecad505bd474",
+      "guide.steps[3].html": "0a6128b80cac95d1",
+      "guide.steps[4].html": "07dc850049269bd6",
+      "guide.steps[5].html": "7db48c3c97e16e0a",
+      "guide.steps[6].html": "37957b0bdc1d7d07",
       "sections[0].html": "e8c52116c3e59793",
-      "sections[1].html": "b007f29ddc0622e4",
+      "sections[1].html": "be6fbe521587dc17",
       "sections[2].html": "31f5dcf1f32214ba",
       "themes[0].title": "90b239cf8c95b0e7",
       "themes[1].title": "a62385faaefac000",
@@ -2990,7 +3049,7 @@
       "themes[0].summary": "fda3c6876f67a670",
       "themes[1].summary": "b04e8fb2001e0fe4",
       "themes[2].summary": "5bf3d1258edd775a",
-      "themes[3].summary": "78bd57cd669ed109",
+      "themes[3].summary": "1eed9375bf55b507",
       "themes[4].summary": "9bd7ec0ab3d6257a",
       "themes[5].summary": "d253214462b63dbb",
       "entries[0].title": "0e187c9c234d4f17",
@@ -3088,7 +3147,7 @@
       "entries[92].title": "0fe94f8037657345",
       "entries[93].title": "8d11a8898c199801",
       "entries[94].title": "f7594e716f0d75fa",
-      "entries[95].title": "251c1dc83f00e3e1",
+      "entries[95].title": "649910b2f8f8cbc5",
       "entries[96].title": "1628cd12f21c53e5",
       "entries[97].title": "5ae0e805df902b2e",
       "entries[98].title": "1f591edc3b7ff99e",
@@ -3196,7 +3255,7 @@
       "entries[92].html": "98ea1430c43c6d19",
       "entries[93].html": "69e5cb6a7746d369",
       "entries[94].html": "960456a00cf2e70f",
-      "entries[95].html": "6de74e07dc648fe5",
+      "entries[95].html": "cb8124a8a5049771",
       "entries[96].html": "20422c0a3d2899b0",
       "entries[97].html": "8f3789b088b4ff10",
       "entries[98].html": "011b2b077cb864bd",

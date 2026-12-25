@@ -1,8 +1,8 @@
 {
   "locale": "ko",
   "source_path": "/topic/agent-cost",
-  "source_hash": "d558015659bc812ae959bda8fd5b752e1af35378414313f0c13b1b91ac63be3e",
-  "translated_at": "2026-12-25T07:33:25.780449+00:00",
+  "source_hash": "d41c6b65d3238ca60cbd8b9fb2c0e18b4aba6aea033c686d177fbbb34530190c",
+  "translated_at": "2026-12-25T09:01:40.719912+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "agent-cost",
@@ -11,6 +11,49 @@
   "area": "cost",
   "status": "active",
   "summary": "챗봇의 한 턴은 비용이 예측 가능한 토큰 수로 정해진다. 반면 에이전트는 루프를 돌고, 매 단계마다 전체 컨텍스트를 다시 읽고, 서브 에이전트를 생성하고, 자기 작업을 채점하려고 모델을 호출하기도 한다. 비용은 요청 수가 아니라 동작 방식에 따라 결정되므로, 잘못 동작하는 실행 한 번이나 토폴로지 선택 하나만으로도 청구서를 확인하기 전에 지출이 몇 배로 불어날 수 있다.",
+  "guide": {
+    "week": {
+      "html": "<ul><li><strong>첫날:</strong> 실행당 상한을 둔다. 모든 태스크의 토큰과 성공·실패를 기록한다.</li><li><strong>주중:</strong> 프롬프트 캐시를 바로잡는다. 야간 작업은 배치로 옮긴다.</li><li><strong>주말:</strong> 오래된 규칙과 부피가 큰 도구 출력을 줄인 뒤, 더 낮은 effort를 테스트한다.</li><li><strong>이후:</strong> 모델 간 라우팅을 적용한다.</li></ul>"
+    },
+    "steps": [
+      {
+        "n": 1,
+        "title": "실행당 상한을 두고, 청구서에서 가장 큰 항목을 찾는다",
+        "html": "<p><strong>방법:</strong> <a href=\"/topic/cost-controls#pb-hard-budget-caps\">실행당 하드 지출 상한</a>에 도달하면 호출을 거부한다. <a href=\"/topic/cost-controls#pb-check-token-quota-before-each-model-call\">태스크당 스텝 수를 제한하고</a> 동일한 도구 호출의 반복을 중단시킨다. <a href=\"/topic/cost-controls#pb-detect-repeated-tool-calls\">한 에이전트는 같은 쿼리를 254번 실행했다</a>. 각 태스크의 결과, 새 입력, 캐시 읽기, 캐시 쓰기, 출력을 기록한다. 일주일 치 지출을 나눠 본다.</p>\n<ul><li>대부분 새 입력: <a href=\"#step-2\">캐시를 고친</a> 뒤 <a href=\"#step-4\">보내는 양을 줄인다</a></li><li>대부분 출력: <a href=\"#step-5\">effort를 낮춘다</a></li><li>대부분 실패한 태스크: 실패 원인을 해결한다</li></ul>\n<p><strong>절감:</strong> 어디에 돈이 드는지 보여 준다. 한 오픈 웨이트 벤치마크에서는 <a href=\"/topic/agent-cost#2026-11-17-harness-cost-rank-moves-with-model\">지출의 64.5%</a>가 실패한 실행에 들어갔다.</p>\n<p><strong>위험:</strong> 상한이 너무 빡빡하면 정상적인 실행도 끊긴다. 느슨하게 시작한 뒤, 가장 비용이 많이 든 성공 사례보다 높게 설정한다.</p>"
+      },
+      {
+        "n": 2,
+        "title": "프롬프트 캐시가 적중하게 만든다",
+        "html": "<p><strong>방법:</strong> 각 요청을 도구, 시스템 프롬프트, 히스토리, 새 입력 순으로 배치한다. 히스토리는 수정하지 말고 뒤에 덧붙인다. 상단 근처의 타임스탬프, 바뀐 도구 목록, 모델 전환, 새 effort 설정은 프리픽스를 깨뜨릴 수 있다.</p>\n<ul><li><strong>가격:</strong> Claude는 5분 캐시를 쓸 때 입력 가격의 1.25배, 1시간 캐시는 2배, 읽을 때는 0.1배 이하를 받는다(<a href=\"https://platform.claude.com/docs/en/build-with-claude/prompt-caching\">Claude 문서, 2026년 12월 25일</a>). GPT-5.6 이후 모델은 30분 캐시에 1.25배이고 읽기 가격은 같다(<a href=\"https://developers.openai.com/api/docs/guides/prompt-caching\">OpenAI 문서, 2026년 12월 23일</a>).</li><li><strong>적중률:</strong> Claude에서는 <code>cache_read_input_tokens / (cache_read_input_tokens + cache_creation_input_tokens + input_tokens)</code>, OpenAI에서는 <code>cached_tokens / input_tokens</code>로 계산한다. 적중률이 떨어지면 알림을 보낸다. <a href=\"/topic/agent-cost#2026-10-29-cachelint-silent-misintegration\">캐시 미스는 오류를 내지 않는다</a>.</li></ul>\n<p><strong>절감:</strong> Anthropic 가격표 기준으로 <a href=\"/topic/agent-cost#2026-09-23-opus-55-task-cost\">입력 토큰 280만 개는 캐시가 없으면 11.20달러, 적중률 90%면 1.62달러</a>다(Opus 5.5). 나머지 10%를 <a href=\"https://platform.claude.com/docs/en/build-with-claude/prompt-caching\">1.25배로 쓰면</a> 약 1.90달러가 된다.</p>\n<p><strong>위험:</strong> <a href=\"https://platform.claude.com/docs/en/build-with-claude/prompt-caching\">캐싱은 답변을 바꾸지 않는다</a>. 다만 캐시 유효 시간을 넘겨 멈추면 전체 쓰기 비용을 다시 낸다.</p>"
+      },
+      {
+        "n": 3,
+        "title": "아무도 기다리지 않는 작업은 배치로 처리한다",
+        "html": "<p><strong>방법:</strong> 야간 평가와 대량 요약은 배치 API로 보낸다.</p>\n<p><strong>절감:</strong> <a href=\"https://platform.claude.com/docs/en/build-with-claude/batch-processing\">Claude에서 50%</a>.</p>\n<p><strong>위험:</strong> 결과를 받기까지 <a href=\"https://platform.claude.com/docs/en/build-with-claude/batch-processing\">최대 24시간</a>이 걸린다.</p>"
+      },
+      {
+        "n": 4,
+        "title": "보내는 양을 줄인다: 오래된 규칙부터, 그다음 부피가 큰 도구 출력",
+        "html": "<p><strong>방법:</strong> <a href=\"/topic/agent-cost#pb-audit-harness-for-stale-scaffolding\">오래된 규칙, 리뷰어, 강제 재검증을 한 번에 하나씩</a> 제거하고 평가를 다시 돌린다. <a href=\"/topic/context-compaction#pb-truncate-tool-output-keep-archive\">1,500토큰이 넘는 도구 결과는 도착하는 대로 미리보기로 대체</a>하고, 나머지는 다시 가져올 수 있게 둔다. 오래된 결과는 드물게 한꺼번에 비운다. <a href=\"https://platform.claude.com/docs/en/build-with-claude/context-editing\">비울 때마다 캐시가 깨지기</a> 때문이다.</p>\n<p><strong>절감:</strong> 모든 도구 호출에 리뷰어를 붙였더니 <a href=\"/topic/agent-cost#2026-12-09-harness-rituals-cost\">정확도 향상 없이 비용이 약 89% 늘었다</a>(Anthropic의 소규모 테스트). 미리보기와 요약을 함께 쓰자 입력 토큰이 <a href=\"/topic/context-compaction#pb-truncate-tool-output-keep-archive\">코딩 태스크 642개에서 46%</a> 줄었다(Strands의 벤치마크).</p>\n<p><strong>위험:</strong> 출력을 줄였는데 에이전트가 다시 가져오면 <a href=\"/topic/agent-cost#2026-09-05-copilot-shorter-output-costs-more\">태스크 전체 비용이 오를 수 있다</a>. 소스 코드는 그대로 둔다.</p>"
+      },
+      {
+        "n": 5,
+        "title": "결과가 달라지지 않는 곳에서는 추론 effort를 낮춘다",
+        "html": "<p><strong>방법:</strong> 태스크 유형별로 각 effort 수준을 테스트한다. 통과하는 가장 낮은 수준을 골라 대화 전체에 적용한다.</p>\n<p><strong>절감:</strong> 가장 낮은 설정에서 상위 모델 7개 중 4개가 <a href=\"/topic/agent-cost#2026-12-13-reasoning-effort-before-model-switch\">절반 이하의 비용으로 점수의 80% 이상을 유지했다</a>(Vals AI).</p>\n<p><strong>위험:</strong> 어려운 작업은 손해를 본다. 법률 리서치는 <a href=\"/topic/agent-cost#2026-12-13-reasoning-effort-before-model-switch\">추론을 늘리자 19점이 올랐다</a>.</p>"
+      },
+      {
+        "n": 6,
+        "title": "더 저렴한 모델로의 라우팅은 마지막에 적용한다",
+        "html": "<p><strong>방법:</strong> 모든 작업에 더 저렴한 모델 하나를 먼저 시도한다. 일부 태스크가 실패하면 <a href=\"/topic/agent-cost#2026-10-02-open-swe-harness-router\">스레드당 한 번만 모델을 고르고</a> A/B 테스트한다.</p>\n<p><strong>절감:</strong> 각 벤더의 자체 테스트 결과:</p>\n<ul><li>LangChain: <a href=\"/topic/agent-cost#2026-08-12-switchyard-7-percent-frontier\">턴의 7%만 프런티어 모델이 필요했고, 라우팅으로 비용은 74% 줄었지만 정확도는 6포인트 떨어졌다</a>.</li><li>LangChain, 스레드당 한 번 선택: <a href=\"/topic/agent-cost#2026-10-02-open-swe-harness-router\">중앙값 비용 64% 감소, 측정 가능한 품질 변화 없음</a>.</li><li>Databricks: <a href=\"/topic/agent-cost#2026-12-10-databricks-smart-router-usage-gap\">세션의 82%가 프런티어 모델에서 실행됐고, 가장 성능이 높은 모델이 필요한 경우는 12%였다</a>.</li></ul>\n<p><strong>위험:</strong> 66개 모델을 대상으로 한 결과, 범용 라우터는 <a href=\"/topic/agent-cost#2026-11-27-routeability-audit\">단일 최고 모델을 거의 이기지 못했다</a>. 스레드 중간에 모델을 바꾸면 <a href=\"/topic/agent-cost#2026-12-08-relay-router-cache-aware-handoff\">히스토리 비용을 다시 낸다</a>.</p>"
+      },
+      {
+        "n": null,
+        "title": "멈춰야 할 때",
+        "html": "<p>각 단계가 끝날 때마다 완료된 태스크당 비용을 비교한다. 통과율이 떨어지면 그 단계를 되돌린다. 다음 단계의 절감액이 구축 비용보다 작아지면 멈춘다.</p>"
+      }
+    ]
+  },
+  "question": "AI 에이전트의 비용을 줄이려면 어떻게 해야 할까?",
   "sections": [
     {
       "heading": "TL;DR",
@@ -18,7 +61,7 @@
     },
     {
       "heading": "State of the art",
-      "html": "<p><strong>토큰당 가격은 떨어지고 있지만 작업당 지출은 그렇지 않다.</strong> 프런티어 모델과 오픈 웨이트 모델의 가격이 함께 내려가는데도, Gartner는 지출이 단계 수와 도구 호출 수에 비례해 늘어나기 때문에 2028년까지 에이전트 워크플로당 비용이 5배 넘게 오를 것으로 전망한다. 필요한 산출물은 가격표가 아니라 작업별 비용 모델이다.</p>\n<p>팀들은 효과가 큰 순서대로 대략 네 가지 수단을 쓴다.</p>\n<ul><li><strong>변하지 않는 프리픽스를 캐시한다.</strong> 에이전트는 매 턴마다 시스템 프롬프트, 도구 스키마, 히스토리를 다시 보낸다. 프로덕션 환경에서는 캐시 적중률이 90~99%라는 보고가 있으며, Anthropic의 사례 계산에 따르면 한 세션의 비용이 캐시하지 않으면 $11.20, 캐시하면 $1.62다.</li><li><strong>작업별로 라우팅한다.</strong> 벤치마크 결과 프런티어 모델이 필요한 에이전트 턴은 약 7%에 그쳤고, 하니스 내부에서 라우팅하자 비용이 64~74% 줄었다. 다만 먼저 점검해야 한다. LLM 66종을 비교했을 때 범용 라우터가 가장 좋은 단일 모델을 이기는 경우는 드물었다.</li><li><strong>에이전트가 다시 읽는 양을 줄인다.</strong> 검증된 컴팩션, 더 간결한 도구 지침, 더 가벼운 가져오기 콘텐츠, 독립적인 작업을 하나의 검증된 요청으로 묶는 배칭이 단계별 비용을 줄인다. 코드 그래프는 저장소를 반복해서 스캔하는 대신 특정 심볼과 호출 경로를 조회하는 방식으로 바꿀 수 있다. 단순 절단은 역효과를 낳는다. 잘려 나간 내용을 에이전트가 다시 가져오기 때문이다.</li><li><strong>가드레일을 두고 모델 등급을 낮춘다.</strong> 경계 계약과 하니스 튜닝을 적용하면 저렴한 모델도 프런티어 모델과 비슷한 결과를 몇 분의 1 비용으로 낼 수 있다.</li></ul>\n<p><strong>등급을 낮출 때마다 표시 가격이 아니라 총 토큰 기준으로 비용을 따져야 한다.</strong> 양자화된 추론 모델은 토큰을 더 많이 내놓고, 저렴한 모델은 환각이 더 잦으며, 절단은 재시도를 유발한다. 이 중 하나만으로도 할인 효과가 사라질 수 있다. 청구 데이터도 라우팅의 필요성을 뒷받침한다. 출시된 지 몇 주 된 프런티어 모델이 한 벤더 지출의 3.5%를 차지했다.</p>\n<p><strong>남은 과제는 적절한 단위로 비용을 집계하는 것이다.</strong> 보고된 절감 효과는 대부분 벤더가 측정했거나, 오프라인 환경이거나, 고객 한 곳의 사례다. 스레드 도중의 재라우팅은 아직 풀리지 않았고, 강제 상한이 없으면 지출 폭주가 기본값으로 남는다(<a href=\"/topic/cost-controls\">비용 통제</a> 참고). 직접 호스팅하는 쪽에도 비슷한 하한선이 있다. GPU 활용률, KV 캐시 배치, 런타임 과금이 정가보다 더 중요한 경우가 많다.</p>"
+      "html": "<p><strong>토큰당 가격은 떨어지고 있지만 작업당 지출은 그렇지 않다.</strong> 프론티어 모델과 오픈 웨이트 모델 가격이 함께 내려가는데도, Gartner는 지출이 단계 수와 도구 호출 수에 비례해 늘어나기 때문에 에이전틱 워크플로당 비용이 2028년까지 5배 넘게 오를 것으로 전망한다. 필요한 것은 가격표가 아니라 작업별 비용 모델이다.</p>\n<p>팀들은 다섯 가지 수단을 쓴다. 위 계획은 안전한 순서대로 정렬되어 있다.</p>\n<ul><li><strong>변하지 않는 프리픽스를 캐시한다.</strong> 에이전트는 매 턴마다 시스템 프롬프트, 도구 스키마, 히스토리를 다시 보낸다. 프로덕션 환경에서는 캐시 적중률이 90-99%라는 보고가 있으며, Anthropic의 예시에서는 한 세션이 캐시 없이 $11.20, 캐시를 쓰면 $1.62였다(캐시 쓰기 비용 제외).</li><li><strong>에이전트가 다시 읽는 양을 줄인다.</strong> 상시 규칙 줄이기, 검증된 컴팩션, 더 간결한 수집 콘텐츠, 독립적인 작업을 하나의 검증된 요청으로 묶는 배칭은 단계별 비용을 겨냥한다. 코드 그래프는 저장소를 반복해서 스캔하는 작업을 대체할 수 있다. 단순한 잘라내기는 역효과를 낸다. 에이전트가 잘려 나간 내용을 다시 가져오므로 전체 사본은 조회할 수 있게 둬야 한다.</li><li><strong>작업 유형별로 추론 강도를 낮춘다.</strong> 가장 저렴한 설정이 점수의 대부분을 유지하는 경우가 많지만, 어려운 작업에서는 성능이 떨어진다.</li><li><strong>스레드당 한 번만 라우팅한다.</strong> 한 벤치마크에서는 에이전트 턴의 7%만 프론티어 모델이 필요했고, 라우팅으로 비용을 74% 줄이는 대신 정확도 6포인트를 내줬다. LLM 66개를 대상으로 한 결과에서는 범용 라우터가 가장 좋은 단일 모델을 이기는 경우가 드물었다.</li><li><strong>가드레일을 두고 모델 등급을 낮춘다.</strong> 경계 계약(boundary contract)과 하니스 튜닝을 적용하면 저렴한 모델이 몇 분의 1 비용으로 프론티어 모델 실행 결과에 필적할 수 있다.</li></ul>\n<p><strong>등급을 낮출 때마다 정가가 아니라 전체 토큰 기준으로 비용을 따져야 한다.</strong> 양자화된 추론 모델은 토큰을 더 많이 생성하고, 저렴한 모델은 환각이 더 잦으며, 잘라내기는 재시도를 유발한다. 어느 하나만으로도 할인 효과가 사라질 수 있다. 청구 데이터도 라우팅의 필요성을 뒷받침한다. 출시된 지 몇 주 된 프론티어 모델이 한 벤더 지출의 3.5%를 차지했다.</p>\n<p><strong>남은 과제는 적절한 단위로 비용을 집계하는 일이다.</strong> 보고된 절감 효과 대부분은 벤더가 측정했거나, 오프라인 환경이거나, 고객 한 곳의 사례다. 스레드 도중 재라우팅은 아직 해결되지 않았고, 강제 상한이 없으면 지출 폭주가 기본값으로 남는다(<a href=\"/topic/cost-controls\">비용 통제</a> 참고). 자체 호스팅 환경에도 비슷한 하한선이 있다. 정가보다 GPU 활용률, KV 캐시 배치, 런타임 과금이 더 중요한 경우가 많다.</p>"
     },
     {
       "heading": "Why it matters for platform engineers",
@@ -47,7 +90,7 @@
     {
       "key": "routing",
       "title": "각 턴을 처리 가능한 가장 저렴한 모델로 라우팅하기",
-      "summary": "벤치마크에서 대부분의 에이전트 턴에는 프론티어 모델이 필요하지 않았다. 하네스 내부의 스레드별 라우팅으로 비용이 64~74% 줄었고, 라우팅 정책을 온라인으로 튜닝하는 방식도 등장하고 있다.",
+      "summary": "벤더 테스트에서 대부분의 에이전트 턴에는 프론티어 모델이 필요하지 않았고, 비용이 42-74% 낮아졌다고 보고했다. 그중 한 사례는 정확도 6포인트를 내준 결과다. 범용 라우터는 가장 좋은 단일 모델을 이기지 못하는 경우가 많다.",
       "count": 23
     },
     {
@@ -1726,9 +1769,9 @@
       "id": "2026-07-18-reasoning-effort-dial",
       "topic": "agent-cost",
       "date": "2026-07-18",
-      "title": "추론 강도가 토큰 사용량을 25~50% 좌우하는 학습 가능한 조절 장치가 되고 있다",
+      "title": "추론 강도가 학습 가능한 조절 장치가 되고 있다. Kimi의 Toggle 학습은 토큰을 25-30% 줄였다",
       "theme": "cheaper-models",
-      "html": "<p>Sebastian Raschka는 모델이 low/medium/high 추론 모드를 학습하는 방식을 정리했다. 시스템 프롬프트 조건화, 토큰당 비용 계수를 둔 RL, 사고 예시와 비사고 예시를 섞은 SFT, 여러 추론 깊이별 전문 모델을 하나로 증류하는 방법이 있다.</p>\n<p>토큰 소비량은 <strong>effort 수준에 따라 대략 25~50% 달라지며</strong>, 작은 모델을 high effort로 쓰면 큰 모델의 low effort와 맞먹을 수 있다. 모델 크기와 effort를 함께 조정해야 하며, effort는 작업 복잡도에 따른 요청별 라우팅 결정이 된다.</p>",
+      "html": "<p>Sebastian Raschka는 모델이 낮음/중간/높음 추론 모드를 학습하는 방식을 정리했다. 시스템 프롬프트 조건화, 토큰당 비용 계수를 둔 RL, 사고 예시와 비사고 예시를 섞은 SFT, 추론 깊이가 다른 여러 전문 모델을 하나로 증류하는 방식 등이다.</p>\n<p>토큰 사용량은 강도 수준이 높아질수록 늘어나며, 더 작은 모델을 높은 강도로 돌리면 더 큰 모델을 낮은 강도로 돌린 결과와 맞먹을 때도 있다. Kimi의 <strong>Toggle</strong> 학습 방법은 벤치마크 점수가 거의 변하지 않으면서 생성 토큰을 약 <strong>25-30%</strong> 줄였다(벤더 보고, K2 Thinking 기준 측정). 모델 크기와 강도를 함께 조정하면, 강도는 작업 복잡도에 따라 요청마다 정하는 라우팅 결정이 된다.</p>",
       "evidence": [
         {
           "sid": "1e95bee9c26709cb",
@@ -2972,14 +3015,30 @@
       "title": "DeLM cuts multi-agent task costs without a central orchestrator"
     }
   ],
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "translated_from": {
     "version": 1,
     "fields": {
       "title": "10ce4468aa744d3b",
+      "question": "2a08dd6fbc2b2671",
       "summary": "c8f7882192ed60d7",
+      "guide.week.html": "5104ff7abe8dff4f",
+      "guide.steps[0].title": "36b06e1fe17e4263",
+      "guide.steps[1].title": "d84ed34ec85a3d92",
+      "guide.steps[2].title": "73055fa85a8d8539",
+      "guide.steps[3].title": "c33d2af617976037",
+      "guide.steps[4].title": "d07145b50c6c14d0",
+      "guide.steps[5].title": "325f39a4860cc879",
+      "guide.steps[6].title": "ffebd06a71cc3979",
+      "guide.steps[0].html": "756750a9cd3e4557",
+      "guide.steps[1].html": "0c1862685df95e91",
+      "guide.steps[2].html": "6707ecad505bd474",
+      "guide.steps[3].html": "0a6128b80cac95d1",
+      "guide.steps[4].html": "07dc850049269bd6",
+      "guide.steps[5].html": "7db48c3c97e16e0a",
+      "guide.steps[6].html": "37957b0bdc1d7d07",
       "sections[0].html": "e8c52116c3e59793",
-      "sections[1].html": "b007f29ddc0622e4",
+      "sections[1].html": "be6fbe521587dc17",
       "sections[2].html": "31f5dcf1f32214ba",
       "themes[0].title": "90b239cf8c95b0e7",
       "themes[1].title": "a62385faaefac000",
@@ -2990,7 +3049,7 @@
       "themes[0].summary": "fda3c6876f67a670",
       "themes[1].summary": "b04e8fb2001e0fe4",
       "themes[2].summary": "5bf3d1258edd775a",
-      "themes[3].summary": "78bd57cd669ed109",
+      "themes[3].summary": "1eed9375bf55b507",
       "themes[4].summary": "9bd7ec0ab3d6257a",
       "themes[5].summary": "d253214462b63dbb",
       "entries[0].title": "0e187c9c234d4f17",
@@ -3088,7 +3147,7 @@
       "entries[92].title": "0fe94f8037657345",
       "entries[93].title": "8d11a8898c199801",
       "entries[94].title": "f7594e716f0d75fa",
-      "entries[95].title": "251c1dc83f00e3e1",
+      "entries[95].title": "649910b2f8f8cbc5",
       "entries[96].title": "1628cd12f21c53e5",
       "entries[97].title": "5ae0e805df902b2e",
       "entries[98].title": "1f591edc3b7ff99e",
@@ -3196,7 +3255,7 @@
       "entries[92].html": "98ea1430c43c6d19",
       "entries[93].html": "69e5cb6a7746d369",
       "entries[94].html": "960456a00cf2e70f",
-      "entries[95].html": "6de74e07dc648fe5",
+      "entries[95].html": "cb8124a8a5049771",
       "entries[96].html": "20422c0a3d2899b0",
       "entries[97].html": "8f3789b088b4ff10",
       "entries[98].html": "011b2b077cb864bd",
