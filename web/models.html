@@ -23,12 +23,12 @@
   <meta name="twitter:description" content="Every tracked model, ranked by intelligence index, with price and frontier status at a glance." />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Model Release Radar", "item": "https://www.llm-digest.com/models"}]}</script>
   <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)" />
-  <link rel="stylesheet" href="/ui.css?v=20261205-glitch" />
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#171615" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261211-barnav" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
   <script defer src="/posthog-client.js?v=20261209-mascot"></script>
   <script>
     (function () {
@@ -36,7 +36,7 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261211-barnav"></script>
+  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
   <style>
     /* Model Release Radar - "AI operations instrument" family member, same
        shape as /playbook and /foundations: hairline rules, monospace utility
@@ -45,14 +45,14 @@
        one row, ordered by capability, each row a link to its own
        /models/<url_slug> detail page. No chart on this page - the
        price/capability frontier visualization lives on the detail pages. */
-    html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
     body { margin:0; line-height:calc(1.5 + var(--lead, 0)); overflow-x:clip; background:var(--bg); color:var(--fg);
       font-family:var(--font-sans); }
     *, *::before, *::after { box-sizing: border-box; }
     button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); font-family: inherit; }
-    a { color: var(--accent); }
+    a { color: var(--link); }
     code {
-      font-family: var(--font-mono); font-size: 0.85em;
+      font-family: var(--font-code); font-size: 0.85em;
       padding: 0.12rem 0.3rem; background: var(--apply-wash, var(--card));
       border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
     main { width:100%; max-width:1080px; margin:1rem auto; padding:0 1.35rem 3rem; overflow-x:clip; }
@@ -66,7 +66,7 @@
     .mr-kicker { margin:0 0 .55rem; font-family:var(--font-mono);
       font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--accent); }
     .mr-headline { margin:0; font-family:var(--font-display);
-      font-size:calc(clamp(2.5rem,6.4vw,4.2rem) * var(--display-scale, 1)); font-weight:700; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(.94, var(--lead-floor, 0)); }
+      font-size:var(--title-size); font-weight:650; letter-spacing:calc(-.025em * var(--tight, 1)); line-height:max(1.12, var(--lead-floor, 0)); }
     .mr-thesis { max-width:43rem; margin:1rem 0 0; font-size:1rem; line-height:calc(1.62 + var(--lead, 0)); }
     .mr-note { max-width:43rem; margin:.9rem 0 0; padding:.7rem .9rem; font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0));
       border: 1px solid var(--border); background:var(--apply-wash); color:var(--fg); border-radius: 12px; }
@@ -167,7 +167,6 @@
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
       .mr-hero { margin-top:1.7rem; }
-      .mr-headline { font-size:calc(2.7rem * var(--display-scale, 1)); }
       /* .mr-controls p's `flex: 1 1 16rem` sets a WIDTH basis for the
          default row layout; once flex-direction switches to column here,
          the same basis is read on the CROSS-turned-main (vertical) axis and

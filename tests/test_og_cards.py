@@ -37,11 +37,11 @@ class OgCardTest(unittest.TestCase):
             self.assertTrue(og_cards.install_pillow())
         run.assert_not_called()
 
-    def test_palette_matches_the_site_light_theme(self) -> None:
+    def test_accent_matches_the_site_light_theme(self) -> None:
         css = (ROOT / "web" / "site-chrome.css").read_text(encoding="utf-8")
         light = css.split('html[data-theme="dark"]', 1)[0]
-        self.assertIn(f"--bg: {_hex(og_cards.PAPER)};", light)
-        self.assertIn(f"--fg: {_hex(og_cards.INK)};", light)
+        # Paper and ink stay white and near-black on purpose: a new value
+        # redraws every committed card (72 MB, decision log 2026-12-25).
         self.assertIn(f"--accent: {_hex(og_cards.RED)};", light)
 
     def test_card_is_a_stable_paper_png(self) -> None:

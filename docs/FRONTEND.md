@@ -88,15 +88,36 @@ Product contract:
 
 ## Site theme
 
-Every page uses one theme, Precision (2026-11-07): neutral grays, one red
-accent, Geist for text and headings, Geist Mono for ranks, scores, prices and
-dates, 1px lines, 8px controls, and a dark mode designed alongside light.
+Every page uses one theme, Precision (2026-11-07, softened for reading
+2026-12-25): warm paper and ink, one red accent, Geist for text, headings and
+labels, Geist Mono for code only, 1px lines, 8px controls, and a dark mode
+designed alongside light.
+
+Rules for comfortable reading, all owned by `web/site-chrome.css`:
+
+- **Reading size:** `:root { font-size: 106.25% }`, 17px at the browser default.
+  Every rem scales with it and it follows the reader's browser setting. A page
+  never sets its own root size.
+- **One large headline per page:** an editorial page title uses `--title-size`
+  (about 32px on a phone, 45px on a desktop). The section name above it
+  (`.site-page-heading h1`) is 1.125rem. A page with no headline of its own
+  (`/skills`) gives that name `--title-size`.
+- **Red is for actions and state:** links in text and link lists use `--link`
+  (ink, with an accent underline in running text). Section labels use `--label`
+  (muted). The one kicker above a title, a "More" link and a primary button
+  stay `--accent`.
+- **Labels are sans:** `--font-mono` resolves to the sans face, and `table` and
+  `time` set tabular figures. Use `--font-code` for code.
+- **Reading text is at least 1rem** with a line height of 1.55 or more.
+
+`tests/test_site_chrome.py` pins the reading size, the title size, the two
+colour roles and the code face.
 
 - `web/site-chrome.css` owns the palette tokens (`--bg`, `--card`, `--border`,
   `--line-strong`, `--separator` (inline "·" separators), `--accent`, `--on-accent` (text on an accent fill), `--muted`, `--fg`, `--signal`, `--warm`, the
   editorial washes such as `--brief-wash`) for light and dark, plus the type
   tokens `--font-display`, `--font-serif`, `--font-sans` (all Geist),
-  `--font-mono` (Geist Mono, for data and labels) and `--font-code` (Geist
+  `--font-mono` (the data and label role, drawn in the sans face) and `--font-code` (Geist
   Mono, for code), set per script profile (below). The fonts are self-hosted in `web/fonts/` (SIL
   OFL) and staged by `scripts/build_site.py`. Every page already loads it.
 - Every page preloads both woff2 files before `site-chrome.css`, and each
@@ -121,8 +142,8 @@ dates, 1px lines, 8px controls, and a dark mode designed alongside light.
   `--bg` and `--card` while staying quieter than `--muted`; a "·" painted with
   `--border` disappears in dark mode, and the test rejects one.
 - Avoid the old broadsheet devices when you touch a page: monospace all-caps
-  kickers, left-border callouts, square controls. Use sentence-case labels,
-  Geist Mono only for data, and Basecoat components.
+  kickers, left-border callouts, square controls. Use sentence-case labels and
+  Basecoat components.
 
 ### Script profiles (2026-12-05)
 
@@ -145,12 +166,9 @@ language name in the language menu also renders in its own script's face.
   leading never move. Phone is 640px and under.
 - The default stack names no CJK family. Naming Korean faces first drew 96%
   of zh-tw Han text in Apple SD Gothic Neo.
-- `--font-mono` is the data and label token. On ko and zh it is
-  `"Geist Digits", var(--font-sans)`: "Geist Digits" is Geist Mono limited by
-  `unicode-range` to digits and numeric punctuation, so numbers stay tabular
-  while Hangul, Han, Latin words and spaces render in the sans face.
-  `--font-code` is real Geist Mono in every profile, for `code`, `pre`, `kbd`
-  and `samp`.
+- `--font-mono` is the data and label token. It is the sans face in every
+  profile, so labels read like the text around them. `--font-code` is Geist
+  Mono in every profile, for `code`, `pre`, `kbd` and `samp`.
 - Korean wraps between words (`html:lang(ko) body { word-break: keep-all }`).
   Korean and Chinese follow strict CJK line rules (`line-break: strict`).
   Chinese has no spaces, so `site-chrome.js` marks word boundaries in zh
@@ -220,8 +238,9 @@ order and checklist: `docs/design-docs/ui-framework-migration.md`.
 
 ## Share images and icons
 
-Share images use the Precision light palette (they appear outside the site)
-and Geist.
+Share images use a white Precision palette (they appear outside the site) and
+Geist. They did not take the 2026-12-25 paper tone: a new value redraws every
+committed card.
 
 - `pipeline/og_cards.py` draws the per-edition cards in `web/og/` during the
   feed run: brand mark and dateline, the page's red mono kicker, a Geist

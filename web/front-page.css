@@ -17,12 +17,12 @@
   overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
 .feed-hero { display:block; margin:1.8rem 0 0; padding-bottom:1.4rem; text-align:left; }
 .feed-title { margin:0; font-family:var(--font-display);
-  font-size:calc(clamp(2.2rem,4.6vw,3.3rem) * var(--display-scale, 1)); font-weight:650; letter-spacing:calc(-.045em * var(--tight, 1)); line-height:max(1, var(--lead-floor, 0));
+  font-size:calc(clamp(2rem,4vw,2.75rem) * var(--display-scale, 1)); font-weight:650; letter-spacing:calc(-.028em * var(--tight, 1)); line-height:max(1.1, var(--lead-floor, 0));
   text-wrap:balance; }
 /* The deck: what the page adds to the news, one line under the title. */
 .feed-deck { max-width:56rem; margin:.55rem 0 0; font-family:var(--font-display);
-  font-size:clamp(1.0625rem, 1.6vw, 1.3rem); font-weight:500; letter-spacing:calc(-.015em * var(--tight, 1));
-  line-height:calc(1.35 + var(--lead, 0)); color:color-mix(in srgb, var(--fg) 70%, var(--bg)); text-wrap:pretty; }
+  font-size:clamp(1.0625rem, 1.6vw, 1.3rem); font-weight:400; letter-spacing:calc(-.005em * var(--tight, 1));
+  line-height:calc(1.45 + var(--lead, 0)); color:color-mix(in srgb, var(--fg) 70%, var(--bg)); text-wrap:pretty; }
 #meta { margin:.6rem 0 0; color:var(--muted); font-family:var(--font-mono);
   font-size:.8125rem; line-height:1.7; text-align:left; }
 /* A " · " that the browser drops at a line break: a space whose dot is its
@@ -84,8 +84,8 @@
 /* Story list: headline, then one source line with save and more.
    --fp-body is the secondary text (the why lines), --fp-main the width of the
    text column, which the five, the rows and the rail all share. */
-#list { --fp-body:color-mix(in srgb, var(--fg) 80%, var(--bg)); --fp-main:calc(100% * 1.6 / 2.6); }
-#list > article { display:flex; flex-direction:column; padding:1.15rem 0 1.15rem 2.6rem;
+#list { --fp-body:color-mix(in srgb, var(--fg) 88%, var(--bg)); --fp-main:calc(100% * 1.6 / 2.6); }
+#list > article { display:flex; flex-direction:column; padding:1.35rem 0 1.35rem 2.6rem;
   border:0; border-bottom:1px solid var(--border); border-radius:0; background:transparent; box-shadow:none; }
 #list > article:first-of-type { border-top:0; }
 #list > article.big-story::after { display:none; }
@@ -94,10 +94,10 @@
    The zero-width character gives the actions a baseline at their middle, and
    the card-top baseline alignment puts it on the source line's baseline. */
 #list > article .card-top { align-items:baseline; margin:.45rem 0 0; padding-right:0; }
-#list > article .rank-no { top:1.55rem; width:2rem; font-family:var(--font-mono);
+#list > article .rank-no { top:1.75rem; width:2rem; font-family:var(--font-mono);
   font-size:.8125rem; font-weight:500; line-height:1; color:var(--muted); }
 #list > article h3 { margin:0; font-family:var(--font-display); font-size:1.125rem; font-weight:600;
-  line-height:calc(1.3 + var(--lead, 0)); letter-spacing:calc(-.018em * var(--tight, 1)); overflow-wrap:anywhere; }
+  line-height:calc(1.3 + var(--lead, 0)); letter-spacing:calc(-.01em * var(--tight, 1)); overflow-wrap:anywhere; }
 #list > article h3 a { font-weight:600; color:var(--fg); }
 #list > article h3 a:hover { color:var(--fg); text-decoration:underline;
   text-decoration-thickness:1.5px; text-underline-offset:.16em; }
@@ -129,10 +129,10 @@
 /* The why line: the brief's stories carry it, at reading size. */
 #list > article .why { display:block; -webkit-line-clamp:unset; overflow:visible; margin:.4rem 0 0;
   max-width:36rem; overflow-wrap:anywhere; font-family:var(--font-sans); font-size:1rem;
-  line-height:calc(1.55 + var(--lead, 0)); color:var(--fp-body); }
+  line-height:calc(1.6 + var(--lead, 0)); color:var(--fp-body); }
 /* An opinion card keeps its summary visible under the headline in every view. */
 #list > article .opinion-summary { margin:.4rem 0 0; max-width:36rem; overflow-wrap:anywhere;
-  font-family:var(--font-sans); font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); color:var(--fp-body); }
+  font-family:var(--font-sans); font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); color:var(--fp-body); }
 #list > article .card-top .badge { font-size:.75rem; }
 #list > article .card-actions { gap:.75rem; align-items:center; }
 #list > article .card-actions::before { content:"\200b"; margin-right:-.75rem;
@@ -228,16 +228,16 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
 /* Today in 30 seconds: the five, numbered, each a headline, its why and a
    mono source line. The lead adds a kicker and a display headline. */
 #list:has(> article.fp-lead) { display:flow-root; min-width:0; }
-#list > article:is(.fp-lead,.fp-second) { min-width:0; padding-top:1.2rem; padding-bottom:1.2rem; }
+#list > article:is(.fp-lead,.fp-second) { min-width:0; padding-top:1.4rem; padding-bottom:1.4rem; }
 #list > article.fp-lead { padding-top:.3rem; }
-#list > article.fp-second .rank-no { top:1.65rem; }
+#list > article.fp-second .rank-no { top:1.85rem; }
 #list > article.fp-lead .rank-no { top:1.1rem; color:var(--accent); font-weight:600; }
 .fp-kicker { margin:0 0 .3rem; font-family:var(--font-sans); font-size:.8125rem; font-weight:700;
   letter-spacing:0; color:var(--accent); }
 #list > article:is(.fp-lead,.fp-second) h3 { font-size:1.25rem; line-height:calc(1.28 + var(--lead, 0));
   text-wrap:balance; }
-#list > article.fp-lead h3 { font-size:calc(2.375rem * var(--display-scale, 1));
-  line-height:max(1.1, var(--lead-floor, 0)); letter-spacing:calc(-.034em * var(--tight, 1)); }
+#list > article.fp-lead h3 { font-size:calc(1.9rem * var(--display-scale, 1));
+  line-height:max(1.2, var(--lead-floor, 0)); letter-spacing:calc(-.02em * var(--tight, 1)); }
 #list > article.fp-lead .why { margin-top:.65rem; font-size:1.0625rem; }
 #list > article:is(.fp-lead,.fp-second) .card-top { margin-top:.6rem; }
 #list:has(> article.fp-lead) > :not(article:is(.fp-lead,.fp-second)):not(.fp-head):not(.fp-rail) { clear:both; }
@@ -324,18 +324,24 @@ details.card-more > summary:hover, details.card-more[open] > summary { color:var
   #list > article { padding-left:1.75rem; }
   #list > article .rank-no { width:1.6rem; }
   #list > article:is(.fp-lead,.fp-second) h3 { font-size:1.1875rem; }
-  #list > article.fp-lead h3 { font-size:calc(1.625rem * var(--display-scale, 1)); }
+  /* Never under the second story's size, whatever the script's display scale. */
+  #list > article.fp-lead h3 { font-size:max(1.3rem, calc(1.5rem * var(--display-scale, 1))); }
   #list > article.fp-lead .why { font-size:1rem; }
 }
 
 @media (max-width:640px) {
+  /* The view bar holds one row in every language. */
+  .controls-bar .sections button { padding-inline:.42rem; font-size:.8125rem; }
+  .controls-bar #viewSelect { padding-left:.42rem; font-size:.8125rem; }
+  .controls-bar #rangeSelect { padding-left:.42rem; font-size:.8125rem; }
+  .controls-bar #searchToggle { min-width:40px; }
   .feed-hero { margin-top:.9rem; padding-bottom:.9rem; }
   /* The status line takes two lines on a phone (the counts, then the live
      cue); hold them from the first paint so "Updating the brief..." being
      replaced does not push the list down. */
   #meta { min-height:calc(2 * 1.7em); }
-  .feed-title { font-size:calc(2.15rem * var(--display-scale, 1)); }
-  .feed-deck { font-size:.9375rem; }
+  .feed-title { font-size:calc(1.9rem * var(--display-scale, 1)); }
+  .feed-deck { font-size:1rem; }
   .fp-head h2 { font-size:1rem; }
   .fp-head-meta { font-size:.75rem; }
   /* The storyline badge does not fit beside source and time on a phone. Give

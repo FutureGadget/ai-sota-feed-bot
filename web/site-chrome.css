@@ -1,4 +1,5 @@
-/* Precision theme (2026-11-07): neutral grays, one red accent, Geist type,
+/* Precision theme (2026-11-07, softened for reading 2026-12-25): warm paper and
+   ink instead of white and black, one red accent, Geist type,
    dark mode as a first-class theme (docs/FRONTEND.md, "Site theme"). Pages
    consume these tokens and must not redefine them; page-specific tokens
    (timeline hues, layout knobs) stay local. Contrast: --muted and --accent
@@ -16,17 +17,6 @@
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
-}
-/* Numbers inside data labels on Korean and Chinese pages: tabular Geist Mono
-   for digits and numeric punctuation only, so Hangul, Han, Latin words and
-   the spaces between them fall through to the profile's sans face. */
-@font-face {
-  font-family: "Geist Digits";
-  src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0024-0025, U+002B-003A;
 }
 /* Fallback faces sized to Geist's metrics (computed from the vendored TTFs
    against Arial/Liberation Sans and Courier New/Liberation Mono), so text
@@ -51,39 +41,44 @@
 :root,
 html[data-theme="light"] {
   color-scheme: light;
-  --bg: #ffffff;
-  --card: #f7f7f8;
-  --border: #e4e4e7;
+  --bg: #fbfaf8;
+  --card: #f5f3ef;
+  --border: #e6e3dd;
   /* Inline "·" separators: quieter than --muted text, but visible, unlike a
      --border hairline colour. */
-  --separator: #9a9aa3;
+  --separator: #99958c;
   --accent: #d0262d;
   /* Text on an accent fill. */
   --on-accent: #ffffff;
-  --muted: #62626b;
-  --fg: #18181b;
+  --muted: #63605a;
+  --fg: #262522;
   --signal: #18794e;
   --warm: #9a5b00;
   --alert: #c4262d;
   --err: #c4262d;
   /* One editorial wash for callouts, under the names each surface uses. */
-  --brief-wash: #f4f4f5;
-  --brief-ink: #27272a;
-  --feed-wash: #f4f4f5;
-  --feed-ink: #27272a;
-  --week-wash: #f4f4f5;
-  --week-ink: #27272a;
-  --sl-wash: #f4f4f5;
-  --sl-ink: #27272a;
-  --story-wash: #f4f4f5;
-  --story-ink: #27272a;
-  --apply-wash: #f4f4f5;
+  --brief-wash: #f4f1ec;
+  --brief-ink: #33312d;
+  --feed-wash: #f4f1ec;
+  --feed-ink: #33312d;
+  --week-wash: #f4f1ec;
+  --week-ink: #33312d;
+  --sl-wash: #f4f1ec;
+  --sl-ink: #33312d;
+  --story-wash: #f4f1ec;
+  --story-ink: #33312d;
+  --apply-wash: #f4f1ec;
   --apply-edge: #d0262d;
   /* Shadcn-style tokens (Oat dialogs and inputs, Basecoat via ui/site.css). */
-  --background: #ffffff;
-  --foreground: #18181b;
+  --background: #fbfaf8;
+  --foreground: #262522;
+  /* Links in text and link lists read as ink. The underline carries the accent. */
+  --link: var(--fg);
+  --link-line: color-mix(in srgb, var(--accent) 50%, var(--bg));
+  /* Section labels and kickers: quiet, so red marks only actions and state. */
+  --label: var(--muted);
   /* Precision chrome: hairlines one step darker than --border, 8px controls. */
-  --line-strong: #c9c9cf;
+  --line-strong: #cbc7be;
   --radius-control: 8px;
 }
 
@@ -104,13 +99,15 @@ html[data-theme="light"] {
   --font-display: var(--font-sans);
   --font-serif: var(--font-sans);
   /* Data and label type: ranks, scores, prices, dates, kickers. */
-  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-mono: var(--font-sans);
   /* Code stays real Geist Mono in every profile. */
   --font-code: "Geist Mono", "Geist Mono Fallback", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --tight: 1;
   --lead: 0;
   --lead-floor: 0;
   --display-scale: 1;
+  /* The page title of every editorial page. */
+  --title-size: calc(clamp(1.9rem, 1.35rem + 2.2vw, 2.65rem) * var(--display-scale, 1));
 }
 
 [lang]:lang(ru) {
@@ -119,7 +116,6 @@ html[data-theme="light"] {
 
 [lang]:lang(ko) {
   --font-sans: "Geist", "Geist Fallback", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
-  --font-mono: "Geist Digits", var(--font-sans);
   --tight: 0.3;
   --lead: 0.2;
   --lead-floor: 1.25;
@@ -128,7 +124,6 @@ html[data-theme="light"] {
 
 [lang]:lang(zh) {
   --font-sans: "Geist", "Geist Fallback", "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", system-ui, sans-serif;
-  --font-mono: "Geist Digits", var(--font-sans);
   --tight: 0;
   --lead: 0.2;
   --lead-floor: 1.25;
@@ -148,6 +143,18 @@ html[data-theme="light"] {
   [lang]:lang(zh) {
     --display-scale: 0.69;
   }
+}
+
+/* The reading size: every rem on the site scales with it, and it follows the
+   reader's own browser setting. :root outranks a page's `html` rule. */
+:root {
+  font-size: 106.25%;
+}
+
+/* Figures line up in tables and dates without a monospace face. */
+table,
+time {
+  font-variant-numeric: tabular-nums;
 }
 
 html {
@@ -190,36 +197,36 @@ p, li {
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0d0e10;
-  --card: #16171a;
-  --border: #26282c;
-  --separator: #5f6168;
-  --accent: #ff6369;
+  --bg: #171615;
+  --card: #1f1e1c;
+  --border: #32302d;
+  --separator: #6b6a65;
+  --accent: #f27d7f;
   /* The dark accent is light: white on it measures 2.9:1, so ink. */
-  --on-accent: #0d0e10;
-  --muted: #9898a2;
-  --fg: #ededef;
+  --on-accent: #171615;
+  --muted: #a5a39c;
+  --fg: #dddbd5;
   --signal: #4cc38a;
   --warm: #e2a336;
-  --alert: #ff6369;
+  --alert: #f27d7f;
   --err: #ff8589;
   /* One editorial wash for callouts, under the names each surface uses. */
-  --brief-wash: #1c1d21;
-  --brief-ink: #dcdce0;
-  --feed-wash: #1c1d21;
-  --feed-ink: #dcdce0;
-  --week-wash: #1c1d21;
-  --week-ink: #dcdce0;
-  --sl-wash: #1c1d21;
-  --sl-ink: #dcdce0;
-  --story-wash: #1c1d21;
-  --story-ink: #dcdce0;
-  --apply-wash: #1c1d21;
-  --apply-edge: #ff6369;
+  --brief-wash: #252321;
+  --brief-ink: #d2d0c9;
+  --feed-wash: #252321;
+  --feed-ink: #d2d0c9;
+  --week-wash: #252321;
+  --week-ink: #d2d0c9;
+  --sl-wash: #252321;
+  --sl-ink: #d2d0c9;
+  --story-wash: #252321;
+  --story-ink: #d2d0c9;
+  --apply-wash: #252321;
+  --apply-edge: #f27d7f;
   /* Shadcn-style tokens (Oat dialogs and inputs, Basecoat via ui/site.css). */
-  --background: #0d0e10;
-  --foreground: #ededef;
-  --line-strong: #3a3d42;
+  --background: #171615;
+  --foreground: #dddbd5;
+  --line-strong: #47443f;
 }
 
 /* One type family everywhere; headings run tight like the Precision mockups. */
@@ -231,7 +238,7 @@ body {
 
 h1, h2, h3 {
   font-family: var(--font-display);
-  letter-spacing: calc(-0.025em * var(--tight, 1));
+  letter-spacing: calc(-0.015em * var(--tight, 1));
 }
 
 code, kbd, samp, pre {
@@ -641,14 +648,13 @@ html {
   margin: 0;
   color: var(--fg);
   font-family: var(--font-display);
-  font-size: calc(clamp(1.7rem, 5.8vw, 2.35rem) * var(--display-scale, 1));
-  letter-spacing: calc(-0.035em * var(--tight, 1));
-  line-height: max(1, var(--lead-floor, 0));
+  /* The section name. The page title below it is the one large headline. */
+  font-size: 1.125rem;
 }
 
 .site-page-heading > p,
 .site-page-heading #meta {
-  margin: 0.45rem 0 0;
+  margin: 0.15rem 0 0;
   color: var(--muted);
 }
 
@@ -1073,9 +1079,9 @@ html {
 
 .site-page-heading h1 {
   font-family: var(--font-display);
-  font-weight: 650;
-  letter-spacing: calc(-0.045em * var(--tight, 1));
-  line-height: calc(1.02 + var(--lead, 0));
+  font-weight: 600;
+  letter-spacing: calc(-0.01em * var(--tight, 1));
+  line-height: calc(1.3 + var(--lead, 0));
 }
 
 .site-nav-fallback,
@@ -1200,11 +1206,11 @@ html {
   align-items: center;
   box-sizing: border-box;
   min-height: 44px;
-  padding: 0 0.45rem;
+  padding: 0 0.42rem;
   border-radius: var(--radius-control);
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: .875rem;
+  font-size: .8125rem;
   font-weight: 500;
   letter-spacing: calc(-0.005em * var(--tight, 1));
   line-height: 1;
@@ -1350,7 +1356,7 @@ html {
   box-sizing: border-box;
   min-width: 0;
   max-width: 100%;
-  padding: 1rem;
+  padding: 0.25rem 1rem;
   margin: 0.65rem 0;
   border: 1px solid var(--border);
   border-radius: 0.65rem;
@@ -1367,7 +1373,7 @@ html {
 
 @media (max-width: 640px) {
   .editorial-panel {
-    padding: 0.75rem;
+    padding: 0.15rem 0.75rem;
   }
 }
 
@@ -1492,10 +1498,6 @@ html {
 
   .site-page-heading {
     margin-top: 0.85rem;
-  }
-
-  .site-page-heading h1 {
-    font-size: calc(1.8rem * var(--display-scale, 1));
   }
 
   .site-nav-fallback,

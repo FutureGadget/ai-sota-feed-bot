@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-25 (A calmer reading style: larger text, smaller titles, warm paper, less red)
+
+- **Decision:** `web/site-chrome.css` sets the reading size (`:root` 106.25%), a warm paper and ink palette for light and dark, one page-title size (`--title-size`), and two new colour roles: `--link` (ink) and `--label` (muted). `--font-mono`, the label token, resolves to the sans face, and code moves to `--font-code`. Page CSS consumes the tokens: the poster-size titles use `--title-size`, 20 red section labels use `--label`, recap summaries go from 15px to 17px. Before and after: `docs/assets/reading-style-2026-12-25/`. The section name above a page title is 1.125rem.
+- **Context / Problem:** The owner asked for a style that is easier to read and more comfortable. Screenshots of 19 pages showed the causes: titles up to 76px next to 15px text, two large titles stacked on every recap, topic and story page, red on every label and link so nothing stood out, 12px monospace metadata, and near-black on pure white.
+- **Options considered:** Restyling page by page (rejected: the routines render thousands of pages, and page-level rules drift). A serif reading face (rejected: a second font download, and Korean and Chinese have no matching face). Restyling the share cards and emails too (not done: a new card palette redraws all 72 MB of `web/og/`, and email has its own theme file).
+- **Rationale:** Tokens in the shared stylesheet and the renderer reach every page a routine publishes with no change to any routine. Tests reject a page that sets its own root size, brings back an oversized title, or draws code in the label face.
+- **Impact:** `web/site-chrome.css`, `web/front-page.css`, `web/model-comparison.css`, `ui/site.css`, `ui/templates/`, the hand-edited shells, CSS strings in `pipeline/render_static_pages.py` and `pipeline/community.py`, `web/sw.js`, tests, `docs/FRONTEND.md`. Most pages are 5 to 10% taller, up to 13% (measured on 18 pages at 1280px). Bulk generated pages are not in the commit: the deploy renders them, and the next hourly run commits them.
+- **Rollback:** Revert the commit. The next deploy renders the old style.
+
 ## 2026-12-16 - Add the AI Engineer YouTube channel to `video_watch`
 
 - **Decision:** Add `ai_engineer` (`@aiDotEngineer`, channel `UCLKPca3kwwd-B59HNr-_lvA`, long-form playlist `UULFLKPca3kwwd-B59HNr-_lvA`) to `config/sources/fetched.yaml` as a `youtube_channel` source with `include_shorts: false` and no `transcript_feed`, map it into `video_watch` in both `config/ranking.yaml` and `config/presets/balanced.yaml`, give it `source_bias: 0.00`, and list it as `practitioner` in `config/editorial.yaml` and `lib/editorial.js`. Owner-requested.
