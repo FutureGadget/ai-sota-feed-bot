@@ -301,7 +301,8 @@ class BoardTest(unittest.TestCase):
                 "nutlope/hallmark": {"stars": 44561, "forks": 2361, "skills": 1},
             },
         }
-        cs.write_json(self.board_dir / "history" / "2026-11-01.json", history)
+        for day, snapshot in history.items():
+            cs.write_json(self.board_dir / "history" / f"{day}.json", snapshot)
         self._previous = (cs.DATA_DIR, cs.HISTORY_DIR)
         cs.DATA_DIR = self.board_dir
         cs.HISTORY_DIR = self.board_dir / "history"
@@ -317,6 +318,8 @@ class BoardTest(unittest.TestCase):
         shelf = {entry["id"] for entry in board["lanes"]["shelf"]}
 
         assert "new-rising" in rising
+        velocity = {entry["id"]: entry["velocity_7d"] for entry in board["lanes"]["rising"]}
+        assert velocity["new-rising"] == 1800, "momentum needs the snapshot from a week ago, not only the newest"
         assert "new-rising" not in shelf, "a 5-day-old repo is not a reference"
         assert "michael-denyer-pstack-claude" in shelf
         assert "nutlope-hallmark" not in shelf, "an off-lens design skill is not admitted"

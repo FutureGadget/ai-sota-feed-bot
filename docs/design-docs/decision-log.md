@@ -1,5 +1,40 @@
 # Decision Log
 
+## 2026-12-25 (Only real threads reach readers)
+
+- **Decision:** A storyline the editor rejected stays rejected by membership: a candidate that shares at least 80% of its members with a rejected thread is dropped, members it gains join the rejection (`data/storylines/rejected/grown.json`), and a retired slug is never reused. Story pages show "Earlier in this storyline" only for a narrated storyline, or "Earlier releases of this project" for the same repository. Digests, follow alerts and push share one rule: narrated and not rejected. "Open in live feed" is removed. `web/sitemap.xml` is deploy output and no longer committed, and `scripts/git_commit_runtime.sh` keeps main's copy of a conflicting generated `web/` file and retries.
+- **Context / Problem:** The rejection was looked up by slug, and a rejected thread lost its slug, so "DeepSeek Flash" (118 mostly unrelated stories) came back as the top storyline and led the daily email. 11,969 of 12,797 story pages showed an "earlier" block, mostly from one shared rare word. The 00:00 UTC feed run failed on December 23, 24 and 25 because the storyline routine pushes the same sitemap.
+- **Options considered:** Raising the clustering threshold (rejected: it loses real threads). Matching a rejection exactly (rejected: one new member revives it). Moving the storyline routine to another slot (rejected: the next writer conflicts again).
+- **Rationale:** The editor judged the group of stories, not its address, so the rejection follows the group. A jump of more than a fifth in one build goes back to the editor. A file every deploy rebuilds needs no committed copy.
+- **Impact:** `pipeline/build_storylines.py`, `pipeline/render_static_pages.py`, `publish/publish_email.py`, `scripts/git_commit_runtime.sh`, `run_full.sh`, the storyline-editor skill and routine prompts. Rejected storyline URLs show a short "withdrawn" page (noindex). In a replay of December 10 to 25, 27 builds published a rejected thread before and none after.
+- **Rollback:** Revert the commits, re-render, delete `data/storylines/rejected/`.
+
+## 2026-12-25 (Playbook cards quote their source)
+
+- **Decision:** The Playbook, Foundations and wiki agents open a source before they write from it, and write nothing when it cannot be opened or does not support the claim. From 2026-12-26 a source-backed Playbook card stores the supporting sentence in `evidence.quote`; `build_playbook_index.py` refuses a number the quote lacks and a card id an earlier edition used. The Playbook bundle lists each topic's published cards.
+- **Context / Problem:** Cards were written from feed snippets of 110 to 220 characters. A review found five items that misstated their source, such as "65-76x" where one of the two figures was 65%.
+- **Options considered:** Checking numbers against the stored summary (rejected: the snippet rarely holds them). Fetching the source in the build (rejected: the index builder stays offline).
+- **Rationale:** The quote gives the check something to compare and a reviewer something to open. The build cannot tell whether the quote is on the page; that stays with the agent.
+- **Impact:** Three skills, `pipeline/build_playbook_index.py`, the Playbook bundle (+8.6%), five corrected items. Earlier editions stay valid.
+- **Rollback:** Revert the commits.
+
+## 2026-12-25 (Model Radar shows one row and one offer per model)
+
+- **Decision:** The build stamps one `primary` row per model, the highest score, and the list, the model page and the compare page all read it. A provider offer is chosen by the cost of `agent_mix` (`config/models.yaml`), which the compare page also uses. When a provider lists a cache-read price and no cache-write price, writes are charged at the input rate and marked as an assumption. `/models` gains a context column and filters for tool support and minimum context.
+- **Context / Problem:** Eight models showed another score, or none, on their own page. The lowest input price picked a host whose cache read cost nine times its input. The default comparison covered 9 of 34 priced models.
+- **Options considered:** Showing the most complete row everywhere (rejected: it hides a model's best score). Leaving models with an unknown write price out (rejected: it left two vendors in the default view).
+- **Rationale:** One stamped row cannot disagree with itself; `tests/test_model_radar_agreement.py` compares all three pages. If the real write rate is 1.25x, the estimates rise by at most 4.1% and the frontier does not change.
+- **Impact:** `pipeline/render_static_pages.py`, `pipeline/model_pricing.py`, `web/models.html`, `web/models-compare.html`, `web/model-comparison.mjs`. Three models changed provider.
+- **Rollback:** Revert the commits; no data migration.
+
+## 2026-12-25 (The weekly recap leaves no gap, and Skill Radar reads two weeks of history)
+
+- **Decision:** A weekly bundle starts no later than the day after the previous recap ended, going back at most seven more days. The Skill Radar board loads 14 days of star snapshots.
+- **Context / Problem:** A Friday run covers the trailing seven days and `--week` covers Monday to Sunday, so December 12 and 13 were in no recap. The board loaded one snapshot, so `velocity_7d` was empty for all 99 entries; the test fixture packed two days into one file and hid it.
+- **Rationale:** Overlap is already removed by URL, so starting early is safe and starting late loses stories.
+- **Impact:** `weekly_common.close_gap`, `pipeline/collect_skills.py`. On the committed census 97 of 99 entries get a value. The subscribe page now says the email is the daily recap.
+- **Rollback:** Revert the commit.
+
 ## 2026-12-25 (A calmer reading style: larger text, smaller titles, warm paper, less red)
 
 - **Decision:** `web/site-chrome.css` sets the reading size (`:root` 106.25%), a warm paper and ink palette for light and dark, one page-title size (`--title-size`), and two new colour roles: `--link` (ink) and `--label` (muted). `--font-mono`, the label token, resolves to the sans face, and code moves to `--font-code`. Page CSS consumes the tokens: the poster-size titles use `--title-size`, 20 red section labels use `--label`, recap summaries go from 15px to 17px. Before and after: `docs/assets/reading-style-2026-12-25/`. The section name above a page title is 1.125rem.

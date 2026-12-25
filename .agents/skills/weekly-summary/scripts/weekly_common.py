@@ -138,6 +138,28 @@ def week_bounds(week_id: str) -> tuple[date, date]:
     return monday, monday + timedelta(days=6)
 
 
+MAX_GAP_DAYS = 7
+
+
+def close_gap(week_id: str, start: date) -> date:
+    """``start``, moved back to the day after the previous recap ended.
+
+    A Friday run covers the trailing seven days and ``--week`` covers Monday to
+    Sunday, so a switch between them skipped a weekend (2026-W51). Overlap is
+    harmless: articles an earlier recap carried are dropped by URL. At most
+    ``MAX_GAP_DAYS`` are added, so a long pause does not make one huge week.
+    """
+    ends = [
+        recap["end"]
+        for path in WEEKLY_DIR.glob("????-W??.json")
+        if path.stem < week_id and (recap := load_json(path, {})).get("end")
+    ]
+    if not ends:
+        return start
+    resume = date.fromisoformat(max(ends)) + timedelta(days=1)
+    return max(min(start, resume), start - timedelta(days=MAX_GAP_DAYS))
+
+
 def category_for_type(item_type: str | None) -> str:
     return CATEGORY_LABELS.get(str(item_type or "").lower(), DEFAULT_CATEGORY)
 
