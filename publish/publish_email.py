@@ -46,9 +46,10 @@ from pipeline import story_store  # noqa: E402
 from pipeline.story_store import story_sid  # noqa: E402
 sys.path.insert(0, str(ROOT / "pipeline"))
 import brief_archive  # noqa: E402
-import community  # noqa: E402
 import locales  # noqa: E402
+import recap_fields  # noqa: E402
 import recap_i18n  # noqa: E402
+import topic_links  # noqa: E402
 from build_storylines import is_narrated  # noqa: E402
 from source_labels import item_source_name, source_name  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -656,6 +657,27 @@ def render_storyline_rows(cfg: dict, threads: list[dict], locale: str = "en") ->
     return "".join(rows)
 
 
+def action_html(st: dict, article: dict, locale: str) -> str:
+    """The card's "Do this" sentence, or "" when it has none."""
+    action = " ".join(str(article.get("do_this") or "").split())
+    if not action:
+        return ""
+    return (
+        f'<div style="margin-top:6px;{st["body"]}"><strong style="color:{INK["accent"]};font-weight:600">'
+        f'{html.escape(_t(locale, "do_this"))}</strong> {html.escape(action)}</div>'
+    )
+
+
+def topic_html(cfg: dict, st: dict, topic: topic_links.Link | None, locale: str) -> str:
+    """The line that links a card to its Agent Know-How topic, or ""."""
+    if topic is None:
+        return ""
+    url = html.escape(f"{cfg['site_base'].rstrip('/')}{topic.href}?utm_source={cfg['utm_source']}&utm_content=topic")
+    lang = f' lang="{topic.lang}"' if topic.lang else ""
+    link = f'<a href="{url}"{lang} style="color:{INK["muted"]};text-decoration:underline">{html.escape(topic.title)}</a>'
+    return f'<div style="margin-top:4px;{st["meta"]}">{_t(locale, "topic", title=link)}</div>'
+
+
 def render_daily(
     cfg: dict, recap: dict, threads: list[dict], locale: str = "en", slot: str = "kst"
 ) -> tuple[str, str]:
@@ -694,12 +716,13 @@ def render_daily(
     # to its source when it has none (story_url). The
     # first `full_items_per_theme` carry the story's archived brief in the
     # edition's language (the recap summary when it has none), cut to whole
-    # sentences; the rest are one-line headlines, so the email stays short
-    # enough to finish. Every item ends with its source.
+    # sentences; the rest carry the recap's one-line summary, so the email
+    # stays short enough to finish. Every item ends with its source.
     full_per_theme = int((cfg.get("daily") or {}).get("full_items_per_theme", 1))
     brief_chars = int(locales.get(locale).email["brief_chars"])
     briefs = brief_archive.load(ROOT, locale)
     stories = story_store.load_index()
+    topics = topic_links.topic_pages(ROOT / "data", ROOT / "web", locale)
     number = 0  # story numbers run on through every theme
     cat_html: list[str] = []
     for idx, c in enumerate(cats, 1):
@@ -707,7 +730,7 @@ def render_daily(
         csum = html.escape(clamp_sentences(c.get("summary", ""), 220))
         arts: list[str] = []
         raw_articles = [a for a in (c.get("articles") or []) if isinstance(a, dict)]
-        for pos, a in enumerate(raw_articles):
+        for pos, (a, topic) in enumerate(zip(raw_articles, recap_fields.topic_links({"articles": raw_articles}, topics))):
             number += 1
             url = a.get("url", "")
             title = html.escape(clean(a.get("title", ""), 140))
@@ -716,20 +739,18 @@ def render_daily(
             link = html.escape(story_url(cfg, url, stories, "story" if full else "headline"))
             if not full and pos == full_per_theme:
                 arts.append(f'<tr><td></td><td style="padding:20px 0 0;{st["kicker"]}">{_t(locale, "more_in_theme")}</td></tr>')
-            if full:
-                brief = briefs.get(story_sid(url)) if url else None
-                asum = html.escape(clamp_sentences(brief or a.get("summary", ""), brief_chars))
-                story = (
-                    f'<h3 style="margin:0;{st["item"]}"><a href="{link}" style="{st["headlink"]}">{title}</a></h3>'
-                    + (f'<div style="margin-top:6px;{st["body"]}">{asum}</div>' if asum else "")
-                )
-            else:
-                story = f'<h3 style="margin:0;{st["headline"]}"><a href="{link}" style="{st["headlink"]}">{title}</a></h3>'
+            brief = briefs.get(story_sid(url)) if full and url else None
+            asum = html.escape(clamp_sentences(brief or a.get("summary", ""), brief_chars if full else 220))
+            story = (
+                f'<h3 style="margin:0;{st["item" if full else "headline"]}"><a href="{link}" style="{st["headlink"]}">{title}</a></h3>'
+                + (f'<div style="margin-top:{6 if full else 4}px;{st["body"]}">{asum}</div>' if asum else "")
+                + action_html(st, a, locale)
+            )
             pad = 16 if full else 12
             arts.append(
                 f'<tr><td width="36" style="width:36px;vertical-align:top;padding:{pad}px 0 0;'
                 f'{st["number" if full else "number_muted"]}">{number:02d}</td>'
-                f'<td style="vertical-align:top;padding:{pad}px 0;{st["rule"]}">{story}{source_line(st, src)}</td></tr>'
+                f'<td style="vertical-align:top;padding:{pad}px 0;{st["rule"]}">{story}{source_line(st, src)}{topic_html(cfg, st, topic, locale)}</td></tr>'
             )
         article_count = len(raw_articles)
         item_label = _t(locale, "item") if article_count == 1 else _t(locale, "items")
@@ -765,7 +786,6 @@ def render_daily(
     n_cats = len(cats)
     sub_meta = _t(locale, "daily_meta", n=n, cats=n_cats, s="s" if n_cats != 1 else "", mins=mins)
     preheader = html.escape(_preheader(recap, articles, locale))
-    community_html = render_community_email(cfg, "daily", recap_date, locale)
     inner = f"""\
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px">{preheader}{PREHEADER_PAD}</div>
 <div {wrapper_attrs(locale)}>
@@ -777,7 +797,6 @@ def render_daily(
   {video_html}
   {intro_html}
   {cats_html}
-  {community_html}
   {thread_html}
   {end_marker_html(locale)}
   {share_html(cfg, daily_page, top_title, locale)}
@@ -786,41 +805,6 @@ def render_daily(
     edition = locale if slot == "kst" else f"{locale}-{slot}"
     inner = with_utm(cfg, inner, utm_medium="email", utm_campaign=f"daily-{recap_date}-{edition}")
     return subject, email_document(inner, locale, subject)
-
-
-def render_community_email(cfg: dict, kind: str, edition: str, locale: str = "en") -> str:
-    """The "From the community" block: the recap's agent-written thread, or ""
-    when there is no valid post or no thread in ``locale`` for this edition."""
-    if not edition:
-        return ""
-    post = community.load_post(kind, edition)
-    thread = community.thread_for(post, locale)
-    if not thread:
-        return ""
-    st = styles(locale)
-    base = cfg["site_base"].rstrip("/")
-    url = html.escape(f"{base}{community.post_path(kind, edition, locale)}?utm_source={cfg['utm_source']}&utm_content=community")
-    title = html.escape(clean(str(thread.get("title") or ""), 160))
-    n = community.comment_count(thread.get("comments"))
-    top = community.top_comment(thread)
-    quote_html = ""
-    if top:
-        first = (community.lines(top.get("body")) or [""])[0]
-        quote_html = (
-            f'<div style="margin-top:8px;{st["body"]}">'
-            f'<strong style="{st["strong"]}">{html.escape(clean(str(top.get("author") or ""), 40))}</strong> '
-            f"{html.escape(clamp_sentences(first.replace(chr(96), ''), 200))}</div>"
-        )
-    period = _t(locale, "period_daily" if kind == "daily" else "period_weekly")
-    return (
-        f'<div style="margin-top:40px;padding:16px;{st["card"]}">'
-        f'<div style="{st["kicker"]}">{_t(locale, "community")}</div>'
-        f'<div style="margin-top:4px;{st["item"]}"><a href="{url}" style="{st["headlink"]}">{title}</a></div>'
-        f'<div style="margin-top:4px;{st["meta"]}">{html.escape(_t(locale, "community_meta", period=period, n=n))}</div>'
-        f"{quote_html}"
-        f'<div style="margin-top:4px;font-size:{TYPE["body"]}px;line-height:1.5"><a href="{url}" '
-        f'style="display:inline-block;padding:6px 0;font-weight:600;{st["link"]}">{keep_arrow(_t(locale, "read_thread"))}</a></div></div>'
-    )
 
 
 def render_weekly(
@@ -858,17 +842,21 @@ def render_weekly(
 
     per_cat = int(cfg["weekly"]["articles_per_category"])
     stories = story_store.load_index()
+    topics = topic_links.topic_pages(ROOT / "data", ROOT / "web", locale)
     cat_html = []
     for c in wk.get("categories") or []:
         arts = []
-        for a in (c.get("articles") or [])[:per_cat]:
+        for a, topic in list(zip(c.get("articles") or [], recap_fields.topic_links(c, topics)))[:per_cat]:
             url = a.get("url", "")
             t = html.escape(clean(a.get("title", ""), 130))
             src = html.escape(clean(item_source_name(a), 32))
+            asum = html.escape(clamp_sentences(a.get("summary", ""), 220))
             arts.append(
                 f'<tr><td style="padding:12px 0;{st["rule"]}">'
                 f'<div style="{st["headline"]}"><a href="{html.escape(story_url(cfg, url, stories, "story"))}" style="{st["headlink"]}">{t}</a></div>'
-                f"{source_line(st, src)}</td></tr>"
+                + (f'<div style="margin-top:4px;{st["body"]}">{asum}</div>' if asum else "")
+                + action_html(st, a, locale)
+                + f"{source_line(st, src)}{topic_html(cfg, st, topic, locale)}</td></tr>"
             )
         cat_html.append(
             f'<h3 style="margin:28px 0 0;{st["item"]}">{html.escape(c.get("name", ""))}</h3>'
@@ -911,7 +899,6 @@ def render_weekly(
     )
     pre = clean(highlights[0], 110) if highlights else clean(" ".join(intro[:1]), 110)
     preheader = html.escape(f"{pre}{_t(locale, 'weekly_preheader_tail')}")
-    community_html = render_community_email(cfg, "weekly", str(wk.get("week") or ""), locale)
     video_html = video_link_html(cfg, wk, site_path(locale, f"/weekly/{wk.get('week','')}"), _t(locale, "video_weekly"))
     inner = f"""\
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;line-height:1px">{preheader}{PREHEADER_PAD}</div>
@@ -922,7 +909,6 @@ def render_weekly(
   {intro_html}
   {hl_html}
   {cats_section}
-  {community_html}
   {fav_html}
   {thread_html}
   {wiki_html}

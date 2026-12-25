@@ -85,8 +85,7 @@ class KoreanEmailTest(unittest.TestCase):
         self.assertIn("30초 요약", body)
         self.assertIn("오늘 브리프는 여기까지입니다", body)
         self.assertIn(f"/ko/daily/{DAILY_ID}?utm_source=", body)
-        self.assertIn(f"/ko/community/daily/{DAILY_ID}?utm_source=", body)
-        self.assertIn("커뮤니티에서", body)
+        self.assertNotIn("/community/", body)
         self.assertNotIn("In 30 seconds", body)
 
     def test_english_daily_is_unchanged_by_locale_support(self):
@@ -286,35 +285,3 @@ class RecapSkillWiringTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
-
-class CommunityPositionTest(unittest.TestCase):
-    def setUp(self):
-        self.cfg = email.load_config()
-
-    THREAD = {"slug": "gpt-6", "label": "GPT-6", "latest_title": "GPT-6 ships", "whats_new": "GPT-6 shipped.",
-              "item_count": 4, "day_count": 3}
-
-    def test_daily_community_card_follows_the_last_theme(self):
-        recap = json.loads((ROOT / "data" / "daily" / f"{DAILY_ID}.json").read_text(encoding="utf-8"))
-        for locale in ("en", "ko"):
-            source, used = email.localized_or_english("daily", recap, DAILY_ID, locale)
-            _, body = email.render_daily(self.cfg, source, [self.THREAD], used)
-            card = body.index("utm_content=community")
-            last_story = email.html.escape(email.clean(source["categories"][-1]["articles"][-1]["title"], 140))
-            self.assertLess(body.index(last_story), card)
-            if used == "en":
-                self.assertLess(card, body.index(email._t(used, "threads_daily")))
-            self.assertLess(card, body.index(email._t(used, "caught_up")))
-
-    def test_weekly_community_card_follows_the_themes(self):
-        wk = json.loads((ROOT / "data" / "weekly" / f"{WEEKLY_ID}.json").read_text(encoding="utf-8"))
-        for locale in ("en", "ko"):
-            source, used = email.localized_or_english("weekly", wk, WEEKLY_ID, locale)
-            _, body = email.render_weekly(self.cfg, source, [self.THREAD], [], used)
-            card = body.index("utm_content=community")
-            self.assertLess(body.index(email._t(used, "weekly_highlights")), body.index(email._t(used, "by_theme")))
-            self.assertLess(body.index(email._t(used, "by_theme")), card)
-            if used == "en":
-                self.assertLess(card, body.index(email._t(used, "threads_weekly")))
-            self.assertLess(card, body.index(email._t(used, "caught_up_weekly")))

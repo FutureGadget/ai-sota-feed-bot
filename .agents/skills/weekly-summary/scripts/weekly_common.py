@@ -27,6 +27,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Collection
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -332,6 +333,9 @@ WEEKLY_SCHEMA = {
                     "source": "source name",
                     "url": "original source link",
                     "published": "ISO-8601 timestamp (optional)",
+                    "topic": "optional: slug of the Agent Know-How topic, from the bundle's topics",
+                    "do_this": "optional: one sentence a builder can act on this week (pipeline/recap_fields.py)",
+                    "do_this_quote": "the source's sentence, word for word; required when do_this holds a number or version",
                 }
             ],
         }
@@ -339,8 +343,13 @@ WEEKLY_SCHEMA = {
 }
 
 
-def validate_recap(data: Any) -> list[str]:
-    """Return a list of human-readable validation errors (empty == valid)."""
+def validate_recap(data: Any, topics: Collection[str] | None = None) -> list[str]:
+    """Return a list of human-readable validation errors (empty == valid).
+
+    ``topics`` holds the slugs an article's ``topic`` may name. Without it the
+    slugs are not checked: a topic can go away after a recap named it, and the
+    recap page then shows no link.
+    """
     errors: list[str] = []
     if not isinstance(data, dict):
         return ["recap must be a JSON object"]
@@ -375,6 +384,11 @@ def validate_recap(data: Any) -> list[str]:
             if not art.get("url"):
                 errors.append(f"categories[{ci}].articles[{ai}] missing 'url' (source link)")
     errors.extend(recap_role_cap_errors(data))
+    import recap_fields  # pipeline/ is on sys.path since the role caps
+
+    errors.extend(recap_fields.errors("weekly", data))
+    if topics is not None:
+        errors.extend(recap_fields.unknown_topics(data, topics))
     return errors
 
 
@@ -422,6 +436,22 @@ def rank_desk(articles, start, end, now):
     import desk_order
 
     return desk_order.rank_bundle("weekly", articles, start, end, now=now, pool_dir=ROOT / "data" / "quality" / "pool")
+
+
+def topic_choices() -> list[dict[str, Any]]:
+    """The Agent Know-How topics an article's ``topic`` may name."""
+    _deck_quality()  # puts pipeline/ on sys.path
+    import topic_links
+
+    return topic_links.topic_choices(ROOT / "data")
+
+
+def mark_previously_covered(articles: list[dict[str, Any]], bundle_id: str) -> int:
+    """Mark the articles whose story one of the last three recaps carried (``deck_bundle``)."""
+    _deck_quality()  # puts pipeline/ on sys.path
+    import deck_bundle
+
+    return deck_bundle.mark_previously_covered(articles, WEEKLY_DIR, bundle_id)
 
 
 def previous_bundle_cutoff(bundle_id: str):

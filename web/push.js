@@ -1,4 +1,4 @@
-// Web Push for the installed app: the opt-in card, the Editor's Desk section,
+// Web Push for the installed app: the opt-in card, the menu's section,
 // and keeping this browser's subscription record (POST /api/push) in step
 // with its switches, Watchlist and follows.
 //
@@ -21,7 +21,7 @@ const tr = (key, fallback, vars) => {
 
 export const PUSH_KEY = "ai_feed_push_v1"; // { on, prefs, locale, synced }
 export const CARD_DISMISSED_KEY = "ai_feed_push_card_dismissed_v1";
-// Fired on window when notifications turn on, from the card or the Desk.
+// Fired on window when notifications turn on, from the card or the menu.
 export const PUSH_ON_EVENT = "ai-feed-push-on";
 // How long the card's "Notifications are on" line stays before the card goes.
 export const CARD_CONFIRM_MS = 2500;
@@ -289,7 +289,7 @@ export async function mountPushCard() {
   const body = element(
     "p",
     "site-transfer-card-body",
-    tr("push.cardBody", "One notification at a time, quiet from 10\u00a0pm to 7\u00a0am. Change it anytime in Editor's Desk.")
+    tr("push.cardBody", "One notification at a time, quiet from 10\u00a0pm to 7\u00a0am. Change it anytime in the menu.")
   );
   const actions = element("div", "site-transfer-actions");
   const on = button(tr("push.turnOn", "Turn on"), "site-transfer-primary");
@@ -314,7 +314,7 @@ export async function mountPushCard() {
       if (outcome === "on") {
         actions.hidden = true;
         body.hidden = true;
-        status(slot, tr("push.turnedOn", "Notifications are on. Change them anytime in Editor's Desk."), false);
+        status(slot, tr("push.turnedOn", "Notifications are on. Change them anytime in the menu."), false);
         setTimeout(close, CARD_CONFIRM_MS);
         return;
       }
@@ -352,7 +352,7 @@ function switchRow(label, hint, checked) {
   return { row, input };
 }
 
-// Fills the Desk's Notifications section once; a later Desk open redraws it
+// Fills the menu's Notifications section once; a later opening redraws it
 // from the stored state unless a change is still being saved. support is
 // window.aiFeedPush's: "ready" or "needs-app". Hidden while the server has no
 // push key.
@@ -374,7 +374,7 @@ export async function renderDeskSection(section, { support, startInstall } = {})
     const hint = element(
       "p",
       "site-transfer-hint",
-      tr("push.needsApp", "On iPhone, notifications work in the Home Screen app. Add LLM Digest to your Home Screen, open it there, and turn them on in Editor's Desk.")
+      tr("push.needsApp", "On iPhone, notifications work in the Home Screen app. Add LLM Digest to your Home Screen, open it there, and turn them on in the menu.")
     );
     const add = button(tr("install.buttonIos", "Add to Home Screen"), "site-transfer-quiet");
     add.addEventListener("click", () => startInstall?.());

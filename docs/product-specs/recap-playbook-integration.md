@@ -12,6 +12,7 @@ exact source.
   `sid = sha256(normalized source_url)[:16]`. Titles are never matched.
 - Weekly recaps show at most five takeaways; daily recaps show at most three.
 - Missing, invalid, or unmatched Playbook data leaves the recap unchanged.
+- One action per story: an article with its own `do_this` shows no takeaway.
 - `/playbook` remains the complete action archive.
 
 ## Card kinds
@@ -59,6 +60,37 @@ checked. A number written as a word in the card is not checked. The validator
 cannot tell whether the quote is really on the page; that stays the agent's job.
 
 The quote is stored and served in the API JSON. No page shows it.
+
+## The recap's own action line and topic (2026-12-25)
+
+An article of a daily or weekly recap may carry three optional fields
+(`pipeline/recap_fields.py` validates them for both):
+
+| Field | Holds | The index builder refuses |
+|---|---|---|
+| `do_this` | One sentence a builder can act on this week | fewer than 25 or more than 200 characters; more than one sentence; a line whose words are nearly all in the title and summary; a card below the first three of its category; more than `recap.max_actions` in `config/decks.yaml` (3 daily, 5 weekly) |
+| `do_this_quote` | The source sentence behind it, word for word | a number, version or numbered name in `do_this` that the quote does not state. It is optional when `do_this` has no number |
+| `topic` | The slug of an Agent Know-How topic | a slug that is not a topic, on the newest recap only |
+
+- The number check shares `pipeline/source_quotes.py` with the Playbook, and is
+  stricter: versions and numbers inside names count too, and a bare number is
+  never rounded.
+- A recap without any of the fields is valid.
+- The page and the email show `do_this` under the summary, labelled "Do this".
+  `do_this_quote` is served in the API JSON and shown nowhere.
+- `topic` renders as one muted line, "Topic: <title>", under the first story of
+  that topic in each category. The title and its translation come from the wiki
+  at render time (`topic_links.topic_pages`). A topic that no longer has a page
+  renders no link, and `build_wiki.py` refuses to remove a topic a recap names.
+
+## Stories already covered
+
+The recap bundles mark an article whose story one of the last three recaps
+carried: `previously_covered` (that recap's id) and `previous_title`. The match
+is the feed's clustering test (`editorial.same_story_matcher`), not an equal
+`story_key`: a key holds one outlet's title, so the next day's report of the
+same launch has another key. The agent leaves the article out or opens its
+summary with what is new.
 
 ## Routine order
 

@@ -18,7 +18,7 @@
 
   // ------------------------------------------------------------------ install
   // One owner of "can this reader put the site on the Home Screen". Every
-  // surface (Editor's Desk, the home feed card, the iPhone sheet) reads
+  // surface (the menu, the home feed card, the iPhone sheet) reads
   // window.aiFeedInstall instead of detecting again.
   //
   //   installed  running as an installed app (display-mode standalone or
@@ -57,25 +57,6 @@
     width < INSTALL_CARD_MAX_WIDTH &&
     (visitDays >= INSTALL_CARD_MIN_DAYS || hasSaves || hasWatch) &&
     !(dismissedAt > 0 && now - dismissedAt < INSTALL_CARD_QUIET_MS);
-
-  // The desktop bar's destination links (site-bar-nav): which of them fit on
-  // one row. The first ones in order, and always the current page's, which
-  // takes the place of the last ones when it is further down the order. Fewer
-  // than three reads as a broken menu, so then none.
-  const BAR_NAV_MIN_LINKS = 3;
-  const barLinksToShow = ({ widths = [], gap = 0, available = 0, current = -1 } = {}) => {
-    const pinned = current >= 0 && current < widths.length ? current : -1;
-    const fits = (lead) => {
-      const shown = pinned >= lead ? [...widths.slice(0, lead), widths[pinned]] : widths.slice(0, lead);
-      return shown.reduce((sum, width) => sum + width, 0) + gap * Math.max(shown.length - 1, 0) <= available;
-    };
-    let lead = widths.length;
-    while (lead > 0 && !fits(lead)) lead -= 1;
-    const shown = Array.from({ length: lead }, (_, index) => index);
-    if (pinned >= lead && fits(lead)) shown.push(pinned);
-    return shown.length >= BAR_NAV_MIN_LINKS ? shown : [];
-  };
-  globalThis.aiFeedChrome = { barLinksToShow };
 
   const capture = (event, props) => {
     try {
@@ -271,7 +252,7 @@
   if (pasteOffered) loadTransfer().then((transfer) => transfer.mountPasteCard(), () => {});
 
   // -------------------------------------------------------------------- push
-  // web/push.js (lazy) owns notifications: the app card, the Desk section and
+  // web/push.js (lazy) owns notifications: the app card, the menu's section and
   // the subscription record. Here: where push can work, when to load it, and
   // counting a tapped push.
   //
@@ -342,7 +323,7 @@
   } catch {}
 
   // ------------------------------------------------------------------- sheet
-  // The one modal of the Editor's Desk and the iPhone install sheet
+  // The one modal of the menu and the iPhone install sheet
   // (web/install.js, through globalThis.aiFeedSheet). At phone width it is a
   // bottom sheet: it slides up, slides back down to close, and follows a finger
   // dragged down from its head, or from its content scrolled to the top.
@@ -375,8 +356,8 @@
     dialog.append(panel);
     document.body.append(dialog);
 
-    // The desk can be taller than the panel (latest updates plus every
-    // destination). macOS hides overlay scrollbars, so without a hint the cut
+    // The menu can be taller than the panel (every destination plus the
+    // latest updates). macOS hides overlay scrollbars, so without a hint the cut
     // menu reads as broken; fade the bottom edge while there is more to scroll.
     const syncScrollHint = () => {
       const scrollable = panel.scrollHeight > panel.clientHeight + 2;
@@ -517,7 +498,6 @@
   const nav = chrome?.querySelector(".site-nav-fallback");
   const actions = chrome?.querySelector(".site-actions-fallback");
   const browseButton = chrome?.querySelector("[data-site-browse-open]");
-  const moreButton = chrome?.querySelector("[data-site-more-open]");
   const themeButton = actions?.querySelector("#themeToggle");
   const languageLinks = Array.from(actions?.querySelectorAll("[data-language-link]") || []);
   const preferredLanguageLinks = [];
@@ -620,15 +600,6 @@
     return;
   }
 
-  browseButton.setAttribute("aria-label", tr("chrome.deskOpen", "Open Editor's Desk"));
-  const deskFull = document.createElement("span");
-  deskFull.className = "site-desk-full";
-  deskFull.textContent = tr("chrome.desk", "Editor's Desk");
-  const deskShort = document.createElement("span");
-  deskShort.className = "site-desk-short";
-  deskShort.textContent = tr("chrome.deskShort", "Desk");
-  browseButton.replaceChildren(deskFull, deskShort);
-  if (moreButton) moreButton.hidden = true;
   if (themeButton) {
     themeButton.classList.add("site-theme-toggle");
     themeButton.setAttribute("title", themeButton.getAttribute("aria-label") || tr("chrome.themeToggle", "Toggle theme"));
@@ -700,98 +671,11 @@
     return menu;
   }
 
-  const parentSection = (pathname) => {
-    if (pathname === "/" || pathname.startsWith("/story/")) return "/";
-    if (pathname === "/daily" || pathname.startsWith("/daily/")) return "/daily";
-    if (pathname === "/weekly" || pathname.startsWith("/weekly/")) return "/weekly";
-    if (pathname === "/community" || pathname.startsWith("/community/")) return "/community";
-    if (pathname === "/storylines" || pathname.startsWith("/storyline/")) return "/storylines";
-    if (pathname === "/playbook" || pathname.startsWith("/playbook/")) return "/playbook";
-    if (pathname === "/map" || pathname.startsWith("/topic/")) return "/map";
-    if (pathname === "/foundations" || pathname.startsWith("/foundations/")) return "/foundations";
-    if (pathname === "/models" || pathname.startsWith("/models/")) return "/models";
-    if (pathname === "/voices") return "/voices";
-    if (pathname === "/subscribe") return "/subscribe";
-    return "";
-  };
-
-  const current = chrome.dataset.siteSection || parentSection(window.location.pathname);
-  nav.querySelectorAll("[data-site-destination]").forEach((link) => {
-    if (link.dataset.siteDestination === current) {
-      link.setAttribute("aria-current", "page");
-    } else {
-      link.removeAttribute("aria-current");
-    }
-  });
-
-  // Desktop: the destinations also sit in the bar, as many as fit, in the
-  // Desk's order. Copies, so the Desk still holds every destination; each copy
-  // mirrors its Desk twin's update indicator (web/nav-updates.js decorates only
-  // the Desk). site-chrome.css hides this nav at phone width.
   const bar = chrome.querySelector(".site-bar");
-  const barNav = document.createElement("nav");
-  barNav.className = "site-bar-nav";
-  barNav.setAttribute("aria-label", tr("chrome.barNav", "Site sections"));
-  const barPairs = Array.from(nav.querySelectorAll("[data-site-destination]"))
-    .filter((link) => link.dataset.siteDestination !== "/subscribe")
-    .map((deskLink) => {
-      const link = document.createElement("a");
-      link.href = deskLink.getAttribute("href");
-      link.dataset.siteBarDestination = deskLink.dataset.siteDestination;
-      const label = document.createElement("span");
-      label.className = "site-bar-nav-label";
-      label.textContent = deskLink.textContent.trim();
-      link.append(label);
-      if (deskLink.getAttribute("aria-current") === "page") link.setAttribute("aria-current", "page");
-      barNav.append(link);
-      return { link, deskLink };
-    });
-  // The room is measured from the bar, and a nav with no link to show is
-  // hidden: even empty it cost its margins and one more gap in the bar's wrap,
-  // which put the actions on a second row under text zoom.
-  const fitBarNav = () => {
-    const links = barPairs.map(({ link }) => link);
-    barNav.hidden = false;
-    links.forEach((link) => (link.hidden = false));
-    const widths = links.map((link) => link.getBoundingClientRect().width);
-    const px = (value) => parseFloat(value) || 0;
-    const barStyle = getComputedStyle(bar);
-    const navStyle = getComputedStyle(barNav);
-    const width = (selector) => bar.querySelector(selector)?.getBoundingClientRect().width || 0;
-    const available =
-      bar.clientWidth - px(barStyle.paddingLeft) - px(barStyle.paddingRight) -
-      width(".site-brand") - width(".site-bar-actions") - 2 * px(barStyle.columnGap) -
-      px(navStyle.marginLeft) - px(navStyle.marginRight) - 1;
-    const current = links.findIndex((link) => link.getAttribute("aria-current") === "page");
-    const shown = new Set(barLinksToShow({ widths, gap: px(navStyle.columnGap), available, current }));
-    links.forEach((link, index) => (link.hidden = !shown.has(index)));
-    barNav.hidden = shown.size === 0;
-  };
-  const syncBarIndicators = () => {
-    let changed = false;
-    barPairs.forEach(({ link, deskLink }) => {
-      const mirrored = Array.from(deskLink.querySelectorAll(".nav-update-dot, .nav-update-sr"), (node) => node.cloneNode(true));
-      const current = Array.from(link.querySelectorAll(".nav-update-dot, .nav-update-sr"));
-      if (mirrored.map((node) => node.outerHTML).join("") === current.map((node) => node.outerHTML).join("")) return;
-      current.forEach((node) => node.remove());
-      link.append(...mirrored);
-      changed = true;
-    });
-    if (changed) fitBarNav();
-  };
-  if (bar && barPairs.length) {
-    bar.querySelector(".site-bar-actions")?.before(barNav);
-    if (barNav.parentNode) {
-      fitBarNav();
-      if ("ResizeObserver" in window) new ResizeObserver(fitBarNav).observe(bar);
-      document.fonts?.ready?.then(fitBarNav, () => {});
-      document.fonts?.addEventListener?.("loadingdone", fitBarNav);
-      barNav.addEventListener("click", (event) => {
-        const link = event.target.closest("a[data-site-bar-destination]");
-        if (link) capture("site_nav_click", { destination: link.dataset.siteBarDestination, placement: "bar" });
-      });
-    }
-  }
+  bar?.querySelector(".site-bar-nav")?.addEventListener("click", (event) => {
+    const link = event.target.closest("a[data-site-bar-destination]");
+    if (link) capture("site_nav_click", { destination: link.dataset.siteBarDestination, placement: "bar" });
+  });
   nav.addEventListener("click", (event) => {
     const link = event.target.closest("a[data-site-destination]");
     if (link) capture("site_nav_click", { destination: link.dataset.siteDestination, placement: "desk" });
@@ -811,68 +695,10 @@
     } catch {}
   });
 
-  const groupNavigation = () => {
-    let fallbackLinks = null;
-    const groups = [
-      ["catchUp", tr("nav.group.catchUp", "Catch up"), ["/", "/daily", "/weekly", "/community"]],
-      ["follow", tr("nav.group.follow", "Follow"), ["/storylines"]],
-      ["apply", tr("nav.group.apply", "Apply"), ["/playbook"]],
-      ["understand", tr("nav.group.understand", "Understand"), ["/map", "/foundations", "/models", "/skills"]],
-      ["more", tr("nav.group.more", "More"), ["/voices", "/subscribe"]],
-    ];
-    const descriptions = {
-      "/": tr("nav.desc.home", "Ranked changes to your agent stack"),
-      "/daily": tr("nav.desc.daily", "What changed today"),
-      "/weekly": tr("nav.desc.weekly", "What you missed this week"),
-      "/community": tr("nav.desc.community", "The recaps, retold as threads by the agent"),
-      "/storylines": tr("nav.desc.storylines", "Developing stories over time"),
-      "/playbook": tr("nav.desc.playbook", "Actionable engineering lessons"),
-      "/map": tr("nav.desc.map", "Essential know-how for production agents"),
-      "/foundations": tr("nav.desc.foundations", "Durable concept explainers"),
-      "/models": tr("nav.desc.models", "Model pricing and capability radar"),
-      "/skills": tr("nav.desc.skills", "Agent skills ranked by adoption"),
-      "/voices": tr("nav.desc.voices", "Practitioner voices worth following"),
-      "/subscribe": tr("nav.desc.subscribe", "Get the brief by email"),
-    };
-    groups.forEach(([id, label, destinations]) => {
-      const section = document.createElement("section");
-      section.className = "site-nav-group";
-      const heading = document.createElement("p");
-      heading.className = "site-nav-group-label";
-      heading.textContent = label;
-      const links = document.createElement("div");
-      links.className = "site-nav-group-links";
-      if (id === "more") fallbackLinks = links;
-      destinations.forEach((destination) => {
-        const link = nav.querySelector(`[data-site-destination="${destination}"]`);
-        if (link) {
-          const desc = descriptions[destination];
-          if (desc && !link.querySelector(".site-nav-desc")) {
-            const labelText = link.textContent.trim();
-            link.textContent = "";
-            const text = document.createElement("span");
-            text.className = "site-nav-text";
-            text.textContent = labelText;
-            const sub = document.createElement("span");
-            sub.className = "site-nav-desc";
-            sub.textContent = desc;
-            link.append(text, sub);
-          }
-          links.append(link);
-        }
-      });
-      section.append(heading, links);
-      nav.append(section);
-    });
-    const ungrouped = Array.from(nav.querySelectorAll(":scope > a[data-site-destination]"));
-    ungrouped.forEach((link) => {
-      if (fallbackLinks) fallbackLinks.append(link);
-    });
-  };
-  groupNavigation();
-
   const deskContent = document.createElement("div");
   deskContent.className = "site-desk-content";
+  // The destinations first; web/nav-updates.js puts the latest updates after
+  // them, and the settings below come last.
   deskContent.append(nav);
 
   // Move reading data: one primary action for where the reader is. In the
@@ -901,14 +727,12 @@
   const transferSlot = document.createElement("div");
   transferSlot.className = "site-transfer-slot";
   transferSection.append(transferHeading, transferHint, transferActions, transferSlot);
-  deskContent.append(transferSection);
 
-  // Notifications (web/push.js), drawn each time the Desk opens. It stays
+  // Notifications (web/push.js), drawn each time the menu opens. It stays
   // hidden where push cannot work and while the server has no push key.
   const pushSection = document.createElement("section");
   pushSection.className = "site-nav-group site-transfer-group site-push-group";
   pushSection.hidden = true;
-  deskContent.append(pushSection);
 
   const transferStatus = (text, isError) => {
     const line = document.createElement("p");
@@ -930,9 +754,9 @@
     const read = readClipboard();
     loadTransfer().then((transfer) => transfer.pasteInto(transferSlot, read, { inApp, surface: "desk" }), transferLoadFailed);
   });
-  // On phones (480px and below) the bar keeps only Subscribe and the Desk, so
+  // On phones (480px and below) the bar keeps only Subscribe and the menu, so
   // the site name fits beside them in every language. The theme button and
-  // the languages are offered in the Desk instead; CSS shows this row only there.
+  // the languages are offered in the menu instead; CSS shows this row only there.
   const phoneSettings = document.createElement("div");
   phoneSettings.className = "site-phone-settings";
   if (themeButton) {
@@ -945,7 +769,7 @@
       themeLabel.textContent = themeButton.getAttribute("aria-label") || tr("chrome.themeToggle", "Toggle theme");
     };
     // The page's own script sets the bar button's label after this runs and on
-    // every flip; the Desk row follows it.
+    // every flip; the menu row follows it.
     syncPhoneTheme();
     new MutationObserver(syncPhoneTheme).observe(themeButton, { attributes: true, attributeFilter: ["aria-label"] });
     phoneTheme.append(...Array.from(themeIcons, (icon) => icon.cloneNode(true)), themeLabel);
@@ -968,27 +792,7 @@
     });
     phoneSettings.prepend(phoneLanguages);
   }
-  const visibleActions = actions ? Array.from(actions.children).filter((el) => !el.hidden) : [];
-  // Emptied by the theme-button move above; leftover whitespace text nodes
-  // defeat the CSS :empty guard, so the bordered container would render as
-  // a stray hairline rule.
-  if (visibleActions.length) {
-    const settingsSection = document.createElement("section");
-    settingsSection.className = "site-nav-group site-actions-group";
-    const settingsHeading = document.createElement("p");
-    settingsHeading.className = "site-nav-group-label";
-    settingsHeading.textContent = tr("chrome.settings", "Settings");
-    settingsSection.append(settingsHeading, actions);
-    deskContent.append(settingsSection);
-  } else if (actions) {
-    actions.remove();
-  }
-  // The phone row opens the Desk, under its heading: at the end of the Desk a
-  // reader scrolled past every destination to change language.
-  if (phoneSettings.childElementCount) deskContent.prepend(phoneSettings);
-
-  // Install, from the one controller above, as the first row of the Desk so a
-  // reader finds it without scrolling. Hidden where install cannot work, and it
+  // Install, from the one controller above. Hidden where install cannot work, and it
   // follows the controller because the prompt can arrive after this runs.
   const installRow = document.createElement("div");
   installRow.className = "site-install-row";
@@ -1008,9 +812,34 @@
   };
   syncInstallRow();
   globalThis.aiFeedInstall.onChange(syncInstallRow);
-  deskContent.prepend(installRow);
 
-  const desk = createSheet({ className: "site-browse-dialog", title: tr("chrome.desk", "Editor's Desk") });
+  // Language and theme (phones), then install. Its heading shows only with one
+  // of them (site-chrome.css).
+  const settingsSection = document.createElement("section");
+  settingsSection.className = "site-nav-group site-settings-group";
+  const settingsHeading = document.createElement("p");
+  settingsHeading.className = "site-nav-group-label";
+  settingsHeading.textContent = tr("chrome.settings", "Settings");
+  settingsSection.append(settingsHeading, phoneSettings, installRow);
+  deskContent.append(settingsSection, pushSection, transferSection);
+
+  const visibleActions = actions ? Array.from(actions.children).filter((el) => !el.hidden) : [];
+  // Emptied by the theme-button move above; leftover whitespace text nodes
+  // defeat the CSS :empty guard, so the bordered container would render as
+  // a stray hairline rule.
+  if (visibleActions.length) {
+    const actionsSection = document.createElement("section");
+    actionsSection.className = "site-nav-group site-actions-group";
+    const actionsHeading = document.createElement("p");
+    actionsHeading.className = "site-nav-group-label";
+    actionsHeading.textContent = tr("chrome.pageActions", "Page actions");
+    actionsSection.append(actionsHeading, actions);
+    deskContent.append(actionsSection);
+  } else if (actions) {
+    actions.remove();
+  }
+
+  const desk = createSheet({ className: "site-browse-dialog", title: tr("chrome.menu", "Menu") });
   desk.panel.append(deskContent);
   browseButton.setAttribute("aria-haspopup", "dialog");
   browseButton.setAttribute("aria-expanded", "false");
@@ -1061,14 +890,7 @@
     browseButton.append(sr);
   };
   updateDeskCount();
-  syncBarIndicators();
-  new MutationObserver(() => {
-    updateDeskCount();
-    syncBarIndicators();
-  }).observe(nav, {
-    childList: true,
-    subtree: true,
-  });
+  new MutationObserver(updateDeskCount).observe(nav, { childList: true, subtree: true });
 
   if (bar && "IntersectionObserver" in window) {
     const spacer = document.createElement("div");

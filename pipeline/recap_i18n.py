@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -67,6 +68,23 @@ def load_source(kind: str, ident: str) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def source_errors(kind: str, ident: str) -> list[str]:
+    """What the recap skill's own validator refuses in this English recap.
+
+    A fix to the English after the translation makes the translation stale, and
+    the email of that language is then held back. So the English comes first.
+    """
+    script = ROOT / ".agents" / "skills" / f"{kind}-summary" / "scripts" / f"build_{kind}_index.py"
+    report = subprocess.run([sys.executable, str(script), "--check"], capture_output=True, text=True).stderr
+    block = re.search(rf"^\[invalid\] {re.escape(ident)}\.json:\n((?:  - .*\n?)+)", report, re.MULTILINE)
+    return [line.removeprefix("  - ") for line in block[1].splitlines()] if block else []
+
+
+def _digits(text: str) -> str:
+    """``text`` without the separators inside a number, which each language writes its own way."""
+    return re.sub(r"(?<=\d)[.,\s](?=\d)", "", text)
+
+
 def artifact_path(kind: str, ident: str, locale: str) -> Path:
     return I18N_DIR / locale / kind / f"{ident}.json"
 
@@ -83,7 +101,10 @@ def skeleton(source: dict) -> dict:
                 "name": c.get("name") or "",
                 "summary": c.get("summary") or "",
                 "articles": [
-                    {"url": a.get("url") or "", "title": a.get("title") or "", "summary": a.get("summary") or ""}
+                    {
+                        "url": a.get("url") or "", "title": a.get("title") or "", "summary": a.get("summary") or "",
+                        **({"do_this": a["do_this"]} if a.get("do_this") else {}),
+                    }
                     for a in c.get("articles") or []
                     if isinstance(a, dict)
                 ],
@@ -159,6 +180,14 @@ def validate(translated: dict, source: dict, locale: str) -> list[str]:
             # Titles can stay in English when they are a product or paper name.
             text(art.get("title"), f"{aw}.title", needs_script=False)
             text(art.get("summary"), f"{aw}.summary")
+            if "do_this" in src_art:
+                text(art.get("do_this"), f"{aw}.do_this")
+                said = _digits(str(art.get("do_this") or ""))
+                lost = [n for n in re.findall(r"\d+(?:[.,]\d+)*", src_art["do_this"]) if _digits(n) not in said]
+                if lost:
+                    errs.append(f"{aw}.do_this: keep {', '.join(lost)} from the English instruction, in digits")
+            elif "do_this" in art:
+                errs.append(f"{aw}.do_this: the English article has none; remove it")
     return errs
 
 
@@ -178,7 +207,7 @@ def build_artifact(kind: str, ident: str, locale: str, translated: dict, source:
                 "name": c["name"].strip(),
                 "summary": c["summary"].strip(),
                 "articles": [
-                    {"url": a["url"], "title": a["title"].strip(), "summary": a["summary"].strip()}
+                    {key: a[key].strip() for key in ("url", "title", "summary", "do_this") if key in a}
                     for a in c["articles"]
                 ],
             }
@@ -269,6 +298,13 @@ def main(argv=None) -> int:
             print(f"RECAP_I18N_LATEST path={path.relative_to(ROOT)}")
         return 0
     source = load_source(args.kind, args.id)
+    if args.cmd in ("skeleton", "write"):
+        errs = source_errors(args.kind, args.id)
+        if errs:
+            print(f"RECAP_I18N_SOURCE_INVALID kind={args.kind} id={args.id} fix the English recap first, then translate it")
+            for e in errs:
+                print(f"  - {e}")
+            return 1
     if args.cmd == "skeleton":
         text = json.dumps(skeleton(source), ensure_ascii=False, indent=2) + "\n"
         if args.output:

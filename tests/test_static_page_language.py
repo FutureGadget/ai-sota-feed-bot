@@ -43,9 +43,9 @@ class StaticChromeTest(unittest.TestCase):
             ui = locales.ui(code)
             with self.subTest(code=code):
                 chrome = header(page(code))
-                for key in ("chrome.subscribe", "chrome.desk", "chrome.viewJson", "chrome.sharePage", "nav.daily", "nav.digest"):
+                for key in ("chrome.subscribe", "chrome.menu", "chrome.viewJson", "chrome.sharePage", "nav.daily", "nav.digest"):
                     self.assertIn(f">{render.escape(ui[key], quote=False)}<", chrome, key)
-                for key in ("chrome.homeLabel", "chrome.subscribeLabel", "chrome.deskOpen", "chrome.pageActions", "chrome.themeToggle"):
+                for key in ("chrome.homeLabel", "chrome.subscribeLabel", "chrome.pageActions", "chrome.themeToggle"):
                     self.assertIn(f'aria-label="{render.escape(ui[key], quote=True)}"', chrome, key)
                 self.assertIn(f'data-copied-label="{render.escape(ui["share.copied"], quote=True)}"', chrome)
 

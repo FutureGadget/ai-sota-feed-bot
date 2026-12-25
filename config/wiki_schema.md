@@ -71,6 +71,7 @@ Adding an area is a schema change: add the row here and to `AREAS` in
 slug: agent-memory            # matches filename; [a-z0-9-], unique across the wiki
 kind: obstacle                # obstacle | solution
 title: "Agents forget across steps and sessions"
+question: "How do I give my agent memory?"   # <= 60 chars; required with a guide: the page's browser title
 area: memory                  # required on every page; one of the areas above
 status: active                # active | stub  (stub = seeded, not yet synthesized)
 solutions: [vector-kb, context-compaction]   # obstacle pages: edges to solutions
@@ -86,6 +87,23 @@ themes:                       # 1-6 themes; every theme needs >= 1 entry
 
 ## TL;DR
 One or two sentences: what this problem/solution is, in plain terms.
+
+## What to do            (optional: the guide)
+### This week           (optional)
+- **Day one:** ...
+- **Midweek:** ...
+- **End of week:** ...
+- **Later:** ...
+
+### 1. <Step title, no numbers>
+**Do:** how to do it, concretely, and how to check it.
+
+**Saves:** what it gains, [with its source](/topic/agent-memory#2026-07-30-entry).
+
+**Risk:** what can get worse, and when to skip the step.
+
+### When to stop
+How to tell that the next step is not worth it.
 
 ## State of the art
 The current synthesis across all entries: the main approaches, the consensus,
@@ -105,13 +123,38 @@ significance.
 | section | pages | max words |
 |---|---|---|
 | `TL;DR` (required) | all | 80 |
+| `What to do` | all, optional | 650 |
 | `State of the art` | all | 350 |
 | `Trade-offs` | solution | 200 |
 | `Why it matters for platform engineers` | all | 150 |
 
 No other `##` sections are allowed. In particular there is **no `What's new`
 section**: "what's new" is derived from entry dates and rendered as the page's
-*Latest updates* list.
+*Findings* list.
+
+### The guide: `What to do` (enforced)
+
+The one ordered plan for a builder who has the problem now. It opens the page.
+
+- An optional first block, `### This week`: exactly the four bullets
+  `**Day one:**`, `**Midweek:**`, `**End of week:**` and `**Later:**`, in that
+  order, at most 70 words. It counts toward the section's 650.
+- 3-8 steps, `### 1. <title>`, `### 2. <title>` in order, then
+  `### When to stop`. A title holds no digits.
+- Each step has a `**Do:**`, a `**Saves:**` and a `**Risk:**` paragraph.
+- Every number written in digits sits in the same sentence as a link to its
+  source. Text in `code` marks is not checked.
+- A source is an entry of this topic (`/topic/<this slug>#<entry id>`), a
+  published Playbook card (`/topic/<the card's topic>#<card id>`) or an
+  `http(s)` page. A link to a topic page (`/topic/<slug>`) or to another
+  step (`#step-<n>`) is allowed but is not a source.
+- When a sentence links only to entries and cards, one of them must state each
+  number in it.
+- The guide, `State of the art` and the topic's Playbook cards must not
+  contradict each other (the curator checks this).
+
+A page without the section is valid. The builder rejects a guide whose entry or
+card is gone, so whoever removes one also fixes the step.
 
 ## Entry format
 
@@ -174,6 +217,8 @@ the `themes:` list and update each affected entry's `theme:`.
 4. Every `evidence` sid (page and entry) resolves in `data/stories/index.json`;
    every `related_storylines` slug resolves in `data/storylines/index.json`.
 5. Only the allowed sections appear, each within its word cap; `TL;DR` exists.
+   A `What to do` section follows the guide rules above, and its page has a
+   `question`.
 6. 1-6 themes per page, each with a unique key, a title, and a summary within
    caps, and each used by at least one entry.
 7. Every entry lives under an existing topic's `entries/<slug>/` directory, is
@@ -190,7 +235,9 @@ the `themes:` list and update each affected entry's `theme:`.
 ## Compiled shape (`data/wiki/index.json`)
 
 `{generated_at, areas[], latest_entries[], nodes{slug: node}}`. Each node has
-the overview `sections`, `themes` (with counts), `entries` (newest first, each
+the overview `sections`, the optional `question` and `guide` (the optional
+`week` as `{html}`, and `steps[]` of `{n, title, html}`, with `n: null` for
+*When to stop*), `themes` (with counts), `entries` (newest first, each
 with resolved evidence), `cross_entries` (entries from other topics listing this
 one in `also`), the symmetrized edges, the de-duplicated `evidence` ledger, and
 `updated` = the later of the page's `updated` and its newest entry date.

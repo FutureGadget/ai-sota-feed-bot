@@ -9,7 +9,7 @@ feature moves the data into the app, and between any two browsers.
 
 The common case needs no setting:
 
-1. In Safari, the reader taps **Add to Home Screen** (the Editor's Desk row or
+1. In Safari, the reader taps **Add to Home Screen** (the menu's row or
    the home feed's install card). When this browser holds saved stories, a
    Watchlist or follows, the same tap copies them to the clipboard. The install
    sheet's first line confirms it with a check mark: "Copied your saved stories
@@ -22,17 +22,17 @@ The common case needs no setting:
    Reloading.") and reloads, because pages read storage once at start-up.
 
 Between any two browsers, or when the clipboard was overwritten, the Editor's
-Desk has a **Move reading data** group under the destinations. Its primary
+menu has a **Move reading data** group under Settings. Its primary
 button fits where the reader is: **Copy reading data** in a browser, **Paste
 reading data** in the Home Screen app. The other action is a quiet link next to
 it. One sentence explains the group; the copy is plain and never says "code"
 or "storage".
 
-| Install sheet, Safari 27 | App Paste card | Desk in a browser |
+| Install sheet, Safari 27 | App Paste card | Menu in a browser |
 | --- | --- | --- |
 | ![Install sheet with the copied line](../assets/reader-transfer-2026-12-04/install-sheet-ios27-en-light.png) | ![Paste card at the top of the feed](../assets/reader-transfer-2026-12-04/app-paste-card-en-light.png) | ![Move reading data in the Desk](../assets/reader-transfer-2026-12-04/desk-transfer-browser-en-light.png) |
 
-| After Paste | Nothing on the clipboard | Desk in the app, Korean, dark |
+| After Paste | Nothing on the clipboard | Menu in the app, Korean, dark |
 | --- | --- | --- |
 | ![Added 4 saved stories and 3 watched topics](../assets/reader-transfer-2026-12-04/app-paste-card-added-en-light.png) | ![Directions to copy in Safari](../assets/reader-transfer-2026-12-04/app-paste-card-no-code-en-light.png) | ![Paste reading data first in the app](../assets/reader-transfer-2026-12-04/desk-transfer-app-ko-dark.png) |
 
@@ -45,9 +45,9 @@ More: [copy refused](../assets/reader-transfer-2026-12-04/install-sheet-copy-fai
 - **Copy refused.** The sheet's line becomes "Copy your saved stories and
   Watchlist first, then paste them in the app." with a **Copy reading data**
   button, which tries again in its own tap. If that fails too, the text appears
-  in a box to copy by hand. The Desk's Copy goes straight to the box.
+  in a box to copy by hand. The menu's Copy goes straight to the box.
 - **No reading data on the clipboard.** One sentence of directions, not an
-  error: in the app "In Safari, open Editor's Desk and tap Copy reading data,
+  error: in the app "In Safari, open the menu and tap Copy reading data,
   then come back."; in a browser the same for "the other browser".
 - **Clipboard read refused.** A box to paste into and an **Add** button.
 - **Nothing new.** "Nothing new to add. It is already here." No reload.
@@ -63,7 +63,7 @@ More: [copy refused](../assets/reader-transfer-2026-12-04/install-sheet-copy-fai
   here, and `ai_feed_transfer_card_dismissed_v1` unset. It is not limited to the
   first launch, so an app installed before this feature also gets it. It sits
   right under the site header on every page. Gone after an import; **Not now** hides it for good.
-- **Desk group:** always.
+- **Menu group:** always.
 
 ## The clipboard has to be written inside the tap
 

@@ -15,7 +15,7 @@ PUBLIC_WEB_DIR = PUBLIC_DIR / "web"
 
 # web/ subdirectories that must also exist at the deployment root because pages
 # reference them with root-relative, extensioned URLs (see the staging step).
-ROOT_ASSET_DIRS = ("mascot", "universe", "og", "fonts", "install")
+ROOT_ASSET_DIRS = ("mascot", "og", "fonts", "install")
 
 # Directories of leaf pages: one pre-rendered file per URL, where
 # `/<dir>/<name>` is the page `web/<dir>/<name>.html`. They are moved out of
@@ -121,7 +121,6 @@ def main() -> None:
 
     # Asset subdirectories referenced root-relative from page markup:
     #   mascot/  -> `/mascot/mascot.js`   ES module import (every page shell)
-    #   universe/-> `/universe/universe.js` ES module import (/map orbit view)
     #   og/      -> `/og/<name>.png`      per-edition og:image (pipeline/og_cards.py)
     #   install/ -> `/install/<name>.png` install dialog screenshots (the web app manifests)
     # Same rule as the brand assets above: a request with a file extension is

@@ -43,7 +43,7 @@ class KoreanTypographyTest(unittest.TestCase):
         for css in (render.DAILY_RECAP_CSS, render.WEEKLY_RECAP_CSS):
             self.assertTrue(css.endswith(render.RECAP_READABLE_CSS))
         self.assertIn(".toc a { font-family:var(--font-sans)", render.RECAP_READABLE_CSS)
-        for name, css in (("recap", render.RECAP_READABLE_CSS), ("teaser", community.TEASER_CSS), ("community", community.THREAD_CSS)):
+        for name, css in (("recap", render.RECAP_READABLE_CSS), ("community", community.THREAD_CSS)):
             with self.subTest(css=name):
                 self.assertNotIn('html[lang="ko"]', css)
 
@@ -54,18 +54,18 @@ class KoreanChromeLabelsTest(unittest.TestCase):
 
     def test_korean_recap_page_has_no_english_chrome(self) -> None:
         html = (ROOT / "web" / "ko" / "daily" / "2026-11-18.html").read_text(encoding="utf-8")
-        for korean in ("AI 데일리 리캡", '<p class="daily-kicker">데일리 브리프</p>', "30초 요약", "위에서 아래로 읽고 끝",
-                       "이번 호는 여기까지입니다", "데일리 설명 영상 (영어)", "댓글 13개"):
+        for korean in (">데일리 리캡</h1>", "30초 요약",
+                       "이번 호는 여기까지입니다", "데일리 설명 영상 (영어)"):
             with self.subTest(label=korean):
                 self.assertIn(korean, html)
-        for english in ("In 30 seconds", "The daily brief", "read top to bottom",
+        for english in ("In 30 seconds", "The daily brief", "read top to bottom", "위에서 아래로 읽고 끝",
                         "You are caught up for this edition", "Prefer to watch?", "Built from the AI SOTA feed"):
             with self.subTest(label=english):
                 self.assertNotIn(english, html)
 
     def test_english_recap_page_keeps_english_chrome(self) -> None:
         html = (ROOT / "web" / "daily" / "2026-11-18.html").read_text(encoding="utf-8")
-        for english in ("In 30 seconds", '<p class="daily-kicker">The daily brief</p>', "13 comments"):
+        for english in ("In 30 seconds",):
             self.assertIn(english, html)
         self.assertNotIn("30초 요약", html)
 

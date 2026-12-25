@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""The home page's row of problems and its lesson, one JSON file per language.
+"""The home page's row of problems, its topic search and its lesson, one JSON file per language.
 
 ``build(locale, data_dir, web_dir)`` returns ``problems`` ("What are you trying
-to fix?": one Agent Know-How topic per problem area, :data:`PROBLEMS`) and
-``lesson`` (the technique and the concept of each day in the rail).
+to fix?": one Agent Know-How topic per problem area, :data:`PROBLEMS`),
+``topics`` (every topic, for the page's search) and ``lesson`` (the technique
+and the concept of each day in the rail).
 :func:`write` writes ``web/home-sections.json`` (the default language) and
 ``web/home-sections-<code>.json`` (every other language), and :func:`seed_block`
 returns the markup that ``render_static_pages.py`` splices into every home page:
@@ -37,6 +38,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import i18n_fields  # noqa: E402
 import locales  # noqa: E402
 import render_home  # noqa: E402
 import topic_links  # noqa: E402
@@ -168,27 +170,28 @@ class Context:
 
 @dataclass(frozen=True)
 class Problem:
-    """One cell of the row: a problem area, the topic page it opens and the key of its phrase in ``config/ui``."""
+    """One cell of the row: a problem area, the topic page it opens, and the keys of its phrase and search words in ``config/ui``."""
 
     area: str
     topic: str
     phrase: str
+    words: str
 
 
 # One per area of build_wiki.AREAS, in its order. The topic is the page in the
 # area that answers the phrase and has techniques to open with.
 PROBLEMS = (
-    Problem("evaluation", "agent-evaluation", "problems.evaluation"),
-    Problem("security", "prompt-injection", "problems.security"),
-    Problem("orchestration", "agent-orchestration", "problems.orchestration"),
-    Problem("memory", "agent-memory", "problems.memory"),
-    Problem("cost", "agent-cost", "problems.cost"),
-    Problem("latency", "agent-latency", "problems.latency"),
-    Problem("tool-use", "tool-use", "problems.toolUse"),
-    Problem("reliability", "agent-reliability", "problems.reliability"),
-    Problem("observability", "agent-tracing", "problems.observability"),
-    Problem("grounding", "grounding", "problems.grounding"),
-    Problem("drift", "version-pinning", "problems.drift"),
+    Problem("evaluation", "agent-evaluation", "problems.evaluation", "search.words.evaluation"),
+    Problem("security", "prompt-injection", "problems.security", "search.words.security"),
+    Problem("orchestration", "agent-orchestration", "problems.orchestration", "search.words.orchestration"),
+    Problem("memory", "agent-memory", "problems.memory", "search.words.memory"),
+    Problem("cost", "agent-cost", "problems.cost", "search.words.cost"),
+    Problem("latency", "agent-latency", "problems.latency", "search.words.latency"),
+    Problem("tool-use", "tool-use", "problems.toolUse", "search.words.toolUse"),
+    Problem("reliability", "agent-reliability", "problems.reliability", "search.words.reliability"),
+    Problem("observability", "agent-tracing", "problems.observability", "search.words.observability"),
+    Problem("grounding", "grounding", "problems.grounding", "search.words.grounding"),
+    Problem("drift", "version-pinning", "problems.drift", "search.words.drift"),
 )
 
 
@@ -207,6 +210,34 @@ def problems(ctx: Context) -> list[dict]:
         for p in PROBLEMS
         if p.area not in missing
     ]
+
+
+def _topic_title(ctx: Context, slug: str, english: str) -> str | None:
+    """The topic's title in this language, while it translates today's English title."""
+    artifact = ctx.read(f"i18n/{ctx.locale}/topic/{slug}.json") if ctx.localized else None
+    if not isinstance(artifact, dict):
+        return None
+    version = (artifact.get(i18n_fields.FIELD_RECORD_KEY) or {}).get("version")
+    return i18n_fields.reusable(i18n_fields.stored_translations(artifact, version), ["title"], english)
+
+
+def search_topics(ctx: Context) -> list[dict]:
+    """Every published topic, for the home page's search, the topics the row of problems opens first.
+
+    ``words`` is what a search matches: the area's phrase, the area's other
+    search words (``search.words.*`` in ``config/ui/<code>.json``) and the
+    title, in the page's language and in English, and the slug.
+    """
+    keys = {p.area: (p.phrase, p.words) for p in PROBLEMS}
+    row = [p.topic for p in PROBLEMS]
+    out = []
+    for slug, source in _catalog_records(ctx, "wiki/index.json", "nodes"):
+        translated = _topic_title(ctx, slug, source["title"])
+        shown, lang = ctx.pick({"title": text(source["title"])}, {"title": text(translated)} if translated else None)
+        spoken = [locales.ui(code)[key] for code in (ctx.locale, locales.DEFAULT) for key in keys.get(source.get("area"), ())]
+        words = dict.fromkeys([*spoken, shown["title"], text(source["title"]), slug.replace("-", " ")])
+        out.append({"id": slug, **ctx.links(f"/topic/{slug}"), **shown, **lang, "words": " · ".join(words)})
+    return sorted(out, key=lambda topic: (topic["id"] not in row, topic["id"]))
 
 
 def _editions(ctx: Context) -> Iterator[tuple[str, dict]]:
@@ -573,7 +604,7 @@ def build(
     """The payload for one language. An empty lesson is left out."""
     ctx = Context(locale, Path(data_dir), Path(web_dir))
     days = lesson(ctx, load_lesson_config() if lesson_config is None else lesson_config)
-    return {"version": VERSION, "locale": locale, "problems": problems(ctx), **({"lesson": days} if days else {})}
+    return {"version": VERSION, "locale": locale, "problems": problems(ctx), "topics": search_topics(ctx), **({"lesson": days} if days else {})}
 
 
 def output_path(code: str, web_dir: Path = render_home.WEB_DIR) -> Path:

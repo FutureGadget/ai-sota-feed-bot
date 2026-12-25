@@ -32,8 +32,8 @@ Behavior of a localized page.
   alternates.
 - It requests `/api/feed?locale=ko`, `/api/playbook?locale=ko`, and
   `/api/updates?locale=ko`. The feed is the English home's feed for the same
-  parameters (see "Per-card translations"). The Editor's Desk panels
-  read `/api/updates` (see "Per-item translations: the Editor's Desk").
+  parameters (see "Per-card translations"). The updates panels
+  read `/api/updates` (see "Per-item translations: the updates panels").
 - A card with no current translation keeps its English text. Its title and
   summary carry `lang="en"` and a muted "영문" tag, so readers and screen readers
   know the language. A translated card carries neither.
@@ -134,9 +134,9 @@ Translation failure never blocks the English publish. `run_full.sh` logs
 localized_feed_budget usd_spent=<n> cap=<n> month=<YYYY-MM>
 ```
 
-## Per-item translations: the Editor's Desk
+## Per-item translations: the updates panels
 
-The Editor's Desk updates panels list the
+The updates panels (the menu, section roots and `/updates`) list the
 editorial catalog (`lib/editorial-catalog.js`, served by `/api/updates`): recap,
 storyline, topic, foundation, and playbook items. Each shows a title and a
 one-line summary. On `/ko/` each item is Korean where a current translation

@@ -6,8 +6,10 @@ import {
   lessonHtml,
   lessonOfTheDay,
   localDay,
+  matchTopics,
   mount,
   parsePayload,
+  topicsHtml,
 } from '../web/home-sections.js';
 
 // The rail lesson's rules and markup and the row's visibility and events
@@ -28,15 +30,30 @@ test('only a payload of this version is read', () => {
   for (const other of [null, {}, { version: 1, sections: [] }, { version: 2 }]) assert.equal(parsePayload(other), null);
 });
 
-test('the row shows on the default view only, with or without a payload, and a click names its problem', async () => {
+test('the row shows on the default view, after an empty search and from its link, with or without a payload, and a click names its problem', async () => {
   const listeners = {};
   const zone = { hidden: false, querySelectorAll: () => [], addEventListener: (type, fn) => { listeners[type] = fn; } };
   const sent = [];
   let onDefault = false;
+  let search = { query: '', empty: false };
+  const host = {};
   globalThis.window = {};
-  globalThis.document = { getElementById: () => zone, querySelector: () => null, addEventListener() {} };
+  globalThis.document = { getElementById: (id) => (id === 'homeSections' ? zone : null), querySelector: () => null, addEventListener() {} };
   try {
-    mount({ payload: Promise.resolve(null), localHref: (path) => path, capture: (event, props) => sent.push([event, props]), onDefaultView: () => onDefault });
+    mount(Object.assign(host, { payload: Promise.resolve(null), localHref: (path) => path, capture: (event, props) => sent.push([event, props]), onDefaultView: () => onDefault, search: () => search }));
+    assert.equal(zone.hidden, true);
+    search = { query: 'agent costs', empty: false };
+    window.aiFeedHomeSections.sync();
+    assert.equal(zone.hidden, true, 'a search that found stories has no use for the row');
+    search = { query: 'agent costs', empty: true };
+    window.aiFeedHomeSections.sync();
+    assert.equal(zone.hidden, false, 'a search with no story offers it');
+    search = { query: '', empty: false };
+    host.problemsLinked = true;
+    window.aiFeedHomeSections.sync();
+    assert.equal(zone.hidden, false, 'and so does the footer link to it, on any view');
+    host.problemsLinked = false;
+    window.aiFeedHomeSections.sync();
     assert.equal(zone.hidden, true);
     onDefault = true;
     window.aiFeedHomeSections.sync();
@@ -49,6 +66,55 @@ test('the row shows on the default view only, with or without a payload, and a c
     delete globalThis.window;
     delete globalThis.document;
   }
+});
+
+// The topics a search finds.
+
+const found = (query, payload = EN) => matchTopics(payload.topics, query).map((topic) => topic.id);
+
+test('each problem phrase finds its topic, in every language', () => {
+  for (const [file, payload] of Object.entries(PAYLOADS)) {
+    for (const problem of payload.problems) {
+      const slug = problem.href.replace('/topic/', '');
+      const ids = found(problem.title, payload);
+      assert.ok(ids.slice(0, 5).includes(slug), `${file}: ${problem.title} found ${ids}`);
+    }
+  }
+});
+
+test('a topic is found by words of its title, and by how a reader types a phrase', () => {
+  for (const topic of EN.topics) assert.ok(found(topic.title).includes(topic.id), topic.title);
+  for (const [query, slug] of [
+    ['agent costs too much', 'agent-cost'], ['Agents forget', 'agent-memory'], ["can't tell if", 'agent-evaluation'],
+    ['tool call', 'tool-use'], ['prompt injection', 'prompt-injection'],
+  ]) assert.ok(found(query).includes(slug), `${query}: ${found(query)}`);
+  assert.ok(found('비용', PAYLOADS['home-sections-ko.json']).includes('agent-cost'));
+});
+
+test('the words readers use for a problem find a topic, in every language', () => {
+  const searches = {
+    'home-sections.json': ['rag', 'hallucination', 'caching', 'prompt cache', 'context window', 'security', 'jailbreak', 'tool calling', 'the cost of an agent'],
+    'home-sections-ko.json': ['메모리', '프롬프트 인젝션', '지연', '보안', '캐시', '환각', '샌드박스'],
+    'home-sections-ru.json': ['память', 'безопасность', 'затраты', 'задержка'],
+    'home-sections-zh-tw.json': ['記憶', '提示詞注入', '安全', '延遲'],
+  };
+  for (const [file, queries] of Object.entries(searches)) {
+    for (const query of queries) assert.ok(found(query, PAYLOADS[file]).length, `${file}: ${query}`);
+  }
+});
+
+test('words no topic has, one or two letters, and a payload without topics find nothing', () => {
+  for (const query of ['', 'my', 'the', 'how to', 'kubernetes pricing', 'agent zzz']) assert.deepEqual(found(query), []);
+  assert.deepEqual(matchTopics(undefined, 'agent cost'), []);
+  assert.equal(topicsHtml(EN.topics, 'zzz', ctx()), '');
+});
+
+test('at most five topics show, with the localized page and the way to all of them', () => {
+  const many = topicsHtml(PAYLOADS['home-sections-ko.json'].topics, 'agent <b>', ctx({ localHref: (path) => `/ko${path}` }));
+  assert.equal(many.match(/data-search-topic=/g).length, 5);
+  assert.match(many, /href="\/ko\/topic\//);
+  assert.match(many, /href="\/ko\/map"/);
+  assert.doesNotMatch(many, /<b>/, 'the typed words are escaped');
 });
 
 // Today's lesson: the day lookup and the rail markup.

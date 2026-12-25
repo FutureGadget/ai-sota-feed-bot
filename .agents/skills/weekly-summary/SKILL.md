@@ -92,7 +92,9 @@ substance, never to pick a story on points alone. The bundle also carries
 `week`, `start`, `end`, `range_label`, `article_count`, `category_hint`,
 `judge_category_hint`, `quality` (judged coverage and verdict mix), and,
 when additions ran, `pool_additions` (`pool_additions.added` counts the
-`from_pool` articles).
+`from_pool` articles). `topics[]` lists the Agent Know-How topics (`topic`,
+`area`, `title`, `summary`), and `previously_covered` counts the articles with
+that mark.
 
 **Reader.**
 - Write for one reader: an engineer who uses AI agent tools every day (coding agents, agent SDKs, MCP servers, model APIs) or builds such tools. Choose cards by the reader's three questions:
@@ -147,13 +149,46 @@ Write `data/weekly/<week>.json` (e.g. `data/weekly/2026-W23.json`):
           "publisher_name": "Bloomberg",
           "publisher_domain": "bloomberg.com",
           "url": "https://…  (copy verbatim from the bundle)",
-          "published": "2026-06-03T17:44:18Z"
+          "published": "2026-06-03T17:44:18Z",
+          "topic": "version-pinning",
+          "do_this": "Pin the SDK to 2.1.3 before you upgrade; 2.2 cuts the default tool timeout to 30 seconds.",
+          "do_this_quote": "Version 2.2 lowers the default tool timeout from 120 to 30 seconds; stay on 2.1.3 to keep the old value."
         }
       ]
     }
   ]
 }
 ```
+
+**Topic.**
+- Give each article the `topic` it belongs to: copy the slug of one entry of the
+  bundle's `topics[]`. Choose the topic whose `summary` describes the problem
+  the story is about. Leave `topic` out when none does; do not force a match.
+
+**Action line.**
+- Give a `do_this` to the articles where the source supports one: a sentence
+  that tells the reader what to do this week. Use at most five in the recap.
+  A recap with none is valid.
+- Start from the articles with the highest `reader.actionable`. Open the
+  source page before you write the line. When it does not open, use only what
+  the article's `summary` says, and only when `summary_source` is
+  `content_excerpt`: that text is copied from the page.
+- Start the sentence with a verb and name the thing to change, check, or run:
+  "Pin X to 2.1.3 before you upgrade; 2.2 changes the default timeout." Keep it
+  between 25 and 200 characters.
+- Say something the title and summary do not. Do not write "try it", "read the
+  post", "consider", or "keep an eye on".
+- When `do_this` holds a number, a version, or a name with a number in it, copy
+  the source sentence that states it into `do_this_quote`, word for word. Join
+  two sentences with " ... " when the numbers are in two places. Remove the
+  number when the source does not state it.
+- Place each article that has a `do_this` among the first three of its category.
+
+**Story already covered.**
+- An article with `previously_covered` tells a story one of the last three
+  recaps carried; the value is that recap's id and `previous_title` its card.
+  Leave the article out, or, when it adds something new, open its `summary` with
+  what is new since then. Give it a card when the match is wrong.
 
 **Editorial guidance**
 - When an input article has `publisher_name` or `publisher_domain`, copy those
@@ -187,8 +222,15 @@ Write `data/weekly/<week>.json` (e.g. `data/weekly/2026-W23.json`):
 - Treat each category as a **weekly shift**, not a storage bucket. Its `summary`
   should make one clear pattern claim that the listed articles then support.
   Avoid vague labels such as "Other news" or categories defined only by source.
+- `topic`, `do_this` and `do_this_quote` go on an article only.
 - Never author or copy `problem`, `apply`, or `result` into recap JSON. Inline
   Playbook takeaways are overlaid deterministically after validation.
+
+Validate the English recap before you translate it, and fix it until it prints
+`ok`:
+```bash
+python .agents/skills/weekly-summary/scripts/build_weekly_index.py --check
+```
 
 ### 4. Write the localized recaps
 For each non-English language in `config/locales.json` (`ko`, `ru`, `zh-tw`), follow
@@ -210,6 +252,13 @@ Validates every recap against the schema and rebuilds
 static `/weekly/<week>` pages (`web/weekly/`) via
 `pipeline/render_static_pages.py`. It exits non-zero on a malformed recap —
 fix and re-run until clean. (`--check` validates without writing.)
+
+When you changed the English recap after step 4, a translation is stale and that
+language's email is not sent. Check each language, and redo step 4 for one that
+prints `RECAP_I18N_INVALID`:
+```bash
+python pipeline/recap_i18n.py check --kind weekly --id <week> --locale <locale>
+```
 
 ### 7. Post it (commit + push)
 ```bash

@@ -537,8 +537,8 @@
     "title": "Set reasoning effort per call type instead of one global setting",
     "area": "Cost & latency",
     "problem": "Running every agent call at maximum reasoning effort burns tokens on steps where extra reasoning barely moves accuracy.",
-    "apply": "Set an explicit low/medium/high reasoning-effort level per call type instead of one global setting — reserve high effort for tasks where the accuracy gap over medium is real, and default routine tool-calling or classification steps to medium or low.",
-    "result": "The piece reports medium effort typically holds 85-95% of max-effort benchmark performance at 50-70% of the token cost, and that Kimi K2.5's effort toggle cut tokens 25-30% with little accuracy change.",
+    "apply": "Set an explicit low/medium/high reasoning-effort level per call type instead of one global setting — reserve high effort for tasks where the accuracy gap over medium is real, and default routine tool-calling or classification steps to medium or low. Keep one level inside a conversation that relies on a prompt cache: a new effort setting can break the cached prefix.",
+    "result": "The article shows token use and accuracy both rising with effort, so lower effort on routine steps costs less. It also reports that Kimi's Toggle training method cut generated tokens by about 25-30% with little change in benchmark scores.",
     "effort": "low",
     "source": "sebastian_raschka",
     "source_url": "https://magazine.sebastianraschka.com/p/controlling-reasoning-effort-in-llms",
@@ -546,7 +546,7 @@
     "topic_url": "/topic/agent-cost",
     "evidence": {
       "kind": "source-measured",
-      "note": "Cites specific benchmark performance-retention and token-reduction figures reported for GPT-5.6/gpt-oss and Kimi K2.5."
+      "note": "The 25-30% is Kimi's own figure for a training method, measured on K2 Thinking. The article gives no savings figure for switching effort levels."
     },
     "edition_date": "2026-07-21"
   },
@@ -2247,7 +2247,7 @@
     "title": "Build new production agents on one shared harness with reusable skills",
     "area": "Orchestration",
     "problem": "Rebuilding the infrastructure and domain knowledge for each agent makes every new production agent slow to ship.",
-    "apply": "Put your agents on one shared harness and keep domain knowledge in reusable skills injected at runtime, the way Toyota North America runs its 50+ production agents on Deep Agents and LangGraph.",
+    "apply": "Put your agents on one shared harness and keep domain knowledge in reusable skills injected at runtime, the way Toyota North America, with 50+ agents in production, now builds new ones on Deep Agents and LangGraph.",
     "result": "Toyota reports that shipping a new agent now takes 4 days and 1 engineer, down from 6 months and 6 engineers.",
     "effort": "high",
     "source": "langchain_blog",
@@ -3633,9 +3633,9 @@
     "kind": "source-backed",
     "title": "Audit agent transcripts for silent prompt-cache breaks",
     "area": "Cost & latency",
-    "problem": "Adding or removing a tool, or touching the system prompt, invalidates the LLM provider's prompt cache, and the resulting re-billed tokens show up nowhere as an error — just a bigger invoice.",
-    "apply": "Diff consecutive turns in your agent transcripts for tool-list, system-prompt, or model changes, and flag the turn where a cache break occurs; that turn tells you exactly which change in your own harness triggered the invalidation.",
-    "result": "One operator found $620 re-billed across 123 sessions — 105M tokens charged twice, 4% of total spend — traced entirely to cache-breaking tool-list changes.",
+    "problem": "A changed prefix or an edited earlier turn breaks the LLM provider's prompt cache. The re-billed tokens raise no error, only a bigger invoice.",
+    "apply": "Diff consecutive turns in your agent transcripts for changes to the tool list, system prompt, model or earlier messages, and flag the turn where a cache break occurs. That turn shows which change in your harness caused it.",
+    "result": "One operator's 982 sessions re-read 151.2M tokens at cache-write prices: $737.41 at list price, 3.6% of $20,302.52 in total spend.",
     "effort": "low",
     "source": "hackernews_ai",
     "source_url": "https://replay.doctor/",
@@ -3643,7 +3643,7 @@
     "topic_url": "/topic/agent-cost",
     "evidence": {
       "kind": "source-measured",
-      "note": "The author reports these figures from auditing their own billed sessions."
+      "note": "The author's audit of their own sessions on one machine, at list price. Figures as the page stated them on December 25, 2026."
     },
     "edition_date": "2026-09-18"
   },

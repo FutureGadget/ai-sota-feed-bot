@@ -18,6 +18,8 @@
   var LOCALE_PREFIX = /^\/[a-z]{2}(?:-[a-z]{2})?(?=\/)/;
   var ROUTE = { '/daily': 'daily', '/weekly': 'weekly', '/storylines': 'storylines',
     '/playbook': 'playbook', '/map': 'map', '/foundations': 'foundations', '/community': 'community' };
+  // The sections each link of the site bar stands for.
+  var BAR_SECTIONS = { '/daily': ['daily', 'weekly'], '/map': ['map', 'playbook', 'foundations'] };
   var LABELS = { daily: tr('nav.daily', 'Daily recap'), weekly: tr('nav.weekly', 'Weekly recap'), storylines: tr('nav.storylines', 'Storylines'),
     playbook: tr('nav.playbook', 'Playbook'), map: tr('nav.map', 'Agent Know-How'), foundations: tr('nav.foundations', 'Foundations'),
     community: tr('nav.community', 'Community') };
@@ -144,17 +146,18 @@
     var el = panel(items().slice(0, 3), tr('updates.latest', 'Latest updates'), 'desk');
     el.id = 'editorialDeskLatest';
     if (!items().length) el.hidden = true;
-    nav.before(el);
-    document.querySelectorAll('.site-nav-fallback a[href]').forEach(function (a) {
-      a.querySelectorAll('.nav-update-dot, .nav-update-sr').forEach(function (n) { n.remove(); });
-      var section = ROUTE[a.getAttribute('href')];
-      var count = items().filter(function (i) { return i.section === section && fresh(i) && ['new', 'updated'].includes(status(i)); }).length;
-      if (!count) return;
-      var badge = node('span', 'nav-update-dot', String(count));
-      badge.setAttribute('aria-hidden', 'true');
-      a.appendChild(badge);
-      a.appendChild(node('span', 'nav-update-sr', ' ' + tr('chrome.unreadMany', '({count} new or updated items)', { count: count })));
-    });
+    nav.after(el);
+    document.querySelectorAll('.site-nav-fallback a[href]').forEach(function (a) { badge(a, [ROUTE[a.getAttribute('href')]]); });
+    document.querySelectorAll('.site-bar-nav a').forEach(function (a) { badge(a, BAR_SECTIONS[a.dataset.siteBarDestination] || []); });
+  }
+  function badge(a, sections) {
+    a.querySelectorAll('.nav-update-dot, .nav-update-sr').forEach(function (n) { n.remove(); });
+    var count = items().filter(function (i) { return sections.includes(i.section) && fresh(i) && ['new', 'updated'].includes(status(i)); }).length;
+    if (!count) return;
+    var dot = node('span', 'nav-update-dot', String(count));
+    dot.setAttribute('aria-hidden', 'true');
+    a.appendChild(dot);
+    a.appendChild(node('span', 'nav-update-sr', ' ' + tr('chrome.unreadMany', '({count} new or updated items)', { count: count })));
   }
   function renderCollection(host, section, limit, placement) {
     var filter = host.querySelector('[data-editorial-filter]').value;
@@ -286,7 +289,7 @@
     announce();
   });
   // "?locale=ko" on a localized home page (its dictionary names the language),
-  // so the desk reads in the page's language; pages with no dictionary stay English.
+  // so the menu reads in the page's language; pages with no dictionary stay English.
   function localeQuery() {
     var ui = window.UI;
     return ui && ui.locale && ui.locale !== ui.defaultLocale ? '?locale=' + encodeURIComponent(ui.locale) : '';
@@ -311,7 +314,7 @@
       markOpened(document.documentElement.dataset.editorialOpened);
       renderDesk(); renderSections(); announce();
     }).catch(function () {
-      var unavailable = tr('updates.unavailable', 'Updates are temporarily unavailable. Browse the Editor’s Desk sections or reload to try again.');
+      var unavailable = tr('updates.unavailable', 'Updates are temporarily unavailable. Open the menu to browse the sections, or reload to try again.');
       var archive = document.getElementById('editorialUpdates');
       if (archive) archive.textContent = unavailable;
       if (sectionPanel && !sectionPanel.dataset.filled) {
@@ -321,16 +324,6 @@
     });
   }
 
-  // Keep the knowledge-universe's independent topic visit log compatible.
-  var topic = location.pathname.match(/^(?:\/[a-z]{2}(?:-[a-z]{2})?)?\/topic\/([a-z0-9][a-z0-9-]{0,80})\/?$/);
-  if (topic) {
-    try {
-      var reads = JSON.parse(get('localStorage', 'ai_feed_topic_reads_v1') || '{}') || {};
-      reads[topic[1]] = Date.now();
-      Object.keys(reads).sort(function (a, b) { return reads[b] - reads[a]; }).slice(500).forEach(function (s) { delete reads[s]; });
-      set('localStorage', 'ai_feed_topic_reads_v1', JSON.stringify(reads));
-    } catch (e) {}
-  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
 })();

@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import * as reader from '../web/editorial-state.js';
 import { uiRuntime } from './ui_runtime.mjs';
 
-// web/nav-updates.js draws the Editor's Desk updates panels on every page. On a
+// web/nav-updates.js draws the menu's updates panels on every page. On a
 // localized home page it asks /api/updates for that page's language, and it
 // marks an item that kept its English text. These tests
 // run the real script in a sandbox against each generated page's own dictionary.
@@ -32,8 +32,7 @@ class Element {
   querySelectorAll() { return []; }
   addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
   fire(type) { (this.listeners[type] || []).forEach((fn) => fn({ type, target: this })); }
-  before(sibling) { this.inserted = sibling; }
-  after(sibling) { this.placed = [...(this.placed || []), sibling]; }
+  after(sibling) { this.inserted = sibling; this.placed = [...(this.placed || []), sibling]; }
   get classList() { return { add: () => {} }; }
   find(predicate, out = []) {
     if (predicate(this)) out.push(this);
@@ -247,7 +246,7 @@ test('when the catalog fails, the mounted panel stays and says so', async () => 
   const [panel] = page.chrome.placed;
   assert.equal(page.chrome.placed.length, 1);
   assert.equal(panel.find((el) => el.className === 'editorial-empty')[0].textContent,
-    'Updates are temporarily unavailable. Browse the Editor’s Desk sections or reload to try again.');
+    'Updates are temporarily unavailable. Open the menu to browse the sections, or reload to try again.');
 });
 
 test('a page outside the section roots gets no panel', async () => {

@@ -66,8 +66,8 @@ so an English-only story page never switches a Korean reader to English.
 
 | support | when | surfaces |
 | --- | --- | --- |
-| `ready` | secure context with a service worker, `PushManager` and `Notification`, and not an iOS browser tab | Desk section; the app card when installed |
-| `needs-app` | install state `ios` (iPhone or iPad Safari, Chrome or Edge on iOS) | Desk section with directions and an Add to Home Screen link |
+| `ready` | secure context with a service worker, `PushManager` and `Notification`, and not an iOS browser tab | Menu section; the app card when installed |
+| `needs-app` | install state `ios` (iPhone or iPad Safari, Chrome or Edge on iOS) | Menu section with directions and an Add to Home Screen link |
 | `none` | everything else | nothing |
 
 - **App card.** In the installed app (install state `installed`), under the site
@@ -76,24 +76,24 @@ so an English-only story page never switches a Korean reader to English.
   unanswered, notifications are off, Not now was never tapped, and the Paste
   card is not offered. The Paste card comes first; the two never show together.
   After **Turn on** it says "Notifications are on" for 2.5 seconds, then leaves.
-  Turning notifications on from Editor's Desk removes it at once: `turnOn`
+  Turning notifications on from the menu removes it at once: `turnOn`
   fires `ai-feed-push-on` on window, and the card listens for it.
 - **iPhone install sheet.** Before install, the sheet's preview draws a
   front-page notification banner and says notifications can be turned on in
   the app, only where `vapidKey()` returns a key
   ([Home Screen install](home-screen-install.md#install-preview)).
-- **Editor's Desk.** A Notifications group after Move reading data: one
+- **The menu.** A Notifications group after Settings: one
   sentence on what arrives, the master switch "Notifications on this device",
   and when on, the four trigger switches plus Pause notifications. The Watchlist
   row says "Watch a topic from any story to get these" while the Watchlist is
   empty. A denied permission shows the master switch off and disabled, with
   directions to allow it in Settings.
 
-| App card | Card after Turn on | Desk, on |
+| App card | Card after Turn on | Menu, on |
 | --- | --- | --- |
 | ![App card](../assets/push-notifications-2026-12-04/app-card-en-light.png) | ![Notifications are on](../assets/push-notifications-2026-12-04/app-card-on-en-light.png) | ![Desk with switches](../assets/push-notifications-2026-12-04/desk-on-en-light.png) |
 
-| Desk, off | Desk, paused | iPhone Safari |
+| Menu, off | Menu, paused | iPhone Safari |
 | --- | --- | --- |
 | ![Desk, off](../assets/push-notifications-2026-12-04/desk-off-en-light.png) | ![Desk, paused](../assets/push-notifications-2026-12-04/desk-paused-en-light.png) | ![Needs the Home Screen app](../assets/push-notifications-2026-12-04/desk-needs-app-en-light.png) |
 

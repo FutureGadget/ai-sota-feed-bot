@@ -31,16 +31,14 @@
   <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
   <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site-chrome.css?v=20261225-comfort" />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
   <script>
     window.UI = {
       "locale": "en",
       "defaultLocale": "en",
       "strings": {
-        "chrome.barNav": "Site sections",
-        "chrome.desk": "Editor's Desk",
-        "chrome.deskOpen": "Open Editor's Desk",
-        "chrome.deskShort": "Desk",
+        "chrome.menu": "Menu",
+        "chrome.pageActions": "Page actions",
         "chrome.settings": "Settings",
         "chrome.themeToggle": "Toggle theme",
         "chrome.unreadMany": "({count} new or updated items)",
@@ -66,32 +64,15 @@
         "install.stepViewMoreAdd": "Tap {viewMore} View More, then {add} Add to Home Screen. Keep Open as Web App on and tap Add.",
         "install.title": "Put LLM Digest on your Home Screen",
         "language.keep": "Keep English",
-        "nav.desc.community": "The recaps, retold as threads by the agent",
-        "nav.desc.daily": "What changed today",
-        "nav.desc.foundations": "Durable concept explainers",
-        "nav.desc.home": "Ranked changes to your agent stack",
-        "nav.desc.map": "Essential know-how for production agents",
-        "nav.desc.models": "Model pricing and capability radar",
-        "nav.desc.playbook": "Actionable engineering lessons",
-        "nav.desc.skills": "Agent skills ranked by adoption",
-        "nav.desc.storylines": "Developing stories over time",
-        "nav.desc.subscribe": "Get the brief by email",
-        "nav.desc.voices": "Practitioner voices worth following",
-        "nav.desc.weekly": "What you missed this week",
-        "nav.group.apply": "Apply",
-        "nav.group.catchUp": "Catch up",
-        "nav.group.follow": "Follow",
-        "nav.group.more": "More",
-        "nav.group.understand": "Understand",
         "push.blocked": "Notifications are blocked for LLM Digest. Allow them in Settings, then try again.",
-        "push.cardBody": "One notification at a time, quiet from 10 pm to 7 am. Change it anytime in Editor's Desk.",
+        "push.cardBody": "One notification at a time, quiet from 10 pm to 7 am. Change it anytime in the menu.",
         "push.cardTitle": "Get notified about front-page stories and your Watchlist",
         "push.failed": "Couldn't turn on notifications. Check your connection and try again.",
         "push.front": "Front page",
         "push.frontHint": "A story joins the top five",
         "push.hint": "Front-page stories, your Watchlist and the storylines you follow. Several at once arrive as one, and nothing comes between 10 pm and 7 am.",
         "push.master": "Notifications on this device",
-        "push.needsApp": "On iPhone, notifications work in the Home Screen app. Add LLM Digest to your Home Screen, open it there, and turn them on in Editor's Desk.",
+        "push.needsApp": "On iPhone, notifications work in the Home Screen app. Add LLM Digest to your Home Screen, open it there, and turn them on in the menu.",
         "push.noteFront": "New on the front page",
         "push.pause": "Pause notifications",
         "push.pauseHint": "Keep these settings and send nothing until you turn this off",
@@ -102,7 +83,7 @@
         "push.storylinesHint": "A storyline you follow gets a new story",
         "push.title": "Notifications",
         "push.turnOn": "Turn on",
-        "push.turnedOn": "Notifications are on. Change them anytime in Editor's Desk.",
+        "push.turnedOn": "Notifications are on. Change them anytime in the menu.",
         "push.watch": "Watchlist",
         "push.watchEmpty": "Watch a topic from any story to get these",
         "push.watchHint": "New stories about topics you watch",
@@ -162,8 +143,8 @@
         "transfer.hintBrowser": "Your saved stories, Watchlist and follows stay in this browser. Copy them here, then paste them in the other one.",
         "transfer.import": "Add",
         "transfer.loadFailed": "Couldn't open this. Check your connection and try again.",
-        "transfer.noCode": "Nothing to paste yet. In the other browser, open Editor's Desk and tap Copy reading data, then come back.",
-        "transfer.noCodeApp": "In Safari, open Editor's Desk and tap Copy reading data, then come back.",
+        "transfer.noCode": "Nothing to paste yet. In the other browser, open the menu and tap Copy reading data, then come back.",
+        "transfer.noCodeApp": "In Safari, open the menu and tap Copy reading data, then come back.",
         "transfer.notNow": "Not now",
         "transfer.nothingNew": "Nothing new to add. It is already here.",
         "transfer.partFollows": "followed storylines",
@@ -228,7 +209,7 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <script defer src="/site-chrome.js?v=20261225-comfort"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
   <style>
     /* Email digest: Basecoat (Lyra) + Tailwind utilities, see ui/site.css.
        Only what utilities cannot express lives here. */
@@ -240,28 +221,35 @@
     <header class="site-chrome" data-site-section="/subscribe">
       <div class="site-bar">
         <a class="site-brand" href="/" aria-label="LLM Digest home"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="Site sections">
+          <a href="/" data-site-bar-destination="/"><span class="site-bar-nav-label">Today</span></a>
+          <a href="/daily" data-site-bar-destination="/daily"><span class="site-bar-nav-label">Recaps</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">Agent Know-How</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">Models</span></a>
+        </nav>
         <div class="site-bar-actions">
           <a class="site-subscribe-action" href="/subscribe" aria-label="Subscribe to the email digest" data-subscribe-channel="email" data-subscribe-placement="header" aria-current="page">Subscribe</a>
-          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false" aria-label="Open Editor&#x27;s Desk">Editor&#x27;s Desk</button>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">Menu</button>
         </div>
       </div>
       <div class="site-page-heading">
         <h1>Email digest</h1>
         <p>The daily brief and weekly recap, by email.</p>
       </div>
-      <nav class="site-nav-fallback" aria-label="LLM Digest">
-        <a href="/" data-site-destination="/">Live feed</a>
-        <a href="/daily" data-site-destination="/daily">Daily recap</a>
-        <a href="/weekly" data-site-destination="/weekly">Weekly recap</a>
-        <a href="/community" data-site-destination="/community">Community</a>
-        <a href="/storylines" data-site-destination="/storylines">Storylines</a>
-        <a href="/playbook" data-site-destination="/playbook">Playbook</a>
-        <a href="/map" data-site-destination="/map">Agent Know-How</a>
-        <a href="/foundations" data-site-destination="/foundations">Foundations</a>
-        <a href="/models" data-site-destination="/models">Model Radar</a>
-        <a href="/skills" data-site-destination="/skills">Skill Radar</a>
-        <a href="/voices" data-site-destination="/voices">Voices</a>
-        <a href="/subscribe" data-site-destination="/subscribe" aria-current="page">Email digest</a>
+      <nav class="site-nav-fallback" aria-label="Menu">
+        <div class="site-nav-main">
+          <a href="/" data-site-destination="/"><span class="site-nav-text">Today</span><span class="site-nav-desc">Ranked changes to your agent stack</span></a>
+          <a href="/daily" data-site-destination="/daily"><span class="site-nav-text">Recaps</span><span class="site-nav-desc">What changed today</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">Agent Know-How</span><span class="site-nav-desc">Essential know-how for production agents</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">Models</span><span class="site-nav-desc">Model prices and capability</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">Actionable engineering lessons</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">Foundations</span><span class="site-nav-desc">Durable concept explainers</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">Storylines</span><span class="site-nav-desc">Developing stories over time</span></a>
+          <a href="/weekly" data-site-destination="/weekly"><span class="site-nav-text">Weekly recap</span><span class="site-nav-desc">What you missed this week</span></a>
+          <a href="/subscribe" data-site-destination="/subscribe" aria-current="page" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">Email digest</span><span class="site-nav-desc">Get the brief by email</span></a>
+        </div>
       </nav>
       <div class="site-actions-fallback" aria-label="Page actions">
         <a class="site-language-action" href="/ko/subscribe" data-language-link data-language-locale="ko" hidden data-language-offer="이 페이지는 한국어로도 볼 수 있습니다." data-language-read="한국어로 읽기 →" aria-label="Read this page in Korean" title="Read in Korean"><span class="ico ico-globe" aria-hidden="true"></span><span>KO</span></a>
@@ -323,9 +311,29 @@
       </div>
     </section>
 
-    <footer class="mt-10 border-t pt-4 text-sm text-ink-muted">
-      Your address is stored by the email provider, not in this public repository.
-      <a href="/">Return to the live feed.</a>
+    <p class="site-page-note">Your address is stored by the email provider, not in this public repository.</p>
+
+    <footer class="site-footer">
+      <p>What changed in your agent stack: models, prices, breaking releases.</p>
+      <nav aria-label="Site links">
+        <ul>
+          <li><a href="/">Today</a></li>
+          <li><a href="/daily">Daily recap</a></li>
+          <li><a href="/weekly">Weekly recap</a></li>
+          <li><a href="/map">Agent Know-How</a></li>
+          <li><a href="/playbook">Playbook</a></li>
+          <li><a href="/foundations">Foundations</a></li>
+          <li><a href="/models">Models</a></li>
+          <li><a href="/storylines">Storylines</a></li>
+          <li><a href="/skills">Skill Radar</a></li>
+          <li><a href="/community">Community</a></li>
+          <li><a href="/voices">Voices</a></li>
+          <li><a href="/updates">Updates</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">Email digest</a></li>
+          <li><a href="/#homeProblemsHead">What are you trying to fix?</a></li>
+        </ul>
+      </nav>
     </footer>
   </main>
 

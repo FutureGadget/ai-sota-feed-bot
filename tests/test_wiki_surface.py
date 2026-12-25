@@ -152,14 +152,15 @@ class MapBodyTest(unittest.TestCase):
     def test_hero_readout_counts(self) -> None:
         self.assertIn("The essential know-how for production-grade agents", self.body)
         self.assertIn("2 topics", self.body)
-        self.assertIn("1 problem area", self.body)
+        self.assertIn("1 problem<", self.body)
 
 
 class TopicBodyTest(unittest.TestCase):
     def test_obstacle_readout_hero(self) -> None:
         hero = render.wiki_topic_hero(OBSTACLE)
         self.assertIn('class="wiki-headline"', hero)
-        self.assertIn("<h2", hero)  # topbar already owns the page <h1>
+        self.assertIn(f'<h1 class="wiki-headline">{OBSTACLE["title"]}</h1>', hero)
+        self.assertIn('<a href="/map">Agent Know-How</a>', hero)
         self.assertIn('<span class="on">Obstacle</span>', hero)
         self.assertIn("memory", hero)
         self.assertIn("active", hero)
@@ -215,20 +216,25 @@ class TopicEntriesTest(unittest.TestCase):
     def test_hero_counts_entries(self) -> None:
         self.assertIn("6 entries", render.wiki_topic_hero(TOPIC))
 
-    def test_latest_updates_link_to_entry_anchors(self) -> None:
-        self.assertIn("Latest updates", self.body)
+    def test_the_newest_findings_link_to_entry_anchors(self) -> None:
         self.assertIn('href="/topic/agent-memory#2026-09-09-entry-0"', self.body)
         self.assertIn("Sep 9, 2026", self.body)
         # Only the newest five are listed up top.
-        latest = self.body[self.body.index("topic-latest"):self.body.index("State of the art")]
+        latest = self.body[self.body.index("topic-findings"):self.body.index('id="developments"')]
         self.assertNotIn("Development 5", latest)
 
-    def test_order_lead_latest_overview_developments(self) -> None:
+    def test_order_lead_findings_overview_evidence(self) -> None:
         b = self.body
-        self.assertLess(b.index("topic-lead"), b.index("topic-latest"))
-        self.assertLess(b.index("topic-latest"), b.index("State of the art"))
-        self.assertLess(b.index("State of the art"), b.index('id="developments"'))
-        self.assertLess(b.index('id="developments"'), b.index("topic-evidence"))
+        self.assertLess(b.index("topic-lead"), b.index("topic-findings"))
+        self.assertLess(b.index("topic-findings"), b.index('id="developments"'))
+        self.assertLess(b.index('id="developments"'), b.index("State of the art"))
+        self.assertLess(b.index("State of the art"), b.index("topic-evidence"))
+
+    def test_every_finding_in_full_is_folded_and_the_newest_titles_are_not(self) -> None:
+        fold = self.body.index('<details class="topic-more topic-developments"')
+        self.assertLess(self.body.index("Development 4"), fold)
+        self.assertGreater(self.body.index('class="wiki-entry"'), fold)
+        self.assertIn("Read all 6 in full, by theme", self.body)
 
     def test_entries_grouped_by_theme_with_older_ones_collapsed(self) -> None:
         self.assertIn('href="#theme-tiered">Tiered memory stores<span class="count">5</span>', self.body)
@@ -254,6 +260,43 @@ class TopicEntriesTest(unittest.TestCase):
         self.assertIn(".wiki-entry { margin:0; padding:1.05rem 0 1.1rem; border:0;", render.WIKI_PAGE_CSS)
 
 
+class TopicGuideTest(unittest.TestCase):
+    GUIDED = dict(
+        TOPIC,
+        question="How do I give my agent memory?",
+        guide={
+            "week": {"html": "<ul><li><strong>Day one:</strong> Log recall.</li></ul>"},
+            "steps": [
+                {"n": 1, "title": "Measure recall", "html": "<p><strong>Do:</strong> Ask.</p>"},
+                {"n": None, "title": "When to stop", "html": "<p>When recall holds.</p>"},
+            ],
+        },
+    )
+
+    def technique(self, cid: str) -> render.topic_links.Technique:
+        text = {"title": cid, "problem": "P", "apply": "A", "result": "R"}
+        return render.topic_links.Technique(cid, "2026-09-01", text, None, "low", "source-measured", "x", "https://example.com/x")
+
+    def test_guide_then_techniques_then_findings_then_essay(self) -> None:
+        links = render.topic_links.TopicLinks(techniques={"agent-memory": [self.technique(f"pb-{c}") for c in "abcd"]})
+        body = render.render_topic_body(self.GUIDED, NODES, links)
+        order = [body.index(mark) for mark in (
+            'id="what-to-do"', "Log recall.", 'id="step-1"', "Measure recall", "When to stop",
+            'id="techniques"', "Browse all 4 techniques", 'id="pb-a"', 'id="pb-d"',
+            "topic-findings", "first-class architecture problem", "State of the art",
+        )]
+        self.assertEqual(order, sorted(order))
+        self.assertIn('<details class="topic-more topic-techniques" id="techniques">', body)
+        self.assertNotIn("topic-lead", body)
+
+    def test_the_browser_title_is_the_question_and_the_page_has_one_h1(self) -> None:
+        for node, title in ((self.GUIDED, "How do I give my agent memory?"), (TOPIC, f'{TOPIC["title"]} — agent engineering')):
+            html = render.topic_page_html("https://example.test", "agent-memory", node, NODES, render.topic_links.TopicLinks())
+            self.assertIn(f"<title>{title} | LLM Digest</title>", html)
+            self.assertEqual(html.count("<h1"), 1)
+            self.assertIn(f'<h1 class="wiki-headline">{TOPIC["title"]}</h1>', html)
+
+
 class MapRecentTest(unittest.TestCase):
     def test_recently_filed_and_row_meta(self) -> None:
         wiki = dict(
@@ -270,7 +313,8 @@ class MapRecentTest(unittest.TestCase):
         self.assertIn('href="/topic/agent-memory#2026-09-09-entry-0"', body)
         self.assertNotIn("Ghost", body)
         self.assertIn('<p class="map-row-meta">6 entries · updated Jun 21, 2026</p>', body)
-        self.assertLess(body.index("recently-filed"), body.index("knowledge-universe"))
+        self.assertLess(body.index("map-row"), body.index("recently-filed"))
+        self.assertNotIn("universe", body)
 
 
 if __name__ == "__main__":

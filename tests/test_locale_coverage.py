@@ -18,7 +18,6 @@ import render_static_pages  # noqa: E402
 
 COPY_TABLES = {
     "pipeline/render_static_pages.py RECAP_COPY": render_static_pages.RECAP_COPY,
-    "pipeline/render_static_pages.py FOOTER_COPY": render_static_pages.FOOTER_COPY,
     "pipeline/community.py COPY": community.COPY,
 }
 # Email copy (config/email/<code>.json) has its own stricter test: tests/test_email_copy.py.

@@ -29,11 +29,11 @@ the Home Screen app starts with empty storage (see
 
 ## Surfaces
 
-- Editor's Desk, first row, above "Latest updates": one full-width button,
+- The menu, under Settings: one full-width button,
   "Install app" (`prompt`) or "Add to Home Screen" (`ios`), with the hint "Open
   LLM Digest from your Home Screen like an app". Hidden in `installed` and
-  `none`; follows `onChange`. It is the only install control in the Desk. The
-  Desk closes only after `prompt()` ran or the sheet module loaded.
+  `none`; follows `onChange`. It is the only install control in the menu. The
+  menu closes only after `prompt()` ran or the sheet module loaded.
 - Home feed card: third in `onboardingHtml() || subscribeNudgeHtml() ||
   installCardHtml()`. Shows when the state is `prompt` or `ios`, the pointer is
   coarse, the viewport is under 768px, the reader visited on 3 different days
@@ -165,7 +165,7 @@ confirms them on a device. The step text lives in `config/ui/<code>.json`
 placeholders where the icons go; `tests/test_install.mjs` checks that each step
 names only icons the sheet draws.
 
-| Safari 27 | Safari 26 | Desk install row |
+| Safari 27 | Safari 26 | Menu install row |
 | --- | --- | --- |
 | ![Safari 27 steps](../assets/reader-transfer-2026-12-04/install-sheet-ios27-en-light.png) | ![Safari 26 steps](../assets/reader-transfer-2026-12-04/install-sheet-ios26-en-light.png) | ![Add to Home Screen row in the Desk](../assets/reader-transfer-2026-12-04/desk-install-row-en-light.png) |
 

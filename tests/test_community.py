@@ -90,19 +90,10 @@ class CommunityRenderTest(unittest.TestCase):
         self.assertIn("Fictional thread", html)
         self.assertIn("Comments (3)", html)
         self.assertIn('href="/daily/2026-01-02"', html)
-
-    def test_teaser_links_to_post_and_quotes_top_comment(self):
-        html = community.render_teaser(POST, "daily", "2026-01-02", "en")
-        self.assertIn('href="/community/daily/2026-01-02"', html)
-        self.assertIn("top comment", html)
-        self.assertIn("3 comments", html)
-        ko_body = community.render_post_body(POST, RECAP, "daily", "2026-01-02", "ko")
-        self.assertIn('href="/daily/2026-01-02"', ko_body)
-        ko = community.render_teaser(POST, "daily", "2026-01-02", "ko")
-        self.assertIn('href="/ko/community/daily/2026-01-02"', ko)
+        ko = community.render_post_body(POST, RECAP, "daily", "2026-01-02", "ko")
+        self.assertIn('href="/daily/2026-01-02"', ko)
 
     def test_missing_post_or_locale_renders_nothing(self):
-        self.assertEqual(community.render_teaser(None, "daily", "2026-01-02", "en"), "")
         only_en = copy.deepcopy(POST)
         del only_en["threads"]["ko"]
         self.assertEqual(community.render_post_body(only_en, RECAP, "daily", "2026-01-02", "ko"), "")
@@ -136,18 +127,6 @@ class CommunitySurfaceTest(unittest.TestCase):
         ):
             with self.subTest(path=path):
                 self.assertTrue(any(p.search(path) for p in patterns), path)
-
-    def test_email_block_links_to_the_thread(self):
-        import publish.publish_email as email
-
-        cfg = email.load_config()
-        rows = community.iter_posts()
-        self.assertTrue(rows, "expected at least one committed community post")
-        row = rows[0]
-        block = email.render_community_email(cfg, row["kind"], row["edition"])
-        self.assertIn("From the community", block)
-        self.assertIn(f"/community/{row['kind']}/{row['edition']}?utm_source=", block)
-        self.assertEqual(email.render_community_email(cfg, "daily", "1999-01-01"), "")
 
     def test_recap_skills_run_the_community_step(self):
         for kind in ("daily", "weekly"):

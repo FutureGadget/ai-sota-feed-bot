@@ -28,10 +28,11 @@ try:
     import deck_candidates
     import deck_quality
     import deck_select
+    import editorial
 except ModuleNotFoundError as exc:  # pragma: no cover - package-style import
-    if exc.name not in {"deck_candidates", "deck_quality", "deck_select"}:
+    if exc.name not in {"deck_candidates", "deck_quality", "deck_select", "editorial"}:
         raise
-    from pipeline import deck_candidates, deck_quality, deck_select
+    from pipeline import deck_candidates, deck_quality, deck_select, editorial
 
 # An item published before the window can still be a late arrival when it was
 # published at most this many days before the window start.
@@ -244,6 +245,28 @@ def previous_bundle_cutoff(input_dir: Path, bundle_id: str) -> datetime | None:
         if cutoff is not None:
             return cutoff
     return None
+
+
+def mark_previously_covered(articles: list[dict[str, Any]], recap_dir: Path, bundle_id: str, lookback: int = 3) -> int:
+    """Mark each article whose story one of the last ``lookback`` recaps before ``bundle_id`` carried.
+
+    ``previously_covered`` is that recap's id and ``previous_title`` its card,
+    so the agent can tell a repeat from a new development. Returns how many.
+    """
+    ids = sorted(p.stem for p in Path(recap_dir).glob("*.json") if _BUNDLE_ID_RE.match(p.stem) and p.stem < bundle_id)
+    earlier = []
+    for recap_id in ids[-lookback:]:
+        recap = json.loads((Path(recap_dir) / f"{recap_id}.json").read_text(encoding="utf-8"))
+        for category in recap.get("categories") or []:
+            earlier += [{**card, "recap_id": recap_id} for card in category.get("articles") or []]
+    match = editorial.same_story_matcher(earlier)
+    marked = 0
+    for article in articles:
+        old = match(article)
+        if old:
+            article.update(previously_covered=old["recap_id"], previous_title=old.get("title"))
+            marked += 1
+    return marked
 
 
 def runs_through(index: Any, end: datetime, parse_ts: Callable[[Any], datetime | None]) -> datetime | None:

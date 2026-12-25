@@ -508,9 +508,9 @@ still shapes the run ranking. A card's `reader_score` measures staleness at
 the pool's first sighting, not at request time, so a story does not lose its
 place as it ages.
 
-## Editor's Desk inserts
+## Storyline notice
 
-One Editor's Desk insert remains: the notice that a storyline the reader
+One insert remains: the notice that a storyline the reader
 follows moved ("A storyline you follow moved", with a link to the thread and a
 "Mark as seen" control). It follows the last story of the brief, never inside
 it or inside the folded pool, and needs `/api/storylines`, which the page also

@@ -89,8 +89,8 @@ reordered list, a new evidence link) refreshes the artifact with no model call.
 
 Translate reader-facing editorial text:
 
-- recap titles, intros, highlights, category names, summaries, and article
-  summaries
+- recap titles, intros, highlights, category names, summaries, article
+  summaries, and an article's action line (`do_this`)
 - story brief titles, summaries, why-it-matters text, release highlights, and
   related-section labels
 - storyline editorial overlays and item notes
@@ -183,8 +183,8 @@ data/i18n/ko/foundations/context-compaction-safety.json
 ```
 
 The daily and weekly artifacts are field-complete for their source recaps: they
-translate the title, intro, highlights, category names/summaries, and article
-titles/summaries. The renderer overlays those fields onto the English recap
+translate the title, intro, highlights, category names/summaries, article
+titles/summaries, and `do_this` on each article whose English version has one. The renderer overlays those fields onto the English recap
 object and preserves source URLs, publication dates, source names, slugs, and
 story links from the English data.
 
