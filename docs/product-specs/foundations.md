@@ -42,6 +42,9 @@ detail lives only there; the explanation names a study once, with its key
 number. A source that arrived through a feed story carries that story's `sid`,
 so one entry links both the primary source and its `/story` permalink.
 
+The curator opens each source before citing it, and adds no entry for a page it
+cannot open or that does not support the claim.
+
 Explanation must be careful and source-grounded. Application guidance should be
 opinionated: what to do, what to test, and what mistake to avoid.
 
