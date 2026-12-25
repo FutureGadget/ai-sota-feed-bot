@@ -1,8 +1,8 @@
 {
   "locale": "ko",
   "source_path": "/foundations/agent-memory-evaluation",
-  "source_hash": "0461936ebeece7c155a2bfca8d4a1f4daa6aca4cb8fc0d40c44f5a7a0caa01ac",
-  "translated_at": "2026-12-07T15:47:22.144703+00:00",
+  "source_hash": "c503a805e215af99ba7c97066df5310274e256205ed33a1bec8925e44b268d63",
+  "translated_at": "2026-12-25T18:16:53.118427+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "agent-memory-evaluation",
@@ -12,8 +12,8 @@
   "status": "active",
   "cluster": "evaluation",
   "cluster_label": "Evals and reliability",
-  "updated": "2026-12-02",
-  "latest_evidence_added": "2026-12-02",
+  "updated": "2026-12-26",
+  "latest_evidence_added": "2026-12-26",
   "audience": "strong-software-engineer",
   "math_depth": "",
   "sections": [
@@ -35,7 +35,7 @@
     },
     {
       "heading": "How to apply",
-      "html": "<ul><li><strong>자신의 모델과 작업에서 메모리 없는 대조군과 비교해 측정한다.</strong> 하나의 메커니즘에서 +16.1pp부터 0.0pp까지 편차가 나므로, 다른 사람의 결과는 내 환경에 대해 알려 주는 것이 적다.</li><li><strong>회상 정확도에서 멈추지 않는다.</strong> 검색된 메모리가 관련 없는 작업의 행동을 바꾸는지 확인하는 검사를 추가한다. 올바른 검색도 에이전트를 더 나쁘게 만들 수 있다.</li><li><strong>메모리 페이로드 크기를 모델에 맞춘다.</strong> 일부 모델에서는 간결한 핵심 세트와 선별 검색이 전체 가이드라인 세트보다 나았다. 메모리가 도움이 될 때도 \"메모리를 더 많이\"가 안전한 기본값은 아니다.</li><li><strong>리더보드 순위는 출발점으로 본다.</strong> 공개 최고 점수는 58.02/100이고 트랙 간 비교는 명시적으로 무효이므로, 상위 순위가 내 작업에 그대로 적용되지 않는다.</li><li><strong>모델을 교체하면 다시 테스트한다.</strong> 메모리 효과는 모델마다 다르므로 모델을 업그레이드하거나 바꾸면 이전 메모리 A/B 결과는 효력을 잃는다.</li><li><strong>각 교훈의 출처 기록을 보존한다.</strong> 에이전트나 사람이 확인할 수 있도록 궤적 ID와 결과를 교훈 옆에 저장한다.</li><li><strong>메모리 쓰기를 회귀 프로브로 통제한다.</strong> 후보 교훈을 커밋하기 전에 임시 상태에서 그 교훈을 적용해 보관된 작업을 재생한다.</li><li><strong>각 노트에 전제를 저장하고 읽을 때 다시 확인한다.</strong> \"이 레코드가 아직 이 값을 갖고 있는가?\" 같은 읽기 전용 쿼리로 조용한 드리프트를 잡을 수 있다. StaleWorld에서 전제를 확인하는 복구는 TTL보다 19포인트 앞섰다.</li><li><strong>리셋이 아니라 시퀀스로 평가한다.</strong> 한 세션에서 작업을 연달아 실행한다. DeepSeek v4 Pro는 작업별 평가가 가리는 5.9pp를 잃었다.</li></ul>"
+      "html": "<ul><li><strong>자신의 모델과 태스크에서 메모리가 없는 대조군과 비교해 측정하라.</strong> 한 메커니즘에서 +16.1pp부터 0.0pp까지 결과가 갈리므로, 다른 사람의 결과로는 내 환경의 효과를 거의 알 수 없다.</li><li><strong>recall 정확도에서 멈추지 마라.</strong> 가져온 메모리가 관련 없는 태스크에서 행동을 바꾸는지도 점검해야 한다. 검색이 정확해도 에이전트가 나빠질 수 있다.</li><li><strong>파인튜닝에 투자하기 전에 리랭킹부터 시도하라.</strong> 토큰 예산이 빠듯할 때 제로샷 cross-encoder 리랭커는 512 토큰에서 11.0-22.6pp를 끌어올렸고, 파인튜닝은 추가 이득이 없었다. 예산이 다 채워지지 않으면 후보 풀을 넓혀라.</li><li><strong>메모리 페이로드 크기를 모델에 맞춰라.</strong> 일부 모델에서는 간결한 핵심 세트에 표적 검색을 더한 방식이 전체 가이드라인 세트보다 나았다.</li><li><strong>리더보드 순위는 출발점으로만 보라.</strong> 공개된 최고 점수는 58.02/100이며, 상위 순위가 내 태스크에서도 유지되지는 않는다.</li><li><strong>모델을 바꾸면 다시 테스트하라.</strong> 메모리의 효과는 모델마다 다르므로, 모델을 교체하면 이전 A/B 결과는 유효하지 않다.</li><li><strong>각 교훈의 출처를 보관하라.</strong> 에이전트나 사람이 확인할 수 있도록 궤적 ID와 결과를 교훈 옆에 저장한다.</li><li><strong>메모리 쓰기는 회귀 프로브로 통제하라.</strong> 후보 교훈을 확정하기 전에 임시 상태에 적용한 채로 보관해 둔 태스크를 재실행한다.</li><li><strong>각 노트에 전제를 함께 저장하고 읽을 때 다시 확인하라.</strong> \"이 레코드가 아직 이 값을 갖고 있는가?\" 같은 읽기 전용 쿼리로 조용히 일어나는 드리프트를 잡을 수 있다. StaleWorld에서는 전제를 확인하는 복구가 TTL보다 19포인트 앞섰다.</li><li><strong>리셋하지 말고 시퀀스로 평가하라.</strong> DeepSeek v4 Pro는 태스크별 평가에서는 드러나지 않는 5.9pp 하락을 보였다.</li></ul>"
     },
     {
       "heading": "Failure modes",
@@ -47,6 +47,16 @@
     }
   ],
   "evidence": [
+    {
+      "id": "token-budget-2026-memory-retrieval",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "What Matters Under a Token Budget? An Empirical Study of Conversational Memory Retrieval",
+      "note": "Accenture Research preprint on LongMemEval and LoCoMo with history budgets of 512-8192 tokens. At 512 tokens, cross-encoder reranking of a hybrid top-50 pool raised answer accuracy 22.6pp on LongMemEval and 11.0pp on LoCoMo. Supervised fine-tuning showed no advantage over zero-shot reranking in any of four conditions. At 2048 tokens on LoCoMo the top-50 pool underfilled the budget; top-100 lifted accuracy from 60.0% to 66.0%.",
+      "added": "2026-12-26",
+      "url": "http://arxiv.org/abs/2612.40094",
+      "sid": "a3b4cf989cbaa878"
+    },
     {
       "id": "staleworld-2026-derivation-certificate-memory",
       "kind": "benchmark-result",
@@ -155,7 +165,7 @@
       "sections[1].html": "600acdc0682ae396",
       "sections[2].html": "1b298dd79d059370",
       "sections[3].html": "fbacc627baa2d1c4",
-      "sections[4].html": "1c3db47c2b86a74f",
+      "sections[4].html": "c6d96df8f6ee1d29",
       "sections[5].html": "86936a22ee19db7e",
       "sections[6].html": "ab2b7306ac49d5ca"
     }
