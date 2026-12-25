@@ -5477,16 +5477,32 @@ def model_completeness_score(m: dict) -> tuple:
 
 
 def pick_primary_model(group: list[dict]) -> dict:
-    """The row a /models/<slug> page's identity/scores are drawn from - the
-    most complete row in the group (see model_completeness_score), first
-    encountered on ties so the choice is stable given a stable input order."""
-    best = group[0]
-    best_score = model_completeness_score(best)
-    for m in group[1:]:
-        score = model_completeness_score(m)
-        if score > best_score:
-            best, best_score = m, score
-    return best
+    """The one row that stands for a model everywhere: its detail page, the
+    /models list and /models/compare. The highest intelligence index wins, then
+    the most complete row (see model_completeness_score), then input order."""
+    def rank(m: dict) -> tuple:
+        index = m.get("aa_intelligence_index")
+        return (-1 if index is None else index, model_completeness_score(m))
+
+    return max(group, key=rank)
+
+
+def mark_primary_models(models: list[dict]) -> None:
+    """Stamp `primary` on each model's chosen row, the row both client pages
+    read, so no page chooses for itself. Facts about the model rather than the
+    effort level come from its most complete sibling when that row lacks them."""
+    for group in group_models_by_url_slug(models).values():
+        primary = pick_primary_model(group)
+        primary["primary"] = True
+        for field in ("license", "open_weights", "official_url", "release_date"):
+            if primary.get(field) is None:
+                known = [m for m in group if m.get(field) is not None]
+                if known:
+                    primary[field] = max(known, key=model_completeness_score)[field]
+        # A variant the collector could not strip only ever lengthens the name.
+        names = [m["display_name"] for m in group if m.get("display_name")]
+        if names:
+            primary["display_name"] = min(names, key=len)
 
 
 def model_hero(primary: dict) -> str:
@@ -5790,8 +5806,7 @@ def model_deepswe_cost_table(primary: dict) -> str:
     entry = model_metric_frontier(primary, "deepswe_pass_at_1")
     on = entry.get("on_frontier") if entry else None
     # When the model is on the frontier, report the variant that earned it
-    # rather than whichever row `pick_primary_model` chose for identity
-    # completeness. The two heuristics disagreed, so /models and this page
+    # rather than whichever row `pick_primary_model` chose. The two heuristics disagreed, so /models and this page
     # published different costs beside the same claim. compute_frontier
     # records the qualifying run; the CI/run-count belong to `primary`'s own
     # row, so they are dropped when we switch to a different variant.
@@ -5858,7 +5873,10 @@ def model_scores_section(primary: dict) -> str:
     aa_rows: list[tuple[str, str]] = []
     value = primary.get("aa_intelligence_index")
     if value is not None:
-        aa_rows.append((benchmark_label("aa_intelligence_index"), fmt_index_value(value)))
+        label = benchmark_label("aa_intelligence_index")
+        if primary.get("variant_label"):
+            label += f" ({variant_label_text(primary['variant_label']).lower()})"
+        aa_rows.append((label, fmt_index_value(value)))
 
     if aa_rows:
         aa_body = "".join(
@@ -6007,6 +6025,15 @@ def model_sources_section(sources: dict, group: list[dict]) -> str:
     return f'<aside class="md-sources"><h2>Sources and attribution</h2><ul>{"".join(items)}</ul></aside>'
 
 
+def assumes_write_rate(rates: dict) -> bool:
+    """Same rule as `assumesWriteRate` in web/model-comparison.mjs."""
+    return (
+        rates.get("cache_read") is not None
+        and rates.get("cache_write") is None
+        and rates.get("cache_write_1h") is None
+    )
+
+
 def model_pricing_section(primary: dict) -> str:
     offer = primary.get("pricing")
     if not offer:
@@ -6022,6 +6049,8 @@ def model_pricing_section(primary: dict) -> str:
             text = "Unknown" if value is None else f"${value:,.6f}".rstrip("0").rstrip(".")
             if key.startswith("cache_write") and value is not None and offer["write_basis"] != "replacement":
                 text = "Unverified basis"
+            if key == "cache_write" and assumes_write_rate(rates):
+                text = f"Not listed. Estimates assume the input rate, ${rates['input']:,.6f}".rstrip("0").rstrip(".")
             cells.append(f'<tr><th scope="row">{escape(label)}</th><td>{escape(text)}</td></tr>')
         stale = " Last successful snapshot is over 24 hours old; excluded from estimates." if offer.get("stale") else ""
         tiers = " Long-context tiers apply; use the comparison page for a prompt length estimate." if offer.get("tiers") else ""
@@ -6132,7 +6161,9 @@ def load_models_artifact() -> dict:
     data.setdefault("models", [])
     from collect_models import load_config
     from model_pricing import apply_pricing, read_prices
-    return apply_pricing(data, read_prices(MODELS_DIR / "pricing.json"), load_config())
+    artifact = apply_pricing(data, read_prices(MODELS_DIR / "pricing.json"), load_config())
+    mark_primary_models(artifact["models"])
+    return artifact
 
 
 def write_models_static_json(artifact: dict) -> int:
@@ -6148,6 +6179,7 @@ def write_models_static_json(artifact: dict) -> int:
     payload = {
         "generated_at": artifact.get("generated_at"),
         "sources": artifact.get("sources") or {},
+        "agent_mix": artifact.get("agent_mix"),
         "models": artifact.get("models") or [],
     }
     full_path = WEB_DIR / "models-data.json"

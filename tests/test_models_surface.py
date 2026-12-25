@@ -259,7 +259,6 @@ class ModelsSurfaceTest(unittest.TestCase):
     def test_open_weights_and_frontier_status_never_default_to_a_false_looking_value(self) -> None:
         self.assertIn("m.open_weights === true", self.html)
         self.assertIn("m.open_weights === false", self.html)
-        self.assertIn("weights unknown", self.html)
 
     # ---- responsive / no page-body horizontal scroll ----
 
@@ -412,6 +411,52 @@ class ModelsRankedListBehaviorTest(unittest.TestCase):
         self.assertEqual(result[1], "$2.00/1M")
         self.assertIn("undisclosed", result[2])
 
+    def test_price_cell_names_a_per_request_fee_beside_a_zero_token_rate(self) -> None:
+        music = self._model("music", price_input_per_1m=0.0, pricing={"request_usd": 0.1, "rates": {"input": 0.0}})
+        result = self._run(f"console.log(JSON.stringify(priceCell({json.dumps(music)})));")
+        self.assertIn("+ $0.1/request", result)
+
+    def test_unscored_models_never_lead_the_price_order(self) -> None:
+        models = [
+            self._model("free-unscored", price_blended_per_1m=0.0),
+            self._model("dear", price_blended_per_1m=9.0, aa_intelligence_index=60),
+            self._model("cheap", price_blended_per_1m=1.0, aa_intelligence_index=40),
+        ]
+        result = self._run(f"""
+          const price = SORT_OPTIONS.find(o => o.key === 'price_blended_per_1m');
+          console.log(JSON.stringify(buildView({json.dumps(models)}, price, false, true).visible.map(m => m.slug)));
+        """)
+        self.assertEqual(result, ["cheap", "dear", "free-unscored"])
+
+    # ---- what an agent needs ----
+
+    def test_needs_filter_on_the_listed_endpoint(self) -> None:
+        def offer(context, *params):
+            return {"context_length": context, "supported_parameters": list(params)}
+        models = [
+            self._model("both", pricing=offer(1048576, "tools"), frontier={"aa_intelligence_index": {"on_frontier": True}}),
+            self._model("short", pricing=offer(131072, "tools")),
+            self._model("no-tools", pricing=offer(1000000, "seed")),
+            self._model("unlisted", pricing=None),
+        ]
+        result = self._run(f"""
+          const models = {json.dumps(models)};
+          const view = (needs, frontierOnly = false) => buildView(models, SORT_OPTIONS[0], frontierOnly, true, needs).visible.map(m => m.slug);
+          console.log(JSON.stringify({{
+            any: view({{ tools: false, context: 0 }}).length,
+            tools: view({{ tools: true, context: 0 }}),
+            million: view({{ tools: false, context: 1000000 }}),
+            all: view({{ tools: true, context: 200000 }}, true),
+          }}));
+        """)
+        self.assertEqual(result, {
+            "any": 4, "tools": ["both", "short"], "million": ["both", "no-tools"], "all": ["both"],
+        })
+
+    def test_context_is_shown_in_tokens(self) -> None:
+        result = self._run("console.log(JSON.stringify([1048576, 1000000, 262144, 200000].map(fmtTokens)));")
+        self.assertEqual(result, ["1.05M", "1M", "262K", "200K"])
+
     # ---- frontier ----
 
     def test_is_on_frontier_reads_the_active_metrics_aggregated_flag(self) -> None:
@@ -483,24 +528,26 @@ class ModelsRankedListBehaviorTest(unittest.TestCase):
         result = self._run("""
           const def = SORT_OPTIONS[0];
           const out = [];
-          for (const sort of SORT_OPTIONS) for (const frontierOnly of [false, true]) for (const showingAll of [false, true]) {
-            const search = listStateSearch('?utm_source=x', { sort, frontierOnly, showingAll }, def);
+          const needsStates = [{ tools: false, context: 0 }, { tools: true, context: 500000 }];
+          for (const needs of needsStates) for (const sort of SORT_OPTIONS) for (const frontierOnly of [false, true]) for (const showingAll of [false, true]) {
+            const search = listStateSearch('?utm_source=x', { sort, frontierOnly, showingAll, needs }, def);
             const back = readListState(search, SORT_OPTIONS, def);
-            out.push({ search, ok: back.sort.key === sort.key && back.frontierOnly === frontierOnly && back.showingAll === showingAll });
+            out.push({ search, ok: back.sort.key === sort.key && back.frontierOnly === frontierOnly && back.showingAll === showingAll
+              && back.needs.tools === needs.tools && back.needs.context === needs.context });
           }
           console.log(JSON.stringify(out));
         """)
-        self.assertEqual(len(result), 8)
+        self.assertEqual(len(result), 16)
         self.assertTrue(all(r["ok"] for r in result), result)
         self.assertIn("?utm_source=x", [r["search"] for r in result])
-        self.assertIn("?utm_source=x&sort=price_blended_per_1m&frontier=1&all=1", [r["search"] for r in result])
+        self.assertIn("?utm_source=x&sort=price_blended_per_1m&frontier=1&all=1&tools=1&context=500000", [r["search"] for r in result])
 
     def test_default_list_state_writes_no_parameter_and_unknown_sort_reads_as_default(self) -> None:
         result = self._run("""
           const def = SORT_OPTIONS[0];
           console.log(JSON.stringify({
-            bare: listStateSearch('', { sort: def, frontierOnly: false, showingAll: false }, def),
-            unknown: readListState('?sort=nope&all=yes', SORT_OPTIONS, def),
+            bare: listStateSearch('', { sort: def, frontierOnly: false, showingAll: false, needs: { tools: false, context: 0 } }, def),
+            unknown: readListState('?sort=nope&all=yes&context=7', SORT_OPTIONS, def),
             noAa: readListState('?sort=price_blended_per_1m', [], FALLBACK_SORT).sort.key,
             fresh: readListState('', SORT_OPTIONS, def),
           }));
@@ -508,6 +555,7 @@ class ModelsRankedListBehaviorTest(unittest.TestCase):
         self.assertEqual(result["bare"], "")
         self.assertEqual(result["unknown"]["sort"]["key"], "aa_intelligence_index")
         self.assertFalse(result["unknown"]["showingAll"])
+        self.assertEqual(result["unknown"]["needs"], {"tools": False, "context": 0})
         self.assertEqual(result["noAa"], "arena_elo_coding")
         self.assertEqual(result["fresh"]["sort"]["key"], "aa_intelligence_index")
         self.assertFalse(result["fresh"]["frontierOnly"])
@@ -517,10 +565,10 @@ class ModelsRankedListBehaviorTest(unittest.TestCase):
 
     def test_collapse_variants_reduces_reasoning_effort_spam_to_one_row(self) -> None:
         models = [
-            self._model("gpt56solxhigh", url_slug="gpt-5-6-sol", base_slug="gpt56sol",
-                        variant_label="xhigh", aa_intelligence_index=70),
             self._model("gpt56solmedium", url_slug="gpt-5-6-sol", base_slug="gpt56sol",
                         variant_label="medium", aa_intelligence_index=65),
+            self._model("gpt56solxhigh", url_slug="gpt-5-6-sol", base_slug="gpt56sol",
+                        variant_label="xhigh", aa_intelligence_index=70, primary=True),
             self._model("gpt56sollow", url_slug="gpt-5-6-sol", base_slug="gpt56sol",
                         variant_label="low", aa_intelligence_index=60),
         ]
@@ -533,7 +581,7 @@ class ModelsRankedListBehaviorTest(unittest.TestCase):
           }}));
         """)
         self.assertEqual(result["count"], 1)
-        self.assertEqual(result["slug"], "gpt56solxhigh")  # highest aa_intelligence_index
+        self.assertEqual(result["slug"], "gpt56solxhigh")  # the row the build chose
         self.assertEqual(result["variantCount"], 3)
 
     def test_variant_count_counts_distinct_efforts_not_duplicate_rows(self) -> None:
@@ -649,13 +697,13 @@ class ModelsRankedListBehaviorTest(unittest.TestCase):
           const html = renderRow({json.dumps(m)}, 1, {json.dumps(activeSort)});
           console.log(JSON.stringify({{
             hasUndisclosed: html.includes('mr-undisclosed'),
-            hasWeightsUnknown: html.includes('weights unknown'),
+            saysWeightsUnknown: html.includes('weights unknown'),
             noZeroIntelligence: !html.includes('>0<'),
           }}));
         """)
         self.assertEqual(
             result,
-            {"hasUndisclosed": True, "hasWeightsUnknown": True, "noZeroIntelligence": True},
+            {"hasUndisclosed": True, "saysWeightsUnknown": False, "noZeroIntelligence": True},
         )
 
     def test_render_row_dual_frontier_does_not_cross_contaminate_deepswe_stats(self) -> None:

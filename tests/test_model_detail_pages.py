@@ -69,6 +69,16 @@ class ModelDetailHelpersTest(unittest.TestCase):
         primary = render.pick_primary_model([sparse, complete])
         self.assertIs(primary, complete)
 
+    def test_the_highest_score_wins_and_takes_the_model_facts_it_lacks(self) -> None:
+        complete = _row(slug="low", variant_label="low", aa_intelligence_index=46,
+                        official_url="https://example.com/model-a", joined_sources=["lmarena", "artificial_analysis"])
+        best = _row(slug="max", variant_label="max", aa_intelligence_index=59, license=None, open_weights=None)
+        render.mark_primary_models([complete, best])
+        self.assertIs(render.pick_primary_model([complete, best]), best)
+        self.assertEqual([m.get("primary") for m in (complete, best)], [None, True])
+        self.assertEqual((best["license"], best["open_weights"], best["official_url"]),
+                         ("Proprietary", False, "https://example.com/model-a"))
+
     def test_pick_primary_is_deterministic_on_ties(self) -> None:
         group = [_row(slug="first"), _row(slug="second")]
         # Both rows have identical completeness scores; the first encountered

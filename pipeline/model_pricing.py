@@ -90,7 +90,25 @@ def normalize_offer(endpoint, author, checked_at):
     }
 
 
-def select_offer(offers, preferred_tags):
+def agent_cost(offer, mix):
+    """USD for one run of `mix` (config/models.yaml `agent_mix`), to rank offers.
+
+    A cache rate that is missing, or a write rate whose basis is unverified,
+    counts as the input rate, so an offer never wins on a price it left out.
+    """
+    rates = offer["rates"]
+    for tier in offer.get("tiers") or []:
+        if mix["promptTokens"] > tier["min_prompt_tokens"]:
+            rates = tier["rates"]
+    read_rate = rates["cache_read"] if rates["cache_read"] is not None else rates["input"]
+    write_known = rates["cache_write"] is not None and offer["write_basis"] == "replacement"
+    write_rate = rates["cache_write"] if write_known else rates["input"]
+    read, write = mix["readPercent"] / 100, mix["writePercent"] / 100
+    input_rate = (1 - read - write) * rates["input"] + read * read_rate + write * write_rate
+    return (mix["inputTokens"] * input_rate + mix["outputTokens"] * rates["output"]) / 1e6
+
+
+def select_offer(offers, preferred_tags, mix):
     # Regional, flex and priority endpoints are distinct offers, not defaults.
     qualifiers = {"global", "fp4", "fp8", "bf16", "mxfp4", "nvfp4", "fp16", "int8", "int4", "zdr"}
     standard = [o for o in offers if set(o["tag"].split("/")[1:]) <= qualifiers]
@@ -100,7 +118,7 @@ def select_offer(offers, preferred_tags):
         tag = offer["tag"]
         preference = next((i for i, preferred in enumerate(preferred_tags)
                            if tag == preferred or tag.startswith(preferred + "/")), len(preferred_tags))
-        return preference, offer["rates"]["input"], offer["rates"]["output"], tag
+        return preference, agent_cost(offer, mix), tag
     return min(standard, key=rank)
 
 
@@ -200,6 +218,7 @@ def apply_pricing(artifact, catalog, cfg, now=None):
     """Join on exact names within an organization; ambiguity stays unpriced."""
     now = now or datetime.now(timezone.utc)
     result = copy.deepcopy(artifact)
+    result["agent_mix"] = cfg["agent_mix"]
     rows = result.setdefault("models", [])
     source_cfg = cfg.get("sources", {}).get("openrouter", {})
     if not source_cfg.get("enabled", True):
@@ -235,7 +254,7 @@ def apply_pricing(artifact, catalog, cfg, now=None):
         model_id = row.get("pricing_model_id")
         item = entries.get(model_id) or {}
         author = (model_id or "").split("/")[0]
-        offer = select_offer(item.get("offers", []), preferred.get(author, [author]))
+        offer = select_offer(item.get("offers", []), preferred.get(author, [author]), cfg["agent_mix"])
         row["pricing"] = None
         for field in ("price_input_per_1m", "price_output_per_1m", "price_blended_per_1m"):
             row[field] = None

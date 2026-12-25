@@ -102,6 +102,11 @@
     .mr-sort-select:hover { border-color:var(--accent); }
     .mr-sort-select:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:2px; }
 
+    .mr-check { display:inline-flex; align-items:center; gap:.5rem; min-height:38px; font-size:.875rem;
+      cursor:pointer; white-space:nowrap; }
+    .mr-check input { width:1.1rem; height:1.1rem; margin:0; accent-color:var(--accent); }
+    .mr-check input:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:2px; }
+
     /* Ranked list */
     .mr-list-section { margin:1.6rem 0 0; }
     /* The controls bar ends in a rule; the list starts right under it. */
@@ -119,7 +124,7 @@
     .mr-row-main { flex:1 1 auto; min-width:0; }
     .mr-row-name { display:block; font-size:1rem; font-weight:650; line-height:calc(1.3 + var(--lead, 0)); }
     .mr-row-org { display:block; margin-top:.15rem; font-size:.8125rem; color:var(--muted); }
-    .mr-row-stats { display:flex; align-items:center; gap:1.15rem; flex:0 0 auto;
+    .mr-row-stats { display:flex; align-items:center; gap:.4rem 1.15rem; flex:0 1 auto;
       flex-wrap:wrap; justify-content:flex-end; }
     .mr-stat { display:flex; flex-direction:column; align-items:flex-end; min-width:3.4rem; }
     .mr-stat-label { font-family:var(--font-mono); font-size: .8125rem; font-weight:700;
@@ -140,6 +145,7 @@
     .mr-badge { display:inline-flex; align-items:center; font-size:.75rem; padding:.08rem .45rem; font-weight:600;
       border:1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius:999px; color:var(--accent);
       background:var(--card); white-space:nowrap; }
+    .mr-row-org .mr-badge { margin-left:.5rem; }
     .mr-badge.mr-badge-closed { border-color:var(--border); color:var(--muted); background:transparent; }
     .mr-undisclosed { color:var(--muted); font-style:italic; }
 
@@ -164,21 +170,23 @@
     button:focus-visible, a:focus-visible, select:focus-visible {
       outline:3px solid color-mix(in srgb,var(--accent) 50%,transparent); outline-offset:3px; }
 
+    /* Fixed widths line the stats every row has into columns; the DeepSWE pair
+       only some rows have goes to their left, or above them on a tablet. */
+    @media (min-width:621px) {
+      .mr-row-main { min-width:14rem; }
+      .mr-stat { min-width:5.6rem; }
+      .mr-stat-extra { order:-1; }
+    }
+    @media (min-width:740px) { .mr-row-stats { min-width:19.2rem; } }
     @media (max-width:620px) {
       main { padding-left:1rem; padding-right:1rem; }
       .mr-hero { margin-top:1.7rem; }
-      /* .mr-controls p's `flex: 1 1 16rem` sets a WIDTH basis for the
-         default row layout; once flex-direction switches to column here,
-         the same basis is read on the CROSS-turned-main (vertical) axis and
-         forces the paragraph to a fixed ~256px tall box. Reset to size-to-
-         content in column mode. */
-      .mr-controls { flex-direction:column; align-items:flex-start; }
-      .mr-controls p { flex:0 1 auto; }
+      .mr-controls p { flex-basis:100%; }
       /* Row content wraps instead of forcing page-body horizontal scroll:
          rank + name/org take the full first line, stats wrap to a second
          line indented to align under the name. */
       .mr-row-link { flex-wrap:wrap; gap:.3rem .75rem; padding:.75rem .15rem; }
-      .mr-row-main { flex:1 1 calc(100% - 3rem); order:1; }
+      .mr-row-main { flex:1 1 calc(100% - 3.2rem); order:1; }
       .mr-rank { order:0; }
       .mr-row-chevron { display:none; }
       .mr-row-stats { order:2; flex:1 1 100%; justify-content:flex-start;
@@ -203,7 +211,7 @@
       </div>
       <div class="site-page-heading">
         <h1>Model Release Radar</h1>
-        <p id="meta">Loading…</p>
+        <p id="meta" aria-live="polite">Loading…</p>
       </div>
       <nav class="site-nav-fallback" aria-label="LLM Digest">
         <a href="/" data-site-destination="/">Live feed</a>
@@ -227,7 +235,7 @@
 
     <p class="mr-release-callout"><a href="/models/compare"><strong>Compare cost and intelligence →</strong></a><br>Explore the Pareto frontier with input, output, cache-read and cache-write prices.</p>
 
-    <section id="radar" aria-live="polite">
+    <section id="radar">
       <div class="state state-loading">Loading the model radar…</div>
     </section>
 
@@ -297,7 +305,11 @@
     // show it, flagged, rather than "undisclosed". Only a row with no matched
     // offer at all falls through to "undisclosed".
     function priceCell(m) {
-      if (m.price_input_per_1m !== null && m.price_input_per_1m !== undefined) return fmtPrice(m.price_input_per_1m);
+      if (m.price_input_per_1m !== null && m.price_input_per_1m !== undefined) {
+        const fee = m.pricing && m.pricing.request_usd > 0
+          ? `<span class="mr-stat-qualifier">+ $${esc(m.pricing.request_usd)}/request</span>` : '';
+        return fmtPrice(m.price_input_per_1m) + fee;
+      }
       const offer = m.pricing;
       const last = offer && offer.stale && offer.rates ? offer.rates.input : null;
       if (last === null || last === undefined || !Number.isFinite(Number(last))) return fmtPrice(null);
@@ -363,24 +375,11 @@
       return models.some((m) => m && m.aa_intelligence_index !== null && m.aa_intelligence_index !== undefined);
     }
 
-    // Ranks a known value above an unknown one; between two known values,
-    // higher wins. Used only to pick a representative variant within a
-    // collapsed group (an identity decision) - never to order the visible
-    // list itself (see sortModels for that, with its own nulls-last rule).
-    function compareKnownDesc(av, bv) {
-      const aKnown = av !== null && av !== undefined;
-      const bKnown = bv !== null && bv !== undefined;
-      if (aKnown !== bKnown) return aKnown ? -1 : 1;
-      if (aKnown && bKnown && av !== bv) return bv - av;
-      return 0;
-    }
-
     // Collapse reasoning-effort variant spam (shared `url_slug` - see
     // pipeline/collect_models.py) to ONE row per real model, ~154 distinct
-    // models from ~200 catalog rows. The representative is chosen the same
-    // way regardless of which ordering the reader picked (an identity
-    // question, not a ranking one): highest aa_intelligence_index, then
-    // whichever variant carries real LMArena Elo. The dropped siblings are
+    // models from ~200 catalog rows. The representative is the row the build
+    // stamped `primary` (pipeline/render_static_pages.py mark_primary_models),
+    // the same row the detail and compare pages show. The dropped siblings are
     // not lost - `variantCount`/`variantSlugs` on the survivor drive the
     // "+N variants" badge.
     function collapseVariants(models) {
@@ -392,15 +391,7 @@
       }
       const collapsed = [];
       for (const group of groups.values()) {
-        group.sort((a, b) => {
-          const byIndex = compareKnownDesc(a.aa_intelligence_index, b.aa_intelligence_index);
-          if (byIndex !== 0) return byIndex;
-          const aElo = a.arena_elo_coding !== null && a.arena_elo_coding !== undefined;
-          const bElo = b.arena_elo_coding !== null && b.arena_elo_coding !== undefined;
-          if (aElo !== bElo) return aElo ? -1 : 1;
-          return 0;
-        });
-        const rep = group[0];
+        const rep = group.find((m) => m.primary) || group[0];
         // Count DISTINCT reasoning efforts, not raw rows: an effort the two
         // sources spell differently enough not to join appears twice (both
         // of claude-opus-5's "max" rows), which inflated "+N variants" here
@@ -408,7 +399,7 @@
         // fewer for the same model.
         const distinctEfforts = new Set(group.map((g) => g.variant_label ?? null)).size;
         collapsed.push(distinctEfforts > 1
-          ? { ...rep, variantCount: distinctEfforts, variantSlugs: group.slice(1).map((g) => g.slug) }
+          ? { ...rep, variantCount: distinctEfforts, variantSlugs: group.filter((g) => g !== rep).map((g) => g.slug) }
           : rep);
       }
       return collapsed;
@@ -451,32 +442,57 @@
       return slug ? '/models/' + encodeURIComponent(slug) : '/models';
     }
 
+    // What an agent needs from the endpoint whose price the row shows, as
+    // OpenRouter lists it. A model with no matched endpoint meets no need: its
+    // support is unknown.
+    const CONTEXT_OPTIONS = [200000, 500000, 1000000];
+    const contextLength = (m) => (m.pricing && m.pricing.context_length) || null;
+    const acceptsTools = (m) => !!m.pricing && (m.pricing.supported_parameters || []).includes('tools');
+
+    function meetsNeeds(m, needs) {
+      return (!needs.tools || acceptsTools(m)) && (!needs.context || contextLength(m) >= needs.context);
+    }
+
+    function fmtTokens(n) {
+      if (!n) return '<span class="mr-undisclosed">-</span>';
+      return n >= 1e6 ? `${Number((n / 1e6).toFixed(2))}M` : `${Math.round(n / 1e3)}K`;
+    }
+
     // Builds the visible row set for the current controls state: variant-
-    // collapse once, optionally narrow to the frontier only, sort by the
-    // active ordering (nulls last), then cut to MODEL_CAP unless the reader
-    // opted into the full list. Frontier filtering happens BEFORE the cap
+    // collapse once, narrow to the reader's needs and optionally to the
+    // frontier, sort by the active ordering (nulls last) with unscored models
+    // after every scored one, then cut to MODEL_CAP unless the reader opted
+    // into the full list. Frontier filtering happens BEFORE the cap
     // so "frontier only" always shows every qualifying model, never a
-    // partial slice of it. `frontierCount` is always computed against the
-    // FULL distinct set (not the frontier-filtered one), so the toggle's
-    // own label stays stable while it is being switched on and off.
-    function buildView(models, activeSort, frontierOnly, showingAll) {
+    // partial slice of it. `frontierCount` ignores the frontier toggle, so
+    // the toggle's own label stays stable while it is switched on and off.
+    function buildView(models, activeSort, frontierOnly, showingAll, needs = {}) {
       const distinct = collapseVariants(models);
-      const frontierCount = distinct.filter((m) => isOnFrontier(m, activeSort.frontierMetric)).length;
-      const scoped = frontierOnly ? distinct.filter((m) => isOnFrontier(m, activeSort.frontierMetric)) : distinct;
-      const sorted = sortModels(scoped, activeSort.key, activeSort.dir);
+      const matching = distinct.filter((m) => meetsNeeds(m, needs));
+      const frontier = matching.filter((m) => isOnFrontier(m, activeSort.frontierMetric));
+      const frontierCount = frontier.length;
+      const scoped = frontierOnly ? frontier : matching;
+      const ordered = sortModels(scoped, activeSort.key, activeSort.dir);
+      const isScored = (m) => m.aa_intelligence_index !== null && m.aa_intelligence_index !== undefined;
+      const sorted = [...ordered.filter(isScored), ...ordered.filter((m) => !isScored(m))];
       const visible = showingAll ? sorted : sorted.slice(0, MODEL_CAP);
       return { distinctCount: distinct.length, scopedCount: scoped.length, frontierCount, visible };
     }
 
-    // The list's controls live in the URL (?sort=, ?frontier=1, ?all=1), so a
-    // reload, Back and a shared link reopen the list the reader left. The
-    // default state writes no parameter; an unknown sort key reads as default.
+    // The list's controls live in the URL (?sort=, ?frontier=1, ?all=1,
+    // ?tools=1, ?context=), so a reload, Back and a shared link reopen the
+    // list the reader left. The default state writes no parameter; an unknown
+    // sort key or context reads as default.
     function readListState(search, sortOptions, defaultSort) {
       const params = new URLSearchParams(search);
       return {
         sort: sortOptions.find((o) => o.key === params.get('sort')) || defaultSort,
         frontierOnly: params.get('frontier') === '1',
         showingAll: params.get('all') === '1',
+        needs: {
+          tools: params.get('tools') === '1',
+          context: CONTEXT_OPTIONS.find((n) => String(n) === params.get('context')) || 0,
+        },
       };
     }
 
@@ -486,6 +502,8 @@
       put('sort', state.sort.key === defaultSort.key ? '' : state.sort.key);
       put('frontier', state.frontierOnly ? '1' : '');
       put('all', state.showingAll ? '1' : '');
+      put('tools', state.needs.tools ? '1' : '');
+      put('context', state.needs.context ? String(state.needs.context) : '');
       const query = params.toString();
       return query ? `?${query}` : '';
     }
@@ -509,7 +527,7 @@
         ? '<span class="mr-badge">Open weights</span>'
         : m.open_weights === false
           ? '<span class="mr-badge mr-badge-closed">Closed</span>'
-          : '<span class="mr-undisclosed">weights unknown</span>';
+          : '';
       const org = m.organization ? esc(m.organization) : '<span class="mr-undisclosed">undisclosed</span>';
       const slug = esc(m.url_slug || m.base_slug || m.slug || '');
       // DeepSWE stats are additive - only shown when this row actually has a
@@ -532,11 +550,12 @@
       // The effort qualifier rides with the VALUE, not the label: folded into
       // the label it made "DEEPSWE PASS@1 (XHIGH EFFORT)" wrap to three lines
       // on a phone and shoved the neighbouring stats into each other.
-      const qualifyingEffort = deepsweQualifies && deepsweEntry.qualifying_variant
-        ? `<span class="mr-stat-qualifier">${esc(deepsweEntry.qualifying_variant)}</span>` : '';
+      const effort = (label) => (label ? `<span class="mr-stat-qualifier">${esc(label)}</span>` : '');
+      const qualifyingEffort = effort((deepsweQualifies && deepsweEntry.qualifying_variant) || m.deepswe_effort);
+      const scored = m.aa_intelligence_index !== null && m.aa_intelligence_index !== undefined;
       const deepsweStats = (passAt1 !== null && passAt1 !== undefined)
-        ? `<span class="mr-stat"><span class="mr-stat-label">DeepSWE pass@1</span><span class="mr-stat-value">${fmtPct(passAt1)}${qualifyingEffort}</span></span>
-           <span class="mr-stat"><span class="mr-stat-label">Cost/task</span><span class="mr-stat-value">${fmtTaskCost(costPerTask)}</span></span>`
+        ? `<span class="mr-stat mr-stat-extra"><span class="mr-stat-label">DeepSWE pass@1</span><span class="mr-stat-value">${fmtPct(passAt1)}${qualifyingEffort}</span></span>
+           <span class="mr-stat mr-stat-extra"><span class="mr-stat-label">Cost/task</span><span class="mr-stat-value">${fmtTaskCost(costPerTask)}</span></span>`
         : '';
       return `
         <li class="mr-row">
@@ -544,13 +563,13 @@
             <span class="mr-rank" aria-hidden="true">${String(rank).padStart(2, '0')}</span>
             <span class="mr-row-main">
               <span class="mr-row-name">${esc(displayName(m))}${frontierTag}${variantCount}</span>
-              <span class="mr-row-org">${org}</span>
+              <span class="mr-row-org">${org}${weightsBadge}</span>
             </span>
             <span class="mr-row-stats">
-              <span class="mr-stat"><span class="mr-stat-label">Intelligence</span><span class="mr-stat-value">${fmtNum(m.aa_intelligence_index, 1)}</span></span>
+              <span class="mr-stat"><span class="mr-stat-label">Intelligence</span><span class="mr-stat-value">${fmtNum(m.aa_intelligence_index, 1)}${scored ? effort(m.variant_label) : ''}</span></span>
               <span class="mr-stat"><span class="mr-stat-label">Input /1M</span><span class="mr-stat-value">${priceCell(m)}</span></span>
+              <span class="mr-stat"><span class="mr-stat-label">Context</span><span class="mr-stat-value">${fmtTokens(contextLength(m))}</span></span>
               ${deepsweStats}
-              ${weightsBadge}
             </span>
             <span class="mr-row-chevron" aria-hidden="true">&rsaquo;</span>
           </a>
@@ -559,7 +578,7 @@
 
     function renderList(view, activeSort) {
       const rows = view.visible.map((m, i) => renderRow(m, i + 1, activeSort)).join('');
-      return `<ol class="mr-list">${rows}</ol>`;
+      return rows ? `<ol class="mr-list">${rows}</ol>` : '<div class="state">No tracked model matches these filters.</div>';
     }
 
     function firstPartyAnnouncements(models) {
@@ -571,7 +590,7 @@
     }
 
     function renderFirstPartyAnnouncements(models) {
-      const announcements = firstPartyAnnouncements(models);
+      const announcements = firstPartyAnnouncements(collapseVariants(models));
       if (!announcements.length) return '';
       const links = announcements.map((m) =>
         `<a href="${detailUrl(m)}" data-model-radar-target="announcement">${esc(displayName(m))}</a>`
@@ -597,7 +616,7 @@
         <ul>
           <li>${item(lmarena, 'LMArena')} - Elo rankings are crowd preference votes, not a benchmark score.</li>
           <li>${item(aa, 'Artificial Analysis')}${aa.available ? '' : ' <span class="mr-source-status">- not yet connected on this deployment; intelligence scores are unavailable.</span>'}</li>
-          <li>${item(pricing, 'OpenRouter')} - provider endpoint prices. Input rates are shown above; blended ordering uses 3 input tokens to 1 output token.</li>
+          <li>${item(pricing, 'OpenRouter')} - provider endpoint prices. Input rates are shown above; blended ordering uses 3 input tokens to 1 output token. Context and tool support are what OpenRouter lists for the same endpoint; we do not measure how well a model calls tools.</li>
           <li>${item(deepswe, 'DeepSWE / Datacurve')}${deepswe.available ? ' - the only measured (not per-token-estimated) cost per task in this catalog.' : ' <span class="mr-source-status">- not available on this deployment.</span>'}</li>
           <li>${item(firstParty, 'First-party model announcements')} - launch identity, date, and official links only; capability and price remain independent-source data.</li>
         </ul>`;
@@ -617,16 +636,32 @@
         </div>`;
     }
 
+    function renderNeedControls(needs) {
+      const opts = [0, ...CONTEXT_OPTIONS].map((n) =>
+        `<option value="${n}" ${n === needs.context ? 'selected' : ''}>${n ? `${fmtTokens(n)} or more` : 'Any'}</option>`
+      ).join('');
+      return `
+        <div class="mr-sort-control">
+          <label for="contextSelect">Context</label>
+          <select id="contextSelect" class="mr-sort-select">${opts}</select>
+        </div>
+        <label class="mr-check"><input type="checkbox" id="toolsOnly" ${needs.tools ? 'checked' : ''}> Accepts tools</label>`;
+    }
+
     // Data-driven summary line: says exactly what's on screen relative to
     // whatever scope is active (frontier-only or the full catalog), rather
     // than a hardcoded sentence that can drift from reality.
-    function controlsSummary(view, frontierOnly, distinctTotal) {
-      const scopeLabel = frontierOnly ? `frontier model${view.scopedCount === 1 ? '' : 's'}` : 'tracked models';
-      const scopeTotal = frontierOnly ? view.scopedCount : distinctTotal;
-      if (view.visible.length < scopeTotal) {
-        return `Showing the top ${view.visible.length} of ${scopeTotal} ${scopeLabel}.`;
-      }
-      return `Showing all ${view.visible.length} ${scopeLabel}.`;
+    function controlsSummary(view, frontierOnly, needs, activeSort) {
+      const filtered = needs.tools || needs.context;
+      const total = view.scopedCount;
+      const kind = frontierOnly ? 'frontier' : filtered ? 'matching' : 'tracked';
+      const label = `${kind} model${total === 1 ? '' : 's'}`;
+      const count = view.visible.length < total
+        ? `Showing the top ${view.visible.length} of ${total} ${label}.`
+        : `Showing all ${total} ${label}.`;
+      return count
+        + (filtered ? ' Models without a provider listing are left out.' : '')
+        + (activeSort.key === 'price_blended_per_1m' ? ' Models without an intelligence score come last.' : '');
     }
 
     function renderRadar(data) {
@@ -636,27 +671,27 @@
 
       const aaAvailable = aaIndexAvailable(models);
       const defaultSort = aaAvailable ? SORT_OPTIONS[0] : FALLBACK_SORT;
-      let { sort: activeSort, frontierOnly, showingAll } =
+      let { sort: activeSort, frontierOnly, showingAll, needs } =
         readListState(location.search, aaAvailable ? SORT_OPTIONS : [], defaultSort);
 
       const root = document.getElementById('radar');
 
       function draw() {
-        let view = buildView(models, activeSort, frontierOnly, showingAll);
+        const focusedId = root.contains(document.activeElement) ? document.activeElement.id : '';
+        const hasFrontier = buildView(models, activeSort, false, false).frontierCount > 0;
         // The toggle is hidden when nothing is on the frontier; never leave its filter on.
-        if (frontierOnly && !view.frontierCount) {
-          frontierOnly = false;
-          view = buildView(models, activeSort, frontierOnly, showingAll);
-        }
-        const search = listStateSearch(location.search, { sort: activeSort, frontierOnly, showingAll }, defaultSort);
+        frontierOnly = frontierOnly && hasFrontier;
+        const view = buildView(models, activeSort, frontierOnly, showingAll, needs);
+        const search = listStateSearch(location.search, { sort: activeSort, frontierOnly, showingAll, needs }, defaultSort);
         if (search !== location.search) history.replaceState(history.state, '', location.pathname + search + location.hash);
 
         const metaParts = [`${view.distinctCount} models tracked`];
+        if (needs.tools || needs.context) metaParts.push(`${view.scopedCount} match`);
         if (frontierOnly) metaParts.push(`${view.frontierCount} on the frontier`);
         document.getElementById('meta').textContent = metaParts.join(' · ');
 
         const showCapToggle = view.scopedCount > MODEL_CAP;
-        const showFrontierToggle = view.frontierCount > 0;
+        const showFrontierToggle = frontierOnly || view.frontierCount > 0;
 
         root.innerHTML = `
           <section class="mr-hero">
@@ -672,8 +707,9 @@
             ${renderFirstPartyAnnouncements(models)}
           </section>
           <div class="mr-controls">
-            <p>${controlsSummary(view, frontierOnly, view.distinctCount)}</p>
+            <p>${controlsSummary(view, frontierOnly, needs, activeSort)}</p>
             ${aaAvailable ? renderSortControl(activeSort) : ''}
+            ${renderNeedControls(needs)}
             ${showFrontierToggle ? `<button type="button" class="mr-toggle" id="toggleFrontier" aria-pressed="${frontierOnly}">${frontierOnly ? 'All models' : `Frontier only (${view.frontierCount})`}</button>` : ''}
             ${showCapToggle ? `<button type="button" class="mr-toggle" id="toggleAll" aria-pressed="${showingAll}">${showingAll ? `Show top ${MODEL_CAP}` : `Show all ${view.scopedCount}${frontierOnly ? ' frontier models' : ' models'}`}</button>` : ''}
           </div>
@@ -700,6 +736,16 @@
         if (toggleBtn) {
           toggleBtn.addEventListener('click', () => { showingAll = !showingAll; draw(); });
         }
+        document.getElementById('contextSelect').addEventListener('change', (event) => {
+          needs = { ...needs, context: Number(event.target.value) };
+          draw();
+        });
+        document.getElementById('toolsOnly').addEventListener('change', (event) => {
+          needs = { ...needs, tools: event.target.checked };
+          draw();
+        });
+        // Each draw replaces the controls; keep the keyboard where the reader left it.
+        if (focusedId) document.getElementById(focusedId)?.focus({ preventScroll: true });
       }
 
       draw();

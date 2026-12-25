@@ -10,6 +10,7 @@ import collect_models
 import render_static_pages as render
 
 NOW = datetime(2026, 9, 29, 12, tzinfo=timezone.utc)
+MIX = collect_models.load_config()["agent_mix"]
 MODEL_ID = "anthropic/claude-sonnet-5.5"
 ENDPOINT = {
     "provider_name": "Anthropic", "tag": "anthropic", "status": 0,
@@ -57,9 +58,20 @@ class PricingTest(unittest.TestCase):
         direct = pricing.normalize_offer(ENDPOINT, "anthropic", NOW.isoformat())
         other = {**direct, "tag": "host/fp8", "rates": {**direct["rates"], "input": .01}}
         flex = {**other, "tag": "anthropic/flex"}
-        self.assertEqual(pricing.select_offer([flex, other, direct], ["anthropic"]), direct)
-        self.assertIsNone(pricing.select_offer([flex, {**direct, "tag": "anthropic/us"}], ["anthropic"]))
-        self.assertEqual(pricing.select_offer([other], []), other)
+        self.assertEqual(pricing.select_offer([flex, other, direct], ["anthropic"], MIX), direct)
+        self.assertIsNone(pricing.select_offer([flex, {**direct, "tag": "anthropic/us"}], ["anthropic"], MIX))
+        self.assertEqual(pricing.select_offer([other], [], MIX), other)
+
+    def test_a_low_input_rate_does_not_hide_a_dear_cache_read(self):
+        def host(tag, **rates):
+            return {"tag": tag, "write_basis": "unverified", "tiers": [],
+                    "rates": {"input": None, "output": .12, "cache_read": None, "cache_write": None, "cache_write_1h": None, **rates}}
+        bait = host("bait", input=.01, cache_read=.09)
+        fair = host("fair", input=.03, cache_read=.003)
+        silent = host("silent", input=.028)
+        self.assertIs(pricing.select_offer([bait, silent, fair], [], MIX), fair)
+        # An unlisted cache-read rate counts as the input rate, never as free.
+        self.assertAlmostEqual(pricing.agent_cost(silent, MIX), .028 + .25 * .12)
 
     def test_endpoint_refresh_and_failure_preserve_last_good_atomically(self):
         cfg = {"base_url": "https://example.test/models"}
@@ -156,6 +168,13 @@ class PricingTest(unittest.TestCase):
         html = render.model_pricing_section(model)
         for text in ["USD per million", "Anthropic", "Cache read", "Cache write (5 minutes)", "Cache write (1 hour)", "$0.2", "$2.5", "$4", "/models/compare"]:
             self.assertIn(text, html)
+
+    def test_static_detail_marks_an_unlisted_write_rate_as_assumed(self):
+        model = pricing.apply_pricing({"models": []}, snapshot(), collect_models.load_config(), NOW)["models"][0]
+        model["pricing"]["rates"].update(cache_write=None, cache_write_1h=None)
+        self.assertIn("Not listed. Estimates assume the input rate, $2<", render.model_pricing_section(model))
+        model["pricing"]["rates"]["cache_read"] = None
+        self.assertNotIn("Estimates assume", render.model_pricing_section(model))
 
     def test_displayed_models_refresh_ahead_of_unseen_catalog_models(self):
         cfg = {"base_url": "https://example.test/models", "max_endpoints_per_run": 1}

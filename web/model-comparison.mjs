@@ -12,6 +12,12 @@ export function validateScenario(s) {
   return null;
 }
 
+// Most providers list a cache-read rate and no write rate, and bill the tokens
+// they write at the normal input rate. Same rule as assumes_write_rate in
+// pipeline/render_static_pages.py.
+export const assumesWriteRate = rates => numeric(rates?.input) && numeric(rates?.cache_read)
+  && !numeric(rates?.cache_write) && !numeric(rates?.cache_write_1h);
+
 export function estimateCost(offer, s, now = Date.now()) {
   const invalid = validateScenario(s);
   if (invalid) return { cost: null, reason: invalid };
@@ -30,12 +36,15 @@ export function estimateCost(offer, s, now = Date.now()) {
   const write = s.writePercent / 100;
   const input = Math.max(0, 1 - read - write);
   const writeKey = s.writeDuration === '1h' ? 'cache_write_1h' : 'cache_write';
-  if (write > 0 && !numeric(rates[writeKey])) return fail('Cache-write rate is unknown');
-  if (write > 0 && offer.write_basis !== 'replacement') return fail('Cache-write basis is unverified');
+  const assumedWrite = write > 0 && s.writeDuration !== '1h' && assumesWriteRate(rates);
+  const writeRate = assumedWrite ? rates.input : rates[writeKey];
+  if (read > 0 && !numeric(rates.cache_read)) return fail('Cache-read rate is unknown');
+  if (write > 0 && !numeric(writeRate)) return fail('Cache-write rate is unknown');
+  if (write > 0 && !assumedWrite && offer.write_basis !== 'replacement') return fail('Cache-write basis is unverified');
   const terms = [
     [s.inputTokens * input, rates.input, 'Input rate'],
     [s.inputTokens * read, rates.cache_read, 'Cache-read rate'],
-    [s.inputTokens * write, rates[writeKey], 'Cache-write rate'],
+    [s.inputTokens * write, writeRate, 'Cache-write rate'],
     [s.outputTokens, rates.output, 'Output rate'],
   ];
   let cost = 0;
@@ -44,7 +53,7 @@ export function estimateCost(offer, s, now = Date.now()) {
     if (!numeric(rate)) return fail(`${label} is unknown`);
     cost += tokens * rate / 1e6;
   }
-  return { cost, rates, reason: null };
+  return { cost, rates, assumedWrite, reason: null };
 }
 
 export function pareto(points) {
@@ -56,15 +65,12 @@ export function compareModels(models, metric, scenario, now = Date.now()) {
   for (const model of models) {
     const key = model.url_slug;
     if (!key) continue;
-    const current = groups.get(key);
-    const score = numeric(model[metric]) ? model[metric] : -1;
-    const previous = current && numeric(current[metric]) ? current[metric] : -1;
-    if (!current || score > previous) groups.set(key, model);
+    if (!groups.has(key) || model.primary) groups.set(key, model);
   }
   const rows = [...groups.values()].map(model => {
     const estimate = estimateCost(model.pricing, scenario, now);
     const score = numeric(model[metric]) ? model[metric] : null;
-    return { model, score, cost: estimate.cost, rates: estimate.rates, reason: score === null ? 'Awaiting benchmark score' : estimate.reason };
+    return { model, score, cost: estimate.cost, rates: estimate.rates, assumedWrite: estimate.assumedWrite === true, reason: score === null ? 'Awaiting benchmark score' : estimate.reason };
   });
   const points = rows.filter(p => p.score !== null && p.cost !== null);
   const frontier = new Set(pareto(points));
@@ -80,6 +86,7 @@ function startComparison(data) {
   // intelligence index (2026-10-24 decision log).
   const METRIC = 'aa_intelligence_index';
   const metricLabel = () => 'AA intelligence index';
+  for (const [id, value] of Object.entries(data.agent_mix)) $(id).value = value;
   let rows = [], selected = null, frontierOnly = false;
   const modelName = row => row.model.display_name || row.model.name;
   function scenario() {
@@ -95,9 +102,12 @@ function startComparison(data) {
     const p = row.model.pricing;
     const effort = row.model.variant_label || 'standard';
     $('selection').innerHTML = `<strong><a href="/models/${esc(slug)}">${esc(modelName(row))}</a></strong> · ${esc(effort)} effort
-      <p>${row.score === null ? 'Awaiting benchmark score' : `${row.score.toFixed(1)} ${esc(metricLabel())}`} · ${row.cost === null ? esc(row.reason) : `${money(row.cost)} estimated spend`}${row.frontier ? ' · <span class="mc-badge">ON FRONTIER</span>' : ''}</p>
+      <p>${row.score === null ? 'Awaiting benchmark score' : `${row.score.toFixed(1)} ${esc(metricLabel())}`} · ${row.cost === null ? esc(row.reason) : `${money(row.cost)} estimated spend`}${row.assumedWrite ? ' (assumes cache writes cost the input rate)' : ''}${row.frontier ? ' · <span class="mc-badge">ON FRONTIER</span>' : ''}</p>
       ${p ? `<p>${esc(p.provider)} (${esc(p.tag)}) · ${numeric(p.context_length) ? p.context_length.toLocaleString() : 'Unknown'} context tokens · <a href="${esc(p.source_url)}">OpenRouter source</a> · Checked ${esc(new Date(p.checked_at).toLocaleString())}${p.refresh_error ? ' (last refresh failed)' : ''}.</p>` : '<p>No matched provider offer yet.</p>'}`;
   }
+  const writeCell = (rates, offer, rate) => assumesWriteRate(rates)
+    ? `<em>${money(rates.input)}</em><small>Not listed. Assumed: input rate</small>`
+    : `${rate('cache_write')}<small>${esc(offer?.write_ttl || 'default')}</small>`;
   function renderTable() {
     const query = $('search').value.trim().toLowerCase();
     const shown = rows.filter(r => (!frontierOnly || r.frontier) && `${modelName(r)} ${r.model.pricing?.provider || ''}`.toLowerCase().includes(query));
@@ -106,8 +116,8 @@ function startComparison(data) {
       const rates = r.rates || p?.rates || {};
       const rate = key => key.startsWith('cache_write') && numeric(rates[key]) && p?.write_basis !== 'replacement' ? 'Unverified' : money(rates[key]);
       return `<tr><td><button type="button" data-inspect="${esc(r.model.url_slug)}">${esc(modelName(r))}</button><small>${esc(p?.provider || 'No provider price')} · ${esc(r.model.variant_label || 'standard')}${r.frontier ? ' · <span class="mc-badge">FRONTIER</span>' : ''}</small></td>
-        <td>${r.score === null ? 'Pending' : r.score.toFixed(1)}</td><td>${r.cost === null ? 'Unavailable' : money(r.cost)}${r.reason ? `<small>${esc(r.reason)}</small>` : ''}</td>
-        <td>${rate('input')}</td><td>${rate('output')}</td><td>${rate('cache_read')}</td><td>${rate('cache_write')}<small>${esc(p?.write_ttl || 'default')}</small></td><td>${rate('cache_write_1h')}</td></tr>`;
+        <td>${r.score === null ? 'Pending' : r.score.toFixed(1)}</td><td>${r.cost === null ? 'Unavailable' : money(r.cost)}${r.reason ? `<small>${esc(r.reason)}</small>` : ''}${r.assumedWrite ? '<small>Assumed write rate</small>' : ''}</td>
+        <td>${rate('input')}</td><td>${rate('output')}</td><td>${rate('cache_read')}</td><td>${writeCell(rates, p, rate)}</td><td>${rate('cache_write_1h')}</td></tr>`;
     }).join('') : '<tr><td colspan="8">No models match these filters.</td></tr>';
     $('prices').querySelectorAll('[data-inspect]').forEach(button => button.addEventListener('click', () => { selectModel(button.dataset.inspect); $('selection').scrollIntoView({ block: 'nearest' }); }));
   }
@@ -161,16 +171,17 @@ function startComparison(data) {
     rows = compareModels(data.models || [], METRIC, s);
     $('assumptions').textContent = `${s.inputTokens.toLocaleString()} input + ${s.outputTokens.toLocaleString()} output tokens; ${s.readPercent}% cache reads, ${s.writePercent}% cache writes, ${100 - s.readPercent - s.writePercent}% uncached. Prices below use the ${s.promptTokens.toLocaleString()}-token prompt tier.`;
     const paired = rows.filter(r => r.cost !== null && r.score !== null);
+    const assumed = paired.filter(r => r.assumedWrite).length;
     const pending = rows.filter(r => r.score === null).length;
-    $('coverage').textContent = `${paired.length} comparable models · ${paired.filter(r => r.frontier).length} on the frontier · ${pending} awaiting scores · ${rows.length - pending - paired.length} lack a usable price for this scenario. All tracked models remain in the table.`;
+    $('coverage').textContent = `${paired.length} comparable models · ${paired.filter(r => r.frontier).length} on the frontier · ${pending} awaiting scores · ${rows.length - pending - paired.length} lack a usable price for this scenario.${assumed ? ` ${assumed} of the comparable models list no cache-write rate, so the estimate assumes their input rate.` : ''} All tracked models remain in the table.`;
     if (!selected || !rows.some(r => r.model.url_slug === selected)) selected = (paired.find(r => r.frontier) || rows[0])?.model.url_slug;
     renderChart(); renderTable(); selectModel(selected);
   }
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('input', event => {
     if (event.target.id === 'preset' && event.target.value !== 'custom') {
-      $('readPercent').value = event.target.value === 'warm' ? 90 : 0;
-      $('writePercent').value = event.target.value === 'warm' ? 10 : 0;
+      $('readPercent').value = event.target.value === 'warm' ? data.agent_mix.readPercent : 0;
+      $('writePercent').value = event.target.value === 'warm' ? data.agent_mix.writePercent : 0;
     } else if (['readPercent', 'writePercent'].includes(event.target.id)) $('preset').value = 'custom';
     render();
   });
