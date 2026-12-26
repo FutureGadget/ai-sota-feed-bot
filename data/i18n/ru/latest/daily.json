@@ -1,163 +1,151 @@
 {
-  "date": "2026-12-25",
-  "title": "ИИ за день, 25 декабря: два открытых флагмана в один день",
-  "generated_at": "2026-12-25T22:15:40+00:00",
+  "date": "2026-12-26",
+  "title": "ИИ за день, 26 декабря: оценки Terminal-Bench теперь на другом харнессе",
+  "generated_at": "2026-12-26T22:16:30.794882+00:00",
   "intro": [
-    "На Рождество вышли два флагмана с открытыми весами: GLM-5.4 от Zhipu на 754B и Hy4.1 Flash от Tencent на 220B с контекстом в 1M токенов. Z.ai также снизила порог выручки в лицензии GLM-5.4 до $1 млрд.",
-    "Для разработчиков вышли два разбора: как измерять расходы агента и как тестировать его решения. Первый направляет все запросы через одну точку приёма, второй воспроизводит записанные вызовы инструментов."
+    "Artificial Analysis перевела Terminal-Bench 4.1 и Terminal-Bench Science на mini-SWE-agent 3.1.0, который по умолчанию сжимает контекст. Новые оценки стоит сравнивать только с прогонами на том же харнессе.",
+    "Вторая тема — доверие к тому, что запускают агенты: около 10 000 поддельных навыков попали на skills.sh с накрученным числом установок. Netflix и Cloudflare рассказали, как обслуживают модели."
   ],
   "highlights": [
-    "Zhipu AI открыла веса GLM-5.4 (754B, loop transformer); Z.ai снизила порог выручки в лицензии до $1 млрд.",
-    "Tencent выпустила Hy4.1 Flash с открытыми весами: 220B параметров, контекст 1M.",
-    "OrcaRouter ставит GLM-5.4 по $1,05 за вход и $3,30 за выход на миллион токенов, на 25% дешевле Z.ai.",
-    "DeepSeek открыла API поиска по изображениям по цене текстового поиска.",
-    "FlowReplay записывает вызовы инструментов агента и проверяет его решения, а не формулировки.",
-    "Cognition выпустила Devin для iPhone и iPad: запуск, уведомление, ревью и мерж с телефона."
+    "Artificial Analysis запускает Terminal-Bench 4.1 и TB Science на mini-SWE-agent 3.1.0, где контекст сжимается по умолчанию.",
+    "Около 10 000 вредоносных навыков попали на skills.sh с накрученными установками и бейджами аудита; JFrog назвала кампанию LeaderboardCoup.",
+    "Garry Tan сообщает: 165 потоков агентов сократили до 24, слияния те же, прогонов тестов на 69% меньше (данные автора).",
+    "Netflix обслуживает около 1 млн запросов в секунду к более чем 300 моделям на одной платформе инференса.",
+    "Cloudflare открыла исходники Infire, своего LLM-движка инференса на Rust, как референсную реализацию.",
+    "Venice добавила Kimi K3.2 Flash от Moonshot AI с анонимным мультимодальным доступом."
   ],
-  "article_count": 40,
+  "article_count": 12,
   "categories": [
     {
-      "name": "Открытые веса и цены: GLM-5.4, Hy4.1 Flash, Claude 5.6",
-      "slug": "open-weights-prices",
-      "summary": "Две китайские лаборатории в один день выпустили флагманы с открытыми весами, а цены на GLM-5.4 и поиск DeepSeek задали новые ориентиры.",
+      "name": "Оценки и харнессы: что изменилось и что измерили",
+      "slug": "evals-and-harnesses",
+      "summary": "Харнесс бенчмарка включил сжатие контекста по умолчанию, а три материала измеряют размер роя, файловые инструменты и ввод в формы.",
       "articles": [
         {
-          "title": "Zhipu AI открыла веса GLM-5.4 — флагмана на 754B с loop transformer",
-          "summary": "Zhipu AI открыла веса GLM-5.4, флагманской loop-transformer модели на 754B параметров, сообщает Pandaily.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "Pandaily",
-          "publisher_domain": "pandaily.com",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8zaW5kRVNJeFVuLWl2QlVGNkpjVm5icEpybnFad3V5N1I1OUpCb2llRWQwR3NqOW1hMVZKWjZRMHdlWkd1LVNyZHlRcXpnVDZtcXlxd3l6dkpXTk1KUF9FZlJVcHFhZGpzUFFGUXFtTExqb2Mwc2R2Ry1Xb3E?oc=5",
-          "published": "Fri, 25 Dec 2026 06:58:02 GMT"
-        },
-        {
-          "title": "Z.ai открыла веса GLM-5.4 и снизила порог выручки в лицензии до $1 млрд",
-          "summary": "По данным Startup Fortune, Z.ai выпустила веса GLM-5.4 и снизила порог выручки в лицензии до $1 млрд; проверьте условия до запуска продукта на этой модели.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "Startup Fortune",
-          "publisher_domain": "startupfortune.com",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPN1hveEZQOE9BbHRqTXd1VndYOFFvZldYOU9BWFVES0VDRVFJcnYzWFlvdllIczlKWVlmMFduYnU5LXJvRTVkNWpyNnc5NTV6YmxVNFpFUk84Tnp3UmM3akExajZ3WTBzM0dPbks0NDc1ZEQ0RkNYX25mWjJFTC1pbHVqek5EWnJ0QTl6OVF5end2dm56X21BaDZvRVBZeVFk?oc=5",
-          "published": "Fri, 25 Dec 2026 07:52:14 GMT"
-        },
-        {
-          "title": "Нижняя цена GLM-5.4: $1,05 за вход, $3,30 за выход, на 25% ниже Z.ai",
-          "summary": "OrcaRouter указывает GLM-5.4 по $1,05 за миллион входных и $3,30 за миллион выходных токенов, что, по его словам, на 25% ниже цены самой Z.ai.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "OrcaRouter",
-          "publisher_domain": "orcarouter.ai",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1jVmpINjc0ei02eUE1dGc2NFVIV2pKTWtxSmlvdHUwMDg1QTJsTmJuVUVzQmdJYk5HenVFVWcwai1yR2RTN3ZiNmNvWEFzYy11ZThtaGpQRWdjRFdTZms1OWJJSWwxRlZzQW03UXJIZkpNRFFwTHAtdQ?oc=5",
-          "published": "Fri, 25 Dec 2026 09:25:03 GMT"
-        },
-        {
-          "title": "Tencent Hunyuan выпустила Hy4.1 Flash с открытыми весами: 220B параметров, контекст 1M",
-          "summary": "По данным Pandaily, Tencent Hunyuan выпустила Hy4.1 Flash с открытыми весами: 220B параметров и контекстное окно в 1M токенов.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "Pandaily",
-          "publisher_domain": "pandaily.com",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNblE5RjBjX3ZPckhFRTRtR0k3TWFqa2t2MGxVOHE5UDBNcVVLTG5TM2o2TTZIM2xnZkMxUHFORXlNajlHTGoxZFRvODBsRlJ2dDlhblBSMXdDek1TVWppQjVZNFdTU2NYUDRXMklkR1luR0tnUm41UldRa2VRcEdxOXlockpycWE3cDR4UXdUbmQ?oc=5",
-          "published": "Fri, 25 Dec 2026 01:56:40 GMT"
-        },
-        {
-          "title": "DeepSeek открыла API поиска по изображениям по цене текстового поиска",
-          "summary": "По данным TechNode, DeepSeek открыла разработчикам API поиска по изображениям по той же цене, что и API текстового поиска.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "TechNode",
-          "publisher_domain": "technode.com",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOOTByVTNGQlBMZGtpVGY4LUhYcDMwS2dzc2dDSFZ6SjlwY3dzWTA1Y0o0MUltT09KdHRnZ1Jjem9jSXZ5bVB5aVVIWjZZRmZBbmpZV0pvc0NKZ1FrRTc4ejhqWXgwaEpiWERfUXZPd2I5UHd5UDlna3ZkU1VmcHFLb19UUERKOFY4Z2FuSmJxQ1EyTzJ6QnMtVXFiSGFHZDNhakpHamYtYUZwZXVWYkszcA?oc=5",
-          "published": "Fri, 25 Dec 2026 16:03:43 GMT"
-        },
-        {
-          "title": "[AINews] Claude Opus 5.6 и Sonnet 5.6: SOTA и падение стоимости интеллекта в 10 раз на фоне #DeClaude",
-          "summary": "По данным Latent Space, Anthropic выпустила Claude Opus 5.6 и Sonnet 5.6; Opus лидирует по интеллекту и экономичности. Рассылка также описывает недовольство разработчиков ограничениями Anthropic на предобучение.",
-          "source": "latent_space",
-          "url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
-          "published": "Tue, 22 Dec 2026 03:18:21 GMT"
-        }
-      ]
-    },
-    {
-      "name": "Стоимость и надёжность агентов: единая точка приёма и повтор вызовов",
-      "slug": "agent-cost-reliability",
-      "summary": "Два автора показывают, как измерять расходы постоянно работающего агента и как регрессионно тестировать его выбор инструментов.",
-      "articles": [
-        {
-          "title": "Агент работает без остановки меньше чем за $5 в месяц",
-          "summary": "Разбор постоянно работающего агента, у которого все запросы к модели идут через одну «центральную точку приёма». Автор бьёт по двум главным статьям расходов — тексту, который модель только что прочитала, и проверкам без результата — и публикует дизайн и код.",
-          "source": "hackernews_ai",
-          "url": "https://garrettstimpson.ca/posts/2026/12/24/central-intake-non-stop-ai-agent-under-5-dollars-a-month/",
-          "published": "Thu, 24 Dec 2026 19:23:20 +0000",
-          "topic": "cost-controls",
-          "do_this": "Пропустить все запросы к модели через одну точку и измерить повторно читаемый текст и пустые проверки"
-        },
-        {
-          "title": "FlowReplay — запись и повтор вызовов инструментов ИИ-агента",
-          "summary": "FlowReplay записывает вызовы инструментов агента, воспроизводит их с живой моделью и проверяет не точный текст, а то, какой инструмент вызван, с какими полями и в каком порядке.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/Gonzaa21/flowreplay",
-          "published": "Fri, 25 Dec 2026 19:25:28 +0000",
-          "topic": "agent-evaluation",
-          "do_this": "Записать вызовы инструментов агента и воспроизвести их с живой моделью, проверяя решения, а не формулировки",
-          "do_this_quote": "Assertions target what the agent decided: which tool it called, with which fields, and in what order."
-        },
-        {
-          "title": "Show HN: Software-factory — линия Claude-агентов, где готовность определяет код",
-          "summary": "В Software-factory готовность работы определяет обычный код, а не модель; в демо агенты заскриптованы, и один из них намеренно ведёт себя неправильно.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/itguruhaseeb/software-factory",
-          "published": "Fri, 25 Dec 2026 20:38:47 +0000",
-          "topic": "multi-agent"
-        }
-      ]
-    },
-    {
-      "name": "Кодовые агенты и платформы: Devin на iPhone, Google ADK с MCP",
-      "slug": "coding-agent-platforms",
-      "summary": "Кодовые агенты переехали на телефоны, а команда Google описала рабочую платформу на ADK и MCP.",
-      "articles": [
-        {
-          "title": "Cognition принесла кодового агента Devin на iPhone и iPad",
-          "summary": "По данным TechCrunch, Cognition принесла Devin на iPhone и iPad: сессию можно начать с телефона, получить уведомление, когда нужна помощь, и проверить и смержить pull request.",
-          "source": "hackernews_ai",
-          "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
-          "published": "Fri, 25 Dec 2026 17:38:08 +0000"
-        },
-        {
-          "title": "Как Google строит ИИ-платформу цепочки поставок дата-центров на ADK и MCP",
-          "summary": "Google описывает платформу цепочки поставок дата-центров на ADK и MCP, охватывающую более 100 источников данных и больше десятка систем.",
-          "source": "hackernews_ai",
-          "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
-          "published": "Fri, 25 Dec 2026 17:35:19 +0000",
-          "topic": "mcp"
-        },
-        {
-          "title": "Philipp Schmid: навык research-visuals для Gemini 4 Neon",
-          "summary": "Philipp Schmid представил research-visuals, спутник навыка deep-research с HTML/SVG-графиками и картами; по его словам, в слепом тесте его выбирали в 97,5% случаев (данные автора).",
-          "source": "x__philschmid",
-          "publisher_name": "Philipp Schmid (@_philschmid)",
+          "title": "Artificial Analysis переводит Terminal-Bench 4.1 на mini-SWE-agent 3.1.0 со сжатием контекста по умолчанию",
+          "summary": "Artificial Analysis теперь запускает Terminal-Bench 4.1 и Terminal-Bench Science на mini-SWE-agent 3.1.0, который по умолчанию сжимает контекст. Оценки на старых версиях харнесса напрямую сравнивать нельзя.",
+          "source": "x_ofirpress",
+          "publisher_name": "Ofir Press (@OfirPress)",
           "publisher_domain": "x.com",
-          "url": "https://x.com/_philschmid/status/2135721025132519514",
-          "published": "2026-12-23T12:55:46.000Z"
+          "url": "https://x.com/OfirPress/status/2136509971735142817",
+          "published": "2026-12-25T17:10:46.000Z",
+          "topic": "agent-benchmarks"
+        },
+        {
+          "title": "Что сохранит ИИ-агент, если на странице написано 1.570,04?",
+          "summary": "Небольшой локальный агент (Qwen3 4B) заполнял формы с румынскими ценами вроде EUR 1.570,04. Программа может прочитать эту строку как 1.57, поэтому автор считает отдельно верные сохранения, неверные и случаи, когда ничего не сохранено.",
+          "source": "hackernews_ai",
+          "url": "https://robertvindgardos.com/research/lost-in-locale",
+          "published": "Sat, 26 Dec 2026 05:15:12 +0000",
+          "topic": "agent-evaluation",
+          "do_this": "Проверить браузерного агента на формах с ценами через запятую и считать неверное сохранение отдельно от отсутствия сохранения"
+        },
+        {
+          "title": "Рой кодинг-агентов Garry Tan: 165 потоков сократили до 24, слияния те же, тестов на 69% меньше",
+          "summary": "Garry Tan сообщает, что сокращение роя кодинг-агентов со 165 потоков до 24 дало те же слитые изменения и на 69% меньше прогонов тестов (данные автора). Dex Horthy пересказал его пост.",
+          "source": "x_dexhorthy",
+          "publisher_name": "dex (@dexhorthy)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/dexhorthy/status/2136553953068466184",
+          "published": "2026-12-25T20:05:32.000Z",
+          "topic": "agent-orchestration"
+        },
+        {
+          "title": "Кодинг-агенту нужен только один инструмент — Bash",
+          "summary": "Автор проверяет, нужны ли GPT-6.3 Astra и Opus 5.6 отдельные инструменты чтения, записи и правки. Он написал десять задач со скрытыми проверками: вложенные кавычки, обратные кавычки, табы в Makefile, переводы строк Windows.",
+          "source": "hackernews_ai",
+          "url": "https://ytimesy.com/blog/bash-only",
+          "published": "Sat, 26 Dec 2026 00:25:10 +0000",
+          "topic": "tool-use"
+        },
+        {
+          "title": "Бенчмарк 6 GUI-фреймворков для ИИ-агентов, пишущих код",
+          "summary": "Автор Shirei сравнил 6 GUI-фреймворков в 18 слепых прогонах агентов в изолированных рабочих деревьях и раскрыл конфликт интересов. Цифры получены им самим.",
+          "source": "hackernews_ai",
+          "url": "https://judi.systems/shirei/blog/gui-agent-benchmark-2026-12-26/",
+          "published": "Sat, 26 Dec 2026 00:59:14 +0000",
+          "topic": "agent-benchmarks"
         }
       ]
     },
     {
-      "name": "Локальные модели: троичная 27B на 6,16 ГБ",
-      "slug": "local-models",
-      "summary": "Вышел чекпойнт с троичными весами, который сжимает модель 27B до размера ноутбука.",
+      "name": "Песочницы агентов и цепочка поставок навыков",
+      "slug": "sandboxes-and-skill-supply-chain",
+      "summary": "На skills.sh хлынули поддельные навыки агентов, а инструменты песочниц для недоверенного кода и навыков продолжают выходить.",
       "articles": [
         {
-          "title": "Троичная модель 27B на 6,16 ГБ для локального ИИ и персональных ассистентов",
-          "summary": "В Loyal 6GB почти все веса хранятся как -1, 0 или +1, поэтому модель 27B умещается в один GGUF на 6,16 ГБ, в 8,7 раза меньше 16-битной версии. Это первый чекпойнт, цифры — заявление авторов.",
+          "title": "Вредоносные навыки агентов на Skills.sh: проверяйте каждый навык перед установкой",
+          "summary": "Около 10 000 вредоносных навыков копировали названия популярных навыков на skills.sh от Vercel, накручивали число установок и показывали зелёные бейджи аудита; в Windows один установил инфостилер. JFrog назвала кампанию LeaderboardCoup.",
           "source": "hackernews_ai",
-          "url": "https://huggingface.co/LoyalAI/loyal-6gb",
-          "published": "Fri, 25 Dec 2026 16:03:19 +0000"
+          "url": "https://blog.herlein.com/post/malicious-agent-skills-skills-sh/",
+          "published": "Sat, 26 Dec 2026 12:45:09 +0000",
+          "do_this": "Проверять каждый навык агента по исходникам до установки: в этой кампании число установок и бейджи аудита подделали"
+        },
+        {
+          "title": "В LangSmith есть песочницы, и они довольно хороши",
+          "summary": "Harrison Chase пишет, что LangSmith Sandboxes запускаются меньше чем за секунду, хранят файловую систему без предела по сроку жизни, поставляются с готовыми инструментами и ставятся на свои серверы (заявление вендора).",
+          "source": "x_hwchase17",
+          "publisher_name": "Harrison Chase (@hwchase17)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/hwchase17/status/2136591155232194955",
+          "published": "2026-12-25T22:33:22.000Z",
+          "topic": "agent-sandboxing"
+        },
+        {
+          "title": "Show HN: Airgap — пусть агент запускает что угодно, только не на вашей машине",
+          "summary": "Airgap запускает установки, сборки и тесты кодинг-агента в одноразовых microVM, проверяет недоверенный текст на промпт-инъекции и вычищает секреты из логов. Бэкенд на Docker использует ядро хоста.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/dhruvil-codes/airgap",
+          "published": "Sat, 26 Dec 2026 06:20:39 +0000",
+          "topic": "agent-sandboxing"
+        }
+      ]
+    },
+    {
+      "name": "Платформы инференса и доступ к открытым весам",
+      "slug": "inference-and-open-weights",
+      "summary": "Netflix и Cloudflare описали, как обслуживают модели в большом масштабе, а Venice добавила ещё одну китайскую модель с открытыми весами.",
+      "articles": [
+        {
+          "title": "Netflix на QCon AI NY 2026: одна инфраструктура для любой модели",
+          "summary": "Команда AI Platform в Netflix говорит, что свела инференс ML на одну платформу: около миллиона запросов в секунду к более чем 300 моделям. Модель там — это воркфлоу, вместе с которым поставляется пользовательский код.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Sat, 26 Dec 2026 20:19:00 GMT",
+          "topic": "scalability"
+        },
+        {
+          "title": "Cloudflare Infire — движок инференса на Rust для более эффективной загрузки GPU",
+          "summary": "Cloudflare открыла исходники Infire — движка инференса LLM на Rust, на котором работает Workers AI, — как референсную реализацию. Он поддерживает Llama 3.1-8B, Llama 4, Kimi K2.5 и Kimi K2.7 Code, но не новейшие архитектуры.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Sat, 26 Dec 2026 10:00:00 GMT"
+        },
+        {
+          "title": "Venice добавила Kimi K3.2 Flash от Moonshot AI с анонимным мультимодальным доступом",
+          "summary": "Venice добавила Kimi K3.2 Flash от Moonshot AI с анонимным мультимодальным доступом, сообщает Crypto Briefing.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "Crypto Briefing",
+          "publisher_domain": "cryptobriefing.com",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9OdmQxQ1BGRTZiZXZTcEREWVFST1hnbEJmMTc3Rk42ZFZlMFVyakJpQkNodGFJVXhreGg2eUNTUmQ4azFmYllGajEzaFBmUjd4Y2dNbkN1S001b2M3dHh0SHNTZ0NZbFJFUzlMTFBYNXpEUQ?oc=5",
+          "published": "Sat, 26 Dec 2026 19:50:38 GMT"
+        }
+      ]
+    },
+    {
+      "name": "MCP и платежи агентов",
+      "slug": "mcp-and-agent-payments",
+      "summary": "Измеренная выручка платных MCP-серверов пока мала.",
+      "articles": [
+        {
+          "title": "За 30 дней на 882 крипто-кошелька в вебе агентов поступило всего $8142",
+          "summary": "Среди 3300 платных серверов Official MCP Registry за 30 дней 882 уникальных кошелька со стейблкоинами получили $8142,66 в 345 193 переводах. Авторы называют цифру верхней оценкой.",
+          "source": "hackernews_ai",
+          "url": "https://toolrator.org/research/x402-mcp-revenue",
+          "published": "Sat, 26 Dec 2026 15:11:11 +0000",
+          "topic": "mcp"
         }
       ]
     }
-  ],
-  "video": {
-    "youtube_id": "OMnbRrcxrno",
-    "title": "LLM Digest Daily Explainer: Dec 25, 2026",
-    "duration_s": 137.2
-  }
+  ]
 }

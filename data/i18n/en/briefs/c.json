@@ -1,4 +1,9 @@
 {
+ "c01d10538dfb3b2c": {
+  "brief": "The project was created after an agent run under a developer's account killed a pod in an internal tool, which the team attributes to agents lacking read-only permissions. kray refuses commands that would change the cluster and filters what agents read, aiming to reduce tokens and keep secrets in logs and environment variables out of view. In a benchmark of 18 broken workloads run with Claude Code, agents using kray read 60% less tool output, found the root cause as often as with kubectl, and read none of the planted fake credentials. In one ResourceQuota case, the kubectl agent used 2 calls and about 1,643 tokens while the kray agent used 1 call and about 426 tokens, with kray showing the quota error once for the Deployment and once for its ReplicaSet instead of ten times. The tests used Claude Sonnet 5.5 and Claude Haiku 5.5 on kray 0.1.0, with 8 faults used for tuning and 10 held out.",
+  "brief_source": "916ccf675e710441",
+  "written_at": "2026-12-26T22:30:45.946506+00:00"
+ },
  "c01fa2f5aeee07f5": {
   "brief": "The paper addresses a failure mode of behavioral foundation models, whose pretrained policies can break when test-time dynamics differ from pretraining. Its proposed method, AdaBFM, learns an adaptive prior over dynamics during pretraining and then fine-tunes continually on reward-free online experience within a limited interaction budget. The zero-shot policy is conditioned on causal memory and a belief over successor ensemble members, and predicted reductions in belief entropy guide which experience is collected. Evaluated on 38 configurations including humanoid motion tracking and continually changing PointMaze dynamics, AdaBFM or its variant without explicit context learning achieves the highest mean performance in 28 configurations zero-shot and 30 after continual training.",
   "brief_source": "73419034a32f7fe5",

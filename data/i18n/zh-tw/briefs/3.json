@@ -234,6 +234,11 @@
   "brief_source": "eb7eebc4d584e2cb",
   "written_at": "2026-12-04T03:12:56.654297+00:00"
  },
+ "371064e1a9f2a65e": {
+  "brief": "Netflix AI Platform 團隊的 Rajat Shah 與 Fan Yang 在 QCon AI New York 2026 上，分享了五年來將 Netflix 的機器學習推論整合到單一平台的經驗。該平台目前每秒處理約 100 萬個請求，服務超過 300 個模型。Netflix 把模型視為一套工作流程，而非單純的權重：流程會取得資料、計算特徵、執行推論並進行後處理，使用者程式碼也隨之部署，因此首頁排序與詐欺偵測等差異很大的用例，能共用同一平台，p95 延遲從約 10 毫秒到 1.5 秒不等。早期架構中的路由服務 Switchboard 在單一服務節點等待五秒時，會耗盡 gRPC 執行緒，Netflix 因而改用 Lightbulb 在請求路徑之外提供路由中繼資料，並由各網域服務中的 Envoy 代理直接把呼叫導向服務叢集。在營運面，Netflix 以自助式控制平面取代人工設定，並將 CPU 與 GPU 叢集作為單一單元部署，使用 Open Inference Protocol（KServe v2）over gRPC，以及 LLM 使用的 OpenAI chat API。",
+  "brief_source": "e7a7aedf9f2054ff",
+  "written_at": "2026-12-26T22:31:20.355118+00:00"
+ },
  "372873b7e66fcc51": {
   "brief": "pollen 是一款小型 CLI，讀取單一 pollen.yaml，宣告 Agent Skills 的來源，包括固定在特定修訂版的 git 儲存庫、設定檔旁的本機目錄，以及提供 well-known 探索索引的來源（例如 LiteLLM gateway）。它會讓技能目錄與設定一致：安裝已宣告的項目、更新有變動的項目，並移除已刪除的項目。預設同時部署到 Claude Code 讀取的 .claude/skills/ 與其他 Agent Skills 用戶端通用的 .agents/skills/；儲存庫也可列出子代理定義目錄，複製到 .claude/agents/ 與 .opencode/agents/，依各用戶端規則檢查並列出其授予的權限。pollen 不是登錄中心、具相依性解析的套件管理器或技能撰寫工具，只搬移既有目錄、依規格驗證，並拒絕含隱藏不可見字元的內容，也不會在不同用戶端格式間轉換代理。作者指出，沒有工具時需對每個技能、每個用戶端目錄與每台機器手動 git clone 與 cp -r，既無法記錄已部署版本，也不會移除已刪除的技能，還可能覆蓋手寫的技能。",
   "brief_source": "29bf46fd658ad0e8",
