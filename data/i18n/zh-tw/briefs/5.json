@@ -74,6 +74,11 @@
   "brief_source": "884bff18b860730f",
   "written_at": "2026-12-15T04:12:42.836136+00:00"
  },
+ "51f1d247335426e2": {
+  "brief": "大型視覺語言模型（LVLM）的幻覺問題持續影響可靠性，且即使注意力集中在相關視覺區域，錯誤仍會發生。研究指出「競爭證據失衡」現象：相關區域內的視覺 token 提供相互衝突的證據，其中相當一部分支持的是競爭答案而非正確答案；支持正確答案的 token 則可能直接支持，或透過抑制競爭答案間接支持。後者稱為抑制性支持 token，在產生幻覺的答案中，其平均數量與區域占比明顯偏低，直接支持則仍相當充足。基於此發現，研究提出免訓練的推論方法 SPEAR，從注意力選出相關區域，優先採用抑制性支持 token，同時保留直接支持與相反效應，並彙整其帶正負號的回應，在有界的分布變化下校準候選答案機率。實驗顯示，該方法在物件幻覺緩解、組合式辨別、開放式回答品質與整體視覺感知上均有改善。",
+  "brief_source": "100c87b9108cdfe2",
+  "written_at": "2026-12-26T06:09:43.276602+00:00"
+ },
  "51f2750b32d5c169": {
   "brief": "KDA（Kernel Design Agents）的構想是讓程式碼代理遞迴地最佳化驅動自身推論的 GPU kernel。系統建立在三項經驗上：將真實工作負載轉為可執行的任務契約，並交由共用 GPU 排程器與獨立評審執行；以 Humanize 上的 Python 工作流程自動化服務交接與內部最佳化迴圈；並以精簡的硬體與效能剖析技能傳承專家知識。在 4 張 GB300 GPU 上平行最佳化 16 個服務 kernel 時，KDA 比直接啟動的子代理少用 24.9% 的輸出 token 與 76.5% 的未快取輸入 token。在 NVIDIA B300 GPU 的端到端 LLM 服務中，平均每個輸出 token 的時間比 SGLang 快 1.13 至 1.42 倍；團隊以 KDA 在 Muse Spark Open Kernel Challenge 服務賽道奪冠（吞吐量為 SGLang 的 4.42 倍），並在 MLSys'26 FlashInfer AI Kernel Generation Contest 的三個 Full-Agent 賽道包辦前三名。使用 KDA 撰寫的 53 個 pull request 已合併至包含 SGLang 與 FlashInfer 在內的四個開源專案，程式碼、工作流程與技能公開於 https://github.com/NVlabs/kda。",
   "brief_source": "840cd24343e656ca",
