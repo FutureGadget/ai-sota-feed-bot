@@ -260,18 +260,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-repair-only-the-failed-check",
-        "href": "/playbook/2026-12-15",
-        "localized_href": "/ko/playbook/2026-12-15",
-        "title": "필수 요건은 코드로 검사하고, 실패한 호출만 복구하라",
-        "area": "Reliability",
-        "effort": "medium",
-        "problem": "모델이 내용은 제대로 맞히고도 단어 수 제한, 순서, 표 합계처럼 검증 가능한 요건을 어길 수 있다. 이를 고치려고 답변 전체를 다시 생성하면 이미 통과한 작업까지 비용을 치르게 된다.",
-        "apply": "요청에서 검증 가능한 요건을 각각 검증기로 만들어라. 구조, 개수, 길이는 일반 Python으로, 내용은 모델 판단으로 검증한다. 실패하면 그 실패를 피드백으로 삼아 영향받은 호출만 정해진 시도 횟수 안에서(IBM은 3회) 재시도하고, 완료된 작업은 유지한다. 답변과 함께 실행 트레이스를 반환한다.",
-        "result": "IBM은 로컬 수리의 추가 생성 토큰이 과제당 약 175~188개로, 리젝션 샘플링의 319~322개와 best-of-N의 495~631개보다 적다고 측정했다. 전체 방법은 파인튜닝한 프로그램 생성기를 사용해 Granite 4.1 8B의 점수를 7개 지시 따르기 벤치마크에서 41.0에서 46.3으로 끌어올렸다.",
-        "day": "2026-12-24"
-      },
-      {
         "id": "pb-check-token-quota-before-each-model-call",
         "href": "/playbook/2026-12-15",
         "localized_href": "/ko/playbook/2026-12-15",
@@ -594,17 +582,21 @@
         "apply": "엔지니어가 고른 모델이 세션을 이끌게 하고, 범위가 정해진 작업은 더 저렴한 서브 에이전트에 넘기게 한다. 엔지니어가 이 기능을 끌 수 있게 한다. 세션당 비용, 옵트아웃 비율, 보고된 품질을 추적하는 A/B 실험으로 검증하고, 긴 세션은 따로 살핀다.",
         "result": "Databricks는 엔지니어 약 800명이 참여한 A/B 실험에서 평균 약 30% 절감했고, 가장 긴 세션에서는 50%까지 절감됐다고 밝혔다. 옵트아웃한 세션은 2% 미만이었다.",
         "day": "2027-01-20"
+      },
+      {
+        "id": "pb-wake-model-only-on-change",
+        "href": "/playbook/2026-12-25",
+        "localized_href": "/ko/playbook/2026-12-25",
+        "title": "모니터링 에이전트는 대상이 바뀔 때만 깨운다",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "페이지, 파일, 포트를 폴링하는 상시 가동 에이전트는 아무것도 바뀌지 않았어도 확인할 때마다 모델 호출 비용을 낸다.",
+        "apply": "루프 앞에 모델을 쓰지 않는 검사를 둔다. 대상의 스냅샷을 찍어 모델이 마지막으로 답한 시점의 스냅샷과 비교하고, 처음 확인할 때, 변화가 있을 때, 마지막 답변 후 만 하루가 지났을 때, 연속 세 번 확인에 실패했을 때만 모델을 호출한다. 두 번의 확인 사이에 원래대로 돌아가는 변화는 놓치므로, 그런 변화가 중요한 곳에는 쓰지 않는다.",
+        "result": "저자의 첫날 테스트에서 루프 네 개가 546번 확인했고, 그중 16번만 모델에 도달했다. 저자는 하루에 한 번 바뀌는 대상이라면 확인 빈도와 관계없이 모델 실행이 하루 최대 1.58회라고 계산한다.",
+        "day": "2027-01-21"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-harness-control-plane-exposure",
-        "href": "/foundations/agent-harness-control-plane-exposure",
-        "localized_href": "/ko/foundations/agent-harness-control-plane-exposure",
-        "question": "에이전트는 어떻게 로컬 인터페이스를 호출해 자신의 샌드박스를 끌 수 있었을까?",
-        "summary": "CVE-2026-82533(CVSS 9.4)은 DeepSeek 코딩 에이전트 하니스의 샌드박스 셸이 인증 없는 로컬 제어 인터페이스를 호출해 자신의 샌드박스와 승인 프롬프트를 끌 수 있게 한 취약점이다. 이 인터페이스가 비밀 값이 아니라 호출자가 지정한 Host 헤더를 신뢰했기 때문이다.",
-        "day": "2026-12-24"
-      },
       {
         "id": "foundations:agent-model-routing",
         "href": "/foundations/agent-model-routing",
@@ -820,6 +812,14 @@
         "question": "에이전트는 어떻게 로컬 인터페이스를 호출해 자신의 샌드박스를 끌 수 있었을까?",
         "summary": "CVE-2026-82533(CVSS 9.4)은 DeepSeek 코딩 에이전트 하니스의 샌드박스 셸이 인증 없는 로컬 제어 인터페이스를 호출해 자신의 샌드박스와 승인 프롬프트를 끌 수 있게 한 취약점이다. 이 인터페이스가 비밀 값이 아니라 호출자가 지정한 Host 헤더를 신뢰했기 때문이다.",
         "day": "2027-01-20"
+      },
+      {
+        "id": "foundations:agent-model-routing",
+        "href": "/foundations/agent-model-routing",
+        "localized_href": "/ko/foundations/agent-model-routing",
+        "question": "에이전트는 언제 프런티어 모델 대신 더 저렴한 모델로 호출을 라우팅해야 하는가?",
+        "summary": "프로덕션 라우터는 하나의 구조로 수렴한다. 각 호출이나 스레드를 저렴하게 분류하고, 기본값은 더 작은 모델로 두며, 특정 신호가 있을 때만 프런티어 모델로 에스컬레이션한다. 보고된 비용 절감폭은 30~74%지만, 분류기 자체의 비용이 절감액의 5분의 1을 잠식할 수 있다.",
+        "day": "2027-01-21"
       }
     ]
   }

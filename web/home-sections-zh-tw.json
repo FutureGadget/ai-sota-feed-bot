@@ -260,18 +260,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-repair-only-the-failed-check",
-        "href": "/playbook/2026-12-15",
-        "localized_href": "/zh-tw/playbook/2026-12-15",
-        "title": "以程式碼檢查硬性需求，只修復失敗的那次呼叫",
-        "area": "Reliability",
-        "effort": "medium",
-        "problem": "模型可能實質內容正確，卻違反可檢查的要求，例如字數上限、排序或表格總計。為此重新產生整份答案，等於為已通過的工作再付一次費用。",
-        "apply": "把請求中每項可檢查的需求變成驗證器：結構、數量與長度用一般 Python，內容則用模型判斷。失敗時，只針對受影響的呼叫重試，並把失敗結果作為回饋，在固定的嘗試預算內進行（IBM 使用 3 次），同時保留已完成的工作。回傳答案時一併附上執行追蹤紀錄。",
-        "result": "IBM 測得本地修復每項任務約多產生 175 至 188 個 token，拒絕取樣為 319 至 322 個，best-of-N 為 495 至 631 個。其完整方法使用經微調的程式產生器，在七項指令遵循基準測試上，將 Granite 4.1 8B 從 41.0 提升至 46.3。",
-        "day": "2026-12-24"
-      },
-      {
         "id": "pb-check-token-quota-before-each-model-call",
         "href": "/playbook/2026-12-15",
         "localized_href": "/zh-tw/playbook/2026-12-15",
@@ -594,17 +582,21 @@
         "apply": "讓工程師選定的模型主導工作階段，並由它把範圍明確的任務交給較便宜的子代理。同時提供工程師退出的方式。以 A/B 實驗進行測試，追蹤每個工作階段的成本、退出率與回報的品質，並另外觀察長時間的工作階段。",
         "result": "Databricks 在約 800 名工程師參與的 A/B 實驗中，回報平均節省約 30%，最長的工作階段達 50%。退出的工作階段不到 2%。",
         "day": "2027-01-20"
+      },
+      {
+        "id": "pb-wake-model-only-on-change",
+        "href": "/playbook/2026-12-25",
+        "localized_href": "/zh-tw/playbook/2026-12-25",
+        "title": "只在監控目標變動時才喚醒監控代理",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "持續運作的代理若定期輪詢網頁、檔案或連接埠，每次檢查都要支付一次模型呼叫的費用，即使目標毫無變化。",
+        "apply": "在迴圈前面加上一道不使用模型的檢查。對目標擷取快照，與模型上次回應時的快照比對，只在首次檢查、發現變動、距離上次回應滿一整天，或連續三次檢查失敗時才呼叫模型。兩次檢查之間發生又還原的變動會被漏掉，因此在這類情況重要的場合不宜使用。",
+        "result": "作者第一天的測試中，四個迴圈共檢查 546 次，只有 16 次進入模型。作者計算，若目標每天變動一次，無論迴圈檢查多頻繁，每天最多執行 1.58 次模型。",
+        "day": "2027-01-21"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-harness-control-plane-exposure",
-        "href": "/foundations/agent-harness-control-plane-exposure",
-        "localized_href": "/zh-tw/foundations/agent-harness-control-plane-exposure",
-        "question": "為什麼代理能透過呼叫本機介面來停用自己的沙箱？",
-        "summary": "CVE-2026-82533（CVSS 9.4）讓 DeepSeek 程式碼代理框架（harness）中的沙箱 shell 能呼叫一個未經驗證的本機控制介面，並關閉自身的沙箱與核准提示。原因在於該介面信任呼叫者自行提供的 Host 標頭，而非依賴機密憑證。",
-        "day": "2026-12-24"
-      },
       {
         "id": "foundations:agent-model-routing",
         "href": "/foundations/agent-model-routing",
@@ -820,6 +812,14 @@
         "question": "為什麼代理能透過呼叫本機介面來停用自己的沙箱？",
         "summary": "CVE-2026-82533（CVSS 9.4）讓 DeepSeek 程式碼代理框架（harness）中的沙箱 shell 能呼叫一個未經驗證的本機控制介面，並關閉自身的沙箱與核准提示。原因在於該介面信任呼叫者自行提供的 Host 標頭，而非依賴機密憑證。",
         "day": "2027-01-20"
+      },
+      {
+        "id": "foundations:agent-model-routing",
+        "href": "/foundations/agent-model-routing",
+        "localized_href": "/zh-tw/foundations/agent-model-routing",
+        "question": "代理何時該把呼叫路由到較便宜的模型，而非前沿模型？",
+        "summary": "正式環境中的路由器收斂成同一種形態：以低成本對每次呼叫或每個執行緒分類，預設使用較小的模型，只在出現特定訊號時才升級到前沿模型。回報的成本降幅為 30-74%，但分類器本身的成本可能吃掉五分之一的節省額。",
+        "day": "2027-01-21"
       }
     ]
   }

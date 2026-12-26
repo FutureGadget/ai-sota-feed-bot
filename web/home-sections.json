@@ -224,17 +224,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-repair-only-the-failed-check",
-        "href": "/playbook/2026-12-15",
-        "title": "Check hard requirements in code and repair only the call that failed",
-        "area": "Reliability",
-        "effort": "medium",
-        "problem": "A model can get the substance right and still break a checkable requirement such as a word limit, an ordering or a table total. Regenerating the whole answer to fix it pays for work that already passed.",
-        "apply": "Turn each checkable requirement of a request into a validator: plain Python for structure, counts and lengths, a model judgment for content. On a failure, retry only the affected call with the failure as feedback, under a fixed attempt budget (IBM uses 3), and keep the completed work. Return the execution trace with the answer.",
-        "result": "IBM measured local repair at about 175 to 188 extra generated tokens per task, against 319 to 322 for rejection sampling and 495 to 631 for best-of-N. Its full method raised Granite 4.1 8B from 41.0 to 46.3 on seven instruction-following benchmarks, using a fine-tuned program generator.",
-        "day": "2026-12-24"
-      },
-      {
         "id": "pb-check-token-quota-before-each-model-call",
         "href": "/playbook/2026-12-15",
         "title": "Check the token budget inside the loop, before every model call",
@@ -530,16 +519,20 @@
         "apply": "Let the model the engineer picked lead the session, and have it hand contained tasks to cheaper sub-agents. Give engineers a way to opt out. Test it as an A/B experiment that tracks cost per session, opt-out rate and reported quality, and look at long sessions separately.",
         "result": "Databricks reports about 30% average savings in an A/B experiment with around 800 engineers, reaching 50% on the longest sessions. Fewer than 2% of sessions opted out.",
         "day": "2027-01-20"
+      },
+      {
+        "id": "pb-wake-model-only-on-change",
+        "href": "/playbook/2026-12-25",
+        "title": "Wake a monitoring agent only when its target changes",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "An always-on agent that polls a page, file or port pays for a model call on every check, even when nothing has changed.",
+        "apply": "Put a check without a model in front of the loop. Take a snapshot of the target, compare it with the one from the last look the model answered, and call the model only on the first look, on a change, a full day after its last answer, or after three failed looks in a row. A change that reverts between two looks is missed, so do not use this where that matters.",
+        "result": "In the author's first day of testing, four loops made 546 looks and 16 reached the model. The author calculates at most 1.58 model runs a day for a target that changes once a day, however often the loop looks.",
+        "day": "2027-01-21"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-harness-control-plane-exposure",
-        "href": "/foundations/agent-harness-control-plane-exposure",
-        "question": "Why could an agent disable its own sandbox by calling a local interface?",
-        "summary": "CVE-2026-82533 (CVSS 9.4) let a DeepSeek coding-agent harness's sandboxed shell call an unauthenticated local control interface and switch off its own sandbox and approval prompts, because the interface trusted a caller-supplied Host header instead of a secret.",
-        "day": "2026-12-24"
-      },
       {
         "id": "foundations:agent-model-routing",
         "href": "/foundations/agent-model-routing",
@@ -728,6 +721,13 @@
         "question": "Why could an agent disable its own sandbox by calling a local interface?",
         "summary": "CVE-2026-82533 (CVSS 9.4) let a DeepSeek coding-agent harness's sandboxed shell call an unauthenticated local control interface and switch off its own sandbox and approval prompts, because the interface trusted a caller-supplied Host header instead of a secret.",
         "day": "2027-01-20"
+      },
+      {
+        "id": "foundations:agent-model-routing",
+        "href": "/foundations/agent-model-routing",
+        "question": "When should an agent route a call to a cheaper model instead of the frontier model?",
+        "summary": "Production routers converge on one shape: classify each call or thread cheaply, default to a smaller model, and escalate to frontier only on a specific signal. Reported cost cuts run 30-74%, but the classifier's own cost can eat a fifth of the savings.",
+        "day": "2027-01-21"
       }
     ]
   }
