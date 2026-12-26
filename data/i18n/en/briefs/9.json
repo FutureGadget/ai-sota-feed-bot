@@ -329,6 +329,11 @@
   "brief_source": "928bb6f42c39f85a",
   "written_at": "2026-12-16T03:08:07.882653+00:00"
  },
+ "96bf2418be4c3674": {
+  "brief": "airgap is a single Rust binary that runs beside an editor as an MCP server, so commands issued by coding agents execute off the user's host. When an agent runs a command, only the selected files are uploaded to a throwaway sandbox on GMI Cloud AgentBox v2, E2B Firecracker, or local Docker, where the command runs and the sandbox is deleted afterwards unless kept alive. Sandbox output is checked for honeytokens and has secrets redacted before the agent sees it. Local stdio callers can also select a directory or committed Git ref, which is filtered by ignore rules and sensitive-file exclusions, while remote HTTP callers are limited to explicit files and cannot use the Docker backend. Docker containers share the host kernel, so a microVM backend must be configured and verified with airgap_config_check for stronger isolation.",
+  "brief_source": "fa45fc4069aa8b5a",
+  "written_at": "2026-12-26T07:09:16.830948+00:00"
+ },
  "96d28c71c0ec5e66": {
   "brief": "The framework normalizes each URI into a pattern signature and scores each request across more than 60 behavioral, structural and contextual features using Factorized Naive Bayes. The resulting surprise score is damped with a power-law function and weighted by how much historical support the pattern has, so sparse patterns are treated cautiously. A gated OR rule combines this score with an independent lexical rarity signal under reliability-tiered thresholds. A multi-stage pipeline then removes scanner and benign noise, deduplicates related anomalies, and uses an LLM for L1 SOC triage. Over 10 days, the statistical stage flagged 0.00003% of requests and the full pipeline cut output to 2-5 prioritized threats per day, with tiered thresholding reaching 100% recall on 71 held-out novel suspicious patterns at a 0.006% absolute false-positive increase.",
   "brief_source": "4047a77eaedc2a2d",
@@ -658,6 +663,11 @@
   "brief": "Two engineers who build distributed market-data systems released OpenSpans, an open-source router for AI agent traces. It forwards spans to more than 40 destinations, including Langfuse, Braintrust, Datadog, LangSmith, Arize Phoenix, ClickHouse, S3, Kafka and Slack. Each destination can have its own sampling, filtering and payload or schema mapping, and PII such as prompts, keys and emails can be hashed or stripped before delivery. Configuration is a YAML file with env, file and secret references, validated by an openspans check command (with a --probe option) and previewed per destination with openspans test. The tool ships as a stateless Rust binary in a roughly 28 MB distroless container, with bounded queues, per-destination retries and circuit breakers, graceful SIGTERM drain, and Prometheus metrics. The authors are asking for feedback on which sampling rules and sink quirks are most painful when debugging agent runs.",
   "brief_source": "6d647fd8bdc47fa9",
   "written_at": "2026-12-17T15:11:11.767334+00:00"
+ },
+ "9d27d718f3ca3eab": {
+  "brief": "vrakhir is a command-line tool for checking a page or site on SEO, readability and AI search readiness, and it is aimed at AI agents that need scores and fixes they can act on. It accepts a local HTML file, a live URL, stdin or a whole site, and reports exact scores plus a concrete fix line for each issue it finds. The project ships as a roughly 1.5 MB stripped native binary, available prebuilt for Linux x86_64, Linux arm64 and macOS arm64, and it needs only curl and sqlite3 at runtime. According to the stated benchmarks for v0.1.2, a single-page check runs in under a millisecond and a 30-page site audit finishes in about 8 ms, which the authors say makes it practical to run after every edit. The tool also includes built-in SQLite history and commands for check, site, history, diff and note.",
+  "brief_source": "846904c67d6a8d8c",
+  "written_at": "2026-12-26T07:09:27.051682+00:00"
  },
  "9d4de69d756c66db": {
   "brief": "Ferrow stores notes as plain Markdown files in a folder the user owns, with no cloud copy, background sync, or telemetry. Agents that only read need no declaration, but any task that writes, runs shell commands, or reaches the network must be declared in the skill's SKILL.md or it is refused, and the inference is shown before sending. The tool works with hosted models such as OpenAI, Anthropic Claude, Google Gemini, OpenRouter, and xAI Grok, as well as local runtimes like Ollama, LM Studio, and llama.cpp, and the demo shows ferrow log listing agent changes and ferrow log revert undoing one, with the undo itself recorded.",
