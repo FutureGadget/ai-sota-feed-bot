@@ -2,140 +2,104 @@
 
 Focus: AI Platform Engineering
 
-## 1. AetherHub: Cross-platform AI compute orchestrator, universal multi-engine model deployer (llama.cpp, Strata, vLLM), unified OpenAI/Anthropic/Responses...
+## 1. open-maker: If you can describe it, you can make it
 - Type: news | Source: skill_radar_launches
-- URL: https://github.com/mingzi206-gh/AetherHub
-- Score: 4.006 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+- URL: https://github.com/afterlight-engineering/open-maker
+- Score: 3.929 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, codex, claude code.
 
 ## 2. built a shitty live dashboard that shows me what people around the web built with and say about pi roam.
 - Type: opinion | Source: x_badlogicgames
 - URL: https://x.com/badlogicgames/status/2136911579555807479
-- Score: 3.878 | Reliability: 1.0
+- Score: 3.756 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
 ## 3. Netflix at QCon AI NY 2026: One Infrastructure, Every Model
 - Type: news | Source: infoq_ai_ml
 - URL: https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 3.734 | Reliability: 1.0
+- Score: 3.637 | Reliability: 1.0
 - Why it matters: 
 
-## 4. Kray: An open-source K8s CLI for AI agents
-- Type: news | Source: hackernews_ai
-- URL: https://www.groundcover.com/blog/introducing-kray-a-k8s-cli-for-ai-agents
-- Score: 3.694 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 5. ShipPanda – checks your coding agent's "done" and cuts its token bill
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/nitin33singh/shippanda
-- Score: 3.628 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 6. Show HN: Kite – Single-binary Zig Kafka CLI for shell pipelines and AI agents
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/addisonhuddy/kite
-- Score: 3.241 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 7. Venice adds Moonshot AI’s Kimi K3.2 Flash with anonymized multimodal access
-- Type: news | Source: search_cn_open_weight_labs
-- URL: https://news.google.com/rss/articles/CBMickFVX3lxTE9OdmQxQ1BGRTZiZXZTcEREWVFST1hnbEJmMTc3Rk42ZFZlMFVyakJpQkNodGFJVXhreGg2eUNTUmQ4azFmYllGajEzaFBmUjd4Y2dNbkN1S001b2M3dHh0SHNTZ0NZbFJFUzlMTFBYNXpEUQ?oc=5
-- Score: 3.09 | Reliability: 1.0
-- Why it matters: 
-
-## 8. a prompt I've been liking to avoid slop:
+## 4. a prompt I've been liking to avoid slop:
 - Type: opinion | Source: x_trq212
 - URL: https://x.com/trq212/status/2136923689232855137
-- Score: 3.079 | Reliability: 1.0
+- Score: 2.966 | Reliability: 1.0
 - Why it matters: 
 
-## 9. Give an agent an issue tracker and it starts attaching patches.
+## 5. Give an agent an issue tracker and it starts attaching patches.
 - Type: opinion | Source: x_mitsuhiko
 - URL: https://x.com/mitsuhiko/status/2136911652293398878
-- Score: 2.856 | Reliability: 1.0
+- Score: 2.745 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 10. MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution
+## 6. Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.41428v1
-- Score: 2.658 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
+- URL: http://arxiv.org/abs/2612.41397v1
+- Score: 2.494 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness.
 
-## 11. The Skill That Made Haiku Beat Fable | Dru Knox & Simon Rendon Arango
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/J-pkc26AD-4
-- Score: 2.249 | Reliability: 0.875
-- Why it matters: Matches feed focus: agent, eval.
-
-## 12. Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure
+## 7. Modelling Trust through Interaction: Value-Based Reasoning for Trust Evaluation
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.41435v1
-- Score: 2.133 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
+- URL: http://arxiv.org/abs/2612.39527v1
+- Score: 2.152 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, evaluation.
 
-## 13. MurdokuBench: Interactive Multimodal Reasoning with Verifiable Solutions
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.41301v1
-- Score: 2.01 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 8. Strongly Language-Centric Causal World Models
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.41447v1
+- Score: 2.069 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
 
-## 14. Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning
-- Type: paper | Source: huggingface_daily_papers
-- URL: https://arxiv.org/abs/2612.41432
-- Score: 1.906 | Reliability: 1.0
-- Why it matters: 
-
-## 15. OSS Scanner: Early results and updates
-- Type: research | Source: anthropic_research
-- URL: https://www.anthropic.com/research/oss-scanner-dec-2026
-- Score: 1.901 | Reliability: 1.0
-- Why it matters: 
-
-## 16. What classic machine learning finds in your eval scores
-- Type: news | Source: langchain_blog
-- URL: https://www.langchain.com/blog/machine-learning-eval-scores
-- Score: 1.883 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
-
-## 17. Expanding Availability of RBAC, Audit Logs, SSO, and SCIM for Modal Workspaces
-- Type: news | Source: modal_blog
-- URL: https://modal.com/blog/expanding-availability-of-rbac-audit-logs-sso-and-scim-for-modal-workspaces
-- Score: 1.718 | Reliability: 1.0
-- Why it matters: 
-
-## 18. Bringing real-time security oversight to AI agents
+## 9. Bringing real-time security oversight to AI agents
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
-- Score: 1.407 | Reliability: 1.0
+- Score: 1.933 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 19. codex 0.181.0-alpha.17
+## 10. Quoting Boris Cherny
+- Type: news | Source: simon_willison
+- URL: https://simonwillison.net/2026/Dec/23/boris-cherny/
+- Score: 1.78 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, claude code.
+
+## 11. Knowledge Distillation as Conditional Generation
+- Type: paper | Source: huggingface_daily_papers
+- URL: https://arxiv.org/abs/2507.14503
+- Score: 2.005 | Reliability: 1.0
+- Why it matters: 
+
+## 12. The shared component system for software factories
+- Type: news | Source: warp_blog
+- URL: https://www.warp.dev/blog/shared-factory-components
+- Score: 1.729 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 13. codex 0.181.0-alpha.18
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.17
-- Score: 1.34 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.18
+- Score: 1.38 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 20. Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation
+## 14. claude-code v2.1.354
+- Type: release | Source: claude_code_releases
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.354
+- Score: 1.337 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, claude code.
+
+## 15. Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation
 - Type: news | Source: cloudflare_blog
 - URL: https://blog.cloudflare.com/tepd-disaggregation/
-- Score: 1.26 | Reliability: 1.0
+- Score: 1.22 | Reliability: 1.0
 - Why it matters: 
 
-## 21. claude-agent-sdk-python v0.2.201
+## 16. claude-agent-sdk-python v0.2.204
 - Type: release | Source: claude_agent_sdk_python_releases
-- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.201
-- Score: 0.902 | Reliability: 1.0
+- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.204
+- Score: 1.008 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 22. claude-code v2.1.355
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.355
-- Score: 0.843 | Reliability: 1.0
-- Why it matters: 
-
-## 23. vllm v0.36.0rc2
+## 17. vllm v0.36.0rc2
 - Type: release | Source: vllm_releases
 - URL: https://github.com/vllm-project/vllm/releases/tag/v0.36.0rc2
-- Score: 0.748 | Reliability: 1.0
+- Score: 0.743 | Reliability: 1.0
 - Why it matters:
