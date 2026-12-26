@@ -29,6 +29,11 @@
   "brief_source": "da9f7bbb09494cfa",
   "written_at": "2026-12-03T01:11:00.501767+00:00"
  },
+ "a12ef04d66aefc1f": {
+  "brief": "402guard-SDK 是針對 HTTP 402（x402 v2）AI 代理的無狀態、非託管付款前防火牆，功能包括防範 SSRF、硬性支出上限與提示詞注入防護。若需遠端檢查，可透過 guardUrl 使用 Grid402（https://grid402.online/api/v1/x402-guard），或任何自行架設、相容的 x402 v2 端點；Grid402 另提供可選的預付 Session Pass，支援 USDC、Stripe 與巴西的 Pix。相關細節見 packages/sdk/README.md。正式環境（X402_MODE=mainnet）需透過環境機密提供 PAY_TO_ADDRESS 與 CDP Facilitator 憑證，且不應提交 .env 檔案或私鑰。",
+  "brief_source": "b57105e8d56dfabc",
+  "written_at": "2026-12-26T15:09:42.309807+00:00"
+ },
  "a13538b5d58f1420": {
   "brief": "Dan Woods 讓客製版 Qwen3.5-397B-A17B 在 48GB 記憶體的 MacBook Pro M3 Max 上跑出每秒 5.5 個以上 token，儘管該模型在磁碟上占 209GB（量化後 120GB）。這個 MoE 模型每個 token 只需用到部分權重，因此專家權重可從 SSD 串流載入記憶體，不必全部常駐 RAM。他把 Apple 2023 年的論文「LLM in a flash」交給 Claude Code，並採用 Andrej Karpathy 的 autoresearch 模式，讓 Claude 執行 90 次實驗，產出 MLX Objective-C 與 Metal 程式碼。最終版本將專家量化為 2-bit，每個 token 啟用的專家由 10 個降為 4 個，作者指出評估品質的說明相當簡略，實際影響並不明確。後續更新改用專家 4-bit 量化（磁碟 209GB、每秒 4.36 個 token），原因是 2-bit 版本會破壞工具呼叫，4-bit 則能正常處理。",
   "brief_source": "bed6d9987a740030",
