@@ -519,6 +519,11 @@
   "brief_source": "a9fc06a1ab1cc5a6",
   "written_at": "2026-12-14T17:09:00.214262+00:00"
  },
+ "e9f75d5789a18433": {
+  "brief": "The team had Claude Code write a new bot for SPY same-day expiring options, reusing only the broker client wrapper, and it passed 29 unit tests and a replay of three sessions. Its real problems were silent rather than crashes: after switching from dry-run to live in October, the engine ran three sessions without sending any order because it had been built without a broker client and nothing treated that as an error. A December audit found that a failed broker client initialization during restart let the bot run on while skipping every exit, with the watchdog still reporting OK. In November a broker server error on an exit order left the position stuck in \"exit pending\" because the bot treated the broker's \"order not present\" response as not yet filled. The fixes include retrying and alerting on broker connection failures, stopping loudly in live mode when no broker is present, and counting only a confirmed fill as an exit.",
+  "brief_source": "16e898ef05bc31a5",
+  "written_at": "2026-12-26T01:12:19.934582+00:00"
+ },
  "ea00eea6d3250ad2": {
   "brief": "The langgraph-checkpoint 4.4.0 release is the next version after 4.3.2 and includes a new checkpoint-conformance 0.0.3 package. The saver interface now supports transcript storage, and LangGraph gains a TranscriptChannel. Python 3.10 is no longer supported by the checkpoint library. Dependency updates include ty moving from 0.0.94 to 1.2.0 and langsmith being bumped to 0.16.12 to remove orjson from the locks. Engineers using custom savers should check the new transcript methods and confirm their environment runs Python 3.11 or later.",
   "brief_source": "51efcc5c21db61b5",
