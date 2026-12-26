@@ -43,6 +43,14 @@ class RemovedStoriesTest(unittest.TestCase):
         self.assertEqual(self.stored(), {KEPT})
         self.assertEqual(set(story_store.load_index()), {story_store.story_sid(KEPT)})
 
+    def test_the_feed_api_gets_the_list_from_the_editorial_artifact(self):
+        import editorial
+
+        self.removed.write_text(json.dumps({"removals": [{"urls": [GONE + "/"]}]}))
+        with patch.object(editorial, "EDITORIAL_ARTIFACT", self.removed.with_name("editorial.json")):
+            payload = json.loads(editorial.write_editorial_artifact().read_text())
+        self.assertEqual(payload["removed_urls"], [GONE])
+
 
 if __name__ == "__main__":
     unittest.main()

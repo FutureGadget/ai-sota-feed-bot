@@ -169,12 +169,16 @@ def record_month(rec: dict) -> str:
     return (dt or datetime.now(timezone.utc)).strftime("%Y-%m")
 
 
-def removed_sids() -> set[str]:
+def removed_urls() -> list[str]:
     """Stories the owner took off the site (``config/removed_stories.json``)."""
     if not REMOVED_PATH.exists():
-        return set()
+        return []
     listed = json.loads(REMOVED_PATH.read_text(encoding="utf-8"))
-    return {story_sid(url) for removal in listed["removals"] for url in removal["urls"]}
+    return [norm_url(url) for removal in listed["removals"] for url in removal["urls"]]
+
+
+def removed_sids() -> set[str]:
+    return {story_sid(url) for url in removed_urls()}
 
 
 def load_store() -> dict[str, dict]:
