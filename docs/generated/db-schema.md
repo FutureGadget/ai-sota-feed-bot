@@ -395,7 +395,8 @@ accumulated ranked pool (calendar ranges):
 - `data/digest/<YYYY-MM-DD>.md` — versioned daily digest markdown
 
 ## Durable reader-facing stores
-- `data/stories/<YYYY-MM>.json` — append-only story store keyed by
+- `data/stories/<YYYY-MM>.json` — append-only story store (only
+  `config/removed_stories.json` takes a story out) keyed by
   `sid = sha256(normalized url)[:16]`; `data/stories/index.json` is the
   compact index bundled into the share endpoint
 - `data/storylines/<slug>.json` + `index.json` — cross-day threads. When an

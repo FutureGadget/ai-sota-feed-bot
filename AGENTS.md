@@ -674,6 +674,8 @@ See `docs/status/home-section-metrics.md`.
     as the channel name (`tests/test_source_display_names.py`).
   - `profile.yaml` (relevance keywords),
     `llm.yaml` (**enabled: false**), `user_preferences.yaml`, `config/prompts/`
+  - `removed_stories.json` - story URLs taken off the site; `story_store.py`
+    drops them and never takes them in again. The only way to remove a story
   - `mechanical_why.json` - the ranking diagnostics a card's `why_it_matters`
     can hold (the `Matches feed focus:` line, the legacy placeholder). Readers
     see the localized "ranked because" line instead and the feed translator

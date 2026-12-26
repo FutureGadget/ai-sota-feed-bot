@@ -5,7 +5,8 @@ runs/**``) and the served Brief ledger (``data/brief/*.json``) are the two
 sources of published stories. The ledger is where a story that never won a
 feed edition first becomes visible, so it must reach the durable store too.
 This module captures every story that made either surface into an append-only
-store the static renderer and the share endpoint can rely on forever:
+store the static renderer and the share endpoint can rely on forever (a story
+leaves it only through ``config/removed_stories.json``):
 
 - ``data/stories/<YYYY-MM>.json``  one shard per publication month,
   ``{sid: record}``
@@ -44,6 +45,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROCESSED_DIR = ROOT / "data" / "processed"
 BRIEF_DIR = ROOT / "data" / "brief"
 STORE_DIR = ROOT / "data" / "stories"
+REMOVED_PATH = ROOT / "config" / "removed_stories.json"
 
 MONTH_FILE_RE = re.compile(r"^\d{4}-\d{2}\.json$")
 SUMMARY_MAX_CHARS = 1500
@@ -167,8 +169,16 @@ def record_month(rec: dict) -> str:
     return (dt or datetime.now(timezone.utc)).strftime("%Y-%m")
 
 
+def removed_sids() -> set[str]:
+    """Stories the owner took off the site (``config/removed_stories.json``)."""
+    if not REMOVED_PATH.exists():
+        return set()
+    listed = json.loads(REMOVED_PATH.read_text(encoding="utf-8"))
+    return {story_sid(url) for removal in listed["removals"] for url in removal["urls"]}
+
+
 def load_store() -> dict[str, dict]:
-    """All story records across shards, keyed by sid."""
+    """All story records across shards, keyed by sid, without removed stories."""
     stories: dict[str, dict] = {}
     if not STORE_DIR.is_dir():
         return stories
@@ -178,6 +188,8 @@ def load_store() -> dict[str, dict]:
         shard = load_json(path, {})
         if isinstance(shard, dict):
             stories.update({k: v for k, v in shard.items() if isinstance(v, dict)})
+    for sid in removed_sids():
+        stories.pop(sid, None)
     return stories
 
 
@@ -211,11 +223,14 @@ def sync() -> tuple[int, int]:
     (new_stories, total_stories)."""
     stories = load_store()
     before = len(stories)
+    removed = removed_sids()
     for run_at, item in iter_run_items():
         url = norm_url(item.get("url"))
         if not url.startswith(("http://", "https://")) or not item.get("title"):
             continue
         sid = story_sid(url)
+        if sid in removed:
+            continue
         fresh = story_record(sid, item, run_at)
         prev = stories.get(sid)
         if prev is None:
