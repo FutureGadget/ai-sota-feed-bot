@@ -1,42 +1,17 @@
 {
  "slug": "gemini-neon",
  "label": "Gemini Neon",
- "item_count": 4,
+ "item_count": 3,
  "day_count": 3,
  "source_count": 2,
- "first_seen": "2026-12-03T15:47:59+00:00",
- "last_updated": "2026-12-10T00:39:37+00:00",
- "generated_at": "2026-12-21T11:22:21.708529+00:00",
+ "first_seen": "2026-12-07T23:00:00+00:00",
+ "last_updated": "2026-12-23T12:55:46+00:00",
+ "generated_at": "2026-12-26T00:12:27.054908+00:00",
  "sources": [
   "google_cloud_blog",
   "x__philschmid"
  ],
  "days": [
-  {
-   "date": "2026-12-03",
-   "items": [
-    {
-     "title": "Gemini 4 Neon is really good at performance optimization. Over the last two weeks, people pointed it at everything from…",
-     "url": "https://x.com/_philschmid/status/2128516607362453962",
-     "source": "x__philschmid",
-     "type": "opinion",
-     "summary_1line": "Philipp Schmid reports that Gemini 4 Neon has been strong at performance optimization across many projects, and argues that giving it a hard target and a way to measure progress lets an autoresearch loop run on its own.",
-     "sid": "21c35184af689860",
-     "published": "2026-12-03T15:47:59+00:00",
-     "editor_note": "First practitioner signal: Neon performs well on optimization tasks with a hard target and measurable progress."
-    },
-    {
-     "title": "Here is the prompt template I use to kick off an optimization loop with Gemini 4 Neon:",
-     "url": "https://x.com/_philschmid/status/2128516609539231818",
-     "source": "x__philschmid",
-     "type": "opinion",
-     "summary_1line": "Philipp Schmid shares a prompt template for starting an optimization loop with Gemini 4 Neon, requiring a recorded baseline benchmark, re-runs after each change, and keeping only measurable improvements that pass tests.",
-     "sid": "6cf645cbea9af53d",
-     "published": "2026-12-03T15:48:00+00:00",
-     "editor_note": "A reusable prompt template makes each optimization change pass a fresh benchmark and test run."
-    }
-   ]
-  },
   {
    "date": "2026-12-07",
    "items": [
@@ -68,31 +43,37 @@
      "editor_note": "A practitioner maps the subscription and API routes available for everyday, third-party-agent, and high-volume use."
     }
    ]
+  },
+  {
+   "date": "2026-12-23",
+   "items": [
+    {
+     "title": "We built research-visuals for Gemini 4 Neon, a companion skill to deep-research that uses Nano Banana 3 and HTML/SVG to…",
+     "url": "https://x.com/_philschmid/status/2135721025132519514",
+     "source": "x__philschmid",
+     "type": "opinion",
+     "summary_1line": "Philipp Schmid announces research-visuals, a companion skill to deep-research for Gemini 4 Neon that adds HTML/SVG charts, Nano Banana 3 cutouts, and maps, reporting it was preferred 97.5% of the time in a blind eval.",
+     "why_it_matters": "Matches feed focus: eval.",
+     "sid": "4dd6baabf7d49eda",
+     "published": "2026-12-23T12:55:46+00:00",
+     "editor_note": "First companion skill for Neon's deep-research workflow, with a self-reported blind-eval result."
+    }
+   ]
   }
  ],
  "editorial": {
-  "tldr": "Practitioners first showcased Neon for performance optimization and shared a loop built on a fixed benchmark target and verified improvements. Google Cloud later described enterprise agent and production-code use, citing launch volume above Gemini 3 Pro's, but no independent benchmark has substantiated those claims.",
+  "tldr": "Google Cloud described enterprise agent and production-code use of Gemini 4 Neon, citing launch volume above Gemini 3 Pro's. A practitioner then mapped three access routes under Google AI Ultra: Antigravity, a pilot-phase pool for third-party agents, and a Gemini API key.",
   "stale": false,
-  "whats_new": "A practitioner post maps three Gemini 4 Neon routes under Google AI Ultra: Antigravity for everyday use, a separate pilot-phase pool for third-party agents, and an API key for high-volume work.",
-  "why_it_matters": "The right access path depends on whether an agent can use the subscription's pilot pool or needs the Gemini API, so quota and eligibility can shape the deployment design.",
-  "take_for_builders": "Before relying on Neon through a third-party agent, verify that the agent can use the AI Ultra pilot pool; route sustained high-volume jobs through a Gemini API key.",
+  "whats_new": "Philipp Schmid released research-visuals, a companion skill to deep-research for Gemini 4 Neon that adds HTML/SVG charts, Nano Banana 3 cutouts and maps, and reports it was preferred 97.5% of the time in a blind eval.",
+  "why_it_matters": "Neon now has a reusable skill layer on top of its access routes, but the 97.5% figure is the author's own eval, so adopting it means rerunning the comparison on your own reports.",
+  "take_for_builders": "Before relying on Neon through a third-party agent, verify it can use the AI Ultra pilot pool, and route sustained high-volume jobs through a Gemini API key. Rerun research-visuals against your own reports before trusting the 97.5% figure.",
   "status": {
-   "state": "Shipping, access routes described",
+   "state": "Shipping, tooling emerging",
    "tone": "rising",
-   "changed": "2026-12-10",
-   "detail": "The timeline combines practitioner posts with Google's own adoption account; the performance and launch-volume claims still lack independent benchmarks."
+   "changed": "2026-12-23",
+   "detail": "Vendor adoption claims, access routes and a first companion skill are on record; the performance and launch-volume claims still lack independent benchmarks."
   },
   "beats": [
-   {
-    "kicker": "PRACTICE",
-    "tone": "rising",
-    "headline": "Practitioners test Neon on performance optimization",
-    "summary": "Two posts share a target-first loop: record a benchmark baseline, rerun after each change, and keep only improvements that pass tests.",
-    "sids": [
-     "21c35184af689860",
-     "6cf645cbea9af53d"
-    ]
-   },
    {
     "kicker": "ENTERPRISE",
     "tone": "rising",
@@ -110,15 +91,24 @@
     "sids": [
      "8f0aeebbb46eed7e"
     ]
+   },
+   {
+    "kicker": "TOOLING",
+    "tone": "now",
+    "headline": "research-visuals extends deep-research on Neon",
+    "summary": "A companion skill adds HTML/SVG charts, Nano Banana 3 cutouts and maps, with a self-reported 97.5% blind-eval preference.",
+    "sids": [
+     "4dd6baabf7d49eda"
+    ]
    }
   ],
   "open_questions": [
    "How large is the pilot-phase pool for third-party agents under Google AI Ultra, and which agents can draw from it?",
    "Does Google document these access routes and their limits officially, beyond the practitioner post?",
-   "Does an independent benchmark confirm Neon's performance-optimization results outside X anecdotes?",
+   "Does an independent eval reproduce the 97.5% blind preference for research-visuals?",
    "Does Google publish absolute usage numbers behind the claim that launch volume more than doubled Gemini 3 Pro's?",
    "Does Neon's $3 input and $15 output price per million tokens hold as usage grows?"
   ],
-  "generated_at": "2026-12-19T17:46:59Z"
+  "generated_at": "2026-12-26T00:30:00Z"
  }
 }
