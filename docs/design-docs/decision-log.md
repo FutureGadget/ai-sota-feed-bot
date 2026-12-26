@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-26 (A new skill repository needs forks, not only stars)
+
+- **Decision:** Skill Radar holds a launch candidate that has no forks, and one with under 2 forks per 100 stars that shares its name with an older 5,000-star repository of another owner. Held repositories are checked again on every run. Launches already on the list with no forks are removed.
+- **Context / Problem:** Of 487 flagged launches, 172 were "-kit" repositories uploaded by 172 accounts within about three hours on 2026-12-21, with 12 skills, no forks and mostly 287 stars each. Seven more were named after LangChain, LiteLLM, browser-use, OpenCode, Goose, Claude Code and the OpenAI Agents SDK. Six kits and three copies reached the Brief. The launch rules read age, stars, stars a day and subject, and all of them passed; the judge scores relevance, not origin, and kept most.
+- **Options considered:** Matching known names only (rejected: it misses all 172 kits). A name match without the fork test (rejected: it blocks honest names such as `iris` and `skills`). A hand-kept list of known projects (rejected: somebody must maintain it). Finding batches by equal star and skill counts (rejected: more rules for what the fork floor already catches).
+- **Rationale:** On the recorded launches the fork floor holds all 179 fakes and 12 others. Three of those 12 gained a fork inside the 14 days and would have been flagged one to five days later; the rest have no recorded fork in time. The name rule alone would also have held `current/matter` and `sidharthrajaram/walle` for about a day, until their forks came. The known names come from GitHub search, one request per candidate with few forks, so nothing needs upkeep.
+- **Impact:** `config/skills.yaml` `launches`, `pipeline/collect_skills.py`. The first run removes 190 of 487 records. The 179 fakes are listed in `config/removed_stories.json`: `story_store.py` drops a listed story and never takes it in again, so the 23 published story pages go with the next deploy. No page of the site links to those stories; six inactive storyline files that have no page still list some. Someone who also buys forks for a repository with an unused name still passes.
+- **Rollback:** Set `min_forks: 0` and `namesake_min_fork_ratio: 0` in `config/skills.yaml`. To bring a story back, delete its URL from `config/removed_stories.json`; a story no retained run or Brief file still holds must also be restored from git history.
+
 ## 2026-12-26 (One line says which models and skills are new)
 
 - **Decision:** `pipeline/whats_new.py` labels models released in the last 7 days and Rising skill setups whose repository is under 14 days old. The home masthead counts them in one line that links to the labelled lists. `/models` gains a "New only" filter.

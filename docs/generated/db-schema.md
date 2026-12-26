@@ -395,7 +395,8 @@ accumulated ranked pool (calendar ranges):
 - `data/digest/<YYYY-MM-DD>.md` — versioned daily digest markdown
 
 ## Durable reader-facing stores
-- `data/stories/<YYYY-MM>.json` — append-only story store keyed by
+- `data/stories/<YYYY-MM>.json` — append-only story store (only
+  `config/removed_stories.json` takes a story out) keyed by
   `sid = sha256(normalized url)[:16]`; `data/stories/index.json` is the
   compact index bundled into the share endpoint
 - `data/storylines/<slug>.json` + `index.json` — cross-day threads. When an
@@ -995,7 +996,8 @@ no API route or R2 key is involved (see `docs/ideas/agent-skill-radar.md`).
   skills, capability, lens}}}`. One record per new skill repo the radar flagged
   as a launch (`config/skills.yaml` `launches`), with the numbers as of
   `detected_at`. Append-only: a flagged repo, or a repo with a flagged repo's
-  `id`, is never flagged again or rewritten. `skills` holds names only (at most
+  `id`, is never flagged again or rewritten. A record goes only when it ages out
+  or when neither it nor the census shows `launches.min_forks` forks. `skills` holds names only (at most
   `max_skill_names`), and `capability`/`lens` come from the board's capability
   pass. Retention: records older than `launches.retention_days` (90, always
   longer than the 14-day age window) are pruned. Read by the collector's

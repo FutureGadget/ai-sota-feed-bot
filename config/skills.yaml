@@ -91,6 +91,17 @@ launches:
   max_age_days: 14
   min_stars: 150
   min_stars_per_day: 20
+  # Stars can be bought, so a repo past the star floors also needs forks. One
+  # that lacks them is held, not rejected: every run asks again until it is too
+  # old. On 2026-12-26 these held 172 mass-produced "-kit" repos and 7 copies
+  # of known projects; see that day's decision-log entry.
+  min_forks: 1
+  # A repo named like an older repo of another owner with namesake_min_stars
+  # needs this many forks per star. Generic names (skills, iris) are shared by
+  # honest repos, which pass at 0.02. Names compare without these last words.
+  namesake_min_stars: 5000
+  namesake_min_fork_ratio: 0.02
+  namesake_generic_words: [ai, cli, sdk, app, agent, lib, py, python, js, ts, official, desktop, windows, tool]
   velocity_window_days: 7
   max_skill_names: 12
   # Longer than max_age_days, so a pruned launch is too old to be flagged again.
