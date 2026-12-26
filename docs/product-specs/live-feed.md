@@ -118,6 +118,10 @@ GitHub for it.
   sentence of its description, and the summary carries the description, star
   facts, skill names, capability and license. The item is dated when the radar
   flagged it, not when the repository was created.
+- **Copies and mass uploads.** A repository nobody has forked is not flagged,
+  and neither is one that carries a well-known project's name from another
+  account with almost no forks. A real project that is new passes once people
+  fork it. Rules: `docs/ideas/agent-skill-radar.md`, "Trust".
 - **Type and lane.** Always `news`, never `release`, so the Brief keeps it: the
   `skill_launches` ranking lane types every item `news` whatever its title
   says. The lane holds 2, judge-gated, with a `pool_reserve` that covers the

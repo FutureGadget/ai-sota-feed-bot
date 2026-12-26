@@ -375,6 +375,14 @@ at 800 stars and a new repo rarely has topics. The Game Agent Skill
   snapshot in the last 7 days. A repo whose capability is off-lens is not
   flagged, the board's own audience gate; an unclassified one is left to the
   judge. A flagged repo is never flagged again.
+- **Trust.** Stars can be bought, so a repo past the star floors is held until
+  it has a fork (`min_forks`). A repo with under 2 forks per 100 stars is also
+  held when an older repo of another owner with 5,000 stars has the same name,
+  compared without generic endings (`goose-ai` is `goose`). The run asks GitHub
+  search for that repo, because most known projects ship no `SKILL.md` and are
+  not in the census. Nothing is remembered about a held repo: each run asks
+  again until the repo is 14 days old. The run logs `skills_launches_held`
+  with the reason per repo. A failed search holds the repo for the next run.
 - **Feed.** `data/skills/launches.json` is read by the collector's
   `skill_launches` source (`skill_radar_launches`, "Skill Radar launches"): one
   item per launch for 7 days after `detected_at`, ranked in its own judge-gated

@@ -36,7 +36,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from enum import IntEnum
 from pathlib import Path
-from typing import Any, Iterable, NamedTuple
+from typing import Any, Callable, Iterable, NamedTuple
 
 import requests
 import yaml
@@ -1728,6 +1728,66 @@ def repo_capability(repo: dict[str, Any], cfg: dict[str, Any]) -> tuple[str | No
     return slug, lens_tier(capability_weight(cfg, slug), capabilities_cfg.get("lens") or {})
 
 
+Namesakes = Callable[[dict[str, Any]], "list[str] | None"]
+
+
+def name_core(full_name: str, generic_words: Iterable[str] = ()) -> list[str]:
+    """The words of a repo's name without generic endings: ``x/goose-ai`` is ``["goose"]``."""
+    generic = set(generic_words)
+    words = re.findall(r"[a-z0-9]+", full_name.rsplit("/", 1)[-1].lower())
+    while len(words) > 1 and words[-1] in generic:
+        words.pop()
+    return words
+
+
+def namesake_lookup(client: GitHubClient, cfg: dict[str, Any]) -> Namesakes:
+    """A lookup of the older, well-known repos of other owners that share a repo's name.
+
+    It asks GitHub, because the census holds only repos with a SKILL.md and most
+    well-known projects have none. The lookup returns None when the search failed.
+    """
+    launch = cfg.get("launches") or {}
+    generic = launch.get("namesake_generic_words") or []
+    min_stars = int(launch.get("namesake_min_stars", 5000))
+
+    def lookup(repo: dict[str, Any]) -> list[str] | None:
+        core = name_core(repo["full_name"], generic)
+        if not core:
+            return []
+        payload = client.search_page(f"{'-'.join(core)} in:name {star_qualifier(min_stars, None)}", 1)
+        if payload is None:
+            return None
+        owner = repo["full_name"].split("/")[0].lower()
+        return [
+            item["full_name"]
+            for item in payload.get("items") or []
+            if item["full_name"].split("/")[0].lower() != owner
+            and "".join(name_core(item["full_name"], generic)) == "".join(core)
+            and str(item.get("created_at") or "") < str(repo.get("created_at") or "")
+        ]
+
+    return lookup
+
+
+def launch_hold(repo: dict[str, Any], cfg: dict[str, Any], namesakes: Namesakes) -> str | None:
+    """Why a repo past the star floors is not trusted yet, or None.
+
+    Stars can be bought; forks show that people work with the code. Nothing is
+    remembered about a held repo, so a real project is flagged by the first run
+    that sees its forks.
+    """
+    launch = cfg.get("launches") or {}
+    forks = int(repo.get("forks") or 0)
+    if forks < int(launch.get("min_forks", 1)):
+        return "no_forks"
+    if forks >= float(launch.get("namesake_min_fork_ratio", 0.02)) * int(repo.get("stars") or 0):
+        return None
+    found = namesakes(repo)
+    if found is None:
+        return "namesake_unknown"
+    return "namesake" if found else None
+
+
 def launch_record(
     repo: dict[str, Any], cfg: dict[str, Any], now: datetime, history: dict[str, Any]
 ) -> dict[str, Any] | None:
@@ -1781,50 +1841,66 @@ def detect_launches(
     now: datetime,
     previous: dict[str, Any] | None = None,
     history: dict[str, Any] | None = None,
-) -> tuple[dict[str, Any], list[str]]:
-    """Return ``(launches payload, newly flagged names)``.
+    *,
+    namesakes: Namesakes,
+) -> tuple[dict[str, Any], list[str], dict[str, str]]:
+    """Return ``(launches payload, newly flagged names, {held name: reason})``.
 
-    Append-only: a flagged repo is never re-flagged or rewritten, so the feed
-    item built from it stays one stable card. Retention outlives the age window,
-    so a pruned launch is too old to qualify again.
+    A flagged repo is never re-flagged or rewritten, so the feed item built from
+    it stays one stable card. Retention outlives the age window, so a pruned
+    launch is too old to qualify again. A launch flagged before the fork floor
+    existed is removed while neither its record nor the census shows a fork.
     """
     launch = cfg.get("launches") or {}
     retention_days = max(int(launch.get("retention_days", 90)), int(launch.get("max_age_days", 14)) + 1)
     cutoff = (now - timedelta(days=retention_days)).isoformat()
+    min_forks = int(launch.get("min_forks", 1))
     kept = {
         name: record
         for name, record in ((previous or {}).get("launches") or {}).items()
         if str(record.get("detected_at") or "") >= cutoff
+        and max(int(record.get("forks") or 0), int((repos.get(name) or {}).get("forks") or 0)) >= min_forks
     }
     # A renamed repo keeps its id, so it is not a second launch.
     flagged_ids = {record.get("id") for record in kept.values() if record.get("id") is not None}
     added: list[str] = []
+    held: dict[str, str] = {}
     for name in sorted(repos):
         repo = repos[name]
         if name in kept or (repo.get("id") is not None and repo.get("id") in flagged_ids):
             continue
         record = launch_record(repo, cfg, now, history or {})
-        if record:
-            kept[name] = record
-            added.append(name)
+        if not record:
+            continue
+        reason = launch_hold(repo, cfg, namesakes)
+        if reason:
+            held[name] = reason
+            continue
+        kept[name] = record
+        added.append(name)
     payload = {
         "schema_version": LAUNCHES_SCHEMA_VERSION,
         "generated_at": now.isoformat(),
         "launches": dict(sorted(kept.items(), key=lambda item: (item[1]["detected_at"], item[0]))),
     }
-    return payload, added
+    return payload, added, held
 
 
-def update_launches(repos: dict[str, dict[str, Any]], cfg: dict[str, Any],
+def update_launches(repos: dict[str, dict[str, Any]], cfg: dict[str, Any], namesakes: Namesakes,
                     now: datetime | None = None) -> dict[str, Any]:
     now = now or utc_now()
     path = DATA_DIR / "launches.json"
     window = int((cfg.get("launches") or {}).get("velocity_window_days", 7))
-    payload, added = detect_launches(
-        repos, cfg, now, previous=read_json(path, {}) or {}, history=load_history_window(now, window)
+    previous = read_json(path, {}) or {}
+    payload, added, held = detect_launches(
+        repos, cfg, now, previous=previous, history=load_history_window(now, window), namesakes=namesakes
     )
     write_json(path, payload)
-    print(f"skills_launches_ok total={len(payload['launches'])} new={len(added)} names={','.join(added)}")
+    removed = len((previous.get("launches") or {}).keys() - payload["launches"].keys())
+    print(f"skills_launches_ok total={len(payload['launches'])} new={len(added)} removed={removed} "
+          f"held={len(held)} names={','.join(added)}")
+    if held:
+        print("skills_launches_held " + " ".join(f"{name}={reason}" for name, reason in held.items()))
     return payload
 
 
@@ -1915,6 +1991,7 @@ def main(argv: list[str] | None = None) -> int:
     if not token:
         print("skills_collect_failed reason=no_github_token")
         return 1
+    client = GitHubClient(token, cfg)
     if args.command in ("rebuild", "board"):
         payload = read_json(DATA_DIR / "repos.json", {}) or {}
         repos = payload.get("repos") or {}
@@ -1926,30 +2003,30 @@ def main(argv: list[str] | None = None) -> int:
             print(f"skills_rebuild_ok repos={len(repos)} families={len(families)}")
         else:
             families = (read_json(DATA_DIR / "families.json", {}) or {}).get("families") or {}
-        board_and_launches(repos, families, cfg, skip_llm=args.skip_llm)
+        board_and_launches(repos, families, cfg, client, skip_llm=args.skip_llm)
         return 0
 
-    client = GitHubClient(token, cfg)
     collect(cfg, client, limit=args.limit)
     if args.command == "run":
         board_and_launches(
             (read_json(DATA_DIR / "repos.json", {}) or {}).get("repos") or {},
             (read_json(DATA_DIR / "families.json", {}) or {}).get("families") or {},
             cfg,
+            client,
             skip_llm=args.skip_llm,
         )
     return 0
 
 
 def board_and_launches(repos: dict[str, dict[str, Any]], families: dict[str, Any],
-                       cfg: dict[str, Any], skip_llm: bool = False) -> None:
+                       cfg: dict[str, Any], client: GitHubClient, skip_llm: bool = False) -> None:
     # rank_board labels each skill's capability in place; launches read it.
     rank_board(
         {"repos": repos, "families": families},
         cfg,
         llm_assigner=None if skip_llm else openrouter_assigner(cfg),
     )
-    update_launches(repos, cfg)
+    update_launches(repos, cfg, namesake_lookup(client, cfg))
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 Runs the launch discovery channel (every repo created inside
 `launches.max_age_days` with `launches.min_stars`), tree-checks its candidates
 for SKILL.md, and prints every young skill repo with
-its stars and velocity, marking the ones `launches` would flag. Use it to tune
+its stars and velocity, marking the ones `launches` would flag or hold back. Use it to tune
 the thresholds before the 6h workflow writes data/skills/launches.json.
 
     python3 scripts/skill_launch_replay.py
@@ -65,9 +65,11 @@ def main(argv: list[str] | None = None) -> int:
         repos[name] = record
 
     cs.assign_capabilities([skill for repo in repos.values() for skill in repo["skills"]], cfg)
-    payload, flagged = cs.detect_launches(repos, cfg, now, previous={}, history={})
+    payload, flagged, held = cs.detect_launches(
+        repos, cfg, now, previous={}, history={}, namesakes=cs.namesake_lookup(client, cfg)
+    )
     print(
-        f"skill_launch_replay candidates={len(pool)} skill_repos={len(repos)} flagged={len(flagged)} "
+        f"skill_launch_replay candidates={len(pool)} skill_repos={len(repos)} flagged={len(flagged)} held={len(held)} "
         f"slowest_candidate_per_day={slowest:.1f} requests={client.requests_made} thresholds=max_age_days:{launches.get('max_age_days')},"
         f"min_stars:{launches.get('min_stars')},min_stars_per_day:{launches.get('min_stars_per_day')}"
     )
@@ -75,7 +77,7 @@ def main(argv: list[str] | None = None) -> int:
         cs.write_json(args.out, payload)
     rows = sorted(repos.values(), key=lambda repo: -cs.stars_per_day(repo["stars"], repo["created_at"], now))
     for repo in rows:
-        mark = "LAUNCH" if repo["full_name"] in flagged else "-"
+        mark = "LAUNCH" if repo["full_name"] in flagged else held.get(repo["full_name"], "-")
         per_day = cs.stars_per_day(repo["stars"], repo["created_at"], now)
         age = (now - cs.parse_dt(repo["created_at"])).total_seconds() / 86400.0
         names = ",".join(skill["name"] for skill in repo["skills"][:4])

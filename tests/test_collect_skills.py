@@ -897,6 +897,10 @@ def _young(name, stars, age_days, skills=("train-bot",), **extra):
     return _repo(name, stars=stars, age_days=age_days, skills=skills, **extra)
 
 
+def _detect(*args, **kwargs):
+    return cs.detect_launches(*args, namesakes=lambda repo: [], **kwargs)
+
+
 def test_launch_needs_a_young_skill_repo_past_both_floors():
     cfg = _launch_cfg(max_age_days=14, min_stars=150, min_stars_per_day=20)
     repos = {
@@ -907,7 +911,7 @@ def test_launch_needs_a_young_skill_repo_past_both_floors():
         "no/skills": _young("no/skills", stars=900, age_days=2, skills=()),
         "off/lens": _young("off/lens", stars=900, age_days=2, description="React UI design system for landing pages"),
     }
-    payload, added = cs.detect_launches(repos, cfg, NOW)
+    payload, added, _ = _detect(repos, cfg, NOW)
     assert added == ["fast/young"]
     launch = payload["launches"]["fast/young"]
     assert launch["url"] == "https://github.com/fast/young"
@@ -921,10 +925,10 @@ def test_recent_census_velocity_flags_a_project_that_shipped_its_skill_late():
     cfg = _launch_cfg(max_age_days=14, min_stars=150, min_stars_per_day=20)
     repos = {"late/skill": _young("late/skill", stars=330, age_days=12)}   # 27.5 lifetime, under 30
     cfg["launches"]["min_stars_per_day"] = 30
-    assert cs.detect_launches(repos, cfg, NOW)[1] == []
+    assert _detect(repos, cfg, NOW)[1] == []
     two_days_ago = (NOW - timedelta(days=2)).date().isoformat()
     history = {two_days_ago: {"late/skill": {"stars": 150}}}             # 180 in ~2.5 days
-    payload, added = cs.detect_launches(repos, cfg, NOW, history=history)
+    payload, added, _ = _detect(repos, cfg, NOW, history=history)
     assert added == ["late/skill"]
     assert payload["launches"]["late/skill"]["stars_per_day"] > 60
 
@@ -932,26 +936,93 @@ def test_recent_census_velocity_flags_a_project_that_shipped_its_skill_late():
 def test_a_launch_is_flagged_once_and_never_rewritten():
     cfg = _launch_cfg()
     repos = {"fast/young": _young("fast/young", stars=600, age_days=3, id=42)}
-    first, _ = cs.detect_launches(repos, cfg, NOW)
+    first, _, _ = _detect(repos, cfg, NOW)
     later = NOW + timedelta(hours=6)
     repos["fast/young"]["stars"] = 2000
-    second, added = cs.detect_launches(repos, cfg, later, previous=first)
+    second, added, _ = _detect(repos, cfg, later, previous=first)
     assert added == []
     assert second["launches"]["fast/young"] == first["launches"]["fast/young"]
     renamed = {"fast/renamed": _young("fast/renamed", stars=2000, age_days=3, id=42)}
-    assert cs.detect_launches(renamed, cfg, later, previous=second)[1] == [], "a rename is not a launch"
+    assert _detect(renamed, cfg, later, previous=second)[1] == [], "a rename is not a launch"
 
 
 def test_launch_retention_prunes_old_entries_but_outlives_the_age_window():
     cfg = _launch_cfg(retention_days=90)
-    old = {"launches": {"old/launch": {"full_name": "old/launch", "detected_at": (NOW - timedelta(days=91)).isoformat()},
-                        "kept/launch": {"full_name": "kept/launch", "detected_at": (NOW - timedelta(days=89)).isoformat()}}}
-    payload, _ = cs.detect_launches({}, cfg, NOW, previous=old)
+    old = {"launches": {"old/launch": {"full_name": "old/launch", "forks": 5, "detected_at": (NOW - timedelta(days=91)).isoformat()},
+                        "kept/launch": {"full_name": "kept/launch", "forks": 5, "detected_at": (NOW - timedelta(days=89)).isoformat()}}}
+    payload, _, _ = _detect({}, cfg, NOW, previous=old)
     assert set(payload["launches"]) == {"kept/launch"}
     cfg = _launch_cfg(retention_days=1, max_age_days=14)
-    recent = {"launches": {"a/b": {"full_name": "a/b", "detected_at": (NOW - timedelta(days=10)).isoformat()}}}
-    payload, _ = cs.detect_launches({}, cfg, NOW, previous=recent)
+    recent = {"launches": {"a/b": {"full_name": "a/b", "forks": 5, "detected_at": (NOW - timedelta(days=10)).isoformat()}}}
+    payload, _, _ = _detect({}, cfg, NOW, previous=recent)
     assert "a/b" in payload["launches"], "pruning inside the age window would let it be flagged again"
+
+
+COPIES = [  # (name, stars, forks) as flagged on 2026-12-24
+    ("jok0navarro9/browser-use", 182, 0), ("L3iborisov07/goose-ai", 178, 0),
+    ("galihteixeira/langchain", 184, 0), ("cachekernel2/openai-agents-sdk", 188, 0),
+]
+KNOWN = [
+    ("browser-use/browser-use", 124376), ("aaif-goose/goose", 58241), ("langchain-ai/langchain", 151197),
+    ("openai/openai-agents-python", 31577), ("kataras/iris", 25540),
+]
+
+
+def _github_with_known_projects():
+    items = [_search_item(name, stars=stars, age_days=900) for name, stars in KNOWN]
+    # GitHub's in:name match is loose: it returns every repo with the word in its name.
+    return FakeGitHub(search={name.split("/")[1].removesuffix("-python"): [item, _search_item("x/awesome-" + name.split("/")[1], stars=9000, age_days=900)]
+                              for (name, _), item in zip(KNOWN, items)})
+
+
+def _detect_live(repos, client, previous=None, now=NOW):
+    cfg = _launch_cfg()
+    return cs.detect_launches({r["full_name"]: r for r in repos}, cfg, now, previous=previous,
+                              namesakes=cs.namesake_lookup(client, cfg))
+
+
+def test_a_repo_nobody_forked_is_held_until_somebody_does():
+    kit = _young("montes59/typescript-strict-kit", stars=287, forks=0, age_days=1)
+    client = _github_with_known_projects()
+    payload, added, held = _detect_live([kit], client)
+    assert added == [] and payload["launches"] == {} and held == {kit["full_name"]: "no_forks"}
+    assert client.calls == [], "a mass upload costs no search requests"
+    kit["forks"] = 30
+    assert _detect_live([kit], client, previous=payload)[1] == [kit["full_name"]]
+
+
+def test_a_copy_of_a_known_project_is_held_even_with_a_few_forks():
+    for forks in (0, 2):
+        repos = [_young(name, stars=stars, forks=forks, age_days=2) for name, stars, _ in COPIES]
+        _, added, held = _detect_live(repos, _github_with_known_projects())
+        assert added == [] and set(held) == {name for name, _, _ in COPIES}, (forks, held)
+        assert set(held.values()) == {"namesake" if forks else "no_forks"}
+
+
+def test_genuine_projects_near_a_known_name_still_pass():
+    repos = [
+        _young("JLSteenwyk/iris", stars=177, forks=4, age_days=5),               # shares a word with kataras/iris
+        _young("acme/langchain-mcp-bridge", stars=300, forks=1, age_days=5),     # an integration
+        _young("browser-use/browser-use-sdk", stars=300, forks=1, age_days=5),   # the project's own account
+        _young("stubbi/qed", stars=157, forks=1, age_days=4),                    # few forks, own name
+    ]
+    _, added, held = _detect_live(repos, _github_with_known_projects())
+    assert set(added) == {repo["full_name"] for repo in repos} and held == {}
+
+
+def test_a_failed_name_search_holds_the_repo_for_the_next_run():
+    client = FakeGitHub()
+    client.search_page = lambda *args, **kwargs: None
+    _, added, held = _detect_live([_young("stubbi/qed", stars=157, forks=1, age_days=4)], client)
+    assert added == [] and held == {"stubbi/qed": "namesake_unknown"}
+
+
+def test_launches_flagged_before_the_fork_floor_are_removed_unless_forked_since():
+    def record(name, forks):
+        return {"full_name": name, "forks": forks, "stars": 287, "detected_at": (NOW - timedelta(days=2)).isoformat()}
+    previous = {"launches": {n: record(n, f) for n, f in [("fake/kit", 0), ("late/forks", 0), ("gone/repo", 3)]}}
+    payload, _, _ = _detect_live([_young("late/forks", stars=900, forks=13, age_days=10)], FakeGitHub(), previous)
+    assert set(payload["launches"]) == {"late/forks", "gone/repo"}
 
 
 load_tests = function_tests.load_tests_for(__name__)

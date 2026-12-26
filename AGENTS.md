@@ -498,7 +498,7 @@ See `docs/status/home-section-metrics.md`.
     ranks two lanes with separate models (`rising` velocity/spread, `shelf`
     adoption/fork-ratio/durability). After the board, `update_launches` flags
     young skill repos past the `launches` star and stars-a-day floors, once
-    each, into `data/skills/launches.json` (tune with
+    each, and holds those without forks or named like a known project, into `data/skills/launches.json` (tune with
     `scripts/skill_launch_replay.py`, live GitHub, writes nothing). `rebuild`
     replays stored artifacts offline for tuning. Config in `config/skills.yaml`
 - `publish/` — `recap_guard.py` (run before each digest send: finds a recap that is due and not on `main`, adopts the routine's recap pull request when it holds only recap paths and its checks passed, waits for the deploy, else emails the owner and fails the run; numbers in `config/email.yaml` `recap_guard`), `publish_email.py` (daily email brief via Buttondown/Resend broadcast,
