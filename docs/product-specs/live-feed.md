@@ -122,6 +122,9 @@ GitHub for it.
   and neither is one that carries a well-known project's name from another
   account with almost no forks. A real project that is new passes once people
   fork it. Rules: `docs/ideas/agent-skill-radar.md`, "Trust".
+- **Removed stories.** Every feed view and RSS leave out a story listed in
+  `config/removed_stories.json`, from the first hourly run after it is listed
+  (`removed_urls` in `data/processed/editorial.json`).
 - **Type and lane.** Always `news`, never `release`, so the Brief keeps it: the
   `skill_launches` ranking lane types every item `news` whatever its title
   says. The lane holds 2, judge-gated, with a `pool_reserve` that covers the

@@ -38,9 +38,10 @@ import yaml
 
 try:
     import reader_rank
+    import story_store
     from sources_config import load_sources
 except ImportError:  # imported as pipeline.<module>
-    from pipeline import reader_rank
+    from pipeline import reader_rank, story_store
     from pipeline.sources_config import load_sources
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -967,6 +968,7 @@ def write_editorial_artifact(diag: dict[str, Any] | None = None, cfg: dict[str, 
         "brief_top_band": cfg.get("brief_top_band", {}) or {},
         "source_decay": cfg.get("source_decay", {}) or {},
         "reader_rank": reader_rank_rules(),
+        "removed_urls": story_store.removed_urls(),
         "diagnostics": diag or {},
     }
     EDITORIAL_ARTIFACT.parent.mkdir(parents=True, exist_ok=True)
