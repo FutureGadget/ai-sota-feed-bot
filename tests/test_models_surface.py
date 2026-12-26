@@ -529,19 +529,19 @@ class ModelsRankedListBehaviorTest(unittest.TestCase):
         result = self._run("""
           const def = SORT_OPTIONS[0];
           const out = [];
-          const needsStates = [{ tools: false, context: 0 }, { tools: true, context: 500000 }];
+          const needsStates = [{ tools: false, fresh: false, context: 0 }, { tools: true, fresh: true, context: 500000 }];
           for (const needs of needsStates) for (const sort of SORT_OPTIONS) for (const frontierOnly of [false, true]) for (const showingAll of [false, true]) {
             const search = listStateSearch('?utm_source=x', { sort, frontierOnly, showingAll, needs }, def);
             const back = readListState(search, SORT_OPTIONS, def);
             out.push({ search, ok: back.sort.key === sort.key && back.frontierOnly === frontierOnly && back.showingAll === showingAll
-              && back.needs.tools === needs.tools && back.needs.context === needs.context });
+              && back.needs.tools === needs.tools && back.needs.fresh === needs.fresh && back.needs.context === needs.context });
           }
           console.log(JSON.stringify(out));
         """)
         self.assertEqual(len(result), 16)
         self.assertTrue(all(r["ok"] for r in result), result)
         self.assertIn("?utm_source=x", [r["search"] for r in result])
-        self.assertIn("?utm_source=x&sort=price_blended_per_1m&frontier=1&all=1&tools=1&context=500000", [r["search"] for r in result])
+        self.assertIn("?utm_source=x&sort=price_blended_per_1m&frontier=1&all=1&tools=1&new=1&context=500000", [r["search"] for r in result])
 
     def test_default_list_state_writes_no_parameter_and_unknown_sort_reads_as_default(self) -> None:
         result = self._run("""
@@ -556,7 +556,7 @@ class ModelsRankedListBehaviorTest(unittest.TestCase):
         self.assertEqual(result["bare"], "")
         self.assertEqual(result["unknown"]["sort"]["key"], "aa_intelligence_index")
         self.assertFalse(result["unknown"]["showingAll"])
-        self.assertEqual(result["unknown"]["needs"], {"tools": False, "context": 0})
+        self.assertEqual(result["unknown"]["needs"], {"tools": False, "fresh": False, "context": 0})
         self.assertEqual(result["noAa"], "arena_elo_coding")
         self.assertEqual(result["fresh"]["sort"]["key"], "aa_intelligence_index")
         self.assertFalse(result["fresh"]["frontierOnly"])

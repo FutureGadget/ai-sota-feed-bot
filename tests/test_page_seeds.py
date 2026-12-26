@@ -109,6 +109,8 @@ class SeedMatchesScriptTest(unittest.TestCase):
         rows = [
             {**base, "url_slug": "tie", "name": "Tie <b>", "aa_intelligence_index": 40.25, "price_input_per_1m": 0.125, "open_weights": True},
             {**base, "url_slug": "tie", "name": "Tie", "variant_label": "low", "aa_intelligence_index": 39},
+            {**base, "url_slug": "new", "name": "New", "aa_intelligence_index": 38, "new": {"basis": "released", "date": "2026-12-21"}},
+            {**base, "url_slug": "listed", "name": "Listed", "new": {"basis": "listed", "date": "2026-12-24"}},
             {**base, "url_slug": "ten", "name": "Ten", "aa_intelligence_index": 40.25, "price_input_per_1m": 10, "pricing": {"request_usd": 0.01, "context_length": 999999}},
             {**base, "url_slug": "stale", "name": "Stale", "aa_intelligence_index": 5, "price_input_per_1m": None,
              "pricing": {"stale": True, "rates": {"input": 3}, "checked_at": "2026-12-01T00:00:00Z", "context_length": 1048576}},

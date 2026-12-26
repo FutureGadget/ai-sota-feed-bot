@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-26 (One line says which models and skills are new)
+
+- **Decision:** `pipeline/whats_new.py` labels models released in the last 7 days and Rising skill setups whose repository is under 14 days old. The home masthead counts them in one line that links to the labelled lists. `/models` gains a "New only" filter.
+- **Context / Problem:** A launch showed on the home page only when its story ranked, `/models` marked nothing as new, and nothing on the home page led to Skill Radar.
+- **Options considered:** Dating entries from our first sight of them (rejected: a repository can be old when we find it). Counting every flagged skill launch (rejected: the list has no quality gate; on 2026-12-24 it held copies of LiteLLM, LangChain and browser-use from unrelated accounts). A 7-day window for skills (rejected: a repository needs about a week of star history to rank, so almost none would show).
+- **Rationale:** One rule makes the count and the labels, so they cannot disagree. "Today" is the newest check time in the data, so pages stay reproducible and labels still expire if one refresh stops.
+- **Impact:** Masthead line in every language; `new` on rows of `web/models-data.json` and `web/skills-data.json`. No routine or workflow changes.
+- **Rollback:** Revert the commit and run `python pipeline/render_static_pages.py`.
+
 ## 2026-12-25 (Translations nobody is waiting for go through half-price batches)
 
 - **Decision:** `pipeline/translation_batches.py` sends feed cards below the front page, Editor's Desk items and the static pages through Anthropic's Message Batches API. Front-page stories, English summaries and anything a batch failed to answer are still translated immediately. `TRANSLATION_BATCHES=1` in the two production workflows turns it on.

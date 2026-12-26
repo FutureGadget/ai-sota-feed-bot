@@ -88,6 +88,7 @@ import brief_archive  # noqa: E402
 import community  # noqa: E402
 import i18n_fields  # noqa: E402
 import home_sections  # noqa: E402
+import whats_new  # noqa: E402
 import locales  # noqa: E402
 import llms_txt  # noqa: E402
 import mechanical_why  # noqa: E402
@@ -6071,6 +6072,7 @@ def load_models_artifact() -> dict:
     from model_pricing import apply_pricing, read_prices
     artifact = apply_pricing(data, read_prices(MODELS_DIR / "pricing.json"), load_config())
     mark_primary_models(artifact["models"])
+    whats_new.mark_models(artifact, whats_new.load_windows()["model_days"])
     return artifact
 
 
@@ -6353,9 +6355,10 @@ def _feed_seed_block(story_sids: set[str], code: str = locales.DEFAULT) -> tuple
     return block, len(cards)
 
 
-def seed_feed_shell(base_url: str, story_sids: set[str], models: dict | None = None) -> int:
+def seed_feed_shell(base_url: str, story_sids: set[str], models: dict | None = None, skills: dict | None = None) -> int:
     """Regenerate the pages of ``render_home`` with their data spliced in: the feed
-    snapshot and home sections, the Playbook, and from ``models`` and the
+    snapshot and home sections, the line that counts what is new in ``models``
+    and ``skills``, the Playbook, and from ``models`` and the
     storylines index the pages their scripts draw (``page_seeds``).
 
     Writes ``web/home-sections*.json`` first; it runs after every other page
@@ -6365,9 +6368,11 @@ def seed_feed_shell(base_url: str, story_sids: set[str], models: dict | None = N
     """
     seeds = {code: _feed_seed_block(story_sids, code) for code in locales.LOCALES}
     sections = home_sections.write()
+    new = whats_new.counts(models or {}, skills or {})
     drawn = page_seeds.build(ROOT / "data", models or {}, load_json(STORYLINES_DIR / "index.json"))
     render_home.write_pages({
         code: {
+            "whats-new": whats_new.seed_block(new, code),
             "sections": home_sections.seed_block(sections[code], code),
             **({"feed": seeds[code][0]} if seeds[code] else {}),
             **drawn.get(code, {}),
@@ -7547,6 +7552,7 @@ SKILLS_PAGE_CSS = """
     padding: 0.08rem 0.45rem;
     color: var(--muted);
   }
+  .skills-new { margin-left: 0.3rem; border-color: transparent; background: color-mix(in srgb, var(--signal) 14%, transparent); color: var(--signal); font-weight: 600; }
   .skills-badge[data-lens="core"] { border-color: var(--accent); color: var(--accent); }
   .skills-badge[data-lens="adjacent"] { border-color: var(--warm); color: var(--warm); }
   .skills-how {
@@ -7777,9 +7783,14 @@ def _skills_rising_row(entry: dict) -> str:
         _skill_capability_label(capability) if capability else "",
         _skills_noun(entry.get("unique_skills"), "skill"),
     ]
+    new = (
+        f' <span class="skills-badge skills-new" title="Repository created {page_seeds.short_day(entry["new"]["date"])}">New</span>'
+        if entry.get("new")
+        else ""
+    )
     return (
         "<li>"
-        f'<a href="{escape(_skills_entry_url(entry))}">{escape(str(entry.get("lead") or entry.get("id") or ""))}</a>'
+        f'<span><a href="{escape(_skills_entry_url(entry))}">{escape(str(entry.get("lead") or entry.get("id") or ""))}</a>{new}</span>'
         f'<span class="skills-rise-why">{escape(entry.get("reason") or "")}</span>'
         f'<span class="skills-rise-meta">{escape(" · ".join(bit for bit in meta if bit))}</span>'
         "</li>"
@@ -7839,14 +7850,14 @@ def skills_board_body(artifact: dict) -> str | None:
     # 3. Rising as compact rows: timely, but secondary to what has held up.
     if rising:
         parts.append(
-            '<section class="skills-section"><h2>Rising this week'
+            '<section class="skills-section" id="rising"><h2>Rising this week'
             f'<span class="skills-count">{len(rising)}</span></h2>'
             f'<ul class="skills-rise">{"".join(_skills_rising_row(entry) for entry in rising)}</ul>'
             "</section>"
         )
     else:
         parts.append(
-            '<section class="skills-section"><h2>Rising this week</h2>'
+            '<section class="skills-section" id="rising"><h2>Rising this week</h2>'
             '<p class="skills-note">No setup cleared the momentum bar this week. '
             "The proven list is unchanged; velocity needs a quiet week to show a rise.</p>"
             "</section>"
@@ -8132,6 +8143,11 @@ def main() -> None:
     model_pages = render_model_pages(base_url, models_artifact)
     write_models_static_json(models_artifact)
     skills_artifact = load_skills_artifact()
+    whats_new.mark_skills(
+        skills_artifact,
+        whats_new.data_day(models_artifact, skills_artifact),
+        whats_new.load_windows()["skill_days"],
+    )
     has_skills = render_skills_page(base_url, skills_artifact)
     skill_pages = render_skill_pages(base_url, skills_artifact) if has_skills else []
     if has_skills:
@@ -8152,7 +8168,7 @@ def main() -> None:
         section_dates=section_dates(days, weeks, wiki, foundations, models_artifact, skills_artifact, index),
     )
     write_robots(base_url)
-    seeded = seed_feed_shell(base_url, story_sids, models_artifact)
+    seeded = seed_feed_shell(base_url, story_sids, models_artifact, skills_artifact)
     llms_txt.write(ROOT / "data", WEB_DIR, base_url, models_artifact)
     og_cards.prune()
     print(

@@ -1,6 +1,6 @@
 // Runs a page's own script without a browser and prints what it draws.
 //
-//   node tests/fixtures/page_script.mjs <page.html | model-comparison.mjs> < {"data": ..., "now": ms}
+//   node tests/fixtures/page_script.mjs <page.html | model-comparison.mjs> < {"data": ..., "now": ms, "search": "?a=1"}
 //
 // Prints {element id: HTML}. tests/test_page_seeds.py compares it with the
 // HTML pipeline/page_seeds.py writes into the page.
@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 
 const file = process.argv[2];
-const { data, now } = JSON.parse(fs.readFileSync(0, 'utf8'));
+const { data, now, search = '' } = JSON.parse(fs.readFileSync(0, 'utf8'));
 const elements = new Map();
 const element = (id) => {
   if (!elements.has(id)) {
@@ -32,7 +32,7 @@ const document = {
   documentElement: { ...element('html'), dataset: {}, getAttribute: () => 'light' },
   addEventListener() {}, dispatchEvent() {}, activeElement: null, title: '',
 };
-const location = { search: '', pathname: '/', hash: '', hostname: 'www.llm-digest.com', origin: 'https://www.llm-digest.com' };
+const location = { search, pathname: '/', hash: '', hostname: 'www.llm-digest.com', origin: 'https://www.llm-digest.com' };
 const globals = {
   document, location, history: { replaceState() {} }, localStorage: { getItem: () => null, setItem() {} },
   fetch: async () => ({ ok: true, status: 200, json: async () => data }),

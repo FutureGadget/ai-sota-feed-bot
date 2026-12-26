@@ -102,7 +102,7 @@ FEED_SEED_START, FEED_SEED_END = seed_markers("feed")
 SECTIONS_SEED_START, SECTIONS_SEED_END = seed_markers("sections")
 # Generated regions of the home page, by name. Like the feed snapshot, each is
 # data: a template-only rebuild keeps what the page already has.
-SEED_REGIONS = {name: seed_markers(name) for name in ("feed", "sections")}
+SEED_REGIONS = {name: seed_markers(name) for name in ("whats-new", "feed", "sections")}
 # The same of every page that has them. ``page_seeds.py`` writes the content of
 # the pages other than home.
 PAGE_SEEDS = {

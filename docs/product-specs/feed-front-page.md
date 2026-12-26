@@ -20,6 +20,7 @@ shows no reader tags or reasons on a row.
 | Element | Treatment |
 |---|---|
 | Masthead | "What changed in your agent stack." and, at its right (under it on a phone), the day and "Updated {age}". The new-stories chip takes the place of the age ([live-feed.md](live-feed.md#live-cue-and-new-stories)). No story counts |
+| Masthead, last line | "New: 7 models · 3 agent skill repos", only when something is new ([whats-new.md](whats-new.md)) |
 | Closed row | Number, headline, "{source} · {age}", chevron. "New" and "Opinion" come before the source when they apply. On a phone the source line goes under the headline. The first headline is larger |
 | Open row | The story's `summary_1line`, then its controls: "Read the original" (the article, in a new tab), "Summary" when the item has a `brief`, ☆ save, Share and "⋯", then any type, duration, language and storyline badge. A row without a summary shows the first sentence of the page excerpt, never under a translated headline and never for an opinion |
 | After the last row | "{n} more stories from the past 24 hours →", a link to `/?label=all`. With nothing more, "You're all caught up" |

@@ -360,6 +360,10 @@ See `docs/status/home-section-metrics.md`.
     `data/wiki/index.json` and the generated `index.md` catalog; enforces the
     overview word caps and theme/entry rules (deterministic; LLM synthesis is
     the `wiki-curator` routine's job)
+  - `whats_new.py` - what counts as a new model (7 days) or skill setup (14
+    days): stamps `new` on the `/models` and `/skills` rows and writes the home
+    masthead's one line that counts them (`<!-- whats-new-seed -->`). Windows:
+    `new` in `config/home_sections.yaml`. Spec: `docs/product-specs/whats-new.md`
   - `topic_links.py` - joins Playbook cards (`topic_url`), Foundations concepts
     (`related_topics`) and cited stories to their Agent Know-How topics at every
     render. Nothing is stored; the routines' validators refuse an item without a
