@@ -104,11 +104,11 @@ Schema: `config/wiki_schema.md`.
   - theme `caching-and-filtering` — Caching and pre-filtering cut fixed overhead (5)
 
 ### latency
-- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (100 entries, updated 2026-12-25)
+- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (101 entries, updated 2026-12-26)
   → solutions: context-compaction, speculative-decoding
   - theme `agent-traffic` — Scheduling, batching, and routing for agent-shaped traffic (12)
   - theme `kv-state` — KV state: compress it, offload it, shard it, reuse it (27)
-  - theme `engine-architecture` — Disaggregated and specialized serving engines (22)
+  - theme `engine-architecture` — Disaggregated and specialized serving engines (23)
   - theme `day-0-support` — Day-0 serving for new models and hardware (16)
   - theme `less-work-per-step` — Less work per step: small models, shorter prompts, faster drafting (12)
   - theme `beyond-the-engine` — Latency outside the model: tools, cold starts, and voice (11)

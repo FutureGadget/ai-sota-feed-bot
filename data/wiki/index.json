@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T18:05:20.393324+00:00",
+ "generated_at": "2026-12-26T18:04:51.868394+00:00",
  "areas": [
   {
    "area": "evaluation",
@@ -115,6 +115,14 @@
   }
  ],
  "latest_entries": [
+  {
+   "id": "2026-12-26-cloudflare-infire-rust-engine",
+   "topic": "agent-latency",
+   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+   "kind": "obstacle",
+   "date": "2026-12-26",
+   "title": "Cloudflare open-sources Infire, a Rust engine with up to 44% faster prefill than SGLang"
+  },
   {
    "id": "2026-12-25-cloudflare-tepd-disaggregation",
    "topic": "agent-latency",
@@ -266,14 +274,6 @@
    "kind": "obstacle",
    "date": "2026-12-21",
    "title": "A custom Qwen 397B build reports 5.5+ tokens per second on 48 GB"
-  },
-  {
-   "id": "2026-12-21-gpt-live-12-video-delegation",
-   "topic": "agent-latency",
-   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
-   "kind": "obstacle",
-   "date": "2026-12-21",
-   "title": "GPT-Live-1.2 adds video and delegated work to a continuous voice frontend"
   }
  ],
  "nodes": {
@@ -6542,7 +6542,7 @@
      "key": "engine-architecture",
      "title": "Disaggregated and specialized serving engines",
      "summary": "Engines split serving by phase and compute type, add hardware-specific kernels, and can pool GPU generations only after verifying numerical parity and throughput.",
-     "count": 22
+     "count": 23
     },
     {
      "key": "day-0-support",
@@ -6564,6 +6564,21 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-26-cloudflare-infire-rust-engine",
+     "topic": "agent-latency",
+     "date": "2026-12-26",
+     "title": "Cloudflare open-sources Infire, a Rust engine with up to 44% faster prefill than SGLang",
+     "theme": "engine-architecture",
+     "html": "<p>Cloudflare open-sourced Infire, the Rust LLM inference engine behind Workers AI, aimed at better GPU utilization and lower inference cost without hurting latency. Cloudflare-measured on its internal Workers AI benchmarks, running Kimi K2.7 Code on eight NVIDIA H200 GPUs, Infire reached up to about 44% faster prefill and about 14% faster decode than SGLang 0.5.18.</p>\n<p>The write-up gives no GPU-utilization or cost figure and no comparison with vLLM. Infire does not support the latest model architectures, so Cloudflare ships it as a reference implementation, not a drop-in engine. Read it for design ideas; benchmark your own model before switching.</p>",
+     "evidence": [
+      {
+       "sid": "69831b91e52005b6",
+       "title": "Cloudflare Infire is a Rust Inference Engine Designed for More Efficient GPU Utilization"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-25-cloudflare-tepd-disaggregation",
      "topic": "agent-latency",
@@ -8390,8 +8405,8 @@
      "title": "AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context"
     }
    ],
-   "entry_count": 100,
-   "latest_entry_date": "2026-12-25",
+   "entry_count": 101,
+   "latest_entry_date": "2026-12-26",
    "solutions": [
     {
      "slug": "context-compaction",
@@ -8405,6 +8420,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "69831b91e52005b6",
+     "title": "Cloudflare Infire is a Rust Inference Engine Designed for More Efficient GPU Utilization"
+    },
     {
      "sid": "cc7e7e3933abac72",
      "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation"
@@ -8822,7 +8841,7 @@
      "title": "DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference"
     }
    ],
-   "updated": "2026-12-25"
+   "updated": "2026-12-26"
   },
   "agent-memory": {
    "slug": "agent-memory",
