@@ -304,6 +304,11 @@
   "brief_source": "ec3abe8232bd08c4",
   "written_at": "2026-12-16T17:11:55.813401+00:00"
  },
+ "69831b91e52005b6": {
+  "brief": "Cloudflare 開源了以 Rust 撰寫的 LLM 推論引擎 Infire，原本用於 Workers AI，目標是提升 GPU 使用率、降低推論成本並提高吞吐量，同時不犧牲延遲。Infire 最初支援 Llama 3.1-8B，之後陸續加入 Llama 4、Kimi K2.5 與 Kimi K2.7 Code。Cloudflare 內部基準測試顯示，在配備八張 NVIDIA H200 GPU 的機器上執行 Kimi K2.7 Code 時，Infire 的 prefill 比 SGLang 0.5.18 快約 44%，decode 快約 14%，首個 token 的時間也有所縮短。其設計將 prefill 與 decode 拆開，分別由路由器、prefill 伺服器與 decode 伺服器負責，KV cache 則透過 Mooncake 的 Transfer Engine 以 RDMA 在 GPU 記憶體之間直接傳輸。Infire 目前缺少對較新模型與進階服務功能的支援，Cloudflare 也不打算將其用於新的模型部署，僅作為參考實作釋出。",
+  "brief_source": "bbf05b11f5aa4d98",
+  "written_at": "2026-12-26T11:09:52.695073+00:00"
+ },
  "69cfd86aebc2cdc8": {
   "brief": "DoZero 是一系列巴西葡萄牙語文字嵌入模型，參數量為 1.5M、7.5M 與 37.5M，皆從隨機初始化訓練。每個模型採用單一 mixture-of-experts 編碼器，提供兩種輸出：用於分類、分群與相似度的平均池化單一向量，以及以 MaxSim（late interaction）計分、用於搜尋的 128 維逐 token 向量。訓練分兩階段：先將 Qwen3-Embedding-8B 蒸餾到單一向量，再以 LLM 生成並經教師往返過濾的合成查詢與段落配對，搭配困難負例與 ColBERT 教師的知識蒸餾，聯合訓練兩種輸出。在 MTEB-BR 上，1.5M 與 7.5M 模型將八項搜尋任務交由 MaxSim 輸出處理時，巨集平均分別為 48.6 與 50.0，且在 MTEB-BR 排行榜上，97M 參數以下的模型無人得分更高。在四核心 CPU 上，兩者每秒分別可編碼 390 與 80 個段落，為 multilingual-e5-small 的 18 倍與 3.7 倍。作者指出，把學生模型放大到 37.5M 僅提升 1.1 分，限制表現的因素較可能是監督訊號而非模型容量；模型、程式碼、訓練資料與教師向量皆以寬鬆授權釋出。",
   "brief_source": "bb62eac749fe0d05",
