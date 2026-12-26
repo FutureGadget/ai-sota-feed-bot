@@ -23,6 +23,7 @@
     'recap-topic': 1,
     'daily-video': 1,
     'weekly-video': 1,
+    'whats-new': 1,
   };
   // Visible time on one page that counts as a person reading it.
   var ENGAGED_DWELL_MS = 10000;

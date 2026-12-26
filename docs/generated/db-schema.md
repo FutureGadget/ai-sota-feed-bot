@@ -1012,6 +1012,10 @@ no API route or R2 key is involved (see `docs/ideas/agent-skill-radar.md`).
 published to R2. The build reads
 `latest.json`; the one served file is `web/skills-data.json` (66 KB).
 
+A Rising entry of the served file carries `new: {date}`, the day its oldest
+repository was created, while it counts as new (`pipeline/whats_new.py`). A row
+of `web/models-data.json` carries `new: {basis: "released"|"listed", date}`.
+
 ## Feedback loop
 - `data/feedback/events.jsonl` — reader feedback events (PostHog sync + manual)
 - `data/feedback/ctr_clicks.json` — per-source click counts (PostHog sync)

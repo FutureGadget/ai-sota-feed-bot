@@ -255,6 +255,8 @@ def _model_row(m: dict, rank: int, variants: int) -> str:
         "per_token_price_proxy": " (token price proxy)", "measured_per_task": " (measured per-task cost)",
     }.get(entry.get("cost_basis"), "")
     tag = f'<span class="mr-frontier-tag" title="{title}">Frontier</span>' if entry.get("on_frontier") is True else ""
+    fresh = m.get("new")
+    new = f'<span class="mr-new-tag" title="{"Released" if fresh["basis"] == "released" else "Listed"} {short_day(fresh["date"])}">New</span>' if fresh else ""
     more = variants - 1
     s = "" if more == 1 else "s"
     badge = (
@@ -280,7 +282,7 @@ def _model_row(m: dict, rank: int, variants: int) -> str:
     return "".join((
         f'<li class="mr-row"><a class="mr-row-link" href="{_href(m)}" data-model-slug="{slug}" data-track="models-row-link">',
         f'<span class="mr-rank" aria-hidden="true">{rank:02d}</span><span class="mr-row-main">',
-        f'<span class="mr-row-name">{esc(_name(m))}{tag}{badge}</span>',
+        f'<span class="mr-row-name">{esc(_name(m))}{new}{tag}{badge}</span>',
         f'<span class="mr-row-org">{esc(m["organization"]) if m.get("organization") else UNDISCLOSED}{weights}</span></span><span class="mr-row-stats">',
         stat("Intelligence", (grouped(score, 1) + qualifier(m.get("variant_label"))) if is_number(score) else NO_VALUE),
         stat("Input /1M", _price_cell(m)),
@@ -303,6 +305,7 @@ def models_blocks(artifact: dict) -> dict[str, str]:
     ranked = sorted((m for m in models if scored(m) is not None), key=scored, reverse=True) + [m for m in models if scored(m) is None]
     shown, total = ranked[:MODEL_CAP], len(ranked)
     on_frontier = sum(((m.get("frontier") or {}).get("aa_intelligence_index") or {}).get("on_frontier") is True for m in models)
+    new = sum(1 for m in models if m.get("new"))
     waiting = sorted(
         (m for m in models if scored(m) is None and {"first_party", "openrouter"} & set(m.get("joined_sources") or [])),
         key=lambda m: str(m.get("catalog_added_at") or m.get("release_date") or ""), reverse=True,
@@ -321,12 +324,13 @@ def models_blocks(artifact: dict) -> dict[str, str]:
         '<p class="mr-thesis">A new model drops - is it real, what does it cost, and should you route to it? '
         'Launch identity is linked to the originating lab announcement. Capability and price are shown '
         f'only when independent sources have published them.</p>{announced}</section>',
-        f'<div class="mr-controls"><p>{counted}</p>',
+        f'<div class="mr-controls" id="list"><p>{counted}</p>',
         '<div class="mr-sort-control"><label for="sortSelect">Order by</label><select id="sortSelect" class="mr-sort-select">'
         '<option value="aa_intelligence_index" selected>Intelligence index</option>'
         '<option value="price_blended_per_1m">Blended price, low to high</option></select></div>',
         f'<div class="mr-sort-control"><label for="contextSelect">Context</label><select id="contextSelect" class="mr-sort-select">{contexts}</select></div>',
         '<label class="mr-check"><input type="checkbox" id="toolsOnly"> Accepts tools</label>',
+        f'<button type="button" class="mr-toggle" id="toggleNew" aria-pressed="false">New only ({new})</button>' if new else "",
         f'<button type="button" class="mr-toggle" id="toggleFrontier" aria-pressed="false">Frontier only ({on_frontier})</button>' if on_frontier else "",
         f'<button type="button" class="mr-toggle" id="toggleAll" aria-pressed="false">Show all {total} models</button>' if total > MODEL_CAP else "",
         '</div><section class="mr-list-section"><ol class="mr-list">',

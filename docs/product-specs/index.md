@@ -28,4 +28,5 @@
 - [Push notifications](push-notifications.md)
 - [Reader order](reader-order.md)
 - [Home sections](home-sections.md)
+- [What is new: models and skills](whats-new.md)
 - [Mascot](mascot.md)

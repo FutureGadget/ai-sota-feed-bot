@@ -179,8 +179,8 @@ class KeyUsageTest(unittest.TestCase):
         # Notification text the push sender writes in each reader's language, the
         # headings of the home sections' crawler copy, and the web app manifests'
         # shortcut and screenshot labels, the bar, menu and footer, and the page
-        # content drawn at build time.
-        for writer in ("push_notify.py", "home_sections.py", "render_home.py", "site_chrome.py", "page_seeds.py"):
+        # content drawn at build time, and the home page's line of what is new.
+        for writer in ("push_notify.py", "home_sections.py", "render_home.py", "site_chrome.py", "page_seeds.py", "whats_new.py"):
             named |= literal_keys((ROOT / "pipeline" / writer).read_text(encoding="utf-8"))
         dead =sorted(set(locales.ui(DEFAULT)) - named)
         self.assertEqual(dead, [], "remove keys nothing uses from config/ui/*.json")
