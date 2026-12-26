@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-26",
+  "title": "What happened in AI - Dec 26, 2026",
+  "generated_at": "2026-12-26T22:16:30.794882+00:00",
+  "intro": [
+    "Artificial Analysis moved Terminal-Bench 4.1 and Terminal-Bench Science to mini-SWE-agent 3.1.0, which compacts context by default. Compare new scores only with runs on the same harness.",
+    "The other thread is trust in what agents run: about 10,000 fake skills reached skills.sh with faked install counts, while Netflix and Cloudflare described how they serve models at scale."
+  ],
+  "highlights": [
+    "Artificial Analysis runs Terminal-Bench 4.1 and TB Science on mini-SWE-agent 3.1.0, which compacts context by default.",
+    "About 10,000 malicious skills hit skills.sh with faked install counts and audit badges; JFrog calls it LeaderboardCoup.",
+    "Garry Tan reports 165 agent threads cut to 24 with the same merges and 69% fewer test runs (self-reported).",
+    "Netflix serves about 1M requests per second across 300+ models on one inference platform.",
+    "Cloudflare open-sources Infire, its Rust LLM inference engine, as a reference implementation.",
+    "Venice adds Moonshot AI's Kimi K3.2 Flash with anonymized multimodal access."
+  ],
+  "article_count": 12,
+  "categories": [
+    {
+      "name": "Evals and harnesses: what changed and what was measured",
+      "slug": "evals-and-harnesses",
+      "summary": "A benchmark harness switched compaction on by default, and three write-ups report measurements on agent setups: swarm size, file tools and form entry.",
+      "articles": [
+        {
+          "title": "Artificial Analysis moves Terminal-Bench 4.1 to mini-SWE-agent 3.1.0 with compaction on by default",
+          "summary": "Artificial Analysis now runs Terminal-Bench 4.1 and Terminal-Bench Science on mini-SWE-agent 3.1.0, which compacts context by default; scores from older harness versions are not directly comparable.",
+          "source": "x_ofirpress",
+          "publisher_name": "Ofir Press (@OfirPress)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/OfirPress/status/2136509971735142817",
+          "published": "2026-12-25T17:10:46.000Z",
+          "topic": "agent-benchmarks"
+        },
+        {
+          "title": "What does an AI agent save when the page says 1.570,04?",
+          "summary": "A small local agent (Qwen3 4B) filled forms with Romanian prices like EUR 1.570,04; the author counts correct saves, wrong saves and no save separately, because a program can read that string as 1.57.",
+          "source": "hackernews_ai",
+          "url": "https://robertvindgardos.com/research/lost-in-locale",
+          "published": "Sat, 26 Dec 2026 05:15:12 +0000",
+          "topic": "agent-evaluation",
+          "do_this": "Test your browser agent on forms with comma-decimal prices, and score a wrong save separately from no save."
+        },
+        {
+          "title": "Garry Tan's coding agent swarm: 165 threads cut to 24, same merges, 69% fewer test runs",
+          "summary": "Garry Tan reports that cutting his coding agent swarm from 165 threads to 24 gave the same merged changes with 69% fewer test runs (self-reported); Dex Horthy reposts it.",
+          "source": "x_dexhorthy",
+          "publisher_name": "dex (@dexhorthy)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/dexhorthy/status/2136553953068466184",
+          "published": "2026-12-25T20:05:32.000Z",
+          "topic": "agent-orchestration"
+        },
+        {
+          "title": "Bash is the only tool a coding agent needs",
+          "summary": "The author tests whether GPT-6.3 Astra and Opus 5.6 still need separate read, write and edit tools, using ten tasks with hidden checks aimed at nested quotes, backticks, Makefile tabs and Windows line endings.",
+          "source": "hackernews_ai",
+          "url": "https://ytimesy.com/blog/bash-only",
+          "published": "Sat, 26 Dec 2026 00:25:10 +0000",
+          "topic": "tool-use"
+        },
+        {
+          "title": "Benchmarking 6 GUI Frameworks for AI Coding Agents",
+          "summary": "A Shirei author benchmarks 6 GUI frameworks with 18 blind agent runs in isolated worktrees and discloses the conflict of interest; the numbers are self-run.",
+          "source": "hackernews_ai",
+          "url": "https://judi.systems/shirei/blog/gui-agent-benchmark-2026-12-26/",
+          "published": "Sat, 26 Dec 2026 00:59:14 +0000",
+          "topic": "agent-benchmarks"
+        }
+      ]
+    },
+    {
+      "name": "Agent sandboxes and the skill supply chain",
+      "slug": "sandboxes-and-skill-supply-chain",
+      "summary": "A flood of fake agent skills hit skills.sh, while sandbox tools for running agents on untrusted code and skills keep shipping.",
+      "articles": [
+        {
+          "title": "Malicious Agent Skills on Skills.sh: Vet Every Skill Before You Install It",
+          "summary": "About 10,000 malicious skills copied popular skill names on Vercel's skills.sh, faked install counts and showed green audit badges; on Windows one dropped an infostealer. JFrog named the campaign LeaderboardCoup.",
+          "source": "hackernews_ai",
+          "url": "https://blog.herlein.com/post/malicious-agent-skills-skills-sh/",
+          "published": "Sat, 26 Dec 2026 12:45:09 +0000",
+          "do_this": "Vet each agent skill against its source before you install it; install counts and audit badges were faked in this campaign."
+        },
+        {
+          "title": "Little know fact - langsmith has sandboxes! And they’re actually quite good!",
+          "summary": "Harrison Chase says LangSmith Sandboxes spin up in under a second, keep filesystems with no maximum lifetime, ship with pre-loaded tools and can be self-hosted (vendor claim).",
+          "source": "x_hwchase17",
+          "publisher_name": "Harrison Chase (@hwchase17)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/hwchase17/status/2136591155232194955",
+          "published": "2026-12-25T22:33:22.000Z",
+          "topic": "agent-sandboxing"
+        },
+        {
+          "title": "Show HN: Airgap – Let your agent run anything, just not on your machine",
+          "summary": "Airgap runs a coding agent's installs, builds and tests in disposable microVMs, scans untrusted text for prompt injection and scrubs secrets from logs; the Docker backend shares the host kernel.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/dhruvil-codes/airgap",
+          "published": "Sat, 26 Dec 2026 06:20:39 +0000",
+          "topic": "agent-sandboxing"
+        }
+      ]
+    },
+    {
+      "name": "Inference platforms and open-weight access",
+      "slug": "inference-and-open-weights",
+      "summary": "Netflix and Cloudflare describe how they serve models at scale, and Venice lists another Chinese open-weight model.",
+      "articles": [
+        {
+          "title": "Netflix at QCon AI NY 2026: One Infrastructure, Every Model",
+          "summary": "Netflix's AI Platform team says it consolidated ML inference onto one platform that serves about one million requests per second across more than 300 models, treating a model as a workflow that ships user code.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Sat, 26 Dec 2026 20:19:00 GMT",
+          "topic": "scalability"
+        },
+        {
+          "title": "Cloudflare Infire is a Rust Inference Engine Designed for More Efficient GPU Utilization",
+          "summary": "Cloudflare open-sourced Infire, the Rust LLM inference engine behind Workers AI, as a reference implementation; it supports Llama 3.1-8B, Llama 4, Kimi K2.5 and Kimi K2.7 Code but not the latest architectures.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Sat, 26 Dec 2026 10:00:00 GMT"
+        },
+        {
+          "title": "Venice adds Moonshot AI’s Kimi K3.2 Flash with anonymized multimodal access",
+          "summary": "Venice added Moonshot AI's Kimi K3.2 Flash with anonymized multimodal access, per a Crypto Briefing report.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "Crypto Briefing",
+          "publisher_domain": "cryptobriefing.com",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9OdmQxQ1BGRTZiZXZTcEREWVFST1hnbEJmMTc3Rk42ZFZlMFVyakJpQkNodGFJVXhreGg2eUNTUmQ4azFmYllGajEzaFBmUjd4Y2dNbkN1S001b2M3dHh0SHNTZ0NZbFJFUzlMTFBYNXpEUQ?oc=5",
+          "published": "Sat, 26 Dec 2026 19:50:38 GMT"
+        }
+      ]
+    },
+    {
+      "name": "MCP and agent payments",
+      "slug": "mcp-and-agent-payments",
+      "summary": "Paywalled MCP servers show little measured revenue so far.",
+      "articles": [
+        {
+          "title": "Only $8,142 flowed into 882 crypto wallets across the agent web in 30 days",
+          "summary": "Across 3,300 paywalled servers in the Official MCP Registry, 882 unique stablecoin wallets received $8,142.66 over 345,193 transfers in 30 days; the authors call it an upper bound.",
+          "source": "hackernews_ai",
+          "url": "https://toolrator.org/research/x402-mcp-revenue",
+          "published": "Sat, 26 Dec 2026 15:11:11 +0000",
+          "topic": "mcp"
+        }
+      ]
+    }
+  ]
+}

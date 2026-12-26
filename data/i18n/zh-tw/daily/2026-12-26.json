@@ -1,0 +1,110 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/daily/2026-12-26",
+  "source_hash": "b452e0529dc805e224337c878e27bda04b495b2e571cf257126b38c1ece233d0",
+  "translated_at": "2026-12-26T22:18:29Z",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "title": "12月26日 AI 每日回顧：基準測試換了框架",
+  "intro": [
+    "Artificial Analysis 將 Terminal-Bench 4.1 與 Terminal-Bench Science 改用 mini-SWE-agent 3.1.0，該版本預設壓縮上下文。新分數只能與同一框架的結果比較。",
+    "另一條主線是代理執行內容的可信度：約 1 萬個偽造安裝數的技能湧入 skills.sh。Netflix 與 Cloudflare 則公開了模型服務架構。"
+  ],
+  "highlights": [
+    "Artificial Analysis 改以 mini-SWE-agent 3.1.0 執行 Terminal-Bench 4.1 與 TB Science，預設壓縮上下文。",
+    "約 1 萬個惡意技能偽造安裝數與稽核徽章湧入 skills.sh，JFrog 稱之為 LeaderboardCoup。",
+    "Garry Tan 表示代理執行緒從 165 個減到 24 個，合併結果相同，測試執行少 69%（自行回報）。",
+    "Netflix 以單一推論平台服務 300 多個模型，每秒約 100 萬次請求。",
+    "Cloudflare 將 Rust 撰寫的 LLM 推論引擎 Infire 開源，作為參考實作。",
+    "Venice 新增 Moonshot AI 的 Kimi K3.2 Flash，提供匿名多模態存取。"
+  ],
+  "categories": [
+    {
+      "name": "評估與框架：改了什麼、量到什麼",
+      "summary": "基準測試框架預設開啟壓縮，另有三篇文章量測了代理群規模、檔案工具與表單輸入。",
+      "articles": [
+        {
+          "url": "https://x.com/OfirPress/status/2136509971735142817",
+          "title": "Artificial Analysis 將 Terminal-Bench 4.1 改用預設壓縮的 mini-SWE-agent 3.1.0",
+          "summary": "Artificial Analysis 現在以預設壓縮上下文的 mini-SWE-agent 3.1.0 執行 Terminal-Bench 4.1 與 Terminal-Bench Science。舊版框架的分數無法直接比較。"
+        },
+        {
+          "url": "https://robertvindgardos.com/research/lost-in-locale",
+          "title": "頁面寫著 1.570,04，AI 代理會存成什麼？",
+          "summary": "一個在本機執行的小型代理（Qwen3 4B）填寫了標示 EUR 1.570,04 這類羅馬尼亞價格的表單。程式可能把該字串讀成 1.57，因此作者分別計算存對、存錯與沒存。",
+          "do_this": "用價格以逗號作小數點的表單測試瀏覽器代理，並把存錯與沒存分開計分"
+        },
+        {
+          "url": "https://x.com/dexhorthy/status/2136553953068466184",
+          "title": "Garry Tan 的程式碼代理群：執行緒從 165 個減到 24 個，合併相同，測試少 69%",
+          "summary": "Garry Tan 表示，把程式碼代理群從 165 個執行緒減到 24 個，合併的變更相同，測試執行少 69%（自行回報）。Dex Horthy 轉發了這則貼文。"
+        },
+        {
+          "url": "https://ytimesy.com/blog/bash-only",
+          "title": "程式碼代理只需要 Bash 這一個工具",
+          "summary": "作者測試 GPT-6.3 Astra 與 Opus 5.6 是否還需要獨立的讀取、寫入與編輯工具，設計了十個帶隱藏檢查的任務，針對巢狀引號、反引號、Makefile 的 Tab 與 Windows 換行。"
+        },
+        {
+          "url": "https://judi.systems/shirei/blog/gui-agent-benchmark-2026-12-26/",
+          "title": "為 AI 程式碼代理評測 6 種 GUI 框架",
+          "summary": "Shirei 的作者以 18 次盲測代理執行，在隔離的工作樹中評測 6 種 GUI 框架，並揭露利益衝突；數字為其自行量測。"
+        }
+      ]
+    },
+    {
+      "name": "代理沙箱與技能供應鏈",
+      "summary": "偽造的代理技能湧入 skills.sh，而執行不受信任程式碼與技能的沙箱工具持續推出。",
+      "articles": [
+        {
+          "url": "https://blog.herlein.com/post/malicious-agent-skills-skills-sh/",
+          "title": "Skills.sh 上的惡意代理技能：安裝前務必逐一檢查",
+          "summary": "約 1 萬個惡意技能抄用熱門技能名稱上架 Vercel 的 skills.sh，偽造安裝數並顯示綠色稽核徽章；在 Windows 上有一個會植入資訊竊取程式。JFrog 將此行動命名為 LeaderboardCoup。",
+          "do_this": "安裝前先對照原始碼檢查代理技能；這次行動偽造了安裝數與稽核徽章"
+        },
+        {
+          "url": "https://x.com/hwchase17/status/2136591155232194955",
+          "title": "LangSmith 其實有沙箱，而且相當好用",
+          "summary": "Harrison Chase 表示 LangSmith Sandboxes 啟動不到一秒、檔案系統沒有存活時間上限、預載工具，也能自行代管（廠商說法）。"
+        },
+        {
+          "url": "https://github.com/dhruvil-codes/airgap",
+          "title": "Show HN: Airgap – 讓代理執行任何東西，只是不要在你的機器上",
+          "summary": "Airgap 在用完即丟的 microVM 中執行程式碼代理的安裝、建置與測試，掃描不受信任文字中的提示詞注入，並從日誌中清除機密。Docker 後端與主機共用核心。"
+        }
+      ]
+    },
+    {
+      "name": "推論平台與開放權重存取",
+      "summary": "Netflix 與 Cloudflare 公開大規模服務模型的做法，Venice 則再上架一個中國開放權重模型。",
+      "articles": [
+        {
+          "url": "https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Netflix 於 QCon AI NY 2026：一套基礎設施，服務所有模型",
+          "summary": "Netflix AI 平台團隊表示，已將 ML 推論整合到單一平台，服務 300 多個模型，每秒約 100 萬次請求。該平台把模型視為隨使用者程式碼一起出貨的工作流程。"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Cloudflare Infire：為提升 GPU 使用率而設計的 Rust 推論引擎",
+          "summary": "Cloudflare 將驅動 Workers AI 的 Rust LLM 推論引擎 Infire 開源，作為參考實作。它支援 Llama 3.1-8B、Llama 4、Kimi K2.5 與 Kimi K2.7 Code，但不支援最新架構。"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9OdmQxQ1BGRTZiZXZTcEREWVFST1hnbEJmMTc3Rk42ZFZlMFVyakJpQkNodGFJVXhreGg2eUNTUmQ4azFmYllGajEzaFBmUjd4Y2dNbkN1S001b2M3dHh0SHNTZ0NZbFJFUzlMTFBYNXpEUQ?oc=5",
+          "title": "Venice 新增 Moonshot AI 的 Kimi K3.2 Flash，提供匿名多模態存取",
+          "summary": "Crypto Briefing 報導，Venice 新增 Moonshot AI 的 Kimi K3.2 Flash，提供匿名多模態存取。"
+        }
+      ]
+    },
+    {
+      "name": "MCP 與代理付款",
+      "summary": "付費 MCP 伺服器目前量到的收入仍很小。",
+      "articles": [
+        {
+          "url": "https://toolrator.org/research/x402-mcp-revenue",
+          "title": "代理網路 30 天內僅有 8,142 美元流入 882 個加密錢包",
+          "summary": "在 Official MCP Registry 的 3,300 個付費伺服器中，30 天內有 882 個不重複的穩定幣錢包收到 8,142.66 美元，共 345,193 筆轉帳。作者稱這是上限值。"
+        }
+      ]
+    }
+  ],
+  "description": "Terminal-Bench 改用預設壓縮上下文的框架，約 1 萬個惡意技能湧入 skills.sh。"
+}
