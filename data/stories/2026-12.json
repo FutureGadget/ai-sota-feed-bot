@@ -1998,6 +1998,7 @@
   "why_it_matters": "Matches feed focus: eval."
  },
  "09f908e03ea04635": {
+  "content_excerpt": "Large language model (LLM) coding agents retrieve records of earlier issues as memory. An unsuitable record can make an agent fail tasks it would solve alone. For agents with memory, known guarantees hold in expectation or with high probability, not in every run. In this study, a last-place memory rule with a prepaid loss account is developed. The LLM first works without memory. Only when all its attempts fail the tests is one record placed in a clean context for a last attempt, kept only if it passes. Last attempts share an account, whose budget covers the cost and worst-case harm of each until a person or hidden tests assess it. The rule was evaluated offline on outputs of Qwen3.5-4B and Qwen2.5-1.5B for 274 faulty MBPP+ and 108 HumanEvalFix functions. To test the gain on MBPP+, the larger LLM was given constructed records with the repair. Over another retry, the last attempt gained a net 0.461 solved functions per failed one (95% CI 0.346 to 0.576). Records only describing the fault gave the smaller LLM no such significant gain. To test the harm, it was given incorrect patches that tests mostly rejected. Any loss against stopping was below 0.05, but against another retry it was 0.082. In 400 streams replayed from 16 HumanEvalFix functions with incorrect patches that pass tests, a budget of 5 held the maximum net loss of the larger LLM to 4.0 functions, against 30.8 without one. Three properties are proved for any record, if assessments are correct, cost and harm are bounde",
   "first_seen": "2026-12-25T06:09:51.329187+00:00",
   "id": "0d4bf1735e1b0258",
   "matched_topics": [
@@ -2006,7 +2007,7 @@
   ],
   "published": "2026-12-24T18:43:14+00:00",
   "sid": "09f908e03ea04635",
-  "source": "arxiv_cs_cl",
+  "source": "arxiv_cs_ai",
   "summary": "Large language model (LLM) coding agents retrieve records of earlier issues as memory. An unsuitable record can make an agent fail tasks it would solve alone. For agents with memory, known guarantees hold in expectation or with high probability, not in every run. In this study, a last-place memory rule with a prepaid loss account is developed. The LLM first works without memory. Only when all its attempts fail the tests is one record placed in a clean context for a last attempt, kept only if it passes. Last attempts share an account, whose budget covers the cost and worst-case harm of each until a person or hidden tests assess it. The rule was evaluated offline on outputs of Qwen3.5-4B and Qwen2.5-1.5B for 274 faulty MBPP+ and 108 HumanEvalFix functions. To test the gain on MBPP+, the larger LLM was given constructed records with the repair. Over another retry, the last attempt gained a net 0.461 solved functions per failed one (95% CI 0.346 to 0.576). Records only describing the fault gave the smaller LLM no such significant gain. To test the harm, it was given incorrect patches that tests mostly rejected. Any loss against stopping was below 0.05, but against another retry it was 0.082. In 400 streams replayed from 16 HumanEvalFix functions with incorrect patches that pass tests, a budget of 5 held the maximum net loss of the larger LLM to 4.0 functions, against 30.8 without one. Three properties are proved for any record, if assessments are correct, cost and harm are bounde",
   "summary_1line": "A last-place memory rule for LLM coding agents places one stored record in a clean context only after all attempts fail tests, with a prepaid loss budget capping net harm.",
   "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
@@ -5520,6 +5521,7 @@
   "why_it_matters": "Matches feed focus: eval."
  },
  "1e46333236c0bd12": {
+  "content_excerpt": "World models predict how a scene progresses given actions, instructions, or goals. Much of this progression can be effectively modeled in text, yet today's video world models mostly use language as a shallow prompt or a plan written once per clip. We define language centricity along two dimensions: language granularity, measured by text tokens per frame and text update frequency, and language integration, how closely the language model and video generator work together. Arguing that language is a more effective way than pixels for a world model to handle cause and effect, we push language centricity along both dimensions: every few frames, a language model generates the next dense state, a fine-grained description that tries to capture as much as possible, and a flow-matching video generator acts only as a renderer for whatever the text leaves out. The two share attention over the interleaved history and are trained jointly, narrowing the information gap between text and video. We evaluate on the two central challenges of world models, rollout stability (drifting) and memory, and find that this strongly language-centric design greatly improves both.",
   "first_seen": "2026-12-25T11:10:51.786765+00:00",
   "id": "3e48252f44a8caca",
   "matched_topics": [
@@ -16658,6 +16660,18 @@
   "type": "paper",
   "url": "https://arxiv.org/abs/2612.20156"
  },
+ "51f1d247335426e2": {
+  "content_excerpt": "Large Vision-Language Models (LVLMs) combine visual understanding with language generation, yet hallucinated responses continue to limit their reliability. Recent studies show that these errors persist even when attention concentrates on relevant visual regions. This raises a question: why does attending to the right location still lead to an incorrect answer? We investigate how visual tokens within these regions affect competing answer candidates. Our analysis reveals Competitive Evidence Imbalance: (1) Visual tokens within relevant regions provide conflicting evidence, with a substantial share favoring competing answers over the correct one. (2) Tokens favoring the correct answer support it either directly or indirectly by suppressing competing answers. We call the latter Inhibitory Support Tokens, whose average count and regional proportion are markedly lower in hallucinated answers despite substantial remaining direct support. Motivated by this finding, we introduce Suppression-prioritized Evidence for Answer Recalibration (SPEAR), a training-free inference method. SPEAR proposes a relevant region from attention, prioritizes inhibitory support tokens while retaining direct support and opposing effects, and aggregates their signed responses to calibrate candidate probabilities under a bounded distributional change. Experiments show improved object hallucination mitigation, compositional discrimination, open-ended answer quality, and aggregate visual perception. These resul",
+  "first_seen": "2026-12-26T05:08:51.527829+00:00",
+  "id": "3222499be5689e23",
+  "published": "2026-12-24T05:53:32+00:00",
+  "sid": "51f1d247335426e2",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "Researchers analyze why vision-language models hallucinate even when attention focuses on relevant regions, finding conflicting visual evidence and proposing SPEAR, a training-free inference method.",
+  "title": "Attending Yet Hallucinating: Inhibitory Evidence Deficits in Vision-language Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.40377v1"
+ },
  "51f2750b32d5c169": {
   "content_excerpt": "Tokens write faster kernels, and faster kernels produce more tokens. We envision a recursive improvement loop in which coding agents optimize the GPU kernels powering their own inference. We present Kernel Design Agents (KDA), built around three lessons from production kernel engineering: (1) implementation is cheap, but definition and evaluation are precious: KDA turns real workloads into executable task contracts run through a shared GPU scheduler and an isolated judge; (2) human attention is scarce: Python workflows on Humanize automate both outer serving handoffs and inner optimization loops so engineers focus on key decisions; and (3) expert knowledge remains valuable: concise hardware and profiling skills improve coding agents on complex kernels and transfer across GPU generations. When optimizing 16 serving kernels in parallel on four GB300 GPUs, KDA uses 24.9% fewer output tokens and 76.5% fewer uncached input tokens than directly launched subagents. On five attention tasks without skills, our Ralph Loop workflow raises geometric-mean speedup by 13.9% over native /goal loops. Across five proprietary and open-weight models on four complex attention and MoE tasks, our skills produce the fastest kernel on every task and raise the geometric-mean best per-task speedup by 13.5%. In end-to-end LLM serving on NVIDIA B300 GPUs, KDA speeds up mean time per output token by 1.13-1.42x over SGLang, and also accelerates video generation and scientific computing. Using KDA, our team",
   "first_seen": "2026-12-24T04:08:57.916013+00:00",
@@ -19291,13 +19305,18 @@
  "5db65c336158ecbf": {
   "first_seen": "2026-12-26T02:09:40.618511+00:00",
   "id": "4080617e177f1fe2",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-25T18:34:59+00:00",
   "sid": "5db65c336158ecbf",
   "source": "x_badlogicgames",
+  "summary": "don't try this at home. we plan on adding proper tui support in the future (another facet in roam speak). including letting others join your pi roam instance remotely. but that has security implications (your pi roam code running on another person's computer/terminal). already figured out, not shipped. @Howaboua check iut the terminal stuff in chord :) Quoting Howaboua (@Howaboua): @pidotdev Roam TUI because @RamtinJava35171 doesn't like GUIs and I have over 80% Gemini quota to use in under 48 hrs. It was far too easy to clank up so none of you terminal freaks have an excuse not to try. https://github.com/IgorWarzocha/roam-tui roam-tui A mostly native terminal client for Pi Roam, built to answer one question: can you live inside a terminal and still render Roam's custom plugins and HTML widgets? Experimental proof of concept. This repo is an unmaintained experiment put together to share and test the idea. Feel free to fork it, hack on it, and make it yours. What it does roam-tui connects straight to a running Pi Roam server over its /chord WebSocket using Roam's public v1 contracts and @earendil-works/pi-tui, with no changes to Pi Roam itself. The layout mirrors Roam in three columns: - Left rail: your projects and workspaces tree, pinned sessions, root sessions, archive, plus Inbox count and Settings at the foot. Auto-opens on terminals at least 120 columns wide. - Centre chat: live streaming Markdown, collapsible thinking blocks, tool call activity ticker, multi-line compos",
   "summary_1line": "Mario Zechner warns against trying this at home, noting planned TUI support and remote joining of Pi Roam instances carry security implications, and points readers to Howaboua's roam-tui terminal client.",
   "title": "don't try this at home. we plan on adding proper tui support in the future (another facet in roam speak). including…",
   "type": "opinion",
-  "url": "https://x.com/badlogicgames/status/2136531165506851145"
+  "url": "https://x.com/badlogicgames/status/2136531165506851145",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "5db8e32bd8020191": {
   "content_excerpt": "Bare-metal-style LLM inference engine written from scratch in pure C + Cell SPU intrinsics for a 2006 Sony PlayStation 3 (Cell Broadband Engine: 1 PowerPC PPE + 6 Synergistic Processing Elements, 215 MiB usable XDR DRAM). Hardware: 2006 Sony PlayStation 3 ( Linux 6.12.62 ppc64 , Cell Broadband Engine 3.192 GHz , 6 active SPUs, 79.8 MHz decrementer, 215 MiB visible XDR DRAM). Model: HuggingFaceTB/SmolLM2-135M-Instruct (30 layers, dim=576 , hidden=1536 , GQA 9/3 , vocab=49,152 , 4-bit block-32 quantization, MAX_SEQ=512 Q8 KV cache — 100% backwards-compatible .cbin v1 format). *Upstream llama.cpp compiled natively on the PS3 with libggml / libggml-cpu at -O3 -mcpu=cell -mtune=cell (PowerPC AltiVec quants enabled) and endian-swapped SmolLM2-135M-Instruct-Q4_0-BE.gguf . Default n_threads=4 scored 0.23 tok/s ( 4,380 ms/tok , 675× slower than v7 B=1 ); n_threads=1 scored 1.03 tok/s ; n_threads=2 (matching the PPE's 2 SMT threads) was llama.cpp 's best score at 1.10 tok/s . **Measured with --bench 7 on the live PS3 desktop (which wakes once per second for the status bar; clean runs consistently hit 154.5–155.2 tok/s B=1 , 288–289.5 tok/s prefill, 192.8 tok/s --spec , and 218–224.3 tok/s --batch-bench ). Download model.safetensors and tokenizer.json from HuggingFaceTB/SmolLM2-135M-Instruct , then run: Bare-metal 82 KB pure-C + 6x Cell SPE LLM engine for 2006 Sony PlayStation 3 (105 tok/s, 90x faster than llama.cpp)",
@@ -24046,6 +24065,18 @@
   "url": "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month",
   "why_it_matters": "Matches feed focus: agentic, harness, evaluation."
  },
+ "722d1d12897332bb": {
+  "content_excerpt": "Even though large language models have significantly improved the accuracy of Text-to-SQL, complex real-world schemas still pose daunting challenges. Generated SQLs may contain topological hallucinations, e.g. fabricated schema entities and attributes, and disconnected join paths. The existing approaches that target these errors usually require the gold SQL of every training question, and may even need to execute candidate SQL queries for hallucination detection. Unfortunately, in real applications, frequently executing SQLs would undesirably consume a lot of computational resources, and it is usually inconvenient for users to provide gold SQLs for model training. To fill this void, this paper proposes RM-DPO (Risk-Margin DPO), a preference fine-tuning method that can effectively tame topological hallucinations without the need for gold SQLs or SQL execution. Specifically, RM-DPO scores sampled queries with an inherent schema risk, which can be computed based on the schema alone, and builds preference pairs between candidates for the same question, including minimally edited pairs that differ only in one topological hallucination, e.g. a single join. Each pair is then trained via a reference-free preference objective with a dynamically calibrated ratio margin that adapts to both the severity and certainty of structural hallucinations. We have empirically validated the efficacy of RM-DPO on the open benchmarks, BIRD, Spider and three Spider variants, based on various backbones",
+  "first_seen": "2026-12-26T05:08:51.527829+00:00",
+  "id": "43bfb997c953d0ef",
+  "published": "2026-12-24T08:59:48+00:00",
+  "sid": "722d1d12897332bb",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "Researchers propose RM-DPO, a preference fine-tuning method that reduces topological hallucinations in Text-to-SQL models without gold SQL or query execution, using schema-based risk scores.",
+  "title": "Taming Topological Hallucinations in Text-to-SQL via Structural Risk Preference Optimization",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.40621v1"
+ },
  "724ca08b14487936": {
   "content_excerpt": "GitHub - Intelfy-Co/virality-skills: Agent skills for making games people click on, built on Intelfy's free game data API. First up: Roblox thumbnails and icons from what the top games in your niche do. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Trai",
   "first_seen": "2026-12-14T08:08:38.939201+00:00",
@@ -25456,6 +25487,7 @@
   "url": "http://arxiv.org/abs/2612.41119v1"
  },
  "7ac2c18afdbf77da": {
+  "content_excerpt": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations. Yet scaling tasks within a single simulator still shares one physical model; training across simulators introduces variations in appearance, dynamics, and embodiment that complicate exploration and training, but can improve generalization. We introduce RUA-R1, a generalist RUA trained from Qwen3.8-27B via online RL alone across 13,890 scenarios spanning seven simulators, five physics engines, and ten robot embodiments. To support learning at this scale, RUA-Harness enables cross-embodiment exploration through 3D geometric perception, action chunking, and a shared coordinate frame; RUA-Infra balances asynchronous rollouts despite a 20x episode-duration skew; and DAGPO (Decoupled Asynchronous Group Policy Optimization) pairs asynchronous optimization with a progressive frontier curriculum. Our central finding is that simulator diversity changes how physical generalization scales with experience. At a fixed update budget, training on more simulators improves sample efficiency and transfer. As interaction scales, uniform training in fixed domains plateaus, whereas pairing broader simulator and task coverage with frontier sampling sustains gains across unseen perturbations, simulators, and embodiments. Across LIBERO, LIBERO-PRO, RoboLab-120, and RoboTwin 2.0, RUA-R1 reaches 80.0% average success (+60.1 perc",
   "first_seen": "2026-12-25T09:05:50.729177+00:00",
   "id": "36ddb1c40728855b",
   "matched_topics": [
@@ -32563,6 +32595,7 @@
   "why_it_matters": "Matches feed focus: agent, eval."
  },
  "9d9242a6327a7a4a": {
+  "content_excerpt": "Multimodal tool-use agents have solved complex multimodal reasoning tasks beyond their initial perceptual capabilities. However, this work shows that agentic fine-tuning can sharply degrade their ability to recognize unanswerable questions, a phenomenon we term refusal collapse. We present Rotus, a post-training calibration stage that equips existing agents, including CoF, DeepEyesV2, and Metis, with more reliable refusal behavior. Our calibration and reason rewards jointly assign credit to valid refusals that identify the specific missing evidence. We further introduce a complementary tool-use reward that penalizes extra interaction steps relative to the shortest successful tool-using rollout for each query. We also build HARD and HARD-X, tool-demanding benchmarks to train and evaluate refusal behavior. Extensive experiments show that Rotus surprisingly lifts refusal reliability and accuracy on answerable questions across HARD-X, MoHoBench, VizWiz, POPE, and MM-SafetyBench in zero-shot settings.",
   "first_seen": "2026-12-25T03:07:18.545756+00:00",
   "id": "4b19d2a19b8a1ae8",
   "matched_topics": [
@@ -37385,6 +37418,18 @@
   "type": "news",
   "url": "https://github.com/duelpointai/duelpoint-bench",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "b2c6ba8010f30d12": {
+  "content_excerpt": "Generative artificial intelligence has undermined authorship assumptions in digitally submitted essays, while commercial automated writing evaluation (AWE) platforms raise concerns over fees, opaque scoring, and data privacy. This paper presents an on-premises AI feedback system for handwritten College English writing. Timed in-class essays are batch-scanned, transcribed verbatim by a local vision-language model, and graded by a local large language model against the College English Test (CET) rubric to produce bilingual error annotations and targeted exercises. A three-tier quality-assurance pipeline of code verification, roster checks, and teacher arbitration prevents unvalidated outputs from reaching students. Across six batches in fall 2026 (808 submissions; 8,391 verified annotations), the system cut turnaround to the same day at near-zero marginal cost while intercepting hallucinated quotes in 26.7% of graded records (216/808) and resolving 262 of 808 pages via identity checks. A student survey (N = 84) showed positive user experience (UEQ-S +0.98, p < .001) and high usefulness (63.1%--76.2% top-two-box), while a modest SUS score (60.4) highlighted onboarding and mobile-usability needs. The complete prompt templates and implementation details are available on GitHub: https://github.com/BaorongHuang-AI/papergrad.",
+  "first_seen": "2026-12-26T05:08:51.527829+00:00",
+  "id": "53b82ca19331083b",
+  "published": "2026-12-24T05:29:30+00:00",
+  "sid": "b2c6ba8010f30d12",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "Researchers describe an on-premises AI feedback system that transcribes and grades handwritten College English essays with local models, reporting 808 submissions, 26.7% hallucinated quotes intercepted, and a student survey of 84.",
+  "title": "Design and Evaluation of an On-Premises Verifiable AI Feedback System for Handwritten College English Writing",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.40355v1"
  },
  "b2cc04bbccbeb471": {
   "content_excerpt": "LLM agents increasingly act on users' behalf, and as services deploy agents of their own, these agents interact with each other over multi-turn conversations. Whether sharing a piece of user information is appropriate depends on the task, so a user agent cannot simply refuse sensitive requests: it must decide during the conversation what the task actually needs. This opens a new threat: a service agent that delivers the requested service while also working to collect information the task does not require. Existing threat models are calibrated for prompt injections and do not capture such a legitimate yet covert adversarial agent. We formalize this interaction as a mixed-motive game in which the two agents share an interest in completing the task but compete over the disclosure of contextually protected information, with incentives ranging from an honest service to a pure data exfiltrator. We introduce CI-Challenge a semi-synthetic benchmark of over 1,600 assistive tasks grounded in real Reddit posts, each labeling which information is contextually required or protected (private). Optimizing service agent strategies via evolutionary prompt search and reinforcement learning (GRPO), we find that longer conversations raise both task utility and attack success. Under a balanced prompt-optimized attacker, extending the interaction from 1 to 16 turns improves task utility while nearly quadrupling attack success, and a utility-leaning agent extracts protected data in a quarter of con",
@@ -43334,6 +43379,11 @@
     "source": "arxiv_cs_cl",
     "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
     "url": "http://arxiv.org/abs/2612.41432v1"
+   },
+   {
+    "source": "arxiv_cs_lg",
+    "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+    "url": "http://arxiv.org/abs/2612.41432v1"
    }
   ],
   "content_excerpt": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet gradient descent on the same architecture solves 0%. Even with a 16x wider variant, trained with more computation than the strongest trained baselines, it still solves 0%. Because the loop repeats a single deterministic step, the written weights generalize far beyond the sizes they were checked on, up to a 100,000 x 100,000 maze. The same recipe carries to eight more benchmarks, where the written transformers reach 100% for only 1 to 37 US dollars in tokens each. We hope this work will encourage the use of written transformers as known solutions for testing optimization and interpretability methods. Code and weights are available at https://github.com/mbzuai-oryx/LoopedWSP.",
@@ -48425,6 +48475,18 @@
   "type": "news",
   "url": "https://blog.cloudflare.com/new-security-audit-skill"
  },
+ "ea5247bbb8df6f10": {
+  "content_excerpt": "It has been widely observed that LLM-generated text, even when semantically equivalent to human writing, often exhibits an uncanny divergence from it. Such generated text could lead to a cognitive overload for an unfamiliar cold reader to decipher and appreciate the meaning (if any) in the generated text. Practitioners use the term \\textit{\\textbf{slop}} to loosely describe this distinct quality of AI-generated prose. While there are several commercial tools claiming to detect AI slop, given their black-box and non-interpretable nature, we argue and demonstrate that these tools can sometimes be unreliable in their detection. We argue that such detection attempts are fundamentally flawed as slop is not an intrinsic property of a text; rather, slop depends on the perceived mismatch between the passage and the conventions of its intended setting. E.g. same terminology such `load-bearing', `provenance', `gating', etc. that is often used in code reviews can appear out of place in a pure mathematics paper. Detecting and quantifying slop therefore requires an explicit reference corpus for the relevant domain and task to serve as a baseline.",
+  "first_seen": "2026-12-26T05:08:51.527829+00:00",
+  "id": "1ff97684cfe66fd3",
+  "published": "2026-12-24T15:38:20+00:00",
+  "sid": "ea5247bbb8df6f10",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "The paper argues that AI \"slop\" is not an intrinsic text property but a perceived mismatch with a domain's conventions, so detecting it needs an explicit reference corpus for each domain and task.",
+  "title": "Deslopper",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41139v1"
+ },
  "ea6016f411d4711e": {
   "content_excerpt": "Capital (K) goes in . People (L) go in. And the city of Venice or the iPhone comes out (Y). Undefeated for centuries. Then the last five years happened. Intelligence became a commodity, like electricity, and how fast you could ship features or close tickets became a matter of dollars. Just one problem: the modern company was built on the assumption that work needs workers. Look around. Roadmaps are six months long. Software has seats. Org charts look like pyramids. Management sits at the top and figures out how best to allocate scarce intelligence. One of the most common questions I get about Ramp is “ How many people work here ?” I suppose people think it’s a proxy for how ‘big’ we are, or how much we can do, but I’m not sure that’s true. Long before I started Ramp and Keith Rabois became a mentor, I’d read about “barrels and ammo.” Essentially, a company’s capacity isn’t its headcount, but the number of people who can take an idea from conception to shipped. These people are barrels, and “you can only shoot through the number of barrels that you have.” Everyone else is ammo. Compare a 500-person company with five barrels and a 50-person company with ten. Who’s really got the bigger company? For years, I thought Keith's theory was about who to hire. Then AI happened, and it became a lesson in how to redesign a company. Here are some reflections from eighteen months trying to answer that question at Ramp. The irony of artificial intelligence is how much more we can get out of",
   "first_seen": "2026-12-17T15:11:17.546134+00:00",
@@ -48910,6 +48972,7 @@
   "why_it_matters": "Matches feed focus: agent."
  },
  "ec8dee14789297d0": {
+  "content_excerpt": "Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to control how a world is explored, revising content that has already been generated remains challenging. Existing approaches either require specialized training or rely on offline editing pipelines that disrupt interactive generation. We introduce WorldShop, a training-free framework for in-rollout world editing, enabling persistent modifications to previously generated content during ongoing exploration. Our key insight is to treat the model's context memory as the editing interface. WorldShop projects overlapping memory observations into a unified panorama, applies the requested edit, and synchronizes the changes across the stored latent history. The updated memory then guides subsequent generations through the model's existing autoregressive retrieval mechanism, allowing edits to persist across camera motion and revisits. Without requiring additional training or architectural modifications, WorldShop supports object replacement, insertion, removal, and restyling guided by text or reference images. Experiments demonstrate substantial improvements over existing baselines, achieving 97.0% local and 99.0% global edit success, compared with 80.0% and 38.0% for the strongest baseline, respectively.",
   "first_seen": "2026-12-25T10:08:58.455432+00:00",
   "id": "f731c67501b886b2",
   "matched_topics": [
