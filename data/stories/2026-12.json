@@ -1525,6 +1525,18 @@
   "url": "https://www.databricks.com/blog/securing-coding-agents-with-openshell-and-databricks-lakewatch",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "07afdd99fcbec6ec": {
+  "content_excerpt": "Reasoning language models often continue thinking after their answers have stabilized, yet convergence does not guarantee correctness, and generating trial answers to check whether to stop adds decoding overhead and complicates state restoration in hybrid recurrent architectures. We present \\textbf{DualGate}, an adaptive early-stopping framework that separates redundancy detection from correctness prediction through selective key-value (KV) cache probing. The first gate monitors representation drift, relative KV norm, and page-level cache similarity for sustained signs of redundancy; only then does the second gate activate a learned, read-only probe that queries the KV cache of full-attention layers to predict whether stopping would yield a correct answer. DualGate ends reasoning only when both gates agree, avoiding trial decoding and state rollback. In offline replay on Qwen3.5-9B (using checkpoints subsampled by completed trace length), the three-probe ensemble saves 72.1\\%, 43.1\\%, and 13.8\\% of total tokens on GSM8K, MATH-500, and AIME, with paired 95\\% accuracy-delta lower bounds exceeding $-1$ percentage point on each benchmark. In a separate live test on 16 paired problems at a 2K cap, DualGate yields a $1.59\\times$ speedup.",
+  "first_seen": "2026-12-27T01:09:30.178538+00:00",
+  "id": "1cbb4778af490f22",
+  "published": "2026-12-24T14:30:06+00:00",
+  "sid": "07afdd99fcbec6ec",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "DualGate is an early-stopping framework for reasoning language models that uses a two-gate design, with a learned read-only probe of full-attention KV cache layers confirming correctness before stopping.",
+  "title": "DualGate: Early Stopping for Reasoning Language Models via Selective KV Cache Probing",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41054v1"
+ },
  "07bbd68f7fe4dcf8": {
   "content_excerpt": "Harness optimization tunes your agent's prompts, tool descriptions, skills and settings against your own tasks. On τ²-bench telecom it raised Claude Haiku 5.5's task success rate from 60% to 99% and cut its token cost per task by 16%. A few weeks ago, we ran 94,000 trials to measure the cost of harness choice . With the same model on the same tasks, the harness alone changed the cost of a task by 2x or more. We used what we learned to choose default settings for Strands harness that work well across many kinds of tasks. Your harness may still benefit from settings optimized for your specific use case, such as its system prompt, its tool descriptions and skills, how long the model thinks, how it manages context, and which components are switched on. Most teams tune them by hand, but that’s hard to do well. A better prompt comes from reading failed transcripts, working out why they failed, and writing a fix that doesn’t break the tasks that already pass. A better setting comes from running your harness with each option and comparing the results. These changes also interact with one another, so a prompt that works well at one effort level can fall short at another. Teams rarely have time to explore more than a few options, so the settings that would work best for their agent often go untested. Today we’re releasing harness optimization in Strands Evals, the strands_evals.optimization module, to make this tuning easy. You tell it which components of your harness you want to tune ",
   "first_seen": "2026-12-01T22:07:12.691997+00:00",
@@ -4209,7 +4221,7 @@
   "matched_topics": [
    "codex"
   ],
-  "published": "2026-12-22T19:37:52+00:00",
+  "published": "2026-12-22T19:29:40+00:00",
   "sid": "16273167c0ca0757",
   "source": "openai_codex_releases",
   "summary": "Release 0.180.0-alpha.29",
@@ -7323,16 +7335,16 @@
  "26092782a5c3b6ce": {
   "content_excerpt": "Release 0.181.0-alpha.1",
   "first_seen": "2026-12-22T20:07:55.660725+00:00",
-  "id": "1e7130638396e48e",
+  "id": "3025c9c3050d145a",
   "matched_topics": [
    "codex"
   ],
-  "published": "2026-12-22T20:55:56+00:00",
+  "published": "2026-12-22T19:20:38+00:00",
   "sid": "26092782a5c3b6ce",
   "source": "openai_codex_releases",
   "summary": "Release 0.181.0-alpha.1",
   "summary_1line": "Release 0.181.0-alpha.1",
-  "title": "codex 0.181.0-alpha.1",
+  "title": "codex rust-v0.181.0-alpha.1",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.1",
   "why_it_matters": "Matches feed focus: codex."
@@ -9807,16 +9819,16 @@
  "32e3365aed1489f0": {
   "content_excerpt": "Release 0.181.0-alpha.2",
   "first_seen": "2026-12-22T21:34:53.341162+00:00",
-  "id": "1449f8eab20883a3",
+  "id": "19c648ed6793ea0e",
   "matched_topics": [
    "codex"
   ],
-  "published": "2026-12-22T22:36:25+00:00",
+  "published": "2026-12-22T21:16:53+00:00",
   "sid": "32e3365aed1489f0",
   "source": "openai_codex_releases",
   "summary": "Release 0.181.0-alpha.2",
   "summary_1line": "Release 0.181.0-alpha.2",
-  "title": "codex 0.181.0-alpha.2",
+  "title": "codex rust-v0.181.0-alpha.2",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.2",
   "why_it_matters": "Matches feed focus: codex."
@@ -11612,6 +11624,7 @@
   "why_it_matters": "Matches feed focus: agent."
  },
  "3b6411ee522d0029": {
+  "content_excerpt": "A watermark is a signal embedded in a record to help verify its origin or integrity. A file read inserted to mark a coding agent's log also changes what the agent sees. Which successful repairs would have failed after the read? We show that two ways of pairing runs can preserve both policies and the joint law of test outcomes, yet assign losses to complementary sets of successful histories. Under squared loss, Bayes risk for prediction from both runs is nonincreasing in history length, whereas minimax regret for attribution from the baseline alone is nondecreasing. We compute sharp bounds on failure risk by bicausal optimal transport for 612 pairs of six-step review policies on 34 selected SWE-bench Verified issues. We fix each pair's outcome table at its value under shared random draws. Histories whose failure risk can lie on either side of the pair's mean account for 22.45% of baseline success probability. Requiring a margin of five percentage points on both sides reduces this share to 1.48%.",
   "first_seen": "2026-12-25T23:06:00.381208+00:00",
   "id": "a656d13f701cbf1d",
   "matched_topics": [
@@ -12005,6 +12018,19 @@
   "title": "[AINews] Nano Banana 3: Editability is All You Need",
   "type": "news",
   "url": "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need"
+ },
+ "3d712e5697170e0c": {
+  "content_excerpt": "On-Policy Self-Distillation (OPSD) offers an appealing approach to improving the reasoning capabilities of large language models by leveraging privileged context, such as reference solutions or environment feedback. However, recent studies show that such context does not reliably improve reasoning and can even degrade performance. To understand the underlying mechanism of OPSD, we systematically examine how different forms of privileged context affect training performance. Intriguingly, we uncover the Epistemic Contrast Law: the difference in the level of reflection between teacher and student, measured before training, strongly predicts the student's performance after training. This shows that reflection contrast, rather than solution content, governs the effectiveness of OPSD, while single-context distillation remains capped by the teacher. Building on this, we propose Epistemic Contrastive Self-Distillation (EpiC), which contrasts a frozen model under deliberative and direct contexts to form a static target without reference solutions or verifiers. Within a unified optimization framework, we theoretically show that EpiC preserves strict convexity with a unique optimum beyond a single teacher, and that its closed-form target avoids iterative repulsive drift. Across 14 configurations spanning six models, three families, and four regimes, EpiC consistently improves over base models and outperforms standard OPSD, surpassing native thinking baselines on competition math in cros",
+  "first_seen": "2026-12-27T01:09:30.178538+00:00",
+  "id": "35919feb1e6beff6",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.40749.png",
+  "published": "2026-12-23T19:00:00+00:00",
+  "sid": "3d712e5697170e0c",
+  "source": "huggingface_daily_papers",
+  "summary_1line": "The paper finds that the reflection-level gap between teacher and student before training predicts post-training performance in on-policy self-distillation, and proposes EpiC, a contrastive method using no reference solutions or verifiers.",
+  "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.40749"
  },
  "3d837a93510cc3fa": {
   "also_covered": [
@@ -13884,6 +13910,7 @@
   "why_it_matters": "Matches feed focus: eval."
  },
  "45364361dc68b2db": {
+  "content_excerpt": "Text-to-image (T2I) diffusion and flow models spend substantial computation completing generations that may subsequently be rejected based on their quality. Early quality prediction can reduce this waste, but prediction accuracy alone provides no statistical guarantees on the quality of the retained outputs. In this paper, we propose an approach for efficient filtering and seed selection with statistical guarantees. We learn to predict a final-image quality metric from an early estimate of the clean image, using a single predictor per generative model and evaluation metric that can be reused across different tasks and user-specified reliability levels. Specifically, we develop two complementary calibration procedures: (i) a learn-then-test approach for filtering generations across prompts with 'bad-among-kept' rate control, and (ii) a conformal risk control approach for selecting seeds per prompt with guaranteed coverage of a top-scoring seed. We evaluate our approach on four different T2I models and three different quality metrics. For filtering, our approach substantially reduces the time required to obtain a large set of top-quartile images compared to conventional post-generation evaluation. For seed selection, our simple metric-prediction approach outperforms dedicated early-selection methods, while conformal calibration additionally provides statistical guarantees. Our results demonstrate that early quality prediction combined with statistical calibration enables reliab",
   "first_seen": "2026-12-25T23:06:00.381208+00:00",
   "id": "6bf3ff60225d48c0",
   "matched_topics": [
@@ -14182,12 +14209,12 @@
  "45cdc552181d9f31": {
   "content_excerpt": "Since January 2024, the most capable open-weight models small enough to fit on a 48GB MacBook Pro took 11.2 months on average to match frontier models’ capabilities, as measured by the Epoch Capabilities Index (ECI). Motivated users can now run agents that complete coding tasks and other advanced reasoning workflows at a capability level available only on cloud-hosted large language models (LLMs) this time last year — without connecting to an API provider. We ran a coding-agent task with the three top-scoring models on a 48GB MacBook Pro to confirm they are practical to use. We see wide variation in the gap between frontier models and small open models (defined as under 40 billion parameters) across specific benchmarks. Small open models are closer to the frontier in agentic coding and STEM reasoning, but are farther behind in offline world knowledge. Meanwhile, open-weight providers have made local workflows more practical through multi-token prediction , weight compression , and memory-efficient architectures . If this trend holds, we could see capabilities matching Claude Fable 5 in a laptop-sized open model around the middle of 2027 (90% confidence interval (CI): May to November 2027). Epoch's work is free to use, distribute, and reproduce provided the source and authors are credited under the Creative Commons BY license. Open-weight models small enough to run on a 48GB Mac, such as a $3,299 MacBook Pro, are on track to reach Claude Fable 5–level performance around mid-20",
   "first_seen": "2026-12-23T12:09:00.982980+00:00",
-  "id": "c761d6d0d437b800",
-  "published": "2026-12-23T09:54:26+00:00",
+  "id": "c8012ab325141851",
+  "published": "2026-12-24T14:00:41+00:00",
   "sid": "45cdc552181d9f31",
   "source": "hackernews_ai",
   "summary_1line": "Epoch AI finds open-weight models under 40 billion parameters trail frontier capability by about 11.2 months on average, with the gap varying sharply by benchmark.",
-  "title": "Frontier AI perf arrives in laptop-sized open models approx 11 months later",
+  "title": "Frontier AI performance arrives in laptop-sized open models ~11 months later",
   "type": "news",
   "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
  },
@@ -17132,7 +17159,7 @@
   "sid": "52fb140d58de43e3",
   "source": "search_cn_open_weight_labs",
   "summary": "China’s New Qwen-Based 4B AI Model Can Play Games Without Generating Text, Will Run on 8 GB Gaming GPUs Wccftech",
-  "summary_1line": "The item reports a Chinese Qwen-based 4B AI model said to play games without generating text and run on 8 GB gaming GPUs, but the evidence is only a truncated link with no article text.",
+  "summary_1line": "A Chinese lab's Qwen-based 4B-parameter model can play games without generating text and is slated to run on 8 GB gaming GPUs, per a Wccftech report.",
   "title": "China’s New Qwen-Based 4B AI Model Can Play Games Without Generating Text, Will Run on 8 GB Gaming GPUs",
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQQ3RBTURSWWVEOGVkTHltTHJDaEw2V21kQmRIaXFobWxfRjJLcGdxYmZFN21uSHFBaXp0dm1OQkt0YXI0U25jZFhJaURBRFZHTEVsNmhVZV95eU9XZ05YVkZTTmp2T2I3bV81eURpR2RVTHhPdXJaVndYTmZKby03M1JfMUZ2d3U5dUhJNHZadWhQd3liMk5ycTRUSGVEcUhld3VWdE9JLVhUV0R2bTRXQnliTEZ2WS0tRHpQTHBPVUfSAcYBQVVfeXFMUGlNdjlMWklrVHBqV1J6cE1BNXF6Q2FMbTJWc29QVDhwa2pYZkUxck01U0dNVnRrUjFlbjlYeGV1ckxlbnRwNGlrdGw5cEhyVXR4YjJWd2VKcVRUUUFua25iTlotWXEyUkdFcktmVUlKWlU2dHlUV2l4OFNaX21VbXl5c085WG9aU1RaUmxlVkdSbXRxT2x3WGZRbGpJYzAzOTVYc1kwcy02VGk3SlV3V2pnRDBVT29iVWFqTENZTm9rTjl0VDlB?oc=5"
@@ -22235,7 +22262,7 @@
   "why_it_matters": "Matches feed focus: agent, evaluation."
  },
  "68ba0a3692ad2de6": {
-  "content_excerpt": "vLLM supports GLM-5.4, Z.ai's new multimodal MoE: 754B total parameters, about 32B active, and a 1M-token context. GLM-5.4 runs the 28 layers in the middle of its decoder twice, so each token goes through 106 layers of compute while the checkpoint stores 78. On GB300, vLLM serves the MXFP8 checkpoint at a P90 of 465 tokens/s per user for a single agentic session. At high concurrency it reaches 65K tokens/s per GPU on SemiAnalysis's AgentX workload. For more deployment options, including prefill/decode disaggregation presets, see the GLM-5.4 vLLM recipe . Looped decoder. The decoder has three regions: a prelude (layers 0–25), a loop block (layers 26–53) and a coda (layers 54–77). The loop block runs twice. Each time the residual stream enters a region, a per-cycle gate computes β = σ(gate(RMSNorm(x))). When the region exits, the output is committed as below, where x_k is the cycle's input and z_k its raw output. Because the second cycle reuses the first cycle's weights, the extra depth costs compute and KV cache but no extra parameters. Sparse attention across cycles. GLM-5.4 keeps GLM-5's MLA with DSA. A lightning indexer selects the 2,048 most relevant earlier tokens per query. Here one layer in four runs a full indexer and the next three reuse its top-k ( indexer_types ). The second cycle doesn't run an indexer at all. Each later-cycle layer attends over two banks of KV in a single softmax: So the second pass sees the whole context through the first pass's selection, and on",
+  "content_excerpt": "vLLM supports GLM-5.4, Z.ai's new multimodal MoE: 754B total parameters, about 32B active, and a 1M-token context. GLM-5.4 runs the 28 layers in the middle of its decoder twice, so each token goes through 106 layers of compute while the checkpoint stores 78. On GB300, vLLM serves the MXFP8 checkpoint at a P90 of 465 tokens/s per user for a single agentic session. At high concurrency it reaches 65K tokens/s per GPU on SemiAnalysis's AgentX workload. Commands for AMD MI350X, Huawei Ascend and Zhenwu PPUs are in Hardware Adaptation . For complete Docker commands and more deployment options, including prefill/decode disaggregation presets, see the GLM-5.4 vLLM recipe . Looped decoder. The decoder has three regions: a prelude (layers 0–25), a loop block (layers 26–53) and a coda (layers 54–77). The loop block runs twice. Each time the residual stream enters a region, a per-cycle gate computes β = σ(gate(RMSNorm(x))). When the region exits, the output is committed as below, where x_k is the cycle's input and z_k its raw output. Because the second cycle reuses the first cycle's weights, the extra depth costs compute and KV cache but no extra parameters. Sparse attention across cycles. GLM-5.4 keeps GLM-5's MLA with DSA. A lightning indexer selects the 2,048 most relevant earlier tokens per query. Here one layer in four runs a full indexer and the next three reuse its top-k ( indexer_types ). The second cycle doesn't run an indexer at all. Each later-cycle layer attends over two bank",
   "first_seen": "2026-12-23T14:08:59.181476+00:00",
   "id": "96cc573d0ccc097f",
   "matched_topics": [
@@ -28953,11 +28980,13 @@
  "8b68d78a2e1131b3": {
   "content_excerpt": "Release 0.180.0",
   "first_seen": "2026-12-23T01:05:48.723219+00:00",
-  "id": "c2a97f35edb8401d",
+  "id": "f69270c1c2820ab1",
   "matched_topics": [
+   "agent",
+   "harness",
    "codex"
   ],
-  "published": "2026-12-23T00:05:39+00:00",
+  "published": "2026-12-23T01:49:09+00:00",
   "release_highlights": [
    "Set reasoning effort with --effort in codex exec and codex review . Local runs also support --verbosity and --reasoning-summary . ( #68370 , #68374 , #68378 )",
    "Control service tier, approval reviewer, web search, and memory reads directly from local codex exec commands. ( #68914 , #68935 , #68944 , #68947 )",
@@ -28967,10 +28996,10 @@
   "source": "openai_codex_releases",
   "summary": "New Features Set reasoning effort with --effort in codex exec and codex review . Local runs also support --verbosity and --reasoning-summary . ( #68370 , #68374 , #68378 ) Control service tier, approval reviewer, web search, and memory reads directly from local codex exec commands. ( #68914 , #68935 , #68944 , #68947 ) Eligible workspace-write sessions now default to automatic approval review, while respecting explicit reviewer choices and managed policies. ( #68884 ) Codex can follow long-running MCP tasks to completion and display live progress in the TUI and codex exec . ( #68372 , #68972 ) Start a new session, resume a thread by name or ID, or open settings while a turn is running. ( #68939 ) Open file links from either chat in split view, with local documents and media opening in their desktop apps and source locations staying in the sidebar. ( #68566 , #68986 , #68987 ) Bug Fixes Fixed /export silently omitting messages when conversation history was only partially loaded. ( #68976 ) Reopening a disconnected Cloud thread now avoids resending confirmed messages and preserves interrupted input for review. ( #68767 ) Automatic context compaction now accounts for incoming prompt text before starting a turn, reducing context overflows. ( #68618 ) Fixed Enter and Backspace not working correctly in external editors on Windows. ( #68642 ) Corrected right-to-left rendering for Markdown tables and prose containing inline hex colors. ( #68760 , #68908 ) Fixed Linux sandbox permissi",
   "summary_1line": "OpenAI released Codex 0.180.0, adding --effort, --verbosity and --reasoning-summary flags to codex exec and codex review, plus automatic approval review for eligible workspace-write sessions.",
-  "title": "codex rust-v0.180.0",
+  "title": "codex 0.180.0",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
-  "why_it_matters": "Matches feed focus: codex."
+  "why_it_matters": "Matches feed focus: agent, harness, codex."
  },
  "8b6ae744b966b638": {
   "content_excerpt": "Rectified LpJEPA enables direct control over representation sparsity in joint-embedding predictive architectures (JEPA), yet its performance degrades as representations approach extreme sparsity. We show that much of this degradation is an optimization cost rather than a limit of the sparse code, as aggressive sparsity shrinks gradients and limits early formation of informative features. We therefore introduce S$^2$-JEPA, a self-sparsifying JEPA that paces sparsification from loss curvature and corrects optimization strength from code density, adapting both throughout learning without labels or reference runs. At $\\sim 96\\%$ sparsity, reference-free S$^2$-JEPA improves frozen encoder and sparse projector accuracy over fixed-sparse training by up to $14.4$ and $14.5$ points, and exceeds its dense counterpart on CIFAR-100 and STL-10, while retaining $97.2\\%$ of its accuracy on ImageNet-100. On ImageNet-1K, it improves encoder accuracy by $10.0$ points over fixed-sparse training at the same $95\\%$ sparsity, with gains consistent across ResNet and ViT backbones and four optimizers. Pretrained on CIFAR-100, S$^2$-JEPA improves mean transfer accuracy across five datasets by $8.7$ points over fixed-sparse training, matches dense transfer accuracy, and outperforms dense JEPA codes in nearest-neighbor retrieval while using $12\\times$ less storage. On the full ImageNet-1K gallery, its codes enable $11.4\\times$ faster exact search on CPU and $3.1\\times$ faster on GPU, with a $10\\times$ ",
@@ -29758,6 +29787,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.12308v1",
   "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "8e5d8f402b6a0476": {
+  "content_excerpt": "Graph Neural Networks (GNNs) leverage the topology of graphs to learn informative representations. It is known that the same information is often represented in nonisomorphic forms. In this paper, we postulate that GNNs should be invariant/equivariant and expressive with respect to these variations. We introduce the notions of invariance/equivariance of GNNs with respect to these variations and prove that current GNN architectures are not invariant/equivariant to these variations. We propose a general approach to modify a GNN to make it invariant/equivariant to these variations. We also generalize the current notion of expressivity to consider these variations and investigate the expressivity of the invariant/equivariant GNNs. Our empirical studies using multiple GNN architectures over real-world graphs indicate that our approach achieves perfect invariance/equivariance and robust accuracy for current GNNs without imposing significant time overhead.",
+  "first_seen": "2026-12-27T01:09:30.178538+00:00",
+  "id": "045de27f39cb0fbe",
+  "published": "2026-12-24T14:11:33+00:00",
+  "sid": "8e5d8f402b6a0476",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "Researchers propose a general method to make graph neural networks invariant and equivariant to nonisomorphic representations of the same information, and show current GNN architectures lack this property.",
+  "title": "Information-based Invariance, Equivariance, and Expressivity for Graph Neural Networks",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41026v1"
  },
  "8e748a5c5a1c47e5": {
   "first_seen": "2026-12-08T11:05:11.489588+00:00",
@@ -36344,7 +36385,7 @@
   ],
   "published": "2026-12-22T14:43:18+00:00",
   "sid": "abe82ce768a63afb",
-  "source": "arxiv_cs_ai",
+  "source": "arxiv_cs_cl",
   "summary": "KT develops Mi:dm K 3.0 Pro as a foundation model for solving complex problems and carrying out practical tasks in Korean. Building on Mi:dm K 2.5 Pro, released in March 2026, we revise the model architecture, training data, training methods, and inference stack. We focus on domain-specific knowledge in Korean, reasoning on difficult problems, long-context understanding, and agentic capabilities. With a context window of up to 256K tokens and access to a range of tools, the model substantially improves on its predecessor in tasks such as document analysis, document generation, and software development. A hybrid mixture of experts (MoE) architecture, adjustable reasoning effort, and serving optimizations help control operating costs while maintaining high performance. We also emphasize safety and reliability for enterprise use. Our goal is to help customers complete tasks that extend beyond question answering, improve productivity, and create new business value. Mi:dm K 3.0 Pro is available via API through KT Token Factory (https://tokenfactory.kt.com/) and OpenRouter (https://openrouter.ai/kt/midm-k-3.0-pro).",
   "summary_1line": "KT has released Mi:dm K 3.0 Pro, a Korean-focused foundation model with a 256K-token context window, available via API through KT Token Factory and OpenRouter.",
   "title": "Mi:dm K 3.0 Pro: From Intelligence to Action - Efficient AI for Korean Enterprises",
@@ -44688,7 +44729,7 @@
   "content_excerpt": "Tencent Hunyuan Releases Hy World 3 to Generate Navigable, Editable 3D Worlds Pandaily",
   "first_seen": "2026-12-23T02:08:36.319459+00:00",
   "id": "0e91e665db84b789",
-  "published": "2026-12-23T01:54:27+00:00",
+  "published": "2026-12-23T01:54:13+00:00",
   "sid": "d46c143e94f8a1a2",
   "source": "search_cn_open_weight_labs",
   "summary": "Tencent Hunyuan Releases Hy World 3 to Generate Navigable, Editable 3D Worlds Pandaily",
@@ -45677,7 +45718,7 @@
   "url": "https://github.com/langchain-ai/langgraph/releases/tag/prebuilt%3D%3D1.2.0"
  },
  "d9a6baf216768b93": {
-  "content_excerpt": "And not only for security teams. Solo founders hardening their first applications and students vibe coding with agents they don't fully trust have felt it too. We want everyone developing on Modal, from the largest enterprises to those solo founders, to feel like they can do so securely. We're excited to announce that, as of today, we're expanding the availability of security controls across Modal Workspaces: Role-Based Access Control (all plans), Audit Logs (all plans), Single Sign-On (SSO) (Team and Enterprise plans), and System for Cross-Domain Identity Management (SCIM) (Team and Enterprise plans). We strongly believe in the importance of giving our customers the controls they need to protect their Modal Workspaces, and we’re committed to making security best practices and controls available to Modal users. In the following sections, we'll walk through each one. Role-Based Access Control (RBAC) allows you to configure workspace-level and environment-level roles. Workspace roles let you configure who has permission to manage your workspace, while environment-level roles let you dictate who can do what in each environment. The immediate benefit you'll get, whether you're operating by yourself with a team of agents or on a small team, is that RBAC allows you to configure Restricted Environments . Restricted Environments give you an isolated environment for resources (e.g., Functions in this environment can only attach to Secrets that are in this environment). You can also co",
+  "content_excerpt": "And not only for security teams. Solo founders hardening their first application and students vibe coding with agents they don't fully trust have felt it too. We want everyone developing on Modal, from the largest enterprises to those solo founders, to feel like they can do so securely. Today, we're expanding the availability of security controls across Modal Workspaces: We strongly believe in the importance of giving our customers the controls they need to protect their Modal Workspaces, and we’re committed to making security best practices and controls available to Modal users. In the following sections, we'll walk through each one. Role-Based Access Control (RBAC) allows you to configure workspace-level and environment-level roles. Workspace roles let you configure who has permission to manage your Modal Workspace, while environment-level roles let you dictate who can do what in each environment. Increasingly, agents are part of our development team, and restricting access is crucial whether you’re operating with humans or teams of agents. RBAC allows you to configure Restricted Environments . Restricted Environments give you an isolated environment for resources (e.g., Functions in this environment can only attach to Secrets that are in this environment). You can also configure a default role for each Restricted Environment, which gives other workspace members or service users either default viewer access or no access. This allows you to segment workloads and iterate quic",
   "first_seen": "2026-12-23T12:06:22.246787+00:00",
   "id": "483a3c476129b7b8",
   "published": "2026-12-23T00:00:00+00:00",
@@ -51027,16 +51068,16 @@
  "f29c069af95f9316": {
   "content_excerpt": "Release 0.181.0-alpha.3",
   "first_seen": "2026-12-22T23:07:27.948090+00:00",
-  "id": "b2e4b2230b69587d",
+  "id": "d8f04fb53c44120f",
   "matched_topics": [
    "codex"
   ],
-  "published": "2026-12-23T00:09:55+00:00",
+  "published": "2026-12-22T22:56:36+00:00",
   "sid": "f29c069af95f9316",
   "source": "openai_codex_releases",
   "summary": "Release 0.181.0-alpha.3",
   "summary_1line": "Release 0.181.0-alpha.3",
-  "title": "codex 0.181.0-alpha.3",
+  "title": "codex rust-v0.181.0-alpha.3",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.3",
   "why_it_matters": "Matches feed focus: codex."
