@@ -104,14 +104,14 @@ Schema: `config/wiki_schema.md`.
   - theme `caching-and-filtering` — Caching and pre-filtering cut fixed overhead (5)
 
 ### latency
-- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (101 entries, updated 2026-12-26)
+- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (102 entries, updated 2026-12-27)
   → solutions: context-compaction, speculative-decoding
   - theme `agent-traffic` — Scheduling, batching, and routing for agent-shaped traffic (12)
   - theme `kv-state` — KV state: compress it, offload it, shard it, reuse it (27)
   - theme `engine-architecture` — Disaggregated and specialized serving engines (23)
   - theme `day-0-support` — Day-0 serving for new models and hardware (16)
   - theme `less-work-per-step` — Less work per step: small models, shorter prompts, faster drafting (12)
-  - theme `beyond-the-engine` — Latency outside the model: tools, cold starts, and voice (11)
+  - theme `beyond-the-engine` — Latency outside the model: tools, cold starts, and voice (12)
 - [speculative-decoding](solutions/speculative-decoding.md) — Speculative decoding: draft cheaply, verify in parallel (21 entries, updated 2026-12-22)
   - theme `serving-default` — Speculation as a production serving default (4)
   - theme `draft-methods` — Picking and tuning the draft method per model and accelerator (14)
@@ -150,13 +150,13 @@ Schema: `config/wiki_schema.md`.
   - theme `durable-state` — Moving agent state into a shared durable store (2)
 
 ### observability
-- [agent-observability](obstacles/agent-observability.md) — You can't see why an agent did what it did (43 entries, updated 2026-12-18)
+- [agent-observability](obstacles/agent-observability.md) — You can't see why an agent did what it did (44 entries, updated 2026-12-27)
   → solutions: agent-tracing
   - theme `trace-capture` — Capturing the full trajectory (8)
   - theme `reading-traces` — Making traces readable and analyzable (9)
   - theme `agentic-rca` — Agents doing root-cause analysis and on-call (15)
   - theme `telemetry-ownership` — Where agent telemetry lives (3)
-  - theme `monitoring-limits` — When the trace is not enough (8)
+  - theme `monitoring-limits` — When the trace is not enough (9)
 - [agent-tracing](solutions/agent-tracing.md) — Tracing and trace analysis for agent runs (17 entries, updated 2026-12-04)
   - theme `capture` — Capturing the run: zero-config SDKs, platform spans, new modalities (4)
   - theme `storage` — Storing and searching traces at fleet scale (4)

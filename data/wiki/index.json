@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T18:04:51.868394+00:00",
+ "generated_at": "2026-12-27T18:05:04.509684+00:00",
  "areas": [
   {
    "area": "evaluation",
@@ -115,6 +115,22 @@
   }
  ],
  "latest_entries": [
+  {
+   "id": "2026-12-27-goodfire-probe-flagged-replays",
+   "topic": "agent-observability",
+   "topic_title": "You can't see why an agent did what it did",
+   "kind": "obstacle",
+   "date": "2026-12-27",
+   "title": "Activation probes flag moments where agents are far likelier to attempt a hack"
+  },
+  {
+   "id": "2026-12-27-netflix-workflow-inference-platform",
+   "topic": "agent-latency",
+   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+   "kind": "obstacle",
+   "date": "2026-12-27",
+   "title": "Netflix serves 300+ models on one platform by treating a model as a workflow"
+  },
   {
    "id": "2026-12-26-cloudflare-infire-rust-engine",
    "topic": "agent-latency",
@@ -258,22 +274,6 @@
    "kind": "obstacle",
    "date": "2026-12-22",
    "title": "Strands Evals tunes harness settings automatically, raising pass rate while cutting tokens"
-  },
-  {
-   "id": "2026-12-21-xibe-terminal-harness",
-   "topic": "agent-orchestration",
-   "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
-   "kind": "solution",
-   "date": "2026-12-21",
-   "title": "Xibe reports a 47 ms terminal start and 21 MB idle footprint"
-  },
-  {
-   "id": "2026-12-21-ssd-streaming-qwen-moe",
-   "topic": "agent-latency",
-   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
-   "kind": "obstacle",
-   "date": "2026-12-21",
-   "title": "A custom Qwen 397B build reports 5.5+ tokens per second on 48 GB"
   }
  ],
  "nodes": {
@@ -390,7 +390,7 @@
      "evidence": [
       {
        "sid": "73edb94e4c86738f",
-       "title": "Agent Harnesses could be costing 5x than it needs to"
+       "title": "Same Work, 5× the Cost: How Agent Harnesses Silently Break Prompt Caching"
       }
      ],
      "also": []
@@ -2809,7 +2809,7 @@
    "evidence": [
     {
      "sid": "73edb94e4c86738f",
-     "title": "Agent Harnesses could be costing 5x than it needs to"
+     "title": "Same Work, 5× the Cost: How Agent Harnesses Silently Break Prompt Caching"
     },
     {
      "sid": "629fb4bc69ce50bd",
@@ -6560,10 +6560,25 @@
      "key": "beyond-the-engine",
      "title": "Latency outside the model: tools, cold starts, and voice",
      "summary": "Tool round-trips, verification runs, and cold starts often dominate wall clock (66% in one overnight coding run); overlapping them with model work is the emerging fix.",
-     "count": 11
+     "count": 12
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-27-netflix-workflow-inference-platform",
+     "topic": "agent-latency",
+     "date": "2026-12-27",
+     "title": "Netflix serves 300+ models on one platform by treating a model as a workflow",
+     "theme": "beyond-the-engine",
+     "html": "<p>Netflix&#x27;s AI Platform team (QCon AI New York 2026) reports that its consolidated inference platform serves about one million requests per second across more than 300 models, at p95 latencies from about 10 ms to 1.5 seconds.</p>\n<p>The design choice: &quot;a model is a workflow, not a set of weights.&quot; The workflow fetches data, computes features, runs inference and post-processes, and user code ships with it.</p>\n<p>In one CPU recommendation benchmark, in-process JNI inference sustained 89 requests per second at 120 offered (p99 7,850 ms, 1.7% errors). A co-located container handled 119 (p99 1,130 ms, no errors). The speakers call it one workload, not a ranking. Self-hosting stops at one eight-GPU node, about 300B parameters.</p>\n<p>For builders: latency budgets live in the whole workflow, not the engine.</p>",
+     "evidence": [
+      {
+       "sid": "371064e1a9f2a65e",
+       "title": "Netflix at QCon AI NY 2026: One Infrastructure, Every Model"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-26-cloudflare-infire-rust-engine",
      "topic": "agent-latency",
@@ -8405,8 +8420,8 @@
      "title": "AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context"
     }
    ],
-   "entry_count": 101,
-   "latest_entry_date": "2026-12-26",
+   "entry_count": 102,
+   "latest_entry_date": "2026-12-27",
    "solutions": [
     {
      "slug": "context-compaction",
@@ -8420,6 +8435,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "371064e1a9f2a65e",
+     "title": "Netflix at QCon AI NY 2026: One Infrastructure, Every Model"
+    },
     {
      "sid": "69831b91e52005b6",
      "title": "Cloudflare Infire is a Rust Inference Engine Designed for More Efficient GPU Utilization"
@@ -8841,7 +8860,7 @@
      "title": "DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference"
     }
    ],
-   "updated": "2026-12-26"
+   "updated": "2026-12-27"
   },
   "agent-memory": {
    "slug": "agent-memory",
@@ -11598,10 +11617,25 @@
      "key": "monitoring-limits",
      "title": "When the trace is not enough",
      "summary": "A complete transcript can miss latent coordination, and a monitor's measured miss rate swings from 0.5% to 20.8% with how the attack transcripts were generated.",
-     "count": 8
+     "count": 9
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-27-goodfire-probe-flagged-replays",
+     "topic": "agent-observability",
+     "date": "2026-12-27",
+     "title": "Activation probes flag moments where agents are far likelier to attempt a hack",
+     "theme": "monitoring-limits",
+     "html": "<p>Goodfire&#x27;s CTO describes replaying runs from the moment a probe flagged a model&#x27;s activations. The original run ended without a hack. The team kept the history up to that point and sampled new continuations.</p>\n<p>On Kimi K3, 28.6% of replays from flagged moments led to an attempted hack, against 1.1% from matched controls. The page gives no sample sizes or confidence intervals and does not say how controls were matched. It covers one model, and the figures are the speaker&#x27;s own.</p>\n<p>For builders: a flag marks elevated risk even when the trace looks clean, so review flagged moments instead of only failed runs. He also says a false positive can be the most interesting part of a run.</p>",
+     "evidence": [
+      {
+       "sid": "63ff82b1c011110d",
+       "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-18-loghub3-quiet-exploits",
      "topic": "agent-observability",
@@ -12415,8 +12449,8 @@
      "title": "A parallel subagent's test escaped an unsandboxed Mac and spoke aloud on the host"
     }
    ],
-   "entry_count": 43,
-   "latest_entry_date": "2026-12-18",
+   "entry_count": 44,
+   "latest_entry_date": "2026-12-27",
    "solutions": [
     {
      "slug": "agent-tracing",
@@ -12426,6 +12460,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "63ff82b1c011110d",
+     "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO"
+    },
     {
      "sid": "20047ca98b36f754",
      "title": "Loghub-3.0: A Large-Scale SWE-Aligned Observability Benchmark for Agentic Cloud Systems"
@@ -12599,7 +12637,7 @@
      "title": "A Multi-Dataset Benchmark for Evaluating LLM Agents in Microservice Failure Diagnosis"
     }
    ],
-   "updated": "2026-12-18"
+   "updated": "2026-12-27"
   },
   "agent-planning": {
    "slug": "agent-planning",
