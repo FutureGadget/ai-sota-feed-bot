@@ -554,6 +554,11 @@
   "brief_source": "9845f8da2398a7fd",
   "written_at": "2026-12-04T05:09:52.680679+00:00"
  },
+ "fb0998b456ae96f3": {
+  "brief": "The paper presents PixRenderer, a 5-billion-parameter streaming renderer that removes the 3D VAE from both its input and output stages. Its input conditioning learns scene geometry from references whose colours are randomly altered and reuses the encoded structure across denoising steps, and a user-set adherence strength controls how closely each reference is followed, including after distillation to four steps. Its output side uses a Feature-Coupled Streaming Decoder that maps features from the frozen backbone directly to pixels with 2D convolutions and fuses them over time for smooth motion. Compared with an otherwise identical model using the 3D VAE, the authors report twice the speed on a single GPU, nearly half the peak memory, 2.3x faster response, and real-time output at 25.65 FPS on two workstation GPUs at the same overall quality. Engineers building interactive renderers would get lower latency and memory use without giving up control over reference adherence.",
+  "brief_source": "ecc2c3b23cfacd7a",
+  "written_at": "2026-12-27T02:09:26.133239+00:00"
+ },
  "fb4cc1b6e699de3e": {
   "brief": "The authors present ExactTTO, an executor for test-time query optimization in late-interaction retrieval, where refined query embeddings can otherwise change with batch shape or hardware precision. It uses tensor cores only to filter candidates, recomputes the surviving FP32 maxima exactly, skips rescans that cannot alter the result, and fuses each step's gradient and Adam update in a fixed order. On ViDoRe and BEIR under the GQR and ReFIT protocols, every query kept its reference ranking across all tested batchings, whereas switching FLASH-MaxSim from FP32 to TF32 reordered the top-100 of 81.6% of refined ReFIT queries and changed membership for 23.3%. On an A100 at batch size 64, ExactTTO served 5.93 times as many queries per second as GQR's FP32 scorer, 4.76 times as many as a tuned batch-invariant FP32 matrix product, and 1.29 times as many as FLASH-MaxSim's inexact TF32 path.",
   "brief_source": "0bc775da490248f6",
