@@ -2,80 +2,98 @@
 
 Focus: AI Platform Engineering
 
-## 1. live-weights: Live weight editor for a running local LLM, and a harness for the model to study and edit itself
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/Aero-by-AI/live-weights
-- Score: 3.881 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness.
-
-## 2. NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.41334v1
-- Score: 2.433 | Reliability: 1.0
+## 1. An autonomous agent tried to hack my app
+- Type: news | Source: hackernews_ai
+- URL: https://solmaz.io/an-autonomous-agent-tried-to-hack-my-app
+- Score: 3.434 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 3. CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps
-- Type: paper | Source: arxiv_llm_reliability
-- URL: http://arxiv.org/abs/2612.41338v1
-- Score: 2.37 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
+## 2. refurnish: An unofficial interface for the T3 Code desktop app
+- Type: news | Source: skill_radar_launches
+- URL: https://github.com/maria-rcks/refurnish
+- Score: 3.297 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 4. [AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines
+## 3. Radiance: Local AI inference engine for AMD GPUs
+- Type: news | Source: hackernews_ai
+- URL: https://git.stilldeadco.de/radiance/radiance-ro
+- Score: 3.187 | Reliability: 1.0
+- Why it matters: 
+
+## 4. Show HN: A 3D fashion show where your coding agent builds your character
+- Type: news | Source: hackernews_ai
+- URL: https://prance.party/
+- Score: 3.181 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 5. Dedicated cryptanalysis safeguards for Gemini
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/
+- Score: 2.521 | Reliability: 1.0
+- Why it matters: 
+
+## 6. Calibrated Refusal Optimization for Multimodal Tool-Use Agents
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.40753v1
+- Score: 2.469 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, eval.
+
+## 7. [AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines
 - Type: news | Source: latent_space
 - URL: https://latent.space/p/ainews-agent-oversight/
-- Score: 2.318 | Reliability: 1.0
+- Score: 2.295 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 5. RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.41437v1
-- Score: 2.297 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness.
-
-## 6. How to hand Claude Code bigger work
+## 8. How to hand Claude Code bigger work
 - Type: opinion | Source: x_addyosmani
 - URL: https://x.com/addyosmani/status/2136723307953262903
-- Score: 2.259 | Reliability: 1.0
+- Score: 2.181 | Reliability: 1.0
 - Why it matters: Matches feed focus: agentic, claude code.
 
-## 7. codex rust-v0.181.0-alpha.31
+## 9. Reinforcement Learning from Outcomes Underpays Checking Evidence and Withholding Rare Forbidden Actions in Tool-Using Agents
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.40924v1
+- Score: 2.134 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 10. codex 0.181.0-alpha.31
 - Type: release | Source: openai_codex_releases
 - URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.31
-- Score: 2.159 | Reliability: 1.0
+- Score: 2.131 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 8. How to eval your coding agents
-- Type: news | Source: warp_blog
-- URL: https://www.warp.dev/blog/how-to-eval-your-coding-agents
-- Score: 1.63 | Reliability: 1.0
+## 11. Linear Indexer: Understanding and Accelerating DeepSeek Sparse Attention
+- Type: paper | Source: arxiv_cn_open_weight_reports
+- URL: http://arxiv.org/abs/2612.38694v1
+- Score: 2.042 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
+
+## 12. The Skill That Made Haiku Beat Fable | Dru Knox & Simon Rendon Arango
+- Type: video | Source: ai_native_dev
+- URL: https://youtu.be/J-pkc26AD-4
+- Score: 2.025 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, eval.
 
-## 9. claude-agent-sdk-python v0.2.204
-- Type: release | Source: claude_agent_sdk_python_releases
-- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.204
-- Score: 0.966 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 13. Exploiting Activation Sparsity in Amazon Ergo
+- Type: news | Source: vllm_blog
+- URL: https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity
+- Score: 1.603 | Reliability: 1.0
+- Why it matters: 
 
-## 10. claude-code v2.1.358
+## 14. claude-code v2.1.354
 - Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.358
-- Score: 0.918 | Reliability: 1.0
-- Why it matters: 
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.354
+- Score: 1.303 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, claude code.
 
-## 11. Make: Distributionally Robust Knowledge Editing under Multi-Agent Context Shift
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.40208v1
-- Score: 2.246 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
-
-## 12. Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.41143v1
-- Score: 2.175 | Reliability: 1.0
-- Why it matters: 
-
-## 13. Release 2.76.0 corresponding to NGC container 26.12
-- Type: release | Source: triton_releases
-- URL: https://github.com/triton-inference-server/server/releases/tag/v2.76.0
-- Score: 0.842 | Reliability: 1.0
+## 15. claude-agent-sdk-python v0.2.203
+- Type: release | Source: claude_agent_sdk_python_releases
+- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.203
+- Score: 0.948 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
+
+## 16. vllm v0.36.0rc1
+- Type: release | Source: vllm_releases
+- URL: https://github.com/vllm-project/vllm/releases/tag/v0.36.0rc1
+- Score: 0.434 | Reliability: 1.0
+- Why it matters:

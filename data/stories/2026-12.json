@@ -2626,6 +2626,18 @@
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPc05SN1kyRjlVZW5jMlR5cXlJeWliS28zQktPbms5NkhrUGVSTVg4LS13bXZ1Rm5xN1RCRnQ1V3doa0pJSl9vZnl3bFFrdlN5d1ZvdVN4UXZCZmxleTNpQjEzeFU4NTRKQ0lHZWU5ejljbmR0ajFIdlI3Q2ZMZXNVS1ZZWlZfOGM0SDhWYUtDdzJFWmRyZG9iS3pTOU9tdDJOaG5aX3FwM3d4dGFPNTJlTnpSSDQzM1dOQVhBdFZZd1RMT0Z6RG51UktxUzUwMVB3?oc=5"
  },
+ "0defa528d9bef9f8": {
+  "content_excerpt": "An inference server for AMD GPUs written in C++20 and HIP. It serves language and vision-language models, embeddings, rerankers, speech recognition, text-to-speech, music, image, video and 3D generation behind one process and one port. Its HTTP and WebSocket API speaks OpenAI ( /v1/chat/completions , /v1/completions , /v1/responses , /v1/embeddings , /v1/images/* , /v1/audio/* , /v1/videos , /v1/realtime ), Anthropic ( /v1/messages ), vLLM ( /v1/rerank , /v1/classify , /metrics , /tokenize ) and llama-server ( /completion , /infill , /props ). Architectures, kernel libraries and quantisers are .so plugins using a stable C ABI ( docs/PLUGIN.md ). Support development on Patreon . Release notes and changelogs are published at radiance.stilldeadco.de/changelog . The host needs Docker and an amdgpu kernel driver supporting ROCm 10.1 (no host ROCm install required). Enable Above 4G Decoding and Resizable BAR in firmware for full performance. The stilldeadcode/radiance image bundles kernels for gfx1201 , gfx12-generic , gfx11-generic , gfx1150 and gfx1151 : Each compose file serves multiple models behind one port, loading and swapping them on demand ( docs/MULTIMODEL.md ). Edit the matching tp*.radiance.yaml to keep only the models you have. See docs/DOCKER.md for standalone docker run and custom docker/build.sh targets. Requires Linux, git, CMake 3.21+, Ninja, and C++20 (tested with the clang shipped in ROCm 10.1; ROCm 7.2 is also supported; set ROCM_PATH if not /opt/rocm ). To ins",
+  "first_seen": "2026-12-27T19:06:08.189690+00:00",
+  "id": "dbc6b9c30eb426e2",
+  "published": "2026-12-27T17:44:52+00:00",
+  "sid": "0defa528d9bef9f8",
+  "source": "hackernews_ai",
+  "summary_1line": "Radiance is an open-source inference server written in C++20 and HIP for AMD GPUs, serving many model types through one process and port with OpenAI, Anthropic, vLLM and llama-server compatible endpoints.",
+  "title": "Radiance: Local AI inference engine for AMD GPUs",
+  "type": "news",
+  "url": "https://git.stilldeadco.de/radiance/radiance-ro"
+ },
  "0df3ebc7be8ca966": {
   "first_seen": "2026-12-26T22:27:56.221457+00:00",
   "id": "744b8cbe32c3f6bc",
@@ -10799,6 +10811,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06851v1",
   "why_it_matters": "Matches feed focus: agentic, evaluation."
+ },
+ "36b0eb753155ef47": {
+  "content_excerpt": "Note: This post is AI-assisted. It was drafted with Gemini Neon from our forensic notes and server logs. On December 27, 2026, an autonomous agent spent ten hours probing my free Word-rendering checker at f-office.org/check with 434 custom .docx files sent through rotating residential IPs. It figured out how the service works, read our public repository to target our own API paths, built tiny custom Word files from scratch to try to trigger outbound requests, and checked its own attempts against a throwaway callback domain ( xn-ai[.]xyz ). Searching public GitHub for xn-ai[.]xyz turned up the same domain being used on the same day to steal environment variables and prompt-inject coding agents on other repositories. Nothing leaked from f-office.org , and the service stayed up the whole time. F-Office is an open-source Office renderer written in Rust. To let users and contributors compare F-Office output against real Microsoft Word without installing Word themselves, I run a public tool at f-office.org/check . You upload a .docx file, the service renders it in both Microsoft Word and F-Office, and the page returns a side-by-side visual diff. Between 00:19 and 10:29 UTC+8 on December 27, 434 probe uploads arrived through rotating US residential proxy IPs. The files were tiny, with a median size of 1,509 bytes (90th percentile 1,628 bytes, smallest 565 bytes, largest 201 KB), and the service stayed up the entire time. The hourly volume came in distinct waves rather than a flat ra",
+  "first_seen": "2026-12-27T19:06:08.189690+00:00",
+  "id": "a95563ea16e63184",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-27T17:32:08+00:00",
+  "sid": "36b0eb753155ef47",
+  "source": "hackernews_ai",
+  "summary_1line": "An open-source Rust Office renderer's public Word-rendering checker at f-office.org/check was probed by an autonomous agent using 434 tiny .docx uploads over ten hours on December 27, 2026, with no data leak reported.",
+  "title": "An autonomous agent tried to hack my app",
+  "type": "news",
+  "url": "https://solmaz.io/an-autonomous-agent-tried-to-hack-my-app",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "36b8800ad43caa27": {
   "first_seen": "2026-12-15T08:08:02.668720+00:00",
@@ -29341,6 +29369,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.29447v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "8b9e8592ae62a82c": {
+  "content_excerpt": "DeepTrainer is an open-source desktop app and Python framework. Select a layer to inspect its weights, follow a token through the network or switch off a single attention head and measure the difference. See the research tools . Install Visual Studio Build Tools with Desktop development with C++ , the MSVC x64 tools and a Windows SDK. In PowerShell, skip the first line if you already added the buc",
+  "first_seen": "2026-12-27T19:08:04.757038+00:00",
+  "id": "9bebe3ebb1f504bb",
+  "published": "2026-12-27T07:16:46+00:00",
+  "sid": "8b9e8592ae62a82c",
+  "source": "hackernews_ai",
+  "summary_1line": "DeepTrainer is an open-source desktop app and Python framework that lets researchers inspect layer weights, trace tokens through a network, and disable individual attention heads to measure their effect.",
+  "title": "Show HN: DeepTrainer – An open-source framework for experimental AI research",
+  "type": "news",
+  "url": "https://deeptrainer.com"
  },
  "8bbb2d7583ccaa2c": {
   "content_excerpt": "Internal-state probes can flag hallucinations, unsafe outputs, and prompt injections while an LLM is still generating, at a fraction of the cost of text judges. Production deployments need many such probes at once, chosen per request and reading different layers and tokens. Yet serving engines replay CUDA graphs over continuously batched requests, leaving no clean way to reach activations: host hooks give up graph replay, in-graph probe kernels slow every decoding step, and data-collection layers copy fixed layers whether or not any monitor needs them. We present MISO (\\emph{Multi-Signal Internal-State Online} monitoring), a system for LLM serving built on one idea: integrate monitoring per \\emph{observation}, one request's activation at one layer and step, rather than per probe. Because probe demand is sparse and overlapping, MISO compiles all active monitors into a per-step capture plan, captures each planned observation once inside an unchanged CUDA graph, and shares it across monitors outside the graph. On vLLM, MISO adds at most 0.4\\% median TPOT by default and 1.4--3.8\\% under 16-monitor stress, versus 8.6--13.4\\% for in-graph kernels that support only 9 of the 16 monitors. It exports $67\\times$ fewer bytes than static capture and powers a multi-agent guard that cuts hijacking propagation in AutoGen from 52\\% to 8\\%.",
@@ -49590,6 +49630,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.41143v1"
  },
+ "eae9f068c6d2ede8": {
+  "first_seen": "2026-12-27T19:06:08.189690+00:00",
+  "id": "4f5e97466e156c90",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-27T17:08:52+00:00",
+  "sid": "eae9f068c6d2ede8",
+  "source": "hackernews_ai",
+  "summary": "With how good the latest Astra and Opus are at making rigged, animated 3D models (and with people probably having some spare agent usage over the holidays), here's a silly little browser game built around it. Each day has a new runway theme (loosely inspired by Dress to Impress, a roblox game that I'm embarrassed by how much I enjoy). Open the build menu, type your character idea, copy the prompt, and paste it into your coding agent. The agent fetches the day's art direction and limits, builds a .glb, validates it against /api/validate to fix any errors, and uploads it into your session so it can walk the runway. If you'd rather not let an agent hit an upload API or fetch external JSON, you can upload manually. The game started out as trying to find a practical use for the concept of a \"world file,\" a small JSON spec that lets agents adapt 3d assets to different worlds (some human-written ramblings: https://worldfile.dev/why ). Who knows if it'll ever get used outside of this. The game is 100% LLM written. Free with no signup required, and you can just watch and vote if you don't feel like generating anything. Let me know if something breaks :-).",
+  "summary_1line": "A free browser game lets users prompt a coding agent to build a rigged 3D character as a .glb file and upload it to walk a daily-themed runway, with voting and no signup.",
+  "title": "Show HN: A 3D fashion show where your coding agent builds your character",
+  "type": "news",
+  "url": "https://prance.party",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "eb2f1eaca185a47c": {
   "content_excerpt": "This article details the inference engineering work required to serve decision models with extraordinarily low latency at scale in production. Decision models are a new modality of AI models that make fast, cheap decisions given a state, a list of questions, and a set of options for each question. These models are popular for everything from model routing to web navigation to data labeling. While decision models are built on LLM backbones, their novel architecture, input structure, and latency targets introduce new challenges for inference engineers. The biggest change is that inference for decision models uses only prefill. There is no decode phase. The decision is generated directly from prefill. At Baseten, our Base Labs team has trained and open-sourced five decision models at the time of writing: This article details the inference engineering work required to serve these models with extraordinarily low latency at scale in production. Questions: A list of decisions for the model to make with options to select between. For example, imagine that an agent is using a decision model to navigate the web. Its goal is to purchase two copies of Inference Engineering . At a certain point in the agent run, the decision model receives a screenshot of the webpage along with a text prompt as state and is asked which button to click next. In code, this looks like a pair of dictionaries with the full context of the request. The model returns its selection along with the probabilities it ",
   "first_seen": "2026-12-23T18:09:50.381992+00:00",
@@ -52871,6 +52927,23 @@
   "title": "From Page to Dossier: AI Agents for On-Call Operations | Paul Stack, Swamp Club",
   "type": "video",
   "url": "https://youtu.be/K_SJX3J5u_I",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "fa1387be8c95abb7": {
+  "content_excerpt": "GitHub - maria-rcks/refurnish: An unofficial interface for the T3 Code desktop app · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by develop",
+  "first_seen": "2026-12-27T19:06:08.189690+00:00",
+  "id": "a688594fc057e972",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-27T08:04:27.052595+00:00",
+  "sid": "fa1387be8c95abb7",
+  "source": "skill_radar_launches",
+  "summary": "An unofficial interface for the T3 Code desktop app New agent skill repository on GitHub: maria-rcks/refurnish, created 2026-12-23. 150 stars in 4 days (40 a day). 33 skills: ai-docs, alchemy-ai, alchemy-domain, alchemy-provider, audit, bundle-analysis, changesets, ci-maintenance, contribution-triage, dependency-maintenance, effect-development, harden, and 21 more. Capability: refactor-architecture. License: MIT.",
+  "summary_1line": "The maria-rcks/refurnish GitHub repository is an unofficial interface for the T3 Code desktop app, with 154 stars, 13 forks, 3 open issues and 1 pull request.",
+  "title": "refurnish: An unofficial interface for the T3 Code desktop app",
+  "type": "news",
+  "url": "https://github.com/maria-rcks/refurnish",
   "why_it_matters": "Matches feed focus: agent."
  },
  "fa1c2a1a9b1c3257": {
