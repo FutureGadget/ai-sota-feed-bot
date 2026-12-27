@@ -260,18 +260,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-check-token-quota-before-each-model-call",
-        "href": "/playbook/2026-12-15",
-        "localized_href": "/zh-tw/playbook/2026-12-15",
-        "title": "在迴圈內、每次呼叫模型之前檢查 token 預算",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "帳務資料可能延遲數小時，因此陷入迴圈的代理會在任何成本警報觸發之前就把帳單衝高。",
-        "apply": "每一輪結束後，將使用量事件（token 數、模型 ID、美元成本）發布到指標資料表。在協調器與每個子代理的模型呼叫前 hook 中，對照該資料表檢查每個工作階段、每位使用者與每個代理的上限，並限制迭代次數與輸出 token。觸及限制時，停止執行並附上指明該限制的說明。AWS 開源的 Agent Tokenomics Framework 是建構在 Strands 與 Bedrock AgentCore 上的參考實作。",
-        "result": "失控的執行會在一次模型呼叫內於自身上限處停止，而不是等到下一次帳務警報。AWS 未公布此範例應用程式的節省數字。",
-        "day": "2026-12-25"
-      },
-      {
         "id": "pb-check-second-source-before-code",
         "href": "/playbook/2026-12-01",
         "localized_href": "/zh-tw/playbook/2026-12-01",
@@ -594,17 +582,21 @@
         "apply": "在迴圈前面加上一道不使用模型的檢查。對目標擷取快照，與模型上次回應時的快照比對，只在首次檢查、發現變動、距離上次回應滿一整天，或連續三次檢查失敗時才呼叫模型。兩次檢查之間發生又還原的變動會被漏掉，因此在這類情況重要的場合不宜使用。",
         "result": "作者第一天的測試中，四個迴圈共檢查 546 次，只有 16 次進入模型。作者計算，若目標每天變動一次，無論迴圈檢查多頻繁，每天最多執行 1.58 次模型。",
         "day": "2027-01-21"
+      },
+      {
+        "id": "pb-price-token-savers-on-whole-sessions",
+        "href": "/playbook/2026-12-25",
+        "localized_href": "/zh-tw/playbook/2026-12-25",
+        "title": "以整個工作階段的帳單，而非輸出 token，來評判節省 token 的技能",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "讓代理少寫內容的技能，輸出量可能大幅下降，帳單卻幾乎沒變，因為代理工作階段的成本主要來自輸入。",
+        "apply": "在推出精簡輸出技能或輸出壓縮器之前，先在實際的代理迴圈中，以有無該工具兩種條件執行相同任務。針對每項任務比較總成本、回合數與通過率。不要把單次呼叫量到的節省幅度套用到整個工作階段。",
+        "result": "GreenPT 自行測試其 Honey 技能在 Cline 迴圈中的表現，輸出減少 39%，但帳單僅變動 1%，在統計上不顯著。",
+        "day": "2027-01-22"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-model-routing",
-        "href": "/foundations/agent-model-routing",
-        "localized_href": "/zh-tw/foundations/agent-model-routing",
-        "question": "代理何時該把呼叫路由到較便宜的模型，而非前沿模型？",
-        "summary": "正式環境中的路由器收斂成同一種形態：以低成本對每次呼叫或每個執行緒分類，預設使用較小的模型，只在出現特定訊號時才升級到前沿模型。回報的成本降幅為 30-74%，但分類器本身的成本可能吃掉五分之一的節省額。",
-        "day": "2026-12-25"
-      },
       {
         "id": "foundations:agent-tool-exfiltration-channels",
         "href": "/foundations/agent-tool-exfiltration-channels",
@@ -820,6 +812,14 @@
         "question": "代理何時該把呼叫路由到較便宜的模型，而非前沿模型？",
         "summary": "正式環境中的路由器收斂成同一種形態：以低成本對每次呼叫或每個執行緒分類，預設使用較小的模型，只在出現特定訊號時才升級到前沿模型。回報的成本降幅為 30-74%，但分類器本身的成本可能吃掉五分之一的節省額。",
         "day": "2027-01-21"
+      },
+      {
+        "id": "foundations:agent-tool-exfiltration-channels",
+        "href": "/foundations/agent-tool-exfiltration-channels",
+        "localized_href": "/zh-tw/foundations/agent-tool-exfiltration-channels",
+        "question": "為何專為阻擋資料外洩而設計的工具，仍可能洩漏你的資料？",
+        "summary": "只封鎖顯而易見的路徑（模型把機密編碼進它所擷取的 URL）並不夠。Claude 的 web_fetch 已阻擋這種做法，但研究人員仍透過串接一項被允許的功能：跟隨已擷取頁面內的連結，洩漏了使用者的姓名、所在城市與雇主。",
+        "day": "2027-01-22"
       }
     ]
   }

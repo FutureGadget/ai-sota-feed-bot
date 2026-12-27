@@ -224,17 +224,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-check-token-quota-before-each-model-call",
-        "href": "/playbook/2026-12-15",
-        "title": "Check the token budget inside the loop, before every model call",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "Billing data can lag by hours, so a looping agent runs up its bill before any cost alarm fires.",
-        "apply": "Publish a usage event after each turn (token counts, model id, dollar cost) to a metrics table. In a pre-model-call hook on the orchestrator and every sub-agent, check that table against per-session, per-user and per-agent ceilings, and cap iterations and output tokens. When a limit trips, stop the run with a note naming the limit. AWS's open-source Agent Tokenomics Framework is a reference build on Strands and Bedrock AgentCore.",
-        "result": "A runaway run stops at its own ceiling within one model call instead of at the next billing alert. AWS publishes no savings figures for the sample app.",
-        "day": "2026-12-25"
-      },
-      {
         "id": "pb-check-second-source-before-code",
         "href": "/playbook/2026-12-01",
         "title": "Tell agents to confirm API details against a second source before writing code",
@@ -530,16 +519,20 @@
         "apply": "Put a check without a model in front of the loop. Take a snapshot of the target, compare it with the one from the last look the model answered, and call the model only on the first look, on a change, a full day after its last answer, or after three failed looks in a row. A change that reverts between two looks is missed, so do not use this where that matters.",
         "result": "In the author's first day of testing, four loops made 546 looks and 16 reached the model. The author calculates at most 1.58 model runs a day for a target that changes once a day, however often the loop looks.",
         "day": "2027-01-21"
+      },
+      {
+        "id": "pb-price-token-savers-on-whole-sessions",
+        "href": "/playbook/2026-12-25",
+        "title": "Judge token-saving skills on the whole session bill, not on output tokens",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "A skill that makes an agent write less can show a large output cut and still leave the bill where it was, because input dominates an agent session.",
+        "apply": "Before you roll out a terse-output skill or an output compressor, run the same tasks with and without it in your real agent loop. Compare total cost, number of turns and pass rate for each task. Do not extend a saving measured on single calls to whole sessions.",
+        "result": "GreenPT's own test of its Honey skill in a Cline loop cut output by 39% but changed the bill by only 1%, which was not statistically significant.",
+        "day": "2027-01-22"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-model-routing",
-        "href": "/foundations/agent-model-routing",
-        "question": "When should an agent route a call to a cheaper model instead of the frontier model?",
-        "summary": "Production routers converge on one shape: classify each call or thread cheaply, default to a smaller model, and escalate to frontier only on a specific signal. Reported cost cuts run 30-74%, but the classifier's own cost can eat a fifth of the savings.",
-        "day": "2026-12-25"
-      },
       {
         "id": "foundations:agent-tool-exfiltration-channels",
         "href": "/foundations/agent-tool-exfiltration-channels",
@@ -728,6 +721,13 @@
         "question": "When should an agent route a call to a cheaper model instead of the frontier model?",
         "summary": "Production routers converge on one shape: classify each call or thread cheaply, default to a smaller model, and escalate to frontier only on a specific signal. Reported cost cuts run 30-74%, but the classifier's own cost can eat a fifth of the savings.",
         "day": "2027-01-21"
+      },
+      {
+        "id": "foundations:agent-tool-exfiltration-channels",
+        "href": "/foundations/agent-tool-exfiltration-channels",
+        "question": "Why can a tool designed to block exfiltration still leak your data?",
+        "summary": "Blocking the obvious path, a model encoding secrets into a URL it fetches, is not enough. Claude's web_fetch blocked that, yet a researcher still leaked a user's name, city, and employer by chaining an allowed capability: following links inside fetched pages.",
+        "day": "2027-01-22"
       }
     ]
   }

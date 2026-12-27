@@ -260,18 +260,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-check-token-quota-before-each-model-call",
-        "href": "/playbook/2026-12-15",
-        "localized_href": "/ko/playbook/2026-12-15",
-        "title": "모델을 호출하기 전마다 루프 안에서 토큰 예산을 확인하라",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "과금 데이터는 몇 시간씩 지연될 수 있어, 루프에 빠진 에이전트는 비용 경보가 울리기 전에 이미 요금을 불려 놓는다.",
-        "apply": "매 턴이 끝나면 사용량 이벤트(토큰 수, 모델 ID, 달러 비용)를 메트릭 테이블에 게시하라. 오케스트레이터와 모든 서브 에이전트의 모델 호출 전 훅에서 이 테이블을 세션별, 사용자별, 에이전트별 상한과 대조하고, 반복 횟수와 출력 토큰도 제한한다. 한도에 걸리면 어떤 한도인지 밝히는 메모를 남기고 실행을 중단한다. AWS의 오픈소스 Agent Tokenomics Framework는 Strands와 Bedrock AgentCore 위에 만든 참고 구현이다.",
-        "result": "폭주하는 실행이 다음 과금 경보가 아니라 모델 호출 한 번 안에 자체 상한에서 멈춘다. AWS는 샘플 앱의 절감 수치를 공개하지 않았다.",
-        "day": "2026-12-25"
-      },
-      {
         "id": "pb-check-second-source-before-code",
         "href": "/playbook/2026-12-01",
         "localized_href": "/ko/playbook/2026-12-01",
@@ -594,17 +582,21 @@
         "apply": "루프 앞에 모델을 쓰지 않는 검사를 둔다. 대상의 스냅샷을 찍어 모델이 마지막으로 답한 시점의 스냅샷과 비교하고, 처음 확인할 때, 변화가 있을 때, 마지막 답변 후 만 하루가 지났을 때, 연속 세 번 확인에 실패했을 때만 모델을 호출한다. 두 번의 확인 사이에 원래대로 돌아가는 변화는 놓치므로, 그런 변화가 중요한 곳에는 쓰지 않는다.",
         "result": "저자의 첫날 테스트에서 루프 네 개가 546번 확인했고, 그중 16번만 모델에 도달했다. 저자는 하루에 한 번 바뀌는 대상이라면 확인 빈도와 관계없이 모델 실행이 하루 최대 1.58회라고 계산한다.",
         "day": "2027-01-21"
+      },
+      {
+        "id": "pb-price-token-savers-on-whole-sessions",
+        "href": "/playbook/2026-12-25",
+        "localized_href": "/ko/playbook/2026-12-25",
+        "title": "토큰 절감 스킬은 출력 토큰이 아니라 세션 전체 비용으로 평가한다",
+        "area": "Cost & latency",
+        "effort": "low",
+        "problem": "에이전트가 더 적게 쓰게 만드는 스킬은 출력이 크게 줄어도 청구액은 그대로일 수 있다. 에이전트 세션에서는 입력이 비용의 대부분을 차지하기 때문이다.",
+        "apply": "간결한 출력 스킬이나 출력 압축기를 도입하기 전에, 실제 에이전트 루프에서 같은 태스크를 적용 전후로 실행한다. 태스크별로 총비용, 턴 수, 통과율을 비교한다. 단일 호출에서 측정한 절감 효과를 세션 전체로 확대해 해석하지 않는다.",
+        "result": "GreenPT가 Cline 루프에서 자사 Honey 스킬을 직접 테스트한 결과, 출력은 39% 줄었지만 청구액은 1%만 변했고 통계적으로 유의하지 않았다.",
+        "day": "2027-01-22"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-model-routing",
-        "href": "/foundations/agent-model-routing",
-        "localized_href": "/ko/foundations/agent-model-routing",
-        "question": "에이전트는 언제 프런티어 모델 대신 더 저렴한 모델로 호출을 라우팅해야 하는가?",
-        "summary": "프로덕션 라우터는 하나의 구조로 수렴한다. 각 호출이나 스레드를 저렴하게 분류하고, 기본값은 더 작은 모델로 두며, 특정 신호가 있을 때만 프런티어 모델로 에스컬레이션한다. 보고된 비용 절감폭은 30~74%지만, 분류기 자체의 비용이 절감액의 5분의 1을 잠식할 수 있다.",
-        "day": "2026-12-25"
-      },
       {
         "id": "foundations:agent-tool-exfiltration-channels",
         "href": "/foundations/agent-tool-exfiltration-channels",
@@ -820,6 +812,14 @@
         "question": "에이전트는 언제 프런티어 모델 대신 더 저렴한 모델로 호출을 라우팅해야 하는가?",
         "summary": "프로덕션 라우터는 하나의 구조로 수렴한다. 각 호출이나 스레드를 저렴하게 분류하고, 기본값은 더 작은 모델로 두며, 특정 신호가 있을 때만 프런티어 모델로 에스컬레이션한다. 보고된 비용 절감폭은 30~74%지만, 분류기 자체의 비용이 절감액의 5분의 1을 잠식할 수 있다.",
         "day": "2027-01-21"
+      },
+      {
+        "id": "foundations:agent-tool-exfiltration-channels",
+        "href": "/foundations/agent-tool-exfiltration-channels",
+        "localized_href": "/ko/foundations/agent-tool-exfiltration-channels",
+        "question": "유출을 막도록 설계된 도구가 왜 여전히 데이터를 유출할 수 있을까?",
+        "summary": "모델이 비밀 정보를 URL에 인코딩해 가져오는 뻔한 경로를 막는 것만으로는 충분하지 않다. Claude의 web_fetch는 이 경로를 차단했지만, 한 연구자는 허용된 기능인 가져온 페이지 안의 링크 따라가기를 연쇄적으로 이용해 사용자의 이름, 도시, 직장을 유출했다.",
+        "day": "2027-01-22"
       }
     ]
   }
