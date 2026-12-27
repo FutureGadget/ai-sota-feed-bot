@@ -1,40 +1,43 @@
 {
  "date": "2026-12-27",
  "diagnostics": {
-  "admitted": 0,
-  "candidates": 354,
-  "duplicate_url": 9,
-  "items": 46,
-  "keeps": 159,
-  "new": 0,
-  "off_topic": 35,
-  "prior_story": 63,
+  "admitted": 5,
+  "candidates": 384,
+  "duplicate_url": 10,
+  "items": 51,
+  "keeps": 167,
+  "new": 5,
+  "off_topic": 43,
+  "prior_story": 64,
   "rejected_gate": {
-   "insufficient_evidence": 17,
+   "insufficient_evidence": 25,
    "judge_drop": 36,
-   "off_topic": 35,
-   "score_low": 80
+   "off_topic": 43,
+   "score_low": 85
   },
   "rejected_quota": {
    "role_quota": 10,
-   "source_quota": 3
+   "source_quota": 5
   },
   "rejected_quota_jobs": {
    "role_quota:new": 10,
-   "source_quota:new": 1,
+   "source_quota:new": 3,
    "source_quota:noise": 2
   },
-  "releases": 28,
-  "reviews": 95,
-  "role_counts": {},
+  "releases": 29,
+  "reviews": 104,
+  "role_counts": {
+   "community": 4,
+   "release": 1
+  },
   "role_quota_exempted": 0,
   "run_candidates": 140,
   "source_quota_exempted": 0,
   "stale_story": 62,
   "stamped_previous_day": 0,
-  "stories": 186,
-  "unjudged": 18,
-  "updated": 7,
+  "stories": 195,
+  "unjudged": 26,
+  "updated": 6,
   "written": true
  },
  "items": {
@@ -526,6 +529,59 @@
    "v2_slot": "agent_tooling_releases",
    "why_it_matters": "Matches feed focus: codex."
   },
+  "model:codex|ver:0.181|title:codex rust v0 181 0 alpha 31": {
+   "admission_rank": 51,
+   "admitted_at": "2026-12-27T17:08:29.163445+00:00",
+   "also_covered": [],
+   "content_excerpt": "Release 0.181.0-alpha.31",
+   "first_seen": "2026-12-27T17:08:29.163445+00:00",
+   "id": "c7d7542cd2521756",
+   "image_url": null,
+   "judge_category": "release_note",
+   "judge_category_confidence": 0.97,
+   "judge_evidence_chars": 31,
+   "judge_judged_at": "2026-12-27T17:08:01.541242+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.02,
+   "judge_signals": {
+    "corporate_marketing": 0.06,
+    "keep": 0.02,
+    "platform_relevant": 0.83,
+    "release_lane": 0.97
+   },
+   "judge_verdict": "drop",
+   "last_seen": "2026-12-27T17:08:29.163445+00:00",
+   "llm_category": "release",
+   "matched_topics": [
+    "codex"
+   ],
+   "prefilter_score": 1.984,
+   "published": "2026-12-27T16:13:47Z",
+   "rank_at_first_seen": 51,
+   "release_tier": "minor",
+   "score_at_first_seen": 0.02,
+   "seen_count": 1,
+   "slot": "agent_tooling_releases",
+   "source": "openai_codex_releases",
+   "source_count": 1,
+   "source_role": "release",
+   "source_tune": 0.0,
+   "story_cluster_id": "0e2a73e6b9fc9b40",
+   "story_key": "model:codex|ver:0.181|title:codex rust v0 181 0 alpha 31",
+   "summary_1line": "Release 0.181.0-alpha.31",
+   "time_decay_factor": 0.991,
+   "title": "codex rust-v0.181.0-alpha.31",
+   "traction": {
+    "github_stars": 140269
+   },
+   "type": "release",
+   "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.31",
+   "utility": 0.02,
+   "utility_basis": "release:minor",
+   "v2_slot": "agent_tooling_releases",
+   "why_it_matters": "Matches feed focus: codex."
+  },
   "model:deepseek|ver:0.4|title:deepseek harness releases v0 4 0 rc 1 with session full text search and per task": {
    "admission_rank": 32,
    "admitted_at": "2026-12-27T05:07:47.987382+00:00",
@@ -706,6 +762,70 @@
    "utility_basis": "reader",
    "v2_slot": "skill_launches",
    "why_it_matters": ""
+  },
+  "story|title:ai coding agent isn t done just because it says so": {
+   "admission_rank": 50,
+   "admitted_at": "2026-12-27T17:08:29.163445+00:00",
+   "also_covered": [],
+   "brief": "The author describes a todo app where the agent's output looked complete but tasks were not saved after a page refresh, because persistence was never discussed. They attribute incomplete agent work to three causes: overly broad requests, missing details such as behavior after refresh or repeated form submissions, and checks that cover only the expected happy path. Rather than relying on perfect prompts, the author proposes having the agent write acceptance criteria before implementing, then verifying against them. Their workflow combines acceptance criteria, automated tests, independent review, browser testing, and explicit rules for when a feature may be marked complete.",
+   "content_excerpt": "One thing I keep thinking about as I work with AI coding agents is how we decide when their work is actually finished. An agent can generate the code, run a few checks, and give us a convincing explanation of what it built. But that doesn’t necessarily mean the feature does everything we expected. For example, we might ask an agent to build a todo app. A few minutes later, we have a screen where we can add tasks and mark them as complete. Everything looks reasonable until we refresh the page and discover that none of the tasks were saved. We probably expected that behavior to be part of the app, but we never discussed it. The agent made an assumption, and we only found out about it after the work was supposedly done. I don’t think the answer is to expect everyone to write a perfect prompt. However, I do believe we need a clearer agreement about what “done” means and a consistent way to verify that the agent has met it. This is the approach I’ve been working toward with AI agent workflows. It combines acceptance criteria, automated testing, independent review, and browser testing, with explicit rules around when a feature can be marked complete. In my experience, incomplete work usually starts with one of three problems. The request is too broad, some important details are missing, or the agent doesn’t check the implementation thoroughly enough. A request like “build me a todo app” leaves a lot of decisions open. Even a more detailed request might describe the main behavior without explaining what should happen after a refresh, when a link expires, or when someone submits the same form twice. The agent has to make assumptions about those details, and it doesn’t always tell us what it decided. There are also cases where the requirements are clear, but the agent only checks the path where everything goes as expected. The feature appears to work, the basic checks pass, and the agent considers the task finished. Better prompts can help us communicate what we want. But I think verification needs to be part of the workflow itself, especially when we expect agents to work with less supervision. A useful starting point is to have the agent write acceptance criteria before it begins implementation. The term sounds formal, but the idea is straightforward. We want a checklist describing what must be true when the feature is finished. I don’t think the person requesting the feature should have to write all of this themselves. The agent can inspect the project, identify",
+   "first_seen": "2026-12-27T17:08:29.163445+00:00",
+   "id": "2796b28fec75be4d",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.95,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-27T17:08:01.542081+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.8,
+   "judge_signals": {
+    "corporate_marketing": 0.05,
+    "keep": 0.8,
+    "platform_relevant": 0.95,
+    "release_lane": 0.03
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-27T17:08:29.163445+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.8,
+   "published": "Sun, 27 Dec 2026 13:33:09 +0000",
+   "rank_at_first_seen": 50,
+   "reader": {
+    "actionable": 0.58,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.04,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.1109,
+   "release_tier": null,
+   "score_at_first_seen": 0.1109,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": 0.0,
+   "story_cluster_id": "e52f9a1b04b4a2c8",
+   "story_key": "story|title:ai coding agent isn t done just because it says so",
+   "summary_1line": "An engineer argues that AI coding agents often declare work finished without meeting unstated requirements, and proposes agreed acceptance criteria plus automated, independent, and browser testing as the fix.",
+   "time_decay_factor": 0.95,
+   "title": "AI coding agent isn't done just because it says so",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://reggieescobar.com/posts/ai-agent-definition-of-done/",
+   "utility": 0.1109,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent."
   },
   "story|title:android jailbreak skills": {
    "admission_rank": 17,
@@ -1489,7 +1609,7 @@
     "release_lane": 0.22
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-27T16:09:04.230188+00:00",
+   "last_seen": "2026-12-27T17:08:29.163445+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.929,
@@ -1505,7 +1625,7 @@
    "reader_score": 0.2018,
    "release_tier": null,
    "score_at_first_seen": 0.2018,
-   "seen_count": 17,
+   "seen_count": 18,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -1719,6 +1839,79 @@
    "v2_slot": "community_signal",
    "why_it_matters": "Matches feed focus: agent."
   },
+  "story|title:llm written transformers for long algorithmic reasoning": {
+   "admission_rank": 48,
+   "admitted_at": "2026-12-27T17:08:29.163445+00:00",
+   "also_covered": [
+    {
+     "source": "huggingface_daily_papers",
+     "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+     "url": "https://arxiv.org/abs/2612.41432"
+    },
+    {
+     "source": "arxiv_cs_cl",
+     "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+     "url": "http://arxiv.org/abs/2612.41432v1"
+    }
+   ],
+   "brief": "The authors asked Claude Opus 5.5 to write a transformer for the Maze-Hard shortest-path task instead of solving mazes in text, and it set all 19,936 weights by hand in one Claude Code session with no training, taking about 39 minutes and roughly $19. The transformer is a single block run repeatedly in loops, so larger mazes need more passes rather than more weights, and it solved all test mazes at 60×60 and 100×100 despite being checked only up to 45×45. A fresh session produced a working version with 928 weights under a 1,000-weight cap, while randomly initialized copies of the same architecture trained on 1,000 mazes solved 0% of test mazes, which the authors take as evidence that gradient descent does not find these weights. The authors call this method looped weight-space programming and report that Claude applied it to eight more benchmark tasks, each yielding a transformer that solved every test problem. The weights and prompts are published in a repository, and an in-browser demo is available.",
+   "content_excerpt": "Abdelrahman Elsayed *, Ahmed Heakl *, Abdelrahman Shaker , Fahad Khan , Salman Khan , Claude Opus 5.5 * Equal contribution We asked Claude Opus 5.5 to find the shortest path through hard 30×30 mazes from Maze-Hard , a benchmark whose shortest paths run longer than 110 steps. It solved only 26% of the test mazes it was given. So we asked it for something else, a transformer that solves the mazes. In one Claude Code session, Claude set all 19,936 weights of a small transformer by hand, with no training. It had the final weights 39 minutes after it received the task, at a cost of about $19. That transformer solves 100% of the test mazes. The trick is the loop. The transformer is a single block that runs over and over, with each pass moving a shortest-path search one step further. A bigger maze therefore needs more passes rather than more weights. The same weights solve 100% of the mazes we generated at 60×60 and at 100×100, even though Claude checked the transformer only on mazes up to 45×45. The 19,936 weights aren't a minimum either. With a cap of 1,000 weights, a fresh Claude Code session wrote a maze transformer with only 928. Trained models such as LDT and EBR use about 1,900× more, yet this one still solves 100%. In our runs, gradient descent didn't find these weights. When we reset Claude's transformer to random weights and trained it on the same 1,000 training mazes, every run solved 0% of the test mazes. We call this approach looped weight-space programming . Claude used it on eight more tasks from well-known benchmarks, writing a transformer for each that solved every test problem we gave it. Here are three of them. The weights of every transformer and the prompts Claude received are all in this repository. This is Figure 2 from the blog, drawn from the transformer's real state after every loop as it solves the first Maze-Hard test maze. In every loop, a wave of distances spreads one cell further from the goal G, shaded light to dark. Once it visits the start cell S, after 111 loops, the path grows from S back to G one cell per loop, until the maze is solved after 222 loops. You can also run the transformer yourself in the in-browser demo . The transformer Claude wrote for each task scores 100% (the orange line). The bars show the strongest trained models and LLMs we found for each task, Claude Opus 5.5 answering in text among them. Gradient descent doesn't find this solution. Claude had the maze transformer ready 39 minutes after it received the ta",
+   "first_seen": "2026-12-27T17:08:29.163445+00:00",
+   "id": "7fc80fbab9034173",
+   "image_url": null,
+   "judge_category": "research_method",
+   "judge_category_confidence": 0.6,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-27T17:08:01.541103+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.72,
+   "judge_signals": {
+    "corporate_marketing": 0.06,
+    "keep": 0.72,
+    "platform_relevant": 0.82,
+    "release_lane": 0.04
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-27T17:08:29.163445+00:00",
+   "llm_category": "research_method",
+   "matched_topics": [],
+   "prefilter_score": 1.988,
+   "published": "Sun, 27 Dec 2026 16:55:54 +0000",
+   "rank_at_first_seen": 48,
+   "reader": {
+    "actionable": 0.44,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.97,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.3659,
+   "release_tier": null,
+   "score_at_first_seen": 0.3659,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 3,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "913a1b54a5247573",
+   "story_key": "story|title:llm written transformers for long algorithmic reasoning",
+   "summary_1line": "Researchers report that Claude Opus 5.5 hand-set the 19,936 weights of a looped transformer that solves 100% of Maze-Hard test mazes, after the model solved only 26% when asked to find paths directly.",
+   "time_decay_factor": null,
+   "title": "LLM-Written Transformers for Long Algorithmic Reasoning",
+   "traction": {
+    "github_stars": 217,
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://github.com/mbzuai-oryx/LoopedWSP",
+   "utility": 0.3659,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
   "story|title:lol this is far from a new one type of guy": {
    "admission_rank": 35,
    "admitted_at": "2026-12-27T06:11:36.764511+00:00",
@@ -1738,7 +1931,7 @@
     "platform_relevant": 0.89
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-27T16:09:04.230188+00:00",
+   "last_seen": "2026-12-27T17:08:29.163445+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -1757,7 +1950,7 @@
    "reader_score": 0.0113,
    "release_tier": null,
    "score_at_first_seen": 0.0113,
-   "seen_count": 11,
+   "seen_count": 12,
    "slot": "practitioner_posts",
    "source": "x_dexhorthy",
    "source_count": 1,
@@ -2115,7 +2308,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-27T00:11:51.289976+00:00",
+   "last_seen": "2026-12-27T17:08:29.163445+00:00",
    "llm_category": "research",
    "matched_topics": [
     "agentic",
@@ -2134,7 +2327,7 @@
    "reader_score": 0.2252,
    "release_tier": null,
    "score_at_first_seen": 0.2252,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "research_watch",
    "source": "arxiv_agent_systems_research",
    "source_count": 1,
@@ -2220,6 +2413,133 @@
    "v2_slot": "community_signal",
    "why_it_matters": "Matches feed focus: agent."
   },
+  "story|title:six ways to give a coding agent your api rules": {
+   "admission_rank": 47,
+   "admitted_at": "2026-12-27T17:08:29.163445+00:00",
+   "also_covered": [],
+   "brief": "The author found that asking Claude to double-check SQL names from a Java codebase failed, and that the agent needed database schema access rather than reminders. They then ran a controlled experiment, scoring six approaches to conveying API rules over nine runs per arm, counting violations such as non-snake_case JSON properties and nonstandard error formats. With no rules, the agent copied the existing house style, including camelCase models and the problem+json error format. Any written form of the rules, including CLAUDE.md, a skill, a reviewer and a combined setup, fixed nearly all violations. The full rules, prompts, scripts, transcripts and scores are available in the repository.",
+   "content_excerpt": "I was using Claude to write SQL from a Java codebase, and it kept guessing column names from the Java attributes instead of checking the real ones. I told it to double-check table and column names. I asked it to keep that in memory. Wrong names still turned up here and there. Looking back, I was solving it the wrong way. It didn’t need another reminder, it needed access to the database schema. But a lot of what a team wants from an agent isn’t a fact it can look up. It’s a convention, and you have to decide how to get it across. Everyone has an opinion on which one to use. I wanted numbers, so I ran a small experiment. Before scoring anything, I wrote down my guesses: the skill would beat CLAUDE.md , the reviewer would be the best arm overall, the linter would do nothing for the rules it can’t check, and the combined setup would cost the most. Whether agents follow memory files has been studied quite a bit this year. A study of Claude Code with 16,050 observations found that the structure of CLAUDE.md (its size, where the rule sits, nested files) made no detectable difference, and that compliance drops as a session goes on ( McMillan, 2026 ). Conditionally worded rules get followed less often ( Tsuchida et al., 2026 ). What I couldn’t find is a comparison of where you put the rule, with the same rules and the same tasks. If you know of one, please send it to me. Everything is in the repo : rules, prompts, scripts, transcripts, diffs and scores, along with the decisions I made and why. All 54 runs compiled and passed the existing tests, and none of them changed an existing endpoint. Each cell counts the violations across an arm’s 9 runs. For example, the 14 in the first cell means that, with no rules, 14 new JSON properties came out in camelCase or another non-snake_case form across those 9 runs. Lower is better. Cost is an average per run, using Claude Code’s API-equivalent estimate (I ran everything on a subscription). The repo’s summary.py prints averages per run instead of totals, so divide by 9 to match. With no rules, the agent copied the house style. The 189 problem+json violations (21 per run) come from the baseline faithfully reusing the app’s existing error format on every new endpoint, and the camelCase comes from the existing models. That’s what you’d want from a new colleague, unless the house style is the thing you’re trying to move away from. Any written form of the rules fixed nearly everything. CLAUDE.md , the skill, the reviewer and the co",
+   "first_seen": "2026-12-27T17:08:29.163445+00:00",
+   "id": "61e2cc944cb25b8b",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.95,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-27T17:08:01.542127+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.86,
+   "judge_signals": {
+    "corporate_marketing": 0.06,
+    "keep": 0.86,
+    "platform_relevant": 0.96,
+    "release_lane": 0.05
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-27T17:08:29.163445+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.797,
+   "published": "Sun, 27 Dec 2026 13:29:42 +0000",
+   "rank_at_first_seen": 47,
+   "reader": {
+    "actionable": 0.61,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.97,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.3318,
+   "release_tier": null,
+   "score_at_first_seen": 0.3318,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": 0.0,
+   "story_cluster_id": "163a0900a6e4dda5",
+   "story_key": "story|title:six ways to give a coding agent your api rules",
+   "summary_1line": "An engineer tests six ways to give a coding agent team API conventions, comparing CLAUDE.md, a skill, a reviewer, a linter and combinations across 54 runs, with all code and scores published in a repo.",
+   "time_decay_factor": 0.949,
+   "title": "Six ways to give a coding agent your API rules",
+   "traction": {
+    "hn_comments": 1,
+    "hn_points": 2
+   },
+   "type": "news",
+   "url": "https://blog.russel.fr/blog/enforcing-guidelines-with-coding-agents/",
+   "utility": 0.3318,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent."
+  },
+  "story|title:stoker open source llm inference engine optimized for amd rdna3 gpus": {
+   "admission_rank": 49,
+   "admitted_at": "2026-12-27T17:08:29.163445+00:00",
+   "also_covered": [],
+   "brief": "Stoker runs GGUF models through a terminal chat or a local OpenAI-compatible server on http://127.0.0.1:8080, and for mixture-of-experts models that exceed VRAM it keeps frequently used experts on the GPU, adjusting that selection during generation. The project is in alpha and was verified only on a Radeon RX 7800 XT with 16 GB VRAM and 32 GB system RAM under Windows, with other configurations unverified. Setup requires the Vulkan SDK, Visual Studio Build Tools with the C++ toolchain, and Python 3.11+. In the authors' benchmarks on that card, llama.cpp was faster on some models, including Inkling 2 Mini and Qwen3.5 9B without speculative decoding, so engineers should weigh the reported speeds against that comparison. Context lengths above 32K have been estimated only and not tested.",
+   "content_excerpt": "Local LLM inference for AMD Radeon RDNA3 on Windows Alpha · C++20 · Vulkan · GGUF Stoker runs GGUF models in a terminal chat or through a local OpenAI-compatible server. For mixture-of-experts models that exceed VRAM, it keeps frequently used experts on the GPU and adapts that selection as you generate text. Alpha — Tested only on a Radeon RX 7800 XT with 16 GB of VRAM and 32 GB of system RAM under Windows. Other configurations are unverified. Install the Vulkan SDK , Visual Studio Build Tools with the C++ toolchain, and Python 3.11+ . Open PowerShell in the repository root and check that the SDK installer set VULKAN_SDK . Bring a supported GGUF file. Replace the example path with your local file. Stoker registers it in place. Type /? for chat commands or /bye to exit. With the repository on your PATH, use stoker from any directory. The server listens on http://127.0.0.1:8080 by default. To download a model, use .\\stoker.cmd add OWNER/NAME-GGUF . Check the model license before downloading. For unknown families, the launcher can offer a local llama.cpp server. Use list to see which engine a model uses. Flash Next passed the API tests, answered all 20 of 20 test questions correctly, and found the hidden fact in a 10,392-token prompt. Context lengths above 32K are estimates only and have not been tested. Results apply to the specific model files tested . See family settings for the loader rules. Historical generation speed in tokens per second on the RX 7800 XT. Higher is better. Each column shows the best setting tested for that engine, including speculative decoding where it helped. Where llama.cpp was faster. It led on Inkling 2 Mini. With speculative decoding disabled, llama.cpp also edged out Stoker on Qwen3.5 9B, at 87.3 versus 87.1 tokens/s. With a 29,885-token prompt and speculation disabled, that lead grew to 75.4 versus 72.5 tokens/s. A separate patched llama.cpp fork reached 162.5 tokens/s on the short 9B suite with speculation. The table reports harmonic means for one user with greedy decoding and 256 generated tokens. Qwen4 and Qwen3.5 used 10 mixed prompts. The other models used 8 fresh prompts. The client timed streaming after the first token. These runs span multiple builds and have not been repeated for this release. Read the full results and methodology , hardware notes and experiment journal . The benchmark scripts include lab workflows that depend on local datasets, reference checkouts and a private job coordinator. MIT © 2026 Tim Gasch. S",
+   "first_seen": "2026-12-27T17:08:29.163445+00:00",
+   "id": "28a2937a5d272e9c",
+   "image_url": null,
+   "judge_category": "inference_serving",
+   "judge_category_confidence": 0.68,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-27T17:08:01.542020+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.92,
+   "judge_signals": {
+    "corporate_marketing": 0.04,
+    "keep": 0.92,
+    "platform_relevant": 0.98,
+    "release_lane": 0.29
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-27T17:08:29.163445+00:00",
+   "llm_category": "platform",
+   "matched_topics": [],
+   "prefilter_score": 1.805,
+   "published": "Sun, 27 Dec 2026 13:39:26 +0000",
+   "rank_at_first_seen": 49,
+   "reader": {
+    "actionable": 0.44,
+    "distance": "adjacent",
+    "job": "new",
+    "measured": 0.98,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.1129,
+   "release_tier": null,
+   "score_at_first_seen": 0.1129,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": 0.0,
+   "story_cluster_id": "b8ab2656456558f0",
+   "story_key": "story|title:stoker open source llm inference engine optimized for amd rdna3 gpus",
+   "summary_1line": "Stoker is an alpha, open-source C++20 Vulkan inference engine for running GGUF models on AMD Radeon RDNA3 GPUs under Windows, tested only on an RX 7800 XT.",
+   "time_decay_factor": 0.951,
+   "title": "Show HN: Stoker – open-source LLM inference engine optimized for AMD RDNA3 GPUs",
+   "traction": {
+    "github_stars": 0,
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://github.com/TimGasch/stoker",
+   "utility": 0.1129,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
   "story|title:the financial backers behind china s ai industry": {
    "admission_rank": 30,
    "admitted_at": "2026-12-27T04:10:40.859975+00:00",
@@ -2277,7 +2597,7 @@
     "platform_relevant": 0.68
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-27T16:09:04.230188+00:00",
+   "last_seen": "2026-12-27T17:08:29.163445+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.889,
@@ -2294,7 +2614,7 @@
    "reader_score": 0.013,
    "release_tier": null,
    "score_at_first_seen": 0.013,
-   "seen_count": 15,
+   "seen_count": 16,
    "slot": "practitioner_posts",
    "source": "x_trq212",
    "source_count": 1,
@@ -2398,7 +2718,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-27T16:09:04.230188+00:00",
+   "last_seen": "2026-12-27T17:08:29.163445+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.498,
@@ -2415,7 +2735,7 @@
    "reader_score": 0.0604,
    "release_tier": null,
    "score_at_first_seen": 0.0604,
-   "seen_count": 8,
+   "seen_count": 9,
    "slot": "research_watch",
    "source": "huggingface_daily_papers",
    "source_count": 1,
@@ -2457,7 +2777,7 @@
     "platform_relevant": 0.96
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-27T16:09:04.230188+00:00",
+   "last_seen": "2026-12-27T17:08:29.163445+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -2476,7 +2796,7 @@
    "reader_score": 0.2672,
    "release_tier": null,
    "score_at_first_seen": 0.2672,
-   "seen_count": 7,
+   "seen_count": 8,
    "slot": "practitioner_posts",
    "source": "x_addyosmani",
    "source_count": 1,
@@ -2866,5 +3186,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-27T16:09:04.230188+00:00"
+ "updated_at": "2026-12-27T17:08:29.163445+00:00"
 }
