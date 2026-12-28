@@ -239,6 +239,11 @@
   "brief_source": "feb4c26a83558405",
   "written_at": "2026-12-04T06:08:26.569134+00:00"
  },
+ "c4a5622fce681274": {
+  "brief": "The post traces vllm-ascend from its origin as a plugin meant to avoid a lagging vLLM fork and scattered device branches in vLLM core. It states that the plugin implements the Platform, Worker, ModelRunner, AttentionBackend, and Communicator interfaces, and that the same out-of-tree model now supports TPU, Gaudi, Spyre, and Tenstorrent backends. Upstream vLLM keeps the API server, request scheduler, KV cache coordinator, and shared model library, while vllm-ascend supplies CANN/aclnn fused kernels, FRACTAL_NZ weight layouts, custom KV cache specs, and ACLGraph replay. Engineers are told the backend is discovered automatically through Python entry_points, so CLI flags, OpenAI-compatible endpoints, TP, EP, prefix caching, chunked prefill, and structured outputs behave as they do on GPUs. Recent frontier models and speculative drafters are served through dedicated out-of-tree model registrations that the post says allow Day 0 support.",
+  "brief_source": "d0d9a080c82f7ce3",
+  "written_at": "2026-12-28T12:11:26.422592+00:00"
+ },
  "c4e5fff8421e145a": {
   "brief": "The authors argue that current automated harness evolution for LLM agents lacks an intermediate specification separating desired behavior from how a harness implements it. They introduce behavioral rubrics, which capture desired behaviors, applicable contexts, and boundary constraints, as an interface between execution evidence and harness changes across prompts, memory, tools, and middleware. A hierarchical experience memory tracks provenance among evidence, rubrics, and past implementations so they can be reused across iterations. On SWE-bench Verified and AppWorld with three backbone models, RHE reportedly outperforms existing harness-evolution and experience-based self-improvement methods. Rubrics discovered on SWE-bench Verified also transfer to AppWorld, which the authors present as evidence of generalizable rather than trajectory-specific optimization.",
   "brief_source": "0941ed66a00ba827",
