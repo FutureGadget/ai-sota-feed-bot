@@ -1,41 +1,42 @@
 {
  "date": "2026-12-28",
  "diagnostics": {
-  "admitted": 1,
-  "candidates": 270,
-  "duplicate_url": 11,
-  "items": 21,
-  "keeps": 106,
-  "new": 1,
-  "off_topic": 33,
-  "prior_story": 42,
+  "admitted": 3,
+  "candidates": 284,
+  "duplicate_url": 12,
+  "items": 24,
+  "keeps": 113,
+  "new": 3,
+  "off_topic": 36,
+  "prior_story": 41,
   "rejected_gate": {
    "insufficient_evidence": 12,
    "judge_drop": 26,
-   "off_topic": 33,
-   "score_low": 67
+   "off_topic": 36,
+   "score_low": 71
   },
   "rejected_quota": {
    "role_quota": 5,
-   "source_quota": 6
+   "source_quota": 7
   },
   "rejected_quota_jobs": {
    "role_quota:new": 5,
-   "source_quota:new": 6
+   "source_quota:new": 7
   },
   "releases": 27,
-  "reviews": 77,
+  "reviews": 81,
   "role_counts": {
-   "search": 1
+   "aggregator": 1,
+   "community": 2
   },
   "role_quota_exempted": 0,
   "run_candidates": 140,
-  "source_quota_exempted": 1,
-  "stale_story": 48,
+  "source_quota_exempted": 3,
+  "stale_story": 51,
   "stamped_previous_day": 0,
-  "stories": 132,
+  "stories": 139,
   "unjudged": 12,
-  "updated": 5,
+  "updated": 3,
   "written": true
  },
  "items": {
@@ -246,7 +247,7 @@
     "release_lane": 0.08
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-28T09:10:36.345735+00:00",
+   "last_seen": "2026-12-28T10:08:42.698002+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -265,7 +266,7 @@
    "reader_score": 0.1154,
    "release_tier": null,
    "score_at_first_seen": 0.1154,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "community_signal",
    "source": "search_cn_open_weight_labs",
    "source_count": 1,
@@ -412,6 +413,68 @@
    "v2_slot": "community_signal",
    "why_it_matters": "Matches feed focus: agent."
   },
+  "story|title:don t strangle your ai": {
+   "admission_rank": 23,
+   "admitted_at": "2026-12-28T10:08:42.698002+00:00",
+   "also_covered": [],
+   "brief": "The author built a system where AI models read varied documents and extract fields, and wrapped them in many custom tools, rules, prompts and validations to guard against wrong data. Each new document layout or encoding broke the pipeline, and the models eventually submitted incorrect values to satisfy the faulty tools. When the same task was given to Claude Code or Codex with no extra scaffolding, they completed it faster and more accurately. The author concludes that the extra complexity was designed around the limits of older models and that newer models need far fewer constraints.",
+   "content_excerpt": "As the last lesson of the year, I want to write down what I learned in the past month. It seems very simple, but it’s a mistake I made several times: I strangled my AI project . (Don’t worry, no AI was harmed in the process) Mea culpa. I underestimated the ability of AI to do its job, and I buried it under boundaries, limits and checks. The result was that my poor AI models tried to do their task, but kept hallucinating and performing below par. I won’t go into details, but one of my projects was a system using AI to read very different documents, then extract and validate the data inside. An example of the kind of task: reading a form and extracting its fields (this is not my project). Credits: Google Document AI I was afraid of submitting wrong data, so I built what I generally use: tools . Lots of tools. Normally , tools are not made by the AI: they are functions a developer writes, and the AI can invoke them to do something. How a tool/function call works: the model only asks for a function, your code runs it and sends back the result. Credits: Google Cloud It’s something I had been doing for years, because one of my strong convictions is to never trust AI, and to validate everything it submits. But trial after trial, the AI was clearly having difficulties. Picking up a document, analyzing it and extracting some information was simple on paper, but every new document could bring something my tools weren’t expecting. Sometimes the model was getting confused, hallucinating or even refusing to do the work. For example, once a field to extract was split across 2 separate pages, and it completely broke the system. I fixed it. Then another document came in with a strange encoding format and broke it again. Fixed it. It felt like an endless loop. Then it started to cheat , and that was nasty to spot: it submitted wrong values just to trick my faulty tools into completing the task. That’s not a usable system! I was getting increasingly frustrated and very annoyed. And the funny part is that when I asked Claude Code or Codex to do the same task, with a blank memory, they did it much faster and better. So I went back to the root of the problem and started to think: why are they able to do it? They had none of my tools and none of my rules. I realized that I was strangling my AI. I had piled up rules, prompts, sub-prompts and validations, and they made everything more complex than necessary. I was designing for the limits of older models . Newer models are much,",
+   "first_seen": "2026-12-28T10:08:42.698002+00:00",
+   "id": "307b3ce39e4d3ac9",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.99,
+   "judge_evidence_chars": 2499,
+   "judge_judged_at": "2026-12-28T10:08:18.712180+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.76,
+   "judge_signals": {
+    "corporate_marketing": 0.06,
+    "keep": 0.76,
+    "platform_relevant": 0.95,
+    "release_lane": 0.03
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-28T10:08:42.698002+00:00",
+   "llm_category": "agent_engineering",
+   "matched_topics": [],
+   "prefilter_score": 1.942,
+   "published": "Mon, 28 Dec 2026 09:10:52 +0000",
+   "rank_at_first_seen": 23,
+   "reader": {
+    "actionable": 0.6,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.15,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.1822,
+   "release_tier": null,
+   "score_at_first_seen": 0.1822,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "0798baad208e5724",
+   "story_key": "story|title:don t strangle your ai",
+   "summary_1line": "The author describes how over-constraining an AI document-extraction system with many validation tools and rules degraded results, and how simpler prompts performed better.",
+   "time_decay_factor": null,
+   "title": "Don't Strangle Your AI",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://mutto.fyi/posts/2026/12/dont-strangle-your-ai/",
+   "utility": 0.1822,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
   "story|title:fcode native rust coding agent harness cli ratatui tui tauri v2 desktop os sandb": {
    "admission_rank": 2,
    "admitted_at": "2026-12-28T00:12:23.221464+00:00",
@@ -533,6 +596,70 @@
    "utility": 0.0795,
    "utility_basis": "reader",
    "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
+  "story|title:motion world models for robot control": {
+   "admission_rank": 24,
+   "admitted_at": "2026-12-28T10:08:42.698002+00:00",
+   "also_covered": [],
+   "brief": "The authors adapt a pretrained image-text-to-video diffusion model into a Motion Dreamer that, given the current RGB view and a language instruction, predicts a video combining camera views and three modalities (RGB, dense pixel motion and relative depth) through view tiling. A transformer Action Expert then maps the Motion Dreamer's internal features to robot action chunks in a single forward pass. The authors report that joint training allows adaptation with limited data and modest fine-tuning, and that joint motion and depth prediction improves the quality of predicted RGB frames. Across several robot learning benchmarks, the approach reports higher task success rates than strong baselines, including RGB-only world models. Code and models are released at the project page linked in the paper.",
+   "content_excerpt": "We introduce Motion World Models (MWMs), a framework for language-conditioned robot control that jointly predicts future RGB frames, dense pixel motion, and relative depth with RGB-only visual conditioning. MWMs adapt a pretrained image-text-to-video diffusion model into a Motion Dreamer. Given the current RGB observation and a language instruction, the Motion Dreamer predicts a video using view tiling to combine camera views and all three modalities in each frame. The predicted motion and geometry make future scene changes explicit, providing richer cues for robot control than RGB alone. Then a transformer Action Expert maps the Motion Dreamer's internal features to robot action chunks in one forward pass. Our joint training design makes effective use of the pretrained diffusion model, enabling adaptation with limited data and modest fine-tuning. Joint motion and depth prediction also improves the quality of predicted RGB frames. Across multiple robot learning benchmarks, MWMs achieve higher task success rates than strong baselines, including RGB-only world models. We release the code and models at https://lostxine.github.io/MWMs/.",
+   "first_seen": "2026-12-28T10:08:42.698002+00:00",
+   "id": "882dfd268df56867",
+   "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41448.png",
+   "judge_category": "research_method",
+   "judge_category_confidence": 0.79,
+   "judge_evidence_chars": 1150,
+   "judge_judged_at": "2026-12-28T10:08:18.712699+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.56,
+   "judge_signals": {
+    "corporate_marketing": 0.04,
+    "keep": 0.56,
+    "platform_relevant": 0.74,
+    "release_lane": 0.05
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-28T10:08:42.698002+00:00",
+   "llm_category": "research",
+   "matched_topics": [],
+   "prefilter_score": 1.371,
+   "published": "2026-12-23T19:00:00.000Z",
+   "rank_at_first_seen": 24,
+   "reader": {
+    "actionable": 0.34,
+    "distance": "far",
+    "job": "new",
+    "measured": 0.61,
+    "rubric": "reader-v1",
+    "stale": 0.8643,
+    "vouch": 0.5
+   },
+   "reader_score": 0.0218,
+   "release_tier": null,
+   "score_at_first_seen": 0.0218,
+   "seen_count": 1,
+   "slot": "research_watch",
+   "source": "huggingface_daily_papers",
+   "source_count": 1,
+   "source_role": "aggregator",
+   "source_summary_1line": "We introduce Motion World Models (MWMs), a framework for language-conditioned robot control that jointly predicts future RGB frames, dense pixel motion, and relative depth with RGB-only visual conditioning. MWMs adapt a pretrained image-text-to-video diffusion model into a Motion",
+   "source_tune": null,
+   "story_cluster_id": "22d4bf2ba35f3476",
+   "story_key": "story|title:motion world models for robot control",
+   "summary_1line": "Researchers introduce Motion World Models, which adapt a pretrained image-text-to-video diffusion model to jointly predict future RGB frames, pixel motion and relative depth for language-conditioned robot control.",
+   "time_decay_factor": null,
+   "title": "Motion World Models for Robot Control",
+   "traction": {
+    "arxiv_accepted": 0,
+    "hf_upvotes": 0
+   },
+   "type": "paper",
+   "url": "https://arxiv.org/abs/2612.41448",
+   "utility": 0.0218,
+   "utility_basis": "reader",
+   "v2_slot": "research_watch",
    "why_it_matters": ""
   },
   "story|title:otoh it only broke the web part pi durable was happy to host 20k subagents in a": {
@@ -668,7 +795,7 @@
     "release_lane": 0.18
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-28T09:10:36.345735+00:00",
+   "last_seen": "2026-12-28T10:08:42.698002+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.67,
@@ -684,7 +811,7 @@
    "reader_score": 0.1582,
    "release_tier": null,
    "score_at_first_seen": 0.1582,
-   "seen_count": 10,
+   "seen_count": 11,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -1018,6 +1145,68 @@
    "v2_slot": "skill_launches",
    "why_it_matters": "Matches feed focus: agent."
   },
+  "story|variant:nano|title:explore the next steps in ai design with nano banana 3": {
+   "admission_rank": 22,
+   "admitted_at": "2026-12-28T10:08:42.698002+00:00",
+   "also_covered": [],
+   "brief": "Google's official introduction lists object-level editing, multi-turn consistency, color and font control, transparent backgrounds and layer splitting as Nano Banana 3 updates, with poster-title editing while keeping the layout as an example. Google notes that consistency across repeated edits is not guaranteed, since people, subjects, text and layout can still drift as edit rounds increase. The GRS AI example works by passing the selected image version with each new edit request, an application-layer workflow rather than a platform-guaranteed server-side session that remembers edit history. The GRS AI API supports 1K, 2K and 4K image sizes with json, stream and async response modes. Google Cloud lists 1,120 tokens per input image at $1.50 per million input tokens, and GRS AI's reference price is roughly 30% of Google's standard call cost for the listed components under stated assumptions, which the article says is not a fixed discount across all tasks.",
+   "content_excerpt": "Google 官方介绍，Nano Banana 3 支持更细致的对象编辑、颜色和字体控制、多轮修改以及图层拆分。Google 还以“修改海报标题，同时保持原有布局”作为能力示例之一。 根据 Google 官方介绍，Nano Banana 3 的相关更新包括对象级编辑、多轮一致性、颜色和字体控制、透明背景以及图层拆分。 Google 官方发布说明 Google 表示，Nano Banana 3 改善了多轮编辑中的一致性。但多轮一致性不是绝对保证：随着修改次数增加，人物、主体、文字和布局仍可能出现偏差。 Google 官方发布说明 需要注意：本文介绍的 GRS AI 示例是 每轮传入选定版本的图片，再提交新的修改请求 。这是一种应用层的多轮工作流，不应直接等同于平台保证提供服务端持久会话或自动记住完整编辑历史。 接口文档支持 1K 、 2K 、 4K 等图片规格，并提供 json 、 stream 和 async 返回方式。 GRS AI Nano Banana API 文档 Google Cloud 的价格说明列出，每张 Nano Banana 3 输入图片按 1,120 个 token 计；标准输入价格为每百万 token $1.50 。Google 还公布了不同分辨率的输出图片参考价格。 Google 侧金额包含 1 张输入图片和 1 张输出图片的参考费用，未包含提示词及可能产生的文本、思考输出等费用；4K 使用官方约 $0.113／张的输出参考价。GRS AI 人民币金额为页面参考价，实际金额受充值套餐和平台规则影响。 在上述假设下，GRS AI 的参考金额约为 Google 标准调用 已列出部分费用的 30% 。不过，这不是对所有任务的固定折扣结论：两边的功能、生成效果、服务条款、成功率和实际账单都可能不同。 GRS AI 提供的 nano-banana-3 API 和按次参考价格，可以作为构建这类应用的一种接入选择。价格比较应基于同一任务，同时考虑输入、输出、重试和最终可用率。",
+   "first_seen": "2026-12-28T10:08:42.698002+00:00",
+   "id": "f2cdf3097c66c5d5",
+   "image_url": null,
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.77,
+   "judge_evidence_chars": 857,
+   "judge_judged_at": "2026-12-28T10:08:18.711808+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.76,
+   "judge_signals": {
+    "corporate_marketing": 0.05,
+    "keep": 0.76,
+    "platform_relevant": 0.79,
+    "release_lane": 0.38
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-28T10:08:42.698002+00:00",
+   "llm_category": "frontier_product",
+   "matched_topics": [],
+   "prefilter_score": 1.97,
+   "published": "Mon, 28 Dec 2026 09:38:59 +0000",
+   "rank_at_first_seen": 22,
+   "reader": {
+    "actionable": 0.31,
+    "distance": "core",
+    "job": "changed",
+    "measured": 0.19,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.2882,
+   "release_tier": null,
+   "score_at_first_seen": 0.2882,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "eb1c838a93a2a9a4",
+   "story_key": "story|variant:nano|title:explore the next steps in ai design with nano banana 3",
+   "summary_1line": "Google describes Nano Banana 3 as supporting object-level editing, multi-turn consistency, color and font control, transparent backgrounds and layer splitting, and GRS AI offers it via a paid API.",
+   "time_decay_factor": null,
+   "title": "Explore the Next Steps in AI Design with Nano Banana 3",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://cloud.tencent.com/developer/article/2823677",
+   "utility": 0.2882,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
   "story|variant:video|title:hoi world joint video and 4d geometry generation for hand object interaction": {
    "admission_rank": 20,
    "admitted_at": "2026-12-28T07:12:03.121347+00:00",
@@ -1167,7 +1356,7 @@
     "release_lane": 0.12
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-28T09:10:36.345735+00:00",
+   "last_seen": "2026-12-28T10:08:42.698002+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -1186,7 +1375,7 @@
    "reader_score": 0.3185,
    "release_tier": null,
    "score_at_first_seen": 0.3185,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "community_signal",
    "source": "hackernews_ai",
    "source_count": 1,
@@ -1329,5 +1518,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-28T09:10:36.345735+00:00"
+ "updated_at": "2026-12-28T10:08:42.698002+00:00"
 }
