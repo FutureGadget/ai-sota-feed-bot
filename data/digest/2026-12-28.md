@@ -2,110 +2,104 @@
 
 Focus: AI Platform Engineering
 
-## 1. Re: Agent – fast Rust coding agent and library for swarms
+## 1. Agent sandboxes, benchmarked: process sandboxes, gVisor, and microVMs
 - Type: news | Source: hackernews_ai
-- URL: https://github.com/satmihir/re-agent
-- Score: 3.605 | Reliability: 1.0
+- URL: https://www.agentconnect.md/blog/agent-sandbox-microvm-benchmarks/
+- Score: 4.151 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 2. osm: AI bug bounty agent for your terminal (bugbounty, pentesting, CTF)
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/Limbo0x01/osm
-- Score: 3.546 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, claude code.
-
-## 3. Show HN: Ailearn – my coding agent writes lessons, I have to pass them
+## 2. Self-Managing Agent Teams Achieve Collective Intelligence
 - Type: news | Source: hackernews_ai
-- URL: https://github.com/Dmytroportianka/local-ai-toolkit
-- Score: 3.517 | Reliability: 1.0
+- URL: https://delicatenorman.github.io/SMAT/
+- Score: 3.95 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 4. freebubbles: Give your AI agent iMessage on Linux
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/whyyagswhy/freebubbles
-- Score: 3.494 | Reliability: 1.0
+## 3. i've been enjoying using these 3 skills in my new project
+- Type: opinion | Source: x_poteto
+- URL: https://x.com/poteto/status/2137630422595231887
+- Score: 3.622 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
+
+## 4. FrostPi – Visual VSCode for Pi Coding Agent, built around the Pi you use
+- Type: news | Source: hackernews_ai
+- URL: https://github.com/frostime/pi-vscode-ui
+- Score: 3.475 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
 ## 5. MAGI-2 on vLLM-Omni: Day-0 Support for OpenSource Largest MoE Diffusion Model
 - Type: news | Source: vllm_blog
 - URL: https://vllm.ai/blog/2026-12-29-magi2-day0
-- Score: 3.464 | Reliability: 1.0
+- Score: 3.361 | Reliability: 1.0
 - Why it matters: 
 
-## 6. Show HN: Run DeepSeek Harness (AI agent) locally in a browser tab
-- Type: news | Source: hackernews_ai
-- URL: https://miuagent.com/
-- Score: 3.371 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness.
+## 6. 🎄Claude Code/Codex Wrapped🎄
+- Type: opinion | Source: x_hwchase17
+- URL: https://x.com/hwchase17/status/2137589463870308460
+- Score: 3.24 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, codex, claude code.
 
-## 7. From Vendor Forks to Native Plugins: Inside vLLM Ascend's Plugin Architecture and Evolution
-- Type: news | Source: vllm_blog
-- URL: https://vllm.ai/blog/2026-12-28-vllm-ascend-hardware-plugin
-- Score: 2.565 | Reliability: 1.0
-- Why it matters: 
+## 7. this is cool, but based on my background, i have doubts they actually run full iOS in the browser. my guess is that…
+- Type: opinion | Source: x_badlogicgames
+- URL: https://x.com/badlogicgames/status/2137652851077710322
+- Score: 3.225 | Reliability: 1.0
+- Why it matters: Matches feed focus: codex.
 
-## 8. Here's the full prompt:
-- Type: opinion | Source: x_thorstenball
-- URL: https://x.com/thorstenball/status/2137508799955210451
-- Score: 2.503 | Reliability: 1.0
+## 8. Calibrated Refusal Optimization for Multimodal Tool-Use Agents
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.40753v1
+- Score: 2.196 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, eval.
+
+## 9. [AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines
+- Type: news | Source: latent_space
+- URL: https://latent.space/p/ainews-agent-oversight/
+- Score: 2.124 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
-
-## 9. CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps
-- Type: paper | Source: arxiv_llm_reliability
-- URL: http://arxiv.org/abs/2612.41338v1
-- Score: 2.117 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
 
 ## 10. codex 0.181.0-alpha.34
 - Type: release | Source: openai_codex_releases
 - URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.34
-- Score: 2.088 | Reliability: 1.0
+- Score: 1.927 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 11. NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale
-- Type: paper | Source: huggingface_daily_papers
-- URL: https://arxiv.org/abs/2612.41334
-- Score: 2.074 | Reliability: 1.0
+## 11. Reinforcement Learning from Outcomes Underpays Checking Evidence and Withholding Rare Forbidden Actions in Tool-Using Agents
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.40924v1
+- Score: 1.895 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 12. Make: Distributionally Robust Knowledge Editing under Multi-Agent Context Shift
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.40208v1
-- Score: 2.068 | Reliability: 1.0
+## 12. Linear Indexer: Understanding and Accelerating DeepSeek Sparse Attention
+- Type: paper | Source: arxiv_cn_open_weight_reports
+- URL: http://arxiv.org/abs/2612.38694v1
+- Score: 1.842 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
+
+## 13. The Skill That Made Haiku Beat Fable | Dru Knox & Simon Rendon Arango
+- Type: video | Source: ai_native_dev
+- URL: https://youtu.be/J-pkc26AD-4
+- Score: 1.766 | Reliability: 0.85
 - Why it matters: Matches feed focus: agent, eval.
 
-## 13. RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.41437v1
-- Score: 2.049 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness.
-
-## 14. One Harness API to Rule Them All | George Fahmy, Vercel
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/bEwkvEUQj_w
-- Score: 1.758 | Reliability: 0.833
-- Why it matters: Matches feed focus: agent, harness, eval.
-
-## 15. The shared component system for software factories
-- Type: news | Source: warp_blog
-- URL: https://www.warp.dev/blog/shared-factory-components
-- Score: 1.604 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 16. claude-agent-sdk-python v0.2.204
-- Type: release | Source: claude_agent_sdk_python_releases
-- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.204
-- Score: 0.891 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 17. claude-code v2.1.358
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.358
-- Score: 0.831 | Reliability: 1.0
+## 14. Exploiting Activation Sparsity in Amazon Ergo
+- Type: news | Source: vllm_blog
+- URL: https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity
+- Score: 1.553 | Reliability: 1.0
 - Why it matters: 
 
-## 18. Release 2.76.0 corresponding to NGC container 26.12
-- Type: release | Source: triton_releases
-- URL: https://github.com/triton-inference-server/server/releases/tag/v2.76.0
-- Score: 0.766 | Reliability: 1.0
+## 15. claude-agent-sdk-python v0.2.203
+- Type: release | Source: claude_agent_sdk_python_releases
+- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.203
+- Score: 0.853 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
+
+## 16. claude-code v2.1.357
+- Type: release | Source: claude_code_releases
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.357
+- Score: 0.757 | Reliability: 1.0
+- Why it matters: 
+
+## 17. vllm v0.36.0rc2
+- Type: release | Source: vllm_releases
+- URL: https://github.com/vllm-project/vllm/releases/tag/v0.36.0rc2
+- Score: 0.493 | Reliability: 1.0
+- Why it matters:
