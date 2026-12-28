@@ -1,4 +1,9 @@
 {
+ "40042c8b6d1583a9": {
+  "brief": "BurnGuard 會在本機對話紀錄上執行多項偵測，前三項還能透過 PreToolUse hook 強制中止。它會在 10 分鐘的滑動視窗內計算 Task/Agent 的生成次數與子代理回合數，超出上限時拒絕新的生成，但 Read/Edit 仍可使用。它也能發現快取失效（cache_read 降為零，560k 的上下文被當成全新輸入計費）、同一個 Bash/Edit/Write 呼叫在 10 分鐘內重複 4 次以上的迴圈，以及 SendFeedback 呼叫。預算方面，單一工作階段為 15 美元、每日為 60 美元，另有每分鐘 3 美元的燒錢速率警告與 8 美元的強制中止，超過時 hook 會回傳 permissionDecision: \"deny\"。若已登入 Max 但環境中仍有 ANTHROPIC_API_KEY，burnguard run -- claude … 會發出警告，並可移除金鑰、在 print 模式注入 --max-budget-usd。安裝 hook 時會備份 ~/.claude/settings.json 並保留既有 hook，uninstall-hooks 可還原。",
+  "brief_source": "90503998ac675c01",
+  "written_at": "2026-12-28T06:10:08.487278+00:00"
+ },
  "4012272751c6d9f4": {
   "brief": "代理的建置越來越簡單，但治理仍是難題：誰核准了這個代理、它能存取什麼、誰能暫停或永久停止它，以及代理變更後核准是否仍然有效。內容智慧公司 Hyland 與 AWS 合作，在 Amazon Bedrock AgentCore 上設計、建置並測試了一個原型。原型為每個代理版本發給一份「通行證」，這是一份簽章文件，載明版本、可能執行的操作與核准者。AgentCore Gateway 提供兩個檢查點，分別在代理啟動前與使用工具前驗證通行證，並由 Policy in AgentCore 決定每次呼叫能否執行；檢查點位於代理程式碼之外，版本被停止或通行證過期後，新的呼叫即遭拒絕。文章也說明通行證如何從草稿進入實際使用、如何停止某個版本、各項設計選擇的理由，以及正式上線前需要補強的部分。",
   "brief_source": "42b003dc64b28eca",
