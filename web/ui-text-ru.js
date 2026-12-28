@@ -246,6 +246,7 @@ window.UI = {
     "/storyline/deepseek-china": "/ru/storyline/deepseek-china",
     "/storyline/deepseek-deepinfer": "/ru/storyline/deepseek-deepinfer",
     "/storyline/deepseek-everything": "/ru/storyline/deepseek-everything",
+    "/storyline/deepseek-flash-2026-12-07-2": "/ru/storyline/deepseek-flash-2026-12-07-2",
     "/storyline/deepseek-flash": "/ru/storyline/deepseek-flash",
     "/storyline/deepseek-harness": "/ru/storyline/deepseek-harness",
     "/storyline/deepseek-open-sources-its-super-agent-architecture": "/ru/storyline/deepseek-open-sources-its-super-agent-architecture",
