@@ -804,6 +804,11 @@
   "brief_source": "aacfd0e830d41e5b",
   "written_at": "2026-12-04T18:32:29.550784+00:00"
  },
+ "3ee7af849234569c": {
+  "brief": "vLLM-Omni added support for Sand.ai's MAGI-2, a 482B-parameter diffusion transformer that jointly generates video and stereo audio. In a benchmark on eight B300 GPUs, switching FlashInfer's routed experts from BF16 to NVFP4 cut peak GPU memory by 84.01 GiB, while generation time moved only from 113.36 to 111.58 seconds, a difference from a single timed run per configuration. MAGI-2 packs video and audio tokens with text into one sequence processed by a 40-layer transformer, so attention lets sound be conditioned on motion. The middle 36 layers use a multi-head latent mixture of experts, with 16 routing heads each selecting eight experts from a bank of 256. The experts are sharded by routing head across eight workers, so each worker selects and combines its experts locally and exchanges one 512-element vector per head in each direction for each token.",
+  "brief_source": "23d3a2f9db0c5905",
+  "written_at": "2026-12-28T17:13:23.394474+00:00"
+ },
  "3ef6bb141ecc1666": {
   "brief": "Quarry is a native desktop database client written in Rust with GPUI, supporting PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, CockroachDB, YugabyteDB, TiDB, Redis and MongoDB. Its interface follows TablePlus for Windows and carries no accounts, license keys or paywalls. The built-in AI assistant reads the schema before writing SQL, explains and optimizes queries from their execution plans, and asks for confirmation before making changes. The same tools are exposed to other AI agents through an MCP server, which ships in every release package. From version 0.2.0 the app checks GitHub for newer releases, verifies downloads against SHA256SUMS.txt, and can install updates itself, while earlier versions must be upgraded manually. Windows packages are unsigned and macOS builds are ad hoc signed rather than notarized, so users must confirm the first launch.",
   "brief_source": "8184862d9f00e60f",
