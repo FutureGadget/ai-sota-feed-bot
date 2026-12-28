@@ -260,18 +260,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-check-second-source-before-code",
-        "href": "/playbook/2026-12-01",
-        "localized_href": "/ko/playbook/2026-12-01",
-        "title": "에이전트가 코드를 작성하기 전에 API 세부 사항을 두 번째 출처로 확인하도록 지시한다",
-        "area": "Tool use",
-        "effort": "low",
-        "problem": "에이전트는 문서 두 페이지가 서로 모순된다는 것을 알아채고도 오래된 쪽을 따르는 경우가 많고, 조용히 발생한 실수가 \"완료\"로 표시되어 돌아올 수 있다.",
-        "apply": "코딩 에이전트의 시스템 프롬프트나 스킬에 지시를 추가한다. API를 대상으로 코드를 작성하기 전에 설정이나 엔드포인트를 두 번째 출처(레퍼런스 페이지, `--help`, 스키마)로 교차 확인하고, 어느 쪽을 썼는지 밝히게 한다. 직접 관리하는 문서의 모순은 원본에서 고친다.",
-        "result": "약 140회 실행에서 두 번째 출처를 확인한 에이전트는 한 번도 잘못 이끌리지 않았고, 틀린 페이지를 따른 에이전트는 복구에 토큰을 최대 38% 더 썼다.",
-        "day": "2026-12-26"
-      },
-      {
         "id": "pb-lead-model-delegates-to-cheap-subagents",
         "href": "/playbook/2026-12-25",
         "localized_href": "/ko/playbook/2026-12-25",
@@ -594,17 +582,21 @@
         "apply": "간결한 출력 스킬이나 출력 압축기를 도입하기 전에, 실제 에이전트 루프에서 같은 태스크를 적용 전후로 실행한다. 태스크별로 총비용, 턴 수, 통과율을 비교한다. 단일 호출에서 측정한 절감 효과를 세션 전체로 확대해 해석하지 않는다.",
         "result": "GreenPT가 Cline 루프에서 자사 Honey 스킬을 직접 테스트한 결과, 출력은 39% 줄었지만 청구액은 1%만 변했고 통계적으로 유의하지 않았다.",
         "day": "2027-01-22"
+      },
+      {
+        "id": "pb-hold-out-test-set-when-tuning-harness",
+        "href": "/playbook/2026-12-25",
+        "localized_href": "/ko/playbook/2026-12-25",
+        "title": "에이전트 하네스를 자동 튜닝할 때는 테스트 세트를 따로 떼어 둔다",
+        "area": "Evals",
+        "effort": "medium",
+        "problem": "보고하는 것과 같은 태스크로 프롬프트와 하네스 설정을 튜닝하면 실제 개선인지 과적합인지 구분할 수 없다.",
+        "apply": "평가 태스크를 학습, 검증, 테스트 세트로 나눈다. 학습 세트에서 프롬프트와 하네스 변경안을 탐색하고, 검증 세트에서 우승안을 고르고, 테스트 세트에서 현재 에이전트와 비교한다. 목표와 제약을 함께 정한다. 예를 들면 통과율이 현재 대비 몇 포인트 이내인 조건에서 최저 비용을 목표로 하는 식이다.",
+        "result": "AWS는 Strands Evals로 이렇게 튜닝해 τ²-bench telecom의 통과율을 60%에서 99%로 올리면서 토큰은 16% 줄였다고 밝혔다. Terminal-Bench 2.1에서는 통과율을 기준선 대비 5포인트 이내로 유지하면서 토큰을 71% 줄였다.",
+        "day": "2027-01-23"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-tool-exfiltration-channels",
-        "href": "/foundations/agent-tool-exfiltration-channels",
-        "localized_href": "/ko/foundations/agent-tool-exfiltration-channels",
-        "question": "유출을 막도록 설계된 도구가 왜 여전히 데이터를 유출할 수 있을까?",
-        "summary": "모델이 비밀 정보를 URL에 인코딩해 가져오는 뻔한 경로를 막는 것만으로는 충분하지 않다. Claude의 web_fetch는 이 경로를 차단했지만, 한 연구자는 허용된 기능인 가져온 페이지 안의 링크 따라가기를 연쇄적으로 이용해 사용자의 이름, 도시, 직장을 유출했다.",
-        "day": "2026-12-26"
-      },
       {
         "id": "foundations:agentic-code-ci-scaling",
         "href": "/foundations/agentic-code-ci-scaling",
@@ -820,6 +812,14 @@
         "question": "유출을 막도록 설계된 도구가 왜 여전히 데이터를 유출할 수 있을까?",
         "summary": "모델이 비밀 정보를 URL에 인코딩해 가져오는 뻔한 경로를 막는 것만으로는 충분하지 않다. Claude의 web_fetch는 이 경로를 차단했지만, 한 연구자는 허용된 기능인 가져온 페이지 안의 링크 따라가기를 연쇄적으로 이용해 사용자의 이름, 도시, 직장을 유출했다.",
         "day": "2027-01-22"
+      },
+      {
+        "id": "foundations:agentic-code-ci-scaling",
+        "href": "/foundations/agentic-code-ci-scaling",
+        "localized_href": "/ko/foundations/agentic-code-ci-scaling",
+        "question": "AI가 생성한 코드는 왜 CI 시스템에 과부하를 일으키며, 실제로 무엇이 해결책인가?",
+        "summary": "Claude가 코드 변경의 80%를 작성하면서 Anthropic의 CI 작업량이 6개월 만에 25배 늘었다. 병목은 단일 라이터 방식의 테스트 선택 서비스였다. 용량 패치 세 번으로 확보한 여유 기간은 70일, 29일, 하루 미만으로 줄었고, 스테이트리스 저널 기반으로 재설계한 뒤에야 버텨냈다.",
+        "day": "2027-01-23"
       }
     ]
   }

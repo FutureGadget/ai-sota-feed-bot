@@ -260,18 +260,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-check-second-source-before-code",
-        "href": "/playbook/2026-12-01",
-        "localized_href": "/zh-tw/playbook/2026-12-01",
-        "title": "要求代理在寫程式前，先以第二個來源確認 API 細節",
-        "area": "Tool use",
-        "effort": "low",
-        "problem": "代理常會注意到兩份文件頁面互相矛盾，卻仍照著過時的那份做，無聲的錯誤還可能以「完成」的標記回報。",
-        "apply": "在程式碼代理的系統提示詞或技能中加入指示：針對某個 API 寫程式前，先以第二個來源（參考頁面、`--help`、schema）交叉確認設定或端點，並說明使用了哪一個。自己負責的文件若有矛盾，應從源頭修正。",
-        "result": "在約 140 次執行中，有檢查第二個來源的代理從未被誤導；照著錯誤頁面做的代理，在恢復上多花了最多 38% 的 token。",
-        "day": "2026-12-26"
-      },
-      {
         "id": "pb-lead-model-delegates-to-cheap-subagents",
         "href": "/playbook/2026-12-25",
         "localized_href": "/zh-tw/playbook/2026-12-25",
@@ -594,17 +582,21 @@
         "apply": "在推出精簡輸出技能或輸出壓縮器之前，先在實際的代理迴圈中，以有無該工具兩種條件執行相同任務。針對每項任務比較總成本、回合數與通過率。不要把單次呼叫量到的節省幅度套用到整個工作階段。",
         "result": "GreenPT 自行測試其 Honey 技能在 Cline 迴圈中的表現，輸出減少 39%，但帳單僅變動 1%，在統計上不顯著。",
         "day": "2027-01-22"
+      },
+      {
+        "id": "pb-hold-out-test-set-when-tuning-harness",
+        "href": "/playbook/2026-12-25",
+        "localized_href": "/zh-tw/playbook/2026-12-25",
+        "title": "自動調校代理 harness 時要保留測試集",
+        "area": "Evals",
+        "effort": "medium",
+        "problem": "如果在要回報成績的同一批任務上調校提示詞與 harness 設定，就無法分辨進步是真實的還是過度擬合。",
+        "apply": "將評估任務分成訓練、驗證與測試集。在訓練集上搜尋提示詞與 harness 的變更，在驗證集上挑出最佳方案，再於測試集上與目前的代理比較。同時設定目標與限制，例如成本最低，且通過率與現況相差不超過幾個百分點。",
+        "result": "AWS 回報，以 Strands Evals 進行這類調校後，τ²-bench telecom 的通過率從 60% 提升至 99%，token 減少 16%。在 Terminal-Bench 2.1 上，token 減少 71%，通過率與基準相差維持在 5 個百分點以內。",
+        "day": "2027-01-23"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-tool-exfiltration-channels",
-        "href": "/foundations/agent-tool-exfiltration-channels",
-        "localized_href": "/zh-tw/foundations/agent-tool-exfiltration-channels",
-        "question": "為何專為阻擋資料外洩而設計的工具，仍可能洩漏你的資料？",
-        "summary": "只封鎖顯而易見的路徑（模型把機密編碼進它所擷取的 URL）並不夠。Claude 的 web_fetch 已阻擋這種做法，但研究人員仍透過串接一項被允許的功能：跟隨已擷取頁面內的連結，洩漏了使用者的姓名、所在城市與雇主。",
-        "day": "2026-12-26"
-      },
       {
         "id": "foundations:agentic-code-ci-scaling",
         "href": "/foundations/agentic-code-ci-scaling",
@@ -820,6 +812,14 @@
         "question": "為何專為阻擋資料外洩而設計的工具，仍可能洩漏你的資料？",
         "summary": "只封鎖顯而易見的路徑（模型把機密編碼進它所擷取的 URL）並不夠。Claude 的 web_fetch 已阻擋這種做法，但研究人員仍透過串接一項被允許的功能：跟隨已擷取頁面內的連結，洩漏了使用者的姓名、所在城市與雇主。",
         "day": "2027-01-22"
+      },
+      {
+        "id": "foundations:agentic-code-ci-scaling",
+        "href": "/foundations/agentic-code-ci-scaling",
+        "localized_href": "/zh-tw/foundations/agentic-code-ci-scaling",
+        "question": "AI 生成的程式碼為何會壓垮 CI 系統？真正有效的解法是什麼？",
+        "summary": "隨著 Claude 撰寫 80% 的程式碼變更，Anthropic 的 CI 工作量在六個月內成長 25 倍。瓶頸在於單一寫入者的測試選擇服務；三次擴充容量的修補分別撐了 70 天、29 天、不到一天，直到改為無狀態、以日誌為基礎的重新設計才穩住。",
+        "day": "2027-01-23"
       }
     ]
   }

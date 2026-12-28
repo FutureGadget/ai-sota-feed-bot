@@ -224,17 +224,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-check-second-source-before-code",
-        "href": "/playbook/2026-12-01",
-        "title": "Tell agents to confirm API details against a second source before writing code",
-        "area": "Tool use",
-        "effort": "low",
-        "problem": "Agents often notice two docs pages disagree and still follow the stale one, and a silent mistake can come back marked \"done\".",
-        "apply": "Add an instruction to your coding agent's system prompt or skill: before writing code against an API, cross-check the setting or endpoint in a second source (reference page, `--help`, schema) and say which one it used. Fix doc contradictions you own at the source.",
-        "result": "In about 140 runs, agents that checked a second source were never misled; those that followed the wrong page spent up to 38% more tokens recovering.",
-        "day": "2026-12-26"
-      },
-      {
         "id": "pb-lead-model-delegates-to-cheap-subagents",
         "href": "/playbook/2026-12-25",
         "title": "Keep your chosen model in the lead and delegate contained tasks to cheaper sub-agents",
@@ -530,16 +519,20 @@
         "apply": "Before you roll out a terse-output skill or an output compressor, run the same tasks with and without it in your real agent loop. Compare total cost, number of turns and pass rate for each task. Do not extend a saving measured on single calls to whole sessions.",
         "result": "GreenPT's own test of its Honey skill in a Cline loop cut output by 39% but changed the bill by only 1%, which was not statistically significant.",
         "day": "2027-01-22"
+      },
+      {
+        "id": "pb-hold-out-test-set-when-tuning-harness",
+        "href": "/playbook/2026-12-25",
+        "title": "Hold out a test set when you auto-tune an agent harness",
+        "area": "Evals",
+        "effort": "medium",
+        "problem": "If you tune prompts and harness settings on the same tasks you report, you cannot tell a real gain from overfitting.",
+        "apply": "Split your eval tasks into training, validation and test sets. Search for prompt and harness changes on the training set, pick the winner on validation, and compare it with your current agent on the test set. Set the objective and a limit together, such as lowest cost with pass rate within a few points of today.",
+        "result": "AWS reports that tuning this way with Strands Evals raised the pass rate on τ²-bench telecom from 60% to 99% with 16% fewer tokens. On Terminal-Bench 2.1 it cut tokens by 71% while holding pass rate within 5 points of baseline.",
+        "day": "2027-01-23"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agent-tool-exfiltration-channels",
-        "href": "/foundations/agent-tool-exfiltration-channels",
-        "question": "Why can a tool designed to block exfiltration still leak your data?",
-        "summary": "Blocking the obvious path, a model encoding secrets into a URL it fetches, is not enough. Claude's web_fetch blocked that, yet a researcher still leaked a user's name, city, and employer by chaining an allowed capability: following links inside fetched pages.",
-        "day": "2026-12-26"
-      },
       {
         "id": "foundations:agentic-code-ci-scaling",
         "href": "/foundations/agentic-code-ci-scaling",
@@ -728,6 +721,13 @@
         "question": "Why can a tool designed to block exfiltration still leak your data?",
         "summary": "Blocking the obvious path, a model encoding secrets into a URL it fetches, is not enough. Claude's web_fetch blocked that, yet a researcher still leaked a user's name, city, and employer by chaining an allowed capability: following links inside fetched pages.",
         "day": "2027-01-22"
+      },
+      {
+        "id": "foundations:agentic-code-ci-scaling",
+        "href": "/foundations/agentic-code-ci-scaling",
+        "question": "Why does AI-generated code overwhelm your CI system, and what actually fixes it?",
+        "summary": "Anthropic's CI job volume grew 25x in six months as Claude wrote 80% of code changes. The bottleneck was a single-writer test-selection service; three capacity patches bought 70, 29, then under one day until a stateless, journal-based redesign held.",
+        "day": "2027-01-23"
       }
     ]
   }
