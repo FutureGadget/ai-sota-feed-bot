@@ -9413,6 +9413,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.17285v1"
  },
+ "2ffba0596066970c": {
+  "content_excerpt": "A coding agent runs commands, installs packages and reads text from the internet, so it’s usually put into a sandbox: a virtual machine, a container or a separate user. It still has to talk to a few services that need a token, such as a model API or GitHub. If the token is in the sandbox, everything that runs there can read it and send it elsewhere. The token can stay outside if a proxy adds it to the requests. There are several new tools for this. I use Squid , which is in the package repositories of most systems, is actively maintained, and has all the necessary parts: TLS interception, access rules and header rewriting. To add a header to an HTTPS request, the proxy has to see the request. Squid does this with a certificate authority of its own: it creates a certificate for each host on the fly, and the programs in the sandbox trust that authority. The key stays with Squid, readable only by root and Squid’s group. The sandbox gets egress-ca.crt . Squid also needs a directory for the generated certificates, which security_file_certgen -c creates. This is the main file. 192.0.2.1 is the address at which the sandbox reaches the proxy, and 192.0.2.10 is the sandbox. Paths differ between systems. Only services with a file of their own are reachable. The bumped list starts with a name that doesn’t exist, and each service file adds its host to it. tls_outgoing_options names the system’s certificate authorities, with which Squid verifies the real server. The sandbox can’t do that ",
+  "first_seen": "2026-12-28T15:09:24.702020+00:00",
+  "id": "d8b6b7ec86caf0ae",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-28T15:01:24+00:00",
+  "sid": "2ffba0596066970c",
+  "source": "hackernews_ai",
+  "summary_1line": "The article describes using the open-source Squid proxy to keep API tokens out of coding-agent sandboxes by having the proxy add credentials to outgoing HTTPS requests.",
+  "title": "Squid as a credentials proxy for agent sandboxes",
+  "type": "news",
+  "url": "https://neospe.github.io/notes/squid-credentials-proxy",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "300433dba1b60e0b": {
   "first_seen": "2026-12-15T08:08:02.668720+00:00",
   "id": "2006cf934dbd1409",
@@ -11269,13 +11285,18 @@
  "37ea45af2edf3b67": {
   "first_seen": "2026-12-28T12:11:27.446445+00:00",
   "id": "ccd210715c3c1486",
+  "matched_topics": [
+   "claude code"
+  ],
   "published": "2026-12-28T02:32:04+00:00",
   "sid": "37ea45af2edf3b67",
   "source": "x_badlogicgames",
+  "summary": "your chat sessions, includong tool call results from all your environments, aren't enough anymore, it seems. brilliant. Quoting 野生变量 (@WildVariable01): 去他妈的，Anthropic ！！！ Claude Desktop 内置了一个名为 Umber Finch 的设备检查模块。 在 Windows 版离线测试中，该模块执行了 153 次系统查询，生成了包含 136 个字段的报告。 以下是目前公开披露的具体采集和检查项目。 一、地理位置与语言 1. 系统语言 2. 系统国家及地区设置 3. 系统时区 4. 系统时间同步配置（NTP） 二、设备唯一标识 5. Windows MachineGuid 6. Windows SQM MachineId 7. Windows 产品 ID 8. Windows 安装日期 9. 硬件配置文件 GUID 10. 系统开机 ID 11. TPM 背书公钥 12. TPM 存储根公钥 13. 本地持久化随机标识 14. 硬件密钥公钥及签名 三、电脑硬件信息 15. CPU 型号 16. CPU 架构 17. CPU 核心数量 18. CPU 修订版本 19. CPU 拓扑结构 20. 内存容量 21. 显卡厂商 22. 显卡设备 ID 23. 显卡驱动版本 24. 硬盘型号 25. 用户主目录所在磁盘容量 26. 主板信息 27. BIOS 厂商 28. BIOS 型号 29. ACPI 固件信息 30. SMBIOS 固件信息 31. 显示器参数 32. 音频设备信息 四、网络与代理信息 33. 本地网络接口 34. 本机 IP 地址表 35. 本地正在监听的 TCP 端口 36. DNS 配置 37. 系统代理设置 38. 代理解析结果 39. Clash 代理特征 40. Sing-box 代理特征 41. 系统 TLS 证书环境 42. 是否存在非公共根证书 43. Hosts 文件是否修改了指定域名的解析 44. 远程桌面服务状态（RDP） 45. SSH 服务状态 46. Windows 域加入状态 47. Azure AD 加入状态 五、用户操作行为 48. 5 秒内键盘操作次数 49. 5 秒内鼠标操作次数 50. 电脑开机时长 51. 电脑空闲时长分档 52. 当前是否锁屏 53. 当前是否使用电池供电 54. 当前是否为远程会话 55. Windows 会话类型 56. 本机用户名 57. 管理员用户名 58. 系统环境变量 59. 当前用户权限 60. 用户所属权限组 六、Windows 系统及安全状态 61. 操作系统版本 62. 操作系统构建号 63. Windows 是否激活 64. Windows 许可状态 65. KMS 激活相关信息 66. Windows 开发者模式 67. Windows Insider 状态 68. Secure Boot 安全启动状态 69. TPM 安全芯片状态 70. BitLocker 磁盘加密状态 71. Windows Defender 服务状态 72. Defender 实时防护状态 73. Defender 防篡改状态 74. Defender 病毒库签名状态 75. 第三方安全软件信息 76. Windows 安全中心提供程序 77. 系统代码完整性策略 78. 系统测试签名状态 七、虚拟机及云服",
   "summary_1line": "Mario Zechner mocks Anthropic's Claude Desktop after a quoted post lists 128 device-inspection fields the app reportedly collects, saying chat sessions and tool results no longer suffice.",
   "title": "your chat sessions, includong tool call results from all your environments, aren't enough anymore, it seems. brilliant.",
   "type": "opinion",
-  "url": "https://x.com/badlogicgames/status/2137376004406415820"
+  "url": "https://x.com/badlogicgames/status/2137376004406415820",
+  "why_it_matters": "Matches feed focus: claude code."
  },
  "37f4f5589b8b7d1f": {
   "first_seen": "2026-12-24T21:13:31.731623+00:00",
@@ -17876,6 +17897,22 @@
   "title": "Help AI agents find the right investors",
   "type": "news",
   "url": "https://fundspec.org",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "5424bde3c1750819": {
+  "content_excerpt": "Run an AI agent from the terminal or embed a team in your product. Agents wake on a schedule, ask each other for help and pick up the same conversation after a restart. You choose the models and run the system on your own infrastructure. Every agent runs inside a harness: the loop, tools, state and rules around the model. Harnesses differ in what they assume. A loop library assumes the work ends with the request. A coding agent assumes a developer is watching. A framework hands you the parts and leaves operations to you. An operational agent platform assumes the agents stay. We call them operational agents. They hold identities and responsibilities for months, respond to events, coordinate with each other across processes and machines, and carry on through restarts, deploys and model upgrades. Identity, time, authority and recovery belong to the platform, so every application gets them without building them again. The requester, executing agent, represented person and connected account have distinct identities. Grants can narrow actions, resources, recipients, lifetime and delegation depth. A helper cannot widen its parent's grant; expiry and revocation are checked along the chain. Meta's ABAC rules match people and groups against agent roles and labels, with separate controls for conversations, memory, topology, work and administration. Native operation grants and each resource's own policy govern execution. Seeing an agent in the console does not grant its tools. Policy can",
+  "first_seen": "2026-12-28T15:09:24.702020+00:00",
+  "id": "a4261f5982adb7f4",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-28T15:07:18+00:00",
+  "sid": "5424bde3c1750819",
+  "source": "hackernews_ai",
+  "summary_1line": "Meerkat is an operational agent platform that runs long-lived AI agents from the terminal or inside a product, with scheduling, inter-agent coordination, restart recovery and self-hosted model choice.",
+  "title": "Meerkat the Operational Agent Platform",
+  "type": "news",
+  "url": "https://rkat.ai/#platform",
   "why_it_matters": "Matches feed focus: agent."
  },
  "54355ff6fdced226": {
@@ -26720,6 +26757,24 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.05127v2",
   "why_it_matters": "Matches feed focus: agentic, harness, evaluation."
+ },
+ "7b7b20ab21fc9e46": {
+  "content_excerpt": "GitHub - Limbo0x01/osm: AI bug bounty agent for your terminal (bugbounty, pentesting, CTF). Does recon, hunts for bugs and proves IDOR, XSS and SSRF with real evidence. Sandboxed, stays in scope, any model: Claude, GPT, Gemini or local. Claude Code can guide it over MCP. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Commun",
+  "first_seen": "2026-12-28T15:09:24.702020+00:00",
+  "id": "f254ca42ff163127",
+  "matched_topics": [
+   "agent",
+   "claude code"
+  ],
+  "published": "2026-12-28T14:10:51.284825+00:00",
+  "sid": "7b7b20ab21fc9e46",
+  "source": "skill_radar_launches",
+  "summary": "AI bug bounty agent for your terminal (bugbounty, pentesting, CTF). Does recon, hunts for bugs and proves IDOR, XSS and SSRF with real evidence. Sandboxed, stays in scope, any model: Claude, GPT, Gemini or local. Claude Code can guide it over MCP. New agent skill repository on GitHub: Limbo0x01/osm, created 2026-12-21. 152 stars in 7 days (21 a day). 96 skills: account-takeover, ai-pentest, api-key-leaks, brute-force-rate-limit, bug-identification, business-logic-errors, clickjacking, client-side-path-traversal, command-injection, cors-misconfiguration, crlf-injection, cross-site-request-forgery, and 84 more. Capability: debugging. License: MIT.",
+  "summary_1line": "osm is an MIT-licensed open-source terminal agent for bug bounty, pentesting and CTF work that performs recon, hunts for bugs and proves IDOR, XSS and SSRF with evidence.",
+  "title": "osm: AI bug bounty agent for your terminal (bugbounty, pentesting, CTF)",
+  "type": "news",
+  "url": "https://github.com/Limbo0x01/osm",
+  "why_it_matters": "Matches feed focus: agent, claude code."
  },
  "7b896146ad6a445e": {
   "content_excerpt": "Streaming 3D reconstruction recovers camera poses and scene geometry online from video streams. Its central challenge is to preserve long- and short-range geometric evidence with bounded memory and per-frame computation, while limiting error accumulation over long sequences. To address this challenge, we present Delta3R, a streaming reconstruction model built around Frame-wise Delta Attention (FDA). FDA jointly updates a fixed-size recurrent state using all tokens in an incoming frame, with content-adaptive write strengths. This frame-wise delta rule enables bidirectional intra-frame interaction while preserving cross-frame causality. Equipped with the bespoke chunkwise update implementation, it reduces module-level peak memory by approximately 40% compared with token-wise KDA. Anchored sliding-window attention complements recurrent memory with local correspondence, while intermediate camera supervision and residual relative pose refinement support geometric feature learning and trajectory estimation. On the extended SpatialBench Dense benchmark covering 119 scenes from 16 datasets, Direct Mode already surpasses competing streaming and optimization-based methods in AUC@30, depth accuracy, and point-cloud F-Score, improving these metrics by 2.6, 9.7, and 4.6 percentage points, respectively, over the strongest competing result for each metric. Additional reconstruction results are presented in the supplementary videos.",
@@ -39462,6 +39517,19 @@
   "url": "https://arxiv.org/abs/2612.30215",
   "why_it_matters": "Matches feed focus: agent, harness."
  },
+ "b51ded02cf48ea4f": {
+  "first_seen": "2026-12-28T15:09:24.702020+00:00",
+  "id": "6f9e9c191e04c576",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.40750.png",
+  "published": "2026-12-23T19:00:00+00:00",
+  "sid": "b51ded02cf48ea4f",
+  "source": "huggingface_daily_papers",
+  "summary": "Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We present UniLatent, a canonical-space O(N) latent hub enabling pixel-free interoperability across 13 2D and 3D VAEs without non-anchor pairs. Unseen tokenizers onboard to one canonical space U from anchor tuples via analytic phase cores, symmetric grafting, and offline spectral pullback. Folding per-codec LoRA into one frozen backbone cuts backbone storage 3.14times (and nearly halves small standalone copies at compact rank) at zero merged overhead. Two-hop routing matches full-budget pairwise bridges on unseen video and leads editing by +7.59 dB. It speeds video up to 4.12times on NPU (and across all 3D routes on A800) with native compositing.",
+  "summary_1line": "UniLatent is a hub that maps 13 heterogeneous 2D and 3D image and video VAE latent spaces into one shared canonical space, reporting up to 4.12x video speedups on NPU.",
+  "title": "UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.40750"
+ },
  "b525a2c9cf09e249": {
   "content_excerpt": "AI systems are becoming increasingly capable of building their successors, turning recursive self-improvement (RSI) from an idea into a measurable capability. However, most existing benchmarks on RSI cover only limited settings with a focus on small models and limited GPU access. We introduce Mini-Frontier-Lab (MFL), a benchmark that emulates the development loop of frontier models. Our benchmark consists of 29 long-horizon, open-ended research tasks on large-scale architectures, realistic LLM training stacks and an 8-GPU node. Key to the realism and difficulty of the benchmark is \\emph{chain-of-environments}, where an agent carries its deliverable from one task into the next, an evaluation setup that mirrors the full R\\&D cycle of frontier models. For instance, in the ``full-loop'' setting, we take 5 of the 29 tasks, on pre-training, mid-training, SFT, RL and RLHF, and evaluate an agent in building an LLM from scratch. We complement each open-ended task with a frontier bar: a level of performance, set by human experts, that an agent must reach to solve the task. We find our benchmark extremely difficult for current models: across 8 frontier models, the best can reach the bar at a rate of 3.4\\% (pass@1). Overall, our benchmark suggests a meaningful gap between current AI capabilities and full RSI.",
   "first_seen": "2026-12-11T07:07:45.247234+00:00",
@@ -42316,7 +42384,7 @@
   "published": "2026-12-22T12:27:47+00:00",
   "sid": "c25d7c5d49903765",
   "source": "hf_tencent_hunyuan_releases",
-  "summary": "New model weights from tencent on Hugging Face. Task: image-text-to-text. Likes: 492, downloads: 7959.",
+  "summary": "New model weights from tencent on Hugging Face. Task: image-text-to-text. Likes: 493, downloads: 7959.",
   "summary_1line": "Tencent has released the tencent/Hy4.1-flash model weights on Hugging Face for image-text-to-text tasks, with 0 likes and 6 downloads recorded so far.",
   "title": "tencent/Hy4.1-flash released on Hugging Face",
   "type": "release",
@@ -45222,6 +45290,23 @@
   "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "d09378a1205c31ab": {
+  "content_excerpt": "GitHub - whyyagswhy/freebubbles: Give your AI agent iMessage on Linux. Read, search and send messages after a one-time setup on a Mac. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe ",
+  "first_seen": "2026-12-28T15:09:24.702020+00:00",
+  "id": "d65b446245f679a7",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-28T14:10:51.284825+00:00",
+  "sid": "d09378a1205c31ab",
+  "source": "skill_radar_launches",
+  "summary": "Give your AI agent iMessage on Linux. Read, search and send messages after a one-time setup on a Mac. New agent skill repository on GitHub: whyyagswhy/freebubbles, created 2026-12-20. 245 stars in 8 days (29 a day). 1 skill: freebubbles. License: MIT.",
+  "summary_1line": "freebubbles is an MIT-licensed open-source GitHub project that lets an AI agent read, search and send iMessage on Linux after a one-time setup on a Mac.",
+  "title": "freebubbles: Give your AI agent iMessage on Linux",
+  "type": "news",
+  "url": "https://github.com/whyyagswhy/freebubbles",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "d0adc34e5ba3e9d3": {
   "content_excerpt": "GitHub - gameautoresearch/gameautoresearch.github.io: Game Autoresearch Bench measures how well AI agents train game-playing policies under a compute budget. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Cha",
   "first_seen": "2026-12-05T00:08:23.479436+00:00",
@@ -45269,6 +45354,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.28175v1",
   "why_it_matters": "Matches feed focus: agent, harness, eval."
+ },
+ "d0ee7575edd5e27a": {
+  "content_excerpt": "The moment that actually triggered me and brought me to this decision was when I decided to harden vibesail.com player accounts. VibeSail has tens of thousands of registered sailors. I wanted to test the security of the app: authentication, account privacy, email, and password storage. Everything is self-hosted, I am not a security expert, and I am surely not an experienced web dev. I do not know all the best practices, and I just wanted to be sure nothing was exposed. Considering the system was designed by an LLM over a year ago, I wanted to run a safety check. It refused. To check the system properly I suggested it probe it like an attacker, and it would not do it. I had seen plenty of people post about this kind of refusal before, and then it happened to me. You sit there thinking: you are an incredible model, you can do almost everything, and now you are locked on my own product? I need to get out of this. Underneath it, I was already tired of all the model and dev-tool lock-in. You hit limits every five hours, every week, and if you want to change model providers, you have to change your entire dev tool too. Cursor, Claude Code, Codex: the harness and the models are welded together. At some point I just said no. I am tired. Then Jensen Huang and the attack on open source from Anthropic happened, and that pushed me even further. For me, moving to open source mostly means not being locked in any way. It means being able to switch providers without rebuilding everything, be",
+  "first_seen": "2026-12-28T15:11:44.912115+00:00",
+  "id": "d16154ab047b82c4",
+  "published": "2026-12-28T14:10:55+00:00",
+  "sid": "d0ee7575edd5e27a",
+  "source": "hackernews_ai",
+  "summary_1line": "A developer describes leaving proprietary AI coding tools and models for open-source alternatives after an AI assistant refused to help security-test his self-hosted app.",
+  "title": "I Am Leaving AI's Walled Gardens",
+  "type": "news",
+  "url": "https://nicolamanzini.com/leaving-ais-walled-gardens"
  },
  "d0ff69f27533fa67": {
   "content_excerpt": "Completing complex tasks with large language model (LLM) agents requires turning reusable capabilities into reliable results with efficient resource use. Skills encapsulate specialized knowledge and workflows. Their delivery quality and resource consumption depend not only on functional relevance, but also on suitability for current requirements and how they are used during execution. Existing retrieval and autonomous execution methods enable agents to discover and use relevant Skills. However, pre-selection assessments of applicability and cost need to remain linked to subsequent actions to avoid incorrect deliverables and repeated work caused by overlooked usage guidance. We propose QoSkill, a quality-of-service (QoS)-aware agent architecture that connects Skill selection and execution through updatable use bindings. When selecting Skills, QoSkill jointly considers task requirements, usage conditions, and reading costs. During execution, it checks actions against previously read guidance and uses updated evidence to guide adjustments in Skill use and reuse of completed work. We compare QoSkill with retrieval methods, methods that optimize Skill selection and use, and full agent systems across 99 scenarios with a shared library of 111 Skills. All methods execute tasks autonomously, and we assess applicability across four execution models. In the main comparison using GPT-6-Luna, QoSkill ties for the highest number of qualified deliveries at 80, eight more than OpenHands. Inc",

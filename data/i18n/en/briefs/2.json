@@ -773,5 +773,10 @@
   "brief": "The study tests whether image and video generators solve visual problems by reasoning in pixels or in text, using paired prompts that ask models to solve and draw an answer, draw a given answer, or answer in words. Only one model solves text and visual math, and it does so by rewriting the task into an instruction that states the answer, while most other models, including a unified model with thinking mode on, solve almost nothing. The same models draw a supplied answer correctly most of the time, and one model's thinking trace states the correct answer for 28% of numeric problems although its image shows none of them. Apparent pixel-based solving mostly reflects a shortcut, since models solve mazes whose path follows the outer corridor but still cannot draw ARC grids or Queens boards even when given the full solution. The main failure is carrying the answer from text reasoning into the generated image.",
   "brief_source": "f21160875f252327",
   "written_at": "2026-12-12T00:10:29.267518+00:00"
+ },
+ "2ffba0596066970c": {
+  "brief": "The author explains that a sandboxed coding agent still needs tokens for services such as a model API or GitHub, and keeping those tokens inside the sandbox would expose them to anything running there. Squid can hold the token and insert it into requests, using TLS interception with its own certificate authority that the sandbox trusts while the key stays readable only by root and Squid's group. Access is controlled per service file, which lists the allowed host and paths, with the https condition preventing tokens from being sent unencrypted. For GitHub, read paths such as git fetch are allowed while git push is rejected with a 403, and clients such as curl, git and Go programs work unchanged once they are pointed at the proxy and the combined certificate bundle. A firewall outside the agent's control is also needed to block all other connections from the sandbox, including DNS.",
+  "brief_source": "3276b19832ccbdad",
+  "written_at": "2026-12-28T15:11:42.880988+00:00"
  }
 }
