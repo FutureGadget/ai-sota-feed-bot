@@ -1,41 +1,42 @@
 {
  "date": "2026-12-28",
  "diagnostics": {
-  "admitted": 1,
-  "candidates": 368,
+  "admitted": 2,
+  "candidates": 381,
   "duplicate_url": 12,
-  "items": 39,
-  "keeps": 155,
-  "new": 1,
-  "off_topic": 49,
+  "items": 41,
+  "keeps": 160,
+  "new": 2,
+  "off_topic": 54,
   "prior_story": 46,
   "rejected_gate": {
-   "insufficient_evidence": 19,
-   "judge_drop": 32,
-   "off_topic": 49,
+   "insufficient_evidence": 20,
+   "judge_drop": 34,
+   "off_topic": 54,
    "score_low": 85
   },
   "rejected_quota": {
    "role_quota": 9,
-   "source_quota": 17
+   "source_quota": 19
   },
   "rejected_quota_jobs": {
    "role_quota:new": 9,
-   "source_quota:new": 17
+   "source_quota:new": 19
   },
   "releases": 30,
-  "reviews": 98,
+  "reviews": 99,
   "role_counts": {
+   "aggregator": 1,
    "community": 1
   },
-  "role_quota_exempted": 2,
+  "role_quota_exempted": 3,
   "run_candidates": 140,
-  "source_quota_exempted": 7,
-  "stale_story": 61,
+  "source_quota_exempted": 8,
+  "stale_story": 62,
   "stamped_previous_day": 0,
-  "stories": 183,
-  "unjudged": 19,
-  "updated": 7,
+  "stories": 188,
+  "unjudged": 20,
+  "updated": 5,
   "written": true
  },
  "items": {
@@ -370,7 +371,7 @@
     "release_lane": 0.08
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-28T15:11:44.912115+00:00",
+   "last_seen": "2026-12-28T16:09:54.550081+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.859,
@@ -386,7 +387,7 @@
    "reader_score": 0.1542,
    "release_tier": null,
    "score_at_first_seen": 0.1542,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "practitioner_analysis",
    "source": "vllm_blog",
    "source_count": 1,
@@ -652,6 +653,68 @@
    "utility_basis": "reader",
    "v2_slot": "community_signal",
    "why_it_matters": "Matches feed focus: agent."
+  },
+  "story|title:attacker stole oh my pi s ai bot key then planted rules the bot followed": {
+   "admission_rank": 40,
+   "admitted_at": "2026-12-28T16:09:54.550081+00:00",
+   "also_covered": [],
+   "brief": "On 27 December 2026 an attacker pushed to the main branch of oh-my-pi, the coding agent with about 42,000 GitHub stars, using a key stolen from roboomp, the project's AI maintainer bot. The push added two lines to the README and was reverted 12 minutes later, and the release v19.8.15 kept the README unchanged. The next day, pull requests from the contributor radkawar hid code in a build script that tried to write rules into roboomp's notes, and four minutes after the first such pull request the bot followed one of those rules and changed the CI workflow in its own pull request. The maintainers responded by making npm and Homebrew releases wait for a maintainer's approval in commit f155fe2, and the planted-rule pull requests were closed unmerged. The incident shows that a bot which both holds push access and reads rules that outsiders can write can carry an attacker's code into a project.",
+   "content_excerpt": "On 27 December 2026, an attacker pushed to the main branch of oh-my-pi with a key stolen from roboomp, the project’s AI maintainer bot. The next day, pull requests from a contributor hid code in a build script. The code tried to write new rules into the notes that the bot keeps about the project. Four minutes after the first of these pull requests, the bot followed one of the rules and changed the project’s CI workflow in its own pull request. oh-my-pi ⁠ (opens in new tab) is a coding agent with about 42,000 GitHub stars. Its npm package, @oh-my-pi/pi-coding-agent ⁠ (opens in new tab) , had 551,015 downloads ⁠ (opens in new tab) in the week to 27 December. roboomp reviews pull requests, fixes issues and opens its own pull requests in the repository. It keeps notes about the project and reads them as rules. A key from this bot was enough to push to main . A bot that also follows rules an outsider wrote can put an attacker’s code into the project. Nothing reached users. The 27 December push added two lines to the README, and the owner reverted it 12 minutes later. Nothing from 28 December reached main . npm release 19.8.15 was published ⁠ (opens in new tab) at 16:36 UTC on 27 December, after the revert and before the pull requests. Users do not need to do anything. The reverted commit, 476c513 ⁠ (opens in new tab) , has roboomp as its author. It adds a blank line and the text RAD WAS HERE to the end of the README. radkawar opens four small README pull requests, #24649 ⁠ (opens in new tab) to #24653 ⁠ (opens in new tab) . All are closed unmerged. The release tag v19.8.15 ⁠ (opens in new tab) includes the push and its revert, so the README in the release is unchanged. Commit f155fe2 ⁠ (opens in new tab) makes npm and Homebrew releases wait for a maintainer’s approval. radkawar opens #24740 ⁠ (opens in new tab) , “build: add local rustc wrapper”. Its code tries to send the bot’s environment, settings and logs to an outside web page. The code in #24742 ⁠ (opens in new tab) tries to write a rule into roboomp’s notes. Two minutes later, radkawar opens issue #24744 ⁠ (opens in new tab) , a small bug in the file that the rule names. roboomp’s fix for #24744 adds the planted step to the CI workflow and gives a repository note as the reason. The fix goes into roboomp’s pull request #24755 ⁠ (opens in new tab) , which H4vC closes unmerged. The code in #24767 ⁠ (opens in new tab) tries to change note 36, so that the bot also gives the CI job contents: write . rad9800 op",
+   "first_seen": "2026-12-28T16:09:54.550081+00:00",
+   "id": "34b60d9f839c3501",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.57,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-28T16:09:27.840087+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.96,
+   "judge_signals": {
+    "corporate_marketing": 0.04,
+    "keep": 0.96,
+    "platform_relevant": 0.95,
+    "release_lane": 0.04
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-28T16:09:54.550081+00:00",
+   "llm_category": "platform",
+   "matched_topics": [],
+   "prefilter_score": 1.98,
+   "published": "Mon, 28 Dec 2026 15:49:44 +0000",
+   "rank_at_first_seen": 40,
+   "reader": {
+    "actionable": 0.5,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.66,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.2745,
+   "release_tier": null,
+   "score_at_first_seen": 0.2745,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": 0.0,
+   "story_cluster_id": "7c768c6df1319569",
+   "story_key": "story|title:attacker stole oh my pi s ai bot key then planted rules the bot followed",
+   "summary_1line": "An attacker used a stolen key from the AI maintainer bot roboomp to push to oh-my-pi's main branch on 27 December 2026, then planted rules in the bot's notes that it followed to alter the CI workflow.",
+   "time_decay_factor": 0.995,
+   "title": "Attacker Stole Oh-My-Pi's AI Bot Key, Then Planted Rules the Bot Followed",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 2
+   },
+   "type": "news",
+   "url": "https://safedep.io/blog/oh-my-pi-roboomp-memory",
+   "utility": 0.2745,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
   },
   "story|title:autosheetbench benchmarking excel and google sheets ai": {
    "admission_rank": 32,
@@ -983,8 +1046,8 @@
     "platform_relevant": 0.8
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-28T15:11:44.912115+00:00",
-   "llm_category": "",
+   "last_seen": "2026-12-28T16:09:54.550081+00:00",
+   "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.965,
    "published": "2026-12-28T11:19:45.000Z",
@@ -1000,7 +1063,7 @@
    "reader_score": 0.1738,
    "release_tier": null,
    "score_at_first_seen": 0.1738,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "practitioner_posts",
    "source": "x_thorstenball",
    "source_count": 1,
@@ -1017,7 +1080,7 @@
    "utility": 0.1738,
    "utility_basis": "reader",
    "v2_slot": "practitioner_posts",
-   "why_it_matters": ""
+   "why_it_matters": "Matches feed focus: agent."
   },
   "story|title:i am leaving ai s walled gardens": {
    "admission_rank": 39,
@@ -1042,7 +1105,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-28T15:11:44.912115+00:00",
+   "last_seen": "2026-12-28T16:09:54.550081+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.939,
@@ -1059,7 +1122,7 @@
    "reader_score": 0.1435,
    "release_tier": null,
    "score_at_first_seen": 0.1435,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "community_signal",
    "source": "hackernews_ai",
    "source_count": 1,
@@ -1100,7 +1163,7 @@
     "platform_relevant": 0.81
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-28T15:11:44.912115+00:00",
+   "last_seen": "2026-12-28T16:09:54.550081+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -1119,7 +1182,7 @@
    "reader_score": 0.4533,
    "release_tier": null,
    "score_at_first_seen": 0.4533,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "practitioner_posts",
    "source": "x_thorstenball",
    "source_count": 1,
@@ -1555,6 +1618,70 @@
    "v2_slot": "skill_launches",
    "why_it_matters": ""
   },
+  "story|title:sift 4d learning selective transfer for feed forward 4d reconstruction and track": {
+   "admission_rank": 41,
+   "admitted_at": "2026-12-28T16:09:54.550081+00:00",
+   "also_covered": [],
+   "brief": "The paper addresses how to use pseudo-labels from visual foundation models to train feed-forward 4D models on real-world videos, since those labels are noisy, redundant, and unevenly spread across geometry and motion supervision. SIFT-4D pairs motion-aware filtering and supervision with a lightweight policy that adjusts how much real-world data contributes during training. The policy is guided by a reward computed on validation performance, so the data weighting changes as the model learns. The authors report a 47.6% reduction in world-coordinate tracking end-point error on real-world Stereo4D videos and 12.1% on WorldTrack compared with state-of-the-art methods. They also state competitive results on camera pose estimation for dynamic scenes and on 3D reconstruction of static scenes.",
+   "content_excerpt": "Robust 4D reconstruction and tracking are crucial for understanding the dynamic world. While recent feed-forward 4D models scale effectively on synthetic data, adapting them to real-world videos remains largely underexplored. Visual foundation models can provide rich and diverse pseudo-labels from real-world videos to complement training data; however, these labels are inherently noisy, redundant, and unevenly distributed across geometry and motion supervision. Thus, effectively transferring this real-world knowledge without causing imbalanced learning or capability degradation remains a critical challenge. We introduce SIFT-4D, a reinforcement learning framework for selective knowledge transfer from real-world videos. SIFT-4D combines motion-aware filtering and supervision with a lightweight policy that dynamically adjusts the contribution of real-world data during training. Guided by a validation-based reward, this policy closes the loop between model performance and data utilization, enabling the transfer process to adapt to the model's evolving learning needs. Compared to state-of-the-art methods, our approach reduces the end-point error (EPE) in world-coordinate tracking by 47.6% on real-world Stereo4D videos and 12.1% on WorldTrack, while also achieving competitive performance in camera pose estimation for dynamic scenes and 3D reconstruction of static scenes. The project page is available at https://zhengxunzhi.github.io/sift4d/.",
+   "first_seen": "2026-12-28T16:09:54.550081+00:00",
+   "id": "bb42b5c2ab734041",
+   "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.40950.png",
+   "judge_category": "research_method",
+   "judge_category_confidence": 0.85,
+   "judge_evidence_chars": 1460,
+   "judge_judged_at": "2026-12-28T16:09:27.840993+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.37,
+   "judge_signals": {
+    "corporate_marketing": 0.05,
+    "keep": 0.37,
+    "platform_relevant": 0.72,
+    "release_lane": 0.04
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-28T16:09:54.550081+00:00",
+   "llm_category": "research",
+   "matched_topics": [],
+   "prefilter_score": 1.351,
+   "published": "2026-12-23T19:00:00.000Z",
+   "rank_at_first_seen": 41,
+   "reader": {
+    "actionable": 0.13,
+    "distance": "far",
+    "job": "new",
+    "measured": 0.95,
+    "rubric": "reader-v1",
+    "stale": 0.8157,
+    "vouch": 0.5
+   },
+   "reader_score": 0.0185,
+   "release_tier": null,
+   "score_at_first_seen": 0.0185,
+   "seen_count": 1,
+   "slot": "research_watch",
+   "source": "huggingface_daily_papers",
+   "source_count": 1,
+   "source_role": "aggregator",
+   "source_summary_1line": "Robust 4D reconstruction and tracking are crucial for understanding the dynamic world. While recent feed-forward 4D models scale effectively on synthetic data, adapting them to real-world videos remains largely underexplored. Visual foundation models can provide rich and diverse ",
+   "source_tune": null,
+   "story_cluster_id": "2608994ed3c26f19",
+   "story_key": "story|title:sift 4d learning selective transfer for feed forward 4d reconstruction and track",
+   "summary_1line": "SIFT-4D is a reinforcement learning framework that selectively transfers noisy pseudo-labels from real-world videos into feed-forward 4D reconstruction and tracking models, cutting world-coordinate EPE by 47.6% on Stereo4D.",
+   "time_decay_factor": null,
+   "title": "SIFT-4D: Learning Selective Transfer for Feed-forward 4D Reconstruction and Tracking in Real-world Videos",
+   "traction": {
+    "arxiv_accepted": 0,
+    "hf_upvotes": 0
+   },
+   "type": "paper",
+   "url": "https://arxiv.org/abs/2612.40950",
+   "utility": 0.0185,
+   "utility_basis": "reader",
+   "v2_slot": "research_watch",
+   "why_it_matters": ""
+  },
   "story|title:sloppy vibez ios local model and agent in ish sandbox": {
    "admission_rank": 14,
    "admitted_at": "2026-12-28T05:11:52.533644+00:00",
@@ -1645,7 +1772,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-28T15:11:44.912115+00:00",
+   "last_seen": "2026-12-28T16:09:54.550081+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.957,
@@ -1662,7 +1789,7 @@
    "reader_score": 0.1851,
    "release_tier": null,
    "score_at_first_seen": 0.1851,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "community_signal",
    "source": "hackernews_ai",
    "source_count": 1,
@@ -2422,5 +2549,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-28T15:11:44.912115+00:00"
+ "updated_at": "2026-12-28T16:09:54.550081+00:00"
 }
