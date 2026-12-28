@@ -12791,6 +12791,22 @@
   "url": "https://github.com/engineer948/injectguard",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "40042c8b6d1583a9": {
+  "content_excerpt": "Each one maps to a detector on local transcripts, and the first three also have a hard stop inside the PreToolUse hook. One prompt spawns 12–40 subagents, each with its own context. BurnGuard counts Task/Agent spawns and subagent turns in a sliding 10-minute window , then denies new spawns. Only Task/Agent is blocked — Read/Edit keep working. Same thread, same model, minutes apart — yet cache_read drops to zero and a 560k context is billed as fresh input. BurnGuard flags the pattern and estimates the extra you paid for tokens that should have been cache hits . Per-session budget ($15), daily budget ($60), burn-rate warning ($3/min) and a hard stop ($8/min). When a line is crossed the hook returns permissionDecision: \"deny\" with a reason telling the agent to stop and hand control back to you. The same Bash/Edit/Write call repeated 4+ times in 10 minutes — the classic \"agent keeps rebuilding the same thing\" loop. Flagged with the cost of the wasted window. Detects SendFeedback calls (the opt-out-by-default feedback draft tool) and surfaces them. Tiny per call, but it rides on every request. Logged in to Max but ANTHROPIC_API_KEY is still in the environment? claude -p bills the key. burnguard run -- claude … warns, can strip the key, and injects --max-budget-usd in print mode. The static demo is the same dashboard the CLI serves locally — open the live demo to click through alerts, the hour-by-hour spend chart and per-turn cost bars. Hook install backs up ~/.claude/settings.json",
+  "first_seen": "2026-12-28T05:07:44.224907+00:00",
+  "id": "169f143bf6ff10a4",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-28T01:10:04+00:00",
+  "sid": "40042c8b6d1583a9",
+  "source": "hackernews_ai",
+  "summary_1line": "BurnGuard is a local tool that monitors Claude Code transcripts and can block runaway AI coding agent spend through budget limits, spawn caps and loop detection.",
+  "title": "BurnGuard – a local circuit breaker for runaway AI coding agent spend",
+  "type": "news",
+  "url": "https://burnguard.app.workbuddy.host/?sharecode=CNLQQWJQRL",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "4012272751c6d9f4": {
   "content_excerpt": "Building an AI agent is getting more streamlined. Governing one is not. Who approved this agent? What is it allowed to reach? Who can pause it, and who can stop it for good? And when the agent changes, does the approval still hold? The answers matter because agents act. They summarize case records, sort incoming cases, and route documents, often with no person checking each step. Approval means little if nothing enforces it when the agent acts. As Hyland , a content intelligence company, brings AI agents to its customers, it wanted those answers built in from the start. Hyland and Amazon Web Services (AWS) worked together to design, build, and test a prototype on Amazon Bedrock AgentCore , the service to build, connect, and optimize AI agents at scale with any framework and any model. In the prototype, AgentCore provided the enforcement points. AgentCore Gateway , a capability of Amazon Bedrock AgentCore, supplied the two checkpoints, a small interceptor function at each verified the agent’s approval, and Policy in Amazon Bedrock AgentCore (Policy in AgentCore) decided whether each call could run. A person’s sign-in can’t answer those questions. It says who the person is, not which agent is acting on their behalf, or whether anyone approved what that agent is doing. So, the prototype gives each agent version a passport: a signed document that names the version, lists what it might do, and records who approved it. An agent acts by calling tools, the services it uses to do its ",
   "first_seen": "2026-12-10T17:08:29.404727+00:00",
@@ -30407,6 +30423,18 @@
   "url": "http://arxiv.org/abs/2612.08599v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "8eb9bcdbdcbae7fb": {
+  "content_excerpt": "A Claude Code skill for designing PCBs with Flux.ai and ordering them assembled from JLCPCB . Claude does the research, part selection, datasheet checks and planning in markdown. Flux then gets a complete brief for schematic capture and layout, which helps avoid spending Flux credits (ACUs) on rework. The process and cost figures come from one real project, an ESP32 temperature sensor board. Treat the numbers as a reference point, not a prediction. Claude starts with a questionnaire, then works through architecture, subsystem design, a datasheet audit, schematic capture, layout and ordering. The skill tells it to stop for your approval before starting paid Flux work. parts.py uses the web endpoints behind the JLCPCB and LCSC sites. They are not documented public APIs and may change without notice. Check pinouts, ratings and the final order yourself before paying for boards. This project is not affiliated with Flux.ai, JLCPCB, LCSC or Anthropic. Claude Code skill for designing PCBs with Flux.ai and ordering assembly from JLCPCB",
+  "first_seen": "2026-12-28T05:11:52.533644+00:00",
+  "id": "7330975347563c31",
+  "published": "2026-12-28T01:38:50+00:00",
+  "sid": "8eb9bcdbdcbae7fb",
+  "source": "hackernews_ai",
+  "summary_1line": "A Claude Code skill guides Claude through PCB research, part selection and planning, then hands a brief to Flux.ai for schematic and layout and orders assembly from JLCPCB.",
+  "title": "Skill for leveraging Claude to save money on Flux.ai PCB design",
+  "type": "news",
+  "url": "https://github.com/chrissnell/flux-pcb-design"
+ },
  "8ebce5f7b4b9b227": {
   "first_seen": "2026-12-22T00:08:49.624499+00:00",
   "id": "38158d1271810472",
@@ -31041,6 +31069,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.15424v1",
   "why_it_matters": "Matches feed focus: agent, eval."
+ },
+ "9230feba62c26ba0": {
+  "content_excerpt": "Same models, same calls. Gray bars show how often each model got it right when people meant what they said. Colored bars show how many jokes it caught. Drag the line to compare. Three moments from real calls. Listen, make your call, then see how many of the 12 AI models fell for it. On a real call, people joke and move on. Nobody stops to say \"that was a joke\". Sometimes it becomes clear a minute later, sometimes an hour later. An AI that books, saves or replies has to decide in the moment. AI assistants can now listen to your calls and do things for you: put events in your calendar, add to-dos, send messages. We gave 4 assistants these tools and played them real calls. It was a test, so nothing was really sent. All 4 booked at least one joke as a real event. Say something, then \"just kidding\". We tested the 3 most popular open AI memory tools. 90% or more of the time, the joke stayed saved as a fact. AI assistants keep notes about you from your calls and use them to understand you later. When jokes are saved as facts, the notes describe someone you are not. We asked AI to describe 95 people using only its notes on their calls, then compared that with who they really are. For 42% of people, the picture was badly wrong. Conversations keep going. Later in the call, it becomes clear whether something was meant. We used the whole call to label each moment. The AI only got what came before, like an assistant listening live. Anything the speaker didn't mean as said: jokes, teasing,",
+  "first_seen": "2026-12-28T05:11:52.533644+00:00",
+  "id": "a4d0683b83e253e1",
+  "published": "2026-12-27T23:41:45+00:00",
+  "sid": "9230feba62c26ba0",
+  "source": "hackernews_ai",
+  "summary_1line": "A test of 12 AI models on unscripted phone calls finds they miss about half the jokes, and that assistants which book or save from calls often act on them as real.",
+  "title": "Why AI still misses half the jokes in a phone call",
+  "type": "news",
+  "url": "https://peoplemakethings.com/not-literally"
  },
  "923e72cf68dd0d0c": {
   "content_excerpt": "Interactions with conversational agents (CAs) built on large language models often reference people who did not submit the request and may not know the interaction took place. We call these people conversational third parties (CTPs). To enable the systematic study of how and why CTPs are referenced in messages to CAs, we introduce DRIP, a taxonomy that categorises CTP-related messages along four dimensions: Domain (the social context of the request, e.g., legal or financial), Referent (the kind of CTP discussed, e.g., named other), Identifiability (how readily the CTP can be identified, e.g., directly identifiable), and Purpose (what the CA is asked to do, e.g., edit or transform material). We develop a pipeline that screens messages for CTPs and annotates them along these dimensions. Applied to WildChat-4.8M, the pipeline classified 65% of screened messages (200,829 of 308,962) as involving CTPs and found more than 370,000 directly identifiable CTP referent annotations. DRIP subcategories co-varied: how and why CTPs are discussed often depends on the referent type (e.g., fictional character vs. named other). This co-variation points to cross-sections of DRIP that may pose a greater risk of privacy violations and other harms. To illustrate, we examine real WildChat messages from these cross-sections and show how targeted harm assessments could be conducted. Ultimately, we argue that evaluating and governing CAs requires looking beyond the user to the people who are discussed ",
@@ -39336,6 +39376,24 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.37607v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
+ "b691e71f5f7f13c3": {
+  "first_seen": "2026-12-28T05:07:44.224907+00:00",
+  "id": "f5fed0cfd7c16332",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "codex"
+  ],
+  "published": "2026-12-28T03:56:10+00:00",
+  "sid": "b691e71f5f7f13c3",
+  "source": "hackernews_ai",
+  "summary": "Happy vibez! Or not, if this aint your thing :) tl:dr; an iOS/iPadOS app that lets you run a small MLX model on device, with a harness to iSH Alpine Linux shell sandbox, also running on the device. TestFlight: https://testflight.apple.com/join/YeaVAtQS I've been vibing some macOS apps for my personal quality of life and have found some of them quite useful as my daily drivers; A custom chat app to OpenAI API inference engines. A custom docker/apple container manager GUI. A custom tart GUI for VM management. And a combination of the above into a macOS Swift native agent harness app that combines DSH, codex and other ideas with things that I wanted to do with local models. So then I thought the harness would be a neat toy to vibe convert to iOS, on a smaller scale. And it worked! Tried it with Qwen 3.5 4B 4bit, it was able to do some basic things. I laughed and thought I'd share it. :)",
+  "summary_1line": "A developer released Sloppy vibez, an iOS and iPadOS TestFlight app that runs a small MLX model on device with a harness connected to an iSH Alpine Linux shell sandbox.",
+  "title": "Show HN: Sloppy vibez: iOS local model and agent in iSH sandbox",
+  "type": "news",
+  "url": "https://github.com/alex0com/AgentiSH",
+  "why_it_matters": "Matches feed focus: agent, harness, codex."
  },
  "b69ad08876bec4d0": {
   "first_seen": "2026-12-22T08:07:52.602579+00:00",
@@ -49667,6 +49725,22 @@
   "title": "Opus 5.6 ranks #2 in Game Autoresearch Bench.",
   "type": "opinion",
   "url": "https://x.com/kzdagoof/status/2135565451522691474"
+ },
+ "e9e03317f62a9e73": {
+  "content_excerpt": "A single-user control plane for cloud-sandboxed agents. Start a thread from the web UI or Telegram — it writes code, runs shell commands, browses the web, and opens PRs inside its own sandbox, while remembering who you are and what you decided across every past thread. Recorded on a real ankacloud v1.2.0 instance running tasks in E2B and InstaBox sandboxes. Watch the 76-second overview, or jump straight to a feature clip. Most background coding agents treat work like ticket automation: drop an issue in, wait for a PR to come out. ankacloud makes long-term memory and persona first-class — less a disposable worker, more a collaborator you carry with you. Your agent remembers past threads, decisions you made, and preferences you wrote down. A fresh sandbox never starts as a stranger. Code, shell, and network stay isolated inside each thread's own cloud sandbox. Idle sandboxes pause automatically, wake on the next message, and rebuild cleanly if lost. It tracks threads, manages sandbox lifecycles, relays messages, fans out events, and persists memory. The actual work runs on a nearly unmodified ankaloop. Every thread appears as a card on the Board: Todo, In progress, Needs you, Waiting for you, and Done. Lanes are derived live from the latest turn, never stored separately. ankacloud never runs the task agent loop itself. It tracks threads, manages sandbox lifecycles, relays messages, fans out events, and persists memory; the actual work runs inside each sandbox on a nearly unmodi",
+  "first_seen": "2026-12-28T05:07:44.224907+00:00",
+  "id": "e4b77b60bc61be34",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-28T04:34:59+00:00",
+  "sid": "e9e03317f62a9e73",
+  "source": "hackernews_ai",
+  "summary_1line": "AnkaCloud is a self-hosted control plane that runs coding agents in per-thread cloud sandboxes such as E2B and InstaBox, with memory shared across threads.",
+  "title": "Show HN: AnkaCloud – Self-hosted coding agent with memory across sandboxes",
+  "type": "news",
+  "url": "https://ankacloud.moelove.info",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "e9f75d5789a18433": {
   "content_excerpt": "Short answer: not the code you watch it write. Claude Code had our SPY 0DTE options bot running in a day; with real money, what failed was silent. Here are ten failures we hit or found in audits, and the fixes. In late September we had Claude Code write a new bot for SPY 0DTE options (contracts that expire the same day), reusing only the broker client wrapper from the bot it replaced. It was running within a day: 29 unit tests passed, and a replay of three recent sessions matched our research signal for signal. In dry-run mode it looked fine. The failures that mattered were not crashes. The bot stayed up and quietly did the wrong thing, or nothing. With same-day options, a missed exit is the costly failure: an in-the-money contract held at the close is normally exercised into 100 shares. The next three months went into the quiet paths. Two of the ten (stale data, the restart loop) date from the earlier bot. Strategy details are left out on purpose. When we switched from dry-run back to live in October, the bot ran three sessions without one order reaching the broker. Its engine had been built without a broker client, and nothing treated that as an error. In December an audit found a second path: if the broker client failed to initialize during a restart, the bot would run on without one and skip every exit, while the watchdog reported OK. Why it was silent: a bot without a broker behaves exactly like a dry run, and an empty journal looks like a quiet market. Fix: the bot now ",

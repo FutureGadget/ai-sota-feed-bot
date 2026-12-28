@@ -534,6 +534,11 @@
   "brief_source": "a9fc06a1ab1cc5a6",
   "written_at": "2026-12-14T17:09:00.214262+00:00"
  },
+ "e9e03317f62a9e73": {
+  "brief": "AnkaCloud, shown as a Show HN project, is a single-user control plane for cloud-sandboxed coding agents, tested on a v1.2.0 instance running tasks in E2B and InstaBox sandboxes. Users start threads from a web UI or Telegram, and the agent writes code, runs shell commands, browses the web, and opens pull requests inside its own isolated sandbox. The project emphasizes long-term memory and persona: MEMORY.md, SOUL.md, IDENTITY.md, and facts live in one directory on the control plane that every sandbox reads over HTTP, and archiving a thread folds its takeaways back into that global memory. The control plane itself does not run the task loop; the work runs on a nearly unmodified anka serve inside each sandbox, using the thread ID as the session ID. Threads appear as cards on a Board whose lanes (Todo, In progress, Needs you, Waiting for you, Done) are derived live from the latest turn, and idle sandboxes pause automatically and wake on the next message.",
+  "brief_source": "65e5585c3cccc240",
+  "written_at": "2026-12-28T05:11:48.811942+00:00"
+ },
  "e9f75d5789a18433": {
   "brief": "The team had Claude Code write a new bot for SPY same-day expiring options, reusing only the broker client wrapper, and it passed 29 unit tests and a replay of three sessions. Its real problems were silent rather than crashes: after switching from dry-run to live in October, the engine ran three sessions without sending any order because it had been built without a broker client and nothing treated that as an error. A December audit found that a failed broker client initialization during restart let the bot run on while skipping every exit, with the watchdog still reporting OK. In November a broker server error on an exit order left the position stuck in \"exit pending\" because the bot treated the broker's \"order not present\" response as not yet filled. The fixes include retrying and alerting on broker connection failures, stopping loudly in live mode when no broker is present, and counting only a confirmed fill as an exit.",
   "brief_source": "16e898ef05bc31a5",

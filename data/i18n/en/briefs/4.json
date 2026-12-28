@@ -1,4 +1,9 @@
 {
+ "40042c8b6d1583a9": {
+  "brief": "BurnGuard runs locally and watches Claude Code transcripts to detect runaway spending by AI coding agents. It caps subagent spawns, counting Task/Agent calls and subagent turns in a 10-minute sliding window, and denies new spawns while leaving Read and Edit working. It enforces a $15 per-session budget, a $60 daily budget, a $3/min burn-rate warning and an $8/min hard stop, returning a deny decision that tells the agent to hand control back. It also flags repeated identical Bash, Edit or Write calls four or more times in 10 minutes, reports cache misses that bill cached context as fresh input, and warns when ANTHROPIC_API_KEY is set while logged in to Max, with an option to strip the key or pass a print-mode budget. Hook installation backs up ~/.claude/settings.json and preserves existing hooks, and uninstall-hooks reverses it.",
+  "brief_source": "90503998ac675c01",
+  "written_at": "2026-12-28T05:11:50.789602+00:00"
+ },
  "4012272751c6d9f4": {
   "brief": "Hyland and AWS built a prototype on Amazon Bedrock AgentCore to govern AI agents, addressing who approved an agent, what it may access, and who can pause or stop it. Each agent version gets a signed passport naming the version, the actions it may take, and the approver. AgentCore Gateway supplies two checkpoints, one before the agent starts and one before each tool call, with interceptor functions verifying the passport and Policy in Amazon Bedrock AgentCore deciding whether each call runs. Both checkpoints sit outside the agent's own code, so enforcement does not depend on the agent's behavior. Once a version is stopped or its passport expires, both checkpoints refuse its new calls.",
   "brief_source": "42b003dc64b28eca",
