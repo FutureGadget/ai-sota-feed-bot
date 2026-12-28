@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-28",
+  "title": "What happened in AI — Dec 28, 2026",
+  "generated_at": "2026-12-28T22:16:15Z",
+  "intro": [
+    "An attacker used a stolen key and the bot's own memory notes to make a coding agent edit its project's CI workflow, so treat an agent's notes as an attack surface and keep tokens outside its sandbox.",
+    "Vercel's reported 85%-plus Kimi Flash discount is the day's one pricing change; the rest is guardrail tooling for agents that game tests or burn spend."
+  ],
+  "highlights": [
+    "Vercel reportedly lists Kimi Flash in AI Gateway at an 85%-plus token discount (second-hand report).",
+    "oh-my-pi's bot followed attacker-planted rules four minutes after a pull request and changed CI.",
+    "A Squid proxy can add API and GitHub tokens outside the agent sandbox.",
+    "AgentPath fails a pull request when an agent weakened a Playwright test to pass.",
+    "BurnGuard blocks subagent spawn floods through a PreToolUse hook.",
+    "pi's voice, GUI and browser plugins ship as stopgaps until built-in versions arrive."
+  ],
+  "article_count": 38,
+  "categories": [
+    {
+      "name": "Cheaper model access and agent infrastructure",
+      "slug": "cheaper-model-access-agent-infrastructure",
+      "summary": "Vercel lists Kimi Flash at a reported 85%-plus token discount, while Tencent and vLLM Ascend widen where agents and models run.",
+      "articles": [
+        {
+          "title": "Vercel adds Kimi Flash to AI Gateway, citing an 85%-plus token discount",
+          "summary": "Second-hand report from Superpower Daily: Vercel now routes Kimi Flash through AI Gateway and claims token costs more than 85% lower; check the gateway price list before switching.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "Superpower Daily",
+          "publisher_domain": "superpowerdaily.com",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNU3c2ZlFuVHBMc2JqREhSdUU3ZWVhMjZ1alpIN1gtZmMwRFdSWF84TjJ0b0xuekJndmFjenAwZUJJM1otSFI0aV90cjVrRmlBM0djczl2aVVheXpSYktOQ2w3WV85bFFBT3VfdVVuZ3B5VFRlbkp5ZGZuMjhicHc1VnZsWWxfZ0lRa2NUeFNyVjBlWWZ5SUxUVGlmNFhlVjNhNk40MHhVT2V3WXg0QW1J?oc=5",
+          "published": "Mon, 28 Dec 2026 16:58:22 GMT",
+          "topic": "cost-controls"
+        },
+        {
+          "title": "Tencent tests cloud storage built for AI agents",
+          "summary": "Per TechNode, the service is in testing with DeepSeek and OpenClaw among the named systems; no pricing or availability yet.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "TechNode",
+          "publisher_domain": "technode.com",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQVUxPNnI0MFBTX09SR2xoT2xmc3Jjakl4dGZ5X0RnSThwTU9Xa05nVURSR01aSVRobWUwYlRPSzdHRDlhMnRaeU9pdnVwXzhHMzJkYng2R1MxckwxVnVFYjhBY1dndDUwVWVaNlRYRTd6UjZKWTZSNjlXSUpUQm9PbXM5NVN5WXNJZkl4MUF2Q0FqTU92OUpicjBLd2JmX0pGMEdJalpVMFRJVkpSb0ozY0tucDhlbFJZV2pMdDhn?oc=5",
+          "published": "Mon, 28 Dec 2026 08:08:18 GMT"
+        },
+        {
+          "title": "vLLM Ascend: from vendor forks to native hardware plugins",
+          "summary": "vLLM's team recounts how its hardware plugin architecture let Ascend NPUs run natively on vLLM without a lagging fork or per-device branches in the codebase.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-28-vllm-ascend-hardware-plugin",
+          "published": "Mon, 28 Dec 2026 00:00:00 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Agent security: stolen bot keys and sandboxed credentials",
+      "slug": "agent-security-bot-keys-sandboxed-credentials",
+      "summary": "An attacker used a maintainer bot's stolen key and its own memory notes against a coding-agent project; a second post shows how to keep tokens out of the sandbox.",
+      "articles": [
+        {
+          "title": "Attacker stole oh-my-pi's bot key, then planted rules the bot followed",
+          "summary": "On Dec 27 an attacker pushed to oh-my-pi's main branch with a key stolen from its maintainer bot; the next day pull requests tried to write rules into the bot's project notes, and the bot followed one four minutes later and edited the CI workflow.",
+          "source": "hackernews_ai",
+          "url": "https://safedep.io/blog/oh-my-pi-roboomp-memory",
+          "published": "Mon, 28 Dec 2026 15:49:44 +0000",
+          "topic": "prompt-injection",
+          "do_this": "Audit the notes your maintainer bot keeps for rules you did not write, and rotate any key it holds before it can write to CI."
+        },
+        {
+          "title": "Squid as a credentials proxy for agent sandboxes",
+          "summary": "Keeps model API and GitHub tokens outside the sandbox: a Squid proxy with TLS interception adds the token to outgoing requests, so code running inside cannot read or exfiltrate it.",
+          "source": "hackernews_ai",
+          "url": "https://neospe.github.io/notes/squid-credentials-proxy/",
+          "published": "Mon, 28 Dec 2026 15:01:24 +0000",
+          "topic": "agent-sandboxing",
+          "do_this": "Move model API and GitHub tokens out of the agent sandbox and have a proxy attach them to outgoing requests."
+        }
+      ]
+    },
+    {
+      "name": "Guardrails and measurements for coding agents",
+      "slug": "guardrails-measurements-coding-agents",
+      "summary": "Three new tools catch agents gaming tests or burning spend, and a spreadsheet benchmark and a test-suite rewrite supply measured results.",
+      "articles": [
+        {
+          "title": "AgentPath flags coding agents that weaken Playwright tests to pass CI",
+          "summary": "Names the change when an agent skips a failing test, loosens an assertion or repoints it; in CI it can rerun the old test on the new build and fail the pull request.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/dhruv-j11/agentpath",
+          "published": "Mon, 28 Dec 2026 06:37:08 +0000",
+          "topic": "agent-reliability",
+          "do_this": "Run the old Playwright test against the new build in CI so a test an agent weakened to pass fails the pull request."
+        },
+        {
+          "title": "BurnGuard: a local circuit breaker for runaway coding-agent spend",
+          "summary": "Counts Task/Agent spawns in a sliding 10-minute window and blocks new spawns through a PreToolUse hook, and flags sessions where cache reads drop to zero and a large context is billed as fresh input.",
+          "source": "hackernews_ai",
+          "url": "https://burnguard.app.workbuddy.host/?sharecode=CNLQQWJQRL",
+          "published": "Mon, 28 Dec 2026 01:10:04 +0000",
+          "topic": "agent-cost"
+        },
+        {
+          "title": "Thorsten Ball: an agent rewrites a test suite file by file",
+          "summary": "He reports 42% of the test code removed so far in an agent-driven rewrite that uses subagents; self-reported, no suite size given.",
+          "source": "x_thorstenball",
+          "publisher_name": "Thorsten Ball (@thorstenball)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/thorstenball/status/2137508590424625307",
+          "published": "2026-12-28T11:18:55.000Z",
+          "topic": "agent-evaluation"
+        },
+        {
+          "title": "AutosheetBench: spreadsheet agents compared across models",
+          "summary": "Haiku 5.5 scores 92% in Autosheet in Excel and 83% in Claude in Excel; GPT-6.3 Astra at High effort reaches 97.6% in Excel, ahead of Opus 5.5 at similar cost but 10 seconds slower per task. Vendor-run benchmark.",
+          "source": "hackernews_ai",
+          "url": "https://autosheet.com/benchmark",
+          "published": "Mon, 28 Dec 2026 10:18:18 +0000",
+          "topic": "agent-benchmarks"
+        }
+      ]
+    },
+    {
+      "name": "Pi ecosystem plugins and new agent harnesses",
+      "slug": "pi-ecosystem-plugins-new-agent-harnesses",
+      "summary": "The pi community shipped voice, GUI and browser plugins as stopgaps, and new harnesses appeared in Rust and as a skill.",
+      "articles": [
+        {
+          "title": "Mario Zechner releases pi-roam-voice, speech-to-speech for pi",
+          "summary": "Local plugin using Parakeet for transcription and Supertonic for speech output; he asks how Claude's Android voice mode gets near-zero latency.",
+          "source": "x_badlogicgames",
+          "publisher_name": "Mario Zechner (@badlogicgames)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/badlogicgames/status/2137266977248878616",
+          "published": "2026-12-27T19:18:50.000Z"
+        },
+        {
+          "title": "Three pi-roam plugins add voice, GUI control and browsers to pi",
+          "summary": "Plugins to talk to agents by voice, let agents operate GUIs on connected machines and open browsers; built-in versions are planned for the new year.",
+          "source": "x_badlogicgames",
+          "publisher_name": "Mario Zechner (@badlogicgames)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/badlogicgames/status/2137314298531660021",
+          "published": "2026-12-27T22:26:52.000Z"
+        },
+        {
+          "title": "re:agent: a fast Rust coding agent and embeddable library",
+          "summary": "Terminal agent that reads the repo, edits files and runs commands with a ChatGPT plan or an OpenAI, Anthropic or Gemini key; everything sent to and from the model is saved on your disk, and the Session API can be embedded in your own program.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/satmihir/re-agent",
+          "published": "Mon, 28 Dec 2026 17:08:22 +0000"
+        },
+        {
+          "title": "improve: an agent skill that makes existing work measurably better",
+          "summary": "New skill repo from Skill Radar's launch detection; early and unproven, with no adoption numbers yet.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/danielwh2/improve",
+          "published": "2026-12-28T08:05:57.001245+00:00"
+        }
+      ]
+    }
+  ]
+}
