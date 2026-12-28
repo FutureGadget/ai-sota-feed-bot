@@ -799,6 +799,11 @@
   "brief_source": "60354193b821d8a3",
   "written_at": "2026-12-23T01:12:23.166075+00:00"
  },
+ "4f8b27ab4210902c": {
+  "brief": "文章指出，代理式系統中標記工單這類簡單決策，若交給 LLM 逐 token 生成完整回應，會拖慢速度。System one 模型只產生單一輸出，可降低模型伺服器成本與呼叫端服務的延遲；Amazon 團隊以 Strands Decider 取代 Claude Sonnet 進行工單標記，成本降低 98%，每次呼叫快 78%。本文說明如何在 AWS 上託管 Strands Decider v2，先分析影響成本與延遲的因素，包括請求結構、模型大小與硬體選擇。接著比較 Amazon SageMaker AI、AWS Lambda、Amazon EKS 與 Amazon EC2 四種部署方式，最後提供逐步的選型指南。Strands Decider 以 Gemma 4 為基礎，經訓練後透過對選項評分而非生成文字來回答，同一狀態下的多個問題只需讀取一次狀態，同時到達的請求也會合併處理。",
+  "brief_source": "6437f730a4c523bb",
+  "written_at": "2026-12-28T22:51:37.812459+00:00"
+ },
  "4f8ebd050d2ff884": {
   "brief": "端到端駕駛策略多以人類資料進行行為複製（BC）訓練，但實際自行駕駛時，小錯誤可能使策略進入示範資料很少涵蓋的狀態，導致誤差累積。閉環訓練可解決此落差，卻因缺乏可擴展的基礎設施，且 flow-matching（FM）動作頭的訓練方法不易掌握而少見。研究團隊建置了可擴展、與模型無關的閉環訓練基礎設施，並證明 FM 策略可透過 Flow-GRPO 與閉環監督式微調（CL-SFT）有效進行後訓練。他們進一步提出 Corrected Self-Distillation（CSD），其中 Reward CSD（R-CSD）會依場景幾何與已記錄的其他參與者未來軌跡檢查策略自身的規劃，修復或重新設定失敗的規劃後再用於蒸餾。在 AlpaSim 模擬器中，R-CSD 使 Alpamayo 2 Edge 每次事故的平均行駛距離提升 2.6 倍，停止標誌情境的成功率提升 6 倍，所用算力不到 BC 預算的 3%。",
   "brief_source": "8866e6d9e5fcf18d",
