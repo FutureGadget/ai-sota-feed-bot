@@ -30,9 +30,9 @@ Schema: `config/wiki_schema.md`.
   - theme `correcting-judge-error` — Measuring judge error and correcting scores for it (5)
 
 ### security
-- [prompt-injection](obstacles/prompt-injection.md) — Untrusted input and tools can hijack an agent (109 entries, updated 2026-12-24)
+- [prompt-injection](obstacles/prompt-injection.md) — Untrusted input and tools can hijack an agent (110 entries, updated 2026-12-28)
   → solutions: agent-sandboxing
-  - theme `injection-paths` — New paths for injected instructions (24)
+  - theme `injection-paths` — New paths for injected instructions (25)
   - theme `model-defenses` — Guardrail models, model hardening, and how defenses are measured (21)
   - theme `harness-controls` — Permissions, approvals, and sandboxes in the agent harness (21)
   - theme `agent-authorization` — Agents as identities with scoped, per-action authorization (21)
@@ -104,12 +104,12 @@ Schema: `config/wiki_schema.md`.
   - theme `caching-and-filtering` — Caching and pre-filtering cut fixed overhead (5)
 
 ### latency
-- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (102 entries, updated 2026-12-27)
+- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (103 entries, updated 2026-12-28)
   → solutions: context-compaction, speculative-decoding
   - theme `agent-traffic` — Scheduling, batching, and routing for agent-shaped traffic (12)
   - theme `kv-state` — KV state: compress it, offload it, shard it, reuse it (27)
   - theme `engine-architecture` — Disaggregated and specialized serving engines (23)
-  - theme `day-0-support` — Day-0 serving for new models and hardware (16)
+  - theme `day-0-support` — Day-0 serving for new models and hardware (17)
   - theme `less-work-per-step` — Less work per step: small models, shorter prompts, faster drafting (12)
   - theme `beyond-the-engine` — Latency outside the model: tools, cold starts, and voice (12)
 - [speculative-decoding](solutions/speculative-decoding.md) — Speculative decoding: draft cheaply, verify in parallel (21 entries, updated 2026-12-22)

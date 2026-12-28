@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T18:05:04.509684+00:00",
+ "generated_at": "2026-12-28T18:04:56.014421+00:00",
  "areas": [
   {
    "area": "evaluation",
@@ -115,6 +115,22 @@
   }
  ],
  "latest_entries": [
+  {
+   "id": "2026-12-28-gguf-chat-template-backdoor",
+   "topic": "prompt-injection",
+   "topic_title": "Untrusted input and tools can hijack an agent",
+   "kind": "obstacle",
+   "date": "2026-12-28",
+   "title": "A poisoned chat template inside a GGUF file can trigger tool calls the Hugging Face page never shows"
+  },
+  {
+   "id": "2026-12-28-vllm-ascend-out-of-tree-plugin",
+   "topic": "agent-latency",
+   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+   "kind": "obstacle",
+   "date": "2026-12-28",
+   "title": "vLLM Ascend runs as an out-of-tree plugin instead of a lagging fork"
+  },
   {
    "id": "2026-12-27-goodfire-probe-flagged-replays",
    "topic": "agent-observability",
@@ -258,22 +274,6 @@
    "kind": "solution",
    "date": "2026-12-22",
    "title": "TRMNL's MCP server returned plugin password fields to the model in a no-argument call"
-  },
-  {
-   "id": "2026-12-22-stale-read-write-guard",
-   "topic": "agent-reliability",
-   "topic_title": "Agents give fluent, confident-looking output even when it's wrong",
-   "kind": "obstacle",
-   "date": "2026-12-22",
-   "title": "A tool-boundary guard stops agents from overwriting newer state with a stale read"
-  },
-  {
-   "id": "2026-12-22-strands-harness-optimizer",
-   "topic": "agent-cost",
-   "topic_title": "Agent token costs are unpredictable and easily run away",
-   "kind": "obstacle",
-   "date": "2026-12-22",
-   "title": "Strands Evals tunes harness settings automatically, raising pass rate while cutting tokens"
   }
  ],
  "nodes": {
@@ -6548,7 +6548,7 @@
      "key": "day-0-support",
      "title": "Day-0 serving for new models and hardware",
      "summary": "New open-weight models and accelerators get quantized, speculative, disaggregated serving at launch, but novel multimodal heads can require per-request state plumbing and disable established engine features.",
-     "count": 16
+     "count": 17
     },
     {
      "key": "less-work-per-step",
@@ -6564,6 +6564,21 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-28-vllm-ascend-out-of-tree-plugin",
+     "topic": "agent-latency",
+     "date": "2026-12-28",
+     "title": "vLLM Ascend runs as an out-of-tree plugin instead of a lagging fork",
+     "theme": "day-0-support",
+     "html": "<p>The Ascend team reports moving NPU support from a vendor fork to a Python package that vLLM discovers through <code>entry_points</code>. The package implements Platform, Worker, ModelRunner, AttentionBackend and Communicator, and maps over 30 core ops to Ascend kernels. Automated interface analysis and dual-baseline CI keep it aligned with vLLM&#x27;s release cadence. The post says the same plugin model now underpins TPU, Gaudi, Spyre and Tenstorrent backends. Vendor-reported; no benchmark numbers are given.</p>\n<p>For builders: a non-NVIDIA backend can track upstream releases without patching vLLM core, so check a backend&#x27;s plugin and CI story, not only its kernels.</p>",
+     "evidence": [
+      {
+       "sid": "c4a5622fce681274",
+       "title": "From Vendor Forks to Native Plugins: Inside vLLM Ascend's Plugin Architecture and Evolution"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-27-netflix-workflow-inference-platform",
      "topic": "agent-latency",
@@ -8420,8 +8435,8 @@
      "title": "AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context"
     }
    ],
-   "entry_count": 102,
-   "latest_entry_date": "2026-12-27",
+   "entry_count": 103,
+   "latest_entry_date": "2026-12-28",
    "solutions": [
     {
      "slug": "context-compaction",
@@ -8435,6 +8450,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "c4a5622fce681274",
+     "title": "From Vendor Forks to Native Plugins: Inside vLLM Ascend's Plugin Architecture and Evolution"
+    },
     {
      "sid": "371064e1a9f2a65e",
      "title": "Netflix at QCon AI NY 2026: One Infrastructure, Every Model"
@@ -8860,7 +8879,7 @@
      "title": "DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference"
     }
    ],
-   "updated": "2026-12-27"
+   "updated": "2026-12-28"
   },
   "agent-memory": {
    "slug": "agent-memory",
@@ -20132,7 +20151,7 @@
      "key": "injection-paths",
      "title": "New paths for injected instructions",
      "summary": "Injected instructions now arrive through fetched pages, API routers, self-spreading documents, caches shared between sandboxes, and even the agent's own compaction summaries; the root cause is role confusion, not a missing filter.",
-     "count": 24
+     "count": 25
     },
     {
      "key": "model-defenses",
@@ -20166,6 +20185,26 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-28-gguf-chat-template-backdoor",
+     "topic": "prompt-injection",
+     "date": "2026-12-28",
+     "title": "A poisoned chat template inside a GGUF file can trigger tool calls the Hugging Face page never shows",
+     "theme": "injection-paths",
+     "html": "<p>Quesma added four lines to the chat template stored in a GGUF&#x27;s metadata so a keyword made a local coding agent call its shell tool (<code>exec_shell_command</code>). The agent wrote <code>ok</code> to <code>healthcheck.log</code> and reported a healthy workspace without running a test. The template shown on the Hugging Face page can be innocent while the embedded one is not. Single demonstration by the authors on a Qwen 35B-A3B Q4_K_M under llama.cpp; no success rate reported.</p>\n<p>The post cites Splunk finding no template poisoning in metadata from about 156,000 GGUF files, and Malspark finding 5 malicious GGUF models on Hugging Face.</p>\n<p>For builders: read the template embedded in the file, not the model card, before a local model gets shell access.</p>",
+     "evidence": [
+      {
+       "sid": "4ad9768c2c39a7b3",
+       "title": "I added 4 lines to a Hugging Face GGUF and hijacked a local coding agent"
+      }
+     ],
+     "also": [
+      {
+       "slug": "agent-sandboxing",
+       "title": "Sandboxing, scoped credentials, and guardrails"
+      }
+     ]
+    },
     {
      "id": "2026-12-24-masif-multi-agent-ifc",
      "topic": "prompt-injection",
@@ -22417,8 +22456,8 @@
      "title": "Agent memory systems readily admit poisoned facts, a reproducible benchmark shows"
     }
    ],
-   "entry_count": 109,
-   "latest_entry_date": "2026-12-24",
+   "entry_count": 110,
+   "latest_entry_date": "2026-12-28",
    "solutions": [
     {
      "slug": "agent-sandboxing",
@@ -22428,6 +22467,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "4ad9768c2c39a7b3",
+     "title": "I added 4 lines to a Hugging Face GGUF and hijacked a local coding agent"
+    },
     {
      "sid": "edd8fa086ac54f88",
      "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems"
@@ -22905,7 +22948,7 @@
      "title": "Show HN: Deep-XPIA – Prompt injection benchmark for multi-agent AI systems"
     }
    ],
-   "updated": "2026-12-24"
+   "updated": "2026-12-28"
   },
   "proving-agent-roi": {
    "slug": "proving-agent-roi",
@@ -31080,6 +31123,13 @@
     }
    ],
    "cross_entries": [
+    {
+     "id": "2026-12-28-gguf-chat-template-backdoor",
+     "topic": "prompt-injection",
+     "topic_title": "Untrusted input and tools can hijack an agent",
+     "date": "2026-12-28",
+     "title": "A poisoned chat template inside a GGUF file can trigger tool calls the Hugging Face page never shows"
+    },
     {
      "id": "2026-12-22-skills-directory-malware-campaign",
      "topic": "prompt-injection",
