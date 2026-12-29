@@ -283,7 +283,9 @@ ask lands where the reader just got value, without a second page load.
 - **Same contract as `/subscribe`.** Posts `{ email, weekly_only: false, hp,
   reader_id }` to `/api/subscribe`; a filled honeypot gets the neutral success
   UI without counting; success sets `ai_feed_email_subscribed_v1` and the
-  nudge-done key. "weekly only" links to `/subscribe` for the cadence choice.
+  nudge-done key. "weekly only" links to the page's own signup page with `?cadence=weekly`,
+  which preselects the weekly recap alone there; any other visit starts on
+  both emails.
 - **Already subscribed.** When this browser is marked subscribed, the CTA is
   hidden instead of asking again.
 - **Under the daily summary (`daily_top`, 2026-12-29).** The daily recap asks
