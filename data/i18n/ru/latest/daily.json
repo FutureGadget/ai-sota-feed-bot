@@ -1,164 +1,181 @@
 {
-  "date": "2026-12-28",
-  "title": "ИИ за день, 28 декабря: ключ бота украли, CI изменили",
-  "generated_at": "2026-12-28T22:16:15Z",
+  "date": "2026-12-29",
+  "title": "ИИ за день, 29 декабря: модель вызывает инструменты, пока слушает",
+  "generated_at": "2026-12-29T22:16:02Z",
   "intro": [
-    "Атакующий с украденным ключом и записями в памяти самого бота заставил кодингового агента изменить CI-воркфлоу проекта. Записи агента — поверхность атаки, а токены стоит держать вне песочницы.",
-    "Сообщение о скидке более 85% на токены Kimi Flash в Vercel — единственное изменение цен за день. Остальное — защитные инструменты против агентов, которые подгоняют тесты или сжигают бюджет."
+    "MiniCPM-o 5.5 вызывает инструменты прямо во время приёма входа через vLLM-Omni Realtime. Клиенту нужно проверять вызовы каждую секунду входа, а не после первого аудиофрагмента.",
+    "По данным vLLM, запросы агентов ждали в очереди почти 20 секунд при 95% попаданий в кэш. Бенчмарк песочниц показал, что в microVM дорого не запуск, а файловый ввод-вывод в общем каталоге."
   ],
   "highlights": [
-    "Vercel, по вторичному сообщению, добавила Kimi Flash в AI Gateway со скидкой на токены более 85%.",
-    "Бот oh-my-pi через 4 минуты после pull request выполнил подброшенное правило и изменил CI.",
-    "Прокси Squid может подставлять токены API и GitHub снаружи песочницы агента.",
-    "AgentPath проваливает pull request, если агент ослабил тест Playwright ради зелёного CI.",
-    "BurnGuard через хук PreToolUse останавливает лавину подагентов.",
-    "Плагины pi для голоса, GUI и браузера — временная мера до встроенных версий."
+    "MiniCPM-o 5.5 выдаёт вызовы инструментов во время приёма звука; клиент, который ждёт аудио, может их пропустить.",
+    "Kimi K3.2 Flash, по сообщениям, стоит $0,30 за вход при контексте в 1M токенов (из вторых рук).",
+    "vLLM-Router сократил время до первого токена с 21,23 до 15,65 с при тех же 95% попаданий в кэш.",
+    "MAGI-2 на vLLM-Omni сэкономила 84,01 GiB памяти GPU с экспертами в NVFP4.",
+    "В песочницах microVM распаковка файлов занимает около 2,6 с на блочном устройстве и до 86,8 с через virtiofs.",
+    "Aperture детерминированно проверяет pull request'ы агентов, включая ослабленные тесты."
   ],
-  "article_count": 38,
+  "article_count": 56,
   "categories": [
     {
-      "name": "Дешёвый доступ к моделям и инфраструктура агентов",
-      "slug": "cheaper-model-access-agent-infrastructure",
-      "summary": "Vercel, по сообщению, продаёт токены Kimi Flash со скидкой более 85%, а Tencent и vLLM Ascend расширяют среду для агентов и моделей.",
+      "name": "Изменения в моделях и API",
+      "slug": "model-and-api-changes",
+      "summary": "MiniCPM-o 5.5 вызывает инструменты посреди потока в vLLM-Omni. Цена Kimi K3.2 Flash и десктопный клиент DeepSeek Harness пришли в пересказах из вторых рук.",
       "articles": [
         {
-          "title": "Vercel добавила Kimi Flash в AI Gateway со скидкой на токены более 85%",
-          "summary": "Вторичное сообщение Superpower Daily: Vercel подключила Kimi Flash через AI Gateway и заявляет о снижении стоимости токенов более чем на 85%. Перед переходом сверьтесь с прайсом шлюза.",
+          "title": "MiniCPM-o 5.5 вызывает инструменты, пока слушает; сервинг через vLLM-Omni Realtime",
+          "summary": "На каждую секунду входа модель принимает два решения: говорить ли и вызывать ли инструмент. Клиент, который ждёт первый аудиофрагмент перед проверкой вызовов, может пропустить запрос.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-29-minicpm-o-5-5",
+          "published": "Tue, 29 Dec 2026 00:00:00 GMT",
+          "topic": "tool-use",
+          "do_this": "Проверять события вызова инструментов в каждой односекундной единице сессии vLLM-Omni Realtime и держать список инструментов неизменным всю сессию",
+          "do_this_quote": "If a client waits for the first audio chunk before checking for tool calls, it can miss a request entirely. ... Keep slot_protocol enabled, omit initial_user_text and keep the tool list fixed for the session."
+        },
+        {
+          "title": "API Kimi K3.2 Flash запущен: $0,30 за вход, контекст 1M токенов",
+          "summary": "Сообщение из вторых рук от OrcaRouter: $0,30 за единицу входа и окно в 1M токенов. Перед переключением трафика единицу и тариф нужно сверить на странице цен Moonshot.",
           "source": "search_cn_open_weight_labs",
-          "publisher_name": "Superpower Daily",
-          "publisher_domain": "superpowerdaily.com",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNU3c2ZlFuVHBMc2JqREhSdUU3ZWVhMjZ1alpIN1gtZmMwRFdSWF84TjJ0b0xuekJndmFjenAwZUJJM1otSFI0aV90cjVrRmlBM0djczl2aVVheXpSYktOQ2w3WV85bFFBT3VfdVVuZ3B5VFRlbkp5ZGZuMjhicHc1VnZsWWxfZ0lRa2NUeFNyVjBlWWZ5SUxUVGlmNFhlVjNhNk40MHhVT2V3WXg0QW1J?oc=5",
-          "published": "Mon, 28 Dec 2026 16:58:22 GMT",
+          "publisher_name": "OrcaRouter",
+          "publisher_domain": "orcarouter.ai",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9aNE9yQ2d4b1BVT2x5UHo4NnFZNjFWMzgwRVpJbTFaZE1VandaZTA4WmxpendRMmM4NUs5SXVYOFdlVU9lRGdGR0kzVEFCcDF4TlFoVzRVdWdXX1lxUHdJMjBobjd3dw?oc=5",
+          "published": "Mon, 28 Dec 2026 19:31:23 GMT",
           "topic": "cost-controls"
         },
         {
-          "title": "Tencent тестирует облачное хранилище для ИИ-агентов",
-          "summary": "По данным TechNode, сервис в тесте, среди названных систем — DeepSeek и OpenClaw; цен и сроков пока нет.",
+          "title": "DeepSeek Harness выпустила официальный десктопный клиент для Linux",
+          "summary": "По данным 36Kr, клиент для Linux не требует настройки окружения и позволяет распределять работу между несколькими моделями. Отдельное сообщение добавляет к v0.4.0-rc.1 сборки Linux AppImage и Windows ARM64.",
           "source": "search_cn_open_weight_labs",
-          "publisher_name": "TechNode",
-          "publisher_domain": "technode.com",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQVUxPNnI0MFBTX09SR2xoT2xmc3Jjakl4dGZ5X0RnSThwTU9Xa05nVURSR01aSVRobWUwYlRPSzdHRDlhMnRaeU9pdnVwXzhHMzJkYng2R1MxckwxVnVFYjhBY1dndDUwVWVaNlRYRTd6UjZKWTZSNjlXSUpUQm9PbXM5NVN5WXNJZkl4MUF2Q0FqTU92OUpicjBLd2JmX0pGMEdJalpVMFRJVkpSb0ozY0tucDhlbFJZV2pMdDhn?oc=5",
-          "published": "Mon, 28 Dec 2026 08:08:18 GMT"
-        },
+          "publisher_name": "36Kr",
+          "publisher_domain": "eu.36kr.com",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9oLWRPN011V1NQN09FdmdRemhiVW9sMlZJbEY5bnNxMHZ4TzNSZEtmMDlHT01LX2RkZ3NPckZLNjdrbHhTRXl0cm9wbnpuNmplZ3pN?oc=5",
+          "published": "Tue, 29 Dec 2026 07:23:09 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Сервинг агентных нагрузок: очереди, память, скорость",
+      "slug": "serving-agent-workloads",
+      "summary": "По собственным замерам vLLM, трафик агентов стоит в очередях даже при 95% попаданий в кэш. Остальные посты про сервинг сообщают об экономии памяти и токенов.",
+      "articles": [
         {
-          "title": "vLLM Ascend: от вендорских форков к нативным аппаратным плагинам",
-          "summary": "Команда vLLM рассказывает, как архитектура аппаратных плагинов позволила запускать Ascend NPU в vLLM нативно, без отстающего форка и веток под каждое устройство.",
+          "title": "vLLM-Router планирует агентные программы целиком и сокращает ожидание первого токена на 5,58 с",
+          "summary": "Доля попаданий в кэш осталась около 95% в обеих сборках, но среднее время до первого токена на 16 GPU H20-3e упало с 21,23 до 15,65 с. Сквозная задержка изменилась лишь на 1,71% (собственный прогон vLLM, экспериментальная сборка).",
           "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-28-vllm-ascend-hardware-plugin",
-          "published": "Mon, 28 Dec 2026 00:00:00 GMT"
-        }
-      ]
-    },
-    {
-      "name": "Безопасность агентов: украденные ключи ботов и песочницы",
-      "slug": "agent-security-bot-keys-sandboxed-credentials",
-      "summary": "Атакующий использовал украденный ключ бота-мейнтейнера и его заметки против проекта с кодинговым агентом; вторая заметка показывает, как держать токены вне песочницы.",
-      "articles": [
-        {
-          "title": "Атакующий украл ключ бота oh-my-pi и подбросил правила, которым бот последовал",
-          "summary": "27 декабря атакующий отправил коммит в main oh-my-pi с ключом, украденным у бота-мейнтейнера. На следующий день pull request пытались записать правила в заметки бота о проекте, и через 4 минуты бот выполнил одно из них и изменил CI-воркфлоу.",
-          "source": "hackernews_ai",
-          "url": "https://safedep.io/blog/oh-my-pi-roboomp-memory",
-          "published": "Mon, 28 Dec 2026 15:49:44 +0000",
-          "topic": "prompt-injection",
-          "do_this": "Проверить заметки бота-мейнтейнера на правила, которых вы не писали, и заменить его ключи до записи в CI"
+          "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling",
+          "published": "Mon, 28 Dec 2026 00:00:00 GMT",
+          "topic": "agent-latency"
         },
         {
-          "title": "Squid как прокси учётных данных для песочниц агентов",
-          "summary": "Токены API модели и GitHub остаются вне песочницы: прокси Squid с перехватом TLS добавляет токен к исходящим запросам, так что код внутри не может его прочитать или вынести.",
-          "source": "hackernews_ai",
-          "url": "https://neospe.github.io/notes/squid-credentials-proxy/",
-          "published": "Mon, 28 Dec 2026 15:01:24 +0000",
-          "topic": "agent-sandboxing",
-          "do_this": "Вынести токены API модели и GitHub из песочницы агента и поручить прокси добавлять их к исходящим запросам"
-        }
-      ]
-    },
-    {
-      "name": "Защита и измерения для кодинговых агентов",
-      "slug": "guardrails-measurements-coding-agents",
-      "summary": "Три новых инструмента ловят агентов, подгоняющих тесты или сжигающих бюджет, а бенчмарк таблиц и переписывание тестов дают измеренные результаты.",
-      "articles": [
-        {
-          "title": "AgentPath ловит агентов, ослабивших тесты Playwright ради прохождения CI",
-          "summary": "Показывает изменение, когда агент пропускает упавший тест, ослабляет проверку или меняет цель. В CI он может прогнать старый тест на новой сборке и провалить pull request.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/dhruv-j11/agentpath",
-          "published": "Mon, 28 Dec 2026 06:37:08 +0000",
-          "topic": "agent-reliability",
-          "do_this": "Прогонять в CI старый тест Playwright на новой сборке, чтобы ослабленный агентом тест проваливал pull request"
+          "title": "vLLM-Omni получила поддержку MAGI-2 на 482B параметров с первого дня",
+          "summary": "Замена экспертов с BF16 на NVFP4 на восьми B300 уменьшила пиковую память GPU на 84,01 GiB. Время генерации почти не изменилось (с 113,36 до 111,58 с, по одному прогону).",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+          "published": "Tue, 29 Dec 2026 00:00:00 GMT"
         },
         {
-          "title": "BurnGuard: локальный предохранитель от разгона трат кодингового агента",
-          "summary": "Считает запуски Task/Agent в скользящем окне 10 минут и блокирует новые через хук PreToolUse, а также отмечает сессии, где чтение кэша падает до нуля и большой контекст тарифицируется как новый ввод.",
+          "title": "Ранний выход по лог-шансам сокращает токены рассуждения до 48,6%",
+          "summary": "Репозиторий заявляет об отсутствии потери точности и ускорении в 1,74 раза на vLLM. Обе цифры автор сообщает сам.",
           "source": "hackernews_ai",
-          "url": "https://burnguard.app.workbuddy.host/?sharecode=CNLQQWJQRL",
-          "published": "Mon, 28 Dec 2026 01:10:04 +0000",
+          "url": "https://github.com/Thoybur-Rohman/llm-overthinking",
+          "published": "Tue, 29 Dec 2026 15:39:08 +0000",
           "topic": "agent-cost"
         },
         {
-          "title": "Thorsten Ball: агент переписывает набор тестов файл за файлом",
-          "summary": "По его словам, при переписывании с подагентами уже удалено 42% тестового кода. Данные собственные, размер набора не указан.",
-          "source": "x_thorstenball",
-          "publisher_name": "Thorsten Ball (@thorstenball)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/thorstenball/status/2137508590424625307",
-          "published": "2026-12-28T11:18:55.000Z",
-          "topic": "agent-evaluation"
-        },
-        {
-          "title": "AutosheetBench: агенты для таблиц на разных моделях",
-          "summary": "Haiku 5.5 набирает 92% в Autosheet в Excel и 83% в Claude in Excel. GPT-6.3 Astra с высоким усилием даёт 97,6% в Excel, опережая Opus 5.5 при близкой цене, но на 10 секунд медленнее на задачу. Бенчмарк вендора.",
-          "source": "hackernews_ai",
-          "url": "https://autosheet.com/benchmark",
-          "published": "Mon, 28 Dec 2026 10:18:18 +0000",
-          "topic": "agent-benchmarks"
+          "title": "vime v0.4.0 добавляет многоузловой асинхронный rollout для RL-обучения",
+          "summary": "Добавлены онлайн-спекулятивное декодирование, разреженная синхронизация дельт весов и нативная поддержка Ascend NPU; улучшена работа на AMD ROCm.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+          "published": "Tue, 29 Dec 2026 00:00:00 GMT"
         }
       ]
     },
     {
-      "name": "Плагины экосистемы pi и новые оболочки агентов",
-      "slug": "pi-ecosystem-plugins-new-agent-harnesses",
-      "summary": "Сообщество pi выпустило плагины голоса, GUI и браузера как временные, а ещё появились новые оболочки на Rust и в виде навыка.",
+      "name": "Обвязки агентов, песочницы и проверки PR",
+      "slug": "agent-harnesses-sandboxes-pr-gates",
+      "summary": "Замеренное сравнение песочниц и детерминированная проверка PR дают строителям агентов конкретные границы. Обвязка Microsoft утверждает, что минимальный дизайн обходит крупные кодинг-агенты.",
       "articles": [
         {
-          "title": "Mario Zechner выпустил pi-roam-voice — голосовой диалог для pi",
-          "summary": "Локальный плагин: Parakeet для распознавания, Supertonic для озвучки. Автор спрашивает, как голосовой режим Claude на Android добивается почти нулевой задержки.",
-          "source": "x_badlogicgames",
-          "publisher_name": "Mario Zechner (@badlogicgames)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/badlogicgames/status/2137266977248878616",
-          "published": "2026-12-27T19:18:50.000Z"
-        },
-        {
-          "title": "Три плагина pi-roam добавляют в pi голос, управление GUI и браузеры",
-          "summary": "Плагины позволяют говорить с агентами голосом, управлять GUI на подключённых машинах и открывать браузеры; встроенные версии планируют в новом году.",
-          "source": "x_badlogicgames",
-          "publisher_name": "Mario Zechner (@badlogicgames)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/badlogicgames/status/2137314298531660021",
-          "published": "2026-12-27T22:26:52.000Z"
-        },
-        {
-          "title": "re:agent: быстрый кодинговый агент на Rust и встраиваемая библиотека",
-          "summary": "Терминальный агент читает репозиторий, правит файлы и запускает команды с тарифом ChatGPT или ключом OpenAI, Anthropic или Gemini. Всё, что уходит модели и возвращается, хранится на вашем диске, а API Session можно встроить в свою программу.",
+          "title": "Бенчмарк песочниц для агентов: узкое место — файловый ввод-вывод microVM, а не запуск",
+          "summary": "На одной машине сравнили одиннадцать конфигураций. Запуск microVM занял 0,7–5,9 с; распаковка файлов — около 2,6 с на блочном устройстве и 12,7–86,8 с через virtiofs (авторы оговариваются: мало замеров, вложенная виртуализация).",
           "source": "hackernews_ai",
-          "url": "https://github.com/satmihir/re-agent",
-          "published": "Mon, 28 Dec 2026 17:08:22 +0000"
+          "url": "https://www.agentconnect.md/blog/agent-sandbox-microvm-benchmarks/",
+          "published": "Mon, 28 Dec 2026 22:08:14 +0000",
+          "topic": "agent-sandboxing",
+          "do_this": "Монтировать рабочее пространство песочницы microVM на блочное устройство гостя, а не через virtiofs: распаковка занимала около 2,6 с против 12,7–86,8 с",
+          "do_this_quote": "Unpacking the files, on the other hand, took about 2.6 seconds on every microVM block device we tested and anywhere from 12.7 to 86.8 seconds over virtiofs."
         },
         {
-          "title": "improve: навык агента, делающий существующее измеримо лучше",
-          "summary": "Новый репозиторий навыка из детектора запусков Skill Radar; ранний и непроверенный, цифр внедрения пока нет.",
+          "title": "Aperture проверяет pull request'ы агентов без вызова модели",
+          "summary": "Детерминированные открытые проверки указывают, в чём агент ошибся, включая изменение, ослабляющее тесты, и говорят, что проверить не удалось.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/Hankaws/aperture",
+          "published": "Tue, 29 Dec 2026 17:23:15 +0000",
+          "topic": "agent-reliability",
+          "do_this": "Добавить один шаг GitHub Action с Aperture в репозитории, где агенты открывают pull request'ы, чтобы ослабленные тесты отмечались до ревью"
+        },
+        {
+          "title": "Freehand от Microsoft даёт модели один bash-инструмент и контроль над собственным контекстом",
+          "summary": "Авторы утверждают, что на пяти бенчмарках обвязка обошла Codex, Claude Code, Gemini CLI, OpenCode, Pi и DeepSeek Harness при наименьшей стоимости (данные самих авторов). Рекомендуется использовать frontier-модель.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/microsoft/FreeHand",
+          "published": "Mon, 28 Dec 2026 19:39:05 +0000",
+          "topic": "agent-orchestration"
+        },
+        {
+          "title": "Patchbay показывает нагрузку на CPU и RAM сессий Claude Code, Codex и OpenCode в реальном времени",
+          "summary": "Читает только локальные транскрипты и не запускает, не останавливает и не меняет агента. Показывает субагентов каждой сессии, запущенные инструменты и то, чего сессия ждёт.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/ktataa/patchbay/tree/cpu-ram",
+          "published": "Tue, 29 Dec 2026 13:58:06 +0000",
+          "topic": "agent-observability"
+        },
+        {
+          "title": "phone-cli управляет реальными iPhone и Android из командной строки или через MCP",
+          "summary": "Для iOS 27 и новее Xcode не нужен. Свежий запуск, внешних замеров пока нет.",
           "source": "skill_radar_launches",
-          "url": "https://github.com/danielwh2/improve",
-          "published": "2026-12-28T08:05:57.001245+00:00"
+          "url": "https://github.com/lusor-ai/phone-cli",
+          "published": "2026-12-29T20:06:53.482625+00:00",
+          "topic": "mcp"
+        }
+      ]
+    },
+    {
+      "name": "Оценка и доверие к выводу агентов",
+      "slug": "evals-and-trust",
+      "summary": "Аудитор бенчмарков, извинение за скрытую проверку и прогноз про governance указывают на один пробел: строители пока не могут проверить, о чём докладывает их стек агентов.",
+      "articles": [
+        {
+          "title": "BenchAuditor тестирует сами бенчмарки",
+          "summary": "Новый открытый проект проверяет, измеряют ли бенчмарки ИИ то, что заявляют. Результатов в описании нет.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/Benchmarks-Last-Exam/BenchAuditor",
+          "published": "2026-12-29T20:06:53.482625+00:00",
+          "topic": "agent-benchmarks"
+        },
+        {
+          "title": "Addy Osmani извинился за проверку отпечатка системы в приложениях Claude",
+          "summary": "По его словам, проверка должна была быть прозрачнее, а её код оказался шире необходимого; тесты теперь отключены для всех (пост в X).",
+          "source": "x_addyosmani",
+          "publisher_name": "Addy Osmani (@addyosmani)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/addyosmani/status/2137782466043654191",
+          "published": "2026-12-29T05:27:12.000Z"
+        },
+        {
+          "title": "Harrison Chase: 2027 станет годом governance для агентов",
+          "summary": "Он цитирует коллегу: аутентификация, права и доступ к коннекторам теперь главные препятствия для результата агентов (мнение, пост в X).",
+          "source": "x_hwchase17",
+          "publisher_name": "Harrison Chase (@hwchase17)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/hwchase17/status/2137708657597112398",
+          "published": "2026-12-29T00:33:55.000Z"
         }
       ]
     }
   ],
   "video": {
-    "youtube_id": "VNxJoXws0ps",
-    "title": "LLM Digest Daily Explainer: Dec 28, 2026",
-    "duration_s": 129.2
+    "youtube_id": "Xwp2G0hkf1k",
+    "title": "LLM Digest Daily Explainer: Dec 29, 2026",
+    "duration_s": 139.2
   }
 }

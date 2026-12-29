@@ -1,164 +1,181 @@
 {
-  "date": "2026-12-28",
-  "title": "12月28日 AI 每日回顧：機器人金鑰被盜",
-  "generated_at": "2026-12-28T22:16:15Z",
+  "date": "2026-12-29",
+  "title": "12月29日 AI 每日回顧：模型邊聽邊呼叫工具",
+  "generated_at": "2026-12-29T22:16:02Z",
   "intro": [
-    "攻擊者利用被盜金鑰與機器人自身的記憶筆記，讓程式碼代理修改了專案的 CI 工作流程。代理的筆記是攻擊面，token 應放在沙箱之外。",
-    "據報導 Vercel 提供 Kimi Flash 的 token 折扣逾 85%，是當天唯一的價格變動。其餘多是防止代理竄改測試或燒錢的防護工具。"
+    "MiniCPM-o 5.5 透過 vLLM-Omni Realtime，在接收輸入的同時就能呼叫工具。用戶端必須每一秒輸入都檢查工具呼叫，而不是等第一段音訊。",
+    "vLLM 的路由器文章指出，即使快取命中率達 95%，代理請求仍在佇列中等了近 20 秒。沙箱基準測試則發現，microVM 的成本在共用目錄的檔案 I/O，而不是啟動時間。"
   ],
   "highlights": [
-    "二手報導稱 Vercel 在 AI Gateway 上架 Kimi Flash，token 折扣逾 85%。",
-    "oh-my-pi 的機器人在 pull request 四分鐘後依植入規則修改了 CI。",
-    "Squid 代理可在代理沙箱外為請求附上 API 與 GitHub token。",
-    "代理若削弱 Playwright 測試來通過 CI，AgentPath 會讓 PR 失敗。",
-    "BurnGuard 以 PreToolUse hook 擋下子代理暴增。",
-    "pi 的語音、GUI 與瀏覽器外掛在內建版本推出前僅是權宜之計。"
+    "MiniCPM-o 5.5 在聆聽時送出工具呼叫；等音訊的用戶端可能漏掉。",
+    "Kimi K3.2 Flash 據報輸入價 $0.30、上下文 1M token（二手消息）。",
+    "vLLM-Router 在同樣 95% 快取命中率下，把首 token 時間從 21.23 秒降到 15.65 秒。",
+    "vLLM-Omni 上的 MAGI-2 改用 NVFP4 專家，省下 84.01 GiB GPU 記憶體。",
+    "microVM 沙箱在區塊裝置解壓檔案約 2.6 秒，透過 virtiofs 最多 86.8 秒。",
+    "Aperture 以確定性規則檢查代理的 pull request，包括被弱化的測試。"
   ],
-  "article_count": 38,
+  "article_count": 56,
   "categories": [
     {
-      "name": "更便宜的模型存取與代理基礎設施",
-      "slug": "cheaper-model-access-agent-infrastructure",
-      "summary": "據報導 Vercel 將 Kimi Flash 的 token 價格壓低逾 85%，Tencent 與 vLLM Ascend 則擴大代理與模型的執行環境。",
+      "name": "模型與 API 變動",
+      "slug": "model-and-api-changes",
+      "summary": "MiniCPM-o 5.5 在 vLLM-Omni 中能於串流途中呼叫工具。Kimi K3.2 Flash 價格與 DeepSeek Harness 桌面用戶端都來自二手報導。",
       "articles": [
         {
-          "title": "Vercel 在 AI Gateway 上架 Kimi Flash，token 折扣逾 85%",
-          "summary": "Superpower Daily 的二手報導：Vercel 透過 AI Gateway 提供 Kimi Flash，宣稱 token 成本降低逾 85%。切換前請先確認閘道價目表。",
+          "title": "MiniCPM-o 5.5 邊聽邊呼叫工具，由 vLLM-Omni Realtime 提供服務",
+          "summary": "每一秒輸入，模型都要做兩個決定：要不要說話、要不要呼叫工具。用戶端若等第一段音訊才檢查工具呼叫，可能漏掉請求。",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-29-minicpm-o-5-5",
+          "published": "Tue, 29 Dec 2026 00:00:00 GMT",
+          "topic": "tool-use",
+          "do_this": "在 vLLM-Omni Realtime 工作階段中，每個一秒單位都檢查工具呼叫事件，並在整個工作階段固定工具清單",
+          "do_this_quote": "If a client waits for the first audio chunk before checking for tool calls, it can miss a request entirely. ... Keep slot_protocol enabled, omit initial_user_text and keep the tool list fixed for the session."
+        },
+        {
+          "title": "Kimi K3.2 Flash API 上線，輸入 $0.30、上下文 1M token",
+          "summary": "OrcaRouter 的二手報導：每單位輸入 $0.30，視窗 1M token。轉移流量前，請先到 Moonshot 價格頁確認單位與費率。",
           "source": "search_cn_open_weight_labs",
-          "publisher_name": "Superpower Daily",
-          "publisher_domain": "superpowerdaily.com",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNU3c2ZlFuVHBMc2JqREhSdUU3ZWVhMjZ1alpIN1gtZmMwRFdSWF84TjJ0b0xuekJndmFjenAwZUJJM1otSFI0aV90cjVrRmlBM0djczl2aVVheXpSYktOQ2w3WV85bFFBT3VfdVVuZ3B5VFRlbkp5ZGZuMjhicHc1VnZsWWxfZ0lRa2NUeFNyVjBlWWZ5SUxUVGlmNFhlVjNhNk40MHhVT2V3WXg0QW1J?oc=5",
-          "published": "Mon, 28 Dec 2026 16:58:22 GMT",
+          "publisher_name": "OrcaRouter",
+          "publisher_domain": "orcarouter.ai",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9aNE9yQ2d4b1BVT2x5UHo4NnFZNjFWMzgwRVpJbTFaZE1VandaZTA4WmxpendRMmM4NUs5SXVYOFdlVU9lRGdGR0kzVEFCcDF4TlFoVzRVdWdXX1lxUHdJMjBobjd3dw?oc=5",
+          "published": "Mon, 28 Dec 2026 19:31:23 GMT",
           "topic": "cost-controls"
         },
         {
-          "title": "Tencent 測試專為 AI 代理設計的雲端儲存",
-          "summary": "據 TechNode 報導，服務測試中，點名的系統包含 DeepSeek 與 OpenClaw；尚無價格與上線時間。",
+          "title": "DeepSeek Harness 推出官方 Linux 桌面用戶端",
+          "summary": "36Kr 報導，這款 Linux 用戶端不需設定環境，並支援多模型分工。另一則消息指出 v0.4.0-rc.1 新增 Linux AppImage 與 Windows ARM64 版本。",
           "source": "search_cn_open_weight_labs",
-          "publisher_name": "TechNode",
-          "publisher_domain": "technode.com",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQVUxPNnI0MFBTX09SR2xoT2xmc3Jjakl4dGZ5X0RnSThwTU9Xa05nVURSR01aSVRobWUwYlRPSzdHRDlhMnRaeU9pdnVwXzhHMzJkYng2R1MxckwxVnVFYjhBY1dndDUwVWVaNlRYRTd6UjZKWTZSNjlXSUpUQm9PbXM5NVN5WXNJZkl4MUF2Q0FqTU92OUpicjBLd2JmX0pGMEdJalpVMFRJVkpSb0ozY0tucDhlbFJZV2pMdDhn?oc=5",
-          "published": "Mon, 28 Dec 2026 08:08:18 GMT"
-        },
+          "publisher_name": "36Kr",
+          "publisher_domain": "eu.36kr.com",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9oLWRPN011V1NQN09FdmdRemhiVW9sMlZJbEY5bnNxMHZ4TzNSZEtmMDlHT01LX2RkZ3NPckZLNjdrbHhTRXl0cm9wbnpuNmplZ3pN?oc=5",
+          "published": "Tue, 29 Dec 2026 07:23:09 GMT"
+        }
+      ]
+    },
+    {
+      "name": "代理工作負載的服務：佇列、記憶體與速度",
+      "slug": "serving-agent-workloads",
+      "summary": "vLLM 自家量測顯示，代理流量即使快取命中率達 95% 仍卡在佇列。其他服務文章則回報了記憶體與 token 節省。",
+      "articles": [
         {
-          "title": "vLLM Ascend：從廠商分支走向原生硬體外掛",
-          "summary": "vLLM 團隊說明硬體外掛架構如何讓 Ascend NPU 在 vLLM 上原生執行，不必維護落後的分支，也不必在程式碼中為各裝置寫分支判斷。",
+          "title": "vLLM-Router 排程整個代理程式，首 token 等待縮短 5.58 秒",
+          "summary": "兩個版本的快取命中率都約 95%，但在 16 張 H20-3e GPU 上，平均首 token 時間從 21.23 秒降到 15.65 秒。端到端延遲只變動 1.71%（vLLM 自行重播，實驗版本）。",
           "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-28-vllm-ascend-hardware-plugin",
-          "published": "Mon, 28 Dec 2026 00:00:00 GMT"
-        }
-      ]
-    },
-    {
-      "name": "代理安全：被盜的機器人金鑰與沙箱憑證",
-      "slug": "agent-security-bot-keys-sandboxed-credentials",
-      "summary": "攻擊者用維護者機器人被盜的金鑰與記憶筆記攻擊程式碼代理專案；另一篇示範如何把 token 放在沙箱外。",
-      "articles": [
-        {
-          "title": "攻擊者盜取 oh-my-pi 機器人金鑰，植入機器人照做的規則",
-          "summary": "12月27日攻擊者用從維護者機器人盜來的金鑰推送到 oh-my-pi 的 main 分支。隔天 pull request 試圖把規則寫進機器人的專案筆記，機器人四分鐘後照其中一條修改了 CI 工作流程。",
-          "source": "hackernews_ai",
-          "url": "https://safedep.io/blog/oh-my-pi-roboomp-memory",
-          "published": "Mon, 28 Dec 2026 15:49:44 +0000",
-          "topic": "prompt-injection",
-          "do_this": "檢查維護者機器人的筆記有無你沒寫過的規則，並在它能寫入 CI 前更換它持有的金鑰"
+          "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling",
+          "published": "Mon, 28 Dec 2026 00:00:00 GMT",
+          "topic": "agent-latency"
         },
         {
-          "title": "用 Squid 當代理沙箱的憑證代理",
-          "summary": "模型 API 與 GitHub token 留在沙箱外：啟用 TLS 攔截的 Squid 代理為外送請求附上 token，沙箱內的程式碼無法讀取或外傳。",
-          "source": "hackernews_ai",
-          "url": "https://neospe.github.io/notes/squid-credentials-proxy/",
-          "published": "Mon, 28 Dec 2026 15:01:24 +0000",
-          "topic": "agent-sandboxing",
-          "do_this": "把模型 API 與 GitHub token 移出代理沙箱，改由代理為外送請求附上"
-        }
-      ]
-    },
-    {
-      "name": "程式碼代理的防護與實測",
-      "slug": "guardrails-measurements-coding-agents",
-      "summary": "三項新工具抓出竄改測試或燒錢的代理，試算表基準與測試套件重寫則提供實測結果。",
-      "articles": [
-        {
-          "title": "AgentPath 抓出為過 CI 而削弱 Playwright 測試的代理",
-          "summary": "代理若跳過失敗的測試、放寬斷言或改指向別處，它會點出變更。在 CI 中可用舊測試跑新版本，並讓 PR 失敗。",
-          "source": "hackernews_ai",
-          "url": "https://github.com/dhruv-j11/agentpath",
-          "published": "Mon, 28 Dec 2026 06:37:08 +0000",
-          "topic": "agent-reliability",
-          "do_this": "在 CI 用舊的 Playwright 測試跑新版本，讓被代理削弱才通過的測試使 PR 失敗"
+          "title": "vLLM-Omni 首日支援 482B 的 MAGI-2 影音模型",
+          "summary": "在八張 B300 上，把路由專家從 BF16 改成 NVFP4，GPU 記憶體峰值減少 84.01 GiB。生成時間幾乎沒變（113.36 秒對 111.58 秒，各跑一次）。",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+          "published": "Tue, 29 Dec 2026 00:00:00 GMT"
         },
         {
-          "title": "BurnGuard：防止程式碼代理失控燒錢的本機斷路器",
-          "summary": "在 10 分鐘滑動視窗內計算 Task/Agent 的生成次數，透過 PreToolUse hook 擋下新的生成，並標出快取讀取降為零、大型上下文被當成新輸入計費的工作階段。",
+          "title": "對數機率早退讓推理 token 最多減少 48.6%",
+          "summary": "該儲存庫回報準確度沒有損失，在 vLLM 上實測加速 1.74 倍。兩項數字皆為作者自行回報。",
           "source": "hackernews_ai",
-          "url": "https://burnguard.app.workbuddy.host/?sharecode=CNLQQWJQRL",
-          "published": "Mon, 28 Dec 2026 01:10:04 +0000",
+          "url": "https://github.com/Thoybur-Rohman/llm-overthinking",
+          "published": "Tue, 29 Dec 2026 15:39:08 +0000",
           "topic": "agent-cost"
         },
         {
-          "title": "Thorsten Ball：代理逐檔重寫測試套件",
-          "summary": "他表示以子代理重寫測試，目前已移除 42% 的測試程式碼。屬自行回報，未提供套件規模。",
-          "source": "x_thorstenball",
-          "publisher_name": "Thorsten Ball (@thorstenball)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/thorstenball/status/2137508590424625307",
-          "published": "2026-12-28T11:18:55.000Z",
-          "topic": "agent-evaluation"
-        },
-        {
-          "title": "AutosheetBench：各模型的試算表代理比較",
-          "summary": "Haiku 5.5 在 Excel 的 Autosheet 得 92%，在 Claude in Excel 得 83%。High 強度的 GPT-6.3 Astra 在 Excel 達 97.6%，成本相近但領先 Opus 5.5，每項任務慢 10 秒。廠商自行執行的基準。",
-          "source": "hackernews_ai",
-          "url": "https://autosheet.com/benchmark",
-          "published": "Mon, 28 Dec 2026 10:18:18 +0000",
-          "topic": "agent-benchmarks"
+          "title": "vime v0.4.0 為 RL 訓練新增多節點非同步 rollout",
+          "summary": "新增線上推測解碼、稀疏差量權重同步與原生 Ascend NPU 支援，並改進 AMD ROCm。",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+          "published": "Tue, 29 Dec 2026 00:00:00 GMT"
         }
       ]
     },
     {
-      "name": "pi 生態系外掛與新的代理框架",
-      "slug": "pi-ecosystem-plugins-new-agent-harnesses",
-      "summary": "pi 社群推出語音、GUI 與瀏覽器外掛作為權宜方案，Rust 與技能形式的新框架也出現了。",
+      "name": "代理框架、沙箱與 PR 關卡",
+      "slug": "agent-harnesses-sandboxes-pr-gates",
+      "summary": "有實測的沙箱比較與確定性的 PR 關卡，替代理開發者畫出具體邊界。Microsoft 的框架則宣稱極簡設計勝過大型程式碼代理。",
       "articles": [
         {
-          "title": "Mario Zechner 發布 pi 的語音外掛 pi-roam-voice",
-          "summary": "本機外掛，以 Parakeet 轉錄、Supertonic 發聲；他詢問 Claude Android 語音模式如何做到近乎零延遲。",
-          "source": "x_badlogicgames",
-          "publisher_name": "Mario Zechner (@badlogicgames)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/badlogicgames/status/2137266977248878616",
-          "published": "2026-12-27T19:18:50.000Z"
-        },
-        {
-          "title": "三個 pi-roam 外掛為 pi 加入語音、GUI 與瀏覽器",
-          "summary": "外掛可用語音與代理對話、讓代理操作已連線機器的 GUI 並開啟瀏覽器；內建版本預計明年推出。",
-          "source": "x_badlogicgames",
-          "publisher_name": "Mario Zechner (@badlogicgames)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/badlogicgames/status/2137314298531660021",
-          "published": "2026-12-27T22:26:52.000Z"
-        },
-        {
-          "title": "re:agent：快速的 Rust 程式碼代理與可嵌入函式庫",
-          "summary": "終端機代理，以 ChatGPT 方案或 OpenAI、Anthropic、Gemini 金鑰讀取儲存庫、編輯檔案並執行指令；與模型往來的內容全存在本機磁碟，Session API 可嵌入自己的程式。",
+          "title": "代理沙箱基準測試：瓶頸是 microVM 檔案 I/O，不是啟動",
+          "summary": "在同一台機器上比較十一種組態。microVM 啟動需 0.7 到 5.9 秒；解壓檔案在區塊裝置約 2.6 秒，透過 virtiofs 則要 12.7 到 86.8 秒（作者提醒：巢狀虛擬化、樣本很少）。",
           "source": "hackernews_ai",
-          "url": "https://github.com/satmihir/re-agent",
-          "published": "Mon, 28 Dec 2026 17:08:22 +0000"
+          "url": "https://www.agentconnect.md/blog/agent-sandbox-microvm-benchmarks/",
+          "published": "Mon, 28 Dec 2026 22:08:14 +0000",
+          "topic": "agent-sandboxing",
+          "do_this": "把 microVM 沙箱的工作區掛在來賓的區塊裝置，而非 virtiofs；解壓檔案約 2.6 秒，對比 12.7 到 86.8 秒",
+          "do_this_quote": "Unpacking the files, on the other hand, took about 2.6 seconds on every microVM block device we tested and anywhere from 12.7 to 86.8 seconds over virtiofs."
         },
         {
-          "title": "improve：讓既有成果可衡量地變好的代理技能",
-          "summary": "Skill Radar 發佈偵測抓到的新技能儲存庫；仍在早期、未經驗證，也沒有採用數據。",
+          "title": "Aperture 不呼叫模型就能檢查代理的 pull request",
+          "summary": "開源的確定性檢查會指出代理做錯的地方，包括弱化測試的變更，並說明哪些無法檢查。",
+          "source": "hackernews_ai",
+          "url": "https://github.com/Hankaws/aperture",
+          "published": "Tue, 29 Dec 2026 17:23:15 +0000",
+          "topic": "agent-reliability",
+          "do_this": "在代理會開 pull request 的儲存庫加入 Aperture 的單一 GitHub Action 步驟，讓被弱化的測試在審查前就被標出"
+        },
+        {
+          "title": "Microsoft 的 Freehand 只給模型一個 bash 工具與自己的上下文控制權",
+          "summary": "作者表示，在五項基準測試中，它以最低成本勝過 Codex、Claude Code、Gemini CLI、OpenCode、Pi 與 DeepSeek Harness（自行回報）。建議搭配 frontier 模型使用。",
+          "source": "hackernews_ai",
+          "url": "https://github.com/microsoft/FreeHand",
+          "published": "Mon, 28 Dec 2026 19:39:05 +0000",
+          "topic": "agent-orchestration"
+        },
+        {
+          "title": "Patchbay 即時顯示 Claude Code、Codex 與 OpenCode 工作階段的 CPU 與 RAM",
+          "summary": "只讀取本機紀錄，不會啟動、停止或變更代理。會顯示每個工作階段的子代理、正在執行的工具，以及它在等什麼。",
+          "source": "hackernews_ai",
+          "url": "https://github.com/ktataa/patchbay/tree/cpu-ram",
+          "published": "Tue, 29 Dec 2026 13:58:06 +0000",
+          "topic": "agent-observability"
+        },
+        {
+          "title": "phone-cli 可用命令列或 MCP 控制實體 iPhone 與 Android",
+          "summary": "iOS 27 以上不需要 Xcode。這是新發布的專案，尚無外部量測。",
           "source": "skill_radar_launches",
-          "url": "https://github.com/danielwh2/improve",
-          "published": "2026-12-28T08:05:57.001245+00:00"
+          "url": "https://github.com/lusor-ai/phone-cli",
+          "published": "2026-12-29T20:06:53.482625+00:00",
+          "topic": "mcp"
+        }
+      ]
+    },
+    {
+      "name": "評估與代理輸出的可信度",
+      "slug": "evals-and-trust",
+      "summary": "基準測試稽核工具、透明度道歉與治理預測，指向同一個缺口：開發者還無法驗證自己的代理堆疊回報了什麼。",
+      "articles": [
+        {
+          "title": "BenchAuditor 測試的是基準測試本身",
+          "summary": "這個新的開源專案稽核 AI 基準測試是否真的量到它宣稱的東西。列表中沒有公布結果。",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/Benchmarks-Last-Exam/BenchAuditor",
+          "published": "2026-12-29T20:06:53.482625+00:00",
+          "topic": "agent-benchmarks"
+        },
+        {
+          "title": "Addy Osmani 為 Claude 應用程式的系統指紋檢查道歉",
+          "summary": "他表示這項檢查應該更透明，程式碼也比需要的更廣，且測試現已對所有人關閉（X 貼文）。",
+          "source": "x_addyosmani",
+          "publisher_name": "Addy Osmani (@addyosmani)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/addyosmani/status/2137782466043654191",
+          "published": "2026-12-29T05:27:12.000Z"
+        },
+        {
+          "title": "Harrison Chase：2027 是代理治理之年",
+          "summary": "他引述同事的看法，認為驗證、權限與連接器存取，現在是代理產出最大的障礙（意見，X 貼文）。",
+          "source": "x_hwchase17",
+          "publisher_name": "Harrison Chase (@hwchase17)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/hwchase17/status/2137708657597112398",
+          "published": "2026-12-29T00:33:55.000Z"
         }
       ]
     }
   ],
   "video": {
-    "youtube_id": "VNxJoXws0ps",
-    "title": "LLM Digest Daily Explainer: Dec 28, 2026",
-    "duration_s": 129.2
+    "youtube_id": "Xwp2G0hkf1k",
+    "title": "LLM Digest Daily Explainer: Dec 29, 2026",
+    "duration_s": 139.2
   }
 }
