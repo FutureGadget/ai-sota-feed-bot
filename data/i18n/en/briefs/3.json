@@ -64,6 +64,11 @@
   "brief_source": "0730258aaf0f8ad9",
   "written_at": "2026-12-04T11:08:57.131549+00:00"
  },
+ "311b51e52634863e": {
+  "brief": "The paper targets two problems in code-video agents, where the generated video can drift from the interaction timing set in code and can copy the crude look of the proxy video. Reelvolve treats code as a tool for controlled experiments on video generation, so the agent decides how much control code should keep and how to pass those constraints to the video model. It can revise behavioral instructions, build reusable tools, or restructure its workflow, and it carries forward both validated programs and the knowledge gained from experiments. The authors also introduce CVRSI-Bench to measure recursive self-improvement, and report that evolution raises spatiotemporal control and video quality. Engineers building such agents would see the overall score rise by 7.1% with MiniMax H3 and 6.0% with Seedance 2.5 relative to the initial agent.",
+  "brief_source": "cc287838211dd695",
+  "written_at": "2026-12-29T09:36:07.622449+00:00"
+ },
  "312692dccb42e1b4": {
   "brief": "The 0xSero repository publishes an agent skill that applies OBLITERATUS refusal-direction ablation to any large language model, working natively in BF16, FP8, MXFP4 and NVFP4 formats. It supports mixture-of-experts models, Hyper-Connections, chain-of-thought models and speculative decoding. The skill includes Grid-Aware quantization and a watchdog step for publishing results to HuggingFace. The repository is MIT-licensed, has 168 stars and 33 forks, and contains a SKILL.md file along with scripts and reference material.",
   "brief_source": "31660f8fa59a9c57",
@@ -108,6 +113,11 @@
   "brief": "Airlock sits between an AI agent and the network, checking every outbound API call against a threat rules engine before the call is allowed to fire. Blocked and quarantined actions are written to ledger.jsonl, an append-only log in which each entry is chained to the previous one by SHA-256 hash, so tampering is detectable. The project ships with 13 tests that cover safe actions, blocked methods, sensitive payloads, internal endpoints, rollback, and ledger integrity, all of which the source reports as passing. Engineers building agents that call external APIs can use it as a guardrail against misconfigured or runaway behavior, and the source states it has no third-party dependencies.",
   "brief_source": "edbc48685d652f6e",
   "written_at": "2026-12-04T22:07:25.217076+00:00"
+ },
+ "321954bcdecf88b3": {
+  "brief": "The authors propose MXpand(4,6), a weight format that keeps the 4.25 bits-per-value footprint of MXFP4 but expands the codeword choice by selecting, per group, one of several 4-bit codebooks drawn from the FP6 lattice via an otherwise unused scale bit. The 4-bit indices are unpacked into FP6 operands and run on native MXFP6 arithmetic, using either tile-local expansion or a decode-once approach. On AMD MI355X GPUs, MXpand lets Llama 3.1 405B run on a single GPU and reaches 1.74x the output throughput per GPU of a two-GPU FP8 reference at concurrency one. Microbenchmarks including weight decoding show 1.05-1.41x speedup over MXFP8 in prefill and 1.29-1.96x in decode, and GPTQ-quantized Llama3 and Qwen3 models see mean BF16 accuracy recovery rise from 97.6% to 98.2% compared with MXFP4 at the same weight footprint.",
+  "brief_source": "45dcd374ae5d5958",
+  "written_at": "2026-12-29T09:36:03.817988+00:00"
  },
  "3242e6b9801efa0f": {
   "brief": "The paper finds that freezing a task's private adapter does not keep its predictions stable in shared-private parameter-efficient fine-tuning, because later tasks update the shared LoRA parameters that the earlier task also uses. The authors call this effect shared drift. Their method, Private Functional Maintenance, stores target inputs and logits after initial training, then at scheduled repairs holds the shared state fixed and retunes only the earlier task's private adapter by knowledge distillation. In a 36-run TweetEval grid, 28 runs showed persistent harm without maintenance, and estimated score gains with the method were positive in all 28. In a controlled mixed-task stream, periodic maintenance raised QNLI accuracy from 79.74% to 92.51%, and under hard routing each private repair left non-target outputs unchanged.",
