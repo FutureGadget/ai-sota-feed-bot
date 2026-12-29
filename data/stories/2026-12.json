@@ -5497,6 +5497,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.24756v1"
  },
+ "1bcea245c6a899b4": {
+  "content_excerpt": "I want to be able by the end of 2027 to work fully with AI locally, without depending on a third party and paying for a subscription. The idea is: Local AI is about taking ownership of the tools that mediate my intellectual work. I want from AI three things: coding, completion and writing. Here’s how I am slowly getting there: first code completion in the editor, then a model that writes like me, then one model with adapters for everything. The goal is to do all my coding work with models that run locally. The first step is completion. I’ve started with fill-in-the-middle (FIM) completion. The model sees the code around the cursor and generates what should be inserted in the middle. This is a completion model (not a chat model), trained with the fim_prefix , fim_suffix and fim_middle tokens. Since the completion is short and the prompt is short, you can use a small model, which makes completion the easy first step to run locally. In a nutshell, the setup is my MacBook with an Apple M5 and 32 GB, and everything stays local. Neovim displays the completion as ghost text with llm.nvim and the llm-ls language server, and llama-server (llama.cpp) runs Mellum-4b, a small completion model from JetBrains. One result: I ran my benchmark on my code, with a strict exact match on the rest of the line and it gives 22/40 in Python (transformers) and 16/25 in JavaScript. The sample size is small, so take this as a rough indication. I would not call it a coding assistant, but a typing acceler",
+  "first_seen": "2026-12-29T12:10:17.958699+00:00",
+  "id": "f66b461a5d4f985a",
+  "published": "2026-12-29T11:02:38+00:00",
+  "sid": "1bcea245c6a899b4",
+  "source": "hackernews_ai",
+  "summary_1line": "A developer describes a local AI setup for code completion in Neovim using JetBrains' Mellum-4b completion model on a MacBook M5 with 32 GB, with a goal of running coding, completion and writing locally by 2027.",
+  "title": "Local AI: coding, completion, writing",
+  "type": "news",
+  "url": "https://blog.ziade.org/2026/12/28/local-ai-coding-completion-writing"
+ },
  "1bd8f3b428a6811b": {
   "content_excerpt": "The need for automation is higher than ever. The rise of AI puts pressure on projects to adapt rapidly, but at the same time the same challenges are still there. Among those challenges, there is one that particularly interests me. How do we find everything in a Git repository that is going out of date, and keep it current? Over the years, different tools have tried to answer this question. Tools l",
   "first_seen": "2026-12-17T19:09:34.323407+00:00",
@@ -7774,6 +7786,18 @@
   "type": "news",
   "url": "https://github.com/zgbjgg/hayata",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "25e3e110a2fb340c": {
+  "first_seen": "2026-12-29T12:07:54.437327+00:00",
+  "id": "cfbd08f1415b14e3",
+  "published": "2026-12-28T17:43:13+00:00",
+  "sid": "25e3e110a2fb340c",
+  "source": "arxiv_cs_cl",
+  "summary": "Detecting hate speech is necessary for understanding social attitudes and extremification, countering misinformation and terrorist content, and informing policy and model construction. Proper detection requires both datasets and classifiers. Datasets are needed to study observed subcategories and stereotypes online, as well as to train and benchmark tools that classify hate. Classifiers, which can produce labels related to hate speech based on input samples, are needed for large-scale analysis, science, and moderation. As hate speech is highly contextual, political, constantly evolving, and nuanced, both datasets and classifiers can quickly get outdated and face performance challenges. In this report, we introduce the classifier and dataset we've constructed to fill these gaps, starting with antisemitism. We found the largest limitations across antisemitism datasets to be limited context, missing modalities, limited platforms, and inconsistent definitions of antisemitism. To rectify this, we developed and released an annotation tool that allowed our social science team to build a diverse dataset addressing these problems. We release this dataset, spanning 7,892 posts across 19 platforms, including contextual and multimodal data. We then optimized prompts for generators and decision models and trained multiple classifiers, with our best classifier performing 20% better than frontier models at antisemitism classification at under 5% of the cost and 10% of the latency. We releas",
+  "summary_1line": "Researchers release the Hate Detection Suite, a 7,892-post antisemitism dataset across 19 platforms, plus optimized prompts, multiple classifiers and a hosted API at hateapi.com.",
+  "title": "The Hate Detection Suite: A Dataset, Classifiers, Prompts, and API for Antisemitism Detection Online",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.45229v1"
  },
  "26040c66e29ca444": {
   "content_excerpt": "A few weeks ago we released Molmo 3 , an update to the Molmo 2 vision-language model (VLM) that supports many new 3D and grounding tasks. Molmo 3 features a new architectural approach to grounding where the model uses attention-based pointing and segmentation heads to build points and masks. I will leave the details of Molmo 3 to the original post and the tech report . Here, I am going to describe my adventure porting Molmo 3 into vLLM, a codebase for optimized LLM and VLM inference. vLLM is a great open-source tool, but it is not set up to accommodate these kinds of modeling changes, so this involved a number of hacks to sneak the components Molmo 3 needs into its model pipeline. I will also discuss my experience coding the project and the more general issue of how code infrastructure affects AI model design. First, a quick overview of Molmo 3 and how the pointing and segmentation heads work. Molmo 3 follows a pretty standard VLM approach that combines a language model , a vision transformer (ViT), and a connector , as shown above. Typical VLMs point by outputting image coordinates in literal text (e.g., generating “x=64.2, y=45.2”). In MolmoPoint we argued that this is an inherently clunky and inefficient approach, and found that using an attention-based pointing head improved performance and learning efficiency. Molmo 3 uses this approach and extends it to support segmentation. The way it works is: There are many additional details, including RoPE embeddings for the query ",
@@ -11434,6 +11458,22 @@
   "title": "Do you hate LLM crawlers? Here's how to block them using traefik",
   "type": "news",
   "url": "https://yeldirium.de/2026/09/20/traefik-block-llm-crawlers/index.html"
+ },
+ "365c5d0c97e28aef": {
+  "content_excerpt": "Live stdout capture of examples/multi_agent_team/run_team_demo.py : PM, Backend, and QA agents sharing one spec library with deterministic routing and session deduplication. Large always-on rule files bloat every turn. Vector retrieval can be hard to predict or debug. Nexus-Router uses plain Git-friendly Markdown files and deterministic keyword routing so you can see exactly what got injected and why. In our own long sessions we measured a 91.5–93.5% cache hit rate (see Measured results). Injections stay traceable. Measured across long-running multi-tool agent sessions (727 messages, 302 tool calls, 86.1M total tokens): Note : Actual cache hit rate and cost efficiency depend on how you collaborate with your agent—conversational, incremental, low-noise workflows naturally keep the prompt prefix stable and maximize cache reuse. This Core repository is MIT-licensed and fully usable on its own. The optional paid add-ons below are not required. Both packs are pure Python 3.10+ standard library with zero external dependencies. Zero-dependency deterministic keyword context router for AI agents (Markdown cards, prompt-cache friendly)",
+  "first_seen": "2026-12-29T12:07:54.437327+00:00",
+  "id": "7fea5b66327ecf80",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-29T11:45:20+00:00",
+  "sid": "365c5d0c97e28aef",
+  "source": "hackernews_ai",
+  "summary_1line": "Nexus-Router is an MIT-licensed, zero-dependency Python 3.10+ router that injects Markdown context cards into AI agent prompts via deterministic keyword matching instead of vector retrieval.",
+  "title": "Nexus-Router, keyword-based context injection for AI agents",
+  "type": "news",
+  "url": "https://github.com/atlasnexus-academy/nexus-router",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "36643a2956efec0f": {
   "content_excerpt": "Causal language modeling (CLM) became the dominant pretraining objective when high-quality training data was abundant relative to compute. Now that compute outpaces the supply of unique data, modern training recipes routinely repeat data, and under repetition CLM is prone to overfitting. In this work, we propose to supplement CLM with denoising objectives, such as span masking, which resample corruptions on every pass to resist overfitting. Through a scaling study across model sizes, unique data budgets, and repetition counts, we show that supplementing CLM with denoising objectives reduces overfitting by nearly half at a negligible cost in single-epoch training. Models can therefore train for more epochs on the same data and reach lower loss than with CLM alone. These gains carry over to downstream math reasoning when a small domain corpus is repeated during pretraining or midtraining. Supplementing CLM with denoising is a drop-in change that extends the value of limited data.",
@@ -18686,7 +18726,7 @@
   "published": "2026-12-28T15:34:37+00:00",
   "sid": "54c73b0a07a9cc98",
   "source": "hackernews_ai",
-  "summary_1line": "A video demonstrates a method for getting an AI agent to bypass its safety refusals by teaching it a novel constructed language, undermining the model's built-in restrictions.",
+  "summary_1line": "A video reports that teaching a model a newly invented constructed language, Velō, defeated system-prompt policies that earlier single-turn attacks in other languages and formats could not.",
   "title": "I Broke Your \"Secure Agent\" by Teaching It a Novel ConLang [video]",
   "type": "news",
   "url": "https://media.ccc.de/v/40c3-3192-i-broke-your-secure-agent-by-teaching-it-a-novel-conlang"
@@ -21122,6 +21162,23 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.11",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "5f3aa2cf396816e1": {
+  "first_seen": "2026-12-29T12:07:54.437327+00:00",
+  "id": "83f21b9ccadb3ec1",
+  "matched_topics": [
+   "agentic",
+   "evaluation"
+  ],
+  "published": "2026-12-28T13:06:06+00:00",
+  "sid": "5f3aa2cf396816e1",
+  "source": "arxiv_llm_reliability",
+  "summary": "LLM-based coding agents are increasingly deployed for repository-level program repair, and developers act on their completion claims to decide whether to review a patch, schedule another attempt, or close the issue. However, a passing patch and a trustworthy completion claim are different outcomes: agents can report success after nearly every attempt, and evaluations that score only patch acceptance cannot reveal how much a success claim tells a developer. To address this limitation, we propose an evidence-carrying evaluation framework that treats each delivery as a patch paired with a claim and explicitly separates the reporting decision from patch generation and from the evidence supporting each recorded outcome. Holding submitted patches fixed, we replay reporting policies on 1,296 archived assignments, screen direct repairs with new issue-specific behavioral checks that the agents unseen, and audit patch and execution identity behind every label, thereby isolating what a check filters from what a revision changes. We validate the framework on 24 SWE-bench Verified issues across twelve agent--model configurations and three repair workflows. We show that the direct success signal retains only 263 passing patches against 261 expected under uniform selection (at most 269 attainable), while an independent behavioral check raises claim precision from 43.5\\% to 54.3\\% without losing any supported claim. Furthermore, a provenance audit of 2,341 executions reveals that five offici",
+  "summary_1line": "The paper proposes an evidence-carrying framework that evaluates each agent repair as a patch paired with a completion claim, replayed over 1,296 archived assignments on SWE-bench Verified issues.",
+  "title": "Understanding and Improving the Reliability of Completion Claims in Agentic Program Repair",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.44815v1",
+  "why_it_matters": "Matches feed focus: agentic, evaluation."
  },
  "5f401e8ae5e1d617": {
   "content_excerpt": "When we benchmarked coding agents on twentyhq/twenty , a 2.5M-LOC TypeScript and NestJS monorepo, both agents compiled cleanly and passed all 14 acceptance unit tests. They also shipped architectural boundary violations in 4 out of 4 tasks. Neither agent hallucinated APIs or wrote broken TypeScript. Each one opened the target file, saw a shortcut someone had written years ago ten lines above the cursor, and copied it. A GraphQL resolver injected a database entity directly. A core module called upward into an application feature. A service queried another module's table directly instead of calling its owning service. The mocked unit tests went green, and a busy reviewer would probably have merged all four PRs. Do that ten times a week and your module boundaries disappear without a single failed build. We picked four realistic tickets across auth , messaging , admin-panel , and domain on twentyhq/twenty . Each target area already had a real historical boundary shortcut sitting nearby: We ran two graph-equipped agents on those four tickets: codebase-memory-mcp and our own tool ( CodeExplorer ) with architectural gates turned off. Both passed 14 out of 14 unit tests, and both introduced new boundary violations in all four tasks. This tripped us up at first, because we assumed better navigation would help the model follow the intended architecture. In practice, a structural graph reflects what the repository currently contains, including every shortcut from three years ago. On a b",
@@ -24238,6 +24295,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.16984v1",
   "why_it_matters": "Matches feed focus: agent, harness, evaluation."
+ },
+ "6b77033774e5086a": {
+  "content_excerpt": "Databases are rebuilt again and again for new workloads and new hardware. → GenDB-V synthesizes a fast engine for your workload and hardware. Mature systems still return wrong answers, after years of engineering and testing. → GenDB-V formally verifies your engine for correctness and program safety. Every result is correct on every valid database. The table is about speed. Next step: robust code synthesis for joint optimization and for the general-purpose engine. Robust query code over plain arrays. On TPC-H SF100, the robust verified code is 5.69× faster than DuckDB and 2.22× faster than Umbra (geometric mean). It remains the fastest system in total time on 86 attack databases built by the agents and on 29 held-out databases built independently. On these, the code before robust code synthesis (GenDB-V initial) is very slow in 79% and 24% of the runs. Joint storage and query optimization. The agents also design the storage, for the given database: Every query, time and verified crate: results/tpch-sf100/ , results/sec-edgar-sf3/ . General-purpose engine. One verified engine serves both benchmarks and is 1.09–5.02× faster than DuckDB and Umbra in total workload time: results/general-engine/ . Verus proves correctness , memory safety , arithmetic safety , no data races and termination . Each answer is correct for every valid database and every parameter value. Tests check some inputs; a proof covers all of them. Our experiments expose wrong answers in a human-built engine and i",
+  "first_seen": "2026-12-29T12:10:17.958699+00:00",
+  "id": "ea8802d3f6ff0e48",
+  "published": "2026-12-29T12:06:41+00:00",
+  "sid": "6b77033774e5086a",
+  "source": "hackernews_ai",
+  "summary_1line": "GenDB-V is a system that uses AI agents to synthesize database engines tailored to a workload and hardware, and formally verifies them with Verus for correctness and safety.",
+  "title": "Towards AI-Generated and Formally Verified Database Systems",
+  "type": "news",
+  "url": "https://github.com/GenLang-V/GenDB-V"
  },
  "6b7db18af427ff74": {
   "content_excerpt": "[Bugfix][Rust Frontend] Keep a token-ID prompt that ends mid-characte…",
@@ -30018,6 +30087,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.03065v1",
   "why_it_matters": "Matches feed focus: agent, eval."
+ },
+ "86aa3ab3fff67b89": {
+  "content_excerpt": "Describe a flow to Claude Code, Cursor, or another coding agent. The agent runs it in your Android or iOS app and saves a JSON test that replays locally or in CI with no agent and no model calls. (Deterministic checks like text, visibility, and element state replay agent-free; only checks that need subjective judgment wait for an agent.) Left: the app on an iPhone simulator. Claude Code (any supported agent works) turns a plain-language request into a saved JSON scenario that glight run can replay locally or in CI with no agent. Sped up. On a React Native app we do not control, Notesnook, Greenlight replayed 11 agent-free scenarios, 5 runs each: 55/55 runs passed on the default engine, 0 flaky ( case study ). From npm i -g glight-cli to the first passing glight run , an agent following the Quick Start took a median of 1.6 minutes, with the device booted and the app installed ( benchmark ). Built on mobile-mcp . Tried it on your app? Share how it went in Discussion #609 . 1. Write a test with an agent. The agent decides what to tap, type and check. glight carries it out and returns the result as JSON. The agent reads workflow instructions on demand with glight guide . 2. Replay it without an agent. The saved scenario replays on Android or iOS, locally or in CI. glight init installs the agent files and creates the .glight/ workspace. Without --agent , it installs for the agents it detects ( how ); when it finds none, as in a plain terminal on a new project, it stops and names t",
+  "first_seen": "2026-12-29T12:07:54.437327+00:00",
+  "id": "4ce5984ddfa2306d",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-29T12:00:22+00:00",
+  "sid": "86aa3ab3fff67b89",
+  "source": "hackernews_ai",
+  "summary_1line": "Greenlight is a tool where a coding agent such as Claude Code writes a mobile end-to-end test from a plain-language flow, saving it as JSON that replays on Android or iOS with no agent or model calls.",
+  "title": "Greenlight – AI agents record mobile E2E tests, replays run agent-free",
+  "type": "news",
+  "url": "https://github.com/sh3lan93/glight",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "86c2db4490579feb": {
   "content_excerpt": "Real-time voice agents are evolving from pure conversation to performing tasks for users during interaction, making it essential to sustain natural dialogue while long-running tasks execute. Recent frontend-backend dual-agent architectures separate real-time conversation from backend execution, yet the frontend model still handles speaking and acting within a single generation stream, causing mutual interference. We present X-Live, a full-duplex voice agent system for real-time conversation and asynchronous background task execution. Its frontend model, X-Live Dual, uses an action-gated dual-branch architecture that generates natural dialogue and tool control concurrently across two parallel branches. Existing benchmarks, such as Full-Duplex-Bench v3, primarily focus on synchronous tool invocation and do not cover long-running asynchronous workflows. To bridge this gap, we introduce AsyncVoiceBench, a streaming speech benchmark for concurrent multi-task control and multi-turn dialogue. On Full-Duplex-Bench v3, X-Live leads open-source systems and matches or surpasses GPT-Realtime. On AsyncVoiceBench, it more than doubles the strongest external baseline's Pass@1 (0.470 vs. 0.230) and achieves substantial gains in response quality (0.471), naturalness (0.618), and follow-up answer rate (72.4%), demonstrating the effectiveness of dual-branch parallelism for speaking and acting. Code, models, dataset, and benchmark are available at https://hengtaowu.github.io/xlive.",
@@ -39708,6 +39793,31 @@
   "url": "https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay",
   "why_it_matters": "Matches feed focus: agentic."
  },
+ "afeca30b4165294b": {
+  "also_covered": [
+   {
+    "source": "arxiv_cs_lg",
+    "title": "WeTrain: Decoupling an Agent-Native Training Control Plane from Heterogeneous Execution Engines",
+    "url": "http://arxiv.org/abs/2612.45090v1"
+   }
+  ],
+  "first_seen": "2026-12-29T12:07:54.437327+00:00",
+  "id": "9e1a870f0344233e",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.45090.png",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-27T19:00:00+00:00",
+  "sid": "afeca30b4165294b",
+  "source": "huggingface_daily_papers",
+  "summary": "Distributed training frameworks differ in when and how external agents can intervene in optimizer updates. We present WeTrain, a control plane that separates agent proposals, policy validation, and execution across heterogeneous training frameworks. A common adapter contract specifies observable state and permitted interventions while leaving the training loop, optimizer, and checkpoints under framework control. We analyze two failure modes of agent intervention. Under AdamW, restoring model parameters after a faulty update leaves both moment estimates contaminated. If all workers honor a shared veto before the update, parameters, moment estimates, and the optimizer step counter remain unchanged. For learning-rate control, we derive a necessary and sufficient condition for an absolute range and a multiplicative limit on each adjustment to admit a common solution. We evaluate the contract across 19 adapter targets, including 12 assessed with proxy workloads. In two-GPU TRL experiments with data parallelism, workers making independent decisions disagreed at all three fault injections. Broadcasting a single decision reduced the maximum final parameter discrepancy between replicas from \\(4.61\\times10^{-5}\\) to zero. Across three fault-free sharded runs, the gate rejected none of 180 steps, yet mean greedy accuracy was 2.60 percentage points below the ungated baseline. In a 72-run study of supervised fine-tuning on GSM8K, incompatible bounds blocked all 19 learning-rate proposals ",
+  "summary_1line": "WeTrain is a control plane that separates agent proposals, policy validation, and execution across distributed training frameworks, using a common adapter contract tested on 19 adapter targets.",
+  "title": "WeTrain: Decoupling an Agent-Native Training Control Plane from Heterogeneous Execution Engines",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.45090",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "b009552bf3a0eb05": {
   "first_seen": "2026-12-18T04:08:13.566336+00:00",
   "id": "b036a2d1a81bbc63",
@@ -43723,7 +43833,7 @@
   "published": "2026-12-22T12:27:47+00:00",
   "sid": "c25d7c5d49903765",
   "source": "hf_tencent_hunyuan_releases",
-  "summary": "New model weights from tencent on Hugging Face. Task: image-text-to-text. Likes: 549, downloads: 7959.",
+  "summary": "New model weights from tencent on Hugging Face. Task: image-text-to-text. Likes: 551, downloads: 7959.",
   "summary_1line": "Tencent has released the tencent/Hy4.1-flash model weights on Hugging Face for image-text-to-text tasks, with 0 likes and 6 downloads recorded so far.",
   "title": "tencent/Hy4.1-flash released on Hugging Face",
   "type": "release",
@@ -46558,6 +46668,22 @@
   "type": "research",
   "url": "https://huggingface.co/blog/phonon-15-languages"
  },
+ "cfa777eb97104533": {
+  "first_seen": "2026-12-29T12:07:54.437327+00:00",
+  "id": "fe611a475f819ecc",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-28T17:47:35+00:00",
+  "sid": "cfa777eb97104533",
+  "source": "arxiv_cs_ai",
+  "summary": "Multimodal foundation models still operate in a stop-and-wait, half-duplex cycle, staying blind and deaf between requests. Chaining separate speech, vision, and planning models fragments shared context and compounds noisy transcription errors, whereas running every layer on every frame is too slow and grows key-value (KV) caches linearly. Unifying continuous monitoring, native speech interruption, and bounded memory inside one model causes three failures: unstable speech training from mismatched modality scales, incomplete KV caches when early exit skips upper layers, and falsely claiming unspoken words were said. We introduce OmniRUA, a unified hybrid vision-language model combining a vocabulary-anchored speech bridge with token-gated adapters that preserve non-audio outputs, mid-depth early exit with asynchronous KV backfill, and O(1) tiered memory with interruption rollback. Across 12 unseen bilingual audio tests, OmniRUA-27B beats external ASR pipelines by +13.7 to +27.5 points on noisy 10 dB English commands with 100% Xiangqi recall and zero false stops. Asynchronous backfill speeds up 8K-token foreground prefill by 3.8-5.8x on B200, while single-GPU OmniRUA-9B monitors at 27-35 Hz on one RTX 5090, issues an arm-halt command in 57-85 ms, and reaches 86.7%-100.0% success (167/180 trials) across six live 1.0x tabletop tasks.",
+  "summary_1line": "OmniRUA is a unified hybrid vision-language model that combines speech, vision and planning for real-time, full-duplex robot control, reporting 86.7%-100.0% success across six live tabletop tasks.",
+  "title": "OmniRUA: A Unified Model for Real-Time and Full-Duplex Robot-Use Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.45239v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "cfbb4aea5ab21a5c": {
   "first_seen": "2026-12-17T07:07:12.189865+00:00",
   "id": "4593001c46d57314",
@@ -49140,6 +49266,22 @@
   "url": "http://arxiv.org/abs/2612.21630v1",
   "why_it_matters": "Matches feed focus: agentic, eval."
  },
+ "dc93bdcdbd95fce6": {
+  "first_seen": "2026-12-29T12:07:54.437327+00:00",
+  "id": "d0e6ac8bf88866fc",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-28T18:00:38+00:00",
+  "sid": "dc93bdcdbd95fce6",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Recent work has found that teams of LLM agents can far outperform single agents at a wide range of tasks, yet it remains unclear what is the optimal way to organize these teams of agents. Automated multi-agent system design aims to resolve such challenges by searching over possible organizational structures and agent personas, which define communication. However, current methods of defining possible configurations make the search space intractable and obscure the effects of any given design choice. To address these shortcomings, we propose Decorum, which evolves the rules by which agents communicate. We apply this method to search over forum-based topologies using a rulebook of enforceable runtime constraints. We show that on software engineering tasks as well as distributed algorithm solving tasks, Decorum with no evolution outperforms baseline multi-agent system topologies, and Decorum with rule evolution beats out performs using prompt-based evolution. These results suggest that enforceable rules are a tractable and interpretable space for designing how agents collaborate.",
+  "summary_1line": "Decorum is a method that evolves enforceable runtime communication rules for LLM agent teams organized as forum-based topologies, rather than searching over agent personas or structures.",
+  "title": "Decorum: Rule Evolution in Multi-Agent Forums",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.45269v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "dcb0df87255cc513": {
   "first_seen": "2026-12-08T14:07:35.750174+00:00",
   "id": "173fb2ada4901016",
@@ -50155,6 +50297,18 @@
   "type": "news",
   "url": "https://www.infoq.com/news/2026/12/anthropic-agent-harnesses/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
   "why_it_matters": "Matches feed focus: agent, harness, claude code."
+ },
+ "e24d2e9231568681": {
+  "content_excerpt": "Build and import mock tools, connect agent clients over MCP, and test edge cases before production. Run saved regression suites in GitHub Actions and review supported HAR captures as local scenarios—without sending requests to captured hosts. Runs locally in your browser with the sample schema and responses. It does not call a live endpoint. In your workspace, each test also appears in execution logs. Add bearer-key protection when a mock is ready to share. Agent tool calls are hard to test when the service is unfinished, expensive, rate-limited, or capable of real side effects. MockAgent gives each tool a predictable HTTPS endpoint, so you can iterate on schemas and agent behavior in a controlled workspace. Define the arguments your tool accepts with JSON Schema. Invalid calls come back with specific errors your agent can correct. Match inputs to named scenarios, sequence changing responses, and schedule deterministic transient failures to exercise retries. Replay a saved successful call against the current mock. See whether a prompt, schema, or response change altered the result. Issue revocable bearer keys, require them per tool, and enforce monthly usage limits at the gateway. Turn a plain-language requirement into an editable tool contract, mock response, and edge-case scenarios. Validate before saving. Expose a workspace toolset through a hosted MCP URL with API-key or token-based access. Add a controlled prompt-injection fixture and check whether a saved regression ans",
+  "first_seen": "2026-12-29T12:10:17.958699+00:00",
+  "id": "b8cb8ad3aacc2d3f",
+  "published": "2026-12-29T10:54:32+00:00",
+  "sid": "e24d2e9231568681",
+  "source": "hackernews_ai",
+  "summary_1line": "MockAgent is a workspace for building and testing mock tools for AI agents, with JSON Schema input validation, scenario matching, bearer-key protection and an MCP endpoint, all run without calling live services.",
+  "title": "Show HN: Postman for AI Agents",
+  "type": "news",
+  "url": "https://www.mockagent.online"
  },
  "e256b7113d83ea0b": {
   "content_excerpt": "We ran an open benchmark comparing frontier models against Polylane at root cause analysis. Every frontier model ran in a general-purpose agent harness (Claude Code, Codex or Opencode), on the same incidents, telemetry and code as Polylane. Polylane found the full root cause more often than every one of them, at about 25 times lower cost per task. Polylane is a purpose-built on-call agent . In this post, we explain the choices we made building it that let it find root causes more reliably than frontier models. ORCA-bench is an open benchmark for on-call agents. It tests what an on-call engineer does first when something breaks: find the root cause. Each task replays a recorded incident in a microservice shop, and the agent has to work out from the telemetry and the code what broke, when and why. That is the job Polylane does on real systems in production, and every fix it opens depends on getting it right. The public set has 755 tasks. 617 are incidents, and 138 are quiet periods where nothing went wrong and the right answer is to say so. The incidents are split into three tiers by how much the user report gives away. On easy incidents, the report points toward the broken service, and there are 1.9 faults to find on average. On medium ones, the report describes what users see but not where it comes from, with 2.6 faults on average. On hard ones, every report says only “users are reporting site issues”, and there are 4.7 faults on average, often overlapping. We published every",
@@ -52727,6 +52881,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.22787v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "ed9098a7bc84453f": {
+  "first_seen": "2026-12-29T12:07:54.437327+00:00",
+  "id": "ebcd2e8b6498bb46",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-29T11:30:35+00:00",
+  "sid": "ed9098a7bc84453f",
+  "source": "hackernews_ai",
+  "summary": "So I looked at ARTEX and was shocked. I was thinking, what if I can build an infra world that unravels on the fly for attackers like ARTEX to keep them busy, slow them down and eat up all their tokens. So I built Trapman. Trapman is a very straight forward honeytrap+tarpit+maze. It waits for an attacker to visit and start exploring, then it will give it few bait, some hints of a password with old hash, or accidentally exposed email server or a database secret. The attacker will consume it and look for the next step, Trapman will simulate another subdomain and a server and let the attacker explore that. Trapman can spin up databases, email servers, bank logs, crypto wallets and many other “lucrative” endpoints attackers like ARTEX would love to explore and it can send the attacker in an endless rabbit hole. My last test showed ARTEX went through 1329 “servers” that did not exist, “cracked” 259 passwords on 9 servers, collected 4 parts of a sharded crypto wallet key that led nowhere. During all my tests, ARTEX consumed 4.1B Tokens. How it works is, all the data is computed from one secret, which can be reset. It runs on a Node server and keeps a log. Fake content is never stored. No dependencies, No AI models, No API calls to LLMs, purely maths and logic and the same request always gets the same answer. Everything is computed realtime as the request come. If the attacker pokes requests that we don’t have already setup, Trapman can be configured to spin up select endpoints for t",
+  "summary_1line": "Trapman is an open-source Node server that generates an endless fake honeypot maze, computed from one resettable secret with no AI models or dependencies, to waste attacker time and tokens.",
+  "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+  "type": "news",
+  "url": "https://github.com/colombo-77/trapman",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "eda34b077248f423": {
   "content_excerpt": "When you ask a generative model for the payment terms in a contract, it writes them back to you. Most of the time the text is right. Sometimes it is reworded, normalized, or made up, and it is hard to tell which case you have without a second look at the document. The same problem applies to photos. If you ask a generative model where an object is, it gives you coordinates, and you have no easy way to know whether they are right. Strands Decider v2 is a decision model. Instead of writing text, it chooses among options that you supply and returns a probability for each one. For extraction, the options can come straight from the source, such as the lines of a contract, the OCR lines of a scanned page, or a grid of positions over a photo. A text answer is then always an exact substring of the document, and a page box is always a box the OCR engine found. We found that the released v2 models can do this without additional training. Without modifications Strands Decider v2 matches specialized text extraction models. On 1,100 questions from six public datasets, the 26B-A4B model (26B parameters, 4B active) reaches a mean token F1 of 81.9. Drex Max Locate, a commercial model trained for extraction, publishes 81.5 on the same datasets. On photos, the same model finds 80.2% of the RefCOCO targets at IoU 0.5. Because the same model also answers the other choice and yes-or-no questions in your agent, one open model on your own hardware can handle extraction, grounding, and the agent’s o",
