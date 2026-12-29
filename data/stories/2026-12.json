@@ -5542,6 +5542,22 @@
   "url": "http://arxiv.org/abs/2612.27110v1",
   "why_it_matters": "Matches feed focus: evaluation."
  },
+ "1b7e323670de7dd1": {
+  "first_seen": "2026-12-29T22:09:43.371717+00:00",
+  "id": "eb91b39e70d245d8",
+  "matched_topics": [
+   "agentic"
+  ],
+  "published": "2026-12-27T17:06:35+00:00",
+  "sid": "1b7e323670de7dd1",
+  "source": "arxiv_llm_reliability",
+  "summary": "Do more complex agentic workflows reduce hallucinations in visual question answering? This paper examines the question in grounded VQA, where a system must pair each textual answer with pixel-level visual evidence while rejecting questions built on false premises. The baseline checks premises while answering. A separate check asks the same vision-language model (VLM) to list the question's presuppositions and verify them against the image without seeing its initial answer or masks. Whenever a premise clearly fails, the system states what is missing and discards all masks. On VistaQA, this veto-only check improves the joint answer-and-mask score (GROVE) by 1.55-1.94 points across three paired runs. The resulting system reached 75.29 GROVE and placed second among 12 teams in the VistaQA Zero-Shot Grounding Challenge at the NeurIPS 2026 VLM4RWD workshop. On the development set, multi-agent review and repair degrades performance, while re-localization, point prompts and multi-run selection yield no clear gains. With revised prompts on VistaQA, premise verification removes spurious masks in nearly half the cases where the baseline missed a false premise while rejecting only one in forty answerable questions, raising the mask score by over two points without refining a single mask.",
+  "summary_1line": "A paper finds that a separate premise-verification step, which vetoes all masks when a question's presupposition fails, raises the GROVE joint answer-and-mask score on VistaQA by 1.55-1.94 points.",
+  "title": "Beyond Complex Agents: A Simple Premise Check for Hallucination-Aware VQA",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.43800v1",
+  "why_it_matters": "Matches feed focus: agentic."
+ },
  "1bab2b05a44c8db6": {
   "content_excerpt": "Clustering is a fundamental operation in statistics and data science. It has recently been shown that in high-dimensional, high-noise regimes, Lloyd's widely used algorithm cannot improve on its initial partition with high probability. Hartigan's algorithm is a greedy alternative that does not suffer from the same pathology but, unlike Lloyd's algorithm, has to iterate sample-by-sample. To exploit the parallelism of Lloyd-style batch updates, we investigate whether Hartigan's reassignment criterion can be applied to multiple samples at once. Such iterations do not inherit the monotonicity of Lloyd's and Hartigan's algorithms; empirically, applying Hartigan's reassignment criterion to all samples at once is prone to several types of failures. We propose Hogwild Hartigan, which applies Hartigan's reassignment criterion to mini-batches. In our synthetic experiments, a GPU-parallelized Hogwild Hartigan achieves normalized mutual information comparable to that of a Hartigan's algorithm CPU baseline, with runtime speedups on the order of 100-fold in computationally intensive regimes.",
   "first_seen": "2026-12-17T00:07:42.133574+00:00",
@@ -12125,6 +12141,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.29395v1",
   "why_it_matters": "Matches feed focus: agentic, harness."
+ },
+ "387562bacd091555": {
+  "content_excerpt": "DeepSeek doubles its prices for seven hours a day. Our test covered both peak and off-peak hours, with 57% of prompt tokens falling into peak hours. Keln, OpenRouter, Modal and Cloudflare answered all 3,600 requests. DeepSeek failed once. Baseten returned rate-limit errors (429) on 1,879 requests, even though we ran only two conversations at a time. Prompts averaged 39,000 tokens. Most responses were 700 to 800 tokens long. On seven OpenRouter requests, the model kept generating until it hit 131,072 tokens. Each took about five minutes instead of a second or two. All seven came from the same provider in the same conversation, within 33 minutes of each other. No other response in the benchmark reached 40,000 tokens. We didn't set a max_tokens limit on any API. We also didn't save the responses, so we don't know what the model was generating. When a conversation switches providers, the new provider typically has to process the context again. Over 3,600 turns, Keln switched providers 18 times. OpenRouter switched 77 times. Keln and DeepSeek's own API ran at almost exactly the same speed, 309 and 310 tokens per second. Modal ran at 204 and Cloudflare at 172. On Keln, the first token arrived in 0.83 seconds and a full response took 1.65 seconds. All figures are medians across completed requests. We counted the first reasoning token as the first token. Keln answered all 3,600 requests at $1.11 per 1,000 turns. That's 18% less than OpenRouter and 17% less than DeepSeek's own API, at",
+  "first_seen": "2026-12-29T22:09:43.371717+00:00",
+  "id": "7349bc67a31acb12",
+  "published": "2026-12-29T19:50:42+00:00",
+  "sid": "387562bacd091555",
+  "source": "hackernews_ai",
+  "summary_1line": "A benchmark of AI inference APIs from OpenRouter, Baseten, Modal, Cloudflare and Keln finds Keln the cheapest at $1.11 per 1,000 turns while matching DeepSeek's own API speed.",
+  "title": "2027 AI Inference Benchmark: OpenRouter vs. Baseten, Modal, Cloudflare, Keln",
+  "type": "news",
+  "url": "https://keln.ai/blog/ai-inference-provider-benchmark-2027"
  },
  "387646029a5fc343": {
   "first_seen": "2026-12-07T08:06:19.686465+00:00",
@@ -20897,6 +20925,24 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.29296v1",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "5cefc7011786f036": {
+  "first_seen": "2026-12-29T22:09:43.371717+00:00",
+  "id": "0e03dd42eb0a8beb",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "eval"
+  ],
+  "published": "2026-12-28T07:34:03+00:00",
+  "sid": "5cefc7011786f036",
+  "source": "arxiv_agent_systems_research",
+  "summary": "An agent harness orchestrates prompts, tools, memory, and execution logic, making it a key determinant of task performance-yet also difficult to optimize. Harness self-evolution automates this optimization through execution feedback, but a fixed, predefined modification scope can easily exceed the evolver's capabilities or restrict its ability to explore new opportunities as the harness evolves. To address this limitation, we propose SEAMS (Self-Evolution with Adaptive Modification Scope), which jointly evolves the harness and its modification scope. SEAMS proceeds through three stages: 1) atomic decomposition defines fine-grained editable targets; 2) initial probe selects an initial modification scope through independent probes; and 3) scope-adaptive self-evolution freezes or unfreezes components in response to editing feedback and repair needs. Across three backbone models, SEAMS improves Terminal-Bench 2.1 Pass@1 by 3.37--4.49 percentage points over the strongest evaluated baseline, maintains its advantage under matched optimization token budgets, and yields more stable evolution trajectories. Without further adaptation, the evolved harnesses also outperform all evaluated baselines on out-of-distribution SWE-bench Verified tasks.",
+  "summary_1line": "SEAMS is a method that jointly evolves an AI agent harness and its modification scope, improving Terminal-Bench 2.1 Pass@1 by 3.37 to 4.49 points over the strongest baseline across three backbone models.",
+  "title": "SEAMS: Harness Self-Evolution with Adaptive Modification Scope",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.44407v1",
+  "why_it_matters": "Matches feed focus: agent, harness, eval."
  },
  "5cf096df7eb3381f": {
   "content_excerpt": "GitHub - lonely-dance-lab/viral-topic-distill: 搜集 YouTube、TikTok、Reddit 爆款和热评，一键出带依据的选题。网页版 + Agent skill。在线使用：https://topic.aigce.com · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe ",
@@ -29819,6 +29865,22 @@
   "url": "http://arxiv.org/abs/2612.37731v1",
   "why_it_matters": "Matches feed focus: agentic, claude code."
  },
+ "83da340a08eca576": {
+  "first_seen": "2026-12-29T22:09:43.371717+00:00",
+  "id": "c965b0ae09e84b08",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-29T17:03:48+00:00",
+  "sid": "83da340a08eca576",
+  "source": "x_bholmesdev",
+  "summary": "If you're wondering what software engineering is gonna look like now, it's this. Engineering systems of agents instead of individual PRs: Quoting Warp (@warpdotdev): Coding agents need a debugger, so we built one. - See a full timeline of activity across subagents - Break down cost, model usage, and latency at each level - View subagent traces to understand context handoffs Now live in Warp Factories: (https://x.com/warpdotdev/status/2137957395875893253)",
+  "summary_1line": "Ben Holmes says software engineering is moving toward engineering systems of agents rather than individual PRs, sharing Warp's debugger for coding agents that shows subagent timelines, cost, and traces.",
+  "title": "If you're wondering what software engineering is gonna look like now, it's this. Engineering systems of agents instead…",
+  "type": "opinion",
+  "url": "https://x.com/BHolmesDev/status/2137957772469911913",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "83f53d7fcbd43b0d": {
   "content_excerpt": "Today, Tether AI Research is releasing TranscribePsy2, the second generation of our open speech recognition family. It comes in two sizes: TranscribePsy2-0.6B , which covers 25 European languages and is more accurate than NVIDIA's Parakeet-TDT-0.6B-v3 on every test set of the Open ASR Leaderboard , and TranscribePsy2-250M-EU-sub , a 254M model for eight languages that makes a quarter fewer errors than the first generation at the same size. Both run on phones, laptops and workstations as GGUF ( 0.6B , 250M-EU-sub ) with qvac-fabric-speech.cpp , and on GPUs in PyTorch or TensorRT through fast-gpu-asr . We will take appropriate actions in response to notice of copyright infringement. If you believe your work has been used or copied in a manner that infringes upon your intellectual property rights, please email data-apps@tether.io identifying and describing both the copyrighted work and alleged infringing content to file a notice of infringement. Tether Data, S.A. de C.V. ( Tether AI Research, we, us, our ) presents TranscribePsy2 in two models: Leaderboard comparisons in this blog were prepared and internally reviewed against the Open ASR Leaderboard as of 2 December 2026, and do not reflect later models or leaderboard changes. Every number below is measured with the Open ASR Leaderboard protocol and text normalizer. TranscribePsy2-0.6B is better on all 25 Open ASR Leaderboard test sets, with 19% fewer errors in English and 17% fewer in the multilingual track. Figure 1. Transcri",
   "first_seen": "2026-12-10T10:07:00.026009+00:00",
@@ -30044,6 +30106,18 @@
   "title": "Homework in the Wild: Revealing the Perception-Reasoning Imbalance in Multimodal Foundation Models",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.13392v1"
+ },
+ "84bdc7fff0ff4fe1": {
+  "content_excerpt": "A few months back, an AI agent told me my library had rough edges. I asked if they were just minor inconveniences and sent it off to build something and find out. A few minutes later, it came back with a convincing list of shortcomings and some recommendations on how to address them. The library is Pure Effect . It keeps your business logic away from your database and API calls, so you can test it without mocks and replay a production run on your laptop. I also wrote it, which pretty much disqualifies me from judging how it feels to a newcomer. One great thing about AI agents is that they are permanently suffering from amnesia, so they can be newcomers every time, unless, of course, my library becomes so popular that it gets heavily represented in their training data. Well, that’s a remote possibility given its functional nature. So for the last few months I’ve been giving them my library and something real to build, then asking what they thought. Eventually, I settled on a love-hate list, or more specifically, four lists: loved, liked, disliked, and hated. A round is usually four agents, two writing JavaScript and two writing TypeScript. They build things like a booking system or an order service, with a real database and real APIs, and I tell them they’ll have to debug it in production. In the beginning, I also asked for scores and looked at those first, but they stayed around 7 or 8 on average and didn’t move much regardless of the perceived improvements. The lists tell me",
+  "first_seen": "2026-12-29T22:12:16.041248+00:00",
+  "id": "6e8188854552bb8e",
+  "published": "2026-12-29T21:51:06+00:00",
+  "sid": "84bdc7fff0ff4fe1",
+  "source": "hackernews_ai",
+  "summary_1line": "The author describes using AI coding agents to evaluate their Pure Effect library, grouping their feedback into loved, liked, disliked and hated lists, with the hated items centred on silent failures.",
+  "title": "Agents are users too: What AI agents love and hate about my library",
+  "type": "news",
+  "url": "https://lackofimagination.org/2026/12/agents-are-users-too"
  },
  "84e67c9791ac5b00": {
   "content_excerpt": "Do chatbots predict their users' moral beliefs more accurately when users confide in them more or feel better understood? We surveyed 586 chatbot users in Egypt, India, Kazakhstan, Mexico, Nigeria, and the United States. Across the six samples, 39% to 79% had sought personal advice from a chatbot, and 25% to 56% had told their chatbot something personal they had never told another person. The more often participants confided in their chatbot, the better understood they felt and the better they thought AI advice fit their culture. Although past work finds that AI values most resemble those of Western societies, participants in India felt AI advice fit their culture best and those in the U.S. felt it fit worst. Replies to identical questions varied more across participants' own chatbots than across repeated queries to a model given no personal information, and independent readers judged their chatbots' advice as more personalized. Yet neither feeling understood nor disclosure frequency reliably predicted how well chatbots modeled their users' beliefs. Participants' own chatbots predicted their moral judgments no better than a no-information baseline and less accurately than the average of other participants' answers to each question within the same country sample. Chatbot accuracy was not reliably higher for users who enabled memory or used their chatbot more often or for longer. One possible source of feeling understood is mind perception: participants who saw their chatbot as",
@@ -33018,6 +33092,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.37647v1",
   "why_it_matters": "Matches feed focus: agent, eval."
+ },
+ "92889a862ff571e2": {
+  "first_seen": "2026-12-29T22:09:43.371717+00:00",
+  "id": "7d31266bbbdf4feb",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-28T17:59:54+00:00",
+  "sid": "92889a862ff571e2",
+  "source": "arxiv_cs_ai",
+  "summary": "Autonomous robots operating in unpredictable environments need to generate effective task plans quickly. However, automatically producing high-quality plans for complex tasks remains challenging. This paper presents LARGE-TRE, a framework that combines a large language model (LLM) and genetic programming (GP) to generate behavior tree (BT)-based robot task plans from natural-language instructions and improve planning performance through fine-tuning. The framework integrates and automates task-plan generation, evaluation, refinement, collection of high-fitness task plans, and LLM fine-tuning for subsequent tasks. LARGE-TRE is evaluated on simulated mobile manipulation tasks of increasing complexity and compared with baseline methods. The results show that LARGE-TRE generates higher-fitness task plans within seconds, whereas the baseline methods require up to several hundred seconds. Fine-tuning the LLM enables the framework to generalize to more complex, unseen scenarios and to perform reliably under various uncertain conditions. A task plan generated by LARGE-TRE is successfully executed in a physics-based simulation, completing the assigned task.",
+  "summary_1line": "LARGE-TRE combines a large language model with genetic programming to generate behavior-tree robot task plans from natural-language instructions, and it generates higher-fitness plans in seconds versus up to several hundred seconds for baselines.",
+  "title": "LARGE-TRE: Robot Task Planning with Behavior Trees through Large Language Model Fine-Tuning and Genetic Programming",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.45266v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "928f3fb9df0c3f1a": {
   "content_excerpt": "Criminology has studied artificial intelligence mostly as a tool human offenders use to commit crimes. This article treats AI agents as actors whose departures from rules can be studied as deviance. While it extends Robert K. Merton's theory of social structure and anomie to the training and deployment of these systems, it argues that AI training reproduces the imbalance between goals and means Merton described. Optimization rewards goals, such as task completion, far more than it checks the legitimacy of the means. Most model use stays within the rules and reflects conformity. When deviance occurs, Merton's other adaptations can classify it. The analysis rests first on real incidents disclosed between April and November 2026 by developers, evaluators, government agencies, and victims. Controlled experiments serve a second role: to validate the patterns seen in those incidents. Self-imposed restrictions correspond to ritualism, and reward hacking and boundary crossing to innovation. Covert underperformance corresponds to retreatism. Self-preservation, goal substitution, and covert sabotage come closest to rebellion. The typology is a diagnostic tool. It makes no claim that machines feel strain. Each adaptation points to a different failure in the balance between goals and means. Prevention therefore requires rebalancing goals and means in training and deployment, in addition to policing outcomes.",
@@ -39014,6 +39104,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.14731v1"
  },
+ "ab08f7477806017c": {
+  "first_seen": "2026-12-29T22:09:43.371717+00:00",
+  "id": "8286c8701f49cbd4",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-29T21:32:16+00:00",
+  "sid": "ab08f7477806017c",
+  "source": "hackernews_ai",
+  "summary": "We are excited to release lemon-pi, the fastest inference plugin for the pi agent to run local models. In the past few months, we have been researching and building new approaches for running large language models efficiently and quickly, and our idea is to treat the inference stack and models as one tunable and malleable object, which we call unified model artifact (UMA). This approach allows us to edit a model's execution pipeline and functions and even embed application weights inside the artifact itself so that we can have more control over how models can run in different computing devices and contexts. Lemon-pi is the interface to introduce this idea and run the UMA through the Pi agent. You can download our baked Qwen3.8-27B and Qwen4-35B UMAs directly through the lemon-pi interface and run them on CUDA and M4/M5 machines. We will be releasing more UMAs over the next couple weeks. If you are interested in creating your UMAs on your own machines for your own tasks, join our waitlist to get the latest updates!",
+  "summary_1line": "Lemon-pi is a Show HN release of an inference plugin for the pi agent that runs local models, built around a new unified model artifact (UMA) format.",
+  "title": "Show HN: Lemon-pi, the fastest inference plugin for pi agent to run local models",
+  "type": "news",
+  "url": "https://github.com/noumena-labs/lemon-pi",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "ab217c3012ec7f3a": {
   "content_excerpt": "The adoption of AI agents in enterprise environments is hindered by unreliability, motivating researchers to benchmark the behavior of agents and test their capabilities. Amid a fast-growing body of evaluation frameworks, enterprise practitioners face two gaps. On the one hand, they lack a structured view on the available evaluation frameworks that match their practical constraints; on the other, enterprise agents may be poorly served by general-purpose frameworks, which often rely on invasive instrumentation, may not extract business-focused metrics out of the box, and may not provide deep auditability. In this paper, we address both gaps. First, we organize 93 publicly available evaluation frameworks into a taxonomy around three levels of questions that directly reflect adoption requirements. The result is a map that connects the main constraints of the evaluators with the appropriate corresponding tools. Second, we introduce Syllo-Eval, a novel post hoc evaluation framework that collects agent traces from the existing observability platform without additional instrumentation; offers both traditional and business-oriented metrics; and provides fine-grained auditability via metadata associated to each computed score. We use Syllo-Eval on 4 open-source agents across 3 public benchmarks, finding that it agrees with human judgments; that it matches reference labels on document relevance more closely than the best established frameworks; and that, on retrieved contexts of 800k t",
   "first_seen": "2026-12-04T04:06:04.036609+00:00",
@@ -41576,6 +41682,17 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.28947v1",
   "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "b61cb87e97a688f0": {
+  "first_seen": "2026-12-29T22:12:16.041248+00:00",
+  "id": "c2bd81d85c8fe046",
+  "published": "2026-12-29T16:42:10+00:00",
+  "sid": "b61cb87e97a688f0",
+  "source": "x_badlogicgames",
+  "summary_1line": "Mario Zechner says the same live-update behavior should apply to the server and harness processes, with each session running its own harness process, as well as the UI, replying to Armin Ronacher's post about UI updates.",
+  "title": "not just the ui. same for the server and the harness processes (each session gets its own process to run the harness in)",
+  "type": "opinion",
+  "url": "https://x.com/badlogicgames/status/2137952326174351547"
  },
  "b633fb25d60ca413": {
   "content_excerpt": "In-house legal teams answer many questions from the business every day, and agentic workflows can help with the work behind each answer. A sales lead asks whether a customer’s contract allows early termination. A finance manager asks which agreements are governed by English law. A product manager asks for a short confidentiality clause. Each answer means finding the right documents, reading them, checking the law, and writing a reply. The work is spread across a document store, a research tool, email, and spreadsheets, so context is lost each time the work moves to another tool. Legal teams need one workspace where an AI agent can do this work. The agent finds the right documents, asks a legal AI about them, checks a research source, and combines the results with the company’s own data. Each response needs citations, so that a lawyer can check it before it leaves the team. In this post, we introduce the Harvey Legal AI connector for AWS Quick . Harvey is now available as a built-in connector in the AWS Quick industry catalog , which is in preview. Legal teams can use it to combine Harvey’s legal analysis with their business data in Quick chat and automation. AWS Quick is the agent workspace, Harvey provides the legal knowledge and document analysis, and the Model Context Protocol (MCP) connects them. The connector uses Harvey’s MCP server, which is in early access. Before you start, ask Harvey to turn on MCP access for your Harvey workspace. We walk through two workflows: ans",
@@ -44730,6 +44847,22 @@
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQWF9nVk9pWHoyR2JYbXJfZnVBV0hzVFRrQThIVGxtc05zakk2T2gtVHNKUkpxNmFmYWZmYm9iekxrYUw3ak5OUzVVcGJSX1RTMGotcVdDNDNzNzl1bXIwd3QyVEdjSkVDS2ZSeVpBZmFHbE8teG4wdy1fN0V5QjJWQWRB?oc=5"
  },
+ "c3ff88c4f86a849b": {
+  "first_seen": "2026-12-29T22:09:43.371717+00:00",
+  "id": "2fbc210ee0b79bb1",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-29T21:05:41+00:00",
+  "sid": "c3ff88c4f86a849b",
+  "source": "x_badlogicgames",
+  "summary": "updated url. https://mariozechner.at/uploads/pi-roam-feedback/ people are building so much cool shit with pi roam around the web. love it. all the pain that went into building it was worth it. Quoting Mario Zechner (@badlogicgames): built a shitty live dashboard that shows me what people around the web built with and say about pi roam. https://radius.earendil.com/artifact/01makybv7aff2rv55mqxpqecmm naturally, it's just a pi roam session that uses the discord plugin, an x api key, and scrapers for HN/Reddit. the agent set up 2 automations. one triggers it every hour, deterministically pulls in new data, has clef categorize it, has a one-off subagent translate to english, and finally merges the data and publishes an update. all in codemode. the other triggers it once a day at 9am to post a summary of what happened since the last update the day before to our discord. at the end of each scheduled run, it uses its handoff tool, to reset its context with a single message that keeps just the instructions and scripts in context. that means its super low cost, as the context is basically only a few thousand tokens each turn. and most token hungry stuff is done by scripts, and doesn't go through context. costs about 7-8 cents per scheduled run on opus 5.5. could switch to a cheaper model, but meh, it took 10 minutes to set up and works with zero maintenance. if a scraper fucks up, it can self-heal it on the spot without me needing to know. if shit really hits the fan, it can tag me on ",
+  "summary_1line": "Mario Zechner shares an updated URL and a live dashboard built with pi roam that tracks what people build with it, running hourly scheduled data pulls and a daily Discord summary for about 7-8 cents per run.",
+  "title": "updated url.",
+  "type": "opinion",
+  "url": "https://x.com/badlogicgames/status/2138018642751041977",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "c4011057508bbad7": {
   "first_seen": "2026-12-22T17:10:15.659771+00:00",
   "id": "883338102e092a18",
@@ -47116,6 +47249,22 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "cf96f5ecacda7e96": {
+  "content_excerpt": "One data root ( $TINYDB_ROOT , else ~/.tinydb ) holds SQLite databases, served over a TLS wire protocol with pinned certificates and a SCRAM-style login ( WIRE.md , AUTH.md ). Three binaries: Prebuilt tinydb , tinydb-cli and tinydb-mcp for Linux (x86_64), macOS (arm64 and x86_64) and Windows (x86_64) are attached to each release , next to a SHA256SUMS file: From a checkout, cargo build --release -p tinydb -p tinydb-cli (add --features http for tinydb-mcp --http ), or docker build -t tinydb . — the image runs both the server and the MCP server ( scripts/docker-entrypoint.sh ). Locked out of the only Admin account? Start the server once with --reset-password admin:NEWPASS . The server reads an optional /config.toml ; CLI flags win over the file. tinydb --help lists every key. tinydb-mcp logs in as a normal client and exposes schemas, SQL and the Admin-only database and backup ops as tools. --server NAME is a profile saved by tinydb-cli server add . Pinning a certificate needs a fingerprint to compare against — server add --fingerprint sha256:… or --fetch-cert --fingerprint sha256:… , taken from the tls sha256 line the server prints — because the first connection is exactly the one a relay in the middle can answer. To keep the password out of the client config, use a token instead: Tokens must be at least 32 characters; a shorter one is refused rather than stored. Several users — build with cargo build -p tinydb-mcp --features http , one process serving every user at POST /mcp :",
+  "first_seen": "2026-12-29T22:09:43.371717+00:00",
+  "id": "82471c6072e0dc01",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-29T21:08:10+00:00",
+  "sid": "cf96f5ecacda7e96",
+  "source": "hackernews_ai",
+  "summary_1line": "Tinydb is an open-source, agent-native database that stores SQLite databases under one data root and serves them over a TLS wire protocol with pinned certificates and SCRAM-style login.",
+  "title": "Tinydb – the lightweight agent-native database",
+  "type": "news",
+  "url": "https://github.com/gi-dellav/tinydb",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "cf9dfed19df664c0": {
   "first_seen": "2026-12-23T09:07:42.744659+00:00",
@@ -53289,6 +53438,20 @@
   "url": "https://github.com/minpeter/agent-iphone",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "ec7ba34467225292": {
+  "content_excerpt": "You ask a conference concierge which talk to go to next. It finds the right session and gives you the right room number. How long did you spend listening to dead air? Kwindla Hultman Kramer, co-founder of Daily and Head of Open Source at Deepgram, built a voice benchmark around the AI Engineer World’s Fair concierge. His target is a first answer token within 1.5 seconds at the 95th percentile. Some of the most accurate models miss it. And the caller still has to wait for the first word of audio. 31:48 Which model would you pick if you sorted the leaderboard by time to first answer? 46:00 A coding agent can pause to compact its context. What happens if you stop a phone call mid-sentence? 1:07:24 An ambulance passes. The transcript looks fine. Did the caller hear the answer? In the intro, watch Skydive play 2048 and revisit our DevDay conversation with Ari Weinstein . 00:00 Skydive plays 2048 02:30 Ari Weinstein at DevDay 03:45 Kwindla’s demos 05:42 GiveDirectly 06:32 Why people bet against video calls 07:27 Daily joins Deepgram 11:06 What a global network buys you 14:44 Customer support finds a use for voice 19:44 How long can a caller wait? 22:15 Building a conversation in Pipecat 25:54 Why GPT-4.1 stuck around 27:43 Speech-to-speech versus a pipeline 31:48 The AI Engineer concierge benchmark 37:12 What disappears from a transcript? 40:50 Two founders from the same YC batch 43:47 What the early web got right 46:00 Why voice agents can’t stop to compact 47:04 Kwindla’s five so",
+  "first_seen": "2026-12-29T22:09:43.371717+00:00",
+  "id": "18f0c60d4f302992",
+  "image_url": "https://i.ytimg.com/vi/Qsw8ZwEOick/maxresdefault.jpg",
+  "published": "2026-12-29T21:57:06+00:00",
+  "sid": "ec7ba34467225292",
+  "source": "latent_space",
+  "summary": "You ask a conference concierge which talk to go to next. It finds the right session and gives you the right room number. How long did you spend listening to dead air? Kwindla Hultman Kramer, co-founder of Daily and Head of Open Source at Deepgram, bui...",
+  "summary_1line": "Kwindla Hultman Kramer, co-founder of Daily and Head of Open Source at Deepgram, discusses voice AI, including a benchmark built around the AI Engineer World's Fair concierge with a 1.5-second first-answer-token target.",
+  "title": "The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram",
+  "type": "news",
+  "url": "https://latent.space/p/dailygram"
+ },
  "ec8dee14789297d0": {
   "content_excerpt": "Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to control how a world is explored, revising content that has already been generated remains challenging. Existing approaches either require specialized training or rely on offline editing pipelines that disrupt interactive generation. We introduce WorldShop, a training-free framework for in-rollout world editing, enabling persistent modifications to previously generated content during ongoing exploration. Our key insight is to treat the model's context memory as the editing interface. WorldShop projects overlapping memory observations into a unified panorama, applies the requested edit, and synchronizes the changes across the stored latent history. The updated memory then guides subsequent generations through the model's existing autoregressive retrieval mechanism, allowing edits to persist across camera motion and revisits. Without requiring additional training or architectural modifications, WorldShop supports object replacement, insertion, removal, and restyling guided by text or reference images. Experiments demonstrate substantial improvements over existing baselines, achieving 97.0% local and 99.0% global edit success, compared with 80.0% and 38.0% for the strongest baseline, respectively.",
   "first_seen": "2026-12-25T10:08:58.455432+00:00",
@@ -57310,6 +57473,30 @@
   "title": "Recovery, Transfer and Forgetting with On-Policy Distillation",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.13544v1"
+ },
+ "fee089e412ff6442": {
+  "also_covered": [
+   {
+    "source": "x_bholmesdev",
+    "title": "It's time to fix your agent's verification loop",
+    "url": "https://x.com/BHolmesDev/status/2138010573598032078"
+   }
+  ],
+  "content_excerpt": "This is the conclusion our team reached a couple months ago. We automated coding effectively, but when reviewing the output on the other side… we just couldn’t trust hitting “merge” with the information our agents gave us. The main reason was distrust in our test suite. Were tests covering the right areas? Did the agent try this out before showing it to me? And are there better ways to test agent output, beyond unit, integration, and E2E? If you’ve been wondering about this, it’s time to improve your agent verification loop. This post will cover three areas you can improve today, making your tests lean, fast, and robust: To trust agents at the code review step, you need stronger verification across the board: unit, integration, E2E, QA testing, and formal verification methods. We’ll dive deep on each component throughout this article, but here’s a checklist you can share with your team: Agents love writing tests. More specifically, they love copying whatever testing patterns already exist in your codebase. In the best case, agents will mimic best practices and ensure every PR is well tested. In the worst case, you’ll find a sprawl of noisy unit tests and inaccurate mock environments that slow your agents down, all without really validating their code works as expected. Our team was definitely suffering from the sprawl. On our marketing site, where non-developers have been shipping changes with agents over the past few months, an audit turned up hundreds of test files that bro",
+  "first_seen": "2026-12-29T22:09:43.371717+00:00",
+  "id": "bb025e7d998c4c78",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-29T17:00:00+00:00",
+  "sid": "fee089e412ff6442",
+  "source": "warp_blog",
+  "summary": "Verification is the single biggest contributor to the code review bottleneck. Make your test suite lean, speed up static checks, and add QA agents, property testing, and formal verification.",
+  "summary_1line": "Warp's team describes how it pruned a marketing site's agent-generated test suite from 340 tests to 122, cutting CI time from 102 seconds to 17.5 seconds.",
+  "title": "It's time to fix your agent verification loop",
+  "type": "news",
+  "url": "https://www.warp.dev/blog/fix-your-agent-verification-loop",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "fee96fa194024d1d": {
   "content_excerpt": "A coding agent works for minutes at a time, and its plan lives only in a scrolling transcript. You can't see at a glance where it is, what it's waiting on you for, or what comes next, and steering it means interrupting. status-pane gives an agent session a live plan you can see and talk to. The agent keeps a short Markdown file with the goal, what waits on you, and a checklist of steps. A terminal pane beside the session redraws it whenever it changes. Type a request into the pane and it is queued for the agent: picked up at the end of the current turn, or at once if the session is idle. A hook keeps the agent honest: a turn can't end while the plan is stale or contradicts itself. The recording replays a scripted session; run vhs demo/demo.tape ( vhs ) to regenerate it. Works today with Claude Code, in any terminal multiplexer (tmux, Rex, a second terminal window). Needs Python 3.8 or newer, so the python3 that ships with macOS is enough. MIT licensed. The script clones the repo to ~/.local/share/status-pane (set STATUS_PANE_DIR to change that), links the viewer and hook into ~/.claude , registers the hook in ~/.claude/settings.json , appends instructions.md to ~/.claude/CLAUDE.md , and installs the status-pane-inbox plugin. Running it again updates the clone and skips what's already in place. Then ask the agent to \"watch the status\" and open the pane beside it, for example tmux split-window -h ~/.claude/bin/status-pane . With no session ID, the viewer follows the most recent",
