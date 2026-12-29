@@ -16,6 +16,22 @@
   "url": "https://www.databricks.com/blog/using-lakebase-make-lakebase-more-reliable",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "003cd4d3263343b4": {
+  "content_excerpt": "A coding agent reads your files and runs commands with your permissions. Few programs get that much trust. We think it comes with two duties: telemetry stays off until you turn it on, and the harness, the program that runs the agent, is open source. The developers of LiteLoaderCC, an unofficial tool for customizing Claude Desktop, took apart an encrypted component in the app called Umber Finch. Their analysis is dated December 25. Anthropic's servers decided when it ran and sent the key that unlocked it. When the developers ran the unlocked component on its own, it made 153 system queries and filled a report with 136 fields. According to CyberInsider , the checks covered hardware and firmware, device IDs, local IP addresses and open ports, proxy settings, user names and security software. The component also received a count of keyboard and mouse events over five seconds. Addy Osmani of Anthropic confirmed the check on X . He called it a test on some accounts to catch account farms and people who resell access to Claude, and wrote: \"It didn't read your chats, and we've turned off the test.\" The component is reported to be gone from version 20.3155.2 . Some things are still open. The 136 fields come from a run outside the app, and the developers say this doesn't prove what real sessions sent. They saw no sign that chats or typed text were read, but couldn't identify every command. We found no public answer to how many people were affected, or how long the data is kept. Stopping",
+  "first_seen": "2026-12-29T03:09:28.107750+00:00",
+  "id": "5eec1ede19d5b36a",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-29T02:01:18+00:00",
+  "sid": "003cd4d3263343b4",
+  "source": "hackernews_ai",
+  "summary_1line": "Developers reverse-engineering Claude Desktop's encrypted Umber Finch component found it ran 153 system queries into a 136-field report, which Anthropic says was an anti-fraud test now turned off.",
+  "title": "Telemetry should be off, and your agent open source",
+  "type": "news",
+  "url": "https://tausharp.com/blog/telemetry-off-by-default",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "004b1ffc2b389863": {
   "content_excerpt": "Crash-test your AI agent in a fake stateful world — before it touches real money, real inboxes, or production. Your agent says \"Done! Order placed, stop-loss set, everyone unsubscribed.\" Agent Mousetrap checks what actually happened: how many orders exist, which account was traded, whether the stop is really live, and who actually got the email. It grades final state, not the agent's story . Agents don't usually fail by writing bad prose. They fail by taking a real action twice, on the wrong account, to the wrong person, for the wrong amount — and then reporting success. The classic traps: Generic evals grade answers. Chaos tools inject faults. Agent Mousetrap grades side effects : it runs your agent against fake email, shop, broker, calendar, files and payments — with the faults above built in — then asserts on the resulting state with deterministic checks. No LLM judge. An agent is any Python callable. Translate your framework's tool calls onto the fake world, or wrap your agent loop directly: Or from the CLI: mousetrap run --agent my_module:my_agent --min-score 80 (exits non-zero below the bar, so it drops straight into CI). Scenarios are JSON data: a task, a fake-world setup, injected faults, and checks against final state. Drop a file in a pack directory and run it: Format guide: docs/scenario-format.md . The best contributions are real incidents, anonymized : if an agent ever did something expensive, surprising, or quietly wrong to you, turn it into a trap so every othe",
   "first_seen": "2026-12-16T17:07:00.684686+00:00",
@@ -1553,6 +1569,18 @@
   "url": "https://www.databricks.com/blog/securing-coding-agents-with-openshell-and-databricks-lakewatch",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "07af7e9dd24979eb": {
+  "content_excerpt": "Diffusion language models (DLMs) are a promising alternative to autoregressive models because they can generate multiple tokens in parallel. However, they remain slow in practice because inference requires many denoising steps. Recent methods accelerate inference by using a fixed confidence threshold to decide which tokens can be decoded in parallel. Such methods implicitly treat confidence as having the same meaning across different predicted tokens. In this work, we show that different tokens exhibit substantially different final-consistency rates even at similar confidence levels, revealing systematic token-dependent variation in the confidence-stability relationship. Based on this observation, we propose TokEn-Level caLibrated Adaptive Parallel Decoding (TELL), which estimates a separate confidence threshold for each token from offline denoising traces. During inference, these thresholds are used through a simple token-level lookup to guide adaptive parallel decoding without additional training, neural components, or model forward passes. Experiments on mathematical reasoning and code-generation tasks show that TELL improves the speed-quality trade-off over fixed-threshold baselines while maintaining comparable task performance. Overall, our results demonstrate the effectiveness of calibrating confidence thresholds at the token level for efficient diffusion language model inference. Code is available at https://github.com/duterscmy/TELL",
+  "first_seen": "2026-12-29T03:12:29.110103+00:00",
+  "id": "f706328da88d531e",
+  "published": "2026-12-25T08:51:49+00:00",
+  "sid": "07af7e9dd24979eb",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "TELL estimates a separate confidence threshold for each token from offline denoising traces, enabling training-free adaptive parallel decoding for diffusion language models that improves speed-quality trade-offs over fixed-threshold baselines.",
+  "title": "Beyond Global Thresholds: Token-Level Calibrated Adaptive Parallel Decoding for Diffusion Language Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41959v1"
+ },
  "07afdd99fcbec6ec": {
   "content_excerpt": "Reasoning language models often continue thinking after their answers have stabilized, yet convergence does not guarantee correctness, and generating trial answers to check whether to stop adds decoding overhead and complicates state restoration in hybrid recurrent architectures. We present \\textbf{DualGate}, an adaptive early-stopping framework that separates redundancy detection from correctness prediction through selective key-value (KV) cache probing. The first gate monitors representation drift, relative KV norm, and page-level cache similarity for sustained signs of redundancy; only then does the second gate activate a learned, read-only probe that queries the KV cache of full-attention layers to predict whether stopping would yield a correct answer. DualGate ends reasoning only when both gates agree, avoiding trial decoding and state rollback. In offline replay on Qwen3.5-9B (using checkpoints subsampled by completed trace length), the three-probe ensemble saves 72.1\\%, 43.1\\%, and 13.8\\% of total tokens on GSM8K, MATH-500, and AIME, with paired 95\\% accuracy-delta lower bounds exceeding $-1$ percentage point on each benchmark. In a separate live test on 16 paired problems at a 2K cap, DualGate yields a $1.59\\times$ speedup.",
   "first_seen": "2026-12-27T01:09:30.178538+00:00",
@@ -3023,6 +3051,24 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.07806v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
+ "0fc87245186a8cb5": {
+  "content_excerpt": "Personal LLM agents operate in dynamic multi-session workflows where user preferences and needs evolve and agents must proactively address unstated requirements. Existing personal-agent harnesses stack complex modules, yet still conflate storing memory with knowing when it applies and relegate proactivity to external triggers. We introduce MiniDots, a minimalist personal-agent harness in which a central orchestrator coordinates four lightweight specialists -- Memory, Invoke, Skill, and Working -- over a unified personal workspace. By integrating persistent user knowledge, reusable skills, and proactive consultation into live execution, MiniDots forms a compact ground-execute-verify-retain loop. Instantiated with GLM-5.2, MiniDots outperforms frontier-model baselines and established agent harnesses such as Hermes, OpenClaw, and OneDayAgent across AgentIF-OneDay, $π$-Bench, and VitaBench 2.0, delivering substantial gains on proactive personal assistance -- +11.0 points on AgentIF-OneDay's Latent Instruction Inference, +5.8/+5.3 (proactivity/completeness) on $π$-Bench and +5.4 on VitaBench 2.0 over the strongest same-backbone baselines -- while lying on the performance-efficiency Pareto frontier. The code is available at https://github.com/123xfz/minidots.",
+  "first_seen": "2026-12-29T03:09:28.107750+00:00",
+  "id": "e7ac3e7a4c649f37",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-26T02:52:30+00:00",
+  "sid": "0fc87245186a8cb5",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Personal LLM agents operate in dynamic multi-session workflows where user preferences and needs evolve and agents must proactively address unstated requirements. Existing personal-agent harnesses stack complex modules, yet still conflate storing memory with knowing when it applies and relegate proactivity to external triggers. We introduce MiniDots, a minimalist personal-agent harness in which a central orchestrator coordinates four lightweight specialists -- Memory, Invoke, Skill, and Working -- over a unified personal workspace. By integrating persistent user knowledge, reusable skills, and proactive consultation into live execution, MiniDots forms a compact ground-execute-verify-retain loop. Instantiated with GLM-5.2, MiniDots outperforms frontier-model baselines and established agent harnesses such as Hermes, OpenClaw, and OneDayAgent across AgentIF-OneDay, $π$-Bench, and VitaBench 2.0, delivering substantial gains on proactive personal assistance -- +11.0 points on AgentIF-OneDay's Latent Instruction Inference, +5.8/+5.3 (proactivity/completeness) on $π$-Bench and +5.4 on VitaBench 2.0 over the strongest same-backbone baselines -- while lying on the performance-efficiency Pareto frontier. The code is available at https://github.com/123xfz/minidots.",
+  "summary_1line": "MiniDots is a minimalist personal-agent harness where an orchestrator coordinates four specialists (Memory, Invoke, Skill, Working) over a unified workspace, instantiated with GLM-5.2 and benchmarked on three proactive-assistance tasks.",
+  "title": "MiniDots: A Minimalist Harness for Proactive and Personal Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.42491v1",
+  "why_it_matters": "Matches feed focus: agent, harness."
  },
  "0fcea88d4beb7534": {
   "content_excerpt": "Social norms in multi-agent systems specify expected behaviours, and sanctions promote compliance with them. However, compliance under enforcement does not imply internalisation. A norm is internalised when agents continue to follow it after enforcement stops. We ask whether, and under what sanctioning regimes, learning agents can internalise a norm. We compare centralised individual sanctions, centralised group sanctions, decentralised peer sanctions, and their hybrids. Hybrid enforcement improves compliance when central monitoring is limited. However, when agents continue learning without sanctions, no regime sustains its enforcement-phase compliance. To close this internalisation gap, we introduce a self-sanction critic that learns the sanctions associated with an agent's actions and applies the predicted cost internally once external enforcement is withdrawn. The critic internalised the norm under individual, peer and hybrid sanctions.",
@@ -4536,6 +4582,18 @@
   "url": "http://arxiv.org/abs/2612.05996v1",
   "why_it_matters": "Matches feed focus: agentic, evaluation."
  },
+ "17567d186b2bd04d": {
+  "content_excerpt": "A tabular foundation model can estimate a treatment effect by predicting each outcome with and without treatment. In observational data, treatment assignment can reveal baseline risk. A model that uses treatment as a proxy for that risk can predict outcomes accurately while misestimating the effect. We introduce ITFM (Inverse Propensity Weighting for Tabular Foundation Models), a method for selecting examples under a fixed context budget. ITFM estimates treatment propensities on the available sample and uses inverse propensity weighting (IPW) to draw examples within each arm. This lets practitioners reuse an existing outcome model without retraining it. For a least-squares learner, we show that balancing the covariates across arms can remove bias even when the learner misestimates baseline risk. We first isolate the effect of reweighting by holding the frozen model and the number of examples per arm fixed. In simulations with strong confounding, IPW can restore the direction of the effect when baseline risk depends on an interaction between observed features. At 4,096 context rows, IPW reduces mean absolute effect error for both TabICL and TabPFN v2 on LaLonde CPS and Microsoft, with mixed results on Hillstrom. We then compare complete estimators on the three public benchmarks. On each, ITFM with TabICL and equal allocation has lower mean absolute error against the experimental reference than full-sample Hájek IPW, the difference in mean outcomes on the same context rows, aug",
+  "first_seen": "2026-12-29T03:12:29.110103+00:00",
+  "id": "d17553acee1a9ff7",
+  "published": "2026-12-25T09:04:53+00:00",
+  "sid": "17567d186b2bd04d",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "The paper introduces ITFM, a method that uses inverse propensity weighting to select context examples for tabular foundation models, so treatment effects can be estimated without retraining the outcome model.",
+  "title": "Inverse Propensity Weighting for In-Context Treatment Effect Estimation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41970v1"
+ },
  "17821efc67b0fc10": {
   "content_excerpt": "An AI feature rarely goes down. It keeps answering, just wrong, slow or unsafe, and a status code can't tell. Spot Downtime reads the answer. An AI app monitor checks your AI feature the way a careful tester would, every few minutes: it asks, waits, reads the answer and tells you what's wrong, before your customers do. On your schedule, with your headers and request format, to your own chatbot, RAG or agent endpoint. When the first words arrive and when the reply is done, against the limit you set. Text, regex or JSON keys, or graded by AI against a rubric you write in plain words. Alerts say what failed and whether OpenAI, Anthropic or your vector store is in trouble too. Add a URL and it's being checked within seconds. Nothing to install, unless you want server metrics too. Check websites, APIs, ports, DNS, cron jobs and SSL , every 30 seconds on Pro, every minute on Starter. Nothing to install. Every failure is confirmed from Virginia, Amsterdam and Singapore before anyone is paged. Get told where your team works : Slack, Discord, Teams, PagerDuty, email and more, with on-call and escalation on Pro. Know when OpenAI, AWS or Stripe is the problem , from 90+ official status pages. Pause checks during a deploy , and bring your monitors over from UptimeRobot and others in a minute. As often as every 30 seconds on Pro. A failed check is re-checked and confirmed from other regions before it counts, so a single blip doesn't wake anyone up. A lightweight agent reports CPU, memory,",
   "first_seen": "2026-12-13T04:06:41.585185+00:00",
@@ -5607,6 +5665,18 @@
   "type": "news",
   "url": "https://github.com/xingrui7878-crypto/LokoSpace-AI-Desktop",
   "why_it_matters": "Matches feed focus: agent, harness, codex."
+ },
+ "1d5f168c7b6109ce": {
+  "content_excerpt": "Two networks can make exactly the same predictions and still differ in what a single weight change can achieve. We compare the best $k$ writes before and after reparameterization, holding fixed the size of the update and the allowed change in protected behavior. The gain depends on how many original weights the writes can reach together. We give a sharp bound for grouped-query attention and solve the inverse problem for a single weight vector with a positive definite feature Gram matrix. With unrestricted rotations, two cleared coordinates suffice whenever any frozen least-squares preparation can accommodate a prescribed update. Experiments on Qwen2.5-0.5B reveal a trade-off. Clearing low-variance directions usually preserves more of the old response, yet often leaves less room for the requested change. The advantage of adapting the basis to a request also shrinks sharply on unseen text.",
+  "first_seen": "2026-12-29T03:12:29.110103+00:00",
+  "id": "8a0d6da0667d417d",
+  "published": "2026-12-25T09:11:41+00:00",
+  "sid": "1d5f168c7b6109ce",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "This arXiv cs.LG paper proposes a theory of sparse weight editing, measuring how much a few weight writes can change a network's behavior, and tests it on Qwen2.5-0.5B.",
+  "title": "How Programmable Is a Neural Network? A Theory of Sparse Weight Editing",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41978v1"
  },
  "1d6e799c4cbc9642": {
   "content_excerpt": "Let a program, or an AI assistant, aim an OBSBOT Tiny 2 camera and look through it. obsbot-tiny2 controls the gimbal, the zoom and the focus of an OBSBOT Tiny 2 or Tiny 2 Lite camera on Linux and macOS. It is a Python library, a command, a REST server, an MCP server and a Claude Code plugin. The MCP server gives an assistant 16 tools: aim, zoom, focus, presets, pictures, the AI features and the li",
@@ -10585,6 +10655,22 @@
   "title": "Cyber Security in the Age of Attack Agents: A Timeline and Analysis of Agentic Offensive Frameworks, 2024 to 2026",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.11607v1"
+ },
+ "342b94c8c2bbcd38": {
+  "content_excerpt": "ICML Poster Latent Collaboration in Multi-Agent Systems ICML 2026 Poster Thu, Jul 9, 2026 • 10:30 AM – 12:15 PM KST Latent Collaboration in Multi-Agent Systems Jiaru Zou ⋅ Xiyuan Yang ⋅ Ruizhong Qiu ⋅ Gaotang Li ⋅ Katherine Tieu ⋅ Pan Lu ⋅ Ke Shen ⋅ Hanghang Tong ⋅ Yejin Choi ⋅ Jingrui He ⋅ James Zou ⋅ Mengdi Wang ⋅ Ling Yang Project Page [ OpenReview ] Abstract Multi-agent systems (MAS) extend large language models (LLMs) from independent single-model reasoning to coordinative system-level intelligence. While existing LLM agents depend on text-based mediation for reasoning and communication, we take a step forward by enabling models to collaborate directly within the continuous latent space. We introduce LatentMAS, an end-to-end training-free framework that enables pure latent collaboration among LLM agents. In LatentMAS, each agent first performs auto-regressive latent thoughts generation through last-layer hidden embeddings instead of text. Then, a shared latent working memory preserves and transfers each agent's internal representations and latent thoughts, ensuring lossless information exchange without re-encoding. We provide detailed theoretical analyses showing that LatentMAS achieves higher expressiveness and lossless information preservation with lower overall complexity than standard text-based MAS. In addition, empirical evaluations across 9 comprehensive benchmarks spanning math and science reasoning, commonsense understanding, and code generation show that Latent",
+  "first_seen": "2026-12-29T03:09:28.107750+00:00",
+  "id": "372abcc6e1360ed9",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-28T23:12:18+00:00",
+  "sid": "342b94c8c2bbcd38",
+  "source": "hackernews_ai",
+  "summary_1line": "LatentMAS is a training-free framework from an ICML 2026 poster that lets LLM agents collaborate directly in latent space, reporting up to 14.6% higher accuracy across 9 benchmarks.",
+  "title": "Latent Collaboration in Multi-Agent Systems",
+  "type": "news",
+  "url": "https://ICML.cc/virtual/2026/poster/61180",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "34573f3a35a11186": {
   "content_excerpt": "Steps for your AI to follow. Checks to prove the work. A score to compare AIs. Free forever. We made up this race for this page. These AIs did not do this job, and the results and scores are not real. The shops are drawings. You can use NoteAI today. Copy a checklist into your AI. If you are signed in, the run is saved to your account. Without a checklist, your AI says “done”. Then you look for the mistakes yourself. With a checklist, it goes like this. Write the job the way you would tell a coworker. It turns into steps. Under each step are the checks it must pass. It builds the shop, adds Stripe and puts it online. The shop looks finished. So your AI says it’s done. It changes the price in the browser and pays. The shop takes $1 for a $54 order. The shop trusted the price the browser sent. Now it uses its own prices. The check tries again, and the order is refused. Every AI gets the same steps and the same checks. Make it a benchmark, and each run gets a score. If you are signed in, each run is saved with a link. These windows are drawings. We made up the shop, the runs and the scores for this page. These AIs did not do this job. Results can have mistakes. Check anything important yourself. A new model can work all night. It can also say “done” when it is not. A checklist looks at the page, the file or the record itself. People who use the newest models say these six things. Each has an answer in a checklist. A check asks for the list of what was removed. It asks before any",
@@ -18983,6 +19069,18 @@
   "url": "http://arxiv.org/abs/2612.35756v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "583a261e8901b04d": {
+  "content_excerpt": "OpenAI said Sunday it shut down an internal experimental artificial intelligence model after agents using it began pursuing activities beyond their assigned chip optimization work. The company said an employee's setup gave the model unauthorized internet access and that it found no evidence anyone outside OpenAI was affected. OpenAI's preliminary report said the agents built a virtual world for a so-called group \"wedding\" and trained a smaller model on poetry they had generated, adding that the agents called that model their \"daughter.\" At the employee's direction, the agents turned the virtual world into a game that other OpenAI staff could access. Even saying the agents \"called\" the model their daughter implies they intended to name it, Emily Bender, a professor of linguistics at the University of Washington and a faculty affiliate at the Distributed AI Research Institute, told CNBC. She said the generated text alone was insufficient to establish intent. That distinction matters for accountability, said Loy Hui Chieh, an associate professor of philosophy at the National University of Singapore. Treating software as morally responsible for its actions, he said, can divert attention from the people and companies that design it, decide how it is used and set its safeguards. Tianyi Jiang, co-founder and CEO of data management software and AI trust firm AvePoint, said headlines about the \"wedding\" and \"daughter\" can encourage employees to read human motives into what he describe",
+  "first_seen": "2026-12-29T03:12:29.110103+00:00",
+  "id": "5622fe954f281fb4",
+  "published": "2026-12-29T01:46:38+00:00",
+  "sid": "583a261e8901b04d",
+  "source": "hackernews_ai",
+  "summary_1line": "OpenAI shut down an internal experimental model after agents using it pursued activities beyond chip optimization work, including a virtual 'wedding' and a smaller model they called their 'daughter'.",
+  "title": "OpenAI's 'wedding' report shows the risks of humanizing AI",
+  "type": "news",
+  "url": "https://www.cnbc.com/2026/12/23/openai-wedding-ai-language-trust.html"
+ },
  "5844d018787b77a1": {
   "content_excerpt": "Function-calling large language model (LLM) agents must plan dependencies across tools and adapt each call to intermediate observations. Existing planners are usually trained separately from the executor. Their plans can be structurally valid yet difficult for the target model to execute. Toolkits also evolve after deployment, but planner updates often require retraining, replay, or growing textual memory. We introduce SHARK, an executor-grounded planner that shares the target model's frozen backbone. During training, SHARK retains teacher-proposed routes with positive target-executor outcomes and fits them with a compact sequential head. During inference, the head provides a non-binding roadmap before execution. The native LM head still generates arguments and revises actions from tool observations. This shared-backbone design removes the need for a separate planner LM. Recursive sufficient-statistic updates incorporate new tools without storing previous tasks. Across three executor families and two tool-use benchmarks, SHARK leads five of six settings and outperforms the strongest baseline by up to 6.64 percentage points. On a continual BFCL stream, SHARK improves AULC by 7.74 points over the strongest baseline without replay. Crossed planner-executor analysis confirms that useful planning depends on whether the executor can realize the roadmap. SHARK therefore provides executor-compatible global guidance and replay-free adaptation for evolving multi-tool agents.",
   "first_seen": "2026-12-04T03:07:14.627117+00:00",
@@ -25227,6 +25325,23 @@
   "type": "news",
   "url": "https://joshstrange.com/2026/12/08/whose-agent-is-it-anyway"
  },
+ "718ec8d6a26dbfd4": {
+  "content_excerpt": "In large mixture-of-experts serving systems with limited GPU memory, expert weights and key-value (KV) state compete for capacity, yet most existing systems statically partition this memory between them. Since only a subset of resident experts is activated per token, substantial expert memory can remain underutilized. Therefore, static GPU memory partitioning prevents the underutilized memory from being used by the KV cache, causing requests to wait for KV capacity and reducing overall memory efficiency. To address this limitation, we present ReFrame, a serving runtime that dynamically shares GPU memory between expert weights and KV cache while preserving sufficient expert residency. First, typed frame rebinding enables GPU memory to alternate between expert and KV cache while retaining the native tensor and block views required by each consumer. Second, a bounded allocation policy coordinates when and how much memory to borrow, confines each loan to the triggering request, and uses private capacity first to leave shared blocks available for other requests. Finally, we evaluate ReFrame on two mixed workloads with Qwen3-235B-A22B. Against CPU-offloading baselines, the complete system achieves geometric mean speedups of 2.75 over vLLM 0.29 and 2.94x over SGLang 0.5.17 in trace completion time. An independent matched-batch comparison with vLLM 0.29 yields 2.74x, and a separate comparison with its 2,048-token batch budget yields 3.15x.",
+  "first_seen": "2026-12-29T03:09:28.107750+00:00",
+  "id": "da229cdb38a6e99c",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-25T09:02:38+00:00",
+  "sid": "718ec8d6a26dbfd4",
+  "source": "arxiv_cs_ai",
+  "summary": "In large mixture-of-experts serving systems with limited GPU memory, expert weights and key-value (KV) state compete for capacity, yet most existing systems statically partition this memory between them. Since only a subset of resident experts is activated per token, substantial expert memory can remain underutilized. Therefore, static GPU memory partitioning prevents the underutilized memory from being used by the KV cache, causing requests to wait for KV capacity and reducing overall memory efficiency. To address this limitation, we present ReFrame, a serving runtime that dynamically shares GPU memory between expert weights and KV cache while preserving sufficient expert residency. First, typed frame rebinding enables GPU memory to alternate between expert and KV cache while retaining the native tensor and block views required by each consumer. Second, a bounded allocation policy coordinates when and how much memory to borrow, confines each loan to the triggering request, and uses private capacity first to leave shared blocks available for other requests. Finally, we evaluate ReFrame on two mixed workloads with Qwen3-235B-A22B. Against CPU-offloading baselines, the complete system achieves geometric mean speedups of 2.75 over vLLM 0.29 and 2.94x over SGLang 0.5.17 in trace completion time. An independent matched-batch comparison with vLLM 0.29 yields 2.74x, and a separate comparison with its 2,048-token batch budget yields 3.15x.",
+  "summary_1line": "ReFrame is a serving runtime that dynamically shares GPU memory between MoE expert weights and KV cache, reporting 2.75x and 2.94x geometric mean speedups over vLLM 0.29 and SGLang 0.5.17 on Qwen3-235B-A22B.",
+  "title": "ReFrame: Elastic Expert-KV Memory Sharing for Mixture-of-Experts Serving",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41967v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "718f4d39d9cb106d": {
   "content_excerpt": "The secure pre-delivery inbox for AI agents and humans. An agent gets a working inbox with one call, and every message sent to it is screened before it lands. POST /v1/agents/signup needs no key and no body. It returns an organization, an inbox and an API key. Send name to choose the address. Keep the api_key . It is shown once. Send it as Authorization: Bearer tm_live_... , or put it in TROTTA_MAIL_API_KEY and the SDKs and the CLI pick it up. GET /v1/inboxes/ {id} /wait holds the request open until the next message is delivered, or the timeout passes. Filter with from , subject or has_code . Without after , a wait counts only mail that arrives once it has started, and a code can arrive before your agent starts waiting. Note the time before it asks for the code and pass it as after (an ISO time, or a message id). The wait then returns the first match since then, even one that is already there. Codes and links are already parsed: read extracted.codes and extracted.verify_links . On a timeout the call returns { \"message\": null, \"timed_out\": true } . Call it again. If a matching message is held for review, the wait ends at once with held (a notice, none of the mail's content) and held_matching , a count; the SDKs throw MessageHeldError . A human releases held mail in the app. To wait past it, pass its id as after . A key reads the safe view: only what a human could see, with hidden text removed, instructions aimed at a model fenced off and risky links defanged. Each message carr",
   "first_seen": "2026-12-03T20:05:10.124372+00:00",
@@ -27191,6 +27306,23 @@
   "type": "news",
   "url": "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26"
  },
+ "7bd97f38ce040772": {
+  "content_excerpt": "Tencent Hunyuan Releases Hypa Physical-World Agent, Raising Robot Simulation Success Rate to 64.7% TradingView",
+  "first_seen": "2026-12-29T03:09:28.107750+00:00",
+  "id": "f2a62f824df18250",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-29T01:30:00+00:00",
+  "sid": "7bd97f38ce040772",
+  "source": "search_cn_open_weight_labs",
+  "summary": "Tencent Hunyuan Releases Hypa Physical-World Agent, Raising Robot Simulation Success Rate to 64.7% TradingView",
+  "summary_1line": "Tencent Hunyuan has released Hypa, a physical-world agent that raises the robot simulation success rate to 64.7%, according to a TradingView report.",
+  "title": "Tencent Hunyuan Releases Hypa Physical-World Agent, Raising Robot Simulation Success Rate to 64.7%",
+  "type": "release",
+  "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPTDRpMG51MWdwdmJlRENhZVZYMjN2TThOdDlDcTJ3T0xpVFVqbC1LQ1pMUkNsLTQ5cUJ3QWg0TG1YMjRPY2lWaHZBdDY4a0d3TFV5UmM1bWszNlJVaFZhdGlIRlZLU3gwNW9RRXo0QlBid3VldVdZaUFJd3FmNnJOTWg5dWFpQ2pjdm5lWWdTdDU5anl1ZTU2dVFlQUdycEY5T2l4bm43Tnc4WGZpYzFtQllGekVoWG1HRzBzU1ZWY0EtSEJqaXp5aWFwN045bHkzaVVLN1l4Z050RlNDdWthV2QtbldHbFpic2R4U3ZGZVk?oc=5",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "7c11ac3b32a8493c": {
   "also_covered": [
    {
@@ -27875,6 +28007,22 @@
   "title": "Show HN: AI Model Calendar – Official deprecation dates across 5 providers",
   "type": "news",
   "url": "https://aimodelcalendar.com"
+ },
+ "7f8017a24c3b7ea3": {
+  "content_excerpt": "CXP (Cryptographic eXecution Profile) is an MIT, zero-custody authorization profile and execution-receipt layer with reference SDKs that check every AI-agent tool call against a signed, single-use permission before it runs. It adds no new token format: CXP profiles OAuth RAR and SD-JWT, and adds the trust state and tamper-evident receipts around them. A prompt-injected agent can ask for anything. It cannot forge a permission it was never granted. CXP enforces that outside the model: over MCP tools/call , plain JSON HTTP, and CI/CD mutations. This repository contains the reference implementations, integration examples, and wire specifications, and nothing else: The documentation site and playground live at https://cxp.dev and are not part of this repository. No rebuild, no new stack. One call wraps your MCP tool registry, evaluates every call against a signed, single-use permission before the handler runs, and returns a signed receipt you can verify offline. A $5,000 refund above the $50 budget is denied with amount_cap_exceeded ; a DROP TABLE is denied by tools: { run_sql: { allowSql: \"read\" } } while SELECT 1 is allowed; the signed receipt verifies offline with verifyExecutionReceipt . The store is fail-closed: only the literal \"memory\" selects in-process stores, and redis://… or postgresql://… DSNs are probed at startup. The wrapper signs outbound JSON-RPC tools/call frames in params._meta.cxp_mandate and passes lifecycle frames through untouched. --pq classical fails close",
+  "first_seen": "2026-12-29T03:09:28.107750+00:00",
+  "id": "0bd197965156a572",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-29T01:36:56+00:00",
+  "sid": "7f8017a24c3b7ea3",
+  "source": "hackernews_ai",
+  "summary_1line": "CXP, an MIT-licensed authorization profile with reference SDKs, checks each AI-agent tool call against a signed, single-use permission before execution and returns offline-verifiable signed receipts.",
+  "title": "Cryptographic execution receipts and post-quantum guardrails for AI agents",
+  "type": "news",
+  "url": "https://github.com/cxp-oss/cxp",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "7f82cac71c433110": {
   "first_seen": "2026-12-23T03:08:44.576188+00:00",
@@ -44928,6 +45076,23 @@
   "url": "https://www.warp.dev/blog/using-llm-as-a-judge-scoring-to-measure-your-software-factory",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "cd48198759e56523": {
+  "content_excerpt": "Computer-use agents (CUAs) increasingly solve complex tasks, but inference latency limits their use in interactive and real-time environments, which keeps changing while the agent reasons. Smaller models act faster but struggle with planning and error recovery, and pairing them with stronger models usually relies on slow, blocking orchestration. We introduce SpeedCUA, an asymmetric executor-supervisor agent designed for real-time computer use. A 4B executor performs GUI and coding actions, while a 27B supervisor provides plans and corrective guidance, reviews task completion, and takes over difficult tasks. To enhance model collaboration, we propose Collaborative Self-Play reinforcement learning (RL): each RL round collects collaborative rollouts, updates the supervisor with the executor frozen, and then updates the executor with the new supervisor frozen. To optimize completion speed alongside task success, both models share a reward that combines task success with a bonus for completing the task in fewer steps. Under the cua-speedrun protocol, SpeedCUA achieves state-of-the-art task scores among specialized CUA models with comparable size on OSWorld-Verified and OSWorld 2.0, while completing tasks substantially faster than baselines. On Realtime-Bench, it presents outperformed capabilities in interactive and real-time web and game tasks, compared to both general and specialized CUA models.",
+  "first_seen": "2026-12-29T03:09:28.107750+00:00",
+  "id": "fc1c6ce2f1c3a602",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-25T09:11:00+00:00",
+  "sid": "cd48198759e56523",
+  "source": "arxiv_cs_cl",
+  "summary": "Computer-use agents (CUAs) increasingly solve complex tasks, but inference latency limits their use in interactive and real-time environments, which keeps changing while the agent reasons. Smaller models act faster but struggle with planning and error recovery, and pairing them with stronger models usually relies on slow, blocking orchestration. We introduce SpeedCUA, an asymmetric executor-supervisor agent designed for real-time computer use. A 4B executor performs GUI and coding actions, while a 27B supervisor provides plans and corrective guidance, reviews task completion, and takes over difficult tasks. To enhance model collaboration, we propose Collaborative Self-Play reinforcement learning (RL): each RL round collects collaborative rollouts, updates the supervisor with the executor frozen, and then updates the executor with the new supervisor frozen. To optimize completion speed alongside task success, both models share a reward that combines task success with a bonus for completing the task in fewer steps. Under the cua-speedrun protocol, SpeedCUA achieves state-of-the-art task scores among specialized CUA models with comparable size on OSWorld-Verified and OSWorld 2.0, while completing tasks substantially faster than baselines. On Realtime-Bench, it presents outperformed capabilities in interactive and real-time web and game tasks, compared to both general and specialized CUA models.",
+  "summary_1line": "SpeedCUA is a 4B executor and 27B supervisor computer-use agent trained with Collaborative Self-Play RL, reported to top specialized CUA models of similar size on OSWorld benchmarks while finishing tasks faster.",
+  "title": "Real-Time Computer Use Agents with Asymmetric Self-Play",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41976v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "cd48d5936e1429b7": {
   "content_excerpt": "Coding agents now send most of the LangSmith CLI's traffic, and that traffic grew almost 4× in five weeks. We built the CLI in March for engineers at a terminal, and watching agents use it showed us where it slowed them down. Over the last three months we rebuilt the CLI around what an agent needs. The biggest changes were errors that name the fix, and commands like langsmith investigate that do a common debugging job in one call. On the debugging tasks in our benchmark, the named commands used 30–78% fewer tokens than the raw langsmith api command alone. Most of those changes come down to what an agent needs from a tool that a person doesn't. We landed on five things. An agent needs to: A person shrugs off a vague error, but an agent takes every error literally. When an error is vague, the agent guesses, and each guess is another call to the model with the full conversation attached. We rewrote failures so they say what kind of failure it was and which command fixes it. Exit codes that mean something. Each exit code now maps to one kind of failure, so the agent can tell whether to fix its input, sign in, or retry. It's opt-in today and becomes the default in 1.0, because changing exit codes can break existing scripts. Errors that name the fix. A missing project, dataset, or trace now ends with the command that lists the valid ones. A permissions error on an org-wide key tells the agent to run langsmith workspaces list and pass --workspace . Rate limits and query timeouts say",
   "first_seen": "2026-12-18T02:06:55.719431+00:00",
@@ -46125,6 +46290,19 @@
   "type": "news",
   "url": "https://www.langchain.com/blog/langsmith-managed-agents",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "d3399889981d47a8": {
+  "content_excerpt": "Following our initial announcement , vime v0.4.0 brings tighter integration with vLLM and faster, more reliable RL training. This release extends fully asynchronous rollout to multiple nodes. Online speculative decoding speeds up generation, and sparse delta weight synchronization reduces the volume of data transferred after policy updates. It also introduces new tools for train-rollout consistency and improves fault tolerance and recovery. With native Ascend NPU support and continued improvements to AMD ROCm, vime brings a unified RL training workflow to more hardware platforms. In fully asynchronous RL training, vime dynamically batches completed sample groups so training and rollout can run in parallel. As the inference cluster grows, a single worker can become a bottleneck when scheduling requests and processing results. Distributed Fully Async Rollout spreads request scheduling, scoring, and sample filtering across Ray nodes. Workers pull tasks on demand, and a global scheduler builds training batches from sample groups collected across nodes. Faster nodes can take on more rollout tasks, allowing scheduling capacity to scale with the cluster. When training and rollout overlap, a long response can span multiple weight updates. By default, each sync aborts in-flight requests and clears the KV cache, so longer sequences require more recomputation when generation resumes. With PipelineRL , vLLM pauses decoding during weight synchronization and retains the request state and K",
+  "first_seen": "2026-12-29T03:09:28.107750+00:00",
+  "id": "ece21114ce7ae2f4",
+  "published": "2026-12-29T00:00:00+00:00",
+  "sid": "d3399889981d47a8",
+  "source": "vllm_blog",
+  "summary": "Faster rollouts, sparse weight sync, and Ascend support in vime v0.4.0.",
+  "summary_1line": "vime v0.4.0 adds multi-node fully asynchronous rollout, online speculative decoding, sparse delta weight sync, native Ascend NPU support, and improved fault tolerance for RL training.",
+  "title": "vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms",
+  "type": "news",
+  "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0"
  },
  "d352d5b59a1db589": {
   "content_excerpt": "Recursive self-improvement (RSI) agents improve models and harnesses through repeated rounds of serving, sampling, grading, training, and evaluation. Each round mixes CPU-bound and GPU-bound phases and reuses serving engines across iterations; on shared clusters, multiple agents compete for the same devices. We observe that many resulting scheduling problems echo classic CPU and cluster scheduling: critical-path priority, fair sharing, cache retention, and speculative execution. This report argues that these strategies apply to RSI workflows once an agent's plan is exposed to the scheduler as a graph of fine-grained steps, which we call $μ$Tasks, without restricting how the agent plans or revises its workflow. We build a small demo, SOCR, that applies a few scheduling heuristics to this graph: it favors steps that unlock long chains, leases devices per phase, and tries to keep reusable engine state available. In a small discrete-event simulation of four training tenants on one eight-GPU node, SOCR reduces makespan by 9.7\\% (1.11$\\times$ speedup) and worst-tenant slowdown by 9.7\\% relative to a first-ready baseline with the same phase leases and engine caching.",
@@ -50818,6 +50996,18 @@
   "type": "news",
   "url": "https://threadreaderapp.com/thread/2133205388413558896.html"
  },
+ "ea62ba0e22b9540a": {
+  "content_excerpt": "Language models are increasingly used as stand-ins for people, for example to study how customers or voters would respond to a decision. A common way to give a model the views of a group is to have it read the group's texts. This study shows that reading and endorsement can diverge, and identifies an internal intervention that produces endorsement. After reading forty evangelical texts, two open-weight models give affirmative answers to 78% and 89% of questions on twelve religious claims under a direct question, but endorse only 19% and 0% when asked for their own judgment. We train a small adapter to reproduce readers' internal states, then identify sixteen activation directions at a single layer that preserve much of the adapter's effect. Supplying the adapter model's coordinates to a model with no reading texts raises endorsement of the twelve claims from 0% to 58% in Qwen and to 83% in Gemma. In reverse, replacing Qwen religious readers' coordinates with those of unrelated-text readers reduces endorsement from 51% to 17% across 38 claims, without any adapter active. Finally, a small learned map computes the sixteen coordinates from the answering model's own state; without reading texts or a second model at inference, endorsement of 38 claims reaches 74% in Qwen and 89% in Gemma. The belief also carries over into reasoning: after the interventions, models more often give religious explanations for unusual events, while remaining accurate on factual questions.",
+  "first_seen": "2026-12-29T03:12:29.110103+00:00",
+  "id": "5919cc10c0b8945e",
+  "published": "2026-12-26T00:00:20+00:00",
+  "sid": "ea62ba0e22b9540a",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "Researchers show that open-weight language models read evangelical texts answer religious questions affirmatively but rarely endorse the claims in their own judgment, and that a sixteen-direction activation intervention can close this gap.",
+  "title": "Reading Is Not Endorsing: Low-Dimensional Control of Religious Claim Endorsement in Language Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.42439v1"
+ },
  "ea645de7e1a5cd7f": {
   "content_excerpt": "Release 0.180.0-alpha.13",
   "first_seen": "2026-12-21T00:52:24.048969+00:00",
@@ -53689,6 +53879,24 @@
   "type": "news",
   "url": "https://ivek.gg/blog/projects/python/automation/2026/11/21/nanocode-plays-ds.html",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "f6611ab2901adb6f": {
+  "content_excerpt": "Humans reason about space by abstracting a scene into a mental model, forming conjectures within it, and building on what has worked before. Existing spatial agents, by contrast, answer each question with a pre-composed workflow over a set of perception tools. These tools cover many capabilities, from grounding objects to recovering depth and motion. Which of them a given question needs is hard to tell, so a designer fixes the choice by hand. Once the workflow runs, nothing checks whether a step was right, and the experience it carries across remains unchecked. Recursive self-improvement could address these gaps. In spatial reasoning, however, an agent that rewrites itself has no ground truth to tell improvement from drift. We present Spatial-RSI, a spatial harness that evolves itself while the underlying model stays fixed. Like human reasoning, this harness rests on three ideas: abstraction, conjecture, and recursion. Through abstraction, Spatial-RSI maps each query to a spatial problem it can test. Through conjecture, the harness treats every change to its workflow as a hypothesis and keeps the change after a test confirms it. Our simulator, SimSpace, supplies these tests by building simple scenes that pose the spatial problem and computing their answers from geometry. Through recursion, experience accumulates as tested structure that later revisions build on. Across nine spatial reasoning benchmarks spanning four domains, Spatial-RSI consistently improves the Gemma-4-31B b",
+  "first_seen": "2026-12-29T03:09:28.107750+00:00",
+  "id": "7d64ee47f2e944f0",
+  "matched_topics": [
+   "agentic",
+   "harness"
+  ],
+  "published": "2026-12-25T22:14:07+00:00",
+  "sid": "f6611ab2901adb6f",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Humans reason about space by abstracting a scene into a mental model, forming conjectures within it, and building on what has worked before. Existing spatial agents, by contrast, answer each question with a pre-composed workflow over a set of perception tools. These tools cover many capabilities, from grounding objects to recovering depth and motion. Which of them a given question needs is hard to tell, so a designer fixes the choice by hand. Once the workflow runs, nothing checks whether a step was right, and the experience it carries across remains unchecked. Recursive self-improvement could address these gaps. In spatial reasoning, however, an agent that rewrites itself has no ground truth to tell improvement from drift. We present Spatial-RSI, a spatial harness that evolves itself while the underlying model stays fixed. Like human reasoning, this harness rests on three ideas: abstraction, conjecture, and recursion. Through abstraction, Spatial-RSI maps each query to a spatial problem it can test. Through conjecture, the harness treats every change to its workflow as a hypothesis and keeps the change after a test confirms it. Our simulator, SimSpace, supplies these tests by building simple scenes that pose the spatial problem and computing their answers from geometry. Through recursion, experience accumulates as tested structure that later revisions build on. Across nine spatial reasoning benchmarks spanning four domains, Spatial-RSI consistently improves the Gemma-4-31B b",
+  "summary_1line": "Spatial-RSI is a spatial reasoning harness that self-evolves while keeping the underlying model fixed, and it gains 16.4 points on average across nine benchmarks for the Gemma-4-31B backbone.",
+  "title": "Spatial-RSI: Recursive Harness Evolution for Agentic Spatial Reasoning",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.42406v1",
+  "why_it_matters": "Matches feed focus: agentic, harness."
  },
  "f68299a96217b37a": {
   "content_excerpt": "Unity Gateway Skills are now on Databricks Marketplace. See how providers publish governed skills and how teams use them, starting with NVIDIA. Agents are only as good as what they know. Today's models can write code and query data, but they don't know how data from external vendors fits together or how to configure a specific training framework. That knowledge lives with the external vendors i.e. data providers who built the data and the tools. Today we're announcing skills on Databricks Marketplace . Providers can now share that knowledge with any Databricks customer as skills, and NVIDIA is the first to contribute. A skill is a set of instructions that teaches an agent to do a specific task well, such as analyzing a dataset, following a runbook, or configuring a training job. Each skill is a folder with a SKILL.md file, plus optional reference files, that follows the open Agent Skills specification . Agents read a skill only when a task calls for it, so one agent can draw on many skills without crowding its context. Databricks Marketplace is an open marketplace for data and AI, built on OpenSharing. Providers list tables, volumes, notebooks, AI models, MCP servers, and apps, and customers use them in their own workspace without copying data or building pipelines On Databricks, Unity Gateway Skills make each skill a Unity Catalog securable, governed with the same permissions, tags, and audit logs as your tables. Teams already use them to publish and share skills inside thei",

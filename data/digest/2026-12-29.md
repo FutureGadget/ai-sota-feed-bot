@@ -5,101 +5,125 @@ Focus: AI Platform Engineering
 ## 1. TerpPilot: Talk to your PC
 - Type: news | Source: skill_radar_launches
 - URL: https://github.com/OnlyTerp/TerpPilot
-- Score: 4.044 | Reliability: 1.0
+- Score: 3.931 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 2. nvidia-simready-3d: Claude 技能：用中文到 NVIDIA SimReady 免費 3D 素材庫找道具、減面，做成遊戲能用的 glTF
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/typeu910722-gife/nvidia-simready-3d
-- Score: 4.02 | Reliability: 1.0
+## 2. Telemetry should be off, and your agent open source
+- Type: news | Source: hackernews_ai
+- URL: https://tausharp.com/blog/telemetry-off-by-default
+- Score: 3.539 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 3. i've been enjoying using these 3 skills in my new project
+## 3. Cryptographic execution receipts and post-quantum guardrails for AI agents
+- Type: news | Source: hackernews_ai
+- URL: https://github.com/cxp-oss/cxp
+- Score: 3.52 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 4. Latent Collaboration in Multi-Agent Systems
+- Type: news | Source: hackernews_ai
+- URL: https://ICML.cc/virtual/2026/poster/61180
+- Score: 3.507 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 5. vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms
+- Type: news | Source: vllm_blog
+- URL: https://vllm.ai/blog/2026-12-29-vime-v0-4-0
+- Score: 3.034 | Reliability: 1.0
+- Why it matters: 
+
+## 6. Tencent Hunyuan Releases Hypa Physical-World Agent, Raising Robot Simulation Success Rate to 64.7%
+- Type: release | Source: search_cn_open_weight_labs
+- URL: https://news.google.com/rss/articles/CBMi8AFBVV95cUxPTDRpMG51MWdwdmJlRENhZVZYMjN2TThOdDlDcTJ3T0xpVFVqbC1LQ1pMUkNsLTQ5cUJ3QWg0TG1YMjRPY2lWaHZBdDY4a0d3TFV5UmM1bWszNlJVaFZhdGlIRlZLU3gwNW9RRXo0QlBid3VldVdZaUFJd3FmNnJOTWg5dWFpQ2pjdm5lWWdTdDU5anl1ZTU2dVFlQUdycEY5T2l4bm43Tnc4WGZpYzFtQllGekVoWG1HRzBzU1ZWY0EtSEJqaXp5aWFwN045bHkzaVVLN1l4Z050RlNDdWthV2QtbldHbFpic2R4U3ZGZVk?oc=5
+- Score: 2.976 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 7. i've been enjoying using these 3 skills in my new project
 - Type: opinion | Source: x_poteto
 - URL: https://x.com/poteto/status/2137630422595231887
-- Score: 3.063 | Reliability: 1.0
+- Score: 2.94 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, eval.
 
-## 4. 2027 is the year of agent governance
+## 8. 2027 is the year of agent governance
 - Type: opinion | Source: x_hwchase17
 - URL: https://x.com/hwchase17/status/2137708657597112398
-- Score: 3.057 | Reliability: 1.0
+- Score: 2.926 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 5. Crypto Daily Brief: Cuba Announces Severing Diplomatic Ties with U.S., Kimi K3.2 Flash Model API Now Live
-- Type: news | Source: search_cn_open_weight_labs
-- URL: https://news.google.com/rss/articles/CBMisAFBVV95cUxNM25aWGVJbnlSb0FVenJFMWU5elQ0cHZmMHpCRUpOTUdRUHg4RGRjbHN4WWhIeENfNlZ1d0ptYVViRUhwYlVEblowSTNWdG5obVc4Y0NZSzFxV0dBTGcyNTZneDZPbC1KQ2tBUkFaUmhkOXUtcHU0TndPZVVLSHlxRkFzM0JGWWl2M2Yxc2xmRHVldUVVWXpUM1dpNGhibk13UGhJVURRaXYzUGRoUzY5WQ?oc=5
-- Score: 3.055 | Reliability: 1.0
-- Why it matters: 
-
-## 6. "The parts of writing good code that were about human comprehension and understanding aren’t going to matter.
+## 9. "The parts of writing good code that were about human comprehension and understanding aren’t going to matter.
 - Type: opinion | Source: x_bholmesdev
 - URL: https://x.com/BHolmesDev/status/2137682655747661978
-- Score: 3.029 | Reliability: 1.0
+- Score: 2.901 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 7. MAGI-2 on vLLM-Omni: Day-0 Support for OpenSource Largest MoE Diffusion Model
+## 10. MAGI-2 on vLLM-Omni: Day-0 Support for OpenSource Largest MoE Diffusion Model
 - Type: news | Source: vllm_blog
 - URL: https://vllm.ai/blog/2026-12-29-magi2-day0
-- Score: 2.905 | Reliability: 1.0
+- Score: 2.825 | Reliability: 1.0
 - Why it matters: 
 
-## 8. EfficientEval: Cost-Aware Pre-Call Routing of Factuality Verifiers for Summary Evaluation
-- Type: paper | Source: arxiv_llm_reliability
-- URL: http://arxiv.org/abs/2612.41846v1
-- Score: 2.435 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
+## 11. Real-Time Computer Use Agents with Asymmetric Self-Play
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.41976v1
+- Score: 2.682 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 9. Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents
+## 12. MiniDots: A Minimalist Harness for Proactive and Personal Agents
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.41935v1
-- Score: 2.393 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
+- URL: http://arxiv.org/abs/2612.42491v1
+- Score: 2.617 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness.
 
-## 10. AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds
-- Type: news | Source: latent_space
-- URL: https://latent.space/p/ai-media-2026/
-- Score: 2.235 | Reliability: 1.0
+## 13. Netflix at QCon AI NY 2026: One Infrastructure, Every Model
+- Type: news | Source: infoq_ai_ml
+- URL: https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
+- Score: 2.418 | Reliability: 1.0
 - Why it matters: 
 
-## 11. ImiAgent: Geometry-Grounded Agentic Imitation for Robotic Manipulation
+## 14. Spatial-RSI: Recursive Harness Evolution for Agentic Spatial Reasoning
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.41945v1
-- Score: 2.048 | Reliability: 1.0
+- URL: http://arxiv.org/abs/2612.42406v1
+- Score: 2.387 | Reliability: 1.0
 - Why it matters: Matches feed focus: agentic, harness.
 
-## 12. Bringing real-time security oversight to AI agents
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
-- Score: 1.716 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 13. Strongly Language-Centric Causal World Models
+## 15. ReFrame: Elastic Expert-KV Memory Sharing for Mixture-of-Experts Serving
 - Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.41447v1
-- Score: 1.705 | Reliability: 1.0
+- URL: http://arxiv.org/abs/2612.41967v1
+- Score: 2.23 | Reliability: 1.0
 - Why it matters: Matches feed focus: eval.
 
-## 14. codex 0.181.0-alpha.31
-- Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.31
-- Score: 1.588 | Reliability: 1.0
-- Why it matters: Matches feed focus: codex.
+## 16. The Skill That Made Haiku Beat Fable | Dru Knox & Simon Rendon Arango
+- Type: video | Source: ai_native_dev
+- URL: https://youtu.be/J-pkc26AD-4
+- Score: 1.777 | Reliability: 0.792
+- Why it matters: Matches feed focus: agent, eval.
 
-## 15. claude-agent-sdk-python v0.2.204
-- Type: release | Source: claude_agent_sdk_python_releases
-- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.204
-- Score: 0.805 | Reliability: 1.0
+## 17. Bringing real-time security oversight to AI agents
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
+- Score: 1.712 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 16. claude-code v2.1.356
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.356
-- Score: 0.71 | Reliability: 1.0
-- Why it matters: 
+## 18. The shared component system for software factories
+- Type: news | Source: warp_blog
+- URL: https://www.warp.dev/blog/shared-factory-components
+- Score: 1.669 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 17. vllm v0.36.0rc2
-- Type: release | Source: vllm_releases
-- URL: https://github.com/vllm-project/vllm/releases/tag/v0.36.0rc2
-- Score: 0.456 | Reliability: 1.0
+## 19. codex 0.181.0-alpha.32
+- Type: release | Source: openai_codex_releases
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32
+- Score: 1.596 | Reliability: 1.0
+- Why it matters: Matches feed focus: codex.
+
+## 20. claude-agent-sdk-python v0.2.202
+- Type: release | Source: claude_agent_sdk_python_releases
+- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.202
+- Score: 0.8 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 21. claude-code v2.1.357
+- Type: release | Source: claude_code_releases
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.357
+- Score: 0.719 | Reliability: 1.0
 - Why it matters:

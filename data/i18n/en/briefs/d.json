@@ -144,6 +144,11 @@
   "brief_source": "9cb585e4ce10c7d0",
   "written_at": "2026-12-09T18:10:36.554836+00:00"
  },
+ "d3399889981d47a8": {
+  "brief": "The vime v0.4.0 release extends fully asynchronous rollout across multiple Ray nodes, with workers pulling tasks on demand and a global scheduler building training batches from sample groups collected across nodes. With PipelineRL, vLLM pauses decoding during weight synchronization and keeps request state and KV cache, so decoding resumes without recomputing the prefix. On a 2×16 NPU GRPO setup with Qwen3.5-35B-A3B, rollout time per step fell from 451.65 s to 383.24 s (−15.15%) and end-to-end throughput rose from 5,576 to 6,648 effective response tokens/s (+19.22%). Weight synchronization now uses vLLM's native Weight Transfer framework, with HTTP APIs handling pause/resume, parameter metadata exchange, and version tracking while separate transfer engines move tensors. The release also adds native Ascend NPU support and continued AMD ROCm improvements.",
+  "brief_source": "41dc2da0ece80d9e",
+  "written_at": "2026-12-29T03:12:20.890693+00:00"
+ },
  "d352d5b59a1db589": {
   "brief": "The report proposes that scheduling strategies from CPU and cluster computing, including critical-path priority, fair sharing, cache retention and speculative execution, can be applied to recursive self-improvement agent workflows. It requires exposing each agent's plan to the scheduler as a graph of fine-grained steps called μTasks, without limiting how the agent plans or revises its workflow. The authors built a demo named SOCR that favors steps unlocking long chains, leases devices per phase, and keeps reusable serving engine state available. In a small discrete-event simulation of four training tenants sharing one eight-GPU node, SOCR cut makespan by 9.7% (a 1.11× speedup) and reduced worst-tenant slowdown by 9.7% compared with a first-ready baseline using the same phase leases and engine caching. The result is a simulation on a single node, so it does not establish how these gains hold on real multi-node clusters.",
   "brief_source": "26e6b0f8d0341636",

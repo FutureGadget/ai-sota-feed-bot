@@ -4,6 +4,11 @@
   "brief_source": "57573ace516b62c9",
   "written_at": "2026-12-18T16:09:20.440831+00:00"
  },
+ "003cd4d3263343b4": {
+  "brief": "The developers of LiteLoaderCC unlocked an encrypted component called Umber Finch in Claude Desktop and found that, when run on its own, it collected hardware and firmware details, device IDs, local IP addresses and open ports, proxy settings, user names, security software, and a count of keyboard and mouse events over five seconds. Anthropic's Addy Osmani said the check targeted accounts suspected of farming or reselling access, that it did not read chats, and that it has been turned off. The component is reported to be absent from version 20.3155.2. The developers could not confirm what real sessions sent, because their 136-field figure came from a run outside the app, and no public information exists on how many users were affected or how long data is kept. The developers found no setting to disable the check, and users were not told about it, so it was discovered only through reverse engineering.",
+  "brief_source": "bc53885db5144058",
+  "written_at": "2026-12-29T03:12:15.256743+00:00"
+ },
  "004b1ffc2b389863": {
   "brief": "The tool runs an agent, any Python callable, against simulated email, shop, broker, calendar, file and payment systems with faults built in, then asserts on the final state of those systems. It targets failures such as duplicate actions, trades placed on the wrong account, emails sent to the wrong recipient, and rejected orders that the agent reports as successful. Scenarios are defined as JSON files with a task, a fake-world setup, injected faults and state checks, and can be run from the command line with a minimum score that exits non-zero for CI use. The author built it after observing agents fail in these ways, including a rejected stop-loss reported as active protection. The project invites contributions of anonymized real incidents as new traps, with the originating story included for provenance.",
   "brief_source": "e39b9cc38ba9eba3",
@@ -374,6 +379,11 @@
   "brief_source": "78dcc50bdb389ca1",
   "written_at": "2026-12-07T10:08:42.360339+00:00"
  },
+ "07af7e9dd24979eb": {
+  "brief": "Diffusion language models can generate several tokens at once, but existing accelerators apply one fixed confidence threshold to all tokens, even though the same confidence value predicts stability differently depending on the token. The authors show that tokens reach final consistency at substantially different rates even at similar confidence levels. Their method, TokEn-Level caLibrated Adaptive Parallel Decoding (TELL), derives a per-token threshold from offline denoising traces and applies it at inference through a simple lookup. Because it needs no additional training, neural components, or extra model forward passes, engineers can add it to existing diffusion decoders. On mathematical reasoning and code-generation benchmarks, TELL improves the speed-quality trade-off over fixed-threshold baselines while keeping task performance comparable. The code is released at github.com/duterscmy/TELL.",
+  "brief_source": "23e2499cb1526019",
+  "written_at": "2026-12-29T03:12:31.667381+00:00"
+ },
  "07afdd99fcbec6ec": {
   "brief": "The framework first checks for redundancy using representation drift, relative KV norm, and page-level cache similarity, and only then runs a learned probe on the full-attention KV cache to predict whether stopping would give a correct answer. Reasoning ends only when both gates agree, so the method avoids generating trial answers and rolling back state, which matters for hybrid recurrent architectures. In offline replay on Qwen3.5-9B, the three-probe ensemble saved 72.1% of tokens on GSM8K, 43.1% on MATH-500, and 13.8% on AIME, with paired 95% accuracy-delta lower bounds above -1 percentage point on each benchmark. In a separate live test on 16 paired problems at a 2K cap, the method yielded a 1.59x speedup.",
   "brief_source": "940b4f669f791200",
@@ -708,6 +718,11 @@
   "brief": "The paper addresses the gap that existing protocols for autonomous agents handle individual payments and service calls but do not keep purchases consistent with a delegated task or make its history verifiable. It introduces a lifecycle in which a controller checks each proposed action against delegated constraints and previous results, while an independent verifier rebuilds the history from ledger state and committed off-chain artifacts, checks bindings and transition order, and re-evaluates admission under the committed policy. The approach is implemented with an LLM planner and x402 payments on Base Sepolia. Reported results show alternative service purchases are permitted after insufficient results, redundant or post-completion actions are prevented, and verification catches policy violations that structural checks miss. Engineers also get measured transaction overhead, interoperability with an independently operated x402 service, and a live test confirming x402 requirements before signing and verifying an ERC-20 transfer.",
   "brief_source": "62b364b7e98632ea",
   "written_at": "2026-12-07T07:09:05.576888+00:00"
+ },
+ "0fc87245186a8cb5": {
+  "brief": "The paper presents MiniDots, a personal LLM agent harness built around a central orchestrator that coordinates four lightweight specialists: Memory, Invoke, Skill, and Working, all operating over one shared personal workspace. Its design separates storing user knowledge from deciding when that knowledge applies, and it lets the agent consult proactively during live execution rather than relying only on external triggers. The authors instantiate it with GLM-5.2 and report gains over frontier-model baselines and the Hermes, OpenClaw, and OneDayAgent harnesses on AgentIF-OneDay, π-Bench, and VitaBench 2.0. Reported improvements include +11.0 points on AgentIF-OneDay's Latent Instruction Inference, +5.8 and +5.3 on π-Bench proactivity and completeness, and +5.4 on VitaBench 2.0, measured against the strongest same-backbone baselines. The authors also state that MiniDots sits on the performance-efficiency Pareto frontier, and the code is available at github.com/123xfz/minidots.",
+  "brief_source": "32bdc50a67ee70f7",
+  "written_at": "2026-12-29T03:12:25.380230+00:00"
  },
  "0fcea88d4beb7534": {
   "brief": "Researchers examine how sanctioning regimes affect whether multi-agent learning agents keep following a norm once external enforcement stops. They compare centralised individual sanctions, centralised group sanctions, decentralised peer sanctions and hybrids of these. Hybrid enforcement raises compliance when central monitoring is limited, but when agents keep learning without sanctions, no regime maintains the compliance seen during enforcement. To address this gap, the authors introduce a self-sanction critic that learns which sanctions go with an agent's actions and applies the predicted cost internally after external enforcement is removed. According to the paper, this critic internalised the norm under individual, peer and hybrid sanctions.",

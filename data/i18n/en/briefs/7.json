@@ -104,6 +104,11 @@
   "brief_source": "b26410e904e05c15",
   "written_at": "2026-12-08T23:10:46.815242+00:00"
  },
+ "718ec8d6a26dbfd4": {
+  "brief": "The paper addresses inefficiency in mixture-of-experts serving, where static partitioning of GPU memory between expert weights and KV cache leaves expert memory idle while requests wait for KV capacity. ReFrame lets GPU memory alternate between experts and KV cache through typed frame rebinding, which keeps the native tensor and block views each consumer needs. A bounded allocation policy controls when and how much memory is borrowed, limits each loan to the request that triggered it, and uses private capacity before shared blocks. On two mixed workloads with Qwen3-235B-A22B, the full system reduced trace completion time against CPU-offloading baselines, with geometric mean speedups of 2.75x over vLLM 0.29 and 2.94x over SGLang 0.5.17. Engineers running large MoE models under tight GPU memory could see shorter queueing for KV capacity, according to these results.",
+  "brief_source": "ae1426a3aa1ebf45",
+  "written_at": "2026-12-29T03:12:28.891919+00:00"
+ },
  "7193e9de5ef4f3e1": {
   "brief": "The repository nuyoah-ai-works/kling45-anime-director provides an Agent Skill that turns a one-line idea, a storyboard outline, or first and last frame materials into prompts for the Kling 4.5 Preview model (kling-4.5-preview-cn). It targets clips between 3 and 45 seconds in 2D and 2.5D anime style. The prompts are built around camera viewpoint, key-frame animation spacing, cross-media 2D effects, and audio-visual offset. The project is independently created, not affiliated with Kling, and licensed for personal non-commercial use. It is public with 158 stars and 33 forks.",
   "brief_source": "7b97cb7f1acc4119",
@@ -748,6 +753,11 @@
   "brief": "The project reads the official pages of eight AI platforms four times a day and aligns shutdown dates, new model releases and switching costs. Users can add their own models to receive alerts 30 and 7 days before a shutdown. Shutdown dates are published only after two reads six hours apart agree, using Amazon Bedrock's official shutdown schedule (checked December 4) as a cited source. Engineers can subscribe via a calendar URL in Google Calendar, Outlook or Apple Calendar, and the dates update automatically when official dates change. Weekly and monthly issue views are also available from the site.",
   "brief_source": "593ddad807a01e1a",
   "written_at": "2026-12-04T09:08:45.730116+00:00"
+ },
+ "7f8017a24c3b7ea3": {
+  "brief": "CXP is a zero-custody authorization layer that runs outside the model and checks every AI-agent tool call over MCP tools/call, plain JSON HTTP, and CI/CD mutations against a signed, single-use permission before the handler runs. It profiles existing OAuth RAR and SD-JWT rather than introducing a new token format, and adds trust state and tamper-evident receipts. A wrapper around an MCP tool registry denies a $5,000 refund above a $50 budget with amount_cap_exceeded and blocks DROP TABLE while allowing SELECT 1 under a read-only SQL setting, and receipts verify offline. The store fails closed, accepting only the literal \"memory\" for in-process stores or probing redis:// and postgresql:// DSNs at startup. Post-quantum signing is selectable, with --pq classical failing closed and compliance (hybrid-ecdsa-p256-mldsa65) or cnsa20 available; Python also adds CrewAI hooks. The @cxp-js packages declare no third-party runtime dependencies, and the Python package requires only cryptography>=51.0.1.",
+  "brief_source": "6f09bca62df4f1bb",
+  "written_at": "2026-12-29T03:12:17.431233+00:00"
  },
  "7f82cac71c433110": {
   "brief": "The Raiden toolkit handles camera calibration, multi-modal perception, teleoperation, policy serving, controlled initial conditions, scoring, and statistical comparisons for bimanual YAM arms, cutting the engineering work needed for demonstrations and evaluation. Its digital twin, Raiden-Sim, runs the same pipeline unchanged, and the authors release twins tuned to their real stations plus a nine-task benchmark with 200 teleoperated demonstrations per task. Across 3,150 real rollouts with two VLAs, two WAMs and an agentic VLM system, the twins without any simulation finetuning reached a mean per-task Pearson r of 0.82 in distribution and 0.86 out of distribution, and ranked the five policies in the same order as real evaluation. The authors also report that finetuning a VLA on an agent's successful simulated rollouts raised its real-robot success rate from 13% to 30%, while running 9x faster than the agent.",
