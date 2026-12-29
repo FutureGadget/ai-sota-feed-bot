@@ -99,6 +99,11 @@
   "brief_source": "54a0e2620f326ca9",
   "written_at": "2026-12-11T00:07:58.834943+00:00"
  },
+ "d186476c35830398": {
+  "brief": "Patchbay displays every Claude Code, Codex and OpenCode session on the same computer from the last 24 hours, grouped by project folder, with a colour light showing whether each is working, finished, waiting for the user, or stopped. Selecting a session draws a left-to-right graph of the user's prompt, the lead agent and the helper agents it started, with each connection labelled by the task handed over. Under each agent, nodes show the tools used in the current turn, including terminal, file, search, web, to-do, MCP server and skill calls, and MCP nodes report typical call latency. The tool reads local Claude Code and Codex transcripts, uses the OpenCode CLI for OpenCode sessions, and needs Node.js 20 or later. It never starts, stops or alters an agent, and it stores only CPU and RAM numbers for running sessions, with its one action being bringing forward a Claude Code terminal on macOS.",
+  "brief_source": "05f14759b458bc73",
+  "written_at": "2026-12-29T15:09:29.389275+00:00"
+ },
  "d18d9cdb88dfdcb9": {
   "brief": "The study manipulates context modality (text or visual) and relevance to test how each affects judgments of whether two sentences are related. Human raters gave higher relatedness scores when any context was present, and textual contexts raised scores more than visual ones, which the authors tie to a multi-channel working memory model. Relevant contexts raised scores for all sentence pairs, while irrelevant contexts raised them only for pairs that were already related, which the authors attribute to a discourse coherence effect. Proprietary models tracked human behavior when integrating prior context, whereas open-source models did not, and irrelevant textual context caused the most errors for the open-source models.",
   "brief_source": "b407818471758745",
@@ -663,6 +668,11 @@
   "brief": "Researchers introduced RSI Bench to test whether AI agents can improve AI systems themselves, a capability known as recursive self-improvement. The 45 tasks span 10 areas of AI research and development, including training data selection, model architecture, inference efficiency and evaluators, and each gives the agent a working baseline. Submissions are scored on a hidden test by the share of the distance from baseline to the theoretical best that they close, so the scores are continuous rather than pass or fail. Averaged across all tasks, GPT-6.2 Astra leads at 29.7%, while on pre-training tasks no model averages more than 6.2%. The authors conclude that recursive self-improvement has not yet arrived and hypothesize that agents must first become proficient at these tasks.",
   "brief_source": "1f267e1812ddab44",
   "written_at": "2026-12-03T23:12:20.196053+00:00"
+ },
+ "dcbf610aeb09e921": {
+  "brief": "Prathamesh describes building Handoffs in Thencee after finding that sharing only final Figma screens and Slack notes lost the design decisions made during Codex and Claude Code sessions. The feature turns a long-running session into a shareable link or MCP resource, optionally with attached memories or skills. A teammate can open the link, copy the prompt into their own agent, or fetch and create handoffs through MCP. Thencee can also start a new conversation in the other tool, so a session can move between Claude Code and Codex with the earlier session as context. The app is open source and in alpha on macOS, and handoff links require Thencee Cloud and expire after seven days.",
+  "brief_source": "8bbb6f6283bb548a",
+  "written_at": "2026-12-29T15:09:27.316299+00:00"
  },
  "dcfb034eb904daba": {
   "brief": "Decision models that score options in one pass can change their answers when the option order is cyclically shifted, and averaging over orderings costs dozens of passes per question. Prior masked-branch prefix sharing removes this on attention-only transformers, but Qwen3.5 mixes in Gated DeltaNet layers whose recurrent state the attention mask does not reach. The authors' Rev models run those layers along each option's path from a fresh state, so no option's score depends on the others in exact arithmetic. On 400 questions, the 4B and 27B Rev models changed at least 189 and 126 answers respectively under reordering when the attention mask alone was used, while the isolated-state Rev models changed only one. For the 4B model the trie needed about 7 times fewer forward FLOPs than one input per option, and with a canonical packing order and one nondeterministic kernel replaced, outputs were bit-identical across orderings on B200 GPUs with one software stack.",
