@@ -270,7 +270,8 @@ They run after the daily digest (`publish/publish_follows.py`, `config/email.yam
 ## Inline signup at finish points (2026-09-24)
 
 The signup CTAs - the home page's rail (`feed_rail`; until 2026-12-25 also the
-end of its list, `feed_finish`) and the ends of story, daily, weekly and storyline pages
+end of its list, `feed_finish`), the panel under the daily recap's summary
+(`daily_top`) and the ends of story, daily, weekly and storyline pages
 (`story_end`, `daily_end`, `weekly_end`, `storyline_end`) — carry
 `data-subscribe-inline`. `web/subscribe-inline.js` (loaded by `web/index.html`
 and the static page template) swaps each one for an in-place email form, so the
@@ -285,6 +286,14 @@ ask lands where the reader just got value, without a second page load.
   nudge-done key. "weekly only" links to `/subscribe` for the cadence choice.
 - **Already subscribed.** When this browser is marked subscribed, the CTA is
   hidden instead of asking again.
+- **Under the daily summary (`daily_top`, 2026-12-29).** The daily recap asks
+  right after "In 30 seconds", before the video, because few readers reach the
+  end of the page. `daily_top_cta_html` in `pipeline/render_static_pages.py`
+  draws it, with its own title and button text per language
+  (`RECAP_COPY[...]["cta_daily_top"]`). An edition with no summary has no panel.
+  An inline script hides it before the page paints for a browser marked
+  subscribed and for a visit from an email link (`utm_source=email`). After a
+  signup in one form, the page's other forms hide.
 - **Measurement.** `subscribe_form_view` fires once per placement when the form
   is half in view; `subscribe_success` carries `placement` and
   `surface: "inline"`, so conversion per finish point is

@@ -24,7 +24,7 @@ shows no reader tags or reasons on a row.
 | Closed row | Number, headline, "{source} · {age}", chevron. "New" and "Opinion" come before the source when they apply. On a phone the source line goes under the headline. The first headline is larger |
 | Open row | The story's `summary_1line`, then its controls: "Read the original" (the article, in a new tab), "Summary" when the item has a `brief`, ☆ save, Share and "⋯", then any type, duration, language and storyline badge. A row without a summary shows the first sentence of the page excerpt, never under a translated headline and never for an opinion |
 | After the last row | "{n} more stories from the past 24 hours →", a link to `/?label=all`. With nothing more, "You're all caught up" |
-| Rail (beside the list; after it below 861px) | Today's technique and concept, each a title and a link ([home-sections.md](home-sections.md#todays-lesson-in-the-rail)), then the email form ("Get this list by email", placement `feed_rail`). A reader this browser already subscribed sees no form |
+| Rail (beside the list; after it below 861px) | Today's technique and concept, each a title and a link ([home-sections.md](home-sections.md#todays-lesson-in-the-rail)), then the email form ("Get the daily recap by email", placement `feed_rail`). A reader this browser already subscribed sees no form |
 | Under both | The row "What are you trying to fix?" ([home-sections.md](home-sections.md)) |
 
 The list and the rail are siblings in `.home-main`, so a feed re-render never

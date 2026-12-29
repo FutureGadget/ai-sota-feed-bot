@@ -69,7 +69,7 @@
   };
 
   // The CTA's container: the static-page aside, or the link itself in the feed.
-  const ctaContainer = (link) => link.closest(".subscribe-cta") || link;
+  const ctaContainer = (node) => node.closest(".subscribe-cta") || node;
 
   const observeView = (form, placement, event = "subscribe_form_view", props = { placement, surface: "inline" }) => {
     const record = () => {
@@ -87,6 +87,13 @@
       record();
     }, { threshold: 0.5 });
     observer.observe(form);
+  };
+
+  // One signup is enough: the page's other panels stop asking.
+  const hideOtherForms = (form) => {
+    document.querySelectorAll?.(".subscribe-cta form.subscribe-inline")?.forEach((other) => {
+      if (other !== form) ctaContainer(other).hidden = true;
+    });
   };
 
   const setMessage = (form, text, state) => {
@@ -123,6 +130,7 @@
         // A filled honeypot gets the same neutral UI but never counts.
         if (!honeypot) {
           markSubscribed();
+          hideOtherForms(form);
           capture(existing ? "subscribe_update" : "subscribe_success", { cadence: "both", placement, surface: "inline", locale: pageLocale() });
         }
         input.disabled = true;
@@ -150,7 +158,7 @@
     button.disabled = false;
   };
 
-  const buildForm = (placement, kicker = "") => {
+  const buildForm = (placement, kicker = "", buttonText = "") => {
     formSeq += 1;
     const id = `subscribeInlineEmail${formSeq}`;
     const form = document.createElement("form");
@@ -168,6 +176,7 @@
       <p class="subscribe-inline-note">${tr("form.subscribeNote", "Daily + weekly · unsubscribe anytime ·")}
         <a href="${typeof window.localHref === "function" ? window.localHref("/subscribe") : "/subscribe"}" data-subscribe-channel="email" data-subscribe-placement="${placement}_options">${tr("form.weeklyOnly", "Weekly only →")}</a></p>
       <p class="subscribe-inline-msg" role="status" aria-live="polite" hidden></p>`;
+    if (buttonText) form.querySelector("button[type=submit]").textContent = buttonText;
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       submit(form, placement);
@@ -192,7 +201,8 @@
       const placement = /^[a-z0-9_-]{1,40}$/.test(raw) ? raw : "inline";
       // Static-page CTAs carry their own heading; the feed's finish line
       // needs a label so the field isn't anonymous.
-      const form = buildForm(placement, link.closest(".subscribe-cta") ? "" : tr("form.nextBrief", "The next brief, by email"));
+      const kicker = link.closest(".subscribe-cta") ? "" : tr("form.nextBrief", "The next brief, by email");
+      const form = buildForm(placement, kicker, link.dataset.subscribeButton);
       link.insertAdjacentElement("afterend", form);
       link.hidden = true;
       observeView(form, placement);

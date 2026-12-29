@@ -1029,6 +1029,11 @@ RECAP_COPY = {
         "finish_daily": "You are caught up for this edition",
         "finish_weekly": "The week, resolved into patterns",
         "cta_daily": ("Want this in your inbox tomorrow?", "Get the daily brief and weekly recap.", "Get the email digest →"),
+        "cta_daily_top": (
+            "Get this 30-second summary by email every day",
+            "The summary, then the day’s models, prices and releases. About five minutes.",
+            "Email me the next one",
+        ),
         "cta_weekly": ("Get next week’s recap by email.", "Plus the daily brief every day.", "Get the email digest →"),
         "weekly_kicker": "Weekly pattern report",
         "weekly_title": "{n} shifts that shaped AI this week",
@@ -1062,6 +1067,11 @@ RECAP_COPY = {
         "finish_daily": "이번 호는 여기까지입니다",
         "finish_weekly": "이번 주를 패턴으로 정리했습니다",
         "cta_daily": ("내일 아침 메일로 받아보세요.", "데일리 브리프와 위클리 리캡을 보내드립니다.", "이메일로 받기 →"),
+        "cta_daily_top": (
+            "이 30초 요약, 매일 아침 8시에 메일로 보내드려요",
+            "요약에 이어 그날 바뀐 모델·가격·릴리스까지, 약 5분.",
+            "내일 것부터 받기",
+        ),
         "cta_weekly": ("다음 주 리캡을 메일로 받아보세요.", "매일 아침 데일리 브리프도 함께 받을 수 있습니다.", "이메일로 받기 →"),
         "weekly_kicker": "주간 패턴 리포트",
         "weekly_title": "이번 주 AI를 움직인 흐름 {n}가지",
@@ -1095,6 +1105,11 @@ RECAP_COPY = {
         "finish_daily": "Этот выпуск прочитан",
         "finish_weekly": "Неделя, сведённая в закономерности",
         "cta_daily": ("Хотите получить это завтра на почту?", "Ежедневная сводка и недельный обзор.", "Подписаться на рассылку →"),
+        "cta_daily_top": (
+            "Получайте эту сводку на почту каждый день",
+            "Сводка, а затем модели, цены и релизы за день. Около пяти минут.",
+            "Получить следующую",
+        ),
         "cta_weekly": ("Получите обзор следующей недели на почту.", "И ежедневную сводку каждый день.", "Подписаться на рассылку →"),
         "weekly_kicker": "Недельный отчёт о закономерностях",
         "weekly_title": "Сдвигов в ИИ за неделю: {n}",
@@ -1128,6 +1143,11 @@ RECAP_COPY = {
         "finish_daily": "這一期讀完了",
         "finish_weekly": "把這一週整理成趨勢",
         "cta_daily": ("明天直接寄到信箱？", "每日簡報與每週回顧。", "訂閱電子報 →"),
+        "cta_daily_top": (
+            "每天把這份 30 秒摘要寄到你的信箱",
+            "先看摘要，再看當天的模型、價格與更新，大約五分鐘。",
+            "從下一期開始收",
+        ),
         "cta_weekly": ("用 email 接收下週回顧。", "每天也有每日簡報。", "訂閱電子報 →"),
         "weekly_kicker": "每週趨勢報告",
         "weekly_title": "本週影響 AI 的 {n} 個轉變",
@@ -1714,6 +1734,36 @@ def subscribe_cta_html(
     )
 
 
+# Runs as the page parses, so a reader who already gets the email never sees the
+# panel, and the page does not move when it goes. An email link also hides it:
+# only a subscriber's mail carries one, and a mail app's own browser does not
+# know its reader is subscribed. The form at the end of the page stays.
+DAILY_TOP_CTA_JS = (
+    "<script>(function(e){try{"
+    'if(localStorage.getItem("ai_feed_email_subscribed_v1")==="1"'
+    '||new URLSearchParams(location.search).get("utm_source")==="email")e.hidden=true;'
+    "}catch(_){}})(document.currentScript.previousElementSibling)</script>"
+)
+
+
+def daily_top_cta_html(recap: dict, locale: str = "en") -> str:
+    """The signup panel under the daily recap's 30-second summary.
+
+    Empty when the edition has no summary, because the panel's title names it.
+    """
+    if not any(squeeze(h) for h in recap.get("highlights") or []):
+        return ""
+    title, detail, button = recap_copy(locale)["cta_daily_top"]
+    return (
+        '<aside class="subscribe-cta subscribe-cta-top" aria-label="Email subscription">'
+        f'<p><strong>{escape(title)}</strong><br><span class="muted">{escape(detail)}</span></p>'
+        '<a href="/subscribe" role="button" data-subscribe-channel="email" '
+        'data-subscribe-placement="daily_top" data-subscribe-inline '
+        f'data-subscribe-button="{escape(button)}">{escape(button)} →</a></aside>'
+        f"{DAILY_TOP_CTA_JS}"
+    )
+
+
 def site_section_for_url(url: str) -> str:
     """Map a canonical/detail URL to its parent site destination."""
     path = urlsplit(url).path.rstrip("/") or "/"
@@ -1887,6 +1937,17 @@ DAILY_RECAP_CSS = RECAP_VIDEO_CSS + """\
     .finish-line::before, .finish-line::after { content:""; height:1px; flex:1; background:var(--border); }
     .subscribe-cta { border:0; border: 1px solid var(--border); border-radius: 12px;
       background:var(--brief-wash); color:var(--brief-ink); }
+    /* The panel under the summary: text beside the form on a wide page. The
+       minimum height is the form's, so the text below does not move when the
+       form replaces the link. */
+    .subscribe-cta-top { min-height:12.5rem; margin:0 0 1.6rem; }
+    .subscribe-cta-top p strong { font-size:1.125rem; }
+    @media (min-width:861px) {
+      .subscribe-cta-top { display:grid; min-height:8.75rem; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:.75rem 1.75rem; }
+      .subscribe-cta-top > a { justify-self:end; }
+      .subscribe-cta-top .subscribe-inline { margin:0; }
+    }
+    @media (max-width:480px) { .subscribe-cta-top { min-height:18.5rem; align-content:flex-start; } }
     @media (max-width:560px) {
       main { padding-left:1rem; padding-right:1rem; }
       .daily-hero { grid-template-columns:1fr; gap:.8rem; margin-top:1.7rem; }
@@ -2023,7 +2084,7 @@ def render_daily_pages(
             recap_title=squeeze(recap.get("title")) or day,
             recap_range="",
             title_html=daily_hero(recap),
-            intro_html=render_intro(recap),
+            intro_html=render_intro(recap) + daily_top_cta_html(recap),
             body_html=render_video(recap)
             + render_categories(
                 recap,
@@ -6729,7 +6790,7 @@ def render_i18n_daily_page(
         recap_title=title,
         recap_range="",
         title_html=daily_hero(recap, locale),
-        intro_html=render_intro(recap, copy["tldr_daily"]),
+        intro_html=render_intro(recap, copy["tldr_daily"]) + daily_top_cta_html(recap, locale),
         body_html=render_video(recap, "daily", locale)
         + render_categories(
             recap,
