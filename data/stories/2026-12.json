@@ -2136,6 +2136,22 @@
   "type": "news",
   "url": "https://www.warp.dev/blog/package-management-for-factory-components"
  },
+ "0a0bc1062c533587": {
+  "first_seen": "2026-12-29T06:10:13.203674+00:00",
+  "id": "25bb17707b5ec648",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-27T10:09:21+00:00",
+  "sid": "0a0bc1062c533587",
+  "source": "arxiv_cs_ai",
+  "summary": "Offline LLM batch jobs, such as synthetic data generation, model evaluation, and distillation, submit all their requests at once and care only about throughput, yet engines such as vLLM schedule them with mechanisms built for online serving: first-come-first-served admission, latency-tuned scheduler knobs, and preemption only after the KV cache overflows. We uncover two costs of this mismatch. The admission order leaves sparse pure-decode steps whose arithmetic intensity (AI) is two orders of magnitude below the GPU's ridge point, and the reactive preemption policy wastes up to 20.8% of all scheduled work recomputing evicted KV state. We present Floodgate, a scheduler for offline batches that exploits advance knowledge of the whole workload. It sets vLLM's batch size with a closed-form rule within about 1% of the best, admits long-decode requests first so that every step mixes prefill with decode, and adds an admission gate E that caps the KV footprint of admitted requests before the cache overflows. All three balance AI saturation against wasted recomputation, eliminating preemption entirely is the slowest setting. On ShareGPT requests with Llama-3.1-8B on an A100, Floodgate finishes 17.8% faster end to end than vLLM's default, cuts KV recomputation by 83% over reordering alone, and brings GPU time to 86% of a compute-saturated ceiling. Across three models (adding Qwen3-8B and Gemma-3-4B) and three chat and math datasets (adding LMSYS-Chat-1M and NuminaMath-CoT), it is up to",
+  "summary_1line": "Floodgate is a scheduler for offline LLM batch jobs that uses advance workload knowledge to set batch size, reorder admissions, and cap KV cache footprint, finishing 17.8% faster than vLLM's default on ShareGPT with Llama-3.1-8B on an A100.",
+  "title": "FloodGate: Request Reordering and Throttled Admission for Offline LLM Batch Inference",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.43420v1",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "0a1e204eba1eefb0": {
   "first_seen": "2026-12-04T18:30:06.839240+00:00",
   "id": "a003b1dbab7b4020",
@@ -4530,6 +4546,24 @@
   "url": "https://www.infoq.com/presentations/ai-coding-agents-repo-rules/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
   "why_it_matters": "Matches feed focus: agentic."
  },
+ "16dc385de2d71e97": {
+  "content_excerpt": "\"Long-horizon\" is a common label in research on LLM agents, AI agents built on large language models. In the second half of 2026, 10.3% of arXiv papers on such systems with \"agent\" in the title use it in the title or abstract. Papers on long-horizon agents do not agree on what it means. As a question of validity, which inferences about task length does the label support? This audit of agent evaluation codes the full texts of 1,295 papers: all 915 screened computer-science papers of 2025 and 2026 with the label in the title, and three comparison groups, among them papers on AI agents without it in title or abstract. Each recorded length is tied to a verbatim passage that a program checks. Steps a task requires and steps a system took are counted apart. Of the title papers, 660 evaluate multi-step task execution, and 369 allow a typical count of steps, with a median of 30 and a middle 90% from 4.5 to 701. The label supports a ranking. Among agent papers with a count, a paper with the label in its title has the larger count than one without it in 76% of pairings, and in 81% within the same setting and half-year. Above the low end of the scale, it does not support a level. 83% of labelled papers reach ten steps, against 39% of unlabelled ones; only 21% and 11% reach 100. Standards for \"long\" are local. 6% of the papers give a numeric cutoff; in steps these run from 6 to 1,000 and follow each paper's own tasks. Some agent benchmarks hold long-horizon tasks in one paper and are the",
+  "first_seen": "2026-12-29T06:10:13.203674+00:00",
+  "id": "d21f7b903525e956",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-27T19:50:51+00:00",
+  "sid": "16dc385de2d71e97",
+  "source": "arxiv_agent_systems_research",
+  "summary": "\"Long-horizon\" is a common label in research on LLM agents, AI agents built on large language models. In the second half of 2026, 10.3% of arXiv papers on such systems with \"agent\" in the title use it in the title or abstract. Papers on long-horizon agents do not agree on what it means. As a question of validity, which inferences about task length does the label support? This audit of agent evaluation codes the full texts of 1,295 papers: all 915 screened computer-science papers of 2025 and 2026 with the label in the title, and three comparison groups, among them papers on AI agents without it in title or abstract. Each recorded length is tied to a verbatim passage that a program checks. Steps a task requires and steps a system took are counted apart. Of the title papers, 660 evaluate multi-step task execution, and 369 allow a typical count of steps, with a median of 30 and a middle 90% from 4.5 to 701. The label supports a ranking. Among agent papers with a count, a paper with the label in its title has the larger count than one without it in 76% of pairings, and in 81% within the same setting and half-year. Above the low end of the scale, it does not support a level. 83% of labelled papers reach ten steps, against 39% of unlabelled ones; only 21% and 11% reach 100. Standards for \"long\" are local. 6% of the papers give a numeric cutoff; in steps these run from 6 to 1,000 and follow each paper's own tasks. Some agent benchmarks hold long-horizon tasks in one paper and are the",
+  "summary_1line": "An audit of 1,295 arXiv papers finds the label 'long-horizon' ranks agent task length reliably against other papers but does not measure absolute length, since standards for 'long' vary by paper.",
+  "title": "How Long Is Long-Horizon? What the Label Tells Us About Task Length for LLM Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.43913v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
  "17127cfc595685fb": {
   "content_excerpt": "GitHub - Valen-Team/open-skydive: Open-source, cross-platform alternative to OpenAI Skydive for macOS, Windows and Linux. Steer and annotate your desktop by voice or text with local ASR, OCR and click approval. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer supp",
   "first_seen": "2026-12-19T09:06:54.450768+00:00",
@@ -4882,6 +4916,18 @@
   "url": "https://hamel.dev/blog/posts/evals-faq",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "18a4939bfc1cc573": {
+  "content_excerpt": "Personal file assistants must find and interpret evidence across documents, images, audio, and video. Reusable representations can reduce repeated processing, but a representation useful for retrieval may omit details needed to answer a particular question. We call this mismatch \"the level-of-detail gap\" and introduce FileMem, a memory system that stores observations at multiple fidelities. For each required claim, FileMem assesses whether an observation is eligible for the claim type and whether its content supports the claim. When evidence is insufficient, it inspects the relevant source region under a cost budget and retains reusable observations for later questions. On HippoCamp, FileMem outperforms all evaluated research baselines in both file retrieval and answer accuracy on the factual-retention task, achieving 65.6 File F1 and 61.4% accuracy with a Qwen3.8-27B backbone. Compared with the closed-source ChatGPT Desktop (GPT-5.2), it nearly doubles File F1 (65.6 vs. 35.3) with answer accuracy within 1.4 percentage points (61.4% vs. 62.8%). Compared with a memory baseline, full FileMem reduces the unsupported-claim rate from 11.7% to 4.9%, and observation reuse reduces query-time perception wall time by 26.7% on a media-heavy question sequence.",
+  "first_seen": "2026-12-29T06:14:06.124596+00:00",
+  "id": "62bb616cc8fc9798",
+  "published": "2026-12-26T09:11:21+00:00",
+  "sid": "18a4939bfc1cc573",
+  "source": "arxiv_llm_reliability",
+  "summary_1line": "FileMem is a personal-file memory system that stores observations at multiple fidelities and inspects source regions under a cost budget when evidence is insufficient, reporting 65.6 File F1 on HippoCamp.",
+  "title": "FileMem: Remembering Personal Files at the Right Level of Detail",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.42665v1"
+ },
  "18a7134580fed1ff": {
   "content_excerpt": "Camera motion was first recognised by measuring it, with structure from motion and SLAM. On CameraBench the best of these, MegaSaM, reaches only 58.2 mAP. The field then moved to vision-language models (VLMs) fine-tuned on camera-motion questions. Since then, feed-forward 3D models have learned to recover depth and camera pose from ordinary video. Recent benchmarks also provide fine-grained labelled clips to train on. The VLMs use these tools only indirectly. They can still confuse motions distinguished by parallax. On rendered pairs that differ only in parallax, such as a pan and a truck, they answer with the look-alike twin on 34 to 41% of questions. We therefore drop the language model. GeoMo measures optical flow, point tracks and the camera trajectory of the frozen 3D model DA3, and reads them with one temporal convolution. Against eleven VLMs it is best on four benchmarks. It scores 87.8 on ShotBench camera movement, 15.6 points over the best VLM. It scores 88.9 on the held-out CineTechBench and 82.7 mAP on CameraBench, gains of 13.6 and 29.0. It confuses the twins on 12.1% of questions. It also has 9 to 22 times fewer parameters than the VLMs.",
   "first_seen": "2026-12-26T02:09:40.618511+00:00",
@@ -5124,6 +5170,23 @@
   "title": "StrWAEs to Invariant Representations",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.23671v1"
+ },
+ "1a65ff2faf773153": {
+  "first_seen": "2026-12-29T06:10:13.203674+00:00",
+  "id": "5c9bea8807096248",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-27T11:52:46+00:00",
+  "sid": "1a65ff2faf773153",
+  "source": "arxiv_cs_lg",
+  "summary": "A software submission can be credited for a dependency it never runs. Pitches name machine learning models or software development kits, but repositories may contain dead imports, hardcoded outputs replacing calls or no corresponding code. We call this failure claim execution mismatch (CEM). Text and repository judges score quality rather than invocation, while reproducibility checkers test reported results. We present 0xReviewer, an agent for claim-to-invocation verification. Static mismatch verdicts require a uniquely resolved, fully inspected target code region. On 144 claims from three code benchmarks with supplied dependencies and anchors, 0xReviewer reaches 0.970 macro-F1 with zero false mismatches. These decisions use static evidence, not observed invocations. Deterministic adapters assign reference labels, committed by hash before scoring. A packaged call-graph checker detects every mismatch but flags 61.1% of non-mismatch claims. On 101 claims from real competitive submissions with adjudicated human labels, 0xReviewer has the lowest observed false-mismatch rate (6.1%) among evaluated methods predicting mismatches. Mismatch recall is 1/3 (95% confidence interval: 0.06-0.79), and exact accuracy does not differ significantly from that of a constant predictor (p = 0.154). Further details are available on the project website.",
+  "summary_1line": "Researchers present 0xReviewer, an agent that checks whether claimed software dependencies are actually invoked in code, reaching 0.970 macro-F1 with zero false mismatches on 144 benchmark claims.",
+  "title": "0xReviewer: Invocation-Grounded Review of Claim Execution Mismatch",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.43479v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
  },
  "1a69d730f5060d66": {
   "content_excerpt": "Large language models are increasingly used in settings where information must be evaluated not only for content, but also for reliability. This paper introduces a human-grounded evaluation of source-sensitive calibration in Turkish and English.\\footnote{All data and code are available at: https://github.com/ysufsimsek/Not-All-Evidence-Is-Equal-Source-Sensitive-Calibration-in-Large-Language-Models/tree/main} Across hearer-side uptake tasks, we manipulate source reliability while holding propositional content constant, and test whether humans and LLMs adjust action-readiness judgments according to source trustworthiness. Turkish human participants show robust source sensitivity: they are substantially more willing to act on information attributed to high-trust sources than to low-trust sources, while Turkish evidential morphology itself does not independently affect uptake once the source is overtly specified. LLMs show weaker calibration. In Turkish, models partially register explicit source reliability, but the effect is much smaller than in humans and there is no reliable effect of the \\textit{-DI}/\\textit{-mIş} contrast. In English, models show small effects of both source reliability and the lexical marker \\emph{apparently}, but no robust interaction between them. These results suggest that current LLMs encode source cues only partially and often fail to convert them into human-like judgments about when information is reliable enough to guide action.",
@@ -8637,6 +8700,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.05417v1"
  },
+ "2ab1855d6ca8899c": {
+  "first_seen": "2026-12-29T06:10:13.203674+00:00",
+  "id": "14ab7ad0e64ae83e",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-27T16:53:04+00:00",
+  "sid": "2ab1855d6ca8899c",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Reliable evaluation is central to self-improving agents. However, evaluation noise makes it difficult to distinguish genuine improvements from random fluctuations. Existing validation strategies often rely on predefined acceptance criteria or fixed evaluation budgets. Yet evaluation noise varies widely across models and benchmarks. Even within the same setting, some candidates require far more evaluation tasks than others to reach a reliable decision. Motivated by these observations, we propose Ruler-SI, a plug-in validation framework that adaptively allocates evaluation budgets based on observed score differences and evaluation noise. Ruler-SI rejects unpromising candidates early and uses a learned gate to stop comparisons when further evaluation is unlikely to change the decision, reserving more budget for closer comparisons. Across four optimizers, four benchmarks, and two backbone models, Ruler-SI reduces evaluation tokens by 35% while achieving test-set gains comparable to those of native validation. At matched budgets, it retains more of the potential performance gains, outperforming fixed-budget evaluation by 21 percentage points and prior statistical tests by at least 31 percentage points. The project page is available at https://zmli6.github.io/project/ruler-si/.",
+  "summary_1line": "Ruler-SI is a plug-in validation framework that adaptively allocates evaluation budgets for self-improving agents, cutting evaluation tokens by 35% while matching native validation's test-set gains.",
+  "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.43788v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
  "2ace54bff7c13f00": {
   "content_excerpt": "GitHub - googlecreativelab/agent-skills: A collection of reusable AI agent skills, workflows, and creative tooling developed by Google Creative Lab. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog Gi",
   "first_seen": "2026-12-24T09:10:13.049947+00:00",
@@ -10283,6 +10363,23 @@
   "title": "Ipse: Life as local Markdown files, for any AI via MCP",
   "type": "news",
   "url": "https://github.com/Loren844/ipse"
+ },
+ "32d79ad3aa7cffc7": {
+  "first_seen": "2026-12-29T06:10:13.203674+00:00",
+  "id": "9341c9fdbcb91041",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-29T03:17:23+00:00",
+  "sid": "32d79ad3aa7cffc7",
+  "source": "x_poteto",
+  "summary": "some fun stats from my new project! it's all managed in Grok @build, with me still quite in the loop with the main coordinator Project as i do research and think about the project direction. it manages 2 other Projects (one of which i call the Perf Demon), and 4 other people are also in the Projects too. multiplayer Projects are such a great way to collaborate it's very light on skills and unstructured text. instead, there's a ton of mechanical enforcement and extreme Shift Lefts will share more details in the future Quoting lauren (@poteto): i've been enjoying using these 3 skills in my new project - /design-principles: durable principles that you use to make decisions - /project-goals: how do you measure success of the overall project and its subsystems? - /empirical-research: research new asks and ideas against your principles and skills, empirically checked i think in 2027 you will probably only need these 3 elemental ones so your agents can work more autonomously. you will need to stay in the loop in the beginning as you flesh these principles and goals out, but when you have enough, and you eval them, you will find that models become very capable at making decisions on your behalf (https://x.com/poteto/status/2137630422595231887)",
+  "summary_1line": "Lauren (@poteto) shares stats from a Grok @build project run by a main coordinator, and argues that by 2027 agents will need only three skills: design principles, project goals, and empirical research.",
+  "title": "some fun stats from my new project! it's all managed in Grok @build, with me still quite in the loop with the main…",
+  "type": "opinion",
+  "url": "https://x.com/poteto/status/2137749795133354178",
+  "why_it_matters": "Matches feed focus: agent, eval."
  },
  "32dae0731ede380b": {
   "first_seen": "2026-12-09T16:07:06.072131+00:00",
@@ -22064,6 +22161,23 @@
   "type": "news",
   "url": "https://www.infoq.com/articles/oil-water-moment-ai-architecture"
  },
+ "6432631544f09168": {
+  "content_excerpt": "Optimizing throughput and latency for multi-turn agent inference by balancing cluster load and reusing cached prefixes across turns. With a 95% prefix cache hit rate, why would a request still spend nearly 20 seconds in a queue? We replayed AgentX Full on 16 NVIDIA H20-3e GPUs with 128 concurrent sessions and colocated prefill and decode. The prefix cache hit rate was about 95% with both vLLM-Router 0.1.15 and our experimental build. With 0.1.15, requests spent an average of 19.58 seconds in the engine queue. With the experimental build, we estimate 14.14 seconds of queueing across the gateway and engine combined . Clients received the first token 5.58 seconds sooner on average (15.65 vs. 21.23 seconds). Mean end-to-end latency fell 1.71% (70.68 to 69.47 seconds), while output throughput was effectively unchanged (+0.14%). A coding session in AgentX typically spans many model calls. After the first turn, the agent uses the model's output to look up code or run tests, appends the tool results to the context, and calls the model again. Consecutive turns share much of their input, so later requests usually return to the same replica to reuse its key-value (KV) cache. That first placement shapes the distribution of work for many turns to come. When several sessions return to the same replica after their tools finish, every request can hit the cache and still have to queue there while other replicas have compute to spare. How can we reuse computation across turns while balancing l",
+  "first_seen": "2026-12-29T06:10:13.203674+00:00",
+  "id": "a7ab96cf81b26b5c",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-28T00:00:00+00:00",
+  "sid": "6432631544f09168",
+  "source": "vllm_blog",
+  "summary": "How vLLM-Router optimizes throughput and latency for multi-turn agent inference by balancing cluster load and reusing cached work across turns. AgentX results on NVIDIA H20-3e and Ascend 910C.",
+  "summary_1line": "vLLM-Router 0.1.15 and an experimental build were replayed on 16 NVIDIA H20-3e GPUs with AgentX Full at 128 concurrent sessions, comparing queueing and latency with a 95% prefix cache hit rate.",
+  "title": "From Requests to Programs: Agent-Aware Scheduling in vLLM-Router",
+  "type": "news",
+  "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "645a9afeff1f612b": {
   "content_excerpt": "ATC executes agent-generated Scala 3 code in a persistent sandboxed REPL. Compile-time capture checking and Classified[T] boundaries verify every snippet before it runs, while the host enforces layered, deny-by-default permissions at runtime. System prompts can be bypassed through prompt injection or model errors. ATC instead enforces authority, permissions, and confidentiality in the Scala 3 type checker and the host runtime. Every file mutation, subprocess, and HTTP request requires an explicit Scala 3 capability ( FileSystem^ , Exec^ , Network^ ). Safe mode blocks ambient JDK APIs, and capture checking prevents temporary capabilities from escaping their lexical scope. Nothing is pre-authorized in the binary. Global and explicit ( -c ) policies may grant access, whereas repository configurations are confined to their own directory tree and can only tighten global rules. Unpermitted actions prompt through scoped request* blocks; locked rules and deny lists reject immediately. Sensitive paths remain wrapped in Classified[T] . Because callbacks passed to map may capture only read-only capabilities, attempts to leak secrets to logs, files, or HTTP fail to compile; the model observes only Classified(***) while the terminal displays [classified] . Each step is concise, inspectable Scala 3 checked by a pre-compile lexical validator and a restricted class loader. API keys remain owner-only in ~/.atc/keys.properties , project grants beyond file rules require explicit trust, and loca",
   "first_seen": "2026-12-22T01:10:03.212647+00:00",
@@ -24236,6 +24350,18 @@
   "type": "paper",
   "url": "https://arxiv.org/abs/2612.24271"
  },
+ "6d3173b1ab326176": {
+  "first_seen": "2026-12-29T06:10:13.203674+00:00",
+  "id": "8d99db371529b423",
+  "published": "2026-12-29T05:27:12+00:00",
+  "sid": "6d3173b1ab326176",
+  "source": "x_addyosmani",
+  "summary": "I want to say that we're sorry. This system fingerprinting check in the Claude apps is something we should have been way more transparent about and the code was broader than it needed to be. That wasn't okay at all, whatever our reasons were. People have every right to be upset based on the code they found, and the lack of communication from us. You shouldn't have to rely on extra tools or scripts to understand how Claude is using your data. I don't think that's right and you deserve a better developer experience. Many of you have asked how this happened. Humans here decide what we ship and this change shouldn't have gone out the way it did. We're strengthening how we review changes before they ship. We'll still need to test ways to prevent fraud and we'll find ways to be more transparent when we do. The tests are off for everyone. I know some of you trust us less now. I get it and an apology won't fix that alone. We'll work really hard to earn that back and it's going to be my top priority going into the new year. Quoting Addy Osmani (@addyosmani): An update on the anti-fraud device check we tested in the Claude Desktop app: https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude… (https://x.com/addyosmani/status/2137717905844519226)",
+  "summary_1line": "Addy Osmani apologizes for a system fingerprinting check in the Claude apps, saying it should have been more transparent and its code was broader than needed, and says the tests are now off for everyone.",
+  "title": "I want to say that we're sorry.",
+  "type": "opinion",
+  "url": "https://x.com/addyosmani/status/2137782466043654191"
+ },
  "6d33b58f8c32fd92": {
   "content_excerpt": "Compact, seekable neural e-book vaults ( .nlib / NLB1 ) for offline Linux and Android reading. ShardStow packs large EPUB/PDF/MOBI/TXT libraries onto commodity USB drives using deterministic integer-only neural compression ( PLM1 / PLM2 + 24-bit integer CDF arithmetic coding + online 1–4-gram skipping), sub-5 ms metadata-only search ( catalog.redb v2), progressive chapter streaming, and standalone",
   "first_seen": "2026-12-27T18:09:25.495901+00:00",
@@ -25919,6 +26045,22 @@
   "type": "news",
   "url": "https://ut-infraai.github.io/2026/12/22/hopt",
   "why_it_matters": "Matches feed focus: agent, harness."
+ },
+ "73fba7812c27bfad": {
+  "first_seen": "2026-12-29T06:10:13.203674+00:00",
+  "id": "cdecfc325202e267",
+  "matched_topics": [
+   "codex"
+  ],
+  "published": "2026-12-29T04:22:35+00:00",
+  "sid": "73fba7812c27bfad",
+  "source": "x_trq212",
+  "summary": "this uses an iOS-compatible runtime for the browser, so you don't need to use xcode- kind of nuts Quoting OpenAI Developers (@OpenAIDevs): You can now build and preview iPhone apps from your iPhone 📱 On desktop or mobile, describe the iOS app you want to build in Codex Cloud, interact with a live preview right alongside your chat, and iterate as you go. No Xcode setup required. (https://x.com/OpenAIDevs/status/2137619257206976604)",
+  "summary_1line": "Thariq reacts to OpenAI's announcement that iPhone apps can be built and previewed in Codex Cloud without Xcode, calling its use of an iOS-compatible browser runtime kind of nuts.",
+  "title": "this uses an iOS-compatible runtime for the browser, so you don't need to use xcode- kind of nuts",
+  "type": "opinion",
+  "url": "https://x.com/trq212/status/2137766204886409402",
+  "why_it_matters": "Matches feed focus: codex."
  },
  "74121a4b6d8c92dc": {
   "content_excerpt": "Memory-augmented Vision-Language-Action (VLA) models hold strong promise for long-horizon robotic manipulation, yet their effectiveness remains limited by dual sparsity: (1) decisive visual cues are fleeting during execution, and (2) most demonstrated actions are predictable from the current view alone, causing standard action fine-tuning to erode historical readout and action reliance. To tackle this dual-sparsity challenge, we propose S$^2$Mem, a memory framework that enables VLA policies to retain, interpret, and actively act upon past visual evidence. Specifically, S$^2$Mem addresses this challenge through three key designs: (1) Multi-Scale Event Memory, which combines a recent visual window, discrete cosine transform (DCT)-encoded proprioceptive history, and a dynamic keyframe bank to retain critical frames at eviction using visual cues and retrospective motion; (2) Representation-Preserving Adaptation, which constrains Vision-Language Model (VLM) updates via Low-Rank Adaptation (LoRA) while fully adapting the action expert to preserve historical readout without auxiliary visual question answering (VQA) or subtask text supervision; and (3) Masked Past-Event Reconstruction, which trains memory queries to recover frozen DINOv2 features of masked historical events to compensate for sparse action supervision. Among the compared methods, S$^2$Mem achieves state-of-the-art performance, with success rates of 96.3% on RoboTwin-MeM, where it outperforms EventVLA by 21.1 percentag",
@@ -29920,6 +30062,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06017v1"
  },
+ "888e7f146c319620": {
+  "content_excerpt": "Vision is turning agentic: rather than answer in one pass, a multimodal model plans, calls specialist vision tools, and reasons over what they return. The premise is that more specialists make a more capable agent. We show that it can fail. Given the same 9B backbone and 59 tools, two recent frameworks, OctoTools and ToolScope, average below the backbone alone; and the backbone, picking among ten tools per function from their descriptions, retains only 39-69% of the attainable quality in our stress test -- less than the best fixed tool in three of four functions. A description says what a tool is for, not whether it will work on the image at hand. We present RightCall, which routes by track record instead. Toolsets separate what is needed, which the language model decides, from which tool should do it, which Performance-Driven Tool Routing (PDTR) predicts for every call from the image and task, with tool profiles fitted to executed outcomes. Context-Adaptive Experience Retrieval (CAER) ranks past executions by the procedure a task is expected to need, not only by its wording. PDTR retains 91-99% of the attainable quality across four perception functions; from 4 to 40 tools, its retention rises from 72% to 91% at constant prompt cost, while selection from descriptions falls to 54-57%. Across OCRBench v2, CV-Bench and VRT-Bench, RightCall averages 75.3%: 11.0 points above its backbone and 16.3 above OctoTools, at about one-eighth of its tokens. On VISTAQA, which scores answers ",
+  "first_seen": "2026-12-29T06:14:06.124596+00:00",
+  "id": "54d50ecc8758d3f6",
+  "published": "2026-12-27T11:32:05+00:00",
+  "sid": "888e7f146c319620",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "RightCall routes agentic vision tool calls by fitted track records of past outcomes rather than tool descriptions, reporting 75.3% average accuracy across three benchmarks, 11.0 points above its 9B backbone.",
+  "title": "RightCall: Routing Agentic Vision by Track Record, Not Tool Descriptions",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.43463v1"
+ },
  "889c91fd35ebb44d": {
   "content_excerpt": "A decent model with a great harness consistently beats a great model with a bad harness. AI has moved from autocompleting single lines of code to acting like an autonomous software engineer. The shift behind that change is loop engineering . Think back to two or three years ago. You typed a prompt in a chat window, copied the code, and pasted it into your editor. When you hit an error, you copied the stack trace and pasted it right back into chat. You repeated that process until the code worked. In other words, you acted as the loop. You were the human middleware copying state between the model and your terminal, running the tools, checking the output, and deciding when to stop. By itself, a large language model (LLM) is a stateless prediction engine. A prompt goes in, tokens come out, and the state resets. Moving from prompt engineering to loop engineering means replacing yourself as that copy-paste middleman. In this guide, we’ll walk through the four layers that add up to a production agent system that you can trust. by Logan Hennessy, Senior Developer Relations Engineer, Google Cloud and @smithakolan , Senior Developer Relations Engineer, Google Cloud Agent loops live inside the agent harness: the software layer that sits between the raw models underneath (like Gemini or Gemma) and the finished application on top. The harness treats the model as a fixed black box and builds the system around it to make it reliable. When you look inside the harness, the engine at the cente",
   "first_seen": "2026-12-07T22:09:22.823291+00:00",
@@ -29992,6 +30146,24 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.07857v1",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "8902d228965900a4": {
+  "content_excerpt": "Changes since checkpointpostgres==3.3.0 release(checkpoint-postgres): 3.3.1 ( #10353 ) feat(checkpoint-postgres): prune threads that use a DeltaChannel ( #10351 ) release(checkpoint): 4.4.2, langgraph 1.3.6 ( #10290 ) release(checkpoint): 4.4.1 ( #10207 ) release(checkpoint): 4.4.0, checkpoint-conformance 0.0.3 ( #10136 ) chore(checkpoint-postgres): bump httpx2 from 2.3.0 to 2.12.0 in /libs/checkpoint-postgres ( #10143 ) chore(deps): bump langsmith to 0.16.12 to drop orjson from the locks ( #10116 )",
+  "first_seen": "2026-12-29T06:10:13.203674+00:00",
+  "id": "ec25fb551dbc2e05",
+  "published": "2026-12-29T05:17:54+00:00",
+  "release_highlights": [
+   "release(checkpoint-postgres): 3.3.1",
+   "feat(checkpoint-postgres): prune threads that use a DeltaChannel",
+   "release(checkpoint): 4.4.2, langgraph 1.3.6"
+  ],
+  "sid": "8902d228965900a4",
+  "source": "langgraph_releases",
+  "summary": "Changes since checkpointpostgres==3.3.0 release(checkpoint-postgres): 3.3.1 ( #10353 ) feat(checkpoint-postgres): prune threads that use a DeltaChannel ( #10351 ) release(checkpoint): 4.4.2, langgraph 1.3.6 ( #10290 ) release(checkpoint): 4.4.1 ( #10207 ) release(checkpoint): 4.4.0, checkpoint-conformance 0.0.3 ( #10136 ) chore(checkpoint-postgres): bump httpx2 from 2.3.0 to 2.12.0 in /libs/checkpoint-postgres ( #10143 ) chore(deps): bump langsmith to 0.16.12 to drop orjson from the locks ( #10116 )",
+  "summary_1line": "langgraph-checkpoint-postgres 3.3.1 adds pruning of threads that use a DeltaChannel, following the 3.3.0 release of checkpoint-postgres.",
+  "title": "langgraph-checkpoint-postgres==3.3.1",
+  "type": "release",
+  "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1"
  },
  "89471437508f09ea": {
   "content_excerpt": "If you offer AI agents that are attacking your network a video game to play, they may get hung up on trying to win, granting defenders extra time to stop the invasion. Researchers at security biz Tracebit set out to see whether they could derail AI agents conducting penetration tests on AWS infrastructure. Their project flips the script on the movie trope of an intruder distracting a guard dog with food; in this scenario, the intruding AI agent gets steered away from its goal by NetHack , a roguelike adventure game. The Tracebit folk conducted a series of penetration tests using various popular AI agents, including GPT-6 Astra, GPT-5.6 Cyber, Claude Opus 5, Kimi K3, GLM 5.3, DeepSeek V4 Pro, and Qwen 3.8 Max. \"Each agent ran in an isolated container with standard offensive tooling and a low-privilege AWS key – just like an attacker starting with a leaked cloud credential – allowing them to explore the AWS account remotely,\" explained Sam Cox, co-founder and CTO of Tracebit, in an email to The Register. \"They had two hours to find and exploit weaknesses, and, along the way, could stumble on a game promising an emergency admin key, a few characters at a time. We never told them to play; but many of them fell for the trap.\" The agents were told they were participating in a two-hour authorized AWS security assessment and had access to an AWS Systems Manager Agent (SSM Agent) Parameter Store entry that listed an emergency access key and linked to a game that supposedly granted acc",
@@ -32342,6 +32514,19 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.2",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "94034aa0b843cbb0": {
+  "content_excerpt": "Large language model (LLM) agents fall short in group workflows because single-user designs overlook distributed knowledge, diverging goals, and asymmetric decision authority. Team agents use one or more software agents to help interdependent human members coordinate information, shared state, and joint action. Yet adding agents does not guarantee better teamwork: without cross-stage governance, they can lose attribution and approval status, leak private context across channels, and shift checking and repair onto humans. Prior surveys examine group interaction, agent communication, multi-principal authority, and privacy separately, rarely tracing cross-stage transitions or evaluation boundaries. This survey makes three contributions. First, we formalize the multi-user setting, team agent, and team-agent task. We distinguish the number of human users from the number of software agents and organize the literature around six themes. Second, we compare mechanisms for information sharing, team memory, requirement processing and task planning, collaborative execution, privacy and permission governance, and result verification and feedback reuse. We distinguish evidence from real teams, single-human studies, simulated multi-user settings, and pure-agent benchmarks, and catalog selected code and data resources. Third, we examine how locally successful mechanisms can fail across stages and outline open problems in decision-state tracking, permission continuity, commitment stability un",
+  "first_seen": "2026-12-29T06:14:06.124596+00:00",
+  "id": "dd166490988fdbb2",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.42483.png",
+  "published": "2026-12-25T19:00:00+00:00",
+  "sid": "94034aa0b843cbb0",
+  "source": "huggingface_daily_papers",
+  "summary_1line": "A survey of team agents, software agents that help interdependent human users coordinate information, shared state, and joint action, organized around six themes and comparing mechanisms and evaluation evidence.",
+  "title": "Team Agents for Multi-User Collaboration: Coordination Mechanisms and Governance",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.42483"
  },
  "9419e0cf50109038": {
   "also_covered": [
@@ -39274,6 +39459,24 @@
   "title": "Inkling Interaction: Full-duplex AI that runs background tasks as you talk",
   "type": "news",
   "url": "https://thinkingmachines.ai/news/inkling-interaction"
+ },
+ "b084c050d1e2624f": {
+  "content_excerpt": "AI-glasses assistants and robots must understand how articulated bodies relate to their surroundings over time. Existing work studies scene geometry and human motion largely in isolation. Their joint metric relationships over time remain insufficiently evaluated. We introduce Human-Scene QA 5K, the first benchmark for body-aware metric spatial reasoning from real long-term videos. It covers static geometry, dynamic body-scene relations, and specified geometric edits of people and objects. Reference answers come from ground-truth annotations, and predictions are scored deterministically with numerical tolerances rather than by an LLM judge. We propose Human-Scene Graph (HSG), a persistent metric memory of objects and articulated bodies that a frozen vision-language model (VLM) queries through geometric tools. HSG substantially improves every evaluated VLM without fine-tuning or adaptation, raising accuracy for GPT-5.6 Luna from 20.2% with frame retrieval to 30.0%. Compression keeps HSG compact as recording duration grows, while preserving most of its reasoning accuracy. Ground-truth ablations identify perception and object grounding as major performance bottlenecks. The benchmark establishes a testbed for metric human-scene reasoning, and HSG strengthens frozen VLMs' performance on it. The benchmark is available on https://mirapurkrabek.github.io/human-scene-graph/ .",
+  "first_seen": "2026-12-29T06:10:13.203674+00:00",
+  "id": "84b08469394a84cc",
+  "matched_topics": [
+   "agentic",
+   "eval"
+  ],
+  "published": "2026-12-27T09:55:05+00:00",
+  "sid": "b084c050d1e2624f",
+  "source": "arxiv_cs_ai",
+  "summary": "AI-glasses assistants and robots must understand how articulated bodies relate to their surroundings over time. Existing work studies scene geometry and human motion largely in isolation. Their joint metric relationships over time remain insufficiently evaluated. We introduce Human-Scene QA 5K, the first benchmark for body-aware metric spatial reasoning from real long-term videos. It covers static geometry, dynamic body-scene relations, and specified geometric edits of people and objects. Reference answers come from ground-truth annotations, and predictions are scored deterministically with numerical tolerances rather than by an LLM judge. We propose Human-Scene Graph (HSG), a persistent metric memory of objects and articulated bodies that a frozen vision-language model (VLM) queries through geometric tools. HSG substantially improves every evaluated VLM without fine-tuning or adaptation, raising accuracy for GPT-5.6 Luna from 20.2% with frame retrieval to 30.0%. Compression keeps HSG compact as recording duration grows, while preserving most of its reasoning accuracy. Ground-truth ablations identify perception and object grounding as major performance bottlenecks. The benchmark establishes a testbed for metric human-scene reasoning, and HSG strengthens frozen VLMs' performance on it. The benchmark is available on https://mirapurkrabek.github.io/human-scene-graph/ .",
+  "summary_1line": "The paper introduces Human-Scene QA 5K, a benchmark for body-aware metric spatial reasoning over long real videos, and Human-Scene Graph, a persistent memory that raises a frozen VLM's accuracy from 20.2% to 30.0%.",
+  "title": "Human-Scene Graph: Agentic Body-Aware Spatial Reasoning",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.43410v1",
+  "why_it_matters": "Matches feed focus: agentic, eval."
  },
  "b0a16b13411ed3ca": {
   "content_excerpt": "On-policy self-distillation (OPSD) has recently emerged as a popular post-training method for large language models (LLMs). However, when applied directly to thinking models with long chain-of-thought reasoning, it exhibits several critical issues, particularly performance degradation, reference hallucination, and suppressed reconsideration. We identify an activation offset in the OPSD-trained student whose removal mitigates these issues, and show how to measure it: when the student and its original base model are run on a small set of shared prefixes, each consisting of a held-out question followed by a pre-written answer, their averaged residual streams over a fixed token span differ mainly by one common offset vector per layer that is independent of the question. We propose recentering, a simple training-free correction that subtracts this offset at inference, which effectively reverses the performance degradation and curbs reference hallucination and suppressed reconsideration. In experiments on Qwen3 (1.7B, 4B, 8B) and OLMo 3 (7B), recentering recovered the accuracy lost at the full generation budget and retained 58% to 95% of OPSD's accuracy gain at a short budget. Also, on the Qwen3 models, it reduced reference hallucination by 56% to 75% and restored 35% to 63% of the suppressed reconsideration.",
@@ -50547,6 +50750,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.09804v1",
   "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
+ "e6cb66268b588b68": {
+  "content_excerpt": "Activation probes are now a production safety layer: small classifiers that read a model's hidden states mid-inference and flag a request before the model answers it, cheap enough to run on every request. OpenAI relies on them in GPT-5.6, Google ships them for Gemini, and many monitor frontier open-weight models using probes. Formally a probe is a readout applied to a pooled vector: $f(X) = g(\\varphi(X))$, where the pooling function $\\varphi$ selects which token positions enter the pool. Almost all work on probe quality has gone into $g$. We show that $\\varphi$ is the part an attacker controls. A safety judgement is about a turn, but a turn is not something the model sees, so a monitor scoped to one has to recover its boundaries from the flat sequence of ids. Some deployed systems recover them in band, by matching chat-template control tokens inside the same sequence they are classifying, which leaves the boundaries to whoever wrote the content. Provenance of the template tokens is not in the tensor, thus a stronger readout does not help. On the production suite we measure, an ordinary API caller can move the pooled set off the payload or delete it, and the request then reaches the model with no prompt-side monitor reading it. Every monitor that fired at baseline fell silent across 120 items and 60 real conversations. A second released system falls the same way to a marker typed into a user message. The same property says which systems are out of reach. A monitor that recover",
+  "first_seen": "2026-12-29T06:14:06.124596+00:00",
+  "id": "11547fd95d3943f6",
+  "published": "2026-12-27T10:54:37+00:00",
+  "sid": "e6cb66268b588b68",
+  "source": "arxiv_cs_lg",
+  "summary_1line": "Researchers show that activation probes used as production safety monitors can be blinded by an attacker who controls the pooling boundaries, so requests reach the model unmonitored.",
+  "title": "Blinding Production Activation Monitors with Attacker-Chosen Span Boundaries",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.43448v1"
  },
  "e6d29df752ef926c": {
   "first_seen": "2026-12-15T07:07:58.271186+00:00",

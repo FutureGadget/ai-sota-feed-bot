@@ -504,6 +504,11 @@
   "brief_source": "e62174b1ef5e45de",
   "written_at": "2026-12-16T14:10:46.377489+00:00"
  },
+ "0a0bc1062c533587": {
+  "brief": "The paper argues that vLLM's online-serving scheduling, with first-come-first-served admission and reactive preemption, wastes throughput on offline batch jobs that submit all requests at once. Its two measured costs are sparse pure-decode steps with arithmetic intensity far below the GPU ridge point, and up to 20.8% of scheduled work spent recomputing evicted KV state. Floodgate sets vLLM's batch size with a closed-form rule within about 1% of the best setting, admits long-decode requests first so each step mixes prefill and decode, and adds an admission gate that caps admitted KV footprint before overflow. On Llama-3.1-8B with ShareGPT on an A100 it cuts end-to-end time 17.8% versus the default and reduces KV recomputation 83% relative to reordering alone. Across Qwen3-8B and Gemma-3-4B and three datasets it is up to 19.6% faster, averaging 11.4%, and a looser gate yields 17% on long-prompt arXiv for the 8B models.",
+  "brief_source": "e5ed90ca5ee400dc",
+  "written_at": "2026-12-29T06:13:59.125473+00:00"
+ },
  "0a1e204eba1eefb0": {
   "brief": "The post argues that Gemini can orchestrate third-party agents such as Salesforce Sales Cloud, Sana from Workday, Adobe Marketing Agent Service, ServiceNow Now Assist for IT Operations Management, and Manhattan Associates Warehouse Labor, but that these agents do not understand how entities in one system relate to entities in another. The Neo4j Agent, available in Google Cloud Marketplace and integrated with Gemini, adds a graph of accounts, people and systems that supports reasoning across systems. The authors note that the graph approach was previously held back by manual ontology design and data migration work. Gemini's natural language understanding can now help extract entities from enterprise systems and populate the knowledge graph automatically.",
   "brief_source": "61b568fa9db921c4",

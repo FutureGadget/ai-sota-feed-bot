@@ -184,6 +184,11 @@
   "brief_source": "4a0682bf7e01ae11",
   "written_at": "2026-12-22T03:13:22.720878+00:00"
  },
+ "24b88a520c96e87f": {
+  "brief": "AntiTox Code 前身為 Intelli for VS Code，可讓使用者在 VS Code 中使用 Antigravity、Claude Code、Codex 與 OpenCode，也能以獨立版本在任何瀏覽器中執行，無需 VS Code。所有版本皆內建 Go bridge，不收集任何遙測資料，並採用 GPL-3.0 授權。使用者可從 VS Code Marketplace 搜尋 AntiTox Code（或 Intelli）安裝；VSCodium、Cursor 或 Windsurf 則可從 GitHub Releases 取得 .vsix，或透過 Open VSX 安裝。擴充功能提供聊天側邊欄與「Connect to Phone」配對功能，所有運作皆在本機進行，目前總下載量為 183 次。",
+  "brief_source": "1131376476bf5166",
+  "written_at": "2026-12-29T06:14:50.792848+00:00"
+ },
  "24d2bfdfaeb65e49": {
   "brief": "Veda 是一套全部以 Rust 撰寫的作業系統，從 UEFI 開機載入器、微核心到視窗系統與應用程式皆然，並內建 AI 代理。系統提供兩種模式，可用 Super+A 切換，既能當一般桌面使用，也能將畫面交給代理操作；代理透過與鍵盤和滑鼠相同的程式碼在各應用程式中運作，遇到難以復原的操作會先詢問使用者。代理的思考、聆聽與語音都在電腦本機完成，使用者可在設定中下載語言模型與語音，並以「Hey Veda」或 Super+Space 進行語音對話；也可改用 Anthropic 或 OpenAI 的模型並自備金鑰，此時只有對話文字會送往該服務。Veda 可在支援 KVM 的 x86-64 Linux 機器上建置，並能製作 USB 隨身碟的 live 系統，在 PC 上試用或安裝，也可與 Windows、Linux 並存；另提供 ARM64 的建置選項。",
   "brief_source": "1349e51e7a707011",
@@ -258,6 +263,11 @@
   "brief": "這是一則 OpenCode 的議題討論：grep 與 glob 只把 pattern 當作權限資源，所讀取的路徑雖會解析並以中繼資料傳給 hooks，卻不納入權限判斷，因此無法對這兩項工具設定以路徑為基礎的政策。舉例來說，以 grep 搜尋 config/.env 會被 grep: * 規則放行並回傳符合的行，read: *.env 的 ask 規則則不會觸發；glob 同樣能列出 .env 檔名。工作區之外的存取由 authorizeExternal 把關，缺口在於工作區內部。維護者指出，目前行為與文件所述一致，因此將其標為功能請求而非錯誤，並提醒若搜尋路徑為目錄，實際被讀取的檔案不會送交權限檢查，需逐一檢查符合的檔案。提問者已就 grep 的部分開啟 #64625，改為以 permission.allows 檢查每個符合檔案的 read 規則。",
   "brief_source": "4a4f0808cc45c504",
   "written_at": "2026-12-21T11:13:02.882434+00:00"
+ },
+ "27cc4d0f61c9a747": {
+  "brief": "研究指出，基於 Transformer 的 LLM 處理非英文輸入時會經過英文中介表徵，但這是否同樣適用於線性 RNN 尚不明確。研究者以 mLAMA 資料集中的 4,000 筆事實、涵蓋五種語言，測試 RWKV-6、RWKV-7 與 Gemma-2-2B 的事實回憶，並使用 Calibrated Boundary PMI 搭配 Raw Logit Lens、J-Lens 與 Tuned Lens 進行去偏的潛在表徵分析，再以結合 Gram-Schmidt 正交化的殘差流消融進行因果分析。結果顯示，以提示語言檢索事實並不需要英文專屬表徵，看似存在的英文中介可歸因於讀出校準不佳與子詞詞彙表的特性。此外，隨著模型規模增大，RWKV 的表徵對英文干預不再有反應，Transformer 對照組則否。",
+  "brief_source": "3d92581d1c2878c3",
+  "written_at": "2026-12-29T06:14:50.792848+00:00"
  },
  "27f57409d37e1e76": {
   "brief": "文章介紹 raven-1，這是一款專為評估代理軌跡（agent trajectories）而設計的模型，開發團隊稱此類模型為 Trajectory Models。代理軌跡資料量龐大且屬於非結構化資料，現有 LLM 與決策模型難以在正式環境規模下兼顧準確度與成本。raven-1 的設計基於一項觀察：每條軌跡中通常只有一小部分與特定問題相關，因此可將「找出相關資訊」與「對其進行推理」分開處理。在內部基準測試中，raven-1 達到 Opus 5.5 準確度的 90%，成本低 450 倍，並在價格相近的情況下準確度優於最新的決策模型，且軌跡越大優勢越明顯。文章後續將說明其架構、訓練方法、推論最佳化與基準測試結果。",
