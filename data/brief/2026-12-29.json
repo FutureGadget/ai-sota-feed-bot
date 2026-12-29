@@ -1,41 +1,43 @@
 {
  "date": "2026-12-29",
  "diagnostics": {
-  "admitted": 1,
-  "candidates": 491,
+  "admitted": 2,
+  "candidates": 519,
   "duplicate_url": 11,
-  "items": 70,
-  "keeps": 250,
-  "new": 1,
-  "off_topic": 42,
+  "items": 72,
+  "keeps": 261,
+  "new": 2,
+  "off_topic": 49,
   "prior_story": 26,
   "rejected_gate": {
-   "insufficient_evidence": 14,
+   "insufficient_evidence": 21,
    "judge_drop": 39,
-   "off_topic": 42,
-   "score_low": 122
+   "off_topic": 49,
+   "score_low": 124
   },
   "rejected_quota": {
-   "role_quota": 116,
-   "source_quota": 3
+   "role_quota": 118,
+   "source_quota": 11
   },
   "rejected_quota_jobs": {
-   "role_quota:new": 116,
-   "source_quota:new": 3
+   "role_quota:new": 118,
+   "source_quota:new": 10,
+   "source_quota:release": 1
   },
-  "releases": 28,
-  "reviews": 142,
+  "releases": 29,
+  "reviews": 145,
   "role_counts": {
-   "practitioner": 1
+   "community": 1,
+   "first_party": 1
   },
   "role_quota_exempted": 2,
   "run_candidates": 140,
-  "source_quota_exempted": 6,
+  "source_quota_exempted": 7,
   "stale_story": 46,
   "stamped_previous_day": 0,
-  "stories": 271,
-  "unjudged": 14,
-  "updated": 7,
+  "stories": 283,
+  "unjudged": 21,
+  "updated": 6,
   "written": true
  },
  "items": {
@@ -636,6 +638,63 @@
    "v2_slot": "practitioner_analysis",
    "why_it_matters": "Matches feed focus: agent."
   },
+  "model:vllm|ver:5.5|variant:omni|title:full duplex tool calling with minicpm o 5 5 on vllm omni": {
+   "admission_rank": 71,
+   "admitted_at": "2026-12-29T14:13:48.622983+00:00",
+   "also_covered": [],
+   "brief": "The post describes how MiniCPM-o 5.5 handles tool calling during live audio input, which matters because a client that waits for the first audio chunk before checking for tool calls can miss a request. Each second of input, the model decides whether to speak and whether to call a tool, and a single tool call can span several input units while the model keeps listening. Its OmniAgent-Flow design splits each unit's output into a spoken slot, which holds text to synthesize or a Listen decision, and a non-spoken slot for reasoning and tool calls, with only the spoken text passed to the speech synthesizer. Engineers connect over WebSocket to /v1/realtime, declare tools with JSON Schemas in session.update, keep slot_protocol enabled, and stream 16 kHz mono PCM16 audio, with one-second units optionally carrying a video frame. The post also gives the input cost per unit: one 1280 × 720 frame yields 66 visual embeddings and one second of audio yields 10 audio embeddings.",
+   "content_excerpt": "MiniCPM-o 5.5 can call a tool while it listens. If a client waits for the first audio chunk before checking for tool calls, it can miss a request entirely. In a vLLM-Omni Realtime session , MiniCPM-o 5.5 makes two decisions for each second of input when tools are enabled. Should it speak? Should it call a tool? The model can do either, both or neither. One tool call can span several input units, and the model can keep listening as the application executes it. MiniCPM-o 4.5 introduced Omni-Flow , which interleaves input and output in time. A causal language model reads a short window of audio and video, generates part of a reply, then reads the next window. This lets new input change a reply in progress. In 5.5, OmniAgent-Flow divides each unit’s output into two parts called slots . The model’s language backbone, the Thinker , first fills the spoken slot with text to synthesize or a Listen decision. It then uses a non-spoken slot for reasoning and tool calls. Only the spoken text and its hidden states go to the speech synthesizer. With 16× vision downsampling, one unsliced 1280 × 720 frame and one second of audio contribute 66 visual and 10 audio embeddings. Open a WebSocket to /v1/realtime . In the initial session.update , request text and audio, and declare the tools the application can run. Each declaration supplies a function name, a description and a JSON Schema for its parameters. Keep slot_protocol enabled, omit initial_user_text and keep the tool list fixed for the session. Stream 16 kHz mono PCM16 audio with input_audio_buffer.append . One second contains 16,000 samples, or 32,000 bytes before Base64 encoding. The client can attach a frame in video_frames . Each one-second unit extends the same Thinker request. The time until the user hears a reply also depends on decoding and playback, plus any tool result the reply needs. Vision. The frame processor fits the frame to a 24 × 44 grid of 14 × 14 pixel patches. The first seven vision layers process all 1,056 patches. A 2 × 2 merge leaves 264 positions for the remaining 20 layers. A second merge produces 66 embeddings in a 6 × 11 grid. Canvas M-RoPE gives each position a common frame coordinate and its own row and column. That preserves spatial information when the grid becomes a sequence. Audio. One second at 16 kHz gives 100 log-mel frames. A stride-two convolution reduces that to 50 positions. The streaming Whisper encoder processes them, then a projection and average pooling over groups of five yi",
+   "first_seen": "2026-12-29T14:13:48.622983+00:00",
+   "id": "e9722543dab1cf32",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.43,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-29T14:12:59.695230+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.96,
+   "judge_signals": {
+    "corporate_marketing": 0.04,
+    "keep": 0.96,
+    "platform_relevant": 0.98,
+    "release_lane": 0.18
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-29T14:13:48.622983+00:00",
+   "llm_category": "platform",
+   "matched_topics": [],
+   "prefilter_score": 1.837,
+   "published": "Tue, 29 Dec 2026 00:00:00 GMT",
+   "rank_at_first_seen": 71,
+   "reader": {
+    "actionable": 0.72,
+    "distance": "core",
+    "job": "changed",
+    "measured": 0.09,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.8428,
+   "release_tier": null,
+   "score_at_first_seen": 0.8428,
+   "seen_count": 1,
+   "slot": "practitioner_analysis",
+   "source": "vllm_blog",
+   "source_count": 1,
+   "source_role": "first_party",
+   "source_tune": 0.0,
+   "story_cluster_id": "98caad65ad69bd12",
+   "story_key": "model:vllm|ver:5.5|variant:omni|title:full duplex tool calling with minicpm o 5 5 on vllm omni",
+   "summary_1line": "MiniCPM-o 5.5 can call tools while listening, deciding each second whether to speak, call a tool, both, or neither, within a vLLM-Omni Realtime session.",
+   "time_decay_factor": 0.87,
+   "title": "Full-Duplex Tool Calling with MiniCPM-o 5.5 on vLLM-Omni",
+   "type": "news",
+   "url": "https://vllm.ai/blog/2026-12-29-minicpm-o-5-5",
+   "utility": 0.8428,
+   "utility_basis": "reader",
+   "v2_slot": "practitioner_analysis",
+   "why_it_matters": ""
+  },
   "story|title:2027 is the year of agent governance": {
    "admission_rank": 11,
    "admitted_at": "2026-12-29T02:09:54.291977+00:00",
@@ -655,7 +714,7 @@
     "platform_relevant": 0.92
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-29T13:10:45.243208+00:00",
+   "last_seen": "2026-12-29T14:13:48.622983+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -674,7 +733,7 @@
    "reader_score": 0.0112,
    "release_tier": null,
    "score_at_first_seen": 0.0112,
-   "seen_count": 12,
+   "seen_count": 13,
    "slot": "practitioner_posts",
    "source": "x_hwchase17",
    "source_count": 1,
@@ -844,7 +903,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-29T13:10:45.243208+00:00",
+   "last_seen": "2026-12-29T14:13:48.622983+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "eval"
@@ -862,7 +921,7 @@
    "reader_score": 0.0987,
    "release_tier": null,
    "score_at_first_seen": 0.0987,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "practitioner_analysis",
    "source": "infoq_ai_ml",
    "source_count": 1,
@@ -2897,6 +2956,68 @@
    "v2_slot": "skill_launches",
    "why_it_matters": "Matches feed focus: agent, claude code."
   },
+  "story|title:postgresql in the ai era how is it adapting": {
+   "admission_rank": 72,
+   "admitted_at": "2026-12-29T14:13:48.622983+00:00",
+   "also_covered": [],
+   "brief": "The author argues that PostgreSQL does not run AI models itself but stores and searches the data they need, with extensions and external tools supplying the rest. pgvector stores, compares and indexes embeddings, which are numeric representations of meaning, so a query like \"I can't log in\" can match an article titled \"How to reset your password\". Without an index, pgvector compares the query against every row, which is exact but slow on large tables, while its approximate indexes trade some accuracy for speed. A common mistake is ordering by a calculated similarity expression instead of the distance itself, which in the author's test prevented index use and forced a full table read. The article recommends starting with pgvector, measuring on your own data, and adding another extension only when a specific limit is reached.",
+   "content_excerpt": "AI tools such as ChatGPT, Claude and Copilot are now part of daily work for many of us. We use them to write code, find information and solve problems. As PostgreSQL users and engineers, that raises a practical question: can the database we already run support AI applications too? The short answer is yes. PostgreSQL does not run the AI model itself. It stores and searches the data the model needs, and extensions and external tools fill in the rest. In this post, I explain in simple terms the three approaches you will hear about most: vector search, Retrieval-Augmented Generation (RAG) and the Model Context Protocol (MCP). The SQL examples were run on PostgreSQL 16 with pgvector 1.0.0. They also work together. RAG usually relies on vector search, and an AI tool can reach the same data through MCP. pgvector is the usual starting point for AI work in PostgreSQL. A normal query finds exact values or keywords. With pgvector, a search for “I can’t log in” can also find an article called “How to reset your password”. An AI model converts text, images or other content into a list of numbers that represents its meaning. Similar content gets similar numbers. pgvector does not create the embeddings: it stores them, compares them and indexes them. Here is a small example. Real embeddings have hundreds or thousands of dimensions, and I use three made-up ones to keep it readable. Now assume the user’s question was converted to [0.88, 0.15, 0.07] . The <=> operator measures cosine distance, so the closest rows come first: Without an index, PostgreSQL compares the question with every row. That is exact, but slow on large tables. pgvector offers two approximate indexes, which trade a little accuracy for speed: One mistake is easy to make. Sort by the distance itself, not by the calculated similarity. In my test, ORDER BY embedding <=> ‘…’ could use the index, while ORDER BY 1 – (embedding <=> ‘…’) DESC read the whole table. Other projects build on pgvector for larger workloads. Both of these use its vector data type, so you can start with pgvector and add one later. My suggestion is to start with pgvector and measure with your own data. Add another extension only when you reach a limit you can describe. An AI model does not know your internal documents, and it may guess when it is missing information. RAG reduces this problem. It first identifies the relevant parts of your data, then asks the model to answer based on them. This is where PostgreSQL has a real advantage. Emb",
+   "first_seen": "2026-12-29T14:13:48.622983+00:00",
+   "id": "4c8b5350bf49e16b",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.99,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-29T14:12:59.694582+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.55,
+   "judge_signals": {
+    "corporate_marketing": 0.22,
+    "keep": 0.55,
+    "platform_relevant": 0.85,
+    "release_lane": 0.03
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-29T14:13:48.622983+00:00",
+   "llm_category": "agent_engineering",
+   "matched_topics": [],
+   "prefilter_score": 1.919,
+   "published": "Tue, 29 Dec 2026 12:51:52 +0000",
+   "rank_at_first_seen": 72,
+   "reader": {
+    "actionable": 0.45,
+    "distance": "adjacent",
+    "job": "proven",
+    "measured": 0.29,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.0897,
+   "release_tier": null,
+   "score_at_first_seen": 0.0897,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "fb826545c4a0c9ff",
+   "story_key": "story|title:postgresql in the ai era how is it adapting",
+   "summary_1line": "An article explains how PostgreSQL supports AI workloads through pgvector vector search, Retrieval-Augmented Generation and the Model Context Protocol, with examples run on PostgreSQL 16 and pgvector 1.0.0.",
+   "time_decay_factor": null,
+   "title": "PostgreSQL in the AI era: how is it adapting?",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 4
+   },
+   "type": "news",
+   "url": "https://www.percona.com/blog/postgresql-in-the-ai-era-how-is-it-adapting/",
+   "utility": 0.0897,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
   "story|title:postman for ai agents": {
    "admission_rank": 69,
    "admitted_at": "2026-12-29T12:10:17.958699+00:00",
@@ -3421,7 +3542,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-29T13:10:45.243208+00:00",
+   "last_seen": "2026-12-29T14:13:48.622983+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -3440,7 +3561,7 @@
    "reader_score": 0.0137,
    "release_tier": null,
    "score_at_first_seen": 0.0137,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "video_watch",
    "source": "ai_native_dev",
    "source_count": 1,
@@ -3731,7 +3852,7 @@
     "platform_relevant": 0.55
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-29T13:10:45.243208+00:00",
+   "last_seen": "2026-12-29T14:13:48.622983+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -3750,7 +3871,7 @@
    "reader_score": 0.0113,
    "release_tier": null,
    "score_at_first_seen": 0.0113,
-   "seen_count": 12,
+   "seen_count": 13,
    "slot": "practitioner_posts",
    "source": "x_bholmesdev",
    "source_count": 1,
@@ -3850,7 +3971,7 @@
     "platform_relevant": 0.46
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-29T13:10:45.243208+00:00",
+   "last_seen": "2026-12-29T14:13:48.622983+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "codex"
@@ -3869,7 +3990,7 @@
    "reader_score": 0.4658,
    "release_tier": null,
    "score_at_first_seen": 0.4658,
-   "seen_count": 8,
+   "seen_count": 9,
    "slot": "practitioner_posts",
    "source": "x_trq212",
    "source_count": 1,
@@ -3910,7 +4031,7 @@
     "release_lane": 0.14
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-29T12:10:17.958699+00:00",
+   "last_seen": "2026-12-29T14:13:48.622983+00:00",
    "llm_category": "frontier_product",
    "matched_topics": [],
    "prefilter_score": 1.997,
@@ -3927,7 +4048,7 @@
    "reader_score": 0.1668,
    "release_tier": null,
    "score_at_first_seen": 0.1668,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "community_signal",
    "source": "hackernews_ai",
    "source_count": 1,
@@ -4383,5 +4504,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-29T13:10:45.243208+00:00"
+ "updated_at": "2026-12-29T14:13:48.622983+00:00"
 }

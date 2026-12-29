@@ -409,6 +409,11 @@
   "brief_source": "159536635f9d0f0d",
   "written_at": "2026-12-23T07:08:38.959429+00:00"
  },
+ "e6fa9c17b910a733": {
+  "brief": "The author argues that PostgreSQL does not run AI models itself but stores and searches the data they need, with extensions and external tools supplying the rest. pgvector stores, compares and indexes embeddings, which are numeric representations of meaning, so a query like \"I can't log in\" can match an article titled \"How to reset your password\". Without an index, pgvector compares the query against every row, which is exact but slow on large tables, while its approximate indexes trade some accuracy for speed. A common mistake is ordering by a calculated similarity expression instead of the distance itself, which in the author's test prevented index use and forced a full table read. The article recommends starting with pgvector, measuring on your own data, and adding another extension only when a specific limit is reached.",
+  "brief_source": "773e2ff956898412",
+  "written_at": "2026-12-29T14:13:50.942864+00:00"
+ },
  "e71a99741e59c16a": {
   "brief": "The authors generate multi-hop deduction problems and solutions with a short program, so the data is correct by construction and needs neither a teacher model nor human annotation. Mixing 5-40% of such documents into an instruction-tuning set lifts Qwen2.5-7B's ProofWriter depth-3 accuracy by up to 15 points, beating Qwen2.5-14B and 32B trained on the same corpus, and adds gains of up to 6.4 points on FOLIO, 6.7 on BIG-Bench Hard multi-step subtasks and 4.4 on GPQA-Diamond while general benchmarks stay mostly unchanged. With just 1% of the mixture, 93-98% of the model's derivations for held-out 25-step problems are correct, versus 0.3% for the baseline, and adding the same number of model-written reasoning examples gains at most a fifth as much. Procedural traces without logic recover much of the ProofWriter and FOLIO gain, but the held-out generator and web of lies gains need the deduction data itself. The ProofWriter gain holds across six models from three families with English derivations, and the direct-answer gains persist through reinforcement learning on math.",
   "brief_source": "6fdb511e18a3d436",

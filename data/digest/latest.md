@@ -2,116 +2,128 @@
 
 Focus: AI Platform Engineering
 
-## 1. Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search
-- Type: news | Source: infoq_ai_ml
-- URL: https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 3.314 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
+## 1. claudus: See what Claude Code does and work faster with it: an open-source code editor for Mac, Windows and Linux
+- Type: news | Source: skill_radar_launches
+- URL: https://github.com/HHAKOBIAN/claudus
+- Score: 4.071 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, claude code.
 
-## 2. Software Factories Are a Discipline, Not a Technology | Massimo Re Ferre, AWS
+## 2. Free security skills for AI agents (MIT, open source)
+- Type: news | Source: hackernews_ai
+- URL: https://github.com/AbliteratedAIHQ/awesome-abliterated-security
+- Score: 3.684 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 3. Software Factories Are a Discipline, Not a Technology | Massimo Re Ferre, AWS
 - Type: video | Source: ai_native_dev
 - URL: https://youtu.be/wiK2SV3gkCo
-- Score: 3.591 | Reliability: 0.667
+- Score: 3.487 | Reliability: 0.75
 - Why it matters: Matches feed focus: agent.
 
-## 3. When Do World Models Get "What If" Right? Auditing Self-Imagined Interventions via Checkpoint-Forked Rung-2 CATE
+## 4. Where Cross-Modal Reasoning Distillation Hurts, and How to Undo It
 - Type: paper | Source: arxiv_llm_reliability
-- URL: http://arxiv.org/abs/2612.44547v1
-- Score: 3.208 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, evaluation.
+- URL: http://arxiv.org/abs/2612.44510v1
+- Score: 3.404 | Reliability: 1.0
+- Why it matters: Matches feed focus: evaluation.
 
-## 4. Pair-IQA: Reference-based Image Quality Assessment via Guided Inspection
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.44806v1
-- Score: 3.014 | Reliability: 1.0
+## 5. Show HN: Airtight – Zero-dependency CLI and multi-agent workflow skill
+- Type: news | Source: hackernews_ai
+- URL: https://github.com/Nibecar-Cofeben/airtight
+- Score: 3.375 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 6. Show HN: ABAP rules for AI coding agents, with a free MIT edition
+- Type: news | Source: hackernews_ai
+- URL: https://github.com/abapforagents/abap-for-agents-lite
+- Score: 3.299 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 7. Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search
+- Type: news | Source: infoq_ai_ml
+- URL: https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
+- Score: 3.222 | Reliability: 1.0
 - Why it matters: Matches feed focus: eval.
 
-## 5. ORA: A Controlled Study of Scaffolding and Action Abstraction for Open Robot-Use Agents
+## 8. Full-Duplex Tool Calling with MiniCPM-o 5.5 on vLLM-Omni
+- Type: news | Source: vllm_blog
+- URL: https://vllm.ai/blog/2026-12-29-minicpm-o-5-5
+- Score: 3.193 | Reliability: 1.0
+- Why it matters: 
+
+## 9. The Cost of Autonomy for AI Agents with Hidden Errors
 - Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.45193v1
-- Score: 2.923 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, harness.
+- URL: http://arxiv.org/abs/2612.45280v1
+- Score: 2.784 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 6. some fun stats from my new project! it's all managed in Grok @build, with me still quite in the loop with the main…
-- Type: opinion | Source: x_poteto
-- URL: https://x.com/poteto/status/2137749795133354178
-- Score: 2.696 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
-
-## 7. I want to say that we're sorry.
-- Type: opinion | Source: x_addyosmani
-- URL: https://x.com/addyosmani/status/2137782466043654191
-- Score: 2.378 | Reliability: 1.0
+## 10. LexA: Scaling Language Model Adaptation Beyond GPU Memory
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.45385v1
+- Score: 2.735 | Reliability: 1.0
 - Why it matters: 
 
-## 8. DeepSeek Harness v0.4.0-rc.1 Adds Linux AppImage and Windows ARM64 Builds
-- Type: news | Source: search_cn_open_weight_labs
-- URL: https://news.google.com/rss/articles/CBMisAFBVV95cUxNQ2owYlNqQXMzZURKNGhNY1pZNU9pY0FKUlNPczQ3U3ZaX2EweUpUOVhCMFpzZnNVbGM1SUd6LWNCLXFLa09lNk5mbzVvbzZpendyeE5ySTVNN3lyVE9mTkJ5dmtqRW5sNGdGT0QwRUhaR2tlNHVCdjh6UXhWTWstOVRtbXdCYlh1dDg3TlM2QTVybF9MdWNlRUY1c2ZPVF9GTkUyUnpOUlVkQWxnRTJ0Zw?oc=5
-- Score: 2.329 | Reliability: 1.0
-- Why it matters: Matches feed focus: harness.
-
-## 9. 2027 is the year of agent governance
-- Type: opinion | Source: x_hwchase17
-- URL: https://x.com/hwchase17/status/2137708657597112398
-- Score: 2.324 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 10. Modal-Bench: measuring coding agent performance on production cloud workloads
-- Type: news | Source: modal_blog
-- URL: https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads
-- Score: 1.808 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 11. Reinforcement Learning for Diffusion LLMs via Energy-Based Gibbs Alignment
+## 11. Trading Off Autonomy and Learning with Adaptive LLM Cascades
 - Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.45238v1
-- Score: 2.804 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 12. How current models misbehave
-- Type: news | Source: langchain_blog
-- URL: https://www.langchain.com/blog/how-current-models-misbehave
-- Score: 1.742 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 13. Getting the most out of Opus 5.6
-- Type: news | Source: claude_dev_blog
-- URL: https://claude.dev/blog/getting-the-most-out-of-opus-5-6/
-- Score: 1.679 | Reliability: 1.0
+- URL: http://arxiv.org/abs/2612.45373v1
+- Score: 2.587 | Reliability: 1.0
 - Why it matters: 
 
-## 14. Bringing real-time security oversight to AI agents
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
-- Score: 1.67 | Reliability: 1.0
+## 12. "The parts of writing good code that were about human comprehension and understanding aren’t going to matter.
+- Type: opinion | Source: x_bholmesdev
+- URL: https://x.com/BHolmesDev/status/2137682655747661978
+- Score: 2.237 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 15. codex 0.181.0-alpha.33
-- Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33
-- Score: 1.536 | Reliability: 1.0
+## 13. this uses an iOS-compatible runtime for the browser, so you don't need to use xcode- kind of nuts
+- Type: opinion | Source: x_trq212
+- URL: https://x.com/trq212/status/2137766204886409402
+- Score: 2.183 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 16. langgraph-checkpoint-postgres==3.3.1
+## 14. 2027 is the year of agent governance
+- Type: opinion | Source: x_hwchase17
+- URL: https://x.com/hwchase17/status/2137708657597112398
+- Score: 2.181 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 15. Modal-Bench: measuring coding agent performance on production cloud workloads
+- Type: news | Source: modal_blog
+- URL: https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads
+- Score: 1.823 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 16. Bringing real-time security oversight to AI agents
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
+- Score: 1.672 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 17. codex 0.181.0-alpha.28
+- Type: release | Source: openai_codex_releases
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.28
+- Score: 1.379 | Reliability: 1.0
+- Why it matters: Matches feed focus: codex.
+
+## 18. langgraph==1.3.6
 - Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1
-- Score: 1.471 | Reliability: 1.0
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/1.3.6
+- Score: 0.896 | Reliability: 1.0
 - Why it matters: 
 
-## 17. claude-agent-sdk-python v0.2.205
+## 19. claude-agent-sdk-python v0.2.205
 - Type: release | Source: claude_agent_sdk_python_releases
 - URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.205
-- Score: 0.844 | Reliability: 1.0
+- Score: 0.778 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 18. claude-code v2.1.358
-- Type: release | Source: claude_code_releases
-- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.358
-- Score: 0.76 | Reliability: 1.0
-- Why it matters: 
-
-## 19. Release 2.76.0 corresponding to NGC container 26.12
+## 20. Release 2.76.0 corresponding to NGC container 26.12
 - Type: release | Source: triton_releases
 - URL: https://github.com/triton-inference-server/server/releases/tag/v2.76.0
-- Score: 0.729 | Reliability: 1.0
+- Score: 0.728 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
+
+## 21. claude-code v2.1.358
+- Type: release | Source: claude_code_releases
+- URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.358
+- Score: 0.696 | Reliability: 1.0
+- Why it matters:

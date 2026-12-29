@@ -674,6 +674,11 @@
   "brief_source": "749fd5479956ed42",
   "written_at": "2026-12-13T02:11:58.742481+00:00"
  },
+ "1cdd4e37470b8d9b": {
+  "brief": "The system pairs a large teacher model with a small student model and uses a learned router to decide, query by query, whether the teacher is needed. Whenever the teacher is called, its outputs are distilled into the student, so both the router and the student keep changing as the data stream shifts. The approach explicitly trades overall system performance against how often the small model acts on its own, which the authors tie to privacy of computation. The authors report experiments across several non-stationary data stream distributions. They claim the method improves the Pareto efficiency of LLM serving even when only API access to the teacher is available, meaning teacher logits are not required.",
+  "brief_source": "dc007affc68bf2c6",
+  "written_at": "2026-12-29T14:13:48.393483+00:00"
+ },
  "1cedb0b1743b9bad": {
   "brief": "The paper introduces ScePA, which avoids storing past data and identifies each input's domain without being told it, using k-nearest-neighbor spherical codebooks built from frozen DINOv3 features. Domain-specific low-rank adaptation is applied to higher-order Chebyshev coefficients of a pretrained ChebyKAN, initialized in a null space inspired by GPM to reduce interference between domains. A shared classifier, regularized with weight anchoring and cosine constraints, keeps parameter overhead low while limiting forgetting. On DomainNet the routing component reaches 91.01% accuracy and 88.28% macro-F1, and oracle-routed average accuracy gains of 6.34, 2.70 and 0.70 points are reported over the strongest baselines on DomainNet, Office-Home and PACS. For engineers, the approach offers a way to add new domains sequentially without replaying old data, though the reported results come from the authors' experiments on these six benchmarks.",
   "brief_source": "b907307771ec5bbf",
