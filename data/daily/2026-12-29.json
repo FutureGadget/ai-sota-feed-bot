@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-29",
+  "title": "What happened in AI — Dec 29, 2026",
+  "generated_at": "2026-12-29T22:16:02Z",
+  "intro": [
+    "MiniCPM-o 5.5 can now call tools mid-stream through vLLM-Omni Realtime, so clients must watch for tool calls on every input second, not after the first audio chunk.",
+    "vLLM's router post shows agent requests waiting nearly 20 seconds in queues despite a 95% cache hit rate, and a sandbox benchmark finds shared-directory file I/O, not startup, is the microVM cost."
+  ],
+  "highlights": [
+    "MiniCPM-o 5.5 emits tool calls while listening; a client that waits for audio can miss them.",
+    "Kimi K3.2 Flash reportedly lists at $0.30 input with a 1M-token context (second-hand).",
+    "vLLM-Router cut agent time to first token from 21.23 to 15.65 seconds at the same 95% cache hit rate.",
+    "MAGI-2 on vLLM-Omni saved 84.01 GiB of GPU memory with NVFP4 experts.",
+    "microVM sandboxes unpack files in about 2.6 seconds on a block device, up to 86.8 over virtiofs.",
+    "Aperture gates agent pull requests deterministically, including weakened tests."
+  ],
+  "article_count": 56,
+  "categories": [
+    {
+      "name": "Model and API changes",
+      "slug": "model-and-api-changes",
+      "summary": "MiniCPM-o 5.5 can call tools mid-stream in vLLM-Omni, and a Kimi K3.2 Flash price listing and a DeepSeek Harness desktop client both arrive through second-hand reports.",
+      "articles": [
+        {
+          "title": "MiniCPM-o 5.5 calls tools while it listens, served by vLLM-Omni Realtime",
+          "summary": "Each second of input gives the model two decisions, speak or not and call a tool or not; a client that waits for the first audio chunk before checking for tool calls can miss a request.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-29-minicpm-o-5-5",
+          "published": "Tue, 29 Dec 2026 00:00:00 GMT",
+          "topic": "tool-use",
+          "do_this": "Check for tool-call events on every one-second unit of a vLLM-Omni Realtime session, and keep the tool list fixed for the whole session.",
+          "do_this_quote": "If a client waits for the first audio chunk before checking for tool calls, it can miss a request entirely. ... Keep slot_protocol enabled, omit initial_user_text and keep the tool list fixed for the session."
+        },
+        {
+          "title": "Kimi K3.2 Flash API goes live at $0.30 input with a 1M-token context",
+          "summary": "Second-hand report from OrcaRouter: $0.30 per input unit and a 1M-token window; confirm the unit and rate on Moonshot's price page before routing traffic.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "OrcaRouter",
+          "publisher_domain": "orcarouter.ai",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9aNE9yQ2d4b1BVT2x5UHo4NnFZNjFWMzgwRVpJbTFaZE1VandaZTA4WmxpendRMmM4NUs5SXVYOFdlVU9lRGdGR0kzVEFCcDF4TlFoVzRVdWdXX1lxUHdJMjBobjd3dw?oc=5",
+          "published": "Mon, 28 Dec 2026 19:31:23 GMT",
+          "topic": "cost-controls"
+        },
+        {
+          "title": "DeepSeek Harness ships an official Linux desktop client",
+          "summary": "36Kr reports a Linux client that needs no environment setup and supports dividing work across several models; a separate v0.4.0-rc.1 report adds Linux AppImage and Windows ARM64 builds.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "36Kr",
+          "publisher_domain": "eu.36kr.com",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9oLWRPN011V1NQN09FdmdRemhiVW9sMlZJbEY5bnNxMHZ4TzNSZEtmMDlHT01LX2RkZ3NPckZLNjdrbHhTRXl0cm9wbnpuNmplZ3pN?oc=5",
+          "published": "Tue, 29 Dec 2026 07:23:09 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Serving agent workloads: queues, memory and speed",
+      "slug": "serving-agent-workloads",
+      "summary": "vLLM's own measurements show agent traffic stalls in queues even at a 95% cache hit rate, and the day's other serving posts report memory and token savings.",
+      "articles": [
+        {
+          "title": "vLLM-Router schedules whole agent programs and cuts first-token wait by 5.58 seconds",
+          "summary": "Cache hit rate stayed near 95% in both builds, but average time to first token fell from 21.23 to 15.65 seconds on 16 H20-3e GPUs; end-to-end latency moved only 1.71% (vLLM's own replay, experimental build).",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling",
+          "published": "Mon, 28 Dec 2026 00:00:00 GMT",
+          "topic": "agent-latency"
+        },
+        {
+          "title": "vLLM-Omni adds day-0 support for the 482B MAGI-2 video-and-audio model",
+          "summary": "Switching routed experts from BF16 to NVFP4 cut peak GPU memory by 84.01 GiB on eight B300s; generation time barely moved (113.36 to 111.58 seconds, one run each).",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+          "published": "Tue, 29 Dec 2026 00:00:00 GMT"
+        },
+        {
+          "title": "Log-odds early exit trims up to 48.6% of reasoning tokens",
+          "summary": "The repository reports no accuracy loss and a 1.74x live speedup on vLLM; both figures are self-reported by the author.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/Thoybur-Rohman/llm-overthinking",
+          "published": "Tue, 29 Dec 2026 15:39:08 +0000",
+          "topic": "agent-cost"
+        },
+        {
+          "title": "vime v0.4.0 adds multi-node asynchronous rollout for RL training",
+          "summary": "Adds online speculative decoding, sparse delta weight sync, and native Ascend NPU support alongside improved AMD ROCm.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+          "published": "Tue, 29 Dec 2026 00:00:00 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Agent harnesses, sandboxes and PR gates",
+      "slug": "agent-harnesses-sandboxes-pr-gates",
+      "summary": "A measured sandbox comparison and a deterministic PR gate give agent builders concrete boundaries, while a Microsoft harness claims a minimal design beats the big coding agents.",
+      "articles": [
+        {
+          "title": "Agent sandboxes benchmarked: microVM file I/O, not startup, is the bottleneck",
+          "summary": "Across eleven configurations on one machine, microVM startup took 0.7 to 5.9 seconds; unpacking files took about 2.6 seconds on a block device and 12.7 to 86.8 seconds over virtiofs (authors caution few samples on nested virtualization).",
+          "source": "hackernews_ai",
+          "url": "https://www.agentconnect.md/blog/agent-sandbox-microvm-benchmarks/",
+          "published": "Mon, 28 Dec 2026 22:08:14 +0000",
+          "topic": "agent-sandboxing",
+          "do_this": "Mount a microVM agent sandbox's workspace on a guest block device, not virtiofs; file unpacking took about 2.6 seconds versus 12.7 to 86.8 seconds.",
+          "do_this_quote": "Unpacking the files, on the other hand, took about 2.6 seconds on every microVM block device we tested and anywhere from 12.7 to 86.8 seconds over virtiofs."
+        },
+        {
+          "title": "Aperture checks agent pull requests without calling a model",
+          "summary": "Deterministic, open-source checks flag what an agent got wrong, including a change that weakens tests, and say what they could not check.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/Hankaws/aperture",
+          "published": "Tue, 29 Dec 2026 17:23:15 +0000",
+          "topic": "agent-reliability",
+          "do_this": "Add Aperture's single GitHub Action step to repositories where agents open pull requests, so weakened tests get flagged before review."
+        },
+        {
+          "title": "Microsoft's Freehand gives the model one bash tool and control of its own context",
+          "summary": "The authors say it beat Codex, Claude Code, Gemini CLI, OpenCode, Pi and DeepSeek Harness on five benchmarks at the lowest cost (self-reported); they recommend a frontier model.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/microsoft/FreeHand",
+          "published": "Mon, 28 Dec 2026 19:39:05 +0000",
+          "topic": "agent-orchestration"
+        },
+        {
+          "title": "Patchbay shows live CPU and RAM for Claude Code, Codex and OpenCode sessions",
+          "summary": "Reads local transcripts only, never starts or changes an agent, and shows each session's subagents, running tools and what it waits on.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/ktataa/patchbay/tree/cpu-ram",
+          "published": "Tue, 29 Dec 2026 13:58:06 +0000",
+          "topic": "agent-observability"
+        },
+        {
+          "title": "phone-cli drives real iPhones and Android devices from the command line or MCP",
+          "summary": "Needs no Xcode on iOS 27 and later; a new launch with no outside measurements yet.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/lusor-ai/phone-cli",
+          "published": "2026-12-29T20:06:53.482625+00:00",
+          "topic": "mcp"
+        }
+      ]
+    },
+    {
+      "name": "Evals and trust in agent output",
+      "slug": "evals-and-trust",
+      "summary": "A benchmark auditor, a disclosure apology and a governance prediction all point at the same gap: builders cannot yet verify what their agent stack reports.",
+      "articles": [
+        {
+          "title": "BenchAuditor tests the benchmarks themselves",
+          "summary": "New open-source project that audits whether AI benchmarks measure what they claim; no results published in the listing.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/Benchmarks-Last-Exam/BenchAuditor",
+          "published": "2026-12-29T20:06:53.482625+00:00",
+          "topic": "agent-benchmarks"
+        },
+        {
+          "title": "Addy Osmani apologizes for a fingerprinting check in the Claude apps",
+          "summary": "He says the check should have been more transparent and its code broader than needed, and that the tests are now off for everyone (X post).",
+          "source": "x_addyosmani",
+          "publisher_name": "Addy Osmani (@addyosmani)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/addyosmani/status/2137782466043654191",
+          "published": "2026-12-29T05:27:12.000Z"
+        },
+        {
+          "title": "Harrison Chase: 2027 is the year of agent governance",
+          "summary": "Quoting a colleague, he says auth, permissions and connector access are now the biggest barriers to agent output (opinion, X post).",
+          "source": "x_hwchase17",
+          "publisher_name": "Harrison Chase (@hwchase17)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/hwchase17/status/2137708657597112398",
+          "published": "2026-12-29T00:33:55.000Z"
+        }
+      ]
+    }
+  ]
+}

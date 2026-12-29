@@ -1,0 +1,126 @@
+{
+  "locale": "ko",
+  "source_path": "/daily/2026-12-29",
+  "source_hash": "0449cb3ab9c71b53ce7c5b562a6744b4174ac77e9971bcbf5792e7f3f512888d",
+  "translated_at": "2026-12-29T22:17:12Z",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "title": "12월 29일 AI 데일리: 듣는 중에도 도구를 호출한다",
+  "intro": [
+    "MiniCPM-o 5.5는 vLLM-Omni Realtime에서 입력을 듣는 동안에도 도구를 호출할 수 있다. 클라이언트는 첫 오디오 청크가 아니라 입력 1초마다 도구 호출을 확인해야 한다.",
+    "vLLM 라우터 글에 따르면 에이전트 요청은 캐시 적중률이 95%인데도 큐에서 20초 가까이 기다렸다. 샌드박스 벤치마크는 microVM의 비용이 시작 시간이 아니라 공유 디렉터리 파일 I/O에 있다고 밝혔다."
+  ],
+  "highlights": [
+    "MiniCPM-o 5.5가 듣는 중에 도구 호출을 낸다. 오디오를 기다리는 클라이언트는 호출을 놓칠 수 있다.",
+    "Kimi K3.2 Flash가 입력 $0.30, 1M 토큰 컨텍스트로 올라왔다는 전언이다(2차 보도).",
+    "vLLM-Router가 캐시 적중률 95%는 그대로 두고 첫 토큰 시간을 21.23초에서 15.65초로 줄였다.",
+    "vLLM-Omni의 MAGI-2는 NVFP4 전문가로 GPU 메모리 84.01 GiB를 아꼈다.",
+    "microVM 샌드박스의 파일 풀기는 블록 디바이스에서 약 2.6초, virtiofs에서는 최대 86.8초다.",
+    "Aperture는 약화된 테스트를 포함해 에이전트 풀 리퀘스트를 결정론적으로 걸러낸다."
+  ],
+  "categories": [
+    {
+      "name": "모델·API 변경",
+      "summary": "MiniCPM-o 5.5는 vLLM-Omni에서 스트림 중 도구를 호출한다. Kimi K3.2 Flash 가격과 DeepSeek Harness 데스크톱 클라이언트는 둘 다 2차 보도로 전해졌다.",
+      "articles": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-29-minicpm-o-5-5",
+          "title": "MiniCPM-o 5.5가 듣는 동안 도구를 호출한다, vLLM-Omni Realtime으로 서빙",
+          "summary": "입력 1초마다 모델이 말할지, 도구를 호출할지 두 가지를 결정한다. 첫 오디오 청크를 기다린 뒤 도구 호출을 확인하는 클라이언트는 요청을 놓칠 수 있다.",
+          "do_this": "vLLM-Omni Realtime 세션에서 1초 단위마다 도구 호출 이벤트를 확인하고, 세션 내내 도구 목록 고정하기"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9aNE9yQ2d4b1BVT2x5UHo4NnFZNjFWMzgwRVpJbTFaZE1VandaZTA4WmxpendRMmM4NUs5SXVYOFdlVU9lRGdGR0kzVEFCcDF4TlFoVzRVdWdXX1lxUHdJMjBobjd3dw?oc=5",
+          "title": "Kimi K3.2 Flash API 공개, 입력 $0.30에 1M 토큰 컨텍스트",
+          "summary": "OrcaRouter의 2차 보도다. 입력 단위당 $0.30에 1M 토큰 윈도우다. 트래픽을 옮기기 전에 Moonshot 가격 페이지에서 단위와 요금 확인 필요."
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9oLWRPN011V1NQN09FdmdRemhiVW9sMlZJbEY5bnNxMHZ4TzNSZEtmMDlHT01LX2RkZ3NPckZLNjdrbHhTRXl0cm9wbnpuNmplZ3pN?oc=5",
+          "title": "DeepSeek Harness, 공식 Linux 데스크톱 클라이언트 출시",
+          "summary": "36Kr에 따르면 환경 설정이 필요 없고 여러 모델에 작업을 나눠 맡길 수 있는 Linux 클라이언트다. 별도 보도에 따르면 v0.4.0-rc.1에는 Linux AppImage와 Windows ARM64 빌드가 추가됐다."
+        }
+      ]
+    },
+    {
+      "name": "에이전트 워크로드 서빙: 큐, 메모리, 속도",
+      "summary": "vLLM의 자체 측정에서 에이전트 트래픽은 캐시 적중률 95%에서도 큐에서 막혔다. 나머지 서빙 글은 메모리와 토큰 절감을 보고했다.",
+      "articles": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling",
+          "title": "vLLM-Router, 에이전트 프로그램 전체를 스케줄링해 첫 토큰 대기를 5.58초 줄여",
+          "summary": "두 빌드 모두 캐시 적중률은 약 95%였지만, H20-3e GPU 16대에서 평균 첫 토큰 시간이 21.23초에서 15.65초로 줄었다. 종단 지연은 1.71%만 변했다(vLLM 자체 재현, 실험 빌드)."
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+          "title": "vLLM-Omni, 482B MAGI-2 영상·오디오 모델 day-0 지원",
+          "summary": "B300 8대에서 라우팅 전문가를 BF16에서 NVFP4로 바꾸자 최대 GPU 메모리가 84.01 GiB 줄었다. 생성 시간은 거의 그대로였다(113.36초에서 111.58초, 각 1회 측정)."
+        },
+        {
+          "url": "https://github.com/Thoybur-Rohman/llm-overthinking",
+          "title": "로그오즈 조기 종료로 추론 토큰을 최대 48.6% 줄인다",
+          "summary": "저장소는 정확도 손실 없이 vLLM에서 1.74배 실측 속도 향상을 얻었다고 밝혔다. 두 수치 모두 작성자가 직접 보고한 값이다."
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+          "title": "vime v0.4.0, RL 학습용 멀티 노드 비동기 롤아웃 추가",
+          "summary": "온라인 투기적 디코딩, 희소 델타 가중치 동기화, Ascend NPU 기본 지원을 더했고 AMD ROCm도 개선했다."
+        }
+      ]
+    },
+    {
+      "name": "에이전트 하네스, 샌드박스, PR 게이트",
+      "summary": "측정한 샌드박스 비교와 결정론적 PR 게이트가 에이전트 빌더에게 구체적인 경계를 준다. Microsoft 하네스는 최소 설계가 대형 코딩 에이전트를 앞선다고 주장한다.",
+      "articles": [
+        {
+          "url": "https://www.agentconnect.md/blog/agent-sandbox-microvm-benchmarks/",
+          "title": "에이전트 샌드박스 벤치마크: 병목은 시작 시간이 아니라 microVM 파일 I/O",
+          "summary": "한 대의 머신에서 구성 열한 가지를 비교했다. microVM 시작은 0.7~5.9초였고, 파일 풀기는 블록 디바이스에서 약 2.6초, virtiofs에서 12.7~86.8초였다(저자는 중첩 가상화에 표본이 적다고 단서를 달았다).",
+          "do_this": "microVM 샌드박스의 작업 공간은 virtiofs 대신 게스트 블록 디바이스에 마운트하기. 파일 풀기가 약 2.6초 대 12.7~86.8초였다"
+        },
+        {
+          "url": "https://github.com/Hankaws/aperture",
+          "title": "Aperture, 모델 호출 없이 에이전트 풀 리퀘스트를 검사한다",
+          "summary": "결정론적 오픈소스 검사가 에이전트의 잘못을 짚는다. 테스트를 약화시키는 변경도 잡고, 검사하지 못한 부분도 알려 준다.",
+          "do_this": "에이전트가 풀 리퀘스트를 올리는 저장소에 Aperture의 GitHub Action 한 단계를 추가해, 약화된 테스트를 리뷰 전에 걸러내기"
+        },
+        {
+          "url": "https://github.com/microsoft/FreeHand",
+          "title": "Microsoft Freehand, 모델에 bash 도구 하나와 컨텍스트 통제권을 준다",
+          "summary": "저자들은 벤치마크 다섯 개에서 Codex, Claude Code, Gemini CLI, OpenCode, Pi, DeepSeek Harness를 가장 낮은 비용으로 앞섰다고 밝혔다(자체 보고). 프런티어 모델 사용을 권한다."
+        },
+        {
+          "url": "https://github.com/ktataa/patchbay/tree/cpu-ram",
+          "title": "Patchbay, Claude Code·Codex·OpenCode 세션의 CPU와 RAM을 실시간으로 보여 준다",
+          "summary": "로컬 대화 기록만 읽고 에이전트를 시작·중지·변경하지 않는다. 세션별 서브에이전트, 실행 중인 도구, 대기 중인 대상을 보여 준다."
+        },
+        {
+          "url": "https://github.com/lusor-ai/phone-cli",
+          "title": "phone-cli, 명령줄이나 MCP로 실제 iPhone과 Android 기기를 제어",
+          "summary": "iOS 27 이상에서 Xcode가 필요 없다. 외부 측정이 아직 없는 신규 공개 프로젝트다."
+        }
+      ]
+    },
+    {
+      "name": "평가와 에이전트 출력의 신뢰",
+      "summary": "벤치마크 감사 도구, 투명성 사과, 거버넌스 전망이 같은 빈틈을 가리킨다. 빌더는 에이전트 스택이 보고하는 내용을 아직 검증하지 못한다.",
+      "articles": [
+        {
+          "url": "https://github.com/Benchmarks-Last-Exam/BenchAuditor",
+          "title": "BenchAuditor, 벤치마크 자체를 테스트한다",
+          "summary": "AI 벤치마크가 주장대로 측정하는지 감사하는 신규 오픈소스 프로젝트다. 목록에는 공개된 결과가 없다."
+        },
+        {
+          "url": "https://x.com/addyosmani/status/2137782466043654191",
+          "title": "Addy Osmani, Claude 앱의 시스템 핑거프린팅 점검에 사과",
+          "summary": "그는 점검이 더 투명했어야 했고 코드가 필요 이상으로 넓었다고 말하며, 테스트는 이제 모두에게 꺼졌다고 밝혔다(X 게시물)."
+        },
+        {
+          "url": "https://x.com/hwchase17/status/2137708657597112398",
+          "title": "Harrison Chase: 2027년은 에이전트 거버넌스의 해",
+          "summary": "동료의 말을 인용해, 인증·권한·커넥터 접근이 이제 에이전트 성과의 가장 큰 장벽이라고 했다(의견, X 게시물)."
+        }
+      ]
+    }
+  ],
+  "description": "MiniCPM-o 5.5가 입력을 듣는 동안 도구를 호출한다. vLLM-Router는 캐시 적중률 95%에서도 첫 토큰 대기를 21.23초에서 15.65초로 줄였다."
+}
