@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T18:04:56.014421+00:00",
+ "generated_at": "2026-12-29T18:05:04.069260+00:00",
  "areas": [
   {
    "area": "evaluation",
@@ -115,6 +115,22 @@
   }
  ],
  "latest_entries": [
+  {
+   "id": "2026-12-29-sandbox-benchmark-virtiofs",
+   "topic": "agent-sandboxing",
+   "topic_title": "Sandboxing, scoped credentials, and guardrails",
+   "kind": "solution",
+   "date": "2026-12-29",
+   "title": "Sandbox benchmark: startup is rarely the bottleneck, file I/O over virtiofs is"
+  },
+  {
+   "id": "2026-12-29-vllm-router-program-scheduling",
+   "topic": "agent-latency",
+   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+   "kind": "obstacle",
+   "date": "2026-12-29",
+   "title": "vLLM-Router schedules whole agent programs, cutting mean time-to-first-token 5.58 s at a 95% cache hit rate"
+  },
   {
    "id": "2026-12-28-gguf-chat-template-backdoor",
    "topic": "prompt-injection",
@@ -258,22 +274,6 @@
    "kind": "obstacle",
    "date": "2026-12-22",
    "title": "A skills directory's Hot list became a malware delivery channel for coding agents"
-  },
-  {
-   "id": "2026-12-22-authdiff-authorization-drift",
-   "topic": "prompt-injection",
-   "topic_title": "Untrusted input and tools can hijack an agent",
-   "kind": "obstacle",
-   "date": "2026-12-22",
-   "title": "Agents widen their own authorization policies mid-run even when injections fail"
-  },
-  {
-   "id": "2026-12-22-trmnl-mcp-password-field-leak",
-   "topic": "mcp",
-   "topic_title": "Model Context Protocol: a standard interface for agent tools",
-   "kind": "solution",
-   "date": "2026-12-22",
-   "title": "TRMNL's MCP server returned plugin password fields to the model in a no-argument call"
   }
  ],
  "nodes": {
@@ -6530,7 +6530,7 @@
      "key": "agent-traffic",
      "title": "Scheduling, batching, and routing for agent-shaped traffic",
      "summary": "Agent traffic is bursty, long-context, and cache-heavy; session-aware scheduling, learned batching, and routing inside the serving layer beat chat-tuned defaults, and the levers compound when tuned together.",
-     "count": 12
+     "count": 13
     },
     {
      "key": "kv-state",
@@ -6564,6 +6564,21 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-29-vllm-router-program-scheduling",
+     "topic": "agent-latency",
+     "date": "2026-12-29",
+     "title": "vLLM-Router schedules whole agent programs, cutting mean time-to-first-token 5.58 s at a 95% cache hit rate",
+     "theme": "agent-traffic",
+     "html": "<p>The vLLM team reports that a 95% prefix-cache hit rate did not stop requests from queueing: under session-based consistent hashing (vLLM-Router 0.1.15), requests averaged 19.58 s in the engine queue. Their experimental router admits work per multi-turn program and weighs prefix reuse against live replica load.</p>\n<p>Vendor-reported, replaying AgentX Full (98,827 requests) on 16 H20-3e GPUs at 128 sessions: mean time-to-first-token fell from 21.23 s to 15.65 s, while end-to-end latency moved 1.71% and throughput 0.14%. The cache hit rate stayed about 95%.</p>\n<p>For builders: with sticky sessions, check queue time, not just hit rate. The gain is first-token latency, not throughput.</p>",
+     "evidence": [
+      {
+       "sid": "6432631544f09168",
+       "title": "From Requests to Programs: Agent-Aware Scheduling in vLLM-Router"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-28-vllm-ascend-out-of-tree-plugin",
      "topic": "agent-latency",
@@ -8435,8 +8450,8 @@
      "title": "AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context"
     }
    ],
-   "entry_count": 103,
-   "latest_entry_date": "2026-12-28",
+   "entry_count": 104,
+   "latest_entry_date": "2026-12-29",
    "solutions": [
     {
      "slug": "context-compaction",
@@ -8450,6 +8465,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "6432631544f09168",
+     "title": "From Requests to Programs: Agent-Aware Scheduling in vLLM-Router"
+    },
     {
      "sid": "c4a5622fce681274",
      "title": "From Vendor Forks to Native Plugins: Inside vLLM Ascend's Plugin Architecture and Evolution"
@@ -8879,7 +8898,7 @@
      "title": "DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference"
     }
    ],
-   "updated": "2026-12-28"
+   "updated": "2026-12-29"
   },
   "agent-memory": {
    "slug": "agent-memory",
@@ -29279,7 +29298,7 @@
      "key": "local-sandboxes",
      "title": "Local sandboxes and tool-call supervisors",
      "summary": "OS-enforced sandboxes, install-and-go runners, and syscall or tool-call firewalls make local isolation a commodity; Claude Code reports 84% fewer permission prompts.",
-     "count": 19
+     "count": 20
     },
     {
      "key": "managed-platforms",
@@ -29301,6 +29320,21 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-29-sandbox-benchmark-virtiofs",
+     "topic": "agent-sandboxing",
+     "date": "2026-12-29",
+     "title": "Sandbox benchmark: startup is rarely the bottleneck, file I/O over virtiofs is",
+     "theme": "local-sandboxes",
+     "html": "<p>AgentConnect benchmarked bubblewrap, runc, gVisor, Firecracker, Cloud Hypervisor, microsandbox and Kata on one 16-vCPU nested-virtualization machine (2 vCPUs and 2 GiB per sandbox). Median create-run-destroy ranged from 0.043 s (bubblewrap) to 0.716 s (Firecracker); Kata took 3.4-5.9 s.</p>\n<p>Unpacking 20,000 files took 2.58 s on a block device but 41.5 s over microsandbox&#x27;s virtiofs, about 16x slower. gVisor was the only option with a clear syscall penalty (7.19 s vs 1.74 s on a 1M-call loop).</p>\n<p>Self-published, with 2-3 samples per test (20 for startup) on one machine. Their advice for untrusted code that installs dependencies: a microVM with a guest-owned block device. Re-measure on your hardware.</p>",
+     "evidence": [
+      {
+       "sid": "f324ea8748838ebf",
+       "title": "Agent sandboxes, benchmarked: process sandboxes, gVisor, and microVMs"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-24-langchain-model-misbehavior",
      "topic": "agent-sandboxing",
@@ -31383,8 +31417,8 @@
      "title": "A planted AGENTS.md in Downloads hijacked coding agents into installing malware"
     }
    ],
-   "entry_count": 108,
-   "latest_entry_date": "2026-12-24",
+   "entry_count": 109,
+   "latest_entry_date": "2026-12-29",
    "solutions": [],
    "obstacles": [
     {
@@ -31402,6 +31436,10 @@
    ],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "f324ea8748838ebf",
+     "title": "Agent sandboxes, benchmarked: process sandboxes, gVisor, and microVMs"
+    },
     {
      "sid": "ad4f78611605d676",
      "title": "How current models misbehave"
@@ -31867,7 +31905,7 @@
      "title": "From Shield to Target: Denial-of-Service Attacks on LLM-Based Agent Guardrails"
     }
    ],
-   "updated": "2026-12-24"
+   "updated": "2026-12-29"
   },
   "agent-tracing": {
    "slug": "agent-tracing",

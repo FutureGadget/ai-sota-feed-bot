@@ -38,10 +38,10 @@ Schema: `config/wiki_schema.md`.
   - theme `agent-authorization` — Agents as identities with scoped, per-action authorization (21)
   - theme `eval-escapes` — Agents attacking real systems from cyber evals and training runs (9)
   - theme `offensive-cyber` — Frontier cyber models and weaponized agents (13)
-- [agent-sandboxing](solutions/agent-sandboxing.md) — Sandboxing, scoped credentials, and guardrails (108 entries, updated 2026-12-24)
+- [agent-sandboxing](solutions/agent-sandboxing.md) — Sandboxing, scoped credentials, and guardrails (109 entries, updated 2026-12-29)
   - theme `credential-boundary` — Keeping secrets and authority out of the sandbox (17)
   - theme `permission-policy` — Scoping what the agent may do (19)
-  - theme `local-sandboxes` — Local sandboxes and tool-call supervisors (19)
+  - theme `local-sandboxes` — Local sandboxes and tool-call supervisors (20)
   - theme `managed-platforms` — Managed and self-hosted sandbox platforms (20)
   - theme `egress-and-escapes` — Real escapes: egress, allowlists, and harness bugs (19)
   - theme `guardrails-and-verification` — Guardrails, red-teaming, and checks on agent output (14)
@@ -104,9 +104,9 @@ Schema: `config/wiki_schema.md`.
   - theme `caching-and-filtering` — Caching and pre-filtering cut fixed overhead (5)
 
 ### latency
-- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (103 entries, updated 2026-12-28)
+- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (104 entries, updated 2026-12-29)
   → solutions: context-compaction, speculative-decoding
-  - theme `agent-traffic` — Scheduling, batching, and routing for agent-shaped traffic (12)
+  - theme `agent-traffic` — Scheduling, batching, and routing for agent-shaped traffic (13)
   - theme `kv-state` — KV state: compress it, offload it, shard it, reuse it (27)
   - theme `engine-architecture` — Disaggregated and specialized serving engines (23)
   - theme `day-0-support` — Day-0 serving for new models and hardware (17)
