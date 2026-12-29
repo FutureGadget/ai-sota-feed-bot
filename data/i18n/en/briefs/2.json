@@ -39,6 +39,11 @@
   "brief_source": "d78e340d9302baba",
   "written_at": "2026-12-27T00:11:51.078052+00:00"
  },
+ "211e836d16f6f43c": {
+  "brief": "The authors find that a single group of the target model's attention heads, which have already read the whole input, focuses mostly on the sentence holding the answer while the target writes, at lengths from 4K to 1M tokens. Building on this, they propose LEND, where draft layers attend to recent tokens and reach distant context through frozen copies of these heads that read the target's KV cache. Parallel drafters such as DFlash and DSpark need no change in training, so drafters trained on inputs up to 4K tokens can work at up to 1M tokens, over 200 times longer. With Qwen3.5-4B, LendSpark (DSpark on LEND) averages 4.91 accepted tokens per step across 20 long-input sets from 32K to 1M tokens, versus 1.87 for DSpark and 3.73 with long-context training. In SGLang it decodes 3.1 to 3.4 times faster than the target alone over that range, and the code is available on GitHub.",
+  "brief_source": "3624da7530487800",
+  "written_at": "2026-12-29T16:11:54.697919+00:00"
+ },
  "212c86a7fc4ccd09": {
   "brief": "Yaaf is an open source agent platform that users host themselves. It assigns each model to the harness it is best suited for: the Claude Agent SDK for Claude, the OpenAI Agents SDK for OpenAI models, Google's Antigravity SDK for Gemini, and Pi for open models. A second Gemini harness, google-adk, runs Yaaf's own agent loop. Engineers define an agent once, and the definition carries across these harnesses, including its MCP tools and memory.",
   "brief_source": "185c8f97fb82be32",
@@ -339,6 +344,11 @@
   "brief_source": "dde3b577d68c4485",
   "written_at": "2026-12-17T20:12:29.422236+00:00"
  },
+ "2617d7ae389dbcd3": {
+  "brief": "The authors recover the reward signal from weight changes between saved checkpoints, since each trained response shifts its words up or down depending on whether it scored above or below average. In a test with four 30B models, weights correctly matched the true number of applied penalties in all 48 of 48 claims, while the log could not distinguish them. The method held across several optimizers and PPO on 8B math fine-tuning but broke with Pure Muon, which updates the output matrix directly. On an unopened 120B run, weights exposed 194 of 200 falsified logs when given a hint about where to look, and a 25 kB digest that keeps weights private still exposed 193. With LoRA, missing steps are not visible in the weights, but rewarded behavior still is.",
+  "brief_source": "d62ff7dda5153425",
+  "written_at": "2026-12-29T16:11:56.298481+00:00"
+ },
  "261e674bd0077213": {
   "brief": "The author says the field has grown to around one million AI engineers in the 3.5 years since the Rise of the AI Engineer, but that much of the discourse is social-media hyperbole. He points to model labs that have tripled revenue per employee, fast-growing agent labs, and Jeff Dean's small Discovery Loop team, which he says could replace git in a day. He notes that CFOs struggle to show ROI on AI spending and that Goldman Sachs and the Federal Reserve estimate AI will lift GDP by only 0.1% in 2026. He argues the common explanations, such as taste, understanding, ambition, or the claim that LLMs and RLHF were a mistake, are anecdotal, so he proposes borrowing Amdahl's Law and a set of bounds, starting with intelligence-bound, to diagnose what stops AI from being used on a task.",
   "brief_source": "dd7c2d9ddc8b1428",
@@ -353,6 +363,11 @@
   "brief": "The study tests whether a full ontology improves small open language models that map manufacturing log entries to actions and components, compared with prompting only with the ontology's term names. On the CiP-DMD production logs, none of the three pre-registered claims held, and the full ontology showed no detectable advantage over names. A repair turn using validator feedback, added after the initial results, lifted interpretation F1 by at least 0.05 with a confidence interval above zero in only one of five models per prompt style, short of the three required. Constraining decoding to a single JSON schema helped the full ontology clear the bar in at most three of five models per style, still below the four required. The gains that did appear are attributed to output form, plain-line definitions and the trigger words they quote, rather than to the ontology's structure; an adapter storing the ontology showed no detectable effect.",
   "brief_source": "2dfaaff090b6920c",
   "written_at": "2026-12-22T15:09:58.260623+00:00"
+ },
+ "264ba9d0a20dfa64": {
+  "brief": "The paper proposes StrucTab-R1, which represents a relational database as a heterogeneous graph of tables, columns and foreign-key constraints, and uses a graph encoder with question-conditioned cross-attention to produce compact schema tokens. Instead of serializing rows into the prompt, the model first identifies the relevant schema subgraph and then emits a Chain-of-Execution of composable filter, join and aggregate calls that run externally, returning compact observations for later steps. Training combines supervised traces with structure-aware reinforcement learning, where the reward jointly scores answer correctness, schema-region precision and execution consistency. According to the authors, this design improves execution accuracy over strong general-purpose and table-specialized LLMs on single-table and multi-table benchmarks. The authors also report it remains effective on large schemas where raw-context baselines fail.",
+  "brief_source": "b63b87e744a7d79b",
+  "written_at": "2026-12-29T16:11:52.779631+00:00"
  },
  "265401cba7c0fb65": {
   "brief": "The paper presents PhysBarrier-WM, a three-layer architecture meant to address planners that exploit 4-bit quantization, QP filters that stall under divisions, and barrier shields that lock up when contact forces change. Its division-free discrete control barrier filter runs in a single Triton kernel, which the authors report as 15.03x to 15.19x faster than torch.compile PGD-64 and 835.4x to 3,329.8x faster than 8-core HiGHS. On 3D ManiSkill3 holdouts the method reports 82.3% out-of-distribution safe success with 0.39% penetration, and on out-of-distribution peg insertion it reports 67.3% safe success across 10 seeds. Across 150 GPUDrive_mini scenes it reports reactive failures falling from 32.00% to 10.67%, and it shields frozen Diffusion and Flow-Matching policies without retraining. Engineers building such systems would use these results to judge whether the filter can run inside 1 kHz control loops with the stated latency and memory footprint.",

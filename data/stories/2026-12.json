@@ -48,6 +48,18 @@
   "url": "https://github.com/varsh11/agent-mousetrap",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "005d92ff04eb0075": {
+  "content_excerpt": "Sequential Log-Odds Accumulation (SLOA) for Reasoning LLMs: cut up to 48.6% of thinking tokens with no accuracy loss and get a 1.74× live speedup. Modern reasoning models (DeepSeek-R1, Qwen3, o-series) often find the right answer early and then keep thinking for thousands of extra tokens. That extra thinking slows down replies, wastes GPU capacity, and sometimes causes overthinking flips , where the model talks itself out of a correct answer or hits the token cap. Even when teams host open-source models on their own hardware, wasted thinking tokens directly cost money and hurt user experience: Measured sequentially at batch size 1 ( probe_every = 512 , τ = 4.0 , α = 0.0 , DeepSeek-R1-Distill-Qwen-1.5B ): Every $\\Delta$ thinking tokens, append \\n\\nThe final answer is $\\boxed{ , decode the forced answer $a_t$ , and record its geometric-mean token probability $c_t$ : Sequential Log-Odds Accumulation (SLOA): cut up to 48.6% of thinking tokens and get a 1.74x live speedup in reasoning LLMs",
+  "first_seen": "2026-12-29T16:09:25.044365+00:00",
+  "id": "05bd38ea56ba3d79",
+  "published": "2026-12-29T15:39:08+00:00",
+  "sid": "005d92ff04eb0075",
+  "source": "hackernews_ai",
+  "summary_1line": "Sequential Log-Odds Accumulation (SLOA) stops reasoning LLMs from thinking longer than needed, cutting up to 48.6% of thinking tokens with no accuracy loss and a 1.74x live vLLM speedup.",
+  "title": "Stop LLM overthinking via log-odds early exit (1.74x vLLM speedup)",
+  "type": "news",
+  "url": "https://github.com/Thoybur-Rohman/llm-overthinking"
+ },
  "0085709f313b0356": {
   "first_seen": "2026-12-24T15:07:28.584534+00:00",
   "id": "b8ef4a2868ce8a7d",
@@ -6728,6 +6740,26 @@
   "url": "https://arxiv.org/abs/2612.41084",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "211e836d16f6f43c": {
+  "also_covered": [
+   {
+    "source": "arxiv_cs_cl",
+    "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
+    "url": "http://arxiv.org/abs/2612.45079v1"
+   }
+  ],
+  "first_seen": "2026-12-29T16:09:25.044365+00:00",
+  "id": "da265945d4376849",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.45079.png",
+  "published": "2026-12-27T19:00:00+00:00",
+  "sid": "211e836d16f6f43c",
+  "source": "huggingface_daily_papers",
+  "summary": "In speculative decoding, a small drafter predicts several tokens ahead, and the target model checks them in one pass. On long inputs, attending to the whole input needs long-context training and a growing KV cache, while a sliding window drops the text before it. We find that the target, which has already read the whole input, can read for the drafter with one group of its attention heads: from 4K to 1M tokens, this group attends mostly to the sentence that holds the answer while the target writes it. From this finding, we build LEND (learn near, borrow far), in which draft layers attend to the latest tokens and borrow the far context through frozen copies of these heads, which read the target's KV cache. LEND leaves the training of parallel drafters such as DFlash and DSpark unchanged: trained only with inputs of up to 4K tokens, they handle up to 1M tokens, over 200 times longer, with this one group as their only reader and a KV cache of fixed size. With Qwen3.5-4B, LendSpark (DSpark on LEND) averages 4.91 tokens accepted per step over 20 long-input sets from 32K to 1M tokens, against 1.87 for DSpark and 3.73 with long-context training; at about 1M, it still gets 3.97-4.31, against 1.18-1.62 for DSpark. In SGLang, it decodes 3.1-3.4x as fast as the target alone from 32K to 1M. Our code is available at https://github.com/TUDa-HWAI/LEND.",
+  "summary_1line": "LEND lets a small speculative-decoding drafter borrow long-range context from the target model's frozen attention heads, trained on 4K inputs and handling up to 1M tokens with a fixed-size KV cache.",
+  "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.45079"
+ },
  "212795385884ac06": {
   "content_excerpt": "Coding agents are asked to make continuous integration (CI) pass, and many pipelines accept a repair once the static-analysis warning is gone and the build is green. We ask whether a green build means the bug is fixed. We study one trap: a flagged exception handler in a function whose docstring says the exception must propagate. Hidden tests check the documented behavior. In two synthetic-code studies, one registered on OSF and one hash-frozen before testing, agents rarely suppressed warnings on real bugs (at most 1.2%). On these traps, however, they cleared the warning and kept the bug in 22.5-75.0% of cases, usually by narrowing the handler to the exception that must propagate. Plain CI accepted 85.8% of these wrong repairs, and with the exception rules of ruff or pylint, 50.0%. A generic reminder helped one of three agents; a docstring-review turn and a CI check derived from the docstring helped all three. A third study, hash-frozen before testing, used real library and recent GitHub functions and 7 agents, four of them frontier models. Under the original CI, agents left the documented exception swallowed in 9.7-51.5% of traps. The review turn, which also adds tool calls, lowered this for every agent. An executable contract witness in CI lowered it for 4 of the 5 agents tested. On the half of the units with a witness, the rate fell from 12.6-54.8% to 0.0-6.0% (post hoc). A passing build does not test the documented error path; pipelines should test it directly.",
   "first_seen": "2026-12-02T15:10:32.705694+00:00",
@@ -7873,6 +7905,18 @@
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.1",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "2617d7ae389dbcd3": {
+  "first_seen": "2026-12-29T16:09:25.044365+00:00",
+  "id": "e05e97045de3f5d6",
+  "published": "2026-12-28T18:56:44+00:00",
+  "sid": "2617d7ae389dbcd3",
+  "source": "arxiv_cs_lg",
+  "summary": "Developers say what their language models were rewarded for, and outsiders have to take it on trust; even the log can be lost, incomplete or wrong. Copies saved during reinforcement learning hold a second record, and it can be unscrambled. Between two copies, training mixes thousands of responses into one weight change. Each trained response pushes its words up if it scored above average and down if below, so we can separate them again and see what was really rewarded. The clearest case: we trained four 30B models on one log claiming twelve penalties and really applied all of them, none, or half. The log cannot tell them apart; the weights got every claim right, 48 of 48. The check held on 8B math full fine-tuning across AdamW, Hybrid Muon, averaged checkpoints and PPO, and broke when Pure Muon updated the output matrix directly. In public runs, weights gave away all 479 hidden steps and, read blind, named the rewarded response in 94% of pairs (against chance on an imitation model). In a sealed test on an unopened 120B run, weights exposed 194 of 200 falsified logs when told where to look, a text judge tuned afterwards exposed 192, and a 25 kB one-bit digest keeping weights private still exposed 193. Without a hint the 120B search failed, yet on twelve online runs a separate language model reading weight residuals separated hidden behavioral rules from clean runs and stated three of six in plain English with no clean false alarms. With LoRA, missing steps do not show, yet rew",
+  "summary_1line": "Researchers show that checkpoints saved during RL training can reveal which responses were actually rewarded, letting weights contradict a developer's claimed training log.",
+  "title": "RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.45376v1"
+ },
  "261e674bd0077213": {
   "content_excerpt": "It’s been 3.5 years since the Rise of the AI Engineer , and, one million AI Engineers later , I confess that I’ve become a bit disillusioned with typical AI Engineering discourse: A lot of social-media-driven hyperbole seeking adoption and validation, that nevertheless tracks real progress. At the same time, as Satya noted in our pod , where is the impact? While there’s a lot of ”Canadian Girlfriend” AI Productivity theater out there, I will defend that it -IS- showing up - in model labs that have tripled revenue per employee , in agent labs that are growing faster than any startup in history , in tiny teams like Jeff Dean’s new Discovery Loop that are nimble enough to replace git in a day . Great for them, but for the broader world, CFOs can’t show ROI on exploding AI spend , and Goldman Sachs and the Federal Reserve estimate AI lifting GDP by just 0.1% in 2026. The common answer is some kind of hot poteto blame game — “everyone is a product engineer now”, or taste is the bottleneck, understanding is the bottleneck, or ambition is the bottleneck, or, if you’re feeling particularly spicy, “ LLMs and RLHF were a mistake ”. It’s vibes based, which is authentic and truthful, but anecdotal, unscientific, and unserious. I would consider our field a failure if the only thing we do at AIEs is point fingers at {strawman of the day}. Real “engineers” and “architects” think that what we do is sloppy by comparison. You need only look at some awesome engineering stories to remind yoursel",
   "first_seen": "2026-12-06T23:06:20.087767+00:00",
@@ -7944,6 +7988,18 @@
   "title": "Form, Definitions, Structure: What an Ontology Adds for Small Language Models on Manufacturing Logs",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.34915v1"
+ },
+ "264ba9d0a20dfa64": {
+  "first_seen": "2026-12-29T16:09:25.044365+00:00",
+  "id": "2f8a369888d3c028",
+  "published": "2026-12-28T01:24:36+00:00",
+  "sid": "264ba9d0a20dfa64",
+  "source": "arxiv_llm_reliability",
+  "summary": "Large language models (LLMs) have shown strong performance in single-table reasoning but struggle to generalize to multi-table scenarios due to schema heterogeneity, long input contexts, and the lack of structural awareness. We introduce StrucTab-R1, a schema-centric reasoning framework that decouples relational reasoning from raw data exposure. Our approach encodes relational databases as heterogeneous schema graphs, where tables, columns, and foreign-key constraints form distinct node and edge types, and employs a heterogeneous graph encoder with question-conditioned cross-attention pooling to distill compact, semantically grounded schema tokens. Rather than serializing table rows into the context, the LLM plans over the schema representation and emits a Chain-of-Execution: an executable reasoning trace that first identifies the relevant schema subgraph and then performs a sequence of composable tool-function calls (e.g., filter, join, aggregate). These calls are executed externally, with compact observations returned to support subsequent reasoning steps. This design confines the model's attention to relevant subgraphs, mitigating hallucinations in multi-hop join reasoning. To further improve reliability, we train the model with supervised traces followed by structure-aware reinforcement learning, where the reward jointly optimizes answer correctness, schema-region precision, and execution consistency. Experiments on single-table and multi-table benchmarks show that StrucT",
+  "summary_1line": "StrucTab-R1 is a framework that encodes multi-table relational databases as schema graphs and has an LLM plan executable tool-call reasoning over the schema instead of raw rows, improving execution accuracy.",
+  "title": "Programmatic Reasoning with Structural Schema: A Unified Framework for Multi-Table Inference",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.44086v1"
  },
  "265401cba7c0fb65": {
   "also_covered": [
@@ -10101,7 +10157,7 @@
   "why_it_matters": "Matches feed focus: agent."
  },
  "30a518a50d37b3ee": {
-  "content_excerpt": "GitHub - HHAKOBIAN/claudus: See what Claude Code does and work faster with it: an open-source code editor for Mac, Windows and Linux · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe Gi",
+  "content_excerpt": "GitHub - HHAKOBIAN/claudus: A free, open-source code editor and GUI for Claude Code on Mac, Windows and Linux: see each step, check every change, run several agents at once · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company Abo",
   "first_seen": "2026-12-29T14:09:18.947163+00:00",
   "id": "5045b92ad43746e5",
   "matched_topics": [
@@ -11777,6 +11833,24 @@
   "url": "http://arxiv.org/abs/2612.15364v1",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "3782e49a94a63e8e": {
+  "content_excerpt": "These are questions nearly every engineering leader has heard before. For many teams, coding is the largest enterprise spend, reaching $34B in 2026 . But connecting that spend to tangible ROI can be a complex exercise. Measuring coding agent outcomes happens in two parts. The first is where the money actually went, which you can answer today. The second is whether the spend was worth it in terms of attributed business value like products shipped or contracts won. This part is harder, and many teams aren’t there yet. But at LangChain, we've come up with an approach to connecting our agent coding spend to specific outcomes, and it’s something any engineering team can easily replicate. These metrics serve as the basis for answering critical questions that can help you understand your ROI. Here are the 5 most important ones. This is the most basic question everyone starts with. To answer it productively, break down spending by the kind of work it produced. How much went to new features, bug fixes or investigation? How much produced no identifiable outcome at all? Different types of work have different ROI, so proper attribution and visibility is the pre-requisite for any other spend management questions. Once you can see where the money went, tie the spend to its corresponding outcome: shipped code via merged PR. While a seemingly simple question, today, coding agents sit in one system and PRs sit in another, with nothing joining them. Accenture found that only 35% of companies c",
+  "first_seen": "2026-12-29T16:09:25.044365+00:00",
+  "id": "3cfbba6c8f51253f",
+  "image_url": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b2c5cb3e86a230c00b1d4f0_eng-roi.png",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-29T14:00:00+00:00",
+  "sid": "3782e49a94a63e8e",
+  "source": "langchain_blog",
+  "summary": "Measure coding agent ROI with cost per merged pull request and cost per completed task, plus five questions engineering leaders should ask about spend.",
+  "summary_1line": "LangChain's blog presents five questions engineering leaders can use to connect coding agent spend to ROI, noting that about half of its own Claude Code spend never lands in a merged PR.",
+  "title": "5 Questions Engineering Leaders Should Ask to Drive ROI",
+  "type": "news",
+  "url": "https://www.langchain.com/blog/engineering-leaders-roi",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "37a3395ed9bda83b": {
   "content_excerpt": "Aura is an experimental AI desktop assistant and a cognitive architecture for Apple Silicon Macs. It can talk with you by voice or text, look things up in a local copy of Wikipedia, and work with apps, files, and webpages when given access. In the latest demo, Aura plays chess through the En Croissant desktop app and draws Stockfish 19 by threefold repetition after 63 moves. Earlier demos show Aura reaching 2048, fixing and test-playing Pong, and building a small document editor that exports a file. The cognitive architecture is the software that coordinates how Aura pays attention, remembers, decides what to do, and checks what happened. The language model runs on the Mac. Other parts interpret screen and sound input, keep goals and memories across restarts, and manage background work and the resources it uses. When Aura uses a tool through its permission system, it records what was allowed and what happened. It can also test proposed fixes to its own code in a separate workspace before the running app takes them up. The research asks how much a desktop assistant can learn from doing the work. In one live test, Aura learned a method from corrections to date calculations and answered three new questions the next day. Reusing checked methods helped on fresh math and planning problems. A separate test of everyday requests found no reliable improvement. The subjecthood experiments look at how Aura's parts depend on each other while it runs. The preprint reports a pass on all 24 ",
   "first_seen": "2026-12-22T01:13:31.952757+00:00",
@@ -11788,6 +11862,18 @@
   "title": "How HN: Aura – general rule-learning AI draws full-strength Stockfish 19",
   "type": "news",
   "url": "https://github.com/youngbryan97/aura"
+ },
+ "37a45ec59a81b049": {
+  "first_seen": "2026-12-29T16:09:25.044365+00:00",
+  "id": "cde1d479900c2f48",
+  "published": "2026-12-29T15:00:25+00:00",
+  "sid": "37a45ec59a81b049",
+  "source": "search_cn_open_weight_labs",
+  "summary": "Vercel AI Gateway Kimi K3.2 Flash App Developer Magazine",
+  "summary_1line": "Vercel's AI Gateway has added Kimi K3.2 Flash, according to an App Developer Magazine item; the source gives no details on pricing, availability or capabilities.",
+  "title": "Vercel AI Gateway Kimi K3.2 Flash",
+  "type": "news",
+  "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5TeHFHN045c25JOGV3cF9SWmw3VUxwY1IzYmtnQ1RxVkxjSjNEMUR1TWlnSHh5UGphMnp3Q3ZGdTB5M2t0OE9HWmowd0F1eHM4Z1BvVm9QNUpsaGdOMEFHdkYzcEtVam1yR0p0LTRrQkYxNGhTeFE?oc=5"
  },
  "37b262c3008a025b": {
   "first_seen": "2026-12-01T23:07:10.323164+00:00",
@@ -12074,6 +12160,22 @@
   "type": "news",
   "url": "https://github.com/kaomei/explainer-video",
   "why_it_matters": "Matches feed focus: agent, codex, claude code."
+ },
+ "38cb220fd953713f": {
+  "content_excerpt": "A lightweight, native macOS 14+ menu bar app ( LSUIElement = true , SwiftUI MenuBarExtra ) that bridges live microphone speech from Hex 's local /streams API into structured NDJSON blocks piped to OpenCode or any Unix command / HTTP webhook — complete with pause-immune spoken delimiters and automatic ScreenCaptureKit screenshots. Build story: Voice in, two channels out: a 20-minute build that made my voice an agent's control plane — what worked, what broke, and the spec behind it. Standard dictation tools flush whenever you pause to think or inspect code. Hex Voice Pipe is built for thoughtful, stop-and-start narration during design reviews, bug bashes, and AI-assisted coding sessions: Hex Voice Pipe builds directly on top of Hex , the local-first voice dictation engine from Anomaly: Note: Running as an .app bundle ( ./scripts/bundle-app.sh --run ) ensures macOS registers Info.plist ( LSUIElement = true , Microphone & Screen Recording usage strings) cleanly. You can check status and jump directly to each System Settings pane inside Popover → Gear (Settings) → macOS Permissions . \"Annotation — the sidebar spacing feels cramped at 1280px width...\" (12-second pause while checking DevTools) \"...and the primary CTA wraps onto two lines. Take screenshot. End annotation.\" Hex Voice Pipe merges all segments spoken during that block, strips \"Annotation\" , \"Take screenshot\" , and \"End annotation\" , attaches both PNGs ( ann-001-1.png captured on start + ann-001-2.png captured on \"Take s",
+  "first_seen": "2026-12-29T16:09:25.044365+00:00",
+  "id": "abaf121736daafd7",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-29T15:59:49+00:00",
+  "sid": "38cb220fd953713f",
+  "source": "hackernews_ai",
+  "summary_1line": "Hex Voice Pipe is a native macOS 14+ menu bar app that turns Hex's live microphone speech into NDJSON blocks sent to OpenCode, a Unix command, or a webhook.",
+  "title": "Show HN: Hex Voice Pipe – voice notes to a file, voice commands to an agent",
+  "type": "news",
+  "url": "https://github.com/davidjbeveridge/hex-voice-pipe",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "38cc71e92a077e24": {
   "first_seen": "2026-12-24T10:07:36.420325+00:00",

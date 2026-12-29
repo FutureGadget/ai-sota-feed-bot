@@ -14,6 +14,11 @@
   "brief_source": "e39b9cc38ba9eba3",
   "written_at": "2026-12-16T17:09:18.884874+00:00"
  },
+ "005d92ff04eb0075": {
+  "brief": "The method probes a reasoning model at regular intervals during its thinking phase by appending a forced final-answer prompt and measuring the answer's geometric-mean token probability. It accumulates these confidence signals as log-odds and exits early once confidence crosses a threshold. In tests on DeepSeek-R1-Distill-Qwen-1.5B with probe_every = 512, τ = 4.0 and α = 0.0, batch size 1, it removed up to 48.6% of thinking tokens. The reported result is a 1.74x live speedup with no accuracy loss. For engineers serving these models, this means lower GPU cost per reply and fewer overthinking flips where a correct answer is later abandoned.",
+  "brief_source": "cbe4528473e79c70",
+  "written_at": "2026-12-29T16:11:50.016410+00:00"
+ },
  "0085709f313b0356": {
   "brief": "Retrieval-augmented models can be pushed to wrong answers by poisoned passages, and one defence is to put the model's own closed-book answer into the prompt. The authors tested this on ten open-weight models from 1B to 70B parameters, sorting questions into known and unknown using three closed-book samples. With all passages poisoned, the defence raised accuracy on known questions by up to 0.43 on nine models. With all passages correct, it cut accuracy on unknown questions by up to 0.16 on seven models, a drop that stays significant on four after Bonferroni correction. Averaged over all questions, that loss shrinks to 0.02 to 0.11, which is why the authors recommend reporting known and unknown accuracy separately. Whether the defence pays off depends on the deployed model, its share of unknown questions and how heavily its corpus is poisoned.",
   "brief_source": "0f0d89d57c749bf9",
