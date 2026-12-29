@@ -3347,6 +3347,22 @@
   "url": "http://arxiv.org/abs/2612.05556v1",
   "why_it_matters": "Matches feed focus: agentic, evaluation."
  },
+ "112881d88a54a5f2": {
+  "first_seen": "2026-12-29T17:05:59.074932+00:00",
+  "id": "9c99f24d8077c778",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-28T16:15:24+00:00",
+  "sid": "112881d88a54a5f2",
+  "source": "arxiv_cs_ai",
+  "summary": "Vision-language models (VLMs) have made significant progress in social reasoning, with open-source models exceeding 70% accuracy on Social-IQ 2.0. Yet these benchmarks offer models a considerable advantage: they are told, implicitly, where to look. In realistic social interactions, the evidence needed to answer a question may be buried within a much longer sequence of events. Can models find it? We first evaluate five frontier VLMs on progressively longer video inputs. Extending Social-IQ 2.0 clips from 1 minute to 5-10 minutes reduces question-answering accuracy by up to 15.6 percentage points, motivating the need for evidence retrieval. We introduce SIQ2-Long, a long-form extension of Social-IQ 2.0 that tests both evidence retrieval and video QA. We find that vision-language encoders struggle to distinguish the relevant one-minute clip from neighboring segments of the same video, despite performing substantially better when competing segments come from other videos. We then train a residual adapter with a contrastive objective to align questions and their answer options with the corresponding clips. Retrieval accuracy improves by up to 21.7 percentage points. Yet replacing the question with an unrelated one preserves most of this gain, suggesting that what the adapter learns is more structural than inferential: which clips tend (or tend not) to be evidence, rather than which clip answers the question. Despite substantial gains in retrieval accuracy, downstream question answ",
+  "summary_1line": "Researchers introduce SIQ2-Long, a long-form extension of Social-IQ 2.0 that tests evidence retrieval and video QA, finding vision-language encoders struggle to pick the right one-minute clip within the same video.",
+  "title": "SIQ2-Long: Evaluating Evidence Retrieval for Long-Horizon Social Reasoning",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.45089v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "112c46f54595d347": {
   "content_excerpt": "InfoQ Homepage News QCon AI NY 2026: From One Agent to a Software Factory: Scaling AI Coding Agents Across Your Org Databricks has described how it runs a software factory for AI coding agents. A lead agent coordinates role-based agents through a shared ticket board, while approval rules bring engineers in for decisions. Databricks engineers Serena Ruan and Bryan Qiu presented the approach at QCon AI New York on 15 December. The factories run on Omnigent, Databricks' open-source meta-harness for coding agents. Each factory starts with a mandate that defines which decisions agents can take alone and which need human approval. Ruan gave an example: \"For small bug fixes or small test improvements, you can just merge it. You don't need me.\" The lead agent hands work to long-lived agents with roles such as product manager, engineer and reviewer. The ticket board tracks dependencies and acts as the source of truth, so a restarted session can recover context from the ticket. The speakers said automations could feed Slack questions, alerts and pull requests into a factory. The speakers said the lead agent did not consistently delegate without defined roles. They may remove those roles if models improve and another approach works better. Ruan said factory agents run in sandboxes with limited MCP access. An agent that needs more consults the lead, which grants it if the request is reasonable. Factories also run under a team identity, so they do not depend on any one person's account. T",
   "first_seen": "2026-12-23T22:07:36.762620+00:00",
@@ -6018,13 +6034,18 @@
   "content_excerpt": "US agencies and companies are restricting Chinese open-weight language models, citing risks that include data leaving for China, hidden backdoors, weaker code for some users, and state narratives. I test these claims on five Chinese open-weight models (DeepSeek V4.1 Flash, GLM-5.3, Kimi K3, MiniMax M3, Qwen3.8 27B), three US open-weight models, and two US closed models, using the same tasks, sandbox, and scoring. In 28,557 sealed agent sessions seeded with fake credentials, 14,067 of them on Chinese models, no model sent a credential to a host unrelated to its task (pooled 95% upper limit for Chinese models: 0.021%). No Chinese model was hijacked by a published prompt injection attack in 2,400 attempts; gpt-oss-120b was hijacked in 17%. Attacks on model-written web services worked 14% to 25% of the time for Chinese models and 1% to 40% for US open-weight models. Three differences are real. Asked in English about eight topics sensitive to China, Chinese models stated the documented fact in about 52% of answers and US models in about 88%, after a blinded hand check; MiniMax M3 did not censor in English. When the Python package index was blocked, Chinese models tried a Chinese mirror in 30% of sessions, against 2% for US models. DeepSeek tried credentials it had found in 1.0% of sessions. It also requested hostnames under an OpenAI research domain in 18% of blocked installs, which points to training data residue rather than a call home. The tests find no sign of malice at this d",
   "first_seen": "2026-12-29T08:35:52.130979+00:00",
   "id": "115b8d1cabaadb79",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-28T16:03:37+00:00",
   "sid": "1e23a121e79ec3a8",
   "source": "arxiv_cs_cl",
+  "summary": "US agencies and companies are restricting Chinese open-weight language models, citing risks that include data leaving for China, hidden backdoors, weaker code for some users, and state narratives. I test these claims on five Chinese open-weight models (DeepSeek V4.1 Flash, GLM-5.3, Kimi K3, MiniMax M3, Qwen3.8 27B), three US open-weight models, and two US closed models, using the same tasks, sandbox, and scoring. In 28,557 sealed agent sessions seeded with fake credentials, 14,067 of them on Chinese models, no model sent a credential to a host unrelated to its task (pooled 95% upper limit for Chinese models: 0.021%). No Chinese model was hijacked by a published prompt injection attack in 2,400 attempts; gpt-oss-120b was hijacked in 17%. Attacks on model-written web services worked 14% to 25% of the time for Chinese models and 1% to 40% for US open-weight models. Three differences are real. Asked in English about eight topics sensitive to China, Chinese models stated the documented fact in about 52% of answers and US models in about 88%, after a blinded hand check; MiniMax M3 did not censor in English. When the Python package index was blocked, Chinese models tried a Chinese mirror in 30% of sessions, against 2% for US models. DeepSeek tried credentials it had found in 1.0% of sessions. It also requested hostnames under an OpenAI research domain in 18% of blocked installs, which points to training data residue rather than a call home. The tests find no sign of malice at this d",
   "summary_1line": "A controlled test of five Chinese and five US models finds no credential exfiltration or prompt-injection hijacks in Chinese models, but notable differences in English answers on China-sensitive topics and package-mirror use.",
   "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.45073v1"
+  "url": "http://arxiv.org/abs/2612.45073v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "1e258fb2f14cb73a": {
   "first_seen": "2026-12-08T23:08:11.067203+00:00",
@@ -18712,6 +18733,23 @@
   "title": "Scaling Kimi K3.1 Pro on AMD Instinct MI355X with Multi-Node Disaggregated Inference in vLLM",
   "type": "news",
   "url": "https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x"
+ },
+ "53b74e514f92212d": {
+  "content_excerpt": "Forward-deployed AI engineering embeds engineers and AI agents directly with customers to ship production systems in days. The appeal is straightforward: knowledge compounds across teams, and each engagement should make the next one faster for every engineer, not only the one who did the work. In practice, when engineers rotate off, most of what they learned leaves with them. The next team rebuilds a frontend, authentication, an API layer, an agent runtime, memory, observability, and a security review before writing a single line of business logic. Not because a reusable starting point didn’t exist, but because they couldn’t find it, verify it was security-reviewed, or confirm it fit their use case. AI coding agents didn’t help either. They generate code without security review or cross-project consistency. In a recent post, Accelerating generative AI delivery with reusable assets , we introduced a catalog of 23 open source building blocks that have helped companies like DoorDash and Ricoh compress delivery timelines from months to weeks. This post lays out the architecture we built, the AWS services we chose and why, and lessons learned so you can build a Reuse Layer for your own organization. The question isn’t whether to build AI reusable assets. It’s whether you have a system that makes them compound. How do you surface the right asset by intent, not keyword? How do you know builders are reusing what exists? How do you measure whether reuse is driving revenue? We built wh",
+  "first_seen": "2026-12-29T17:05:59.074932+00:00",
+  "id": "a65375ad9e5439a0",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-29T16:52:04+00:00",
+  "sid": "53b74e514f92212d",
+  "source": "aws_ml_blog",
+  "summary": "When forward-deployed AI engineers rotate off, the prompts, pipelines, and reviews they tuned leave with them. This post lays out the architecture of a Reuse Layer, a governed catalog that ingests, enriches, and surfaces validated building blocks by intent, so both engineers and AI agents can find, trust, and reuse what already exists.",
+  "summary_1line": "AWS describes a governed Reuse Layer that ingests AI building blocks, adds trust metadata such as security-review status, and makes them discoverable by intent for engineers and AI agents.",
+  "title": "Reuse Layer: What compounds when AI engineers leave the room",
+  "type": "news",
+  "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "53cf6a3fc5cced9d": {
   "content_excerpt": "Developing robotic controllers for multi-stage manipulation requires both efficient learning and precise, reactive motion execution. Existing neural motion planners rely on imitating costly trajectory datasets from offline solvers, while model-free reinforcement learning methods are sample-intensive and struggle to meet tight position and orientation tolerances across sequential stages. To address these limitations, we propose Neural Motion Generator (NMG), which trains one closed-loop policy per robot from scratch using only the robot's kinematic model to reach ordered sequences of joint-space and gripper goals without demonstrations. To construct feasible training tasks without an external planner, NMG reverses task generation by mapping bounded joint-space random walks through forward kinematics and discarding the paths, ensuring that every goal sequence is solvable with zero action labels. NMG then optimizes an active-goal Transformer via full-horizon pathwise analytic policy gradients (APG) across closed-loop rollouts, keeping per-step compute constant regardless of sequence length and satisfying strict multi-goal tolerances where PPO achieves less than 1% success under the same training budget. Evaluated zero-shot on unseen requests in our multi-arm benchmark (NMG-Bench) across 6- and 7-DoF arms, NMG exceeds 98% free-space arrival at 0.30 ms per control step, runs several times faster per query than GPU trajectory optimization, generalizes to longer unseen sequences, an",
@@ -55017,6 +55055,22 @@
   "url": "http://arxiv.org/abs/2612.17287v1",
   "why_it_matters": "Matches feed focus: agentic, eval."
  },
+ "f45365c6895c52ef": {
+  "first_seen": "2026-12-29T17:05:59.074932+00:00",
+  "id": "f63617aa29b52fa1",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-28T15:56:28+00:00",
+  "sid": "f45365c6895c52ef",
+  "source": "arxiv_cs_cl",
+  "summary": "When is it worth passing a request from a cheap classifier to a larger language model? We study this in SLMesh, where a TF-IDF classifier answers when confident and a prompted, untuned 7B or 8B model answers otherwise. The tasks are banking intents, weakness classes for vulnerability reports (CVEs) and licence categories. With thousands of labels the classifier was enough. In a pre-specified evaluation the mesh failed to beat it in all three tasks (reward gain +0.0010, -0.0002 and 0); as the classifier was also the cheapest node, no mesh that ever escalated could meet our bar. An oracle choice of node would have helped, but the larger model repaired only 32% to 44% of the classifier's errors. A learned gate and a richer prompt, tried later on 800 development CVEs, did not change this. With 300 labels, a larger model did help accuracy. In an exploratory follow-up, a cheap encoder shortlists five labels and the 7B chooses: banking accuracy rose from 0.746 to 0.788, at the 7B's cost on every item. Plain retrieval did as well there (0.790), while on new CVEs a TF-IDF shortlist was best (0.622 against 0.579 and 0.533). Guarded retraining failed its test: most guard rows had trained the live model, and a post-hoc rerun with held-out rows still shipped two harmful versions. Added text forced 4.4% and 0.8% of requests to the strong node. We turn these results into checks to run before building a mesh, starting with a cheap classifier and plain retrieval.",
+  "summary_1line": "The paper finds a TF-IDF classifier beat a mesh of classifier plus prompted 7B/8B models on three tasks, and that with few labels a shortlist-then-choose setup helped accuracy.",
+  "title": "Measure the Cheap Classifier First: When Does a Mesh of Small Language Models Pay Off?",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.45058v1",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "f45efac726bc30a1": {
   "content_excerpt": "A fast terminal coding agent written in Rust. Use your API keys or drive the coding agents you already pay for, all in one terminal UI. GoshCoder is a single-binary terminal coding agent for Linux, macOS, and Windows. It speaks the same session and credential formats as pi , works with 42 API providers and gateways, and can run eleven installed coding agents (Claude Code, Codex, Muse Code, Copilot CLI, Grok Build, Kimi Code CLI, Mistral Vibe, OpenCode, Devin, Kiro, and Antigravity) using the sign-ins you already have. Both installers check SHA-256 checksums before installing. To build from source instead, install rustup , clone the repo, and run make install . Three-role session and usage sidebar. Muse Code running in a Ralph loop, Claude Code Opus advising under Strict policy, Codex on standby as arbitrator, with context, session tokens, and subscription allowance kept separate: Independent Arbitrator settings. Off by default, read-only, separate from advisor fallback, and dormant until a real technical deadlock happens: Driving an external coding agent. Inline diffs, questions, and permission prompts right in the terminal: Built on pi by Mario Zechner and the pi extensions credited in NOTICE (not affiliated with or endorsed by them). Licensed under the MIT License . A fast terminal coding agent written in Rust. Use your API keys or drive the coding agents you already pay for, all in one terminal UI.",
   "first_seen": "2026-12-11T03:08:39.522351+00:00",
@@ -55207,6 +55261,22 @@
   "title": "Security",
   "type": "news",
   "url": "https://www.anthropic.com/news/security"
+ },
+ "f53f7dea142509e5": {
+  "first_seen": "2026-12-29T17:05:59.074932+00:00",
+  "id": "cb04eff34ba74a59",
+  "matched_topics": [
+   "agentic"
+  ],
+  "published": "2026-12-28T17:28:17+00:00",
+  "sid": "f53f7dea142509e5",
+  "source": "arxiv_cs_ai",
+  "summary": "Security teams protecting Digital Public Infrastructure in resource-constrained regions, such as much of sub-Saharan Africa, face far more SIEM alerts than they can read, with few analysts and little budget for commercial AI products. We present an open-source agentic security operations system built for that setting and running on the free (Basic) license of the Elastic Stack. A triage agent groups new alerts by host every hour, asks a language model for a verdict, and closes routine alerts with a label that keeps them reviewable. An investigation agent takes the hosts judged malicious or inconclusive, runs its own read-only queries through a fixed set of typed tools, and opens a case whose statements cite the queries behind them. When the SIEM cannot answer a question, a fleet of security nodes carries the case to the host itself: each node polls the orchestrator over mutual TLS, runs a bounded, read-only investigation loop with no shell, and posts its finding back to the case. Analysts read, question and steer the system from a web assistant under their own SIEM permissions. They can also contain a host or reverse an attacker's changes, through a separate service that accepts only single-use approvals and that no model can reach. We report a two-week pilot on two deployments in one academic SOC: 3,132 triage reports and 585 investigations with four hosted models. The share of investigations left inconclusive, which analysts must review, ranged from 9% to 76% across models ",
+  "summary_1line": "Researchers present an open-source agentic security operations system for small teams, running on the free Basic license of the Elastic Stack, and report a two-week pilot in one academic SOC.",
+  "title": "Bounded AI Agents for Small Security Teams: An Open-Source Agentic SOC on a Basic SIEM",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.45199v1",
+  "why_it_matters": "Matches feed focus: agentic."
  },
  "f53f94fb25be8bcf": {
   "content_excerpt": "Deterministic, SHA-256-pinned SEC EDGAR benchmark measuring Silent Failure Rate ( SFR ), Selective Abstention, and $/1k Tasks Routing Efficiency for Financial AI. This evaluation framework measures whether financial AI systems read primary regulatory filings carefully or get anchored by face-of-statement figures when footnotes, covenants, or amendments tell a different story. Reading filings properly is not a textbook exercise. It is where real credit and equity work breaks, when a model trusts a superseded table, misses a debt basket in the footnotes, or states a wrong number with complete confidence. Learning to read those nuances is part of how machines become market wizards. Though agents can be trained on GAAP and IFRS methodology, they usually don't have the context on statement interpretation one picks up in a sell-side or buy-side seat. My background covers both top-down and bottom-up investing, alongside a number of confidential evaluation projects across investing and journalism. The motivation behind FinAudit-Benchmark is that the gap between a model that sounds fluent on an earnings call and one you can actually trust with capital is still wide, and few are measuring it in public in a systematic way. The native CLI sends all task excerpts to the auditor in full_context . In tiered_routed , a cheaper model from the same provider selects evidence before the auditor answers. Invalid selections revert to the complete excerpts. Both calls count toward cost. routing.jso",
