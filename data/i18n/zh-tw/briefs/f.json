@@ -149,6 +149,11 @@
   "brief_source": "82d180e5d40f0c55",
   "written_at": "2026-12-12T15:08:48.630347+00:00"
  },
+ "f2b034b4f283e8bc": {
+  "brief": "多 LLM 協作現有做法多依賴文字通訊，存在解碼延遲、語意損失與上下文負擔增加等問題；近期的快取層級潛在協作雖以共享 KV 快取傳遞更豐富的語意，但傳輸量會隨上下文長度與模型架構成長，通訊成本高。本文提出 CacheWhisper 框架，將逐層的 key 與 value 快取濃縮為固定大小、以輸入為條件的「思考草圖」，作為精簡的潛在通訊介面。分享方透過基於查詢的 Thought Sketcher 產生草圖，接收方則以 Thought Reader 擷取相關資訊並融入自身快取，以強化後續解碼。在推理與知識密集型基準測試中，CacheWhisper 的準確率與現有協作方法相當或更高，且跨裝置通訊量比完整 KV 快取傳輸低了數個數量級。",
+  "brief_source": "aae3b0836273dd9b",
+  "written_at": "2026-12-29T05:13:00.695061+00:00"
+ },
  "f2dabf227b4dd906": {
   "brief": "AgentGuard 是一款零依賴的執行期防護工具，目的是保護正式環境中的 AI 代理，避免單靠金額上限無法攔截的隱性失誤，例如連續重複呼叫工具、逾時後重複重試、未經驗證的副作用，以及未經核准的不可逆動作。它提供每分鐘累計支出上限（max_spend_per_minute）、嚴格的工具允許清單（allowed_tools）、dry_run 模擬模式與預估支出收據，並能以 max_consecutive_repeats 偵測並中止連續的工具迴圈。對於 send、pay、delete 等不可逆動作，可透過 require_approval_for 暫停執行，待人員以 callback 或 webhook 核准後才繼續。此外還包含依 (action, args, kwargs) 雜湊的重複動作防護、以 verify_fn 進行的事後驗證、兩階段變動成本計算，以及 guard_openai_tool_call()、稽核日誌與 Slack/Discord 警示。需要分散式 Redis 冪等性、SOC2 合規日誌與 RBAC 的使用者可加入企業版候補名單，也可付費預約 750 美元的設定與客製防護服務。",
   "brief_source": "0b4e907cd3d23d17",
