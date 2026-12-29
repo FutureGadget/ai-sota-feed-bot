@@ -224,17 +224,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-lead-model-delegates-to-cheap-subagents",
-        "href": "/playbook/2026-12-25",
-        "title": "Keep your chosen model in the lead and delegate contained tasks to cheaper sub-agents",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "Paying a frontier model for every step of a long coding session is expensive, but moving the whole session to a cheaper model risks quality.",
-        "apply": "Let the model the engineer picked lead the session, and have it hand contained tasks to cheaper sub-agents. Give engineers a way to opt out. Test it as an A/B experiment that tracks cost per session, opt-out rate and reported quality, and look at long sessions separately.",
-        "result": "Databricks reports about 30% average savings in an A/B experiment with around 800 engineers, reaching 50% on the longest sessions. Fewer than 2% of sessions opted out.",
-        "day": "2026-12-27"
-      },
-      {
         "id": "pb-wake-model-only-on-change",
         "href": "/playbook/2026-12-25",
         "title": "Wake a monitoring agent only when its target changes",
@@ -530,16 +519,20 @@
         "apply": "Split your eval tasks into training, validation and test sets. Search for prompt and harness changes on the training set, pick the winner on validation, and compare it with your current agent on the test set. Set the objective and a limit together, such as lowest cost with pass rate within a few points of today.",
         "result": "AWS reports that tuning this way with Strands Evals raised the pass rate on τ²-bench telecom from 60% to 99% with 16% fewer tokens. On Terminal-Bench 2.1 it cut tokens by 71% while holding pass rate within 5 points of baseline.",
         "day": "2027-01-23"
+      },
+      {
+        "id": "pb-red-team-the-review-queue",
+        "href": "/playbook/2026-12-25",
+        "title": "Send simulated attacks through your monitors and count what a human catches",
+        "area": "Reliability",
+        "effort": "medium",
+        "problem": "An automated monitor plus a human review queue looks like two layers of oversight, but nobody knows whether the second layer catches anything.",
+        "apply": "Run simulated bad actions through your production monitors. For each one, record whether it was blocked automatically, whether it reached a report a person reads, and whether that person flagged it. Report the three counts separately, so a weak human step does not hide behind the automatic one.",
+        "result": "In METR's test of Anthropic's production monitors, automated checks blocked 15% of 861 simulated rogue-agent attempts. Seventeen reached reports that humans skimmed, and reviewers flagged none.",
+        "day": "2027-01-24"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agentic-code-ci-scaling",
-        "href": "/foundations/agentic-code-ci-scaling",
-        "question": "Why does AI-generated code overwhelm your CI system, and what actually fixes it?",
-        "summary": "Anthropic's CI job volume grew 25x in six months as Claude wrote 80% of code changes. The bottleneck was a single-writer test-selection service; three capacity patches bought 70, 29, then under one day until a stateless, journal-based redesign held.",
-        "day": "2026-12-27"
-      },
       {
         "id": "foundations:benchmark-production-reliability-gap",
         "href": "/foundations/benchmark-production-reliability-gap",
@@ -728,6 +721,13 @@
         "question": "Why does AI-generated code overwhelm your CI system, and what actually fixes it?",
         "summary": "Anthropic's CI job volume grew 25x in six months as Claude wrote 80% of code changes. The bottleneck was a single-writer test-selection service; three capacity patches bought 70, 29, then under one day until a stateless, journal-based redesign held.",
         "day": "2027-01-23"
+      },
+      {
+        "id": "foundations:benchmark-production-reliability-gap",
+        "href": "/foundations/benchmark-production-reliability-gap",
+        "question": "Does a high benchmark score predict production reliability?",
+        "summary": "A benchmark pass rate is one round of scoring on fixed tasks, over a short horizon, on one infrastructure setup. Optimization gains can regress on the next round, long sessions surface failures short tasks cannot, and resource configuration alone can move a score 6 points.",
+        "day": "2027-01-24"
       }
     ]
   }

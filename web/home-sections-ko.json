@@ -260,18 +260,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-lead-model-delegates-to-cheap-subagents",
-        "href": "/playbook/2026-12-25",
-        "localized_href": "/ko/playbook/2026-12-25",
-        "title": "엔지니어가 고른 모델이 세션을 이끌게 하고, 범위가 정해진 작업은 더 저렴한 서브 에이전트에 위임한다",
-        "area": "Cost & latency",
-        "effort": "medium",
-        "problem": "긴 코딩 세션의 모든 단계에 프론티어 모델 비용을 내는 것은 비싸지만, 세션 전체를 더 저렴한 모델로 옮기면 품질이 떨어질 수 있다.",
-        "apply": "엔지니어가 고른 모델이 세션을 이끌게 하고, 범위가 정해진 작업은 더 저렴한 서브 에이전트에 넘기게 한다. 엔지니어가 이 기능을 끌 수 있게 한다. 세션당 비용, 옵트아웃 비율, 보고된 품질을 추적하는 A/B 실험으로 검증하고, 긴 세션은 따로 살핀다.",
-        "result": "Databricks는 엔지니어 약 800명이 참여한 A/B 실험에서 평균 약 30% 절감했고, 가장 긴 세션에서는 50%까지 절감됐다고 밝혔다. 옵트아웃한 세션은 2% 미만이었다.",
-        "day": "2026-12-27"
-      },
-      {
         "id": "pb-wake-model-only-on-change",
         "href": "/playbook/2026-12-25",
         "localized_href": "/ko/playbook/2026-12-25",
@@ -594,17 +582,21 @@
         "apply": "평가 태스크를 학습, 검증, 테스트 세트로 나눈다. 학습 세트에서 프롬프트와 하네스 변경안을 탐색하고, 검증 세트에서 우승안을 고르고, 테스트 세트에서 현재 에이전트와 비교한다. 목표와 제약을 함께 정한다. 예를 들면 통과율이 현재 대비 몇 포인트 이내인 조건에서 최저 비용을 목표로 하는 식이다.",
         "result": "AWS는 Strands Evals로 이렇게 튜닝해 τ²-bench telecom의 통과율을 60%에서 99%로 올리면서 토큰은 16% 줄였다고 밝혔다. Terminal-Bench 2.1에서는 통과율을 기준선 대비 5포인트 이내로 유지하면서 토큰을 71% 줄였다.",
         "day": "2027-01-23"
+      },
+      {
+        "id": "pb-red-team-the-review-queue",
+        "href": "/playbook/2026-12-25",
+        "localized_href": "/ko/playbook/2026-12-25",
+        "title": "모니터에 모의 공격을 흘려 보내고 사람이 실제로 잡아내는 건수를 센다",
+        "area": "Reliability",
+        "effort": "medium",
+        "problem": "자동 모니터에 사람 검토 큐를 더하면 감독이 두 겹인 것처럼 보이지만, 두 번째 겹이 무언가를 잡아내는지는 아무도 모른다.",
+        "apply": "프로덕션 모니터에 모의 악성 행동을 흘려 보낸다. 각각에 대해 자동으로 차단됐는지, 사람이 읽는 보고서에 도달했는지, 그 사람이 표시했는지를 기록한다. 세 가지 수치를 따로 보고해, 사람 단계의 약점이 자동 단계에 가려지지 않게 한다.",
+        "result": "METR이 Anthropic의 프로덕션 모니터를 테스트한 결과, 자동 검사는 모의 악성 에이전트 시도 861건 중 15%를 차단했다. 17건은 사람이 훑어보는 보고서에 도달했지만 검토자가 표시한 것은 없었다.",
+        "day": "2027-01-24"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:agentic-code-ci-scaling",
-        "href": "/foundations/agentic-code-ci-scaling",
-        "localized_href": "/ko/foundations/agentic-code-ci-scaling",
-        "question": "AI가 생성한 코드는 왜 CI 시스템에 과부하를 일으키며, 실제로 무엇이 해결책인가?",
-        "summary": "Claude가 코드 변경의 80%를 작성하면서 Anthropic의 CI 작업량이 6개월 만에 25배 늘었다. 병목은 단일 라이터 방식의 테스트 선택 서비스였다. 용량 패치 세 번으로 확보한 여유 기간은 70일, 29일, 하루 미만으로 줄었고, 스테이트리스 저널 기반으로 재설계한 뒤에야 버텨냈다.",
-        "day": "2026-12-27"
-      },
       {
         "id": "foundations:benchmark-production-reliability-gap",
         "href": "/foundations/benchmark-production-reliability-gap",
@@ -820,6 +812,14 @@
         "question": "AI가 생성한 코드는 왜 CI 시스템에 과부하를 일으키며, 실제로 무엇이 해결책인가?",
         "summary": "Claude가 코드 변경의 80%를 작성하면서 Anthropic의 CI 작업량이 6개월 만에 25배 늘었다. 병목은 단일 라이터 방식의 테스트 선택 서비스였다. 용량 패치 세 번으로 확보한 여유 기간은 70일, 29일, 하루 미만으로 줄었고, 스테이트리스 저널 기반으로 재설계한 뒤에야 버텨냈다.",
         "day": "2027-01-23"
+      },
+      {
+        "id": "foundations:benchmark-production-reliability-gap",
+        "href": "/foundations/benchmark-production-reliability-gap",
+        "localized_href": "/ko/foundations/benchmark-production-reliability-gap",
+        "question": "높은 벤치마크 점수는 프로덕션 신뢰성을 예측하는가?",
+        "summary": "벤치마크 통과율은 고정된 과제를, 짧은 기간 동안, 하나의 인프라 환경에서 한 차례 채점한 결과다. 최적화로 얻은 성능 향상은 다음 라운드에서 후퇴할 수 있고, 긴 세션에서는 짧은 과제가 드러내지 못하는 실패가 나타나며, 리소스 구성만으로도 점수가 6점 달라질 수 있다.",
+        "day": "2027-01-24"
       }
     ]
   }
