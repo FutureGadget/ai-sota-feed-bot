@@ -1,5 +1,15 @@
 # Decision Log
 
+## 2026-12-29 (The daily recap asks for the email right under its summary)
+
+- **Decision:** The daily recap shows an email form directly under "In 30 seconds", before the video (`daily_top`), in every language. The form at the end of the page stays. The home rail's form now offers "the daily recap", not "this list".
+- **Context / Problem:** In the 28 days to 2026-12-29, 230 readers with an `engaged_visit` opened a daily recap and 19 saw its form, which sat about 90% down the page; 92 of them scrolled past the first quarter. The home page has shown its form to most engaged readers since its 2026-12-25 redesign (10 of 13). The home form promised the page's list, but the email carries the daily recap.
+- **Options considered:** Moving the home form higher (rejected for now: most engaged readers see it since the redesign). A dismissible bar on pages with no form (rejected: it covers text while people read). The owner compared drawings of all three.
+- **Rationale:** The summary is what the email opens with, so the reader has just seen what they would get. Being seen is not enough: of 122 people who saw an inline form, 1 signed up in it. So the panel says what arrives and when, not only "subscribe".
+- **Impact:** `pipeline/render_static_pages.py`, `web/subscribe-inline.js`, `config/ui/*.json`. Generated pages change on the next render. Readers marked subscribed, and visits from an email link, do not see the panel.
+- **Check:** After three full weeks, compare `subscribe_form_view` and `subscribe_success` for `daily_top` with `daily_end`.
+- **Rollback:** Revert the commit and run `python pipeline/render_static_pages.py`.
+
 ## 2026-12-26 (A new skill repository needs forks, not only stars)
 
 - **Decision:** Skill Radar holds a launch candidate that has no forks, and one with under 2 forks per 100 stars that shares its name with an older 5,000-star repository of another owner. Held repositories are checked again on every run. Launches already on the list with no forks are removed.

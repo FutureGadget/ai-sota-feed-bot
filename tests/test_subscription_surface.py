@@ -98,6 +98,30 @@ class SubscriptionSurfaceTest(unittest.TestCase):
         self.assertIn('data-subscribe-placement="feed_rail" data-subscribe-inline', feed)
         self.assertIn('<script defer src="/subscribe-inline.js?v=', feed)
 
+    def test_daily_recap_asks_under_its_summary(self) -> None:
+        recap = {"date": "2026-12-28", "highlights": ["A price fell."], "intro": "Intro."}
+        for locale in render.RECAP_COPY:
+            with self.subTest(locale=locale):
+                html = render.daily_top_cta_html(recap, locale)
+                title, _detail, button = render.recap_copy(locale)["cta_daily_top"]
+                self.assertIn(render.escape(title), html)
+                self.assertIn(f'data-subscribe-button="{render.escape(button)}"', html)
+                self.assertIn('data-subscribe-placement="daily_top" data-subscribe-inline', html)
+                self.assertIn('href="/subscribe"', html)  # no-JS fallback stays a link
+        # The title names the summary, so an edition without one has no panel.
+        self.assertEqual(render.daily_top_cta_html({"intro": "Intro."}), "")
+        source = (ROOT / "pipeline" / "render_static_pages.py").read_text(encoding="utf-8")
+        self.assertIn("render_intro(recap) + daily_top_cta_html(recap)", source)
+        self.assertIn('render_intro(recap, copy["tldr_daily"]) + daily_top_cta_html(recap, locale)', source)
+
+    def test_daily_top_panel_hides_before_paint_for_email_readers(self) -> None:
+        # The script must follow the panel directly: it hides its previous sibling.
+        html = render.daily_top_cta_html({"highlights": ["A price fell."]})
+        self.assertIn("</aside><script>", html)
+        self.assertIn("ai_feed_email_subscribed_v1", html)
+        self.assertIn('get("utm_source")==="email"', html)
+        self.assertIn("document.currentScript.previousElementSibling", html)
+
     def test_inline_signup_script_reuses_the_subscribe_contract(self) -> None:
         script = (ROOT / "web" / "subscribe-inline.js").read_text(encoding="utf-8")
         self.assertIn('fetch("/api/subscribe"', script)
