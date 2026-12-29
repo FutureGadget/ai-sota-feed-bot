@@ -704,6 +704,11 @@
   "brief_source": "3fb1368b079c7a4d",
   "written_at": "2026-12-14T05:10:39.386157+00:00"
  },
+ "4964d71cbc9ed5de": {
+  "brief": "The paper describes a design where an AI agent does not run continuously to pursue a long-lived goal; instead, a conventional control plane stores checkpoints, watches for observations, and delivers wake signals, and the model is invoked only for short reasoning episodes. The implemented core keeps separate records of each reason occurrence, requires complete source coverage before treating something as absent, and commits sleep state through a transactional outbox. The authors tested a single-host prototype using 7,000 differential traces, 14,000 metamorphic checks, a 96-case public-source development slice, and hard process-kill faults. The runtime recovered in all nine stress runs covering 96 process terminations, and median throughput for 10,000 sequential monitor replays ranged from about 54,000 to 86,000 input events per second depending on workload. The evaluation covers only local recovery, not distributed reliability, long-term autonomy, or the quality of model-generated triggers.",
+  "brief_source": "2e5e15b17d4e1cda",
+  "written_at": "2026-12-29T10:10:13.298024+00:00"
+ },
  "499e08f548f5097f": {
   "brief": "Agents that run across sessions need a memory layer, which commonly extracts facts from conversations into a vector database or graph. The article argues that memory matters only when it reaches the model's context, and that since models become less reliable as inputs grow, the goal is to surface the few most relevant items at the right time. It cites Chroma's Context Rot report, which tested 18 models, and Anthropic's memory tool, which reported a 39% improvement over baseline when combined with context editing. It draws on the Princeton CoALA taxonomy, which divides agent memory into working, episodic, semantic and procedural types. The article contends that episodic memory, the raw record of events, is usually discarded even though it is the only direct record, while derived facts are interpretations of it.",
   "brief_source": "bb69c3c549041cd2",
