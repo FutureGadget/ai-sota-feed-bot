@@ -69,6 +69,11 @@
   "brief_source": "b26410e904e05c15",
   "written_at": "2026-12-08T23:11:36.146999+00:00"
  },
+ "718ec8d6a26dbfd4": {
+  "brief": "在 GPU 記憶體有限的大型 MoE 服務系統中，專家權重與 KV 狀態會競爭容量，但現有系統多半靜態劃分兩者的記憶體。由於每個 token 只會啟用部分常駐專家，大量專家記憶體可能閒置，卻無法供 KV cache 使用，導致請求需等待 KV 容量。為此，研究提出 ReFrame 執行環境，透過型別化 frame 重新綁定，讓同一塊 GPU 記憶體在專家與 KV cache 之間切換，並以有界配置策略決定借用時機與額度，同時保留足夠的專家常駐量。在 Qwen3-235B-A22B 的兩種混合工作負載上，相較採用 CPU 卸載的基準，完整系統在追蹤完成時間上的幾何平均速度比 vLLM 0.29 快 2.75 倍，比 SGLang 0.5.17 快 2.94 倍。另有與 vLLM 0.29 的獨立同批次比較為 2.74 倍，採用 2,048 token 批次預算的另一項比較則為 3.15 倍。",
+  "brief_source": "ae1426a3aa1ebf45",
+  "written_at": "2026-12-29T04:12:07.984680+00:00"
+ },
  "7193e9de5ef4f3e1": {
   "brief": "kling45-anime-director 是南鸢（nuyoah）獨立創作與維護的 Agent Skill，針對可灵 4.5 Preview（Kling 4.5 Preview），能把一句話想法、分鏡大綱或首尾幀素材，編譯成可直接投遞的中文動漫影片提示詞，影片長度為 3–45 秒。專案內建九段精準分鏡、劇本故事流、極簡單段、結構化 JSON 等七種交付寫法，並支援純文生影片、單首幀與首尾雙幀等輸入路徑。倉庫附有僅依賴 Python 3.10+ 標準庫的本地校驗工具與回歸測試集，也提供 Midjourney v9 首幀的畫風前綴建議。作者聲明此專案與可灵 Kling AI、Midjourney 及任何動畫工作室無官方關係，僅供個人學習與非商業私用，未經書面授權不得商業使用或二次打包販售；安裝時須整包安裝，並可透過 Skills CLI 完成。",
   "brief_source": "21606864a21d5133",
@@ -518,6 +523,11 @@
   "brief": "這個專案是在 Google Antigravity 中運作的無頭模式優先多代理工具框架，支援 Unreal Engine 5.6–5.9 與 Blender（bpy）。作者指出，在 AI 程式開發迴圈中操作完整的編輯器 GUI 會佔用大量 VRAM、被互動對話框卡住、無法在 CI 中運作，還可能損壞二進位的 .uasset 與 .umap 檔案。儲存庫包含零相依的 Python 外掛、兩個本機 stdio MCP 伺服器（unreal-bridge-mcp 與 blender-studio-mcp）、PreToolUse 安全掛鉤與 Meta-QA 測試套件，讓代理透過 UnrealBuildTool、UnrealEditor-Cmd -nullrhi 與 blender -b --factory-startup 以無頭方式完成作業。驗證套件共 39 項檢查，即使機器未安裝 Unreal Engine 或 Blender 也能透過 dry_run 檢查順利執行；在 UE 5.8/5.9 中也可透過 ue_forward_editor_mcp 連接 Epic 內建的 ModelContextProtocol HTTP 端點，進行即時視埠控制。",
   "brief_source": "e729608f92776d2d",
   "written_at": "2026-12-12T01:10:26.483055+00:00"
+ },
+ "7f8017a24c3b7ea3": {
+  "brief": "CXP（Cryptographic eXecution Profile）是採 MIT 授權、零託管的授權規範與執行收據層，並提供參考 SDK，在每次 AI 代理的工具呼叫執行前，檢查其是否具備已簽署的單次使用權限。它不引入新的 token 格式，而是以 OAuth RAR 與 SD-JWT 為基礎，再加上信任狀態與可偵測竄改的收據，並在模型之外強制執行，涵蓋 MCP tools/call、一般 JSON HTTP 與 CI/CD 變更操作。文中示例包括：超出 50 美元預算的 5,000 美元退款會因 amount_cap_exceeded 被拒絕，DROP TABLE 會被拒絕而 SELECT 1 可通過，簽章收據可用 verifyExecutionReceipt 離線驗證。@cxp-js/* 套件不含第三方執行階段相依項目，Python 套件僅依賴 cryptography>=51.0.1，並支援 CrewAI 的工具呼叫掛鉤。此儲存庫僅包含參考實作、整合範例與傳輸格式規格，文件網站與 playground 位於 https://cxp.dev。",
+  "brief_source": "6f09bca62df4f1bb",
+  "written_at": "2026-12-29T04:12:07.984680+00:00"
  },
  "7f8bd1f0858d0dfc": {
   "brief": "這是 GitHub 上 boraiks 的開源專案 illustrate，屬於一項代理技能（agent skill）。使用者只要說出某種機器或人體器官的名稱，就能得到一個說明其運作方式的頁面，內含可操作、可剖開、可旋轉的繪圖。專案附有 10 個範例頁面，包括汽油引擎、噴射引擎、潛水艇、水泵、果汁機、電熱水壺、吹風機、渦輪風扇、電鑽與吸塵器。安裝方式是將儲存庫（約 5 MB）以 git clone 複製到代理的 skills 資料夾，支援 Claude Code、Codex 與 Antigravity。專案採 MIT 授權，截至頁面擷取時有 155 顆星、16 個 fork，共 68 次提交。",

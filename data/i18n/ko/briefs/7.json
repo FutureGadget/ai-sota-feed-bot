@@ -69,6 +69,11 @@
   "brief_source": "b26410e904e05c15",
   "written_at": "2026-12-08T23:11:06.133219+00:00"
  },
+ "718ec8d6a26dbfd4": {
+  "brief": "대형 MoE 서빙 시스템은 제한된 GPU 메모리를 익스퍼트 가중치와 KV 상태에 정적으로 나눠 쓰는데, 토큰마다 일부 익스퍼트만 활성화되므로 익스퍼트 메모리 상당량이 놀게 된다. 이 때문에 KV 용량을 기다리는 요청이 생기고 메모리 효율도 떨어진다. 이를 해결하기 위해 제안된 ReFrame은 익스퍼트 상주를 충분히 유지하면서 익스퍼트와 KV 캐시가 GPU 메모리를 동적으로 공유하는 서빙 런타임이다. 타입별 프레임 재바인딩으로 메모리를 두 용도 사이에서 전환하고, 제한된 할당 정책으로 빌려 올 시점과 양을 조절하며 대여를 해당 요청 안에 가둔다. Qwen3-235B-A22B와 두 가지 혼합 워크로드로 평가한 결과, CPU 오프로딩 기반 베이스라인 대비 트레이스 완료 시간에서 vLLM 0.29에 2.75배, SGLang 0.5.17에 2.94배의 기하 평균 속도 향상을 기록했다.",
+  "brief_source": "ae1426a3aa1ebf45",
+  "written_at": "2026-12-29T04:11:58.841206+00:00"
+ },
  "7193e9de5ef4f3e1": {
   "brief": "nuyoah-ai-works가 GitHub에 공개한 kling45-anime-director는 Kling 4.5 Preview(kling-4.5-preview-cn)용 3–45초 2D·2.5D 애니메이션 연출 프롬프트를 만드는 Agent Skill이다. 한 줄 아이디어, 콘티 개요, 첫 프레임과 끝 프레임 자료를 중국어 영상 프롬프트로 변환하며, 아홉 컷 분할 콘티, 극본형, 구조화 JSON 등 일곱 가지 작성 방식을 제공한다. 프롬프트에서 80%는 모델에 맡기고 20%를 핵심 장면에 집중하는 방식을 택했고, 텍스트 투 비디오, 첫 프레임, 첫·끝 프레임 입력 경로를 지원한다. 첫 프레임이 없을 때를 위한 Midjourney v9 스타일 접두사도 제안하며, Python 3.10+ 표준 라이브러리만 쓰는 오프라인 검증 스크립트와 테스트를 포함한다. Kling AI, Midjourney와는 공식 관계가 없는 제3자 프로젝트로, 개인 학습과 비상업적 사용만 허용하고 무단 상업 이용이나 재판매는 금지한다. 설치는 references/와 scripts/ 디렉터리를 포함한 전체 패키지로 해야 하며, Skills CLI(npx skills add)를 권장한다.",
   "brief_source": "21606864a21d5133",
@@ -518,6 +523,11 @@
   "brief": "이 저장소는 Google Antigravity 안에서 Unreal Engine 5.6–5.9와 Blender(bpy)를 헤드리스 방식으로 다루는 멀티 에이전트 하네스다. 전체 에디터 GUI를 AI 코딩 루프에서 구동하면 VRAM을 많이 쓰고, 모달 대화상자에서 멈추며, CI에서 깨지고, 바이너리 .uasset/.umap 파일이 손상될 위험이 있다는 문제의식에서 출발했다. 의존성 없는 Python 플러그인, 로컬 stdio MCP 서버 2개(unreal-bridge-mcp, blender-studio-mcp), PreToolUse 안전 훅, Meta-QA 테스트 스위트를 묶어 UnrealBuildTool, UnrealEditor-Cmd -nullrhi, blender -b --factory-startup으로 작업을 처리한다. 검증 스위트 39개 항목은 Unreal이나 Blender가 없는 환경에서도 dry_run 방식으로 통과하며, UE 5.8/5.9에서는 ue_forward_editor_mcp로 내장 MCP HTTP 엔드포인트에 연결해 라이브 뷰포트를 제어할 수도 있다. 에이전트 정의는 서브에이전트가 결과물을 디스크에 쓰고 요약만 반환하도록 하는 3항목 반환 규약을 따르며, 스킬 25개는 project.yaml의 modes.rigor 설정에 따라 출력 깊이를 조절한다.",
   "brief_source": "e729608f92776d2d",
   "written_at": "2026-12-12T01:09:24.021688+00:00"
+ },
+ "7f8017a24c3b7ea3": {
+  "brief": "CXP(Cryptographic eXecution Profile)는 MIT 라이선스의 제로 커스터디 인가 프로파일이자 실행 영수증 계층으로, 참조 SDK가 AI 에이전트의 모든 툴 호출을 실행 전에 서명된 일회용 권한과 대조해 검사한다. 새 토큰 형식을 만들지 않고 OAuth RAR와 SD-JWT를 프로파일링하며, 그 위에 신뢰 상태와 변조 방지 영수증을 더한다. 프롬프트 인젝션을 당한 에이전트가 무엇이든 요청할 수 있어도 부여받지 않은 권한은 위조할 수 없으며, 이 검증은 모델 바깥에서 MCP tools/call, 일반 JSON HTTP, CI/CD 변경 작업에 적용된다. 예를 들어 예산 $50을 넘는 $5,000 환불은 amount_cap_exceeded로 거부되고 DROP TABLE도 차단되며, 서명된 영수증은 verifyExecutionReceipt로 오프라인 검증된다. @cxp-js/* 패키지는 서드파티 런타임 의존성이 없고, Python 패키지는 cryptography>=51.0.1만 선언하며, GitHub Packages에는 @cxp-oss/* 미러도 배포된다.",
+  "brief_source": "6f09bca62df4f1bb",
+  "written_at": "2026-12-29T04:11:58.841206+00:00"
  },
  "7f8bd1f0858d0dfc": {
   "brief": "illustrate는 기계나 인체 장기의 이름을 입력하면 직접 조작하고 절개하고 돌려 볼 수 있는 그림과 설명 페이지를 만들어 주는 에이전트 스킬이다. 저장소는 MIT 라이선스로 공개되어 있으며, 스타 155개와 포크 16개, 커밋 68개를 기록하고 있다. 갤러리에는 가솔린 엔진, 제트 엔진, 잠수함, 워터 펌프, 블렌더, 전기 주전자, 헤어드라이어, 덕트 팬, 전기 드릴, 진공청소기 등 예시 페이지 10개가 포함된다. 설치는 약 5MB 크기의 저장소를 git clone으로 에이전트의 skills 폴더에 받는 방식이며, Claude Code, Codex, Antigravity별 경로가 안내되어 있다.",

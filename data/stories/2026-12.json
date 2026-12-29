@@ -4582,6 +4582,19 @@
   "url": "http://arxiv.org/abs/2612.05996v1",
   "why_it_matters": "Matches feed focus: agentic, evaluation."
  },
+ "17432d7ed323d139": {
+  "content_excerpt": "World action models (WAMs) control robots by predicting a video of how a manipulation task will unfold and acting on this prediction. To generate this video, the model must infer a feasible sequence of robot motions from a language instruction. Errors in the predicted motion can then propagate to the robot's actions. Recent methods guide the prediction with a human video of the task, but the WAM must still adapt the shown motion to the robot's embodiment and current scene. We instead follow a Code2World2Action pipeline, in which a coding agent solves the task in code and in a simulated world before the robot acts. This brings test-time reasoning and physics-based verification to the WAM. Our method, Coding-WAM, builds a physics twin of the current scene from a single RGB-D image. The agent translates the instruction into a program and revises it in the twin until the simulated robot completes the task. We render the successful rollout from the robot's viewpoint as a twin video, which the WAM follows in closed loop using live observations. The twin video thus carries a plan tested in code to the WAM's learned control, so the same policy handles unseen tasks and layouts without new human videos. Across seven unseen RoboTwin 2.0 tasks, the same WAM achieves a mean success rate of 61.6% with twin videos and 54.6% with human videos when fine-tuned on the same robot episodes. On a real robot, Coding-WAM places a previously unseen can at the specified target in 24 of 30 trials acros",
+  "first_seen": "2026-12-29T04:11:52.807688+00:00",
+  "id": "760d843a49990a92",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.42338.png",
+  "published": "2026-12-24T19:00:00+00:00",
+  "sid": "17432d7ed323d139",
+  "source": "huggingface_daily_papers",
+  "summary_1line": "Coding-WAM is a robot control method where a coding agent solves a task in code and a physics simulation of the scene before the robot acts, reaching 61.6% mean success on seven unseen RoboTwin 2.0 tasks.",
+  "title": "Code2World2Action: Code-Guided World Action Models",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.42338"
+ },
  "17567d186b2bd04d": {
   "content_excerpt": "A tabular foundation model can estimate a treatment effect by predicting each outcome with and without treatment. In observational data, treatment assignment can reveal baseline risk. A model that uses treatment as a proxy for that risk can predict outcomes accurately while misestimating the effect. We introduce ITFM (Inverse Propensity Weighting for Tabular Foundation Models), a method for selecting examples under a fixed context budget. ITFM estimates treatment propensities on the available sample and uses inverse propensity weighting (IPW) to draw examples within each arm. This lets practitioners reuse an existing outcome model without retraining it. For a least-squares learner, we show that balancing the covariates across arms can remove bias even when the learner misestimates baseline risk. We first isolate the effect of reweighting by holding the frozen model and the number of examples per arm fixed. In simulations with strong confounding, IPW can restore the direction of the effect when baseline risk depends on an interaction between observed features. At 4,096 context rows, IPW reduces mean absolute effect error for both TabICL and TabPFN v2 on LaLonde CPS and Microsoft, with mixed results on Hillstrom. We then compare complete estimators on the three public benchmarks. On each, ITFM with TabICL and equal allocation has lower mean absolute error against the experimental reference than full-sample Hájek IPW, the difference in mean outcomes on the same context rows, aug",
   "first_seen": "2026-12-29T03:12:29.110103+00:00",
@@ -33663,6 +33676,25 @@
   "url": "http://arxiv.org/abs/2612.25144v1",
   "why_it_matters": "Matches feed focus: agentic."
  },
+ "99938e79485c5b71": {
+  "content_excerpt": "Vision-language-action (VLA) models can perform many manipulation tasks from text prompts, but they need large demonstration datasets and fine-tuning for each robot and setting. They are often brittle when the robot, camera placement or scene changes. We present CRANE, a training-free alternative, in which an off-the-shelf vision-language model (VLM) controls a low-cost robot arm through an agent harness. The harness hides joint-level control behind a small set of high-level functions. The VLM plans the task, guides the gripper by visual feedback, and checks progress. Deterministic code handles inverse kinematics, safe motion, and replay of demonstrated object interactions. CRANE needs only a single wrist-mounted camera, with no external cameras, depth sensor, or camera calibration. It needs only one demonstration per object, and it takes all of its safety limits from a short hand-guided recording of the robot's workspace. Because nothing is learned for a specific scene, the system can be moved to a new location or transferred to another robot without retraining. We evaluate CRANE on tasks from the VLA-REPLICA benchmark on the SO-101 arm, following its protocol, and compare against published results for fine-tuned VLAs. Over the benchmark's ten tasks, CRANE succeeds in 120 of 150 trials (0.80), compared with 0.53 for the best fine-tuned VLA, and it scores highest on nine of the ten. The same code, prompts and model run on a second SO-101 arm with a different wrist camera, and",
+  "first_seen": "2026-12-29T04:09:20.681640+00:00",
+  "id": "8a6821ed52df4e51",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "eval"
+  ],
+  "published": "2026-12-26T17:27:25+00:00",
+  "sid": "99938e79485c5b71",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Vision-language-action (VLA) models can perform many manipulation tasks from text prompts, but they need large demonstration datasets and fine-tuning for each robot and setting. They are often brittle when the robot, camera placement or scene changes. We present CRANE, a training-free alternative, in which an off-the-shelf vision-language model (VLM) controls a low-cost robot arm through an agent harness. The harness hides joint-level control behind a small set of high-level functions. The VLM plans the task, guides the gripper by visual feedback, and checks progress. Deterministic code handles inverse kinematics, safe motion, and replay of demonstrated object interactions. CRANE needs only a single wrist-mounted camera, with no external cameras, depth sensor, or camera calibration. It needs only one demonstration per object, and it takes all of its safety limits from a short hand-guided recording of the robot's workspace. Because nothing is learned for a specific scene, the system can be moved to a new location or transferred to another robot without retraining. We evaluate CRANE on tasks from the VLA-REPLICA benchmark on the SO-101 arm, following its protocol, and compare against published results for fine-tuned VLAs. Over the benchmark's ten tasks, CRANE succeeds in 120 of 150 trials (0.80), compared with 0.53 for the best fine-tuned VLA, and it scores highest on nine of the ten. The same code, prompts and model run on a second SO-101 arm with a different wrist camera, and",
+  "summary_1line": "CRANE is a training-free robot manipulation system in which an off-the-shelf vision-language model controls an SO-101 arm using one wrist camera and one demonstration per object, succeeding in 0.80 of benchmark trials.",
+  "title": "CRANE: Training-Free Robot Manipulation with a VLM Agent, One Wrist Camera, and One Demonstration per Object",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.42946v1",
+  "why_it_matters": "Matches feed focus: agent, harness, eval."
+ },
  "999d1e0a26a4a174": {
   "first_seen": "2026-12-02T22:07:20.490142+00:00",
   "id": "f62fa7f3c95764bd",
@@ -35388,6 +35420,18 @@
   "title": "more fun clips from my @aiDotEngineer talk on software factories and",
   "type": "opinion",
   "url": "https://x.com/dexhorthy/status/2129327452774187357"
+ },
+ "a0c87a19328605c2": {
+  "content_excerpt": "I built CavemanBench to test whether an AI model can turn scientific knowledge into a working invention when it has to plan every step along the way. Take the instruction “connect a battery to a carbon filament.” Where does the wire come from? How do you make a battery if you have yet to find metal? If the filament stays dark, how do you tell which part failed without a voltmeter? I wanted to see which questions the models would tackle first, how early they’d test their assumptions, and whether they’d change course when an experiment went badly. A light bulb seemed like a good test because it takes several different skills to make one, and you can specify what success looks like in a single sentence. My favorite instruction in all six journals came on Day 65. GPT-6.3 Astra told one worker to keep the iron dry. In the very same order, it told another to get a gram of it wet . I gave each of six models a crew of five adults in a simulated valley. The models kept their scientific knowledge. The crews started with bare hands and could use whatever they found locally. The goal was to get at least five lumens of electrically generated light out of an enclosed lamp for 60 continuous seconds . The earlier the crew demonstrated it, the better. A lamp that burned out on second 61 could qualify. Each model had 365 simulated days and up to 100 decisions . Each written order counted as one decision, even if it gave all five people different jobs. Here’s how a turn worked. The model also c",
+  "first_seen": "2026-12-29T04:11:52.807688+00:00",
+  "id": "ef917ab71ed0bf56",
+  "published": "2026-12-28T22:18:33+00:00",
+  "sid": "a0c87a19328605c2",
+  "source": "hackernews_ai",
+  "summary_1line": "CavemanBench is a simulated benchmark that tests whether AI models can plan a working light bulb from scratch, with a crew of five in a valley, over 365 days and up to 100 decisions.",
+  "title": "CavemanBench: Can AI reinvent the light bulb?",
+  "type": "news",
+  "url": "https://jason-tang.vercel.app/research/cavemanbench"
  },
  "a0db1636ffaf9ea6": {
   "content_excerpt": "We serve MiniMax H3, an open 33B video and audio model, on our own inference stack. A 5-second 768p clip with audio takes 2.70 s on 8xH200 and 16.1 s on 1xH200, from the prompt to the MP4. The public engine needs 30.8 s on 1xH200. The CTO asked me a question that sounded simple: if we served a video model on our own inference stack at Photoroom, how fast would it be, and what would it cost? I did not know. For an image model I would have answered at once as we have served them for years with TensorRT , Torch-TensorRT , Triton ensembles and GPU memory checkpoints . Video was new for our stack, but the technology under a video model is the one we already know: a text encoder, a diffusion transformer and a variational autoencoder. So I decided to find out. I started with MiniMax H3 , an open 33B parameter model that generates video and audio in one pass at 1344x768. With a 4-step turbo LoRA and Sol-Engine , the public video inference engine from NVIDIA Research, a 5-second clip took about 30 s on 1xH200. That was my baseline. Bringing that number down took dynamic FP8 quantization compiled ahead of time, a 116 MB lookup table in place of 13B AdaLN parameters, sparse attention, Ulysses sequence parallelism, and a VAE decode and MP4 encode split across the same GPUs. This post goes through each step: how it works, how much time it saves, and what did not work. It ends with what a clip costs in GPU-seconds on 1, 4 and 8 GPUs. Today the same clip takes 16.1 s on that one GPU, and 2.",
@@ -37467,6 +37511,25 @@
   "type": "news",
   "url": "https://github.com/future-agi/omega",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "a9a09c67d247e551": {
+  "first_seen": "2026-12-29T04:09:20.681640+00:00",
+  "id": "760e9b618fe2597f",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "evaluation",
+   "claude code"
+  ],
+  "published": "2026-12-26T17:19:56+00:00",
+  "sid": "a9a09c67d247e551",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Question answering over financial documents requires accurate evidence retrieval, numerical computation, and consistent interpretation of reporting conventions. Reporting conventions determine which source editions, reporting periods, data entries, and calculation methods are used to get an answer. We study convention consistency in multi-document financial reasoning, developing a hierarchical agent harness on the public OfficeQA development set that combines parallel retrieval, code-based computation, explicit convention policies, and candidate-answer arbitration. We competed in the OfficeQA Pro v2 live competition on a held-out set with Claude Opus 4.8 as the shared model; evaluated blind in real time, our harness achieved 51.1% accuracy, versus 32.2% for Claude Code and 34.4% for Databricks Genie. Trace analysis shows that our agent can retrieve relevant evidence and compute correctly yet select conventions inconsistent with reference answers, sometimes rejecting the reference-aligned candidate; ablations further show that a larger time budget improves completion without eliminating these mismatches. Moreover, auditing the public OfficeQA development set reveals convention inconsistencies in multiple reference answers, showing that reference-answer consistency matters alongside agent design, a pattern further reflected in the benchmark maintainers' subsequent version 2.1 revision of 18 of the 90 competition questions. Together, these findings underscore the need for both c",
+  "summary_1line": "Researchers present a hierarchical agent harness for financial document QA that scored 51.1% on the OfficeQA Pro v2 live competition, versus 32.2% for Claude Code and 34.4% for Databricks Genie.",
+  "title": "Convention Consistency Matters: Reliable Answer Selection in Financial Document Question Answering",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.42942v1",
+  "why_it_matters": "Matches feed focus: agent, harness, evaluation."
  },
  "a9bb1e709de18b0c": {
   "first_seen": "2026-12-17T10:05:43.064929+00:00",
@@ -43912,6 +43975,23 @@
   "type": "news",
   "url": "https://denybench.ai"
  },
+ "c6d76a95ab72d99b": {
+  "content_excerpt": "A lower social-bias score does not necessarily indicate more reliable behavior, especially when a correct answer depends on contextual or culturally grounded evidence. We evaluate various Japanese-capable large language models under six inference-time reasoning and debiasing procedures on JBBQ and SOBACO. Our analysis separates ambiguous from disambiguated contexts, bias-focused from culture-focused items, and aggregate scores from the prediction changes that produce them. Across JBBQ, the alternative procedures often improve accuracy under ambiguity and reduce directional bias, yet the same procedures can overturn correct answers when disambiguating evidence is available. On SOBACO, explicit debiasing procedures can improve performance on bias items while reducing accuracy on culturally grounded items and increasing selection of Unknown. These effects vary substantially across models and debiasing procedures. Near-zero bias may therefore reflect successful avoidance of unsupported stereotypes, conservative responding, or offsetting errors. Model rankings also change with the inference procedure and metric. We argue that bias mitigation should be evaluated by whether it rejects unsupported demographic inference while preserving evidence-supported answers. Context-specific accuracy, signed and absolute bias, response distributions, and output validity are necessary complements to aggregate bias scores.",
+  "first_seen": "2026-12-29T04:09:20.681640+00:00",
+  "id": "fa021b22d3201e03",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-25T08:43:03+00:00",
+  "sid": "c6d76a95ab72d99b",
+  "source": "arxiv_cs_cl",
+  "summary": "A lower social-bias score does not necessarily indicate more reliable behavior, especially when a correct answer depends on contextual or culturally grounded evidence. We evaluate various Japanese-capable large language models under six inference-time reasoning and debiasing procedures on JBBQ and SOBACO. Our analysis separates ambiguous from disambiguated contexts, bias-focused from culture-focused items, and aggregate scores from the prediction changes that produce them. Across JBBQ, the alternative procedures often improve accuracy under ambiguity and reduce directional bias, yet the same procedures can overturn correct answers when disambiguating evidence is available. On SOBACO, explicit debiasing procedures can improve performance on bias items while reducing accuracy on culturally grounded items and increasing selection of Unknown. These effects vary substantially across models and debiasing procedures. Near-zero bias may therefore reflect successful avoidance of unsupported stereotypes, conservative responding, or offsetting errors. Model rankings also change with the inference procedure and metric. We argue that bias mitigation should be evaluated by whether it rejects unsupported demographic inference while preserving evidence-supported answers. Context-specific accuracy, signed and absolute bias, response distributions, and output validity are necessary complements to aggregate bias scores.",
+  "summary_1line": "The paper evaluates Japanese-capable LLMs under six inference-time debiasing procedures on JBBQ and SOBACO, finding that lower bias scores can coexist with lost accuracy on evidence-supported answers.",
+  "title": "When Debiasing Changes the Answer: Context, Bias, and Culture in Japanese LLMs",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41951v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "c6dffd44c6a23967": {
   "content_excerpt": "In human conventions and classic stag-hunt dilemmas, groups often forfeit mutually profitable cooperation whenever outcome probabilities stay unspoken and a modest sure fallback sits within reach. Instruction-tuned language models fall into the same trap. Across five open-weight model families, placing a small fixed payout beside five concept choices with undisclosed odds triggers collective withdrawal: four families abstain on 75.83%--99.17% of trials and forfeit fourfold coordination gains. Strategic distrust misses the cause. Word-aligned minimal pairs show zero partner reluctance under stated odds; unspoken probabilities drive solitary or partner-compounded retreat even when elicited match beliefs favor entry. In discourse, a single concessive connective overturns identical payoff arithmetic into abstention, and remaining entrants default to first-mention order. Attention layers write this pre-verbal hesitation into an orthogonalized late-layer caution direction whose calibrated editing shifts exit bidirectionally, unlocks cross-order focal consensus on Muse-Glimmer-30B, and lifts collective welfare when paired agents enter together. Across six languages, caution representations align on native propositional content and act causally at the turn-final prompt token. Epistemic caution built for safe solitary deferral thus homogenizes across multi-agent populations into a self-locking stag-hunt trap. Silent abstention freezes shared common ground.",
   "first_seen": "2026-12-15T04:10:12.875793+00:00",
@@ -50162,6 +50242,33 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.29823v1"
  },
+ "e62bc607ea0167d8": {
+  "also_covered": [
+   {
+    "source": "arxiv_agent_systems_research",
+    "title": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
+    "url": "http://arxiv.org/abs/2612.41890v1"
+   }
+  ],
+  "content_excerpt": "We introduce Chronicle and WavAgentBench, a unified data synthesis, post-training, and evaluation framework for voice agents that coordinate a real-time full-duplex front-brain with an asynchronous generalist back-brain. WavAgentBench comprises 1,007 live sandbox instances (749 single-turn snapshots and 258 end-to-end tasks) across code and generalist domains; through a harness-agnostic design, it enables decoupled evaluation of standalone front-brains, single-harness cross-model generalization, and full system performance across direct chat, local tool use, and asynchronous delegation. For data construction, we build a live-execution closed-loop collection pipeline that decouples offline user behavior specifications encoding task constraints, knowledge boundaries, and dependency-gated nodes from an online agentic user simulator equipped with read-only environment perception, asynchronous timing decisions, and first-person appraisal to generate real-time spoken instructions in live sandboxes, while further exploring a node-free simulated back-brain for low-resource training. We also explore a multi-stage post-training pipeline spanning mixed SFT and online RL, combining Predicate Graph process rewards with Sibling Branching counterfactual replay to address sparse terminal credit assignment, node-criticality differentiation, and fatal delegation error attribution across heterogeneous harnesses. Post-trained models substantially outperform their base models and match frontier c",
+  "first_seen": "2026-12-29T04:09:20.681640+00:00",
+  "id": "b468f928589c29bb",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.41890.png",
+  "matched_topics": [
+   "agentic",
+   "harness",
+   "evaluation"
+  ],
+  "published": "2026-12-24T19:00:00+00:00",
+  "sid": "e62bc607ea0167d8",
+  "source": "huggingface_daily_papers",
+  "summary": "We introduce Chronicle and WavAgentBench, a unified data synthesis, post-training, and evaluation framework for voice agents that coordinate a real-time full-duplex front-brain with an asynchronous generalist back-brain. WavAgentBench comprises 1,007 live sandbox instances (749 single-turn snapshots and 258 end-to-end tasks) across code and generalist domains; through a harness-agnostic design, it enables decoupled evaluation of standalone front-brains, single-harness cross-model generalization, and full system performance across direct chat, local tool use, and asynchronous delegation. For data construction, we build a live-execution closed-loop collection pipeline that decouples offline user behavior specifications encoding task constraints, knowledge boundaries, and dependency-gated nodes from an online agentic user simulator equipped with read-only environment perception, asynchronous timing decisions, and first-person appraisal to generate real-time spoken instructions in live sandboxes, while further exploring a node-free simulated back-brain for low-resource training. We also explore a multi-stage post-training pipeline spanning mixed SFT and online RL, combining Predicate Graph process rewards with Sibling Branching counterfactual replay to address sparse terminal credit assignment, node-criticality differentiation, and fatal delegation error attribution across heterogeneous harnesses. Post-trained models substantially outperform their base models and match frontier c",
+  "summary_1line": "Chronicle is a framework for voice agents that pairs a real-time full-duplex front-brain with an asynchronous back-brain, and it is released alongside the WavAgentBench benchmark of 1,007 sandbox instances.",
+  "title": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.41890",
+  "why_it_matters": "Matches feed focus: agentic, harness, evaluation."
+ },
  "e6350b09f683f243": {
   "first_seen": "2026-12-16T11:08:39.605628+00:00",
   "id": "170d1b10154f1bfe",
@@ -53246,6 +53353,23 @@
   "title": "Show HN: Rent Raspberry Pi 5 and Intel N150 systems with AI accelerators hourly",
   "type": "news",
   "url": "https://inferencejungle.com"
+ },
+ "f2b034b4f283e8bc": {
+  "content_excerpt": "Multi-LLM collaboration has emerged as a promising paradigm for solving complex tasks with complementary model capabilities. Existing collaborative systems predominantly rely on text-based communication, which suffers from decoding latency, semantic loss, and growing context overhead. Recent studies have explored cache-level latent collaboration methods, which enable richer semantic transfer by sharing KV caches as a communication interface between models. However, they require transmitting large layer-wise cache states whose size scales with context length and model architecture, incurring substantial communication cost. In this paper, we propose CacheWhisper, a lightweight yet efficient cache sketch sharing framework for latent collaboration among LLM agents. Instead of transmitting the full KV cache, CacheWhisper distills layer-wise key and value caches into fixed-size input-conditioned thought sketches, which serve as a compact latent communication interface. Specifically, the sharer utilizes a query-based Thought Sketcher to summarize the sharer's layer-wise caches into compact sketches, while the receiver uses a Thought Reader to retrieve relevant sketch information and fuses it into the receiver cache to enhance its subsequent decoding. Extensive experiments on reasoning and knowledge-intensive benchmarks show that CacheWhisper achieves comparable or higher accuracy than existing collaboration methods, and reduces cross-device communication by orders of magnitude compa",
+  "first_seen": "2026-12-29T04:09:20.681640+00:00",
+  "id": "b3d7558f5a49f185",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-25T08:46:06+00:00",
+  "sid": "f2b034b4f283e8bc",
+  "source": "arxiv_cs_ai",
+  "summary": "Multi-LLM collaboration has emerged as a promising paradigm for solving complex tasks with complementary model capabilities. Existing collaborative systems predominantly rely on text-based communication, which suffers from decoding latency, semantic loss, and growing context overhead. Recent studies have explored cache-level latent collaboration methods, which enable richer semantic transfer by sharing KV caches as a communication interface between models. However, they require transmitting large layer-wise cache states whose size scales with context length and model architecture, incurring substantial communication cost. In this paper, we propose CacheWhisper, a lightweight yet efficient cache sketch sharing framework for latent collaboration among LLM agents. Instead of transmitting the full KV cache, CacheWhisper distills layer-wise key and value caches into fixed-size input-conditioned thought sketches, which serve as a compact latent communication interface. Specifically, the sharer utilizes a query-based Thought Sketcher to summarize the sharer's layer-wise caches into compact sketches, while the receiver uses a Thought Reader to retrieve relevant sketch information and fuses it into the receiver cache to enhance its subsequent decoding. Extensive experiments on reasoning and knowledge-intensive benchmarks show that CacheWhisper achieves comparable or higher accuracy than existing collaboration methods, and reduces cross-device communication by orders of magnitude compa",
+  "summary_1line": "CacheWhisper is an arXiv paper proposing a method where LLM agents share fixed-size cache sketches instead of full KV caches, reducing cross-device communication versus full KV-cache transfer.",
+  "title": "CacheWhisper: Efficient Latent Communication for Multi-LLM Collaboration via Cache Sketch Sharing",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.41954v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "f2b3d0f8592475e4": {
   "content_excerpt": "GitHub - XHToken/spark-ace-harness: Edge models need edge-native agent harnesses — SparkACEHarness for 1.7B local models: decode guardrails, declarative skills, on-device redaction & OfficeBench. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training Gi",
