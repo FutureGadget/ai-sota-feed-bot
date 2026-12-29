@@ -158,7 +158,9 @@
     button.disabled = false;
   };
 
-  const buildForm = (placement, kicker = "", buttonText = "") => {
+  // `optionsHref` is the replaced link's own target, which the page's renderer
+  // already set to the signup page in the page's language.
+  const buildForm = (placement, optionsHref, kicker = "", buttonText = "") => {
     formSeq += 1;
     const id = `subscribeInlineEmail${formSeq}`;
     const form = document.createElement("form");
@@ -174,7 +176,7 @@
         <button type="submit">${tr("form.subscribe", "Subscribe")}</button>
       </div>
       <p class="subscribe-inline-note">${tr("form.subscribeNote", "Daily + weekly · unsubscribe anytime ·")}
-        <a href="${typeof window.localHref === "function" ? window.localHref("/subscribe") : "/subscribe"}" data-subscribe-channel="email" data-subscribe-placement="${placement}_options">${tr("form.weeklyOnly", "Weekly only →")}</a></p>
+        <a href="${optionsHref}" data-subscribe-channel="email" data-subscribe-placement="${placement}_options">${tr("form.weeklyOnly", "Weekly only →")}</a></p>
       <p class="subscribe-inline-msg" role="status" aria-live="polite" hidden></p>`;
     if (buttonText) form.querySelector("button[type=submit]").textContent = buttonText;
     form.addEventListener("submit", (event) => {
@@ -202,7 +204,7 @@
       // Static-page CTAs carry their own heading; the feed's finish line
       // needs a label so the field isn't anonymous.
       const kicker = link.closest(".subscribe-cta") ? "" : tr("form.nextBrief", "The next brief, by email");
-      const form = buildForm(placement, kicker, link.dataset.subscribeButton);
+      const form = buildForm(placement, link.getAttribute("href"), kicker, link.dataset.subscribeButton);
       link.insertAdjacentElement("afterend", form);
       link.hidden = true;
       observeView(form, placement);
