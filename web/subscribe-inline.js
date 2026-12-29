@@ -176,7 +176,7 @@
         <button type="submit">${tr("form.subscribe", "Subscribe")}</button>
       </div>
       <p class="subscribe-inline-note">${tr("form.subscribeNote", "Daily + weekly · unsubscribe anytime ·")}
-        <a href="${optionsHref}" data-subscribe-channel="email" data-subscribe-placement="${placement}_options">${tr("form.weeklyOnly", "Weekly only →")}</a></p>
+        <a href="${optionsHref}?cadence=weekly" data-subscribe-channel="email" data-subscribe-placement="${placement}_options">${tr("form.weeklyOnly", "Weekly only →")}</a></p>
       <p class="subscribe-inline-msg" role="status" aria-live="polite" hidden></p>`;
     if (buttonText) form.querySelector("button[type=submit]").textContent = buttonText;
     form.addEventListener("submit", (event) => {

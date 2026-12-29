@@ -46,6 +46,7 @@
         if (['en', 'ko', 'ru', 'zh-tw'].includes(lang)) clean.set('lang', lang);
         const time = String(url.searchParams.get('time') || '').trim();
         if (time === 'kst' || time === 'us') clean.set('time', time);
+        if (url.searchParams.get('cadence') === 'weekly') clean.set('cadence', 'weekly');
         const query = clean.toString();
         return `${url.pathname}${query ? `?${query}` : ''}`;
       } catch {
@@ -286,6 +287,16 @@
       }
     })();
 
+    // ?cadence=weekly comes from the "Weekly only" link in the inline signup
+    // forms (web/subscribe-inline.js). Any other visit starts on both emails.
+    const PREFERRED_CADENCE = (() => {
+      try {
+        return new URLSearchParams(window.location.search).get('cadence') === 'weekly' ? 'weekly' : 'both';
+      } catch {
+        return 'both';
+      }
+    })();
+
     function captureSubscribeSuccess(weeklyOnly, locale, sendTime) {
       try {
         window.aiFeedPostHog?.capture?.('subscribe_success', {
@@ -344,8 +355,8 @@
       <fieldset class="pref mt-5 min-w-0">
         <legend class="mb-2 text-[0.875rem] font-medium">${escapeHtml(t('subscribe.frequency'))}</legend>
         <div class="segmented">
-          <label class="pref-opt"><input type="radio" name="cadence" value="both" form="subscribeForm" checked /><span data-cadence-label="subscribe.cadenceBoth">${escapeHtml(t('subscribe.cadenceBoth', { day }))}</span></label>
-          <label class="pref-opt"><input type="radio" name="cadence" value="weekly" form="subscribeForm" /><span data-cadence-label="subscribe.cadenceWeekly">${escapeHtml(t('subscribe.cadenceWeekly', { day }))}</span></label>
+          <label class="pref-opt"><input type="radio" name="cadence" value="both" form="subscribeForm" ${PREFERRED_CADENCE === 'both' ? 'checked' : ''} /><span data-cadence-label="subscribe.cadenceBoth">${escapeHtml(t('subscribe.cadenceBoth', { day }))}</span></label>
+          <label class="pref-opt"><input type="radio" name="cadence" value="weekly" form="subscribeForm" ${PREFERRED_CADENCE === 'weekly' ? 'checked' : ''} /><span data-cadence-label="subscribe.cadenceWeekly">${escapeHtml(t('subscribe.cadenceWeekly', { day }))}</span></label>
         </div>
       </fieldset>
       <fieldset class="pref mt-5 min-w-0">

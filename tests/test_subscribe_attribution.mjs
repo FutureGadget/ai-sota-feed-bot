@@ -6,16 +6,16 @@ import vm from 'node:vm';
 
 const source = fs.readFileSync(new URL('../web/subscribe.html', import.meta.url), 'utf8');
 
-function extractFunction(name) {
-  const asyncStart = source.indexOf(`async function ${name}(`);
-  const start = asyncStart === -1 ? source.indexOf(`function ${name}(`) : asyncStart;
+function extractFunction(name, text = source) {
+  const asyncStart = text.indexOf(`async function ${name}(`);
+  const start = asyncStart === -1 ? text.indexOf(`function ${name}(`) : asyncStart;
   assert.notEqual(start, -1, `missing ${name}`);
-  const brace = source.indexOf(') {', start) + 2;
+  const brace = text.indexOf(') {', start) + 2;
   let depth = 0;
-  for (let index = brace; index < source.length; index += 1) {
-    if (source[index] === '{') depth += 1;
-    if (source[index] === '}') depth -= 1;
-    if (depth === 0) return source.slice(start, index + 1);
+  for (let index = brace; index < text.length; index += 1) {
+    if (text[index] === '{') depth += 1;
+    if (text[index] === '}') depth -= 1;
+    if (depth === 0) return text.slice(start, index + 1);
   }
   throw new Error(`unterminated ${name}`);
 }
@@ -96,6 +96,34 @@ test('subscribe sanitizer keeps a valid email language choice', () => {
     '/subscribe?lang=en',
   );
 });
+
+test('subscribe sanitizer keeps the weekly cadence choice and nothing else for it', () => {
+  const path = (query) => context.sanitizedSubscribePath(`https://www.llm-digest.com/ko/subscribe${query}`);
+  assert.equal(path('?cadence=weekly'), '/ko/subscribe?cadence=weekly');
+  assert.equal(path('?cadence=weekly&ref=x&time=us'), '/ko/subscribe?time=us&cadence=weekly');
+  assert.equal(path('?cadence=both'), '/ko/subscribe');
+  assert.equal(path('?cadence=alice@example.com'), '/ko/subscribe');
+});
+
+for (const file of ['subscribe.html', 'ko/subscribe.html', 'ru/subscribe.html', 'zh-tw/subscribe.html']) {
+  test(`${file} preselects the weekly cadence only when the address asks for it`, () => {
+    const page = fs.readFileSync(new URL(`../web/${file}`, import.meta.url), 'utf8');
+    const checkedCadence = (search) => {
+      const pageContext = vm.createContext({ URLSearchParams, window: { location: { search } } });
+      const declarations = page.match(/const PREFERRED_CADENCE = [\s\S]*?\}\)\(\);/)[0];
+      const form = extractFunction('formHtml', page);
+      vm.runInContext(`${declarations}
+        const SEND_SCHEDULE = { weeklyDay: 'Friday' }, SEND_SLOTS = [], PREFERRED_LOCALE = 'en', PREFERRED_SLOT = 'kst';
+        const t = (key) => key, escapeHtml = (value) => value;
+        ${form}`, pageContext);
+      const html = vm.runInContext('formHtml()', pageContext);
+      return [...html.matchAll(/name="cadence" value="(\w+)"[^>]*\schecked/g)].map((match) => match[1]);
+    };
+    assert.deepEqual(checkedCadence('?cadence=weekly'), ['weekly']);
+    assert.deepEqual(checkedCadence(''), ['both']);
+    assert.deepEqual(checkedCadence('?cadence=daily'), ['both']);
+  });
+}
 
 test('honeypot responses never count as successful subscriptions', () => {
   assert.equal(context.shouldRecordSubscribeSuccess(''), true);

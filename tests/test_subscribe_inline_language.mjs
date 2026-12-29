@@ -1,4 +1,5 @@
-// The inline signup form's "Weekly only" link keeps the page's language.
+// The inline signup form's "Weekly only" link keeps the page's language and
+// asks the signup page to preselect the weekly cadence.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
@@ -38,7 +39,7 @@ async function optionsLink(href) {
 }
 
 for (const href of ['/subscribe', '/ko/subscribe', '/ru/subscribe', '/zh-tw/subscribe']) {
-  assert.equal(await optionsLink(href), href);
+  assert.equal(await optionsLink(href), `${href}?cadence=weekly`);
 }
 
 console.log('subscribe inline language tests passed');
