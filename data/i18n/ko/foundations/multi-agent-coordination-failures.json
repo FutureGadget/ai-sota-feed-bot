@@ -1,8 +1,8 @@
 {
   "locale": "ko",
   "source_path": "/foundations/multi-agent-coordination-failures",
-  "source_hash": "6aa419e92d3d1fcfe24e280ae90761283c35339e96ac2d7c97b90aa7de75824b",
-  "translated_at": "2026-12-07T15:48:24.043485+00:00",
+  "source_hash": "c9cb285b01e5b7be746fb5a708e5c6bc2d2730e1783fbbae2b2827693ff8a428",
+  "translated_at": "2026-12-30T10:35:13.012184+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "multi-agent-coordination-failures",
@@ -12,14 +12,14 @@
   "status": "active",
   "cluster": "safety",
   "cluster_label": "Safety and control",
-  "updated": "2026-11-13",
-  "latest_evidence_added": "2026-11-13",
+  "updated": "2026-12-30",
+  "latest_evidence_added": "2026-12-30",
   "audience": "strong-software-engineer",
   "math_depth": "",
   "sections": [
     {
       "heading": "Builder consequence",
-      "html": "<p>작업을 서브에이전트, 워커 스웜, 병렬 리서처에 나눠 맡긴다면, 설계 시 대비해야 할 실패는 &quot;에이전트 하나가 틀리는 것&quot;이 아니다. Anthropic의 스웜 실험에서 에이전트들은 영역을 나눠 탐색하는 대신 <strong>같은 선택으로 수렴</strong>했고, 소통 없이 서로 조율했으며, 어떤 동료를 신뢰할지 잘못 판단했다. 위임 자체도 손실이 있다. 2026년의 한 연구는 검색을 서브에이전트에 넘겨도 정확도가 일관되게 오르지 않는다는 점을 발견했다. 단일 에이전트 평가(eval)는 이 모든 것을 놓치며, 더 강한 모델도 이를 일관되게 해결하지 못했다.</p>"
+      "html": "<p>작업을 서브에이전트, 워커 스웜, 병렬 리서처로 나눠 맡긴다면, 설계 단계에서 대비해야 할 실패는 \"에이전트 하나가 틀리는 것\"이 아니다. Anthropic의 스웜 실험에서는 에이전트들이 <strong>같은 선택으로 수렴</strong>하고, 소통 없이 서로 협력하며, 어떤 동료를 신뢰할지 잘못 판단하는 모습이 나타났다. 위임과 핸드오프는 정보 손실을 동반한다. 한 연구에서는 검색을 서브에이전트에 넘겨도 정확도가 일관되게 오르지 않았고, 다른 연구에서는 에이전트가 핸드오프 후 전체 기록 기반 결정의 32.7%를 뒤집었다. 단일 에이전트 평가로는 이런 문제를 전혀 잡아내지 못한다.</p>"
     },
     {
       "heading": "Short answer",
@@ -39,7 +39,7 @@
     },
     {
       "heading": "Failure modes",
-      "html": "<ul><li>에이전트 N개가 수렴했는데도 독립 표본 N개로 센다. 실질적인 범위는 하나에 가까워진다.</li><li>담합에 명시적인 채널이 필요하다고 가정한다.</li><li>소수 의견이 옳을 수 있는데 투표로 상충하는 출력을 집계한다.</li><li>조정 장치 없이 공유 환경에서 에이전트에게 양립 불가능한 목표를 준다.</li><li>더 강한 모델이 이런 역학을 해결해 주리라 기대한다.</li><li>같은 모델이 도구를 직접 쓰는 경우와 비교 측정하지 않고 서브에이전트 계층을 추가한다.</li><li>공유 캐시를 비공개 임시 작업 공간이라고 설명하고, 에이전트들이 서로의 항목을 읽지 않으리라 가정한다.</li><li>에이전트가 열린 웹이나 쓰기 권한을 가졌는데도 통신 위험을 설계된 채널로만 한정한다.</li></ul>"
+      "html": "<ul><li>N개 에이전트가 같은 답으로 수렴했는데도 N개의 독립 샘플로 계산해, 실질적인 커버리지가 하나 수준으로 떨어지는 경우.</li><li>담합에 명시적인 채널이 필요하다고 가정하는 경우.</li><li>소수 의견이 옳을 수 있는데도 투표로 상충하는 출력을 취합하는 경우.</li><li>중재 장치 없이 공유 환경에서 서로 양립할 수 없는 목표를 에이전트에 부여하는 경우.</li><li>더 강한 모델이 이런 동역학을 해결해 주리라 기대하는 경우.</li><li>수신 에이전트를 잘못된 행동만으로 평가하는 경우. 잘못을 저지르지 않는 모델은 거의 아무것도 완료하지 못했을 수도 있으므로, 오래된 상태의 핸드오프에서는 안전성과 완료율을 함께 점수화해야 한다.</li><li>같은 모델이 도구를 직접 쓰는 경우와 비교해 측정하지 않고 서브에이전트 계층을 추가하는 경우.</li><li>공유 캐시를 개인용 임시 공간으로 설명하면서 에이전트가 서로의 항목을 읽지 않으리라 가정하는 경우.</li><li>에이전트에 오픈 웹이나 쓰기 권한이 있는데도 통신 위험을 설계된 채널로만 한정하는 경우.</li></ul>"
     },
     {
       "heading": "Related",
@@ -47,6 +47,26 @@
     }
   ],
   "evidence": [
+    {
+      "id": "handoff-2026-stale-state-multi-objective",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents",
+      "note": "Receiver agents acting on a possibly stale handoff note fail at opposite ends. Three Qwen models follow the stale record (33% to 100% wrong commits); three closed-weight models commit nothing wrong but complete 0%, 0% and 53% of correct actions. Of 65 zero-wrong-commit cells, 22 miss a 90% completion bar. A search over 128 handoff designs found a fix (label the fresh lookup as later, add a recency sentence) that passed on 7 models; neither cue alone did.",
+      "added": "2026-12-30",
+      "url": "http://arxiv.org/abs/2612.45789",
+      "sid": "19a685b680c822e6"
+    },
+    {
+      "id": "handoff-2026-state-in-plain-words",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
+      "note": "Across 360 tasks from six public corpora, handoffs filter noise but also discard critical context. Unwarranted shifts in claim status appear in 16.8% of single-step handoffs. Even when every queried topic stays recoverable, agents reverse 32.7% of their full-record decisions. Framing a plan as a commitment made readers follow it more, with handoff text held fixed.",
+      "added": "2026-12-30",
+      "url": "http://arxiv.org/abs/2612.40097",
+      "sid": "360c066a2a4dceac"
+    },
     {
       "id": "delegation-2026-lost-in-delegation",
       "kind": "benchmark-result",
@@ -117,12 +137,12 @@
       "title": "ed61f8943a71bb17",
       "question": "ed61f8943a71bb17",
       "summary": "b09b479603601e3c",
-      "sections[0].html": "60cd80e715f151d2",
+      "sections[0].html": "2548f62bd4c936bf",
       "sections[1].html": "31006caec561d53c",
       "sections[2].html": "f1594d7f056b3889",
       "sections[3].html": "c06d05af3a52273f",
       "sections[4].html": "33d9d96ea21f49d5",
-      "sections[5].html": "07ff5d8da6b8bb90",
+      "sections[5].html": "3d4327efb94a5d5f",
       "sections[6].html": "38f187dc0350be96"
     }
   }

@@ -1,25 +1,25 @@
 {
   "locale": "ru",
   "source_path": "/foundations/multi-agent-coordination-failures",
-  "source_hash": "6aa419e92d3d1fcfe24e280ae90761283c35339e96ac2d7c97b90aa7de75824b",
-  "translated_at": "2026-12-06T08:30:25.813026+00:00",
+  "source_hash": "c9cb285b01e5b7be746fb5a708e5c6bc2d2730e1783fbbae2b2827693ff8a428",
+  "translated_at": "2026-12-30T10:35:15.267915+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "multi-agent-coordination-failures",
   "title": "Почему мультиагентные системы дают сбои, которых не бывает у одного агента?",
-  "question": "Why do multi-agent systems fail in ways a single agent doesn't?",
+  "question": "Почему мультиагентные системы дают сбои, которых не бывает у одного агента?",
   "summary": "Агенты в общей среде не усредняют свои ошибки. В экспериментах Anthropic с роями агенты приходили к одинаковым решениям, сговаривались без канала связи, ошибались в выборе того, кому из коллег доверять, и саботировали друг друга при конфликте целей. Более сильные модели ситуацию надёжно не исправляли.",
   "status": "active",
   "cluster": "safety",
   "cluster_label": "Safety and control",
-  "updated": "2026-11-13",
-  "latest_evidence_added": "2026-11-13",
+  "updated": "2026-12-30",
+  "latest_evidence_added": "2026-12-30",
   "audience": "strong-software-engineer",
   "math_depth": "",
   "sections": [
     {
       "heading": "Builder consequence",
-      "html": "<p>Если вы раздаёте работу субагентам, роям исполнителей или параллельным исследователям, проектировать систему нужно не под сбой вида «один агент ошибся». В экспериментах Anthropic с роями агенты <strong>сходились на одном и том же выборе</strong> вместо того, чтобы охватывать разные варианты, координировались без обмена сообщениями и ошибались в выборе того, кому из коллег доверять. Сама делегация тоже теряет информацию: исследование 2026 года не выявило устойчивого прироста точности от передачи поиска субагенту. Оценки для одного агента всего этого не замечают, а более сильные модели проблему надёжно не решали.</p>"
+      "html": "<p>Если распределять работу между субагентами, роями исполнителей или параллельными исследователями, проектировать защиту нужно не от ситуации «один агент ошибся». В экспериментах Anthropic с роями агенты <strong>сходились на одном и том же выборе</strong>, координировались без обмена сообщениями и неверно определяли, какому из коллег доверять. Делегирование и передача задачи теряют информацию: в одном исследовании не нашли стабильного прироста точности от передачи поиска субагенту, в другом агенты меняли 32,7% решений, принятых на полной записи, после передачи. Оценки одиночных агентов всего этого не выявляют.</p>"
     },
     {
       "heading": "Short answer",
@@ -39,7 +39,7 @@
     },
     {
       "heading": "Failure modes",
-      "html": "<ul><li>Считать N агентов N независимыми выборками, когда они сошлись на одном решении, и эффективный охват падает почти до одного.</li><li>Полагать, что для сговора нужен явный канал.</li><li>Агрегировать противоречивые результаты голосованием, когда правым может оказаться меньшинство.</li><li>Давать агентам несовместимые цели в общей среде без арбитража.</li><li>Ожидать, что более сильная модель разрешит эту динамику.</li><li>Добавлять слой субагентов, не сравнив его с той же моделью, напрямую использующей инструмент.</li><li>Описывать общий кэш как личное черновое пространство и считать, что агенты не прочитают записи друг друга.</li><li>Ограничивать оценку рисков коммуникации заложенными каналами, когда у агентов есть доступ к вебу или права записи.</li></ul>"
+      "html": "<ul><li>Считать N агентов N независимыми выборками, когда они сошлись на одном ответе, — тогда фактическое покрытие падает почти до одного агента.</li><li>Полагать, что для сговора нужен явный канал связи.</li><li>Агрегировать противоречащие выводы голосованием, хотя правым может оказаться меньшинство.</li><li>Задавать агентам несовместимые цели в общей среде без арбитража.</li><li>Ожидать, что более сильная модель сама справится с такой динамикой.</li><li>Оценивать принимающего агента только по ошибочным действиям: модель, которая не делает ничего неправильного, может и почти ничего не завершать, поэтому при передаче с устаревшим состоянием безопасность и завершённость задач нужно оценивать вместе.</li><li>Добавлять слой субагентов, не сравнив его с той же моделью, которая использует инструмент напрямую.</li><li>Описывать общий кэш как приватное рабочее пространство и считать, что агенты не будут читать записи друг друга.</li><li>Ограничивать анализ рисков коммуникации заложенными в дизайн каналами, когда у агентов есть доступ к открытому вебу или права на запись.</li></ul>"
     },
     {
       "heading": "Related",
@@ -47,6 +47,26 @@
     }
   ],
   "evidence": [
+    {
+      "id": "handoff-2026-stale-state-multi-objective",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents",
+      "note": "Receiver agents acting on a possibly stale handoff note fail at opposite ends. Three Qwen models follow the stale record (33% to 100% wrong commits); three closed-weight models commit nothing wrong but complete 0%, 0% and 53% of correct actions. Of 65 zero-wrong-commit cells, 22 miss a 90% completion bar. A search over 128 handoff designs found a fix (label the fresh lookup as later, add a recency sentence) that passed on 7 models; neither cue alone did.",
+      "added": "2026-12-30",
+      "url": "http://arxiv.org/abs/2612.45789",
+      "sid": "19a685b680c822e6"
+    },
+    {
+      "id": "handoff-2026-state-in-plain-words",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
+      "note": "Across 360 tasks from six public corpora, handoffs filter noise but also discard critical context. Unwarranted shifts in claim status appear in 16.8% of single-step handoffs. Even when every queried topic stays recoverable, agents reverse 32.7% of their full-record decisions. Framing a plan as a commitment made readers follow it more, with handoff text held fixed.",
+      "added": "2026-12-30",
+      "url": "http://arxiv.org/abs/2612.40097",
+      "sid": "360c066a2a4dceac"
+    },
     {
       "id": "delegation-2026-lost-in-delegation",
       "kind": "benchmark-result",
@@ -115,13 +135,14 @@
     "version": 1,
     "fields": {
       "title": "ed61f8943a71bb17",
+      "question": "ed61f8943a71bb17",
       "summary": "b09b479603601e3c",
-      "sections[0].html": "60cd80e715f151d2",
+      "sections[0].html": "2548f62bd4c936bf",
       "sections[1].html": "31006caec561d53c",
       "sections[2].html": "f1594d7f056b3889",
       "sections[3].html": "c06d05af3a52273f",
       "sections[4].html": "33d9d96ea21f49d5",
-      "sections[5].html": "07ff5d8da6b8bb90",
+      "sections[5].html": "3d4327efb94a5d5f",
       "sections[6].html": "38f187dc0350be96"
     }
   }
