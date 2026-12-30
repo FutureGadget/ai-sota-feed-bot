@@ -2,116 +2,110 @@
 
 Focus: AI Platform Engineering
 
-## 1. elemental-agent-skills: The 3 elemental agent skills: design-principles, project-goals, empirical-research — one closed loop for autonomous agents
+## 1. paper-broadside: 岸舰导弹-向海军论文开炮！ | Paper Broadside · Open research evidence registry
 - Type: news | Source: skill_radar_launches
-- URL: https://github.com/frankchu91/elemental-agent-skills
-- Score: 4.016 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, codex, claude code.
+- URL: https://github.com/stlin256/paper-broadside
+- Score: 3.943 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
 ## 2. REDKNOT-MLA: Cross-Prefix Deep-State Reuse for Multi-Agent Systems on DeepSeek-V4.1-Flash
 - Type: paper | Source: arxiv_cn_open_weight_reports
 - URL: http://arxiv.org/abs/2612.46785v1
-- Score: 3.35 | Reliability: 1.0
+- Score: 3.281 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, evaluation, claude code.
 
-## 3. Production Guardrails from Shipping AI Video Adapters to Open-Source Editors
-- Type: news | Source: hackernews_ai
-- URL: https://wyun100.github.io/ai-video-mcp-cookbook/posts/6-production-guardrails-from-shipping-ai-video-adapters-to-open-source-editors/
-- Score: 3.134 | Reliability: 1.0
-- Why it matters: 
-
-## 4. VividWorld: Agentic Generation of Explorable and Dynamic 3D Worlds
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.46643v1
-- Score: 3.13 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic, eval.
-
-## 5. HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services
-- Type: paper | Source: huggingface_daily_papers
-- URL: https://arxiv.org/abs/2612.43893
-- Score: 3.088 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness.
-
-## 6. Getting locked in to a single model provider for anything remotely mission critical is one of the silliest things you…
-- Type: opinion | Source: x_hwchase17
-- URL: https://x.com/hwchase17/status/2138135708644917566
-- Score: 2.784 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, codex.
-
-## 7. Google warned top AI model, now raided by hackers, could cause 'harm at scale'
-- Type: news | Source: hackernews_ai
-- URL: https://www.abc.net.au/news/2026-12-30/stolen-google-gemini-ai-hydrogen-carbon-codes-warning/107545856
-- Score: 2.679 | Reliability: 1.0
-- Why it matters: 
-
-## 8. Google says cutting-edge AI code stolen in Christmas hack
-- Type: news | Source: hackernews_ai
-- URL: https://www.bbc.co.uk/news/articles/cw3dd82971jgo
-- Score: 2.658 | Reliability: 1.0
-- Why it matters: 
-
-## 9. From Requests to Programs: Agent-Aware Scheduling in vLLM-Router
-- Type: news | Source: vllm_blog
-- URL: https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling
-- Score: 2.611 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 10. It's time to fix your agent verification loop
-- Type: news | Source: warp_blog
-- URL: https://www.warp.dev/blog/fix-your-agent-verification-loop
-- Score: 2.35 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 11. Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input
+## 3. Does Difficulty Survive Rewording? Formulation Sensitivity of LLM Difficulty Representations
 - Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.46915v1
-- Score: 2.885 | Reliability: 1.0
+- URL: http://arxiv.org/abs/2612.46852v1
+- Score: 2.897 | Reliability: 1.0
+- Why it matters: Matches feed focus: evaluation.
+
+## 4. Clew: Using Predicted Flag Effects to Reduce Code Size
+- Type: paper | Source: arxiv_cs_lg
+- URL: http://arxiv.org/abs/2612.47047v1
+- Score: 2.874 | Reliability: 1.0
 - Why it matters: Matches feed focus: eval.
 
-## 12. ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.47041v1
-- Score: 2.87 | Reliability: 1.0
-- Why it matters: 
-
-## 13. some fun stats from my new project! it's all managed in Grok @build, with me still quite in the loop with the main…
-- Type: opinion | Source: x_poteto
-- URL: https://x.com/poteto/status/2137749795133354178
-- Score: 2.143 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
-
-## 14. vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms
-- Type: news | Source: vllm_blog
-- URL: https://vllm.ai/blog/2026-12-29-vime-v0-4-0
-- Score: 2.112 | Reliability: 1.0
-- Why it matters: 
-
-## 15. Getting the most out of Opus 5.6
-- Type: news | Source: claude_dev_blog
-- URL: https://claude.dev/blog/getting-the-most-out-of-opus-5-6/
-- Score: 1.626 | Reliability: 1.0
-- Why it matters: 
-
-## 16. Bringing real-time security oversight to AI agents
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
-- Score: 1.609 | Reliability: 1.0
+## 5. add langsmith sandboxes to the $10 playtest benchmark. happy to help get the browser and game dependencies set up so…
+- Type: opinion | Source: x_hwchase17
+- URL: https://x.com/hwchase17/status/2138067894256996534
+- Score: 2.762 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 17. codex 0.181.0-alpha.29
-- Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.29
-- Score: 1.264 | Reliability: 1.0
-- Why it matters: Matches feed focus: codex.
-
-## 18. langgraph-checkpoint-postgres==3.3.1
-- Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1
-- Score: 1.229 | Reliability: 1.0
+## 6. Alibaba Launches Qwen-Image-3.5 for Long Chains of Edits
+- Type: news | Source: search_cn_open_weight_labs
+- URL: https://news.google.com/rss/articles/CBMilAFBVV95cUxQOVBrd3NGMlU2cDNaRVdwRzFVQXEyNHVnQllLRkt5cjdSdlU2eGJtNVp3blVYY0t5YlA3dURFTWhYTkpISFVUUmpvSm9KYXBYbmRXOG12NFJ1M1Nsc3JZYVV2X1cyalBHTmlGQ1pOWlJURnhaT282OHJOcTJDY2dPeWVGbjIxTVdvWERDUk1BMmRWWTJo?oc=5
+- Score: 2.687 | Reliability: 1.0
 - Why it matters: 
 
-## 19. vllm v0.36.0
+## 7. From Requests to Programs: Agent-Aware Scheduling in vLLM-Router
+- Type: news | Source: vllm_blog
+- URL: https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling
+- Score: 2.592 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 8. vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms
+- Type: news | Source: vllm_blog
+- URL: https://vllm.ai/blog/2026-12-29-vime-v0-4-0
+- Score: 2.094 | Reliability: 1.0
+- Why it matters: 
+
+## 9. Modal-Bench: measuring coding agent performance on production cloud workloads
+- Type: news | Source: modal_blog
+- URL: https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads
+- Score: 1.875 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 10. Getting the most out of Opus 5.6
+- Type: news | Source: claude_dev_blog
+- URL: https://claude.dev/blog/getting-the-most-out-of-opus-5-6/
+- Score: 1.623 | Reliability: 1.0
+- Why it matters: 
+
+## 11. Bounded Visual-Token Memory for Streaming VLMs: Structural Priors, Granularity, and Readout Dilution
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.47016v1
+- Score: 2.86 | Reliability: 1.0
+- Why it matters: Matches feed focus: evaluation.
+
+## 12. Darija-IFEval: A Human-Reviewed Benchmark for Instruction Following in Moroccan Arabic
+- Type: paper | Source: arxiv_llm_reliability
+- URL: http://arxiv.org/abs/2612.46787v1
+- Score: 2.753 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
+
+## 13. Bringing real-time security oversight to AI agents
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
+- Score: 1.606 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 14. Dedicated cryptanalysis safeguards for Gemini
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/
+- Score: 1.596 | Reliability: 1.0
+- Why it matters: 
+
+## 15. codex 0.181.0-alpha.31
+- Type: release | Source: openai_codex_releases
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.31
+- Score: 1.284 | Reliability: 1.0
+- Why it matters: Matches feed focus: codex.
+
+## 16. langgraph-checkpoint-postgres==3.3.1
+- Type: release | Source: langgraph_releases
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1
+- Score: 1.19 | Reliability: 1.0
+- Why it matters: 
+
+## 17. vllm v0.36.0
 - Type: release | Source: vllm_releases
 - URL: https://github.com/vllm-project/vllm/releases/tag/v0.36.0
-- Score: 0.979 | Reliability: 1.0
+- Score: 0.975 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, claude code.
+
+## 18. claude-agent-sdk-python v0.2.205
+- Type: release | Source: claude_agent_sdk_python_releases
+- URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.205
+- Score: 0.754 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
