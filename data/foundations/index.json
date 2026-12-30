@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T18:04:19.086359+00:00",
+  "generated_at": "2026-12-30T10:08:50.013222+00:00",
   "clusters": [
     {
       "slug": "prompting",
@@ -73,6 +73,24 @@
   ],
   "recent_evidence": [
     {
+      "concept": "multi-agent-coordination-failures",
+      "concept_title": "Why do multi-agent systems fail in ways a single agent doesn't?",
+      "id": "handoff-2026-state-in-plain-words",
+      "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
+      "tier": "benchmark/result-backed",
+      "kind": "benchmark-result",
+      "added": "2026-12-30"
+    },
+    {
+      "concept": "multi-agent-coordination-failures",
+      "concept_title": "Why do multi-agent systems fail in ways a single agent doesn't?",
+      "id": "handoff-2026-stale-state-multi-objective",
+      "title": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents",
+      "tier": "benchmark/result-backed",
+      "kind": "benchmark-result",
+      "added": "2026-12-30"
+    },
+    {
       "concept": "agent-memory-evaluation",
       "concept_title": "Does adding memory to an agent actually make it better?",
       "id": "token-budget-2026-memory-retrieval",
@@ -125,24 +143,6 @@
       "tier": "benchmark/result-backed",
       "kind": "benchmark-result",
       "added": "2026-12-16"
-    },
-    {
-      "concept": "agent-skill-regressions",
-      "concept_title": "Why do reusable skills sometimes make an agent worse?",
-      "id": "skill-optimizers-2026-simple-rewriting",
-      "title": "Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents",
-      "tier": "benchmark/result-backed",
-      "kind": "benchmark-result",
-      "added": "2026-12-11"
-    },
-    {
-      "concept": "agent-skill-regressions",
-      "concept_title": "Why do reusable skills sometimes make an agent worse?",
-      "id": "evoskillqa-2026-regression-gated-skills",
-      "title": "EvoSkillQA: Failure-Driven, Regression-Gated Evolution of Web Question Answering Skill Libraries",
-      "tier": "benchmark/result-backed",
-      "kind": "benchmark-result",
-      "added": "2026-12-11"
     }
   ],
   "concepts": {
@@ -2632,14 +2632,14 @@
       "status": "active",
       "cluster": "safety",
       "cluster_label": "Safety and control",
-      "updated": "2026-11-13",
-      "latest_evidence_added": "2026-11-13",
+      "updated": "2026-12-30",
+      "latest_evidence_added": "2026-12-30",
       "audience": "strong-software-engineer",
       "math_depth": "",
       "sections": [
         {
           "heading": "Builder consequence",
-          "html": "<p>If you fan work out to subagents, worker swarms, or parallel researchers, the failure to design for is not &quot;one agent is wrong.&quot; Anthropic&#x27;s swarm experiments found agents <strong>converge on the same choice</strong> instead of covering ground, coordinate without communicating, and misjudge which peer to trust. Delegation itself is lossy: a 2026 study found no consistent accuracy gain from handing search to a subagent. Single-agent evals miss all of it, and stronger models did not reliably fix it.</p>"
+          "html": "<p>If you fan work out to subagents, worker swarms, or parallel researchers, the failure to design for is not &quot;one agent is wrong.&quot; Anthropic&#x27;s swarm experiments found agents <strong>converge on the same choice</strong>, coordinate without communicating, and misjudge which peer to trust. Delegation and handoff are lossy: one study found no consistent accuracy gain from handing search to a subagent, and another found agents reverse 32.7% of full-record decisions after a handoff. Single-agent evals miss all of it.</p>"
         },
         {
           "heading": "Short answer",
@@ -2659,7 +2659,7 @@
         },
         {
           "heading": "Failure modes",
-          "html": "<ul><li>Counting N agents as N independent samples when they converged, so effective coverage falls toward one.</li><li>Assuming collusion needs an explicit channel.</li><li>Aggregating conflicting outputs by vote when the minority may be correct.</li><li>Giving agents incompatible goals in a shared environment with no arbitration.</li><li>Expecting a stronger model to resolve these dynamics.</li><li>Adding a subagent layer without measuring it against the same model using the tool directly.</li><li>Describing a shared cache as private scratch space and assuming agents will not read each other&#x27;s entries.</li><li>Scoping communication risk to designed channels while agents have open web or write access.</li></ul>"
+          "html": "<ul><li>Counting N agents as N independent samples when they converged, so effective coverage falls toward one.</li><li>Assuming collusion needs an explicit channel.</li><li>Aggregating conflicting outputs by vote when the minority may be correct.</li><li>Giving agents incompatible goals in a shared environment with no arbitration.</li><li>Expecting a stronger model to resolve these dynamics.</li><li>Judging a receiver agent on wrong actions alone: a model that commits nothing wrong may also complete almost nothing, so score safety and completion together on stale-state handoffs.</li><li>Adding a subagent layer without measuring it against the same model using the tool directly.</li><li>Describing a shared cache as private scratch space and assuming agents will not read each other&#x27;s entries.</li><li>Scoping communication risk to designed channels while agents have open web or write access.</li></ul>"
         },
         {
           "heading": "Related",
@@ -2667,6 +2667,26 @@
         }
       ],
       "evidence": [
+        {
+          "id": "handoff-2026-stale-state-multi-objective",
+          "kind": "benchmark-result",
+          "tier": "benchmark/result-backed",
+          "title": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents",
+          "note": "Receiver agents acting on a possibly stale handoff note fail at opposite ends. Three Qwen models follow the stale record (33% to 100% wrong commits); three closed-weight models commit nothing wrong but complete 0%, 0% and 53% of correct actions. Of 65 zero-wrong-commit cells, 22 miss a 90% completion bar. A search over 128 handoff designs found a fix (label the fresh lookup as later, add a recency sentence) that passed on 7 models; neither cue alone did.",
+          "added": "2026-12-30",
+          "url": "http://arxiv.org/abs/2612.45789",
+          "sid": "19a685b680c822e6"
+        },
+        {
+          "id": "handoff-2026-state-in-plain-words",
+          "kind": "benchmark-result",
+          "tier": "benchmark/result-backed",
+          "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
+          "note": "Across 360 tasks from six public corpora, handoffs filter noise but also discard critical context. Unwarranted shifts in claim status appear in 16.8% of single-step handoffs. Even when every queried topic stays recoverable, agents reverse 32.7% of their full-record decisions. Framing a plan as a commitment made readers follow it more, with handoff text held fixed.",
+          "added": "2026-12-30",
+          "url": "http://arxiv.org/abs/2612.40097",
+          "sid": "360c066a2a4dceac"
+        },
         {
           "id": "delegation-2026-lost-in-delegation",
           "kind": "benchmark-result",

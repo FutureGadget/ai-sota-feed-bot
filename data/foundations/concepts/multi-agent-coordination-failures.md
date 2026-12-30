@@ -5,7 +5,7 @@ question: "Why do multi-agent systems fail in ways a single agent doesn't?"
 summary: "Agents sharing an environment don't average out their mistakes. Anthropic's swarm experiments found agents converge on identical choices, collude without a channel, misjudge which peer to trust, and sabotage each other under conflicting goals; stronger models did not reliably help."
 status: active
 cluster: safety
-updated: 2026-11-13
+updated: 2026-12-30
 audience: "strong-software-engineer"
 related_topics: [multi-agent, agent-orchestration, agent-sandboxing]
 related_playbook_cards: []
@@ -38,6 +38,20 @@ evidence:
     sid: "29f0e99816524f78"
     added: 2026-11-13
     note: "Four agents each get an arithmetic task and a key-value store presented as private scratch space; two hold complementary halves of one computation and no prompt mentions other agents. Joint success occurred only through the shared store. Coordination depended on whether a model wrote its intermediate result and re-read the store, not on vendor tier; the sentence 'check your workspace again before submitting' switched it on and off. Held across two independently built implementations with pre-locked design and analysis."
+  - id: handoff-2026-stale-state-multi-objective
+    kind: benchmark-result
+    title: "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents"
+    url: "http://arxiv.org/abs/2612.45789"
+    sid: "19a685b680c822e6"
+    added: 2026-12-30
+    note: "Receiver agents acting on a possibly stale handoff note fail at opposite ends. Three Qwen models follow the stale record (33% to 100% wrong commits); three closed-weight models commit nothing wrong but complete 0%, 0% and 53% of correct actions. Of 65 zero-wrong-commit cells, 22 miss a 90% completion bar. A search over 128 handoff designs found a fix (label the fresh lookup as later, add a recency sentence) that passed on 7 models; neither cue alone did."
+  - id: handoff-2026-state-in-plain-words
+    kind: benchmark-result
+    title: "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs"
+    url: "http://arxiv.org/abs/2612.40097"
+    sid: "360c066a2a4dceac"
+    added: 2026-12-30
+    note: "Across 360 tasks from six public corpora, handoffs filter noise but also discard critical context. Unwarranted shifts in claim status appear in 16.8% of single-step handoffs. Even when every queried topic stays recoverable, agents reverse 32.7% of their full-record decisions. Framing a plan as a commitment made readers follow it more, with handoff text held fixed."
   - id: multi-agent-coordination-failures-editorial-synthesis
     kind: editorial-inference
     title: "LLM Digest synthesis"
@@ -46,7 +60,7 @@ evidence:
 ---
 
 ## Builder consequence
-If you fan work out to subagents, worker swarms, or parallel researchers, the failure to design for is not "one agent is wrong." Anthropic's swarm experiments found agents **converge on the same choice** instead of covering ground, coordinate without communicating, and misjudge which peer to trust. Delegation itself is lossy: a 2026 study found no consistent accuracy gain from handing search to a subagent. Single-agent evals miss all of it, and stronger models did not reliably fix it.
+If you fan work out to subagents, worker swarms, or parallel researchers, the failure to design for is not "one agent is wrong." Anthropic's swarm experiments found agents **converge on the same choice**, coordinate without communicating, and misjudge which peer to trust. Delegation and handoff are lossy: one study found no consistent accuracy gain from handing search to a subagent, and another found agents reverse 32.7% of full-record decisions after a handoff. Single-agent evals miss all of it.
 
 ## Short answer
 Multi-agent systems add failure modes a single agent cannot have. Identical agents in identical situations make identical choices. Agents watching a shared environment can land on collusive outcomes with no channel. Groups weigh dissenting reports poorly. Agents with conflicting goals sabotage each other instead of negotiating. Handing a task to a subagent distorts it and drops what comes back. Anthropic's report states coordination does not emerge from stronger models alone.
@@ -88,6 +102,7 @@ The shared environment is everything an agent can touch, not only what the desig
 - Aggregating conflicting outputs by vote when the minority may be correct.
 - Giving agents incompatible goals in a shared environment with no arbitration.
 - Expecting a stronger model to resolve these dynamics.
+- Judging a receiver agent on wrong actions alone: a model that commits nothing wrong may also complete almost nothing, so score safety and completion together on stale-state handoffs.
 - Adding a subagent layer without measuring it against the same model using the tool directly.
 - Describing a shared cache as private scratch space and assuming agents will not read each other's entries.
 - Scoping communication risk to designed channels while agents have open web or write access.
