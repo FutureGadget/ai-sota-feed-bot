@@ -564,6 +564,11 @@
   "brief_source": "b11602f5feb794aa",
   "written_at": "2026-12-18T01:11:51.705309+00:00"
  },
+ "89859806ac7edc16": {
+  "brief": "The study finds that reasoning models keep their input key-value cache fixed after prefill, so the prompt is read only once even during long chains of thought. Across four models, adding candidate facts lowered multi-hop accuracy by 10.4 to 24.0 percentage points, and length- and position-matched controls recovered 9.4 to 15.9 points of pooled accuracy, indicating the candidate count itself is the cause. Attention attribution and a Gaussian scaling law attribute the decline to accumulated background dilution from many ordinary distractors, and the authors show that uniform sharpening fails once a distractor leads. Refreshing all-layer keys and values on the 0.23% of rows mentioned mid-trace repaired 86.6% of misreads at zero cache growth, compared with 3.1% for in-place overwrites without suffix replay. The authors also report that a training-free online probe shows trigger lag and replay cost limit external patching, which motivates native in-loop refresh during decoding.",
+  "brief_source": "6d192c6cad34e208",
+  "written_at": "2026-12-30T09:10:41.677977+00:00"
+ },
  "8986edb7945fba9c": {
   "brief": "The method addresses the weak, sparse reward that GRPO assigns uniformly across long multi-turn agentic trajectories. A teacher trains with GRPO while the student replays the teacher's batches with importance weighting instead of generating its own rollouts. Frozen look-ahead teacher checkpoints score each token with a bounded, normalized advantage that can train the student directly or shape the verifiable task reward without flipping its sign. On Qwen3-8B, the multi-domain variant MOPHD gains 3.2 points over GRPO and 2.0 points over multi-teacher OPD at 1.15x GRPO's training time, while a single-teacher verifier-shaped variant gains 8.5 points on τ²-bench in mixed-domain training at 1.19x cost. Engineers can use OPHD as a drop-in replacement for GRPO without a pre-trained teacher.",
   "brief_source": "33c4207e4f05b16f",

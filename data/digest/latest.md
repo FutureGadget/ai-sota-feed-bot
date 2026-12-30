@@ -5,95 +5,113 @@ Focus: AI Platform Engineering
 ## 1. elemental-agent-skills: The 3 elemental agent skills: design-principles, project-goals, empirical-research — one closed loop for autonomous agents
 - Type: news | Source: skill_radar_launches
 - URL: https://github.com/frankchu91/elemental-agent-skills
-- Score: 4.154 | Reliability: 1.0
+- Score: 4.016 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, codex, claude code.
 
 ## 2. REDKNOT-MLA: Cross-Prefix Deep-State Reuse for Multi-Agent Systems on DeepSeek-V4.1-Flash
 - Type: paper | Source: arxiv_cn_open_weight_reports
 - URL: http://arxiv.org/abs/2612.46785v1
-- Score: 3.454 | Reliability: 1.0
+- Score: 3.35 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, evaluation, claude code.
 
-## 3. MAS-World: Benchmarking Long-Horizon Multi-Agent Systems in a Shared Game World
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.46738v1
-- Score: 3.225 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 4. Hidden in the Picture: Can Agents Secretly Communicate Through Images?
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.46990v1
-- Score: 3.047 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
-
-## 5. Qwen-Audio-4-TTS Tops Both Arenas at $20 per 1M Characters
-- Type: news | Source: search_cn_open_weight_labs
-- URL: https://news.google.com/rss/articles/CBMie0FVX3lxTE1RWkdlUl9PWkVERjFjaXk3VzByVzJ4THZxWkt4cDBKVGNtQ0FtaHVKNlBiNjRWUUc3eG1mMXRjOWIzWE5KYUlQZUVXeUdWaEZCLW5lQmh4bVBUS0NtbzhuZUZNOENRd0lZcnN1TU81TFNiTEJSWmFDNk9LYw?oc=5
-- Score: 2.881 | Reliability: 1.0
+## 3. Production Guardrails from Shipping AI Video Adapters to Open-Source Editors
+- Type: news | Source: hackernews_ai
+- URL: https://wyun100.github.io/ai-video-mcp-cookbook/posts/6-production-guardrails-from-shipping-ai-video-adapters-to-open-source-editors/
+- Score: 3.134 | Reliability: 1.0
 - Why it matters: 
 
-## 6. add langsmith sandboxes to the $10 playtest benchmark. happy to help get the browser and game dependencies set up so…
+## 4. VividWorld: Agentic Generation of Explorable and Dynamic 3D Worlds
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.46643v1
+- Score: 3.13 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, eval.
+
+## 5. HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services
+- Type: paper | Source: huggingface_daily_papers
+- URL: https://arxiv.org/abs/2612.43893
+- Score: 3.088 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness.
+
+## 6. Getting locked in to a single model provider for anything remotely mission critical is one of the silliest things you…
 - Type: opinion | Source: x_hwchase17
-- URL: https://x.com/hwchase17/status/2138067894256996534
-- Score: 2.841 | Reliability: 1.0
+- URL: https://x.com/hwchase17/status/2138135708644917566
+- Score: 2.784 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, codex.
+
+## 7. Google warned top AI model, now raided by hackers, could cause 'harm at scale'
+- Type: news | Source: hackernews_ai
+- URL: https://www.abc.net.au/news/2026-12-30/stolen-google-gemini-ai-hydrogen-carbon-codes-warning/107545856
+- Score: 2.679 | Reliability: 1.0
+- Why it matters: 
+
+## 8. Google says cutting-edge AI code stolen in Christmas hack
+- Type: news | Source: hackernews_ai
+- URL: https://www.bbc.co.uk/news/articles/cw3dd82971jgo
+- Score: 2.658 | Reliability: 1.0
+- Why it matters: 
+
+## 9. From Requests to Programs: Agent-Aware Scheduling in vLLM-Router
+- Type: news | Source: vllm_blog
+- URL: https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling
+- Score: 2.611 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 7. It's time to fix your agent verification loop
+## 10. It's time to fix your agent verification loop
 - Type: news | Source: warp_blog
 - URL: https://www.warp.dev/blog/fix-your-agent-verification-loop
-- Score: 2.372 | Reliability: 1.0
+- Score: 2.35 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 8. some fun stats from my new project! it's all managed in Grok @build, with me still quite in the loop with the main…
+## 11. Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.46915v1
+- Score: 2.885 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
+
+## 12. ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.47041v1
+- Score: 2.87 | Reliability: 1.0
+- Why it matters: 
+
+## 13. some fun stats from my new project! it's all managed in Grok @build, with me still quite in the loop with the main…
 - Type: opinion | Source: x_poteto
 - URL: https://x.com/poteto/status/2137749795133354178
-- Score: 2.173 | Reliability: 1.0
+- Score: 2.143 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, eval.
 
-## 9. vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms
+## 14. vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms
 - Type: news | Source: vllm_blog
 - URL: https://vllm.ai/blog/2026-12-29-vime-v0-4-0
-- Score: 2.13 | Reliability: 1.0
+- Score: 2.112 | Reliability: 1.0
 - Why it matters: 
 
-## 10. Modal-Bench: measuring coding agent performance on production cloud workloads
-- Type: news | Source: modal_blog
-- URL: https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads
-- Score: 1.86 | Reliability: 1.0
+## 15. Getting the most out of Opus 5.6
+- Type: news | Source: claude_dev_blog
+- URL: https://claude.dev/blog/getting-the-most-out-of-opus-5-6/
+- Score: 1.626 | Reliability: 1.0
+- Why it matters: 
+
+## 16. Bringing real-time security oversight to AI agents
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
+- Score: 1.609 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 11. WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.47164v1
-- Score: 2.954 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 12. PixelWorld: Physically Consistent Video Generation with Pixel Programming
-- Type: paper | Source: huggingface_daily_papers
-- URL: https://arxiv.org/abs/2612.47147
-- Score: 2.938 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 13. Dedicated cryptanalysis safeguards for Gemini
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/
-- Score: 1.674 | Reliability: 1.0
-- Why it matters: 
-
-## 14. langgraph-checkpoint-postgres==3.3.1
-- Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1
-- Score: 1.239 | Reliability: 1.0
-- Why it matters: 
-
-## 15. codex 0.181.0-alpha.26
+## 17. codex 0.181.0-alpha.29
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.26
-- Score: 1.236 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.29
+- Score: 1.264 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 16. vllm v0.36.0
+## 18. langgraph-checkpoint-postgres==3.3.1
+- Type: release | Source: langgraph_releases
+- URL: https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1
+- Score: 1.229 | Reliability: 1.0
+- Why it matters: 
+
+## 19. vllm v0.36.0
 - Type: release | Source: vllm_releases
 - URL: https://github.com/vllm-project/vllm/releases/tag/v0.36.0
-- Score: 0.983 | Reliability: 1.0
+- Score: 0.979 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, claude code.
