@@ -2,128 +2,104 @@
 
 Focus: AI Platform Engineering
 
-## 1. Show HN: Agent Deck: control deck for AI coding agents (queue, tokens, verified)
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/may215/agent-deck
-- Score: 3.663 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 2. free-heygen-avatar: Train a talking-head avatar on your own video and render voiceovers locally
+## 1. unslop-ui: A skill with 50 checks for finding and fixing what makes an interface look AI-generated
 - Type: news | Source: skill_radar_launches
-- URL: https://github.com/sanskarprajapati/free-heygen-avatar
-- Score: 3.657 | Reliability: 1.0
+- URL: https://github.com/una/unslop-ui
+- Score: 4.093 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 3. Browsie – Logged-in browsers for AI agents, with phone takeover
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/mahdidaemon/browsie
-- Score: 3.546 | Reliability: 1.0
+## 2. data-broker-opt-out-skill: A Claude skill that finds data brokers and people-search sites exposing your personal information, then helps you opt out
+- Type: news | Source: skill_radar_launches
+- URL: https://github.com/ghostayame/data-broker-opt-out-skill
+- Score: 3.809 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 4. FlowReplay – Record and replay AI agent tool calls
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/Gonzaa21/flowreplay
-- Score: 3.487 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 5. Bounded Observation and Evidence-Strength Matching in Automated Web Testing
+## 3. Democratizing AI Safety Training: A Framework for Federated Inference Guardrail Deployed on Language Models
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.46261v1
-- Score: 2.771 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness.
+- URL: http://arxiv.org/abs/2612.47121v1
+- Score: 3.698 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 6. ForenEvolve: Hypothesis-Driven Program Evolution for AI-Generated Image Detection
-- Type: paper | Source: huggingface_daily_papers
-- URL: https://arxiv.org/abs/2612.47029
-- Score: 2.723 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic.
+## 4. REDKNOT-MLA: Cross-Prefix Deep-State Reuse for Multi-Agent Systems on DeepSeek-V4.1-Flash
+- Type: paper | Source: arxiv_cn_open_weight_reports
+- URL: http://arxiv.org/abs/2612.46785v1
+- Score: 2.893 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, evaluation, claude code.
 
-## 7. Software Factories Are a Discipline, Not a Technology | Massimo Re Ferre, AWS
+## 5. DuoRUA: Full-Duplex Human-Robot Interaction While Acting
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.46803v1
+- Score: 2.615 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 6. Software Factories Are a Discipline, Not a Technology | Massimo Re Ferre, AWS
 - Type: video | Source: ai_native_dev
 - URL: https://youtu.be/wiK2SV3gkCo
-- Score: 2.575 | Reliability: 0.792
+- Score: 2.557 | Reliability: 0.833
 - Why it matters: Matches feed focus: agent.
 
-## 8. Towards Efficient Consistency Models via Variance-Reduced Distillation
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.47028v1
-- Score: 2.524 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
-
-## 9. Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search
+## 7. Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search
 - Type: news | Source: infoq_ai_ml
 - URL: https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 2.475 | Reliability: 1.0
+- Score: 2.454 | Reliability: 1.0
 - Why it matters: Matches feed focus: eval.
 
-## 10. Getting locked in to a single model provider for anything remotely mission critical is one of the silliest things you…
+## 8. Getting locked in to a single model provider for anything remotely mission critical is one of the silliest things you…
 - Type: opinion | Source: x_hwchase17
 - URL: https://x.com/hwchase17/status/2138135708644917566
-- Score: 2.432 | Reliability: 1.0
+- Score: 2.292 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, codex.
 
-## 11. False Witnesses: When Irrelevant Facts Change Transformer Answers
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.47085v1
-- Score: 2.514 | Reliability: 1.0
-- Why it matters: 
+## 9. some fun stats from my new project! it's all managed in Grok @build, with me still quite in the loop with the main…
+- Type: opinion | Source: x_poteto
+- URL: https://x.com/poteto/status/2137749795133354178
+- Score: 2.218 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
 
-## 12. Unlocking Precomputation for Temporal Link Prediction
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.47049v1
-- Score: 2.505 | Reliability: 1.0
-- Why it matters: Matches feed focus: evaluation.
-
-## 13. vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms
+## 10. vime v0.4.0 — High-Performance, Reliable RL Training Across Hardware Platforms
 - Type: news | Source: vllm_blog
 - URL: https://vllm.ai/blog/2026-12-29-vime-v0-4-0
-- Score: 2.043 | Reliability: 1.0
+- Score: 1.971 | Reliability: 1.0
 - Why it matters: 
 
-## 14. Getting the most out of Opus 5.6
-- Type: news | Source: claude_dev_blog
-- URL: https://claude.dev/blog/getting-the-most-out-of-opus-5-6/
-- Score: 1.615 | Reliability: 1.0
+## 11. Neural Network Programming Across Architectures and Modalities
+- Type: paper | Source: arxiv_cs_lg
+- URL: http://arxiv.org/abs/2612.46933v1
+- Score: 2.544 | Reliability: 1.0
 - Why it matters: 
 
-## 15. Bringing real-time security oversight to AI agents
+## 12. When and How to Apply Visual Instructions for Vision-Language-Action Models
+- Type: paper | Source: arxiv_cs_lg
+- URL: http://arxiv.org/abs/2612.46896v1
+- Score: 2.513 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
+
+## 13. Bringing real-time security oversight to AI agents
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
-- Score: 1.595 | Reliability: 1.0
+- Score: 1.598 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 16. Dedicated cryptanalysis safeguards for Gemini
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/
-- Score: 1.466 | Reliability: 1.0
-- Why it matters: 
-
-## 17. codex 0.181.0-alpha.33
+## 14. codex 0.181.0-alpha.28
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33
-- Score: 1.294 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.28
+- Score: 1.136 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 18. langgraph-checkpoint-postgres==3.3.1
-- Type: release | Source: langgraph_releases
-- URL: https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1
-- Score: 1.136 | Reliability: 1.0
-- Why it matters: 
-
-## 19. claude-agent-sdk-python v0.2.205
+## 15. claude-agent-sdk-python v0.2.205
 - Type: release | Source: claude_agent_sdk_python_releases
 - URL: https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.205
-- Score: 0.733 | Reliability: 1.0
+- Score: 0.696 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 20. Release 2.76.0 corresponding to NGC container 26.12
+## 16. Release 2.76.0 corresponding to NGC container 26.12
 - Type: release | Source: triton_releases
 - URL: https://github.com/triton-inference-server/server/releases/tag/v2.76.0
-- Score: 0.694 | Reliability: 1.0
+- Score: 0.693 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 21. claude-code v2.1.358
+## 17. claude-code v2.1.358
 - Type: release | Source: claude_code_releases
 - URL: https://github.com/anthropics/claude-code/releases/tag/v2.1.358
-- Score: 0.657 | Reliability: 1.0
+- Score: 0.621 | Reliability: 1.0
 - Why it matters:
