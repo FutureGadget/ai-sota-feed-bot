@@ -154,6 +154,11 @@
   "brief_source": "c2ce357da65435fd",
   "written_at": "2026-12-10T22:08:59.735654+00:00"
  },
+ "939bfdc5f3ce81fe": {
+  "brief": "The framework warps the input video into novel viewpoints using an off-the-shelf geometry foundation model, producing partial but spatially aligned conditions. An adapted video diffusion model then completes these views, and hand motion is recovered from the resulting cross-view representations. Rather than detecting and cropping hands, the estimator uses sparse 2D joint anchors for localization and decodes unified MANO parameters. To offset scarce multi-view training data, the authors mix limited multi-view data with larger monocular supervision, which the paper says improves cross-view and temporal modeling. The authors report superior results under severe occlusion and generalization to diverse in-the-wild interaction scenarios.",
+  "brief_source": "9fdcc1f594e0ed42",
+  "written_at": "2026-12-30T03:09:39.501230+00:00"
+ },
  "93b7b93175665666": {
   "brief": "Download counts on Hugging Face have long served as the main adoption measure for open models, but the author argues they have become muddled. Every HTTP GET or HEAD request to a query file is counted as a download, so one model can be tallied differently depending on its files. A tooling change now makes Transformers and vLLM calls to model.from_pretrained pass a resolve_revision flag that skips counting cached models, which has lowered totals, largely from automated CI/CD traffic. Downloads have slowed overall while adoption of local models in the GGUF format has risen sharply. The author says the Relative Adoption Metric helps control for the tendency of small models to outpace large ones.",
   "brief_source": "6cba32abe1b8aba0",
@@ -463,6 +468,11 @@
   "brief": "The paper presents UREA, an agent that reads chemical synthesis papers by cross-referencing figures, tables and text while keeping a shared compound ledger. A deterministic chemistry compiler turns those definitions into structured records, with structural validation, evidence pointers and a count check against an upfront inventory to catch silently dropped reactions. After correcting the benchmark's reference annotations, UREA scores 89.73 structure-matching F1 on whole-document reaction extraction, and the authors report that reasoning effort causes the largest performance variation across ablations. Adapted with task-specific prompts to standalone molecular recognition, the same reader outperforms MinerU.Chem in image-based review across 500 development images. For engineers, the result shows that separating flexible multimodal interpretation from an explicit, verifiable record-commitment step can make document-grounded extraction more faithful.",
   "brief_source": "bc2585df69af4060",
   "written_at": "2026-12-21T07:10:04.001666+00:00"
+ },
+ "9864e36c6050f142": {
+  "brief": "The paper addresses semantic and temporal inconsistencies in generated videos by adding an explicit reflection and correction step to generation, a paradigm it calls Reflective Video Generation. It presents ReKey-Bench, which covers keyframe verification, rectification, and downstream video improvement, and finds that existing vision-language models may miss visual errors or make rectifications that break the keyframe plan. The proposed ReKey agent is trained by on-policy self-distillation against a frozen teacher that receives question-answer-evidence context. Reported results show a 13.3-point gain in keyframe verification F1 and a 15.9-point gain in rectification score over Qwen3.5, with consistent improvements on T2V-CompBench and VBench-2.0.",
+  "brief_source": "9903e9469c2c63a4",
+  "written_at": "2026-12-30T03:09:26.920133+00:00"
  },
  "987119a931c579a4": {
   "brief": "Lattice turns a single request to a user's Claude Code into local agents running in tmux panes or large campaigns of hundreds or thousands of units spread across sandboxes in the user's own Modal, Daytona or E2B account. Campaign units are balanced across the Claude and ChatGPT subscriptions or API keys the user signs in with, and every agent appears in one live grid showing progress and live spend. Each unit writes a one-line answer and findings to a shared workspace that the next round reads. Installation requires macOS or Linux, tmux 3.3 or later, and Claude Code, with a install script that verifies release binaries against SHA256SUMS and needs no sudo. The project is built on fleet by Sturla Bragason, and its license is MIT.",
