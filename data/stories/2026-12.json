@@ -17408,6 +17408,31 @@
   "type": "news",
   "url": "https://www.warp.dev/blog/next-hard-problems-software-engineering"
  },
+ "4b84570caa5c84fd": {
+  "also_covered": [
+   {
+    "source": "arxiv_cs_lg",
+    "title": "Discovering Efficient Formulas from Code World Models",
+    "url": "http://arxiv.org/abs/2612.47064v1"
+   }
+  ],
+  "first_seen": "2026-12-30T23:09:45.312946+00:00",
+  "id": "e62e0c365c8c4810",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.47064.png",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-28T19:00:00+00:00",
+  "sid": "4b84570caa5c84fd",
+  "source": "huggingface_daily_papers",
+  "summary": "Frontier coding agents increasingly build interactive three-dimensional worlds, games, and procedural videos as standalone single-file HTML programs in Three.js, WebGL2, and OpenGL Shading Language (GLSL). Without external asset files or precomputed lookup textures, these world modeling codes simulate classical, quantum, and relativistic physical laws directly at runtime. Yet when closed-form expressions are unknown or unstable in single-precision shaders, coding models fall back to coarse numerical loops such as Newton iteration, Riemann quadrature, and fixed-step trajectory integration. These runtime loops inflate arithmetic cost. They also introduce discretization banding, horizon staircases, and secular trajectory drift. We study automatic discovery of closed-form analytical laws from executable world modeling codes. Our autonomous neuro-symbolic agent mines physical simulation loops from open-source worlds and synthesizes converged continuum reference solvers. It verifies dimensionless coordinate reductions via a nearest-neighbor sufficiency test, actively samples curved singular boundaries, and pairs symbolic regression with interval-arithmetic pole certification. Evaluated across 3,183 standalone single-HTML repositories and 32 physical kernels in eight domains, our discovered formulas cut arithmetic cost by over an order of magnitude while surpassing the continuum accuracy of the original finite-step loops on over half of all tasks. Dropping certified formulas back in",
+  "summary_1line": "Researchers present an autonomous neuro-symbolic agent that discovers closed-form physics formulas to replace numerical loops in single-file HTML world-modeling shader code.",
+  "title": "Discovering Efficient Formulas from Code World Models",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.47064",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "4b9e8f7c49ad640f": {
   "first_seen": "2026-12-16T15:07:13.943387+00:00",
   "id": "d7c6aaa33eb30b3a",
@@ -31186,6 +31211,18 @@
   "type": "news",
   "url": "https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "84a52373b65407cc": {
+  "first_seen": "2026-12-30T23:09:45.312946+00:00",
+  "id": "640abdfa9e3de28e",
+  "published": "2026-12-29T17:44:34+00:00",
+  "sid": "84a52373b65407cc",
+  "source": "arxiv_cs_cl",
+  "summary": "We study state tracking where tokens name group elements and targets depend on their running product. We prove that some continuous stack of $d$ linear-recurrent layers with given block sizes decides a finite group if and only if it has a subgroup chain of length $d$ whose successive coset actions are quotients of finite groups of orthogonal matrices with these block sizes; uniformly decaying blocks add nothing, and simultaneously triangularizable transitions, such as Mamba-3's commuting ones, leave exactly the solvable groups of derived length at most $d$. For rigid motions the least number of triangular levels of an exact tracker with a write is one for the start seen from the moving frame, two for the world-frame position. Orbit layers have one level of rotation blocks (Orbit-O) or two with a coupling (Orbit-T). Trained without decay, one layer solves $A_5$ and $S_5$ at the least rotation block sizes, and only Orbit-T is accurate on the world-frame position. In 250M- and 500M-parameter language models, Orbit-O with commuting blocks, block-wise decays, gates and Mamba-3's MIMO lift has the lowest test loss, 0.0071 and 0.0018 nats below Mamba-3 MIMO and further below Gated DeltaNet-2. Without the lift, non-commuting blocks give no lower loss.",
+  "summary_1line": "The paper proves which group-tracking tasks a stack of linear-recurrent layers can solve, using subgroup chains and orthogonal block actions, and introduces Orbit layers that outperform Mamba-3 MIMO in 250M and 500M language models.",
+  "title": "Orbit: State Tracking with Orthogonal and Triangular State-Space Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.47027v1"
  },
  "84aad591560331d6": {
   "content_excerpt": "Agents increasingly need to improve their behavior on complex tasks through repeated execution, evaluation, and adaptation. However, improvement attempts are often treated as individual steps, leaving limited persistent knowledge of which modifications were tried, why they were proposed, and what consequences they produced. We propose MEM-GEPA, an experience-driven extension of GEPA that introduces a persistent Mutation Experience Memory (MEM) to record structured parent-child mutation experiences. Each experience captures the parent instruction, the reflection motivating the mutation, the resulting textual change, its outcome, and the observed objective changes. Relevant experiences are retrieved during subsequent reflection, enabling the optimization process to build on previous mutation attempts rather than treating each mutation as an isolated step. We evaluate MEM-GEPA on four benchmarks and an interactive multi-step tool-using agent in NVIDIA NeMo Gym. In benchmarks, MEM-GEPA achieves higher test scores than GEPA in several settings of models and tasks, although its benefits vary between models and tasks. In the interactive agent experiment, MEM-GEPA achieves a mean validation score of 86.67%, compared with 82.78% for GEPA, at their respective best-performing rollout checkpoints across three independent runs. These results suggest that persistent optimization experience can improve the evolution of LLM-based agents, while highlighting the dependence of its effectiveness",
@@ -58005,13 +58042,18 @@
  "f53d3a8f21c171ce": {
   "first_seen": "2026-12-30T22:12:05.404636+00:00",
   "id": "38825a7e98e82c32",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-30T19:09:00+00:00",
   "sid": "f53d3a8f21c171ce",
   "source": "x_badlogicgames",
+  "summary": "subagents in pi roam are quite different imo. they can move to any of your connectrd machines mid session, change their own model (or have it changed by the orchestrator), can have their toolsets modified ad-hoc mid session, can be invoked from codemode, can talk to each other, they can start with clean context, or be forked from the main agent, and last but not least, you can just open them and talk to them like with any other session. actually much more to say about pi roams subagents. really need to write that blog post... Quoting Naz (@nothingto12): Impressed with the subagent implementation for @pidotdev Pi Roam. It feels really \"T3 Code\"-y in how it orchestrates its subagents across multiple providers. Really neat! (https://x.com/nothingto12/status/2138319717588984137)",
   "summary_1line": "Mario Zechner argues that subagents in pi roam differ from typical ones, listing features like mid-session machine moves, model and toolset changes, codemode invocation, clean or forked context, and direct conversation, while replying to Naz's praise.",
   "title": "subagents in pi roam are quite different imo. they can move to any of your connectrd machines mid session, change their…",
   "type": "opinion",
-  "url": "https://x.com/badlogicgames/status/2138351666357248051"
+  "url": "https://x.com/badlogicgames/status/2138351666357248051",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "f53f7dea142509e5": {
   "first_seen": "2026-12-29T17:05:59.074932+00:00",

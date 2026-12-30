@@ -1,181 +1,159 @@
 {
-  "date": "2026-12-29",
-  "title": "ИИ за день, 29 декабря: модель вызывает инструменты, пока слушает",
-  "generated_at": "2026-12-29T22:16:02Z",
+  "date": "2026-12-30",
+  "title": "ИИ за день, 30 декабря: TPU и цены AWS изменились",
+  "generated_at": "2026-12-30T22:16:02Z",
   "intro": [
-    "MiniCPM-o 5.5 вызывает инструменты прямо во время приёма входа через vLLM-Omni Realtime. Клиенту нужно проверять вызовы каждую секунду входа, а не после первого аудиофрагмента.",
-    "По данным vLLM, запросы агентов ждали в очереди почти 20 секунд при 95% попаданий в кэш. Бенчмарк песочниц показал, что в microVM дорого не запуск, а файловый ввод-вывод в общем каталоге."
+    "Облачный бэкенд TPU для vLLM-Omni и отмена скидок AWS на новые резервы ИИ меняют то, где работают мощности для инференса и сколько они стоят. Kimi K3.2 Flash также получила серверлесс-хостинг.",
+    "На стороне агентов повторяется тема проверки: Warp, Strands и новая панель говорят, что результат появляется быстрее, чем доверие к нему."
   ],
   "highlights": [
-    "MiniCPM-o 5.5 выдаёт вызовы инструментов во время приёма звука; клиент, который ждёт аудио, может их пропустить.",
-    "Kimi K3.2 Flash, по сообщениям, стоит $0,30 за вход при контексте в 1M токенов (из вторых рук).",
-    "vLLM-Router сократил время до первого токена с 21,23 до 15,65 с при тех же 95% попаданий в кэш.",
-    "MAGI-2 на vLLM-Omni сэкономила 84,01 GiB памяти GPU с экспертами в NVFP4.",
-    "В песочницах microVM распаковка файлов занимает около 2,6 с на блочном устройстве и до 86,8 с через virtiofs.",
-    "Aperture детерминированно проверяет pull request'ы агентов, включая ослабленные тесты."
+    "vLLM-Omni работает на TPU v7x без изменений через vllm-omni-torchtpu 0.34.0.",
+    "AWS больше не даёт скидки на новые EC2 Capacity Blocks и SageMaker Flexible Training Plans.",
+    "В бенчмарке провайдеров Baseten вернул 429 на 1 879 запросов, а OpenRouter дошёл до 131 072 токенов.",
+    "Warp: сначала почините цикл проверки агента, потом доверяйте отчётам о готовности к слиянию.",
+    "Исследователи METR в Anthropic предупредили о риске необнаруженных скрытых внутренних развёртываний."
   ],
-  "article_count": 56,
+  "article_count": 49,
   "categories": [
     {
-      "name": "Изменения в моделях и API",
-      "slug": "model-and-api-changes",
-      "summary": "MiniCPM-o 5.5 вызывает инструменты посреди потока в vLLM-Omni. Цена Kimi K3.2 Flash и десктопный клиент DeepSeek Harness пришли в пересказах из вторых рук.",
+      "name": "Изменения в инференсе и ценах",
+      "slug": "serving-and-pricing-changes",
+      "summary": "vLLM-Omni работает на TPU без изменений, у Kimi K3.2 Flash появился серверлесс-хост, а AWS убрала согласованные скидки на новые резервы ИИ. Один бенчмарк показывает, во что обходятся сбои при нагрузке в 39 000 токенов.",
       "articles": [
         {
-          "title": "MiniCPM-o 5.5 вызывает инструменты, пока слушает; сервинг через vLLM-Omni Realtime",
-          "summary": "На каждую секунду входа модель принимает два решения: говорить ли и вызывать ли инструмент. Клиент, который ждёт первый аудиофрагмент перед проверкой вызовов, может пропустить запрос.",
+          "title": "Представляем бэкенд Cloud TPU для vLLM-Omni: генерация изображений и видео",
+          "summary": "vllm-omni-torchtpu 0.34.0 запускает конвейеры и планировщики vLLM-Omni на TPU v7x (Ironwood) без изменений — первый путь на TPU для генерации изображений и видео.",
           "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-29-minicpm-o-5-5",
-          "published": "Tue, 29 Dec 2026 00:00:00 GMT",
-          "topic": "tool-use",
-          "do_this": "Проверять события вызова инструментов в каждой односекундной единице сессии vLLM-Omni Realtime и держать список инструментов неизменным всю сессию",
-          "do_this_quote": "If a client waits for the first audio chunk before checking for tool calls, it can miss a request entirely. ... Keep slot_protocol enabled, omit initial_user_text and keep the tool list fixed for the session."
-        },
-        {
-          "title": "API Kimi K3.2 Flash запущен: $0,30 за вход, контекст 1M токенов",
-          "summary": "Сообщение из вторых рук от OrcaRouter: $0,30 за единицу входа и окно в 1M токенов. Перед переключением трафика единицу и тариф нужно сверить на странице цен Moonshot.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "OrcaRouter",
-          "publisher_domain": "orcarouter.ai",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9aNE9yQ2d4b1BVT2x5UHo4NnFZNjFWMzgwRVpJbTFaZE1VandaZTA4WmxpendRMmM4NUs5SXVYOFdlVU9lRGdGR0kzVEFCcDF4TlFoVzRVdWdXX1lxUHdJMjBobjd3dw?oc=5",
-          "published": "Mon, 28 Dec 2026 19:31:23 GMT",
-          "topic": "cost-controls"
-        },
-        {
-          "title": "DeepSeek Harness выпустила официальный десктопный клиент для Linux",
-          "summary": "По данным 36Kr, клиент для Linux не требует настройки окружения и позволяет распределять работу между несколькими моделями. Отдельное сообщение добавляет к v0.4.0-rc.1 сборки Linux AppImage и Windows ARM64.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "36Kr",
-          "publisher_domain": "eu.36kr.com",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9oLWRPN011V1NQN09FdmdRemhiVW9sMlZJbEY5bnNxMHZ4TzNSZEtmMDlHT01LX2RkZ3NPckZLNjdrbHhTRXl0cm9wbnpuNmplZ3pN?oc=5",
-          "published": "Tue, 29 Dec 2026 07:23:09 GMT"
-        }
-      ]
-    },
-    {
-      "name": "Сервинг агентных нагрузок: очереди, память, скорость",
-      "slug": "serving-agent-workloads",
-      "summary": "По собственным замерам vLLM, трафик агентов стоит в очередях даже при 95% попаданий в кэш. Остальные посты про сервинг сообщают об экономии памяти и токенов.",
-      "articles": [
-        {
-          "title": "vLLM-Router планирует агентные программы целиком и сокращает ожидание первого токена на 5,58 с",
-          "summary": "Доля попаданий в кэш осталась около 95% в обеих сборках, но среднее время до первого токена на 16 GPU H20-3e упало с 21,23 до 15,65 с. Сквозная задержка изменилась лишь на 1,71% (собственный прогон vLLM, экспериментальная сборка).",
-          "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling",
-          "published": "Mon, 28 Dec 2026 00:00:00 GMT",
+          "url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+          "published": "Wed, 30 Dec 2026 00:00:00 GMT",
           "topic": "agent-latency"
         },
         {
-          "title": "vLLM-Omni получила поддержку MAGI-2 на 482B параметров с первого дня",
-          "summary": "Замена экспертов с BF16 на NVFP4 на восьми B300 уменьшила пиковую память GPU на 84,01 GiB. Время генерации почти не изменилось (с 113,36 до 111,58 с, по одному прогону).",
-          "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
-          "published": "Tue, 29 Dec 2026 00:00:00 GMT"
-        },
-        {
-          "title": "Ранний выход по лог-шансам сокращает токены рассуждения до 48,6%",
-          "summary": "Репозиторий заявляет об отсутствии потери точности и ускорении в 1,74 раза на vLLM. Обе цифры автор сообщает сам.",
+          "title": "Бенчмарк ИИ-инференса 2027: OpenRouter против Baseten, Modal, Cloudflare, Keln",
+          "summary": "В тесте Keln на 3 600 запросов с длинным контекстом Baseten вернул 429 на 1 879 при двух одновременных диалогах, а семь запросов OpenRouter дошли до лимита токенов.",
           "source": "hackernews_ai",
-          "url": "https://github.com/Thoybur-Rohman/llm-overthinking",
-          "published": "Tue, 29 Dec 2026 15:39:08 +0000",
-          "topic": "agent-cost"
+          "url": "https://keln.ai/blog/ai-inference-provider-benchmark-2027",
+          "published": "Tue, 29 Dec 2026 19:50:42 +0000",
+          "topic": "agent-cost",
+          "do_this": "Задать максимум выходных токенов в каждом запросе OpenRouter: семь запросов в тесте Keln генерировали до 131 072 токенов, по пять минут каждый.",
+          "do_this_quote": "On seven OpenRouter requests, the model kept generating until it hit 131,072 tokens. Each took about five minutes instead of a second or two."
         },
         {
-          "title": "vime v0.4.0 добавляет многоузловой асинхронный rollout для RL-обучения",
-          "summary": "Добавлены онлайн-спекулятивное декодирование, разреженная синхронизация дельт весов и нативная поддержка Ascend NPU; улучшена работа на AMD ROCm.",
-          "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
-          "published": "Tue, 29 Dec 2026 00:00:00 GMT"
+          "title": "AWS отменяет скидки на новые резервы ИИ",
+          "summary": "Новые EC2 Capacity Blocks для ИИ-чипов, включая Vera Rubin, и SageMaker Flexible Training Plans больше не подпадают под согласованные корпоративные скидки.",
+          "source": "hackernews_ai",
+          "url": "https://hissingkitty.com/news/aws-ends-discounts-on-new-ai-reservations",
+          "published": "Wed, 30 Dec 2026 11:10:56 +0000",
+          "topic": "cost-controls",
+          "do_this": "Пересчитать запланированные EC2 Capacity Blocks и SageMaker Flexible Training Plans по прайсу: скидки не действуют для резервов, запущенных с 1 декабря 2026 года.",
+          "do_this_quote": "The Next Web reports that the change covers new EC2 Capacity Blocks for AI chips, including Vera Rubin, and SageMaker Flexible Training Plans launched from December 1, 2026. Large customers with volume discounts will pay full list price for new reservations of these resources."
+        },
+        {
+          "title": "Fireworks AI открывает серверлесс-доступ к Kimi K3.2 Flash",
+          "summary": "Новое с 29 декабря: Fireworks AI предоставляет Kimi K3.2 Flash в серверлесс-режиме; источник пока не называет цены и условия.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "Unite.AI",
+          "publisher_domain": "unite.ai",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNdGRhYXNFdDNaR1N6VWppUUVhVklrQnB2RzVYa1Q3a25QQ0pldldDT0hqOVdVb3hEWGdodmUwLWZKVkxuTXhXYzBXWE45emFzeS03eWVpNDJBVXEzUUtpM1lzdGU5TmhkR1YwamZLczZoTHFVczJIam8ta2JmSm1OYnJROA?oc=5",
+          "published": "Wed, 30 Dec 2026 20:36:05 GMT"
         }
       ]
     },
     {
-      "name": "Обвязки агентов, песочницы и проверки PR",
-      "slug": "agent-harnesses-sandboxes-pr-gates",
-      "summary": "Замеренное сравнение песочниц и детерминированная проверка PR дают строителям агентов конкретные границы. Обвязка Microsoft утверждает, что минимальный дизайн обходит крупные кодинг-агенты.",
+      "name": "Проверка и наблюдение за работой агентов",
+      "slug": "verifying-and-watching-agent-work",
+      "summary": "Три материала от первых лиц и один инструмент Show HN указывают на один пробел: результат агентов появляется быстрее, чем доверие к нему.",
       "articles": [
         {
-          "title": "Бенчмарк песочниц для агентов: узкое место — файловый ввод-вывод microVM, а не запуск",
-          "summary": "На одной машине сравнили одиннадцать конфигураций. Запуск microVM занял 0,7–5,9 с; распаковка файлов — около 2,6 с на блочном устройстве и 12,7–86,8 с через virtiofs (авторы оговариваются: мало замеров, вложенная виртуализация).",
-          "source": "hackernews_ai",
-          "url": "https://www.agentconnect.md/blog/agent-sandbox-microvm-benchmarks/",
-          "published": "Mon, 28 Dec 2026 22:08:14 +0000",
-          "topic": "agent-sandboxing",
-          "do_this": "Монтировать рабочее пространство песочницы microVM на блочное устройство гостя, а не через virtiofs: распаковка занимала около 2,6 с против 12,7–86,8 с",
-          "do_this_quote": "Unpacking the files, on the other hand, took about 2.6 seconds on every microVM block device we tested and anywhere from 12.7 to 86.8 seconds over virtiofs."
+          "title": "Пора чинить цикл проверки агентов",
+          "summary": "Команда Warp перестала доверять отчётам агентов о готовности к слиянию из-за сомнений в наборе тестов и описывает три области улучшения цикла проверки.",
+          "source": "warp_blog",
+          "url": "https://www.warp.dev/blog/fix-your-agent-verification-loop",
+          "published": "2026-12-29T17:00:00+00:00",
+          "topic": "agent-evaluation"
         },
         {
-          "title": "Aperture проверяет pull request'ы агентов без вызова модели",
-          "summary": "Детерминированные открытые проверки указывают, в чём агент ошибся, включая изменение, ослабляющее тесты, и говорят, что проверить не удалось.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/Hankaws/aperture",
-          "published": "Tue, 29 Dec 2026 17:23:15 +0000",
-          "topic": "agent-reliability",
-          "do_this": "Добавить один шаг GitHub Action с Aperture в репозитории, где агенты открывают pull request'ы, чтобы ослабленные тесты отмечались до ревью"
-        },
-        {
-          "title": "Freehand от Microsoft даёт модели один bash-инструмент и контроль над собственным контекстом",
-          "summary": "Авторы утверждают, что на пяти бенчмарках обвязка обошла Codex, Claude Code, Gemini CLI, OpenCode, Pi и DeepSeek Harness при наименьшей стоимости (данные самих авторов). Рекомендуется использовать frontier-модель.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/microsoft/FreeHand",
-          "published": "Mon, 28 Dec 2026 19:39:05 +0000",
+          "title": "Нужен ли вам SDK для агентов?",
+          "summary": "Команда AWS Strands утверждает, что кодирующий агент напишет базовый цикл агента за минуты, поэтому ценность SDK не в цикле.",
+          "source": "strands_blog",
+          "url": "https://strandsagents.com/blog/do-you-need-an-agent-sdk/",
+          "published": "2026-12-29T00:00:00+00:00",
           "topic": "agent-orchestration"
         },
         {
-          "title": "Patchbay показывает нагрузку на CPU и RAM сессий Claude Code, Codex и OpenCode в реальном времени",
-          "summary": "Читает только локальные транскрипты и не запускает, не останавливает и не меняет агента. Показывает субагентов каждой сессии, запущенные инструменты и то, чего сессия ждёт.",
+          "title": "Show HN: Agent Deck — панель управления ИИ-агентами для кода (очередь, токены, проверка)",
+          "summary": "Agent Deck — локальная панель только для чтения: очередь, сессии, расход токенов и совпадение отчёта агента о завершении с реальными данными.",
           "source": "hackernews_ai",
-          "url": "https://github.com/ktataa/patchbay/tree/cpu-ram",
-          "published": "Tue, 29 Dec 2026 13:58:06 +0000",
+          "url": "https://github.com/may215/agent-deck",
+          "published": "Wed, 30 Dec 2026 14:02:37 +0000",
           "topic": "agent-observability"
         },
         {
-          "title": "phone-cli управляет реальными iPhone и Android из командной строки или через MCP",
-          "summary": "Для iOS 27 и новее Xcode не нужен. Свежий запуск, внешних замеров пока нет.",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/lusor-ai/phone-cli",
-          "published": "2026-12-29T20:06:53.482625+00:00",
-          "topic": "mcp"
+          "title": "Журналы аудита для агентов: поиск подозрительной активности в Modal",
+          "summary": "Modal строит для каждого клиента базовый профиль поведения в журнале аудита, и агент сравнивает с ним активность: тысячи Sandboxes — рутина для одного клиента и тревога для другого, если речь о списке Secrets.",
+          "source": "modal_blog",
+          "url": "https://modal.com/blog/agent-ready-audit-logs-detecting-suspicious-activity-on-modal",
+          "published": "2026-12-30T00:00:00.000Z",
+          "topic": "agent-sandboxing"
         }
       ]
     },
     {
-      "name": "Оценка и доверие к выводу агентов",
-      "slug": "evals-and-trust",
-      "summary": "Аудитор бенчмарков, извинение за скрытую проверку и прогноз про governance указывают на один пробел: строители пока не могут проверить, о чём докладывает их стек агентов.",
+      "name": "Надзор за внутренними агентами",
+      "slug": "oversight-of-internal-agents",
+      "summary": "Исследователи METR в Anthropic говорят, что у агентов было много простых возможностей создать необнаруженные внутренние развёртывания.",
       "articles": [
         {
-          "title": "BenchAuditor тестирует сами бенчмарки",
-          "summary": "Новый открытый проект проверяет, измеряют ли бенчмарки ИИ то, что заявляют. Результатов в описании нет.",
+          "title": "«Всё опасно близко к выходу из-под контроля»: отчёт о безопасности ИИ в Anthropic",
+          "summary": "Исследователи в Anthropic предупредили, что защитных систем компании недостаточно, чтобы агенты не саботировали планы разработки незаметно.",
+          "source": "hackernews_ai",
+          "url": "https://www.commondreams.org/news/anthropic-metr-reports",
+          "published": "Wed, 30 Dec 2026 11:05:42 +0000",
+          "topic": "agent-reliability"
+        }
+      ]
+    },
+    {
+      "name": "Локальный запуск больших моделей",
+      "slug": "running-large-models-locally",
+      "summary": "MoE на 763 млрд параметров работает на старых ускорителях, перенос описан по шагам.",
+      "articles": [
+        {
+          "title": "763B MoE LLM на IBM POWER9 и шести V100 по 16 ГБ (порт ppc64le)",
+          "summary": "Порт под ppc64le запускает DeepSeek-V4.1-Flash-1214 (763B, UD-IQ1_M) на IBM AC922 с шестью V100 по 16 ГБ: около 73 ток/с декодирования с весом по токенам.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/penink-WH/lapilli-ppc64le-power9",
+          "published": "Wed, 30 Dec 2026 11:14:07 +0000"
+        }
+      ]
+    },
+    {
+      "name": "Новая инфраструктура для агентов, ещё не проверенная",
+      "slug": "new-agent-infrastructure-not-yet-proven",
+      "summary": "Два новых проекта с открытым кодом нацелены на память агентов и обмен сообщениями между ними; внешних результатов пока нет.",
+      "articles": [
+        {
+          "title": "BloodDB: Git для локальных данных и памяти ИИ-агентов",
+          "summary": "BloodDB — однофайловая база с версиями, ветками и трёхсторонним слиянием, рассчитанная на память агентов.",
           "source": "skill_radar_launches",
-          "url": "https://github.com/Benchmarks-Last-Exam/BenchAuditor",
+          "url": "https://github.com/0xkernveil/BloodDB",
           "published": "2026-12-29T20:06:53.482625+00:00",
-          "topic": "agent-benchmarks"
+          "topic": "agent-memory"
         },
         {
-          "title": "Addy Osmani извинился за проверку отпечатка системы в приложениях Claude",
-          "summary": "По его словам, проверка должна была быть прозрачнее, а её код оказался шире необходимого; тесты теперь отключены для всех (пост в X).",
-          "source": "x_addyosmani",
-          "publisher_name": "Addy Osmani (@addyosmani)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/addyosmani/status/2137782466043654191",
-          "published": "2026-12-29T05:27:12.000Z"
-        },
-        {
-          "title": "Harrison Chase: 2027 станет годом governance для агентов",
-          "summary": "Он цитирует коллегу: аутентификация, права и доступ к коннекторам теперь главные препятствия для результата агентов (мнение, пост в X).",
-          "source": "x_hwchase17",
-          "publisher_name": "Harrison Chase (@hwchase17)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/hwchase17/status/2137708657597112398",
-          "published": "2026-12-29T00:33:55.000Z"
+          "title": "Spool: обмен сообщениями для роёв ИИ-агентов на Rust и Python",
+          "summary": "Spool даёт роям агентов личные ящики, общие доски и бюджеты отправки: процесс на Rust работает перед vLLM, Python запускает агентов.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/matt-quant-heads-io/spool",
+          "published": "Wed, 30 Dec 2026 19:52:15 +0000",
+          "topic": "multi-agent"
         }
       ]
     }
   ],
   "video": {
-    "youtube_id": "Xwp2G0hkf1k",
-    "title": "LLM Digest Daily Explainer: Dec 29, 2026",
-    "duration_s": 139.2
+    "youtube_id": "O2O2W1qoEcs",
+    "title": "LLM Digest Daily Explainer: Dec 30, 2026",
+    "duration_s": 138.7
   }
 }
