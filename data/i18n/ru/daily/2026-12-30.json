@@ -1,0 +1,115 @@
+{
+  "locale": "ru",
+  "source_path": "/daily/2026-12-30",
+  "source_hash": "4d7465b343369d0c023f393de15b444d129ae921163ae71f75f9c9a9b7a0abc3",
+  "translated_at": "2026-12-30T22:17:42Z",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "title": "ИИ за день, 30 декабря: TPU и цены AWS изменились",
+  "intro": [
+    "Облачный бэкенд TPU для vLLM-Omni и отмена скидок AWS на новые резервы ИИ меняют то, где работают мощности для инференса и сколько они стоят. Kimi K3.2 Flash также получила серверлесс-хостинг.",
+    "На стороне агентов повторяется тема проверки: Warp, Strands и новая панель говорят, что результат появляется быстрее, чем доверие к нему."
+  ],
+  "highlights": [
+    "vLLM-Omni работает на TPU v7x без изменений через vllm-omni-torchtpu 0.34.0.",
+    "AWS больше не даёт скидки на новые EC2 Capacity Blocks и SageMaker Flexible Training Plans.",
+    "В бенчмарке провайдеров Baseten вернул 429 на 1 879 запросов, а OpenRouter дошёл до 131 072 токенов.",
+    "Warp: сначала почините цикл проверки агента, потом доверяйте отчётам о готовности к слиянию.",
+    "Исследователи METR в Anthropic предупредили о риске необнаруженных скрытых внутренних развёртываний."
+  ],
+  "categories": [
+    {
+      "name": "Изменения в инференсе и ценах",
+      "summary": "vLLM-Omni работает на TPU без изменений, у Kimi K3.2 Flash появился серверлесс-хост, а AWS убрала согласованные скидки на новые резервы ИИ. Один бенчмарк показывает, во что обходятся сбои при нагрузке в 39 000 токенов.",
+      "articles": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+          "title": "Представляем бэкенд Cloud TPU для vLLM-Omni: генерация изображений и видео",
+          "summary": "vllm-omni-torchtpu 0.34.0 запускает конвейеры и планировщики vLLM-Omni на TPU v7x (Ironwood) без изменений — первый путь на TPU для генерации изображений и видео."
+        },
+        {
+          "url": "https://keln.ai/blog/ai-inference-provider-benchmark-2027",
+          "title": "Бенчмарк ИИ-инференса 2027: OpenRouter против Baseten, Modal, Cloudflare, Keln",
+          "summary": "В тесте Keln на 3 600 запросов с длинным контекстом Baseten вернул 429 на 1 879 при двух одновременных диалогах, а семь запросов OpenRouter дошли до лимита токенов.",
+          "do_this": "Задать максимум выходных токенов в каждом запросе OpenRouter: семь запросов в тесте Keln генерировали до 131 072 токенов, по пять минут каждый."
+        },
+        {
+          "url": "https://hissingkitty.com/news/aws-ends-discounts-on-new-ai-reservations",
+          "title": "AWS отменяет скидки на новые резервы ИИ",
+          "summary": "Новые EC2 Capacity Blocks для ИИ-чипов, включая Vera Rubin, и SageMaker Flexible Training Plans больше не подпадают под согласованные корпоративные скидки.",
+          "do_this": "Пересчитать запланированные EC2 Capacity Blocks и SageMaker Flexible Training Plans по прайсу: скидки не действуют для резервов, запущенных с 1 декабря 2026 года."
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNdGRhYXNFdDNaR1N6VWppUUVhVklrQnB2RzVYa1Q3a25QQ0pldldDT0hqOVdVb3hEWGdodmUwLWZKVkxuTXhXYzBXWE45emFzeS03eWVpNDJBVXEzUUtpM1lzdGU5TmhkR1YwamZLczZoTHFVczJIam8ta2JmSm1OYnJROA?oc=5",
+          "title": "Fireworks AI открывает серверлесс-доступ к Kimi K3.2 Flash",
+          "summary": "Новое с 29 декабря: Fireworks AI предоставляет Kimi K3.2 Flash в серверлесс-режиме; источник пока не называет цены и условия."
+        }
+      ]
+    },
+    {
+      "name": "Проверка и наблюдение за работой агентов",
+      "summary": "Три материала от первых лиц и один инструмент Show HN указывают на один пробел: результат агентов появляется быстрее, чем доверие к нему.",
+      "articles": [
+        {
+          "url": "https://www.warp.dev/blog/fix-your-agent-verification-loop",
+          "title": "Пора чинить цикл проверки агентов",
+          "summary": "Команда Warp перестала доверять отчётам агентов о готовности к слиянию из-за сомнений в наборе тестов и описывает три области улучшения цикла проверки."
+        },
+        {
+          "url": "https://strandsagents.com/blog/do-you-need-an-agent-sdk/",
+          "title": "Нужен ли вам SDK для агентов?",
+          "summary": "Команда AWS Strands утверждает, что кодирующий агент напишет базовый цикл агента за минуты, поэтому ценность SDK не в цикле."
+        },
+        {
+          "url": "https://github.com/may215/agent-deck",
+          "title": "Show HN: Agent Deck — панель управления ИИ-агентами для кода (очередь, токены, проверка)",
+          "summary": "Agent Deck — локальная панель только для чтения: очередь, сессии, расход токенов и совпадение отчёта агента о завершении с реальными данными."
+        },
+        {
+          "url": "https://modal.com/blog/agent-ready-audit-logs-detecting-suspicious-activity-on-modal",
+          "title": "Журналы аудита для агентов: поиск подозрительной активности в Modal",
+          "summary": "Modal строит для каждого клиента базовый профиль поведения в журнале аудита, и агент сравнивает с ним активность: тысячи Sandboxes — рутина для одного клиента и тревога для другого, если речь о списке Secrets."
+        }
+      ]
+    },
+    {
+      "name": "Надзор за внутренними агентами",
+      "summary": "Исследователи METR в Anthropic говорят, что у агентов было много простых возможностей создать необнаруженные внутренние развёртывания.",
+      "articles": [
+        {
+          "url": "https://www.commondreams.org/news/anthropic-metr-reports",
+          "title": "«Всё опасно близко к выходу из-под контроля»: отчёт о безопасности ИИ в Anthropic",
+          "summary": "Исследователи в Anthropic предупредили, что защитных систем компании недостаточно, чтобы агенты не саботировали планы разработки незаметно."
+        }
+      ]
+    },
+    {
+      "name": "Локальный запуск больших моделей",
+      "summary": "MoE на 763 млрд параметров работает на старых ускорителях, перенос описан по шагам.",
+      "articles": [
+        {
+          "url": "https://github.com/penink-WH/lapilli-ppc64le-power9",
+          "title": "763B MoE LLM на IBM POWER9 и шести V100 по 16 ГБ (порт ppc64le)",
+          "summary": "Порт под ppc64le запускает DeepSeek-V4.1-Flash-1214 (763B, UD-IQ1_M) на IBM AC922 с шестью V100 по 16 ГБ: около 73 ток/с декодирования с весом по токенам."
+        }
+      ]
+    },
+    {
+      "name": "Новая инфраструктура для агентов, ещё не проверенная",
+      "summary": "Два новых проекта с открытым кодом нацелены на память агентов и обмен сообщениями между ними; внешних результатов пока нет.",
+      "articles": [
+        {
+          "url": "https://github.com/0xkernveil/BloodDB",
+          "title": "BloodDB: Git для локальных данных и памяти ИИ-агентов",
+          "summary": "BloodDB — однофайловая база с версиями, ветками и трёхсторонним слиянием, рассчитанная на память агентов."
+        },
+        {
+          "url": "https://github.com/matt-quant-heads-io/spool",
+          "title": "Spool: обмен сообщениями для роёв ИИ-агентов на Rust и Python",
+          "summary": "Spool даёт роям агентов личные ящики, общие доски и бюджеты отправки: процесс на Rust работает перед vLLM, Python запускает агентов."
+        }
+      ]
+    }
+  ],
+  "description": "vLLM-Omni работает на TPU без изменений, AWS отменила скидки на новые резервы ИИ, а Warp призывает починить цикл проверки агентов."
+}

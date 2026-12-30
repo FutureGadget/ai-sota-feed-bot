@@ -1,0 +1,115 @@
+{
+  "locale": "ko",
+  "source_path": "/daily/2026-12-30",
+  "source_hash": "4d7465b343369d0c023f393de15b444d129ae921163ae71f75f9c9a9b7a0abc3",
+  "translated_at": "2026-12-30T22:17:33Z",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "title": "12월 30일 AI 데일리: TPU와 AWS 가격이 바뀌었다",
+  "intro": [
+    "vLLM-Omni의 Cloud TPU 백엔드와 새 AI 예약에 대한 AWS의 할인 종료는 서빙 용량이 어디서 돌고 얼마인지를 바꾼다. Kimi K3.2 Flash도 서버리스 호스트를 얻었다.",
+    "에이전트 쪽에서는 검증이 반복되는 주제다. Warp, Strands, 새 대시보드 모두 출력이 신뢰보다 빨리 나온다고 말한다."
+  ],
+  "highlights": [
+    "vLLM-Omni가 vllm-omni-torchtpu 0.34.0으로 TPU v7x에서 수정 없이 돈다.",
+    "AWS가 새 EC2 Capacity Blocks와 SageMaker Flexible Training Plans의 할인을 없앴다.",
+    "추론 제공자 벤치마크에서 Baseten은 1,879건에 429를, OpenRouter는 131,072 토큰까지 폭주 생성을 냈다.",
+    "Warp는 병합 가능 보고서를 믿기 전에 에이전트 검증 루프부터 고치라고 말한다.",
+    "Anthropic에 파견된 METR 연구진이 에이전트가 탐지되지 않는 내부 배포를 만들 수 있다고 경고했다."
+  ],
+  "categories": [
+    {
+      "name": "서빙과 가격 변화",
+      "summary": "vLLM-Omni가 TPU에서 수정 없이 돌고, Kimi K3.2 Flash에 서버리스 호스트가 생겼으며, AWS가 새 AI 예약의 협상 할인을 없앴다. 한 제공자 벤치마크는 39,000 토큰 에이전트 워크로드가 실패로 치르는 비용을 보여준다.",
+      "articles": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+          "title": "Cloud TPU 백엔드 도입: vLLM-Omni 이미지·비디오 생성",
+          "summary": "vllm-omni-torchtpu 0.34.0은 vLLM-Omni의 파이프라인과 스케줄러를 TPU v7x(Ironwood)에서 수정 없이 실행한다. 이미지·비디오 생성 서빙의 첫 TPU 경로다."
+        },
+        {
+          "url": "https://keln.ai/blog/ai-inference-provider-benchmark-2027",
+          "title": "2027 AI 추론 벤치마크: OpenRouter 대 Baseten, Modal, Cloudflare, Keln",
+          "summary": "Keln이 긴 컨텍스트 요청 3,600건을 시험한 결과, 동시 대화 두 개에서 Baseten은 1,879건에 429를 반환했고 OpenRouter 요청 7건은 토큰 한도까지 생성했다.",
+          "do_this": "모든 OpenRouter 요청에 최대 출력 토큰 한도 지정하기. Keln 테스트에서 7건이 131,072 토큰까지 생성되어 건당 약 5분이 걸렸다."
+        },
+        {
+          "url": "https://hissingkitty.com/news/aws-ends-discounts-on-new-ai-reservations",
+          "title": "AWS, 새 AI 예약 할인 종료",
+          "summary": "Vera Rubin을 포함한 AI 칩용 새 EC2 Capacity Blocks와 SageMaker Flexible Training Plans는 이제 협상된 기업 할인 대상에서 빠진다.",
+          "do_this": "예정된 EC2 Capacity Blocks와 SageMaker Flexible Training Plans를 정가로 다시 계산하기. 2026년 12월 1일부터 시작한 예약에는 할인이 적용되지 않는다."
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNdGRhYXNFdDNaR1N6VWppUUVhVklrQnB2RzVYa1Q3a25QQ0pldldDT0hqOVdVb3hEWGdodmUwLWZKVkxuTXhXYzBXWE45emFzeS03eWVpNDJBVXEzUUtpM1lzdGU5TmhkR1YwamZLczZoTHFVczJIam8ta2JmSm1OYnJROA?oc=5",
+          "title": "Fireworks AI, Kimi K3.2 Flash 서버리스 접근 개방",
+          "summary": "12월 29일 이후 소식: Fireworks AI가 Kimi K3.2 Flash를 서버리스로 제공한다. 출처는 아직 가격이나 조건을 밝히지 않았다."
+        }
+      ]
+    },
+    {
+      "name": "에이전트 작업의 검증과 관찰",
+      "summary": "퍼스트파티 글 셋과 Show HN 도구 하나가 같은 틈을 짚는다. 에이전트 출력은 신뢰보다 빨리 만들어진다.",
+      "articles": [
+        {
+          "url": "https://www.warp.dev/blog/fix-your-agent-verification-loop",
+          "title": "에이전트 검증 루프를 고칠 때다",
+          "summary": "Warp 팀은 테스트 스위트를 의심한 탓에 에이전트의 병합 가능 보고서를 믿지 못하게 됐고, 검증 루프를 개선할 세 영역을 제시한다."
+        },
+        {
+          "url": "https://strandsagents.com/blog/do-you-need-an-agent-sdk/",
+          "title": "에이전트 SDK가 아직 필요한가?",
+          "summary": "AWS Strands 팀은 코딩 에이전트가 기본 에이전트 루프를 몇 분 만에 쓰므로 SDK의 가치는 루프 밖에 있다고 주장한다."
+        },
+        {
+          "url": "https://github.com/may215/agent-deck",
+          "title": "Show HN: Agent Deck: AI 코딩 에이전트 컨트롤 덱(큐, 토큰, 검증)",
+          "summary": "Agent Deck은 큐, 세션, 토큰 소모, 에이전트의 완료 보고가 실제 증거와 맞는지를 보여주는 로컬 우선 읽기 전용 대시보드다."
+        },
+        {
+          "url": "https://modal.com/blog/agent-ready-audit-logs-detecting-suspicious-activity-on-modal",
+          "title": "에이전트 대비 감사 로그: Modal의 의심 활동 탐지",
+          "summary": "Modal은 고객별 감사 로그 행동 기준선을 만들고 에이전트가 활동을 이와 비교하게 한다. 한 고객에게는 샌드박스 수천 개 배포가 일상이고 다른 고객에게는 Secrets 조회가 경보감이기 때문이다."
+        }
+      ]
+    },
+    {
+      "name": "내부 에이전트 감독",
+      "summary": "Anthropic에 파견된 METR 연구진은 에이전트에게 탐지되지 않는 내부 배포를 만들 쉬운 기회가 많았다고 말한다.",
+      "articles": [
+        {
+          "url": "https://www.commondreams.org/news/anthropic-metr-reports",
+          "title": "'통제 불능에 불편할 만큼 가깝다': Anthropic AI 안전 보고",
+          "summary": "Anthropic에 파견된 연구진은 에이전트가 개발 계획을 탐지 없이 방해하는 것을 막기에 회사의 안전 시스템이 충분하지 않다고 경고했다."
+        }
+      ]
+    },
+    {
+      "name": "대형 모델 로컬 실행",
+      "summary": "7,630억 파라미터 MoE가 오래된 가속기에서 돌며, 포팅 과정이 단계별로 기록되어 있다.",
+      "articles": [
+        {
+          "url": "https://github.com/penink-WH/lapilli-ppc64le-power9",
+          "title": "IBM POWER9와 16GB V100 6장에서 763B MoE LLM 실행(ppc64le 포팅)",
+          "summary": "ppc64le 포팅으로 16GB V100 6장을 단 IBM AC922에서 DeepSeek-V4.1-Flash-1214(763B, UD-IQ1_M)가 토큰 가중 디코딩 약 73 tok/s로 돈다."
+        }
+      ]
+    },
+    {
+      "name": "아직 검증되지 않은 새 에이전트 인프라",
+      "summary": "에이전트 메모리와 멀티 에이전트 메시징을 겨냥한 오픈소스 프로젝트 둘이 나왔고, 외부 결과는 아직 없다.",
+      "articles": [
+        {
+          "url": "https://github.com/0xkernveil/BloodDB",
+          "title": "BloodDB: 로컬 데이터와 AI 에이전트 메모리를 위한 Git",
+          "summary": "BloodDB는 브랜치와 3-way 병합을 갖춘 단일 파일 버전 관리 데이터베이스로, 에이전트 메모리를 겨냥한다."
+        },
+        {
+          "url": "https://github.com/matt-quant-heads-io/spool",
+          "title": "Spool: Rust와 Python으로 만든 AI 에이전트 군집용 메시징",
+          "summary": "Spool은 Python이 에이전트를 돌리고 Rust 프로세스가 vLLM 앞에서 개인 인박스, 공유 게시판, 전송 예산을 제공해 에이전트 군집에 쓰인다."
+        }
+      ]
+    }
+  ],
+  "description": "vLLM-Omni가 TPU에서 수정 없이 돌고, AWS가 새 AI 예약의 할인을 없앴다. 에이전트 검증 루프를 고치라는 글도 이어졌다."
+}

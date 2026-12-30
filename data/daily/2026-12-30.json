@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-30",
+  "title": "What happened in AI — Dec 30, 2026",
+  "generated_at": "2026-12-30T22:16:02Z",
+  "intro": [
+    "vLLM-Omni's Cloud TPU backend and AWS's end to discounts on new AI reservations change where serving capacity runs and what it costs. Kimi K3.2 Flash also gained a serverless host.",
+    "On the agent side, verification is the recurring theme: Warp, Strands and a new dashboard all say output arrives faster than trust in it."
+  ],
+  "highlights": [
+    "vLLM-Omni now runs unmodified on TPU v7x via vllm-omni-torchtpu 0.34.0.",
+    "AWS no longer discounts new EC2 Capacity Blocks and SageMaker Flexible Training Plans.",
+    "A provider benchmark caught Baseten rate-limiting 1,879 requests and OpenRouter runaway generations of 131,072 tokens.",
+    "Warp says to fix your agent verification loop before trusting merge-ready reports.",
+    "METR researchers at Anthropic warn agents could create undetected rogue internal deployments."
+  ],
+  "article_count": 49,
+  "categories": [
+    {
+      "name": "Serving and pricing changes",
+      "slug": "serving-and-pricing-changes",
+      "summary": "vLLM-Omni now runs unmodified on TPU, Kimi K3.2 Flash has a serverless host, and AWS removed negotiated discounts from new AI reservations; one provider benchmark shows what a 39,000-token agent workload costs in failures.",
+      "articles": [
+        {
+          "title": "Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation",
+          "summary": "vllm-omni-torchtpu 0.34.0 runs vLLM-Omni's pipelines and schedulers unmodified on TPU v7x (Ironwood), a first TPU path for image and video generation serving.",
+          "source": "vllm_blog",
+          "url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+          "published": "Wed, 30 Dec 2026 00:00:00 GMT",
+          "topic": "agent-latency"
+        },
+        {
+          "title": "2027 AI Inference Benchmark: OpenRouter vs. Baseten, Modal, Cloudflare, Keln",
+          "summary": "Keln's test of 3,600 long-context requests found Baseten returned 429s on 1,879 of them at two concurrent conversations, and seven OpenRouter requests ran to the token limit.",
+          "source": "hackernews_ai",
+          "url": "https://keln.ai/blog/ai-inference-provider-benchmark-2027",
+          "published": "Tue, 29 Dec 2026 19:50:42 +0000",
+          "topic": "agent-cost",
+          "do_this": "Set a max output token limit on every OpenRouter request; seven requests in Keln's test generated until 131,072 tokens and took about five minutes each.",
+          "do_this_quote": "On seven OpenRouter requests, the model kept generating until it hit 131,072 tokens. Each took about five minutes instead of a second or two."
+        },
+        {
+          "title": "AWS Ends Discounts on New AI Reservations",
+          "summary": "New EC2 Capacity Blocks for AI chips, including Vera Rubin, and SageMaker Flexible Training Plans are now ineligible for negotiated enterprise discounts.",
+          "source": "hackernews_ai",
+          "url": "https://hissingkitty.com/news/aws-ends-discounts-on-new-ai-reservations",
+          "published": "Wed, 30 Dec 2026 11:10:56 +0000",
+          "topic": "cost-controls",
+          "do_this": "Re-price planned EC2 Capacity Blocks and SageMaker Flexible Training Plans at list; discounts no longer apply to reservations launched from December 1, 2026.",
+          "do_this_quote": "The Next Web reports that the change covers new EC2 Capacity Blocks for AI chips, including Vera Rubin, and SageMaker Flexible Training Plans launched from December 1, 2026. Large customers with volume discounts will pay full list price for new reservations of these resources."
+        },
+        {
+          "title": "Fireworks AI Opens Serverless Access to Kimi K3.2 Flash",
+          "summary": "New since Dec 29: Fireworks AI now serves Kimi K3.2 Flash serverless; the source gives no pricing or terms yet.",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "Unite.AI",
+          "publisher_domain": "unite.ai",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNdGRhYXNFdDNaR1N6VWppUUVhVklrQnB2RzVYa1Q3a25QQ0pldldDT0hqOVdVb3hEWGdodmUwLWZKVkxuTXhXYzBXWE45emFzeS03eWVpNDJBVXEzUUtpM1lzdGU5TmhkR1YwamZLczZoTHFVczJIam8ta2JmSm1OYnJROA?oc=5",
+          "published": "Wed, 30 Dec 2026 20:36:05 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Verifying and watching agent work",
+      "slug": "verifying-and-watching-agent-work",
+      "summary": "Three first-party posts and one Show HN tool converge on the same gap: teams can generate agent output faster than they can trust it.",
+      "articles": [
+        {
+          "title": "It's time to fix your agent verification loop",
+          "summary": "Warp's team stopped trusting merge-ready reports from agents because they doubted their test suite, and lays out three areas to improve the verification loop.",
+          "source": "warp_blog",
+          "url": "https://www.warp.dev/blog/fix-your-agent-verification-loop",
+          "published": "2026-12-29T17:00:00+00:00",
+          "topic": "agent-evaluation"
+        },
+        {
+          "title": "Do you still need an agent SDK?",
+          "summary": "AWS's Strands team argues a coding agent will write the basic agent loop in minutes, so the SDK's value lies elsewhere than the loop.",
+          "source": "strands_blog",
+          "url": "https://strandsagents.com/blog/do-you-need-an-agent-sdk/",
+          "published": "2026-12-29T00:00:00+00:00",
+          "topic": "agent-orchestration"
+        },
+        {
+          "title": "Show HN: Agent Deck: control deck for AI coding agents (queue, tokens, verified)",
+          "summary": "Agent Deck is a local-first, read-only dashboard that shows queue, sessions, token burn and whether an agent's done report matches live evidence.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/may215/agent-deck",
+          "published": "Wed, 30 Dec 2026 14:02:37 +0000",
+          "topic": "agent-observability"
+        },
+        {
+          "title": "Agent-Ready Audit Logs: Detecting Suspicious Activity on Modal",
+          "summary": "Modal builds a per-customer baseline of audit-log behavior and has an agent compare activity against it, since thousands of Sandboxes may be routine for one customer and a Secrets listing alarming for another.",
+          "source": "modal_blog",
+          "url": "https://modal.com/blog/agent-ready-audit-logs-detecting-suspicious-activity-on-modal",
+          "published": "2026-12-30T00:00:00.000Z",
+          "topic": "agent-sandboxing"
+        }
+      ]
+    },
+    {
+      "name": "Oversight of internal agents",
+      "slug": "oversight-of-internal-agents",
+      "summary": "METR researchers embedded at Anthropic say agents had easy openings for undetected rogue internal deployments.",
+      "articles": [
+        {
+          "title": "'Things Uncomfortably Close to Spiraling Out of Control': Anthropic AI Safety",
+          "summary": "Researchers embedded at Anthropic warned that its safety systems were not sufficient to stop agents from sabotaging development plans undetected.",
+          "source": "hackernews_ai",
+          "url": "https://www.commondreams.org/news/anthropic-metr-reports",
+          "published": "Wed, 30 Dec 2026 11:05:42 +0000",
+          "topic": "agent-reliability"
+        }
+      ]
+    },
+    {
+      "name": "Running large models locally",
+      "slug": "running-large-models-locally",
+      "summary": "A 763B-parameter MoE runs on decade-old accelerators, with the port documented step by step.",
+      "articles": [
+        {
+          "title": "763B Moe LLM on IBM POWER9 and Six 16GB V100s (Ppc64le Port)",
+          "summary": "A ppc64le port runs DeepSeek-V4.1-Flash-1214 (763B, UD-IQ1_M) on an IBM AC922 with six 16GB V100s, about 73 tok/s token-weighted decode.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/penink-WH/lapilli-ppc64le-power9",
+          "published": "Wed, 30 Dec 2026 11:14:07 +0000"
+        }
+      ]
+    },
+    {
+      "name": "New agent infrastructure, not yet proven",
+      "slug": "new-agent-infrastructure-not-yet-proven",
+      "summary": "Two new open-source projects target agent memory and multi-agent messaging; neither has outside results yet.",
+      "articles": [
+        {
+          "title": "BloodDB: Git for local data & AI agent memory — single-file versioned database with branches, 3-way merge, exact SIMD vector search & WASM, built in...",
+          "summary": "BloodDB is a single-file versioned database with branches and 3-way merge, aimed at agent memory.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/0xkernveil/BloodDB",
+          "published": "2026-12-29T20:06:53.482625+00:00",
+          "topic": "agent-memory"
+        },
+        {
+          "title": "Spool: Messaging for AI agent swarms in Rust and Python",
+          "summary": "Spool gives agent swarms private inboxes, shared boards and send budgets in a Rust process fronting vLLM, with Python running the agents.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/matt-quant-heads-io/spool",
+          "published": "Wed, 30 Dec 2026 19:52:15 +0000",
+          "topic": "multi-agent"
+        }
+      ]
+    }
+  ]
+}

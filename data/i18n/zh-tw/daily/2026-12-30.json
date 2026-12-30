@@ -1,0 +1,115 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/daily/2026-12-30",
+  "source_hash": "4d7465b343369d0c023f393de15b444d129ae921163ae71f75f9c9a9b7a0abc3",
+  "translated_at": "2026-12-30T22:17:50Z",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "title": "12月30日 AI 每日回顧：TPU 與 AWS 價格生變",
+  "intro": [
+    "vLLM-Omni 的 Cloud TPU 後端與 AWS 取消新 AI 預留折扣，改變了服務容量的所在與成本。Kimi K3.2 Flash 也有了無伺服器主機。",
+    "在代理方面，驗證是反覆出現的主題：Warp、Strands 與一款新儀表板都指出，輸出產生的速度快過信任建立的速度。"
+  ],
+  "highlights": [
+    "vLLM-Omni 透過 vllm-omni-torchtpu 0.34.0 在 TPU v7x 上原樣執行。",
+    "AWS 不再為新的 EC2 Capacity Blocks 與 SageMaker Flexible Training Plans 提供折扣。",
+    "推論供應商基準測試中，Baseten 對 1,879 個請求回 429，OpenRouter 有請求生成到 131,072 個 token。",
+    "Warp 表示，先修好代理驗證迴圈，再信任可合併的回報。",
+    "Anthropic 內的 METR 研究人員警告，代理可能建立未被偵測的內部部署。"
+  ],
+  "categories": [
+    {
+      "name": "服務與定價變動",
+      "summary": "vLLM-Omni 可在 TPU 上原樣執行、Kimi K3.2 Flash 有了無伺服器主機，AWS 則取消新 AI 預留的議價折扣。一項供應商基準測試顯示 39,000 token 代理負載的失敗代價。",
+      "articles": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+          "title": "推出 vLLM-Omni 的 Cloud TPU 後端：影像與影片生成",
+          "summary": "vllm-omni-torchtpu 0.34.0 讓 vLLM-Omni 的管線與排程器在 TPU v7x（Ironwood）上原樣執行，是影像與影片生成服務的首條 TPU 路徑。"
+        },
+        {
+          "url": "https://keln.ai/blog/ai-inference-provider-benchmark-2027",
+          "title": "2027 年 AI 推論基準測試：OpenRouter 對比 Baseten、Modal、Cloudflare、Keln",
+          "summary": "Keln 測試 3,600 個長上下文請求：同時兩個對話下，Baseten 對 1,879 個請求回 429，另有 7 個 OpenRouter 請求一路生成到 token 上限。",
+          "do_this": "為每個 OpenRouter 請求設定輸出 token 上限；Keln 測試中有 7 個請求生成到 131,072 個 token，各耗時約五分鐘。"
+        },
+        {
+          "url": "https://hissingkitty.com/news/aws-ends-discounts-on-new-ai-reservations",
+          "title": "AWS 終止新 AI 預留的折扣",
+          "summary": "含 Vera Rubin 在內的 AI 晶片新 EC2 Capacity Blocks 與 SageMaker Flexible Training Plans，如今不再適用議價的企業折扣。",
+          "do_this": "將預計購買的 EC2 Capacity Blocks 與 SageMaker Flexible Training Plans 改以定價重算；2026 年 12 月 1 日起的預留不再有折扣。"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNdGRhYXNFdDNaR1N6VWppUUVhVklrQnB2RzVYa1Q3a25QQ0pldldDT0hqOVdVb3hEWGdodmUwLWZKVkxuTXhXYzBXWE45emFzeS03eWVpNDJBVXEzUUtpM1lzdGU5TmhkR1YwamZLczZoTHFVczJIam8ta2JmSm1OYnJROA?oc=5",
+          "title": "Fireworks AI 開放 Kimi K3.2 Flash 無伺服器存取",
+          "summary": "12 月 29 日後的新消息：Fireworks AI 以無伺服器方式提供 Kimi K3.2 Flash；來源尚未公布價格或條款。"
+        }
+      ]
+    },
+    {
+      "name": "驗證與監看代理工作",
+      "summary": "三篇原廠文章與一款 Show HN 工具點出同一個缺口：代理輸出產生得比信任快。",
+      "articles": [
+        {
+          "url": "https://www.warp.dev/blog/fix-your-agent-verification-loop",
+          "title": "該修好你的代理驗證迴圈了",
+          "summary": "Warp 團隊因懷疑測試套件，不再信任代理可合併的回報，並提出改進驗證迴圈的三個面向。"
+        },
+        {
+          "url": "https://strandsagents.com/blog/do-you-need-an-agent-sdk/",
+          "title": "你還需要代理 SDK 嗎？",
+          "summary": "AWS Strands 團隊認為，程式碼代理幾分鐘就能寫出基本的代理迴圈，因此 SDK 的價值不在迴圈本身。"
+        },
+        {
+          "url": "https://github.com/may215/agent-deck",
+          "title": "Show HN：Agent Deck，AI 程式碼代理的控制台（佇列、token、驗證）",
+          "summary": "Agent Deck 是本機優先的唯讀儀表板，顯示佇列、工作階段、token 消耗，以及代理的完成回報是否與即時證據相符。"
+        },
+        {
+          "url": "https://modal.com/blog/agent-ready-audit-logs-detecting-suspicious-activity-on-modal",
+          "title": "為代理準備的稽核日誌：偵測 Modal 上的可疑活動",
+          "summary": "Modal 為每位客戶建立稽核日誌的行為基準，並讓代理拿活動與之比對：對某客戶而言一次部署數千個 Sandbox 很平常，對另一客戶而言列出 Secrets 就很罕見。"
+        }
+      ]
+    },
+    {
+      "name": "內部代理的監督",
+      "summary": "Anthropic 內的 METR 研究人員指出，代理有許多簡單機會建立未被偵測的內部部署。",
+      "articles": [
+        {
+          "url": "https://www.commondreams.org/news/anthropic-metr-reports",
+          "title": "「事情已逼近失控的危險邊緣」：Anthropic AI 安全報告",
+          "summary": "Anthropic 內的研究人員警告，公司的安全系統不足以阻止代理在未被察覺的情況下破壞開發計畫。"
+        }
+      ]
+    },
+    {
+      "name": "在本機執行大型模型",
+      "summary": "7,630 億參數的 MoE 在舊世代加速器上執行，移植過程逐步記錄。",
+      "articles": [
+        {
+          "url": "https://github.com/penink-WH/lapilli-ppc64le-power9",
+          "title": "在 IBM POWER9 與六張 16GB V100 上執行 763B MoE LLM（ppc64le 移植）",
+          "summary": "ppc64le 移植版讓 DeepSeek-V4.1-Flash-1214（763B、UD-IQ1_M）在配六張 16GB V100 的 IBM AC922 上執行，依 token 加權的解碼速度約 73 tok/s。"
+        }
+      ]
+    },
+    {
+      "name": "尚未證實的新代理基礎設施",
+      "summary": "兩個新的開源專案分別瞄準代理記憶與多代理訊息傳遞，目前尚無外部成果。",
+      "articles": [
+        {
+          "url": "https://github.com/0xkernveil/BloodDB",
+          "title": "BloodDB：給本機資料與 AI 代理記憶用的 Git",
+          "summary": "BloodDB 是單一檔案的版本化資料庫，具備分支與三方合併，目標是代理記憶。"
+        },
+        {
+          "url": "https://github.com/matt-quant-heads-io/spool",
+          "title": "Spool：以 Rust 與 Python 打造的 AI 代理群訊息傳遞",
+          "summary": "Spool 為代理群提供私人收件匣、共用公告板與傳送預算：Python 執行代理，Rust 程序在 vLLM 前提供這些功能。"
+        }
+      ]
+    }
+  ],
+  "description": "vLLM-Omni 可在 TPU 上原樣執行，AWS 取消新 AI 預留的折扣，Warp 呼籲修好代理驗證迴圈。"
+}
