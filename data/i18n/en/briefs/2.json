@@ -514,6 +514,11 @@
   "brief_source": "d11f8737215e9e2d",
   "written_at": "2026-12-03T23:11:30.668145+00:00"
  },
+ "2928f8d00c0eba8b": {
+  "brief": "The authors propose InStep, a probe that lets a frozen reasoning model judge each step inline, without a separate process reward model. It inserts two trained tokens per step, one marking the step's start and one from which the correctness verdict is read, adding 0.31M trained parameters. On the ReProbe benchmark it reaches 0.652 PR-AUC on average, above ReProbe's 0.604 despite ReProbe having 26 times more parameters, and it matches the strongest 7B PRM up to the first error of a trace. The paper also reports that it comes close to that PRM on ProcessBench's human labels and selects answers about as well at test time in less time. For engineers, this means step-level error checking can run inside the generating model rather than requiring a second model pass over the finished trace.",
+  "brief_source": "d5e262573c5606f3",
+  "written_at": "2026-12-30T11:09:40.163404+00:00"
+ },
  "294a56eda68b8b50": {
   "brief": "The author describes a bootable UEFI image of about 528 KB, written entirely in NASM assembly, that runs Qwen3.6-35B-A3B at 64K context on an RTX 3090 without Linux, CUDA, or a C library. The image parses the VBIOS, loads NVIDIA's signed R610 GSP firmware over BAR0, maps GMMU v2 page tables, and streams 20.5 GB of GGUF weights from disk. It includes its own e1000 network stack that serves an OpenAI-compatible API and web chat on the LAN. The author reports 224.55 versus 153.51 tokens per second for Qwen3.5-35B and 222.14 versus 154.43 for Qwen3.6-35B against llama.cpp CUDA, averaged over three runs. The project is released under the MIT license with an ISO builder and a porting guide for 4090, 5090 and AMD cards.",
   "brief_source": "0d19653f3372f255",
