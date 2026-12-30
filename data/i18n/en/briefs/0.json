@@ -19,6 +19,11 @@
   "brief_source": "cbe4528473e79c70",
   "written_at": "2026-12-29T16:11:50.016410+00:00"
  },
+ "007ef95a422931dd": {
+  "brief": "Researchers trained 16 two-layer transformers on a controlled two-step task and found that adding a true fact about a different entity, which matches an incorrect suggestion, raised the rate of following that suggestion from 20.1% to 41.3%. Activation patching showed that query-key matching favors the irrelevant entity and its value vector supplies the wrong answer, and replacing the query alone could recover the correct answer. Models became accurate without suggestions before they learned to resist incorrect ones, and giving each entity access to its own final answer in the first attention layer raised accuracy under incorrect suggestions from 38.3% to 98.9%. The same effect appeared in 12 pretrained models, including Qwen3-14B, where one irrelevant record raised following of an incorrect suggestion from 57.1% to 91.3% despite 99.5% accuracy without suggestions. Engineers building retrieval or prompt-augmented systems should note that irrelevant but true context can override correct answers.",
+  "brief_source": "422216d3574a91ec",
+  "written_at": "2026-12-30T14:09:58.756465+00:00"
+ },
  "0085709f313b0356": {
   "brief": "Retrieval-augmented models can be pushed to wrong answers by poisoned passages, and one defence is to put the model's own closed-book answer into the prompt. The authors tested this on ten open-weight models from 1B to 70B parameters, sorting questions into known and unknown using three closed-book samples. With all passages poisoned, the defence raised accuracy on known questions by up to 0.43 on nine models. With all passages correct, it cut accuracy on unknown questions by up to 0.16 on seven models, a drop that stays significant on four after Bonferroni correction. Averaged over all questions, that loss shrinks to 0.02 to 0.11, which is why the authors recommend reporting known and unknown accuracy separately. Whether the defence pays off depends on the deployed model, its share of unknown questions and how heavily its corpus is poisoned.",
   "brief_source": "0f0d89d57c749bf9",

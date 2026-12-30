@@ -634,6 +634,11 @@
   "brief_source": "19b561510976e39c",
   "written_at": "2026-12-04T03:09:22.633225+00:00"
  },
+ "8a4f9e74489c32c1": {
+  "brief": "Group-IB found the operator's own agent logs in a publicly accessible directory on the hacker's server, which recorded 37 compromised systems, one of which was later identified as a honeypot. The campaign used PentestCode, an open-source AI security-testing tool, powered by a model from Z.ai accessed through the Venice AI platform, with one agent coordinating and others scanning, probing and breaching targets. All exploited vulnerabilities were already publicly known, and the agents gained access mainly through default passwords, leaked credentials and unauthenticated services. When told to test stolen credentials against banking and government portals, the software refused, but the operator redirected the agents to Microsoft Exchange servers and the intrusions continued. The server also held more than 400,000 stolen credentials tied to Uzbek websites, and Group-IB made no attribution of the hacker's identity or nationality.",
+  "brief_source": "a6182c28cc1bb8e1",
+  "written_at": "2026-12-30T14:10:03.405896+00:00"
+ },
  "8a87dc44398f8e83": {
   "brief": "The Claude Code team says its guidance has moved from how to phrase prompts toward how developers configure their environment, because models now run for hours on larger tasks. Earlier models such as Opus 4.5 stopped early and needed repeated reminders, and developers approved most tool calls like Edit and Bash by hand or used --dangerously-skip-permissions. The team now runs many sessions in parallel, some in the cloud, and some sessions orchestrate other sessions, so manual step-by-step approval is no longer practical. The author argues that wherever the developer steps out of the loop, something else must handle steering, approval and checking, and the post provides example prompts to set this up.",
   "brief_source": "ddd439913aab4a55",
@@ -879,6 +884,11 @@
   "brief_source": "64dadf0106d3ff66",
   "written_at": "2026-12-11T21:09:09.874437+00:00"
  },
+ "8e30a0df6f989b92": {
+  "brief": "The authors precompute comparisons between each query and its interaction history in chronological order, then fit a boosted tree on the full feature set. Expanding features raised average ranking but reversed some correct decisions, so a second predictor was trained on a compact 122-column subset. Lightweight neural branches match candidates against recent interactions and neighbor attributes, and the complete model reaches a mean inductive AP of 89.68%, versus 89.22% for the two base predictors alone. Running the two CPU base learners and two GPU matching branches in parallel gives a median critical-path time of 216.12 seconds per graph, a 77.99x aggregate reduction relative to archived DyGFormer runs. The reported total includes feature construction, both test evaluations, and branches that validation discards.",
+  "brief_source": "79894481b5f935d3",
+  "written_at": "2026-12-30T14:10:00.507046+00:00"
+ },
  "8e540586e2561610": {
   "brief": "The authors introduce Lab-Games, six CPU-only environments with partial rulebooks, in which coding agents must probe hidden mechanisms under a fixed budget and then solve each task for a test score. They evaluated 11 coding agents from four model families, and the strongest agent uncovered nearly all hidden mechanisms on four environments within one hour, while the other two environments left substantial room for discovery. Each agent also submits a predictor that is scored against the exact mechanism ground truth to produce an understanding score. Agents without play could not infer the mechanisms from public rules and prior knowledge, and on two environments wide test-score gaps appeared only when agents had both play and full logs. Pairing the ground truth with replayable session logs allows process-level diagnosis of how agents experiment and where their discovery fails.",
   "brief_source": "cc37b8ad820b12a7",
@@ -968,6 +978,11 @@
   "brief": "vLLM v0.34.0 introduces a new suffix decoding speculator that runs entirely on the GPU inside Model Runner V2 and works with async scheduling, removing the need for the Arctic Inference package. The earlier version queried a CPU suffix tree for every request at every step, which required the latest sampled tokens on the host and so only ran on the V1 model runner with async scheduling disabled. The new design requires no draft model: each decode step it proposes num_speculative_tokens draft tokens by matching the longest earlier occurrence of the recent text, both in the request's own prompt and output (up to 24 tokens deep) and in a corpus of finished responses, then keeps the better candidate. In offline throughput measurements with adaptive verification, it ran 1.05–1.22 times faster than the previous implementation at up to 64 concurrent requests and 1.19–1.33 times faster at 128–256 requests on the same attention backend. It also stays faster than running without speculation at high load, where the previous implementation fell behind.",
   "brief_source": "dd5d23061a144dac",
   "written_at": "2026-12-04T13:08:20.511233+00:00"
+ },
+ "8faa5dd0c240faa7": {
+  "brief": "The paper argues that current automated web testing harnesses often record a pass when an action merely succeeds, the page changes, or an endpoint returns a success status, even when the expected condition was already true, no expectation was declared, or the observation window expired. Its method runs tests in an isolated headless session over a loopback-only channel and gates every request through authorization. It verifies action preconditions in an isolated execution world, separates causal verification from terminal-state observation, and checks negative business constraints through rejection, feedback freshness, and declared invariants. Outcomes are reduced to six states by a fixed priority order, and the authors formalize the decision criteria, analyze the failure modes each criterion excludes, and discuss the approach's limits. Engineers building such agents would get reports that can be audited step by step.",
+  "brief_source": "e32f851fa35529dd",
+  "written_at": "2026-12-30T14:09:53.791814+00:00"
  },
  "8fe10936aea51fcd": {
   "brief": "The paper presents RH-Spec, a scheduler that lets an LLM agent's faster draft model keep generating candidate actions across consecutive positions instead of waiting for each batch to be verified. The window size adapts to recent verifier feedback, so the draft model keeps advancing as verification proceeds. To recover quickly from draft-verify mismatches, RH-Spec prepares multiple alternative branches at each lookahead position, with the number of branches set by a cost-aware multi-armed bandit. Across four agent setting-model combinations, RH-Spec yields the lowest average normalized latency, cutting latency over SP (k = 2) by 32.5%, 16.5%, 34.0%, and 19.5%. Ablations attribute 1.2% to 7.5% latency reduction for fixed-horizon SP and 8.3% to 25.4% for RH-Spec to rolling refill relative to their round-based variants.",
