@@ -179,6 +179,11 @@
   "brief_source": "a09c7133d4dec904",
   "written_at": "2026-12-16T06:10:29.943058+00:00"
  },
+ "f382bdb2946c1f25": {
+  "brief": "blood-phone 是 lusor-ai 在 GitHub 上的開源專案（MIT 授權），以 Blood 語言撰寫，可從終端機或 MCP 控制 Android 與 iPhone 裝置。專案編譯為約 1.53 MiB 的單一原生執行檔，冷啟動中位數為 1.17 ms，不使用第三方 Blood 套件、std.Unsafe、C FFI，也不含 Blood TLS 或密碼學元件。它以 Blood 0.0.22 編譯，提供 Markdown 格式的畫面輸出、世代式的 { ref, seq } 快照參照，以及內建的 stdio JSON-RPC 伺服器。在 iOS 27 以上不需安裝 Xcode；若要完全免 Xcode，作者建議改用 lusor-ai/phone-cli。該儲存庫目前約有 184 顆星與 13 個 fork。",
+  "brief_source": "2cd6ea64b668fdd5",
+  "written_at": "2026-12-30T08:10:53.706221+00:00"
+ },
  "f3974462df947178": {
   "brief": "ProbeLab 長期監測 IPFS、Ethereum、Filecoin 等去中心化點對點網路，這次轉而調查網站是否發布供 AI 代理使用的資訊，例如提供哪些 API、是否運行 MCP 伺服器、是否代管可供其他代理溝通的代理。多項提案（部分已提交 IETF）定義了發布這類資訊的標準位置，可能是 well-known 路徑上的檔案，或保留名稱下的 DNS 記錄，統稱為代理探索。ProbeLab 的調查工具 amphion 以 Tranco 排名前 100 萬網域，以及從 Common Crawl 主機圖中、Tranco 前 100 萬之外的 1.32 億個網域均勻抽樣的長尾樣本為起點，針對 IETF DAWN 工作整理的各項提案逐一檢測。本文是系列第一篇，回答有多少網站發布此類資訊，並呈現整體比例、與網站熱門程度的關係，以及對整個網路規模的估算；後續文章將探討 DNS 記錄、A2A 與 MCP 卡片的規格遵循情況等主題，調查也將定期重複進行。",
   "brief_source": "cad4502a0716195e",
@@ -348,6 +353,11 @@
   "brief": "Hetzner 在 8 月舉辦 AI 推論實驗，讓參與者免費使用其推論 API 測試開放權重模型。由於反應良好，該公司將其轉為正式產品 Hetzner Inference API，相容於 OpenAI 與 Anthropic，可直接整合進工作流程與應用程式。Hetzner 採零資料保留政策，不儲存輸入與模型輸出，也不用於訓練或提供給第三方；唯一例外是提示詞快取，會暫時將模型的中間運算結果保留在 GPU 記憶體中，並在短時間後自動過期。服務僅在歐洲資料中心營運並符合 GDPR，資訊安全管理系統亦通過 ISO/IEC 27001:2022 認證。計費採用量付費，無基本費用或隱藏成本，快取 token 只需支付一小部分的一般價格，輸出 token 通常比輸入 token 更貴。",
   "brief_source": "b9459cf4066d8156",
   "written_at": "2026-12-02T14:09:37.178651+00:00"
+ },
+ "f76ba8e7f1280c1d": {
+  "brief": "ru-skydive v1.0 是由 Modelseed Open Source（uniteonline）以 MIT 授權釋出的開源專案，採用 Rust 與 Tauri v2 打造，是針對 Windows 10/11 的語音對話與自主電腦操作 AI 代理。作者表示，在 Microsoft 官方 Windows Agent Arena（154 項 Win11 Enterprise VM 任務）的單次 Pass@1 評估中，單一固定的執行檔取得 84.5% 官方平均分數，並宣稱高於 Microsoft Research HCU（80.86%）、人類基準（74.5%）與 OpenAI GPT-5.5 GUI-Only（70.4%），每項複雜任務成本約 0.032 美元。v1.1.0 隨附 ru-skydive-mcp.exe，這是無相依套件的原生 Rust JSON-RPC 2.0 stdio MCP 伺服器，提供 windows_list_windows、windows_inspect_screen、windows_gui_batch、windows_run_task、windows_clipboard、windows_status 等 6 項工具。專案另宣稱具備背景執行而不搶奪焦點、原生支援西里爾字母輸入，以及 152-FZ 銀行防護機制，舊版 Python v0.4 程式碼則保留於儲存庫中供參考。",
+  "brief_source": "97601f71e59460ba",
+  "written_at": "2026-12-30T08:10:53.706221+00:00"
  },
  "f7a3ab8aa4410fb9": {
   "brief": "作者指出，以通過率判斷 AI 測試工具是否能把關發布可能產生誤導。在七套系統的比較中，Kane 與 Momentic 的整體分數幾乎相同，但在 50 個情境中，Kane 有 9 個對已損壞的流程回報通過，Momentic 則有 5 個。作者為此建立 PRISM 基準，讓 AI 代理與腳本式工具在會記錄實際結果的頁面上執行相同任務，藉此對照工具的判定與真實結果。評分採用 Resilience & Perception Score（RPS），涵蓋可靠性、語意同步與意圖對齊三個維度，並肯定對無法完成的任務誠實回報失敗。Momentic 與 Kane CLI 由廠商自行設定並提交，其餘五個項目（含開源的 Hercules 代理與 Playwright 腳本基線）則由作者依公開文件設定。",
