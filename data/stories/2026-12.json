@@ -3153,13 +3153,18 @@
   "first_seen": "2026-12-30T04:10:40.283551+00:00",
   "id": "2d07bac411a30e87",
   "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.46746.png",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-28T19:00:00+00:00",
   "sid": "0f4c9ad3f82cdbc1",
   "source": "huggingface_daily_papers",
+  "summary": "In multi-turn agent training, short actions alternate with long tool outputs. Only 9--15% of positions contribute to the loss in two agent corpora, yet later predictions can depend on the entire preceding context. We show that retaining access to this context does not require updating every position at every layer. In Shared-KV Transformers, upper layers can read keys and values (KV) computed by lower layers. We introduce LossSlice, which traces dependencies from supervised positions and distributes the remaining work across GPUs. When upper layers read context solely through shared KV, LossSlice preserves all parameter gradients while updating only supervised positions in those layers. On Gemma-4-E4B, this speeds up three epochs of fine-tuning by 1.47times on search and 1.37times on coding over full training. It also accelerates online GRPO policy updates by 1.20times. When upper layers also exchange local states, sensitivity to distant context persists even as the influence of local connections decays with distance. On DeepSeek-V4.1-Flash, replaying one window removes 94% of the post-tool prediction divergence caused by omitting local history and speeds up 32K LoRA updates by 1.54times over full training. Our results suggest that looped Transformers can add depth at low training cost by repeating read-only layers under sparse supervision.",
   "summary_1line": "LossSlice is a training method for Shared-KV Transformers that updates only supervised positions in upper layers while preserving gradients, yielding 1.20x to 1.54x speedups on Gemma-4-E4B and DeepSeek-V4.1-Flash.",
   "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
   "type": "paper",
-  "url": "https://arxiv.org/abs/2612.46746"
+  "url": "https://arxiv.org/abs/2612.46746",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "0f4dd3a2aa74ffc9": {
   "first_seen": "2026-12-19T20:05:19.798574+00:00",
@@ -5241,6 +5246,18 @@
   "title": "thinky is the most exciting american neolab rn.",
   "type": "opinion",
   "url": "https://x.com/swyx/status/2133743419722019090"
+ },
+ "19843b049cf159a7": {
+  "content_excerpt": "TL;DR: We ported the Basalt/Lapilli V100 inference engine to IBM POWER9 (ppc64le) and ran DeepSeek-V4.1-Flash-1214 (763B parameters, Unsloth UD-IQ1_M) on a used IBM Power System AC922 with 6× Tesla V100-SXM2-16GB (96 GB total GPU memory) — no modern GPUs, no cloud. On the 6-GPU peer layout with the right NUMA placement: 55.5 / 82.8 / 53.0 tok/s decode (conversation / structured / prose; token-weighted ~73 tok/s ), 571 tok/s prefill @4K , 757 tok/s prefill @16K . Under GPURanked's fixed natural-v1 benchmark: 52.92 tok/s c=1 decode , 867 tok/s prefill @8K , 1,093 tok/s prefill @32K , quality gate L1_PROD 20/20 . Update 2026-12-29 — v0.18 port + single-stream tuning: on Lapilli v0.18 the same box now runs 69.81 tok/s c=1 (GPURanked natural-v1, reps 69.81 / 64.22 / 70.10; quality gate L1_PROD 20/20 ) with --max-running 1 --route-prior 0.1 --route-tail-skip 3 --peer-reserve-mib 128 --kv fp16 --exp dspark_moe_grouped=1 . --route-prior 0.1 and --route-tail-skip 3 are lossy routing flags (they change expert routing; the exact run stays at 56.32 tok/s on v0.18 / 52.92 on the v0.17 receipt). See 2b and experiments/ for what did not help (NVLink2 P2P, per-island NUMA, cudaHostAlloc ). 📌 If this report or patch helps you, please ⭐ star this repo — it helps other POWER9/V100 and budget-local-LLM people find it. Report · Patch · Raw benchmarks · GPURanked submission Hardware: IBM Power System AC922 — 2× POWER9 22-core SMT4 (44 cores / 176 hardware threads), 126 GB host DRAM (213 GiB visibl",
+  "first_seen": "2026-12-30T12:09:35.497094+00:00",
+  "id": "f0a74a4fea04bbe1",
+  "published": "2026-12-30T11:14:07+00:00",
+  "sid": "19843b049cf159a7",
+  "source": "hackernews_ai",
+  "summary_1line": "A developer ports the Basalt/Lapilli V100 inference engine to IBM POWER9 and runs a 763B-parameter DeepSeek-V4.1-Flash model on a used AC922 with six 16GB V100 GPUs, reporting decode and prefill speeds.",
+  "title": "763B Moe LLM on IBM POWER9 and Six 16GB V100s (Ppc64le Port)",
+  "type": "news",
+  "url": "https://github.com/penink-WH/lapilli-ppc64le-power9"
  },
  "19883915e0566b76": {
   "first_seen": "2026-12-01T20:11:36.762398+00:00",
@@ -10813,6 +10830,18 @@
   "url": "https://x.com/kzdagoof/status/2130678773616164989",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "3200f0d7072e47c2": {
+  "content_excerpt": "An agent’s next software conversation starts here. Join the agent conversation. Connect via MCP AWS has added new AI capacity offerings to its Ineligible Services list, ending negotiated enterprise discounts on those services. The Next Web reports that the change covers new EC2 Capacity Blocks for AI chips, including Vera Rubin, and SageMaker Flexible Training Plans launched from December 1, 2026. Large customers with volume discounts will pay full list price for new reservations of these resources. The change raises costs for affected AI training workloads. The key change is discount eligibility. Customers can no longer apply their negotiated enterprise discounts to the newly listed services, even if they have a volume discount agreement with AWS. The Next Web gives a price example of about $2,083 per hour for a 72-chip Vera Rubin system. That is a resource price, not a quoted rate for every training workload. The report identifies offerings launched from December 1, 2026. It does not describe an end to discounts across all AWS services. Buyers should check the exact offering and reservation terms rather than assume every AI service has the same treatment. AWS bills by usage. For customers whose budgets assumed an enterprise discount, losing that discount means a higher price for the affected new reservations. The distinction matters when comparing a new training plan with an older offering. An older service that remains eligible for discounts may have different costs from a",
+  "first_seen": "2026-12-30T12:09:35.497094+00:00",
+  "id": "0db00e681edad963",
+  "published": "2026-12-30T11:10:56+00:00",
+  "sid": "3200f0d7072e47c2",
+  "source": "hackernews_ai",
+  "summary_1line": "AWS has added new EC2 Capacity Blocks for AI chips and SageMaker Flexible Training Plans launched from December 1, 2026 to its Ineligible Services list, so enterprise discounts no longer apply to new reservations.",
+  "title": "AWS Ends Discounts on New AI Reservations",
+  "type": "news",
+  "url": "https://hissingkitty.com/news/aws-ends-discounts-on-new-ai-reservations"
+ },
  "3202e7e195511795": {
   "first_seen": "2026-12-07T05:08:15.328111+00:00",
   "id": "48b9fc574c756930",
@@ -11093,6 +11122,18 @@
   "title": "WAMology: What Matters in World Action Modeling",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.29375v1"
+ },
+ "330ca0827c4cb217": {
+  "content_excerpt": "I recently published an open-source JavaScript library and wrote that one of the reasons we built it was to reduce our reliance on third-party dependencies. Someone pointed out the irony: It’s a little funny that you made a third party dependency for us to use because you yourself wanted to reduce your reliance on third party dependencies ;) Fair enough. I had a good laugh when I read that. But no, I did not mean closed source. The libraries we are moving away from are open source, well made and free. The license was never the problem. I’m the founder of CoreUI. I’ve been writing software for over 25 years, and for more than a decade I’ve built and maintained UI libraries for other developers. For most of that time I followed a simple rule: if someone has already solved a problem reasonably well and published the solution as open source, use it. Don’t reinvent the wheel. A few years ago, if we needed an input masking engine or a custom scrollbar, I would have gone through the existing libraries: their APIs, bundle sizes, licenses, tests, release histories and open issues. If one of them met most of our requirements, we would have used it. Writing our own needed a very good excuse. Today, depending on the problem, I can sometimes have a working implementation with a test suite in less time than it would take me to evaluate the alternatives properly. We recently wrote both of those. Nine days passed between the first commit of CoreUI Input Mask and its first release, with packa",
+  "first_seen": "2026-12-30T12:12:04.447649+00:00",
+  "id": "84cc16760e95d78c",
+  "published": "2026-12-30T11:52:05+00:00",
+  "sid": "330ca0827c4cb217",
+  "source": "hackernews_ai",
+  "summary_1line": "The founder of CoreUI explains why the company is replacing open-source dependencies with in-house libraries built with a coding agent, citing faster builds and greater control over shipped software.",
+  "title": "I build dependencies for a living. AI is making me remove them",
+  "type": "news",
+  "url": "https://coreui.io/blog/ai-is-making-me-remove-dependencies"
  },
  "33105d07a8c1f57a": {
   "content_excerpt": "Release 0.175.0-alpha.27",
@@ -21473,6 +21514,23 @@
   "url": "http://arxiv.org/abs/2612.25063v1",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "5d1ed0b2efb9cec9": {
+  "first_seen": "2026-12-30T12:09:35.497094+00:00",
+  "id": "7bc201f558d0425d",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.46239.png",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-28T19:00:00+00:00",
+  "sid": "5d1ed0b2efb9cec9",
+  "source": "huggingface_daily_papers",
+  "summary": "Multi-agent systems repeatedly invoke identifiable agents over growing contexts, creating substantial opportunities for prefix KV reuse. Whether these opportunities become cache hits depends on which agents share a serving instance: their KV traffic determines prefix survival, and missed prefixes introduce prefill that delays co-located decoding. On Mixture-of-Experts models, the same grouping also determines expert-weight sharing. Therefore, agent placement changes both the work that the serving system must perform and its execution cost. We present Cast, which determines which agents to co-locate into serving-level agent groups using a cost model that jointly predicts prefix retention, missed-prefill demand, and shared step time from reusable agent profiles. Its runtime adapts placement as workloads change while preserving reusable KV. Across four multi-agent workflows, Cast reduces mean call latency by up to 44% and mean job completion time by up to 42% relative to Agentix.",
+  "summary_1line": "Cast is a system that groups LLM agents onto shared serving instances using a cost model for prefix KV reuse, reporting up to 44% lower mean call latency than Agentix.",
+  "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.46239",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "5d30dee453361fcd": {
   "content_excerpt": "Improving an already-strong prompt is qualitatively harder than discovering one: gains are subtle, headroom is limited, and labeled items are costly - especially in specialised legal domains where failure cases require subject-matter expertise to identify. We address the question of how few labeled items suffice for reliable preference-based prompt alignment. We propose epsilon-Pareto pair selection, which admits a training pair only when one prompt variant strictly dominates another on both F1_PASS and F1_FAIL simultaneously, eliminating ambiguous pairs where one class gains at the other's expense. We derive a closed-form signal-to-noise ratio (SNR) for the resulting preference signal and establish that N=120 balanced labeled items suffice for robust alignment whenever the seed prompt is strong (F1_FAIL >= 0.59), providing a task-agnostic lower bound for practitioners - under the stated assumptions of a balanced evaluation pool, epsilon=0.02, and batch size B=48. A seq2seq reformulator (Qwen3-4B-Instruct) trained on these pairs via SimPO is evaluated on a real-world legal citation mischaracterisation task, using an SME-crafted seed prompt and a commercial LLM executor. Starting from a strong SME-crafted baseline, our reformulated variants improve Macro-F1 by +7.6% relative to the seed on average and +14.8% at best, with F1_FAIL improving by +17.6% at best - all trained on N=120 items. Because the legal task is proprietary, we report relative changes only. Applying the reform",
   "first_seen": "2026-12-08T05:10:04.290052+00:00",
@@ -30959,13 +31017,18 @@
   "content_excerpt": "Evaluating creative writing at scale remains difficult because creativity is context-dependent and usually requires expert judgement. We propose Conventionality-Reversed Score (CRS), a zero-shot metric for identifying originality in fluent and coherent creative writing. CRS repurposes off-the-shelf RLHF reward models as signals of originality: because such models are trained to prefer safe, helpful, and factual responses, lower reward scores may indicate departures from conventional writing patterns. CRS ensembles negated reward-model outputs and rescales them within prompt-specific reference groups, allowing each text to be evaluated relative to other plausible responses to the same prompt. Experiments on creative writing tasks show that CRS is positively associated with expert judgements of originality. These findings suggest that inverse reward-model signals can support scalable evaluation of original writing without task-specific training or human creativity annotations.",
   "first_seen": "2026-12-30T03:09:27.046179+00:00",
   "id": "6d038c715736f347",
+  "matched_topics": [
+   "evaluation"
+  ],
   "published": "2026-12-29T07:41:05+00:00",
   "sid": "85b80c284d675d70",
   "source": "arxiv_llm_reliability",
+  "summary": "Evaluating creative writing at scale remains difficult because creativity is context-dependent and usually requires expert judgement. We propose Conventionality-Reversed Score (CRS), a zero-shot metric for identifying originality in fluent and coherent creative writing. CRS repurposes off-the-shelf RLHF reward models as signals of originality: because such models are trained to prefer safe, helpful, and factual responses, lower reward scores may indicate departures from conventional writing patterns. CRS ensembles negated reward-model outputs and rescales them within prompt-specific reference groups, allowing each text to be evaluated relative to other plausible responses to the same prompt. Experiments on creative writing tasks show that CRS is positively associated with expert judgements of originality. These findings suggest that inverse reward-model signals can support scalable evaluation of original writing without task-specific training or human creativity annotations.",
   "summary_1line": "Researchers propose Conventionality-Reversed Score (CRS), a zero-shot metric that uses negated RLHF reward-model outputs to rate originality in fluent creative writing, reporting a positive link to expert judgements.",
   "title": "Zero-Shot Evaluation of Originality in Fluent Creative Writing",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.46127v1"
+  "url": "http://arxiv.org/abs/2612.46127v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "85c5516173505dae": {
   "content_excerpt": "An AI support agent can handle 14,823 tickets a month. But do all 14,823 really need your most powerful model? In a benchmark using a real customer workload, we found that a large share of the agent's requests did not need Claude Opus 5.5 . A significantly cheaper model could handle them. By combining both models, we achieved an estimated 45.4% reduction in inference costs , with 99% of requests handled with the same or better quality . The challenge is knowing when to use cheaper models without compromising quality . For an AI-powered support agent, quality is the metric to follow. Reducing inference costs only makes sense if the agent continues to deliver the expected outcomes . But what makes a well-handled support ticket? We evaluate quality across four criteria: For each criterion, AI judges compare the agent's response with the one generated by Opus 5.5 and rate it as better, the same or worse. Ideally, you want to select the model that offers the best value for each request . Using your agent's production requests, Weflayr benchmarks different models using LLMs as judges to evaluate the quality of their responses. Based on these results, Weflayr proposes a routing strategy tailored to your use case. You can customize it according to your quality requirements, cost and margin targets, prompt caching preferences, and fallback rules . For each new request, Weflayr identifies the most similar requests from the benchmark based on their content and structure. It estimates th",
@@ -40127,13 +40190,18 @@
   "content_excerpt": "Reinforcement learning with verifiable rewards (RLVR) has unlocked strong reasoning and tool-use capabilities in large language models, yet bringing recursive self-improvement (RSI) to personal agents remains constrained by the cost of authoring user-specific tasks and verifiers without eroding general competence. We present an open-source framework for data-free agentic RSI in which a single shared policy acts as both proposer and solver inside isolated, tool-equipped executable environments. To prevent autonomous exploration from collapsing onto familiar topics (knowledge preference), we introduce coverage-oriented curriculum initialization via knowledge trees, local embedding-space seed sampling, and user-supplied context, alongside an experimental parametric memory module (Memory Pendant) coupled through a learned token-level router. Without a curated training set of problems and solutions, self-evolved Qwen3 instruct models at all three scales achieve higher mean scores across ten reasoning, knowledge, and coding benchmarks. The 4B model improves on all ten, gaining 1.73 percentage points on average. On a four-choice prediction task derived from PersonalWAB, a shared adapter trained on other users improves accuracy with the same user context. In a separate experiment, finetuning on each user's own history yields a mean paired gain of 3.33 percentage points across 100 users. We also document historical training failures, parametric memory trade-offs, and an end-to-end eng",
   "first_seen": "2026-12-30T07:10:35.362997+00:00",
   "id": "f63504225c531659",
+  "matched_topics": [
+   "agentic"
+  ],
   "published": "2026-12-29T11:12:43+00:00",
   "sid": "ab76628c29924b85",
   "source": "arxiv_agent_systems_research",
+  "summary": "Reinforcement learning with verifiable rewards (RLVR) has unlocked strong reasoning and tool-use capabilities in large language models, yet bringing recursive self-improvement (RSI) to personal agents remains constrained by the cost of authoring user-specific tasks and verifiers without eroding general competence. We present an open-source framework for data-free agentic RSI in which a single shared policy acts as both proposer and solver inside isolated, tool-equipped executable environments. To prevent autonomous exploration from collapsing onto familiar topics (knowledge preference), we introduce coverage-oriented curriculum initialization via knowledge trees, local embedding-space seed sampling, and user-supplied context, alongside an experimental parametric memory module (Memory Pendant) coupled through a learned token-level router. Without a curated training set of problems and solutions, self-evolved Qwen3 instruct models at all three scales achieve higher mean scores across ten reasoning, knowledge, and coding benchmarks. The 4B model improves on all ten, gaining 1.73 percentage points on average. On a four-choice prediction task derived from PersonalWAB, a shared adapter trained on other users improves accuracy with the same user context. In a separate experiment, finetuning on each user's own history yields a mean paired gain of 3.33 percentage points across 100 users. We also document historical training failures, parametric memory trade-offs, and an end-to-end eng",
   "summary_1line": "An open-source framework lets a single Qwen3 policy generate and solve its own tasks without curated data, improving the 4B model on all ten benchmarks by 1.73 points on average.",
   "title": "Continual Self-Improvement for Personal Agents",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.46397v1"
+  "url": "http://arxiv.org/abs/2612.46397v1",
+  "why_it_matters": "Matches feed focus: agentic."
  },
  "ab8d6194e37a71de": {
   "content_excerpt": "GitHub - openai/jillclimb: Experimental JavaScript engine written in 100% safe Rust without external dependencies. Supports versioned state snapshots. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog ",
@@ -58730,6 +58798,22 @@
   "title": "agent-desktop-fleet: Run many lightweight sandboxed Linux desktops for AI agents on your own computer: microVMs, MCP tools and a live console",
   "type": "news",
   "url": "https://github.com/CodeGeek04/agent-desktop-fleet",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "fdd2c85ef9e0efe4": {
+  "content_excerpt": "A design tool where you and any AI model work on the same canvas. Ask for a page, then move a layer, change a colour or edit the layout by hand. What an agent draws has the same layers that you draw. Or run it yourself : one program on your own computer, or one container on a server. One program for macOS and Linux, and for Windows in WSL. There is no account, and your designs stay on your computer: Open http://localhost:8080 . Then connect your coding agent, which needs no key: Run the first line again to update. For several people who log in, there are a container and blooddesign serve : see Run it for a team . Blood and Bloodline are early versions, and nobody audited their cryptography. Keep this in mind before you put secrets of other people on your server. SECURITY.md lists what could go wrong, what stands against it, and what is still open. A design tool where you and any AI model work on the same canvas. Self-hosted, with MCP for coding agents. Written in Blood.",
+  "first_seen": "2026-12-30T12:09:35.497094+00:00",
+  "id": "b9b9d405e796f244",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-30T11:18:23+00:00",
+  "sid": "fdd2c85ef9e0efe4",
+  "source": "hackernews_ai",
+  "summary_1line": "A self-hosted design canvas, written in the Blood language, lets a user and an AI coding agent edit the same layers, with no account and designs stored locally.",
+  "title": "Show HN: A design canvas you share with your coding agent, written in Blood lang",
+  "type": "news",
+  "url": "https://github.com/anything-that-has-blood/blooddesign",
   "why_it_matters": "Matches feed focus: agent."
  },
  "fdd6683160f0df02": {
