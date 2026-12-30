@@ -1,39 +1,39 @@
 {
  "date": "2026-12-30",
  "diagnostics": {
-  "admitted": 2,
-  "candidates": 497,
-  "duplicate_url": 8,
-  "items": 69,
-  "keeps": 238,
-  "new": 2,
+  "admitted": 1,
+  "candidates": 502,
+  "duplicate_url": 9,
+  "items": 70,
+  "keeps": 241,
+  "new": 1,
   "off_topic": 62,
-  "prior_story": 25,
+  "prior_story": 26,
   "rejected_gate": {
    "insufficient_evidence": 15,
    "judge_drop": 36,
    "off_topic": 62,
-   "score_low": 128
+   "score_low": 129
   },
   "rejected_quota": {
-   "role_quota": 123
+   "role_quota": 124
   },
   "rejected_quota_jobs": {
-   "role_quota:new": 123
+   "role_quota:new": 124
   },
-  "releases": 20,
-  "reviews": 155,
+  "releases": 21,
+  "reviews": 156,
   "role_counts": {
-   "community": 2
+   "first_party": 1
   },
   "role_quota_exempted": 1,
   "run_candidates": 140,
   "source_quota_exempted": 6,
   "stale_story": 30,
   "stamped_previous_day": 0,
-  "stories": 255,
+  "stories": 259,
   "unjudged": 15,
-  "updated": 4,
+  "updated": 1,
   "written": true
  },
  "items": {
@@ -155,7 +155,7 @@
    "time_decay_factor": null,
    "title": "phone-cli: Control real iPhones (iOS 27+, zero Xcode) and Androids from the command line or MCP",
    "traction": {
-    "github_stars": 245
+    "github_stars": 273
    },
    "type": "news",
    "url": "https://github.com/lusor-ai/phone-cli",
@@ -486,7 +486,7 @@
     "release_lane": 0.49
    },
    "judge_verdict": "review",
-   "last_seen": "2026-12-30T15:11:15.954479+00:00",
+   "last_seen": "2026-12-30T16:12:02.445592+00:00",
    "llm_category": "release",
    "matched_topics": [],
    "prefilter_score": 1.991,
@@ -503,7 +503,7 @@
    "reader_score": 0.0764,
    "release_tier": "minor",
    "score_at_first_seen": 0.02,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "community_signal",
    "source": "search_cn_open_weight_labs",
    "source_count": 1,
@@ -576,7 +576,7 @@
    "time_decay_factor": 0.987,
    "title": "Show HN: A design canvas you share with your coding agent, written in Blood lang",
    "traction": {
-    "github_stars": 1,
+    "github_stars": 2,
     "hn_comments": 0,
     "hn_points": 5
    },
@@ -877,7 +877,7 @@
    "traction": {
     "github_stars": 0,
     "hn_comments": 0,
-    "hn_points": 1
+    "hn_points": 2
    },
    "type": "news",
    "url": "https://github.com/may215/agent-deck",
@@ -939,7 +939,7 @@
    "title": "AI agents breached systems in Uzbekistan hacking campaign",
    "traction": {
     "hn_comments": 0,
-    "hn_points": 2
+    "hn_points": 3
    },
    "type": "news",
    "url": "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan",
@@ -1306,7 +1306,7 @@
    "time_decay_factor": 0.943,
    "title": "better-microcopy: A skill for coding agents to write clearer button labels, dialogs, and error messages",
    "traction": {
-    "github_stars": 324
+    "github_stars": 333
    },
    "type": "news",
    "url": "https://github.com/rileycx/better-microcopy",
@@ -1805,7 +1805,8 @@
    "time_decay_factor": null,
    "title": "Darija-IFEval: A Human-Reviewed Benchmark for Instruction Following in Moroccan Arabic",
    "traction": {
-    "arxiv_accepted": 0
+    "arxiv_accepted": 0,
+    "hf_upvotes": 0
    },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.46787v1",
@@ -1999,6 +2000,65 @@
    "utility_basis": "reader",
    "v2_slot": "research_watch",
    "why_it_matters": ""
+  },
+  "story|title:do you still need an agent sdk": {
+   "admission_rank": 70,
+   "admitted_at": "2026-12-30T16:12:02.445592+00:00",
+   "also_covered": [],
+   "brief": "The post notes that developers often ask why they cannot have a coding agent such as Claude Code, Codex, or Kiro build their agent, and answers that they can, since such tools produce a basic call-model, run-tools, repeat loop in minutes. It says the difficulty comes later, because coding agents mainly handle happy paths while production depends on failure handling, and moving off a hand-rolled loop later is costly. The author frames the key choice as how much of the surrounding harness, such as context management and provider handling, the team owns and how easily it can change. Internal testing reported that 63% of the time a coding agent hand-rolls the loop against the model API, even when asked to choose a stack, while only 5% of responses used any agent SDK, including the authors' own.",
+   "content_excerpt": "Over the last few months, we’ve had conversations with developers and their teams about how they think about building an agent. One point has come up repeatedly: “Why can’t I just use my favorite coding agent (e.g., Claude Code, Codex, Kiro) to build the agent for me?” It’s a fair question, and the honest answer is that you should. Any of the popular coding agents will write you a working agent in a few minutes, and that agent will start as a loop: call the model, run the tools it asks for, feed the results back, repeat. Writing that loop has never been the hard part. As you might guess, the hard part comes once the agent is in production. The version built in an afternoon will cover the happy path, where the model responds as expected and every tool call succeeds. Production is mostly about failure paths, and a coding agent can only build for the potential failures someone has described to it (or that its training dictates). The rest show up after launch, when the loop is already the foundation of your agent and moving off it costs more than anyone would have planned for. This makes the early decision of how you build your agent one of the most important. Most of that decision is about the harness around the loop: the context management, provider handling and other parts that keep it running. Your coding agent can add those parts itself, or it can build on a harness that an agent SDK already provides. That harness can be the coding agent’s own or an open-source one, so we’ve seen developers (and their teams) choose one of three starting points: All three are valid options, and each gives a different answer to the same question: how much of the harness do you own, and how easy is it to change later? In our experience, that question is easiest to miss when a coding agent builds the agent for you. We’ll start by examining what the coding agent builds by default before exploring the rest. By default, a coding agent writes an agent the same way it writes mostly everything else: from scratch. Our internal testing across the major models and coding tools found that 63% of the time, the loop is hand-rolled against the model API. This happens even when the prompt asks it to choose a foundation or stack for the agent; 55% of responses still rolled their own. Only 5% of responses reached for any agent SDK, ours included. To be fair, what a coding agent typically writes is a good starting point. You’ll get a loop around a model call, a handful of tools, and a cap on",
+   "first_seen": "2026-12-30T16:12:02.445592+00:00",
+   "id": "b5eaf44fe8a080c2",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 1.0,
+   "judge_evidence_chars": 2499,
+   "judge_judged_at": "2026-12-30T16:11:19.552340+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.78,
+   "judge_signals": {
+    "corporate_marketing": 0.53,
+    "keep": 0.78,
+    "platform_relevant": 0.98,
+    "release_lane": 0.04
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-30T16:12:02.445592+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.605,
+   "published": "2026-12-29T00:00:00+00:00",
+   "rank_at_first_seen": 70,
+   "reader": {
+    "actionable": 0.22,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.91,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.4666,
+   "release_tier": null,
+   "score_at_first_seen": 0.4666,
+   "seen_count": 1,
+   "slot": "practitioner_analysis",
+   "source": "strands_blog",
+   "source_count": 1,
+   "source_role": "first_party",
+   "source_tune": 0.0,
+   "story_cluster_id": "064361d6fb2e3c0a",
+   "story_key": "story|title:do you still need an agent sdk",
+   "summary_1line": "A blog post argues that coding agents can build a working agent loop quickly, but production failures and harness choices make the agent SDK decision important, and it compares three starting points.",
+   "time_decay_factor": 0.692,
+   "title": "Do you still need an agent SDK?",
+   "type": "news",
+   "url": "https://strandsagents.com/blog/do-you-need-an-agent-sdk/",
+   "utility": 0.4666,
+   "utility_basis": "reader",
+   "v2_slot": "practitioner_analysis",
+   "why_it_matters": "Matches feed focus: agent."
   },
   "story|title:fbi investigates hack that stole code from google s most powerful ai model": {
    "admission_rank": 24,
@@ -2293,8 +2353,8 @@
    "time_decay_factor": 0.989,
    "title": "Google says cutting-edge AI code stolen in Christmas hack",
    "traction": {
-    "hn_comments": 3,
-    "hn_points": 15
+    "hn_comments": 4,
+    "hn_points": 19
    },
    "type": "news",
    "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo",
@@ -2356,7 +2416,7 @@
    "title": "Google warned top AI model, now raided by hackers, could cause 'harm at scale'",
    "traction": {
     "hn_comments": 1,
-    "hn_points": 5
+    "hn_points": 8
    },
    "type": "news",
    "url": "https://www.abc.net.au/news/2026-12-30/stolen-google-gemini-ai-hydrogen-carbon-codes-warning/107545856",
@@ -2547,7 +2607,7 @@
    "title": "I build dependencies for a living. AI is making me remove them",
    "traction": {
     "hn_comments": 0,
-    "hn_points": 2
+    "hn_points": 3
    },
    "type": "news",
    "url": "https://coreui.io/blog/ai-is-making-me-remove-dependencies/",
@@ -2738,7 +2798,7 @@
    "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
    "traction": {
     "arxiv_accepted": 0,
-    "hf_upvotes": 12
+    "hf_upvotes": 15
    },
    "type": "paper",
    "url": "https://arxiv.org/abs/2612.46746",
@@ -3363,7 +3423,7 @@
    "title": "'Things Uncomfortably Close to Spiraling Out of Control': Anthropic AI Safety",
    "traction": {
     "hn_comments": 0,
-    "hn_points": 1
+    "hn_points": 2
    },
    "type": "news",
    "url": "https://www.commondreams.org/news/anthropic-metr-reports",
@@ -3479,7 +3539,7 @@
    "time_decay_factor": null,
    "title": "TorchCAD: TorchCAD: a differentiable implicit geometry kernel in PyTorch",
    "traction": {
-    "github_stars": 162
+    "github_stars": 164
    },
    "type": "news",
    "url": "https://github.com/IDEALLab/TorchCAD",
@@ -4308,5 +4368,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-30T15:11:15.954479+00:00"
+ "updated_at": "2026-12-30T16:12:02.445592+00:00"
 }
