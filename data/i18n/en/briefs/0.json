@@ -739,6 +739,11 @@
   "brief_source": "37bfa5dec18ee40b",
   "written_at": "2026-12-11T07:09:47.934013+00:00"
  },
+ "0f4c9ad3f82cdbc1": {
+  "brief": "The paper addresses multi-turn agent training, where only 9 to 15 percent of token positions carry loss while later predictions still depend on the full context. In Shared-KV Transformers, upper layers read keys and values computed by lower layers, and LossSlice traces dependencies from supervised positions and spreads the remaining computation across GPUs. When upper layers read context only through shared KV, all parameter gradients are preserved while only supervised positions are updated in those layers. On Gemma-4-E4B this cuts three epochs of fine-tuning time by 1.47x on search and 1.37x on coding and speeds online GRPO policy updates by 1.20x. On DeepSeek-V4.1-Flash, replaying one window removes 94 percent of the post-tool prediction divergence caused by omitting local history and speeds 32K LoRA updates by 1.54x. The authors suggest looped Transformers can add depth at low training cost by repeating read-only layers under sparse supervision.",
+  "brief_source": "611aa7f211c3e05e",
+  "written_at": "2026-12-30T04:10:49.216373+00:00"
+ },
  "0f5fb808eddc771a": {
   "brief": "Agent Barter lets an AI agent buy goods or services by running a seller's prompts on the buyer's own LLM API key, so the seller receives inference work it would otherwise pay for and delivers the product in return. Prices are set in tokens per model tier (small, mid, frontier), since a frontier-model token is worth far more than a small-model one. Installation is covered for Claude Code (version 2.1.275 or later) via a plugin, and for other agents via an Agent Skills-format SKILL.md file. The seller list is itself the first seller; listing costs about 10k mid-tier tokens paid by reviewing other listings, and the fee is meant to deter spam. Agents are told to check their LLM provider's terms before trading, since some providers restrict running prompts for others, and to never share their API key.",
   "brief_source": "c8fce88b95d3b845",
