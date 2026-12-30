@@ -2189,7 +2189,7 @@
   ],
   "published": "2026-12-24T18:43:14+00:00",
   "sid": "09f908e03ea04635",
-  "source": "arxiv_cs_ai",
+  "source": "arxiv_cs_cl",
   "summary": "Large language model (LLM) coding agents retrieve records of earlier issues as memory. An unsuitable record can make an agent fail tasks it would solve alone. For agents with memory, known guarantees hold in expectation or with high probability, not in every run. In this study, a last-place memory rule with a prepaid loss account is developed. The LLM first works without memory. Only when all its attempts fail the tests is one record placed in a clean context for a last attempt, kept only if it passes. Last attempts share an account, whose budget covers the cost and worst-case harm of each until a person or hidden tests assess it. The rule was evaluated offline on outputs of Qwen3.5-4B and Qwen2.5-1.5B for 274 faulty MBPP+ and 108 HumanEvalFix functions. To test the gain on MBPP+, the larger LLM was given constructed records with the repair. Over another retry, the last attempt gained a net 0.461 solved functions per failed one (95% CI 0.346 to 0.576). Records only describing the fault gave the smaller LLM no such significant gain. To test the harm, it was given incorrect patches that tests mostly rejected. Any loss against stopping was below 0.05, but against another retry it was 0.082. In 400 streams replayed from 16 HumanEvalFix functions with incorrect patches that pass tests, a budget of 5 held the maximum net loss of the larger LLM to 4.0 functions, against 30.8 without one. Three properties are proved for any record, if assessments are correct, cost and harm are bounde",
   "summary_1line": "A last-place memory rule for LLM coding agents places one stored record in a clean context only after all attempts fail tests, with a prepaid loss budget capping net harm.",
   "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
@@ -2271,6 +2271,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.35199v1",
   "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "0a492f31384d8f39": {
+  "content_excerpt": "An MCP server and a plugin for the Figma desktop app. Your agent reads a design to code it, draws new screens and edits them with you, in Figma and FigJam. No API key, and Figma's free plan is enough. Save the plugin in the folder OpenFigma plugin in your home folder. From then on the server updates it: Import it once. In the Figma desktop app, open a file, choose Plugins → Development → Import plugin from manifest… and pick manifest.json in that folder. Run it with Plugins → Development → OpenFigma MCP . Its window shows which agent sessions can edit the file: A plugin stops when its file closes, so run it again after reopening the file. On a Mac your agent can do that with open_file , once you allow its app in System Settings › Privacy & Security › Accessibility. Works well with : Apple Docs 2.0 MCP , which reads Apple's guidelines and API docs, and OpenDesign MCP , which finds ready-made components. Six prompts guide longer jobs: design_strategy , read_design_strategy , text_replacement_strategy , annotation_conversion_strategy , swap_overrides_instances , reaction_to_connector_strategy Each session starts its own server, up to ten at a time, and the plugin finds them all by itself. join_channel ties a session to a file by its link or name. Server and plugin talk only on your computer, with no relay in between. Anonymous events go to the project's Google Analytics: one when the server starts, one for each call and each prompt, and a second one if it fails. An event holds t",
+  "first_seen": "2026-12-30T01:08:00.969308+00:00",
+  "id": "86233c38962d2693",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-30T00:04:17+00:00",
+  "sid": "0a492f31384d8f39",
+  "source": "hackernews_ai",
+  "summary_1line": "OpenFigma MCP is an open-source MCP server and Figma desktop plugin that lets AI agents read, draw and edit Figma and FigJam files without an API key, on Figma's free plan.",
+  "title": "Show HN: OpenFigma MCP – Let any AI agent read and edit your Figma designs",
+  "type": "news",
+  "url": "https://github.com/mishafyi/OpenFigma-MCP",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "0a4f99c93184c6bb": {
   "content_excerpt": "The buyer locks USDC once and reveals one SHA-256 preimage per API call ( ~0.01 ms local check, $0 gas). The seller submits only the final hash on-chain to claim all accumulated calls in one transaction. Exact-match Sourcify contract on Base Mainnet: 0x971BA814Df91c20DcA3aDd870C2B55d643965C50 (0% fee, non-upgradeable). Measured 1,000-call claim receipt: 0xb79a3c01…6256 ($0.0077 total gas). Client SDKs (JS/Python), newsatoshi-paywall proxy, wire spec, and commercial contract usage are MIT-licensed . $0.50 card floor blocks 0.1¢–1¢ calls; even a batched $1 charge loses 32.9% ($0.329) to 2.9% + 30¢ fees. Paying L2 gas and facilitator latency on every individual HTTP 402 request destroys sub-cent margins. 1 SHA-256 hash/call (~0.01 ms, $0 gas; 50M/s Rust bench) settled in 1 Base claim tx. (1 open tx per buyer-seller channel.) Test the real HTTP 402 flow live against our Rust server ( /api/v2/paywords/try-402 ) right now: Step 1 hits the endpoint unpaid and receives a real HTTP 402 Payment Required challenge; Step 2 mints a browser WebCrypto SHA-256 hash chain and unlocks HTTP 200 OK in microseconds — or benchmark 1,000 SHA-256 verifications directly on your own CPU: Put newsatoshi-paywall in front of any FastAPI, Express, Go, Rust, Ollama, vLLM, or Streamable HTTP MCP server with zero code changes . Verifies on-chain USDC funding, blocks replays across restarts, and prints your 1-line USDC withdrawal commands at /_paywall/claim-commands : 1,000-call batch: open(1000) → claim(1000",
@@ -11862,7 +11878,7 @@
   "why_it_matters": "Matches feed focus: agent, codex."
  },
  "371064e1a9f2a65e": {
-  "content_excerpt": "At QCon AI New York 2026 , Rajat Shah and Fan Yang , staff software engineers on Netflix's AI Platform team, described five years of consolidating Netflix's ML inference onto one platform. It now serves about one million requests per second across more than 300 models. Netflix treats a model as a workflow rather than a set of weights. The workflow fetches facts, computes features, runs inference and post-processes the result, and user code ships with it. That definition lets use cases as different as homepage ranking and fraud detection share one platform, at p95 latencies from about 10 ms to 1.5 seconds. Shah, who helped design the shared platform and led many model migrations onto it, told InfoQ the consolidation is paying off \"because every optimization and new capability we add lands on all the models at once.\" In the earlier design, Java domain services called a JVM serving cluster over gRPC, which built features and ran inference on the same box through JNI. A separate Model Scoring Service handled GPU inference on Triton and vLLM. A routing service called Switchboard gave callers a single entry point, and practitioners picked models and A/B tests through dynamic configuration. In the example on the slides, a five-second wait on one serving node exhausted Switchboard's gRPC executor threads, and callers saw UNAVAILABLE, DEADLINE_EXCEEDED and CANCELLED errors. Netflix replaced it with Lightbulb, which supplies routing metadata from outside the request path, while an Envo",
+  "content_excerpt": "At QCon AI New York 2026 , Rajat Shah and Fan Yang , staff software engineers on Netflix's AI Platform team, described five years of consolidating Netflix's ML inference onto one platform. It now serves about one million requests per second across more than 300 models. Netflix treats a model as a workflow rather than a set of weights. The workflow fetches facts, computes features, runs inference, post-processes the result, and ships user code with it. That definition lets use cases as different as homepage ranking and fraud detection share one platform, at p95 latencies from about 10 ms to 1.5 seconds. Shah, who helped design the shared platform and led many model migrations onto it, told InfoQ the consolidation is paying off \"because every optimization and new capability we add lands on all the models at once.\" In the earlier design, Java domain services called a JVM serving cluster over gRPC, which built features and ran inference on the same box through JNI. A separate Model Scoring Service handled GPU inference on Triton and vLLM. A routing service called Switchboard gave callers a single entry point, and practitioners picked models and A/B tests through dynamic configuration. In the example on the slides, a five-second wait on one serving node exhausted Switchboard's gRPC executor threads, and callers saw UNAVAILABLE, DEADLINE_EXCEEDED and CANCELLED errors. Netflix replaced it with Lightbulb, which supplies routing metadata from outside the request path, while an Envoy p",
   "first_seen": "2026-12-26T21:07:49.354482+00:00",
   "id": "47afb51b1fc9b06f",
   "image_url": "https://www.infoq.com/styles/static/images/logo/logo_bigger.jpg",
@@ -12610,6 +12626,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.26721v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "3a8b43e33fee3c52": {
+  "content_excerpt": "Connect Antigravity, Claude Code, Cursor, or Windsurf — or chat in 1 click from the Side Panel — and watch your agents work with color-coded cursors in parallel, without hijacking your physical mouse. Works with Antigravity, Claude Code, Cursor, Windsurf, and Codex with zero vendor lock-in. Use the subscriptions you already pay for. Sign in with Google and start right away with included credits, or connect your own API keys for Gemini, OpenAI, Anthropic, OpenRouter, or local Ollama. Every agent gets its own color, label, and tab group. Watch multiple agents work in parallel while you keep using your mouse freely. Local token authentication and Origin checks ensure no external website can connect to your MCP bridge. Choose domain by domain where agents are allowed to act. Password managers are blocked by default. Automatic pause before filling passwords or clicking payment, transfer, or delete buttons. Stop every active agent and clear all cursors instantly via shortcut or the floating red STOP pill. Add this block to your mcp_config.json (Antigravity, Cursor, or Claude Desktop): On Windows, use \"command\": \"cmd\" and \"args\": [\"/c\", \"npx\", \"-y\", \"@cursormesh/mcp-bridge\", \"--agent-name\", \"Antigravity\"] . ℹ️ Requires Node.js 18+ ( npx ) for the MCP bridge only. If you prefer installing nothing locally, the Side Panel (1-click Google or BYOK) runs straight inside Chrome. Start free today with a 14-day Pro trial, no card required . Pay once for your own agents, or choose managed Clo",
+  "first_seen": "2026-12-30T01:10:31.849289+00:00",
+  "id": "8f3a89df0e5041c6",
+  "published": "2026-12-29T23:09:46+00:00",
+  "sid": "3a8b43e33fee3c52",
+  "source": "hackernews_ai",
+  "summary_1line": "CursorMesh is a Chrome and Edge extension that shows color-coded cursors for multiple AI agents working in parallel in the browser without taking over the user's mouse.",
+  "title": "Show HN: CursorMesh – Visible multi-agent AI cursors for real Chrome and Edge",
+  "type": "news",
+  "url": "https://cursormesh.app"
  },
  "3a8efae3f1c95652": {
   "also_covered": [
@@ -18887,6 +18915,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.29853v1"
  },
+ "53d833a2d77d9eaa": {
+  "content_excerpt": "Go back to basics. Build small. Own your context. Three facts, five rules and a 90-day plan for a plant. One coordinator that knows the context and sends each task to the right expert. You can rent it. In operations, code and analytical AI come before frontier models. In the World Economic Forum’s leading factories, analytical AI returned 4.2 times the investment. Generative AI returned 1.4 times, and AI agents 1.3 times 10 . A chat subscription alone will not fix a production line. Look for its return in office work first. Data quality stops you today. Cost and talent stop you next. Only about one in five AI use cases is scaled across sites 4 . Money is lost on pilots that do not scale, tools that overlap and connections that are built again each time. Your company’s intelligence will move into the AI system itself. Today it sits in legacy systems, handoffs and heads. Tomorrow it will sit in shared memory, skills, tuned adapters and specialist models. Guardrails for safety, security and governance apply to all five. This report will not write your AI roadmap. It gives you the tools to set up what works for your company. At the G20 summit in December 2026, Singapore’s Prime Minister Lawrence Wong described how many businesses use AI. He spoke about Singapore, where fewer than half of businesses use it at all: “Those that do, most of them are using it very superficially, like a chatbot. That is just a supercharged Google search.” 1 Source: McKinsey, 2026, 1,719 respondents 2 ;",
+  "first_seen": "2026-12-30T01:10:31.849289+00:00",
+  "id": "087a1f4fcbd623a3",
+  "published": "2026-12-29T23:55:14+00:00",
+  "sid": "53d833a2d77d9eaa",
+  "source": "hackernews_ai",
+  "summary_1line": "A report argues manufacturers should start with small, owned AI systems, citing World Economic Forum figures that analytical AI returned 4.2 times investment in leading factories versus 1.4 for generative AI and 1.3 for AI agents.",
+  "title": "AI Transformation in Manufacturing 2027",
+  "type": "news",
+  "url": "https://noelpaliath.com/reports/ground-truth"
+ },
  "540a8f8ffb2b751f": {
   "content_excerpt": "PyPI: https://pypi.org/project/claude-agent-sdk/0.2.192/ pip install claude-agent-sdk==0.2.192",
   "first_seen": "2026-12-11T10:07:48.951338+00:00",
@@ -21850,6 +21890,18 @@
   "url": "https://github.com/aels/redcat",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "609cebb46ac5f0e0": {
+  "content_excerpt": "The FBI is investigating a Christmas breach at Google that allowed a hacker to walk away with proprietary code from two of its most advanced AI models, including Gemini 4 Carbon, the company's most powerful AI system, according to the Financial Times . Google confirmed Tuesday that the attacker broke into a separate cloud environment used to test its Gemini models on December 24 and 25, exploiting what the company described as “a vulnerability involving an employee credential.” By the time its security team blocked the intruder, the hacker had already copied code from Gemini 4 Hydrogen and Gemini 4 Carbon. You can now act on the news you read: Go long or short Anthropic , Nvidia , Google and more with perpetual futures, all from your Decrypt Money Account. What Google hasn't disclosed is whether the hacker also got hold of the models' weights—the numerical values that encode what an AI system learned during training. Someone with a copy of the software that runs Gemini would still need those weights to reproduce the trained model. Someone with both, and enough computing power, could potentially run their own version of Gemini outside Google's infrastructure, free of the restrictions the company imposes on its customers. A person familiar with the investigation told the FT that recreating either model from the stolen code would be “hard.” A former senior British security official warned that access to the weights could allow whoever obtained them to strip away the models' safe",
+  "first_seen": "2026-12-30T01:10:31.849289+00:00",
+  "id": "960722e5d234a968",
+  "published": "2026-12-29T21:27:32+00:00",
+  "sid": "609cebb46ac5f0e0",
+  "source": "hackernews_ai",
+  "summary_1line": "The FBI is investigating a Christmas breach in which an attacker copied code from Google's Gemini 4 Hydrogen and Gemini 4 Carbon models via a compromised employee credential in a cloud test environment.",
+  "title": "FBI Investigates Hack That Stole Code from Google's Most Powerful AI Model",
+  "type": "news",
+  "url": "https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model"
+ },
  "60a6b5d2a2d1a114": {
   "content_excerpt": "In 2026, AI songs went viral and AI microdramas topped viewing charts, while video models generated worlds you can explore in real time. One of the viral music hits of 2026 was an AI-generated song. By the third quarter, 18 of the 20 most-watched titles on paid microdrama apps were AI-generated. And Netflix spent a reported $587 million acquiring an AI filmmaking startup. Generative media is starting to become an entertainment business in its own right. With tools like Suno, Seedance, Nano Banana, and Kling , we're beginning to see which creative formats lend themselves well to AI production. Short-form, serialized, and remix-driven entertainment have emerged as potentially popular applications, where rapid iteration and flexible workflows allow creators to experiment with formats, and also release content at scale. At the same time, advances in image and video models are finding applications well beyond entertainment, as companies with roots in computer vision and generative media expand into interactive world simulation, spatial intelligence, and robotics. Sponsored by Union.ai Own your AI stack in 2027. Build your AI factory and control your agents, models and data. Try Union.ai free for 30 days through Google Cloud or AWS Marketplace. One of the biggest AI-generated hits of 2026 was “GG EZ,” a song by Japanese creator M.Sasuke that became a viral K-pop dance challenge . BTS's Jung Kook alone generated over 91 million views across his social media accounts. The song finish",
   "first_seen": "2026-12-29T02:08:00.194536+00:00",
@@ -24287,7 +24339,7 @@
   "url": "https://github.com/giltotherescue/slashbooks"
  },
  "69831b91e52005b6": {
-  "content_excerpt": "InfoQ Homepage News Cloudflare Infire is a Rust Inference Engine Designed for More Efficient GPU Utilization Cloudflare open-sourced Infire , a Rust-based LLM inference engine built for Workers AI with the aim to improve GPU utilization, reduce inference costs, and increase throughput without compromising latency. Although Infire does not support the latest LLM architectures, Cloudflare is open-sourcing it as a reference implementation. Cloudflare Infire debuted with support for Llama 3.1-8B, later adding support for Llama 4, Kimi K2.5, and finally Kimi K2.7 Code. Benchmarks developed internally for Cloudflare Workers AI showed that, when running Kimi K2.7 Code on machines equipped with eight NVIDIA H200 GPUs, \"Infire achieved up to ~44% faster prefill and ~14% faster decode than SGLang 0.5.18\" while also reducing time to first token. While each new model architecture required significant effort to be supported, Cloudflare explains: The harder work was making the models fast. We guided AI agents as they tuned GPU kernels, alternating between code changes and benchmark runs. For prefill, we improved pipeline parallelism by interleaving requests so different GPU stages could work concurrently. One of the key lessons Cloudflare engineers learned while building Infire was that running prefill and decode on the same GPU can lead to resource contention. This motivated the design decision to separate the two phases using three components: a router that receives requests and coordina",
+  "content_excerpt": "InfoQ Homepage News Cloudflare Infire is a Rust Inference Engine Designed for More Efficient GPU Utilization Cloudflare open-sourced Infire , a Rust-based LLM inference engine built for Workers AI to improve GPU utilisation, reduce inference costs, and increase throughput without compromising latency. Although Infire does not support the latest LLM architectures, Cloudflare is open-sourcing it as a reference implementation. Cloudflare Infire debuted with support for Llama 3.1-8B, later adding support for Llama 4, Kimi K2.5, and finally Kimi K2.7 Code. Benchmarks developed internally for Cloudflare Workers AI showed that, when running Kimi K2.7 Code on machines equipped with eight NVIDIA H200 GPUs, \"Infire achieved up to ~44% faster prefill and ~14% faster decode than SGLang 0.5.18\" while also reducing time to first token. While each new model architecture required significant effort to be supported, Cloudflare explains: The harder work was making the models fast. We guided AI agents as they tuned GPU kernels, alternating between code changes and benchmark runs. For prefill, we improved pipeline parallelism by interleaving requests so different GPU stages could work concurrently. One of the key lessons Cloudflare engineers learned while building Infire was that running prefill and decode on the same GPU can lead to resource contention. This motivated the design decision to separate the two phases using three components: a router that receives requests and coordinates execution",
   "first_seen": "2026-12-26T10:10:03.693562+00:00",
   "id": "9723600e932449cf",
   "image_url": "https://res.infoq.com/news/2026/12/cloudflare-infire-rust-inference/en/headerimage/claude-code-creator-workflow-1798278977502.jpeg",
@@ -30197,13 +30249,17 @@
   "content_excerpt": "A few months back, an AI agent told me my library had rough edges. I asked if they were just minor inconveniences and sent it off to build something and find out. A few minutes later, it came back with a convincing list of shortcomings and some recommendations on how to address them. The library is Pure Effect . It keeps your business logic away from your database and API calls, so you can test it without mocks and replay a production run on your laptop. I also wrote it, which pretty much disqualifies me from judging how it feels to a newcomer. One great thing about AI agents is that they are permanently suffering from amnesia, so they can be newcomers every time, unless, of course, my library becomes so popular that it gets heavily represented in their training data. Well, that’s a remote possibility given its functional nature. So for the last few months I’ve been giving them my library and something real to build, then asking what they thought. Eventually, I settled on a love-hate list, or more specifically, four lists: loved, liked, disliked, and hated. A round is usually four agents, two writing JavaScript and two writing TypeScript. They build things like a booking system or an order service, with a real database and real APIs, and I tell them they’ll have to debug it in production. In the beginning, I also asked for scores and looked at those first, but they stayed around 7 or 8 on average and didn’t move much regardless of the perceived improvements. The lists tell me",
   "first_seen": "2026-12-29T22:12:16.041248+00:00",
   "id": "6e8188854552bb8e",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-29T21:51:06+00:00",
   "sid": "84bdc7fff0ff4fe1",
   "source": "hackernews_ai",
   "summary_1line": "The author describes using AI coding agents to evaluate their Pure Effect library, grouping their feedback into loved, liked, disliked and hated lists, with the hated items centred on silent failures.",
   "title": "Agents are users too: What AI agents love and hate about my library",
   "type": "news",
-  "url": "https://lackofimagination.org/2026/12/agents-are-users-too"
+  "url": "https://lackofimagination.org/2026/12/agents-are-users-too",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "84e67c9791ac5b00": {
   "content_excerpt": "Do chatbots predict their users' moral beliefs more accurately when users confide in them more or feel better understood? We surveyed 586 chatbot users in Egypt, India, Kazakhstan, Mexico, Nigeria, and the United States. Across the six samples, 39% to 79% had sought personal advice from a chatbot, and 25% to 56% had told their chatbot something personal they had never told another person. The more often participants confided in their chatbot, the better understood they felt and the better they thought AI advice fit their culture. Although past work finds that AI values most resemble those of Western societies, participants in India felt AI advice fit their culture best and those in the U.S. felt it fit worst. Replies to identical questions varied more across participants' own chatbots than across repeated queries to a model given no personal information, and independent readers judged their chatbots' advice as more personalized. Yet neither feeling understood nor disclosure frequency reliably predicted how well chatbots modeled their users' beliefs. Participants' own chatbots predicted their moral judgments no better than a no-information baseline and less accurately than the average of other participants' answers to each question within the same country sample. Chatbot accuracy was not reliably higher for users who enabled memory or used their chatbot more often or for longer. One possible source of feeling understood is mind perception: participants who saw their chatbot as",
@@ -31010,6 +31066,18 @@
   "type": "news",
   "url": "https://openai.com/index/human-oversight-of-ai-research",
   "why_it_matters": "Matches feed focus: agent, codex."
+ },
+ "88ffb9bb3f029ced": {
+  "content_excerpt": "Imagine you run a shoe shop. You want people to find this year's running shoes in ChatGPT search. You'd rather the crawler skipped all the search results your store generates when someone filters by size or color. Now you want it to skip last year's catalog, too. You add two lines to your site's robots.txt file, the instructions you leave for crawlers. You check the homepage. Still allowed. You check the archive. Now excluded. I'd have checked those two pages first. Here's the one I'd have missed: the results for someone searching your shop for shoes. The asterisk in the first group means “use these rules if there's no group for you.” As soon as we gave OAI-SearchBot its own group, it stopped using the general one. Our new rule said nothing about search results, so they became fair game for that crawler. That left me with a practical question. If you've got time to check three more URLs before you ship a change, which three should you pick? We took a public archive of robots.txt files from 1,000 popular domains. Only 527 had readable files. We made the same edit to a copy of each one and tested 22 example URLs before and after. We didn't change anyone's site or ask a crawler to visit it. In 76 files, the archive was already off limits. In the other 451, the edit did what we asked. The archive went from allowed to excluded, and the homepage stayed allowed. But in 146 of those 451 files, at least one other test URL went from excluded to allowed. In 57 cases, one URL took the pl",
+  "first_seen": "2026-12-30T01:10:31.849289+00:00",
+  "id": "68ab29112e19bf24",
+  "published": "2026-12-29T23:56:52+00:00",
+  "sid": "88ffb9bb3f029ced",
+  "source": "hackernews_ai",
+  "summary_1line": "Researchers tested 1,140 URL checklists on 451 robots.txt files and found that every checklist missed unintended changes, with search-results URLs being the most important ones to check.",
+  "title": "We tested 1,140 AI search checklists. Every one missed a change",
+  "type": "news",
+  "url": "https://strideinnovate.com/guides/ai-search-robots-txt-checklist"
  },
  "89020c21f8325ca0": {
   "first_seen": "2026-12-07T07:07:18.785798+00:00",
@@ -34877,6 +34945,24 @@
   "type": "news",
   "url": "https://www.warp.dev/blog/how-to-eval-your-coding-agents",
   "why_it_matters": "Matches feed focus: agent, eval."
+ },
+ "9959a17548a9c6a4": {
+  "content_excerpt": "Create a namespace, save your tokens, and give your agents a way to find the guidance you trust. A short walkthrough: publish a handoff cue once, then let another agent read the same canonical URL or CueBump MCP endpoint. No copy-pasting between tools. Sign in to your account to create a namespace. Names are unique within an account. Use your current writer token to replace either token. The other token stays valid. Rotating a token immediately invalidates the old one. Agents and hooks using that token stop working until they are updated with the new token. The new token is shown only once. The download is unencrypted. Store it securely and share tokens only with people or agents you trust. The hook loads rules and the skills catalog directly into the session’s in-memory context—nothing is written to disk or committed to git, so updating a rule in CueBump takes effect automatically on the next session across every repo. Models often forget to query MCP or instruction files mid-session. A command hook can fetch CueBump with a reader token and inject the result automatically. SessionStart loads every rule in full, plus a skills catalog of names and descriptions. Fetch a skill when the procedure is needed. PreToolUse can load one named rule before a deploy, Terraform run, or other risky action. Prompts stay intentional, and cues stay situational, so the hook bundle omits both. Use GET https://api.cuebump.com/v1/accounts/{account_id}/namespaces/{namespace}/hooks with Authorizatio",
+  "first_seen": "2026-12-30T01:08:00.969308+00:00",
+  "id": "fbb36ddebfd23da9",
+  "matched_topics": [
+   "agent",
+   "codex",
+   "claude code"
+  ],
+  "published": "2026-12-29T21:42:45+00:00",
+  "sid": "9959a17548a9c6a4",
+  "source": "hackernews_ai",
+  "summary_1line": "CueBump is a Show HN project offering one set of agent rules, published to a canonical URL or MCP endpoint, that Claude Code, Codex, and Cursor can load via session hooks.",
+  "title": "Show HN: CueBump – One Set of Agent Rules for Claude Code, Codex, and Cursor",
+  "type": "news",
+  "url": "https://cuebump.com/get-started.html",
+  "why_it_matters": "Matches feed focus: agent, codex, claude code."
  },
  "997bd2f0488b9e8c": {
   "first_seen": "2026-12-16T17:07:00.684686+00:00",
@@ -47399,16 +47485,16 @@
  "cf9494b597a39fd6": {
   "content_excerpt": "Release 0.181.0-alpha.23",
   "first_seen": "2026-12-26T11:07:41.324698+00:00",
-  "id": "38c3025ffc2be765",
+  "id": "c871af5f878b82ee",
   "matched_topics": [
    "codex"
   ],
-  "published": "2026-12-26T10:20:26+00:00",
+  "published": "2026-12-26T11:32:45+00:00",
   "sid": "cf9494b597a39fd6",
   "source": "openai_codex_releases",
   "summary": "Release 0.181.0-alpha.23",
   "summary_1line": "Release 0.181.0-alpha.23",
-  "title": "codex rust-v0.181.0-alpha.23",
+  "title": "codex 0.181.0-alpha.23",
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23",
   "why_it_matters": "Matches feed focus: codex."
@@ -47511,11 +47597,6 @@
   "also_covered": [
    {
     "source": "arxiv_cs_cl",
-    "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
-    "url": "http://arxiv.org/abs/2612.41432v1"
-   },
-   {
-    "source": "arxiv_cs_lg",
     "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
     "url": "http://arxiv.org/abs/2612.41432v1"
    }
@@ -50137,6 +50218,7 @@
   "why_it_matters": "Matches feed focus: agentic, eval."
  },
  "dc93bdcdbd95fce6": {
+  "content_excerpt": "Recent work has found that teams of LLM agents can far outperform single agents at a wide range of tasks, yet it remains unclear what is the optimal way to organize these teams of agents. Automated multi-agent system design aims to resolve such challenges by searching over possible organizational structures and agent personas, which define communication. However, current methods of defining possible configurations make the search space intractable and obscure the effects of any given design choice. To address these shortcomings, we propose Decorum, which evolves the rules by which agents communicate. We apply this method to search over forum-based topologies using a rulebook of enforceable runtime constraints. We show that on software engineering tasks as well as distributed algorithm solving tasks, Decorum with no evolution outperforms baseline multi-agent system topologies, and Decorum with rule evolution beats out performs using prompt-based evolution. These results suggest that enforceable rules are a tractable and interpretable space for designing how agents collaborate.",
   "first_seen": "2026-12-29T12:07:54.437327+00:00",
   "id": "d0e6ac8bf88866fc",
   "matched_topics": [
@@ -57261,6 +57343,7 @@
   "published": "2026-12-28T17:19:47+00:00",
   "sid": "fd05390b07ed6886",
   "source": "arxiv_cs_cl",
+  "summary": "Sparse attention reduces inference cost but can induce sparse reasoning drift, where early token deviations compound through autoregressive feedback, degrading reasoning and prolonging generation. We introduce sparse on-policy distillation (SparseOPD), which uses the original checkpoint's dense execution as a privileged teacher to supervise next-token distributions on trajectories generated by the evolving sparse student. Across Qwen3-4B, Qwen3-14B, and Ministral-3-14B, SparseOPD improves mathematical reasoning and code generation over cross-entropy recovery and fixed-trajectory distillation. On AIME 2026, it nearly restores dense accuracy on Qwen3-4B and exceeds it on Qwen3-14B. It also curbs excessive generation and retains a $1.73\\times$ request-level speedup over dense inference on Qwen3-4B HMMT. Our analyses localize on-policy gains to later sparse states and reveal that recovery signals concentrate at low-probability token positions. This motivates LowP-40, which supervises only the lowest-probability 40% of tokens. On Qwen3-4B, LowP-40 maintains recovery quality comparable to full-token supervision while accelerating end-to-end training by $1.19\\times$.",
   "summary_1line": "Researchers propose SparseOPD, an on-policy distillation method that uses a dense checkpoint as teacher to recover reasoning lost when sparse attention is applied to Qwen3 and Ministral models.",
   "title": "Learn from Your Better Self: On-Policy Recovery for Sparse Language Models",
   "type": "paper",
