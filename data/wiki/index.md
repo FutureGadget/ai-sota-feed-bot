@@ -54,14 +54,14 @@ Schema: `config/wiki_schema.md`.
   - theme `verify-and-replan` — Verification loops and re-planning on failure (16)
   - theme `learned-planning` — Learning to plan from experience, RL, and code (11)
   - theme `measuring-planning` — Benchmarks for loops and long-horizon procedures (4)
-- [multi-agent](obstacles/multi-agent.md) — Coordinating multiple agents adds more failure than capability (84 entries, updated 2026-12-16)
+- [multi-agent](obstacles/multi-agent.md) — Coordinating multiple agents adds more failure than capability (85 entries, updated 2026-12-30)
   → solutions: agent-benchmarks, agent-orchestration, agent-tracing
   - theme `when-it-pays` — When extra agents beat one agent (10)
   - theme `topology-and-roles` — Topology, role allocation, and message flow (13)
   - theme `production-evidence` — Production deployments and what they report (19)
   - theme `parallel-coding-agents` — Keeping parallel coding agents from colliding (11)
   - theme `oversight-and-safety` — Oversight, collusion, and authorization between agents (21)
-  - theme `shared-context` — What each agent gets to see (10)
+  - theme `shared-context` — What each agent gets to see (11)
 - [agent-orchestration](solutions/agent-orchestration.md) — Orchestration patterns: topologies, handoffs, and harnesses (44 entries, updated 2026-12-21)
   - theme `code-driven` — Coordination written as code, not tool calls (7)
   - theme `orchestrator-tooling` — Open-source orchestrators and multi-model routers (9)
@@ -104,12 +104,12 @@ Schema: `config/wiki_schema.md`.
   - theme `caching-and-filtering` — Caching and pre-filtering cut fixed overhead (5)
 
 ### latency
-- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (104 entries, updated 2026-12-29)
+- [agent-latency](obstacles/agent-latency.md) — Agent loops multiply per-call latency into slow, expensive runs (105 entries, updated 2026-12-30)
   → solutions: context-compaction, speculative-decoding
   - theme `agent-traffic` — Scheduling, batching, and routing for agent-shaped traffic (13)
   - theme `kv-state` — KV state: compress it, offload it, shard it, reuse it (27)
   - theme `engine-architecture` — Disaggregated and specialized serving engines (23)
-  - theme `day-0-support` — Day-0 serving for new models and hardware (17)
+  - theme `day-0-support` — Day-0 serving for new models and hardware (18)
   - theme `less-work-per-step` — Less work per step: small models, shorter prompts, faster drafting (12)
   - theme `beyond-the-engine` — Latency outside the model: tools, cold starts, and voice (12)
 - [speculative-decoding](solutions/speculative-decoding.md) — Speculative decoding: draft cheaply, verify in parallel (21 entries, updated 2026-12-22)
@@ -118,11 +118,11 @@ Schema: `config/wiki_schema.md`.
   - theme `agent-context` — Speculation for long agent contexts (3)
 
 ### tool-use
-- [tool-use](obstacles/tool-use.md) — Agents reach the outside world through fragile, ad-hoc integrations (64 entries, updated 2026-12-18)
+- [tool-use](obstacles/tool-use.md) — Agents reach the outside world through fragile, ad-hoc integrations (65 entries, updated 2026-12-30)
   → solutions: mcp
   - theme `agent-native-surfaces` — Exposing existing systems as agent-callable tools (11)
   - theme `discovery-and-definitions` — Tool discovery and definition quality at scale (14)
-  - theme `calling-reliability` — Making the calling loop reliable (11)
+  - theme `calling-reliability` — Making the calling loop reliable (12)
   - theme `tool-failures` — Recovering when a tool fails or returns wrong data (9)
   - theme `guarding-the-call` — Checking and governing tool calls before they run (13)
   - theme `production-runtimes` — Running tool-calling agents in production (6)

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T18:05:04.069260+00:00",
+ "generated_at": "2026-12-30T18:05:14.282335+00:00",
  "areas": [
   {
    "area": "evaluation",
@@ -115,6 +115,30 @@
   }
  ],
  "latest_entries": [
+  {
+   "id": "2026-12-30-minicpm-o-full-duplex-tool-calling",
+   "topic": "tool-use",
+   "topic_title": "Agents reach the outside world through fragile, ad-hoc integrations",
+   "kind": "obstacle",
+   "date": "2026-12-30",
+   "title": "MiniCPM-o 5.5 calls tools while it listens, but passes 42.8% of live actions"
+  },
+  {
+   "id": "2026-12-30-stale-state-handoff-labels",
+   "topic": "multi-agent",
+   "topic_title": "Coordinating multiple agents adds more failure than capability",
+   "kind": "obstacle",
+   "date": "2026-12-30",
+   "title": "Labelling the fresh lookup as more recent stops stale-note commits in agent handoffs"
+  },
+  {
+   "id": "2026-12-30-vllm-omni-cloud-tpu-backend",
+   "topic": "agent-latency",
+   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+   "kind": "obstacle",
+   "date": "2026-12-30",
+   "title": "vLLM-Omni runs image and video diffusion on Cloud TPU v7x, with correctness checks but no speed numbers"
+  },
   {
    "id": "2026-12-29-sandbox-benchmark-virtiofs",
    "topic": "agent-sandboxing",
@@ -250,30 +274,6 @@
    "kind": "obstacle",
    "date": "2026-12-23",
    "title": "AttuneKV hands KV cache between agents and cuts receiver time-to-first-token 2.92x"
-  },
-  {
-   "id": "2026-12-23-harness-kv-cache-breakers",
-   "topic": "agent-cost",
-   "topic_title": "Agent token costs are unpredictable and easily run away",
-   "kind": "obstacle",
-   "date": "2026-12-23",
-   "title": "Harness context-building choices can silently defeat KV caching and inflate agent cost"
-  },
-  {
-   "id": "2026-12-22-lfm3-dflash2-edge-drafters",
-   "topic": "speculative-decoding",
-   "topic_title": "Speculative decoding: draft cheaply, verify in parallel",
-   "kind": "solution",
-   "date": "2026-12-22",
-   "title": "Liquid AI ships 4-bit-tuned drafters for on-device speculative decoding of LFM3"
-  },
-  {
-   "id": "2026-12-22-skills-directory-malware-campaign",
-   "topic": "prompt-injection",
-   "topic_title": "Untrusted input and tools can hijack an agent",
-   "kind": "obstacle",
-   "date": "2026-12-22",
-   "title": "A skills directory's Hot list became a malware delivery channel for coding agents"
   }
  ],
  "nodes": {
@@ -6548,7 +6548,7 @@
      "key": "day-0-support",
      "title": "Day-0 serving for new models and hardware",
      "summary": "New open-weight models and accelerators get quantized, speculative, disaggregated serving at launch, but novel multimodal heads can require per-request state plumbing and disable established engine features.",
-     "count": 17
+     "count": 18
     },
     {
      "key": "less-work-per-step",
@@ -6564,6 +6564,21 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-30-vllm-omni-cloud-tpu-backend",
+     "topic": "agent-latency",
+     "date": "2026-12-30",
+     "title": "vLLM-Omni runs image and video diffusion on Cloud TPU v7x, with correctness checks but no speed numbers",
+     "theme": "day-0-support",
+     "html": "<p>The vLLM team shipped a Cloud TPU backend for vLLM-Omni as the <code>vllm-omni-torchtpu</code> 0.34.0 package. Its pipelines and schedulers run unmodified on TPU v7x (Ironwood), with diffusion stage support for FLUX, Qwen-Image, Wan and LTX-2. Speed comes from Pallas attention kernels, opt-in compilation and parallel execution.</p>\n<p>The post gives no throughput, latency or speedup figures and names no baseline. Its only validation is correctness: outputs are checked against reference results from diffusers in per-PR and nightly CI on TPU v7x.</p>\n<p>For builders: this is hardware support, not a measured gain. Benchmark your own workload before moving media generation to TPU.</p>",
+     "evidence": [
+      {
+       "sid": "06f0c76680369c0b",
+       "title": "Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-29-vllm-router-program-scheduling",
      "topic": "agent-latency",
@@ -8450,8 +8465,8 @@
      "title": "AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context"
     }
    ],
-   "entry_count": 104,
-   "latest_entry_date": "2026-12-29",
+   "entry_count": 105,
+   "latest_entry_date": "2026-12-30",
    "solutions": [
     {
      "slug": "context-compaction",
@@ -8465,6 +8480,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "06f0c76680369c0b",
+     "title": "Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation"
+    },
     {
      "sid": "6432631544f09168",
      "title": "From Requests to Programs: Agent-Aware Scheduling in vLLM-Router"
@@ -8898,7 +8917,7 @@
      "title": "DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference"
     }
    ],
-   "updated": "2026-12-29"
+   "updated": "2026-12-30"
   },
   "agent-memory": {
    "slug": "agent-memory",
@@ -17986,10 +18005,25 @@
      "key": "shared-context",
      "title": "What each agent gets to see",
      "summary": "Handoffs are becoming a per-subagent choice between forking the supervisor's context and starting isolated, and kernel-governed shared memory beats letting each agent decide what to share.",
-     "count": 10
+     "count": 11
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-30-stale-state-handoff-labels",
+     "topic": "multi-agent",
+     "date": "2026-12-30",
+     "title": "Labelling the fresh lookup as more recent stops stale-note commits in agent handoffs",
+     "theme": "shared-context",
+     "html": "<p>A paper tests handoffs where a receiver agent gets a stale note plus a fresh lookup. Paired hidden worlds score each decision on wrong commits and completion. Three Qwen models followed the stale record, with 33% to 100% wrong commits. Three closed-weight models committed nothing wrong but completed 0%, 0% and 53% of correct actions.</p>\n<p>A worst-case search over 128 designs on four open-weight models found a fix: leave the note untouched, label the fresh lookup &quot;the controller&#x27;s later read&quot; and add one sentence saying it is more recent. It passed 150 new reservations with no wrong commits on all seven models, and on 5 of 7 further open models.</p>\n<p>For builders: zero wrong actions can mean the agent refuses to act. Score completion too.</p>",
+     "evidence": [
+      {
+       "sid": "19a685b680c822e6",
+       "title": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-16-echo-hidden-profile-backchannel",
      "topic": "multi-agent",
@@ -19778,8 +19812,8 @@
      "title": "Practitioners want frameworks where models with different strengths split the work"
     }
    ],
-   "entry_count": 84,
-   "latest_entry_date": "2026-12-16",
+   "entry_count": 85,
+   "latest_entry_date": "2026-12-30",
    "solutions": [
     {
      "slug": "agent-benchmarks",
@@ -19797,6 +19831,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "19a685b680c822e6",
+     "title": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents"
+    },
     {
      "sid": "43b5b9689f33d358",
      "title": "More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows"
@@ -20142,7 +20180,7 @@
      "title": "DeLM cuts multi-agent task costs without a central orchestrator"
     }
    ],
-   "updated": "2026-12-16"
+   "updated": "2026-12-30"
   },
   "prompt-injection": {
    "slug": "prompt-injection",
@@ -23765,7 +23803,7 @@
      "key": "calling-reliability",
      "title": "Making the calling loop reliable",
      "summary": "Models skip tools they can quote, misread schemas, and lose tool use under constraints or RL; the harness and training recipe, not the wire, decide whether calls happen correctly.",
-     "count": 11
+     "count": 12
     },
     {
      "key": "tool-failures",
@@ -23787,6 +23825,21 @@
     }
    ],
    "entries": [
+    {
+     "id": "2026-12-30-minicpm-o-full-duplex-tool-calling",
+     "topic": "tool-use",
+     "date": "2026-12-30",
+     "title": "MiniCPM-o 5.5 calls tools while it listens, but passes 42.8% of live actions",
+     "theme": "calling-reliability",
+     "html": "<p>On vLLM-Omni&#x27;s Realtime sessions, MiniCPM-o 5.5 makes two decisions for each second of input when tools are enabled: whether to speak and whether to call a tool. One call can span several input units, and the model keeps listening while the application runs it. A result can shape the next reply but cannot change speech already generated.</p>\n<p>Vendor-reported (OpenBMB) on OmniLiveAct, 100 tasks over three runs: 42.8% Action Pass@1 and 37.0% Task Pass@1. A call passes only within ±2 seconds of the target event, with the exact tool name and an argument score of at least 4 of 5. The post names no baseline model.</p>\n<p>For builders: time-aligned tool calls in voice agents still fail more often than they pass.</p>",
+     "evidence": [
+      {
+       "sid": "b40018d3d68954c0",
+       "title": "Full-Duplex Tool Calling with MiniCPM-o 5.5 on vLLM-Omni"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-18-trial-interruption-rl",
      "topic": "tool-use",
@@ -25246,8 +25299,8 @@
      "title": "HashiCorp's Terraform MCP Server reaches general availability"
     }
    ],
-   "entry_count": 64,
-   "latest_entry_date": "2026-12-18",
+   "entry_count": 65,
+   "latest_entry_date": "2026-12-30",
    "solutions": [
     {
      "slug": "mcp",
@@ -25257,6 +25310,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "b40018d3d68954c0",
+     "title": "Full-Duplex Tool Calling with MiniCPM-o 5.5 on vLLM-Omni"
+    },
     {
      "sid": "73b51fb80c027f6c",
      "title": "Training LLM Agents to Recover from Tool-Response Interruptions"
@@ -25518,7 +25575,7 @@
      "title": "AI Agents Don't Need SMS APIs. They Need Infrastructure"
     }
    ],
-   "updated": "2026-12-18"
+   "updated": "2026-12-30"
   },
   "agent-benchmarks": {
    "slug": "agent-benchmarks",
