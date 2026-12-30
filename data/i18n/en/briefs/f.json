@@ -674,6 +674,11 @@
   "brief_source": "6e722dffe9f7816e",
   "written_at": "2026-12-09T07:09:46.051349+00:00"
  },
+ "fd05390b07ed6886": {
+  "brief": "The paper addresses sparse reasoning drift, where sparse attention causes early token deviations to compound during generation and degrade reasoning. SparseOPD supervises the sparse student on its own generated trajectories, using the original dense checkpoint's next-token distributions as the target. On AIME 2026, it nearly restores dense accuracy on Qwen3-4B and exceeds dense accuracy on Qwen3-14B, while retaining a 1.73x request-level speedup over dense inference on Qwen3-4B HMMT. The authors find that recovery signals concentrate at low-probability token positions, leading to LowP-40, which supervises only the lowest-probability 40% of tokens. On Qwen3-4B, LowP-40 keeps recovery quality comparable to full-token supervision and speeds end-to-end training by 1.19x.",
+  "brief_source": "6115ae5867184e8d",
+  "written_at": "2026-12-30T00:13:35.749966+00:00"
+ },
  "fd32bdeee4fbc00c": {
   "brief": "The authors adapt a pretrained video-diffusion 3D point tracker into a manipulation policy that takes one RGB-D observation and an instruction, forecasts dense 3D scene motion, and reads those motion latents at task-relevant points to output robot poses and gripper commands. The model is trained solely on synthetic data yet transfers zero-shot to real-world tasks involving occlusion, distractors, and pouring, where it reportedly outperforms a video-generation pipeline and a simulation-trained VLM-based policy. With ten demonstrations it can learn new tasks and adapt to layouts where every baseline fails. The evidence also reports that keeping dense track supervision during action learning improves both forecasting accuracy and task success, which is a design choice engineers building similar policies would need to retain.",
   "brief_source": "43b5ecfcc0ec391f",
@@ -779,6 +784,11 @@
   "brief_source": "8874184e4b110b47",
   "written_at": "2026-12-09T10:08:56.993572+00:00"
  },
+ "febad2f840be90e7": {
+  "brief": "The paper introduces a compact convolutional encoder with explicit fuzzy prototype terms, trained with augmented views and a self-supervised objective that uses no ground-truth class labels. Labels are supplied only for a small set of selected training images at the readout stage. On MNIST and USPS, its membership classifier outperforms a random-image ridge regression control, while ridge regression on the same labeled representatives is slightly more accurate in common-budget comparisons. Fashion-MNIST results vary with label budget and class coverage. Clustering diagnostics and additional baselines report higher mean purity for the network on MNIST and USPS, and comparable performance to SwAV on Fashion-MNIST.",
+  "brief_source": "3ebc9b4db2391767",
+  "written_at": "2026-12-30T00:13:34.050096+00:00"
+ },
  "febd401eaadd752d": {
   "brief": "The authors describe a Codex-based agent system for two ARC Prize 2026 Kaggle tracks, built on a 176B-parameter Qwen3.8-Flash-Next model and run offline on limited hardware and time. For ARC-AGI-2, independent agents write and test transformation programs in separate workspaces while a refiner revises candidate outputs. For ARC-AGI-3, agents test hypotheses about game rules through short action batches and keep confirmed rules, ruled-out hypotheses and reusable scripts in files that persist across context windows, with no weights trained on test games. To serve the model with concurrent sessions, the team combined expert pruning, three-bit expert quantization and quantization-aware distillation, adapted SGLang to keep sparse-attention history in host memory, and used a speculative drafter trained on agent trajectories. Their highest scores were 87.22 on ARC-AGI-2 using four L4 GPUs over twelve hours and 75.56 on ARC-AGI-3 using one RTX PRO 6000 over nine hours. The authors conclude that top performance came from many complementary choices rather than a single component.",
   "brief_source": "2c01132ce32cc039",
@@ -848,6 +858,11 @@
   "brief": "The thesis reframes superalignment as building trustworthy automated research assistants that can work for thousands of hours on alignment problems, rather than controlling superintelligence directly. It introduces Shaper, which shows that less capable systems can influence more sophisticated ones through strategic interaction, achieving 45% higher collective rewards in complex environments. It also develops debate protocols that let non-expert judges reach 88% accuracy in evaluating expert conclusions, and adaptive monitoring that reduces harmful outputs by 80% while keeping 98% of capability. For engineers, the methods target verifying AI-generated research outputs and keeping automated researchers aligned during long deployments.",
   "brief_source": "b75780526f94ce03",
   "written_at": "2026-12-25T02:16:01.185376+00:00"
+ },
+ "ffbe059f0ca28cc1": {
+  "brief": "The paper introduces AcceleGrad#, an accelerated linear-coupling method that combines an adaptive anchor with sharp, mirror, or linear-minimization geometry branches. Its scalar-anchor form recovers the accelerated O(1/K^2) convergence rate for smooth convex objectives. For the diagonal-AdaGrad clipped-LMO training variant, local mu-Kurdyka-Lojasiewicz certificates give a generic conservative O(K^-1/4) rate, and a SCION cross-entropy regime gives an O(K^-1/3) last-iterate rate to a self-bounded mini-batch noise level. On image classification and language modeling, the training variant improves over Euclidean AcceleGrad and stays competitive with recent non-Euclidean optimizers. Using stochastic gradients directly in spectral oracles also reduces polar-computation time and optimizer overhead in practice.",
+  "brief_source": "b9c44eed37aeb63b",
+  "written_at": "2026-12-30T00:13:28.671087+00:00"
  },
  "ffc6c4f4d609031e": {
   "brief": "The ohmyrust repository on GitHub provides an AI coding agent skill and a zero-dependency command-line toolkit aimed at Rust developers. According to its description, the toolkit covers build caching, fast iteration, strict Clippy lints, a GPU GUI called rune, and verified porting. The project is released under the MIT license and lists agent integrations including Claude Code, Codex, Cursor and Antigravity among its topics. The repository has 8 commits, 160 stars and 7 forks at the time the page was captured, and its documentation is hosted at agnogad.github.io/ohmyrust/.",

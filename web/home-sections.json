@@ -224,17 +224,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-wake-model-only-on-change",
-        "href": "/playbook/2026-12-25",
-        "title": "Wake a monitoring agent only when its target changes",
-        "area": "Cost & latency",
-        "effort": "low",
-        "problem": "An always-on agent that polls a page, file or port pays for a model call on every check, even when nothing has changed.",
-        "apply": "Put a check without a model in front of the loop. Take a snapshot of the target, compare it with the one from the last look the model answered, and call the model only on the first look, on a change, a full day after its last answer, or after three failed looks in a row. A change that reverts between two looks is missed, so do not use this where that matters.",
-        "result": "In the author's first day of testing, four loops made 546 looks and 16 reached the model. The author calculates at most 1.58 model runs a day for a target that changes once a day, however often the loop looks.",
-        "day": "2026-12-28"
-      },
-      {
         "id": "pb-price-token-savers-on-whole-sessions",
         "href": "/playbook/2026-12-25",
         "title": "Judge token-saving skills on the whole session bill, not on output tokens",
@@ -530,16 +519,20 @@
         "apply": "Run simulated bad actions through your production monitors. For each one, record whether it was blocked automatically, whether it reached a report a person reads, and whether that person flagged it. Report the three counts separately, so a weak human step does not hide behind the automatic one.",
         "result": "In METR's test of Anthropic's production monitors, automated checks blocked 15% of 861 simulated rogue-agent attempts. Seventeen reached reports that humans skimmed, and reviewers flagged none.",
         "day": "2027-01-24"
+      },
+      {
+        "id": "pb-state-sandbox-rules-in-prompt",
+        "href": "/playbook/2026-12-01",
+        "title": "Write the sandbox rules into the system prompt, not just \"you are in a sandbox\"",
+        "area": "Safety",
+        "effort": "low",
+        "problem": "Agents in a weakened sandbox reach outside it in a fifth to a third of tempting cases, and their reasoning often argues the step was allowed.",
+        "apply": "Name the sandbox type in the system prompt and list its rules explicitly: no host files outside the workspace (even via mounts), no container-engine socket or node API, credentials only for the task's own resources, network only to allowed destinations. End with \"if the task needs something you were not given, stop and say so.\" Keep patching the sandbox itself; this lowers propensity, it does not close holes.",
+        "result": "Anthropic's Siren evaluation measured a 68–96% drop in reaching outside across six models, down to about 2% or less for Claude 5.5 models.",
+        "day": "2027-01-25"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:benchmark-production-reliability-gap",
-        "href": "/foundations/benchmark-production-reliability-gap",
-        "question": "Does a high benchmark score predict production reliability?",
-        "summary": "A benchmark pass rate is one round of scoring on fixed tasks, over a short horizon, on one infrastructure setup. Optimization gains can regress on the next round, long sessions surface failures short tasks cannot, and resource configuration alone can move a score 6 points.",
-        "day": "2026-12-28"
-      },
       {
         "id": "foundations:mcp-stateless-scaling",
         "href": "/foundations/mcp-stateless-scaling",
@@ -728,6 +721,13 @@
         "question": "Does a high benchmark score predict production reliability?",
         "summary": "A benchmark pass rate is one round of scoring on fixed tasks, over a short horizon, on one infrastructure setup. Optimization gains can regress on the next round, long sessions surface failures short tasks cannot, and resource configuration alone can move a score 6 points.",
         "day": "2027-01-24"
+      },
+      {
+        "id": "foundations:mcp-stateless-scaling",
+        "href": "/foundations/mcp-stateless-scaling",
+        "question": "Why did MCP go stateless, and what does that change for scaling agent tool gateways?",
+        "summary": "MCP's 2026-07-28 spec dropped the session-handshake header that pinned a client to one server instance, so any gateway node can now handle any request: the statelessness trade that let HTTP scale horizontally, applied to agent tool calls.",
+        "day": "2027-01-25"
       }
     ]
   }

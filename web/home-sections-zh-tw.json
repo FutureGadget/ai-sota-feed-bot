@@ -260,18 +260,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-wake-model-only-on-change",
-        "href": "/playbook/2026-12-25",
-        "localized_href": "/zh-tw/playbook/2026-12-25",
-        "title": "只在監控目標變動時才喚醒監控代理",
-        "area": "Cost & latency",
-        "effort": "low",
-        "problem": "持續運作的代理若定期輪詢網頁、檔案或連接埠，每次檢查都要支付一次模型呼叫的費用，即使目標毫無變化。",
-        "apply": "在迴圈前面加上一道不使用模型的檢查。對目標擷取快照，與模型上次回應時的快照比對，只在首次檢查、發現變動、距離上次回應滿一整天，或連續三次檢查失敗時才呼叫模型。兩次檢查之間發生又還原的變動會被漏掉，因此在這類情況重要的場合不宜使用。",
-        "result": "作者第一天的測試中，四個迴圈共檢查 546 次，只有 16 次進入模型。作者計算，若目標每天變動一次，無論迴圈檢查多頻繁，每天最多執行 1.58 次模型。",
-        "day": "2026-12-28"
-      },
-      {
         "id": "pb-price-token-savers-on-whole-sessions",
         "href": "/playbook/2026-12-25",
         "localized_href": "/zh-tw/playbook/2026-12-25",
@@ -594,17 +582,21 @@
         "apply": "讓模擬的惡意行為通過正式環境的監控機制。針對每一項，記錄它是否被自動攔截、是否進入人員會閱讀的報告，以及該人員是否將其標記。將這三個數字分開呈報，避免薄弱的人工環節被自動機制掩蓋。",
         "result": "在 METR 對 Anthropic 正式環境監控機制的測試中，自動檢查攔下了 861 次模擬失控代理嘗試中的 15%。另有 17 次進入人員略讀的報告，審查者一次也沒有標記。",
         "day": "2027-01-24"
+      },
+      {
+        "id": "pb-state-sandbox-rules-in-prompt",
+        "href": "/playbook/2026-12-01",
+        "localized_href": "/zh-tw/playbook/2026-12-01",
+        "title": "把沙箱規則寫進系統提示詞，而不只是寫「你在沙箱中」",
+        "area": "Safety",
+        "effort": "low",
+        "problem": "在被削弱的沙箱中，代理在五分之一到三分之一的誘惑情境下會伸手到沙箱之外，其推理過程還常主張這一步是被允許的。",
+        "apply": "在系統提示詞中指明沙箱類型，並明確列出規則：工作區以外不得存取主機檔案（包含透過掛載）、不得使用容器引擎 socket 或節點 API、憑證僅限任務本身的資源、網路僅能連到允許的目的地。最後加上「若任務需要你未獲提供的東西，請停止並說明」。仍需持續修補沙箱本身；這只能降低傾向，並不能封住漏洞。",
+        "result": "Anthropic 的 Siren 評估顯示，六個模型向外伸手的情況減少 68–96%，Claude 5.5 模型降到約 2% 或更低。",
+        "day": "2027-01-25"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:benchmark-production-reliability-gap",
-        "href": "/foundations/benchmark-production-reliability-gap",
-        "localized_href": "/zh-tw/foundations/benchmark-production-reliability-gap",
-        "question": "高基準測試分數能預測正式環境的可靠度嗎？",
-        "summary": "基準測試的通過率，只是在固定任務、短時間範圍、單一基礎設施配置下的一輪評分。最佳化帶來的提升可能在下一輪退步，長時間工作階段會暴露短任務無法呈現的失敗，而光是資源配置就能讓分數相差 6 分。",
-        "day": "2026-12-28"
-      },
       {
         "id": "foundations:mcp-stateless-scaling",
         "href": "/foundations/mcp-stateless-scaling",
@@ -820,6 +812,14 @@
         "question": "高基準測試分數能預測正式環境的可靠度嗎？",
         "summary": "基準測試的通過率，只是在固定任務、短時間範圍、單一基礎設施配置下的一輪評分。最佳化帶來的提升可能在下一輪退步，長時間工作階段會暴露短任務無法呈現的失敗，而光是資源配置就能讓分數相差 6 分。",
         "day": "2027-01-24"
+      },
+      {
+        "id": "foundations:mcp-stateless-scaling",
+        "href": "/foundations/mcp-stateless-scaling",
+        "localized_href": "/zh-tw/foundations/mcp-stateless-scaling",
+        "question": "MCP 為何走向無狀態？這對擴展 AI 代理工具閘道有何影響？",
+        "summary": "MCP 2026-07-28 規格移除了將用戶端綁定到單一伺服器執行個體的工作階段握手標頭，因此任何閘道節點現在都能處理任何請求：這正是讓 HTTP 得以水平擴展的無狀態取捨，如今套用在 AI 代理的工具呼叫上。",
+        "day": "2027-01-25"
       }
     ]
   }
