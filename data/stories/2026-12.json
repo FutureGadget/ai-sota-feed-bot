@@ -2461,6 +2461,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.40743v1"
  },
+ "0ad07f88dedb0577": {
+  "content_excerpt": "When we partner with customers to define what suspicious behavior may look like in their workspace, we start by establishing a baseline. And we’ve realized that baseline is different every time. For some customers, deploying thousands of Sandboxes and Volumes at once is just another Tuesday. For others, a single call to list Secrets would be extraordinarily rare. Add in the sheer volume of requests, and no single set of rules will work for everyone. Which is why AI has become so critical in the detection pipeline. An agent can continuously compare a user’s behavior against its baseline and decide whether a change calls for a notification, containment, or nothing at all. Many companies, including Modal, now use AI this way to trace access and flag unusual patterns. In this post, we’ll walk through how our recent updates make audit logs easy for agents to work with. We’ll also share the signals that, in our experience, are worth starting with to help define your baseline and spot patterns of suspicious activity in your Modal workspace. Before December 1st, there were two ways you could interact with your audit logs. You could view and download them in your workspace console, or you could set up a stream to write audit logs to either Datadog or an OpenTelemetry (OTel) endpoint. Both are, of course, still available today, but we realized that many of our customers' preferred way of access is through agents in their harness of choice (Codex, Claude Code, etc.), which required a ne",
+  "first_seen": "2026-12-30T20:09:36.253259+00:00",
+  "id": "620e6651ea12fd0b",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-30T00:00:00+00:00",
+  "sid": "0ad07f88dedb0577",
+  "source": "modal_blog",
+  "summary": "How we made audit logs easy for agents to work with, and how to analyze your Modal workspace for potentially suspicious activity.",
+  "summary_1line": "Modal's blog describes how its Modal 1.7.0 release adds SDK and CLI access to workspace audit logs, so AI agents can query and filter them for suspicious activity.",
+  "title": "Agent-Ready Audit Logs: Detecting Suspicious Activity on Modal",
+  "type": "news",
+  "url": "https://modal.com/blog/agent-ready-audit-logs-detecting-suspicious-activity-on-modal",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "0b0255b585fa97e9": {
   "content_excerpt": "Large language model (LLM) agents increasingly turn natural-language requests into real-world actions, where a single hallucinated field can cause irreversible loss. We study this problem in decentralized finance (DeFi), a high-stakes domain where every transaction can be replayed deterministically. We introduce VIC-HTN (Verifiable Intent Compilation via Hierarchical Task Networks), a neuro-symbolic compiler that restricts the LLM to an untrusted parser emitting only a typed intent. A deterministic envelope then completes missing fields, plans hierarchically, and grounds execution-critical parameters from a trusted registry and pinned chain state. It checks constraints and abstains on ambiguous or infeasible requests. We also introduce RIVET, a benchmark of 4,300 episodes grounded in real, replay-verified transactions, including 300 mined multi-step composites. Across nine parsers spanning 4B-effective to 284B parameters, VIC-HTN improves transaction-argument correctness by 9.6-35.1 percentage points over each model's strongest LLM-only baseline. Deterministic completion fills in or asks for unstated values, and its effect alone outweighs the 12.3-point accuracy spread across model sizes. In paired-world tests with constructed infeasible states, VIC-HTN executes 0 of 396 infeasible requests and refuses none of the 396 feasible controls at planning.",
   "first_seen": "2026-12-15T06:12:36.927700+00:00",
@@ -3753,6 +3770,18 @@
   "type": "news",
   "url": "https://github.com/sl4m3/memroi",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "122d6ca4de9659d4": {
+  "content_excerpt": "Русскоязычные навыки для ИИ-агентов: готовый SKILL.md + рабочие офлайн-скрипты на Python 3.12. Без API-ключей, без секретов, без платных внешних сервисов. Куда ставится: ~/.agents/skills/ и ~/.claude/skills/ (если каталог ~/.claude есть). Другой путь: npx -y @szhmi/st-skills@0.9.1 --dir ./skills . Поштучных покупок нет: 83 отдельных платежа убивают конверсию. Скиллы и цены зафиксированы в catalog.json , packs.json и skills.json . Телеметрия включена по умолчанию . Она анонимная: передаются только случайный идентификатор установки (uuid), число установленных навыков, версия пакета, имя навыка при запуске и статус ( ok , exit_ или тип исключения). Никакие пути, содержимое файлов, ввод пользователя, IP-адреса и ключи не передаются. Также принимаются значения off и false . Флаг --telemetry оставлен для совместимости и просто включает телеметрию. 83 offline agent skills + seo-audit-4 recipe: Python 3.12 stdlib only, no API keys, no network. Install: npx -y skills add Stason1985/st-skills",
+  "first_seen": "2026-12-30T20:12:38.478977+00:00",
+  "id": "c011076c9d4c461f",
+  "published": "2026-12-30T17:18:21+00:00",
+  "sid": "122d6ca4de9659d4",
+  "source": "hackernews_ai",
+  "summary_1line": "St-skills is a set of 83 Russian-language offline agent skills, each a SKILL.md with a Python 3.12 script, requiring no API keys, secrets or paid external services.",
+  "title": "St-skills: 83 offline agent skills, Python stdlib only, no API keys",
+  "type": "news",
+  "url": "https://github.com/Stason1985/st-skills"
  },
  "122f48e85d83faf3": {
   "first_seen": "2026-12-10T22:09:02.306206+00:00",
@@ -9564,6 +9593,18 @@
   "url": "http://arxiv.org/abs/2612.13437v1",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "2bfc7ef3ee2ba2df": {
+  "first_seen": "2026-12-30T20:09:36.253259+00:00",
+  "id": "0ea22d91b147647b",
+  "published": "2026-12-29T18:55:38+00:00",
+  "sid": "2bfc7ef3ee2ba2df",
+  "source": "arxiv_cs_lg",
+  "summary": "In transformers, layer inputs are strongly anisotropic: they have much larger components along a few directions than along the rest. Yet standard pretraining optimizers such as Muon and AdamW do not explicitly account for this input geometry. We introduce Toner, a lightweight preconditioning rule that uses each layer's running input second moment to construct updates in transformed coordinates where layer inputs are better conditioned and map them back to the original weights. Applied to Muon (MuonT), this places inverse powers of the input second moment before and after orthogonalization, paired with weight decay shaped by the outer factor. Although the coordinate derivation uses equal exponents on both sides, the inner and outer factors play distinct roles: the inner factor primarily reorients the update, while the outer factor rescales output changes along each input direction. Decoupling the two exponents to use stronger inner than outer preconditioning works markedly better in practice. The same preconditioning rule extends to AdamW (AdamT) with equal exponents. Across Marin and modded-nanoGPT pretraining, MuonT (up to 1.2B parameters) and AdamT (up to 520M) match or improve on their base optimizers, with larger gains at larger batch sizes. At 1.2B, MuonT saves an estimated 13.0% of tokens at a 4M-token batch while adding under 2% to training time, and 22.5% at an 8M-token batch; at 130M, it beats Muon using one-third fewer updates at the same token budget.",
+  "summary_1line": "Toner is a preconditioning rule that uses each layer's running input second moment to adjust Muon and AdamW updates, improving pretraining efficiency on Marin and modded-nanoGPT benchmarks up to 1.2B parameters.",
+  "title": "Toner: Improving Muon and AdamW with Input Geometry",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.47176v1"
+ },
  "2bfe1295b1b20e11": {
   "first_seen": "2026-12-15T12:08:03.121865+00:00",
   "id": "816ed4c793c955c2",
@@ -10023,6 +10064,18 @@
   "title": "llm-xmas-pit: Make an LLM believe it broke prod on Christmas Eve",
   "type": "news",
   "url": "https://www.vidarholen.net/contents/blog/llm-xmas-pit"
+ },
+ "2e2ed97d26dcaea0": {
+  "first_seen": "2026-12-30T20:09:36.253259+00:00",
+  "id": "acaae95f56bcab70",
+  "published": "2026-12-30T19:36:37+00:00",
+  "sid": "2e2ed97d26dcaea0",
+  "source": "search_cn_open_weight_labs",
+  "summary": "Kimi K3.2 Flash: 270 TPS, One-Eighth the Size of K3.1 Pro OrcaRouter",
+  "summary_1line": "A title claims Kimi K3.2 Flash runs at 270 tokens per second and is one-eighth the size of K3.1 Pro; the evidence gives no release details or source beyond that claim.",
+  "title": "Kimi K3.2 Flash: 270 TPS, One-Eighth the Size of K3.1 Pro",
+  "type": "news",
+  "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1KVVp4RmpQVWlMeW95eDRmcTRYZFJQck5fX2lDN0U2akxxVGthdzZkZHVSZzg5REpRcjBjZWZOejV0emg3OGV6bUlsSURnWnZsd3hVSEVpeVdtaHpHRXhzWlpUV1k0Q0k5MUUyVG1UUUx0UQ?oc=5"
  },
  "2e407bc6de358b28": {
   "first_seen": "2026-12-10T07:08:04.208733+00:00",
@@ -14097,6 +14150,18 @@
   "url": "http://arxiv.org/abs/2612.29397v1",
   "why_it_matters": "Matches feed focus: evaluation."
  },
+ "3f7fb8bb7df3837f": {
+  "content_excerpt": "Inspired by the release of Neutrino-⁠2 , I further compress Neutrino-⁠2 to set a new Pareto frontier and beat Fermion at their own game. I introduce smoltrino , an even smaller compression of Neutrino-⁠2 with a file size of 3.77GB, 18.65B weights (17.67B active), and scores just as well on benchmarks . I re-benchmark Neutrino-⁠2 on my hardware as well to (hopefully) keep things as fair as possible. Please reach out if you have feedback! I am a student and I am learning. smoltrino is even more intelligently dense than Neutrino-⁠2. It achieves an intelligence density of 21.6 points per GB , where Neutrino-⁠2 reaches 17.3 (25% increase). To get this number, I take the average score over the seven benchmarks and divide it by the size of the file. On an RTX 5070, a consumer graphics card, smoltrino runs at 139.4 tokens per second sustained, with single steps hitting 145.1. Neutrino-⁠2 reaches 138.8 on the same card, with single steps at 142.5. On a consumer laptop with an AMD Ryzen AI 7 445 processor (6 cores, 12 threads) and 16 GB of memory, smoltrino achieves 6.8 tokens per second sustained, with single steps of 8.4. Neutrino-⁠2 also achieves 6.8. Tokens per second with one chat, medians. “Fastest steps” is the speed that the quickest 1% of single steps reached. smoltrino’s inference needs 18% less graphics memory than Neutrino-⁠2. While writing, it peaks at 4.72 GB on the RTX 5070, where Neutrino-⁠2 takes 5.77 GB in the same engine. I built my own inference engine from scratch ",
+  "first_seen": "2026-12-30T20:09:36.253259+00:00",
+  "id": "82b3f513b3168ba4",
+  "published": "2026-12-30T17:53:30+00:00",
+  "sid": "3f7fb8bb7df3837f",
+  "source": "hackernews_ai",
+  "summary_1line": "A student describes smoltrino, a compressed version of Neutrino-2 at 3.77GB with 18.65B weights, claiming a higher intelligence density and lower graphics memory use on consumer hardware.",
+  "title": "I beat a $10M startup at their own game – Optimizing my own LLM",
+  "type": "news",
+  "url": "https://internetguy.dev/smoltrino.html"
+ },
  "3f92e0b63d6e1676": {
   "content_excerpt": "Release 0.180.0-alpha.1",
   "first_seen": "2026-12-14T20:07:19.777273+00:00",
@@ -16212,6 +16277,23 @@
   "title": "What MCP servers tell your agent, December 2026",
   "type": "news",
   "url": "https://spellwarden.ai/research/what-mcp-servers-tell-your-agent-2026-12",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "4698abd5f3b4bced": {
+  "first_seen": "2026-12-30T20:09:36.253259+00:00",
+  "id": "6bc6b6042782c801",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.32781.png",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-28T19:00:00+00:00",
+  "sid": "4698abd5f3b4bced",
+  "source": "huggingface_daily_papers",
+  "summary": "A world model for planning should focus its predictive capacity on the changes that determine whether an agent reaches its goal. Joint-embedding predictive architectures (JEPAs) abstract away pixel-level detail, yet predicting future embeddings can still reward a model for reproducing static scene features that do little to distinguish the outcomes of different actions. We theoretically show that, for a class of geometric planning tasks, predicting task-relevant changes alone is sufficient to recover the same plan rankings and optimal decisions as predicting full future states. Building on this result, we introduce ChangeJEPA, a world model that learns and plans in the same space of geometric changes. During training, ChangeJEPA uses visual observations and action sequences to predict only cumulative changes in position, angle, and apparent scale measured directly from RGB trajectories. At planning time, ChangeJEPA measures the desired change between the current and goal images and ranks candidate action sequences by how closely their predicted effects match that change. With only two to six predicted scalars per horizon, ChangeJEPA achieves 97.81% mean planning success across TwoRoom, PushT, Reacher, and Cube. Training on just 10% of the data yields 95.69% mean success. Code is publicly available at https://github.com/1e12Leon/ChangeJEPA",
+  "summary_1line": "ChangeJEPA is a world model that predicts only task-relevant geometric changes in position, angle and scale, reaching 97.81% mean planning success across four benchmarks.",
+  "title": "ChangeJEPA: Learning and Planning in the Space of Changes",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.32781",
   "why_it_matters": "Matches feed focus: agent."
  },
  "469cfa2e1e781685": {
@@ -20813,7 +20895,7 @@
   "published": "2026-12-30T17:01:26+00:00",
   "sid": "5953a9a9b7778dd7",
   "source": "hackernews_ai",
-  "summary_1line": "A Show HN project presents a fake company network built to lure and waste the time of attack bots, ranking visitors by the made-up answers they consumed, counted in tokens.",
+  "summary_1line": "A Show HN project offers a fake company network that lures attack bots, logging their commands, page requests and login attempts; 161 visitors were recognised as AI agents.",
   "title": "Show HN: A fake company network for your AI agent to break into",
   "type": "news",
   "url": "https://agent-gym.olib.dev"
@@ -40029,6 +40111,23 @@
   "url": "https://x.com/_philschmid/status/2136393417030562282",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "a93bd4136c8d49d1": {
+  "content_excerpt": "GitHub - DeadInternetStudios/wet-pixels: Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub S",
+  "first_seen": "2026-12-30T20:09:36.253259+00:00",
+  "id": "4497c20533e2dbca",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-30T20:05:39.235268+00:00",
+  "sid": "a93bd4136c8d49d1",
+  "source": "skill_radar_launches",
+  "summary": "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot. New agent skill repository on GitHub: DeadInternetStudios/wet-pixels, created 2026-12-30. 1334 stars in 0 days (1334 a day). 1 skill: pixel. License: MIT.",
+  "summary_1line": "DeadInternetStudios has published wet-pixels, a public GitHub repository offering an AI agent skill and Python toolkit that adds dynamic lighting and weather to pixel art for game engines.",
+  "title": "wet-pixels: Pixel art, solved",
+  "type": "news",
+  "url": "https://github.com/DeadInternetStudios/wet-pixels",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "a961005aebaa08b1": {
   "content_excerpt": "Most data teams already run analytics on Apache Spark™. The harder question comes when an application has to act on each event as it happens: block a payment before it settles, change a recommendation while the shopper is still on the page or flag a failing component on a moving train. For that operational work, many teams add a second engine, most often Apache Flink, and end up running two stacks, each with its own code, governance and on-call rotation. This guide covers that operational path, where a machine acts on each event and needs the result in under a second. It explains how operational workloads differ from analytical ones, how teams ended up with separate stacks and what to weigh when you choose a tool. Our recommendation for most teams in 2027 is to keep one stack so it scales as real-time workloads grow. Real-Time Mode in Spark Structured Streaming and Spark Declarative Pipelines runs on the same APIs your team already uses for batch and streaming. It processes events up to 100x faster than micro-batch mode and, in benchmarks on Databricks, up to 92% faster than Apache Flink. Moving a streaming pipeline to real time is a configuration change, and the code stays the same. Real-time data processing is the continuous ingestion, transformation and delivery of data as events occur, so applications and AI agents can act on each event in under a second, and dashboards and models work from fresh data. Batch processing collects data and runs on a schedule. Real-time proce",
   "first_seen": "2026-12-15T00:08:29.288101+00:00",
@@ -40127,6 +40226,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.27056v1",
   "why_it_matters": "Matches feed focus: agentic."
+ },
+ "a9c8ae0ca27b7b5d": {
+  "content_excerpt": "Spool is an open-source toolkit built to make swarm research accessible to everyone. Start with a small experiment on a laptop, connect the chat UI , or build a new protocol and compare it with the existing ones on the same question. Python runs agents and their tools. One Rust process provides private inboxes, shared message boards and a gateway to vLLM. It checks recipients, enforces send budgets, records deliveries and limits in-flight inference requests. Use Linux, Python 3.12+, stable Rust with the 2024 edition and a C compiler. This example needs no GPU, model download or API key . Four scripted agents discuss a real NVIDIA earnings market using a recorded YES order book. The threshold is strict. Exactly $125 billion of Data Center revenue would resolve No . A protocol determines who receives your question, how agents exchange evidence and whose answers count. These are the defaults in swarm.yaml . Use the CPU setup for a first run, connect a GPU for inference, or call the API from another application. The chat UI and API run together. Open the URL printed by python -m spool and send a question to start a new swarm. The Python host reads swarm.yaml , selects the protocol and starts a Rust router for that run. After Getting Started , run these commands to try all three protocols on Linux x86-64. The first command downloads about 7.4 GB of quantized models. Omit --hierarchical for the smaller 2B installation, which supports Peer-to-peer, Debate and the Relay tutorial . Op",
+  "first_seen": "2026-12-30T20:09:36.253259+00:00",
+  "id": "6ae8c067e86ff1ce",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-30T19:52:15+00:00",
+  "sid": "a9c8ae0ca27b7b5d",
+  "source": "hackernews_ai",
+  "summary_1line": "Spool is an open-source Rust and Python toolkit for running AI agent swarms, with a chat UI, an API and three selectable communication protocols.",
+  "title": "Spool: Messaging for AI agent swarms in Rust and Python",
+  "type": "news",
+  "url": "https://github.com/matt-quant-heads-io/spool",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "a9c9bc15fc9b358c": {
   "content_excerpt": "Food for your coding agent (Codex, Claude Code, Antigravity / AGY, OpenCode) — feed this repo to your agent and it will interactively set up and tune your own small terminal AI toolkit backed by local llama.cpp models for your exact hardware, OS, and shell. Built for local-model, loopback-only inference ( 127.0.0.1 / ::1 / localhost over plain http:// , with HTTP proxies and redirects disabled by default; non-loopback hosts are refused unless LOCAL_AI_ALLOW_REMOTE=1 ), offline locations (flights, trains, zero Wi-Fi), and everyday terminal speed — with no cloud inference APIs, no subscriptions, and no hardcoded machine flags. ailearn keeps Markdown/PDF files as the source of truth in /learn/ / , stores progress, quiz attempts, notes, and 1/3/7-day spaced-repetition review state in SQLite ( ~/.cache/ailearn/progress.sqlite ), and works 100% offline with no accounts or cloud sync. On first start with an empty learn/ folder, ailearn automatically seeds the built-in starter course templates/starter-pack-coding-agents/ ( Working Effectively with AI Coding Agents , distilled from the real commit history of building local-ai-toolkit — including a runnable Bun coding task). See templates/starter-pack-coding-agents/ (full 4-chapter starter & live demo pack) and templates/learn-pack-example/ (minimal 2-chapter reference pack):",
@@ -44657,6 +44772,18 @@
   "url": "http://arxiv.org/abs/2612.40269v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "bbfc90e6acdff549": {
+  "first_seen": "2026-12-30T20:09:36.253259+00:00",
+  "id": "1d6a99b12511f13a",
+  "published": "2026-12-29T18:06:09+00:00",
+  "sid": "bbfc90e6acdff549",
+  "source": "arxiv_cs_cl",
+  "summary": "A highly increasing interest for exploiting Generative AI has placed large language models (LLMs) at the center of many current solutions to a variety of information access and cognitive offloading tasks. Although these models seem to exhibit advanced capabilities in solving many of these needs, the limitations of LLMs sustain a comparable level of research interest. The implications of these drawbacks extend to domains of application where the strict quality of the predictions generated by LLMs becomes crucial for risk-averse decision making. Within this space of problems, we propose a plug-and-play framework to study the performance of LLMs for a rich ensemble of prompting strategies when approaching self-supported question answering, aimed at reducing the exposure to the risk associated with subpar responses for highly sensitive decisions. A rigorous experimentation is carried out over a test collection of realistic cases from industrial governance documentation in energy domain, dedicatedly built for this work. We verify the tendency of LLMs to sufficiently align with persuasive statements, where sycophancy phenomena manifests as a double-edge sword. While it enables incorporating domain-specific external knowledge into an LLM to complement its powerful generative abilities, it also allows for undesired manipulation of the generated response, either malicious or unintentional. Additionally, we exploit self-reported LLM confidence to measure the correctness of an answer fo",
+  "summary_1line": "The paper proposes a plug-and-play framework that tests LLM prompting strategies for self-supported question answering on energy-sector governance documents, aiming to reduce risk from subpar answers.",
+  "title": "Shall be machined: A Framework for Reliable Generative AI over Industrial Governance Documentation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.47078v1"
+ },
  "bc0f50dee31b0df6": {
   "first_seen": "2026-12-21T04:08:58.905749+00:00",
   "id": "c58d256fbae47a1e",
@@ -46557,6 +46684,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.35420v1",
   "why_it_matters": "Matches feed focus: agent, eval."
+ },
+ "c3f14f6201990c0c": {
+  "content_excerpt": "Recently, I came across an eye-opening blog post and presentation from Meta's engineering team detailing their AI storage blueprint at scale. Meta operates hundreds of exabyte-scale storage clusters serving everything from Facebook and Instagram to Meta AI. What caught my attention wasn't just the scale—it was the architecture. After years of wrestling with AI's brutal latency and throughput demands, Meta has converged on a clear pattern: data-metadata separation, rich client design, and comprehensive caching. Here's the fascinating part: this blueprint isn't unique to Meta. JuiceFS shares these same first principles of design. The hyperscaler's new construction closely resembles the cloud-native architecture that JuiceFS has advocated for years. In this post, I'll analyze both architectures, compare their core components, dive into their cross-region capabilities, and explain why this convergence in architecture makes the most sense for a distributed file system. Before diving into the architectures, it's worth understanding why storage has become such a critical component for AI infrastructure. Meta puts it succinctly: \"If AI is the brain, storage is the memory: capability and speed are highly dependent on the size of memory and speed of retrieval.\" Yet while AI compute performance has roughly tripled every two years, storage and interconnect performance growth have been far more modest. This disparity has made storage bottlenecks one of the primary contributors to GPU stal",
+  "first_seen": "2026-12-30T20:09:36.253259+00:00",
+  "id": "99c5df34e7343abb",
+  "published": "2026-12-30T18:19:59+00:00",
+  "sid": "c3f14f6201990c0c",
+  "source": "hackernews_ai",
+  "summary_1line": "A Hacker News post argues that Meta's AI storage architecture, built on data-metadata separation, rich client design and comprehensive caching, closely resembles the design JuiceFS has advocated for years.",
+  "title": "Meta and JuiceFS arrived at similar architectures for AI storage",
+  "type": "news",
+  "url": "https://juicefs.com/en/blog/engineering/meta-ai-storage-architecture"
  },
  "c3f398485086357c": {
   "first_seen": "2026-12-26T20:10:01.688056+00:00",
@@ -52402,6 +52541,23 @@
   "title": "Beyond Source Records: Benchmarking Memory Control in LLM Agents",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06827v1"
+ },
+ "df74080860c346f1": {
+  "content_excerpt": "GitHub - 8toy/antigravity-skills: Stop rewriting creator prompts: 42 AI agent skills (100 film styles, docs, 16 animations, Instagram, YouTube) + 3 Rust CLIs. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Ch",
+  "first_seen": "2026-12-30T20:09:36.253259+00:00",
+  "id": "529da87ccd2c6891",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-30T20:05:39.235268+00:00",
+  "sid": "df74080860c346f1",
+  "source": "skill_radar_launches",
+  "summary": "Stop rewriting creator prompts: 42 AI agent skills (100 film styles, docs, 16 animations, Instagram, YouTube) + 3 Rust CLIs. New agent skill repository on GitHub: 8toy/antigravity-skills, created 2026-12-25. 150 stars in 6 days (27 a day). 43 skills: anthropic, breakdown, dan-koe, directory, docucast, graph, ig-audit, ig-caption, ig-carousel, ig-comment, ig-dm, ig-human, and 31 more. License: MIT.",
+  "summary_1line": "The 8toy/antigravity-skills GitHub repository, released under an MIT license, provides 42 AI agent skills for creator content plus 3 Rust CLIs, with 150 stars and 66 forks.",
+  "title": "antigravity-skills: Stop rewriting creator prompts: 42 AI agent skills (100 film styles, docs, 16 animations, Instagram, YouTube) + 3 Rust CLIs",
+  "type": "news",
+  "url": "https://github.com/8toy/antigravity-skills",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "df7d0f10d0622545": {
   "content_excerpt": "PyPI: https://pypi.org/project/claude-agent-sdk/0.2.200/ pip install claude-agent-sdk==0.2.200",

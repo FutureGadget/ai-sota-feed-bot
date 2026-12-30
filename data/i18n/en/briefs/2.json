@@ -659,6 +659,11 @@
   "brief_source": "41eec651e741db85",
   "written_at": "2026-12-09T08:09:37.908464+00:00"
  },
+ "2bfc7ef3ee2ba2df": {
+  "brief": "The paper observes that transformer layer inputs are strongly anisotropic, with much larger magnitudes along a few directions, yet Muon and AdamW ignore this structure. Toner tracks each layer's running input second moment and performs updates in transformed coordinates where inputs are better conditioned, then maps them back to the original weights. For Muon (MuonT), inverse powers of this moment are applied before and after orthogonalization, with weight decay shaped by the outer factor. The authors report that using stronger inner than outer preconditioning, with decoupled exponents, performs notably better than equal exponents, and the same rule applied to AdamW (AdamT) uses equal exponents. At 1.2B parameters, MuonT is estimated to save 13.0% of tokens at a 4M-token batch and 22.5% at an 8M-token batch, with under 2% added training time.",
+  "brief_source": "f54f312fd36ef8f2",
+  "written_at": "2026-12-30T20:12:36.529659+00:00"
+ },
  "2bfe1295b1b20e11": {
   "brief": "The paper presents a benchmark built to test whether AI assistants can find root causes of equipment failures by iteratively running tests, where each test changes what should be checked next. Existing benchmarks cover fault detection, passive monitoring, or non-sequential diagnosis, which this work states it does not address. The benchmark includes five engineered systems, 135 annotated diagnostic scenarios spanning fault types and difficulty factors, a programmatically executable interactive simulation layer, and a metric suite for success rate, time cost, stability, and diagnostic quality. The authors evaluate a knowledge-graph-based neuro-symbolic assistant and an LLM-based assistant run across multiple models, reporting that the two paradigms face different challenges.",
   "brief_source": "f65113d3f45ce25d",
