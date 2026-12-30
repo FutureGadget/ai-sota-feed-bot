@@ -869,6 +869,11 @@
   "brief_source": "9fc20ff7172dd68e",
   "written_at": "2026-12-08T05:10:06.235859+00:00"
  },
+ "adcbfe7cdd599b06": {
+  "brief": "The paper introduces FIG, a method in which separate LLM deployments, such as devices across hospital wards or agents in a multi-agent system, send activation statistics from harmful and benign inputs captured during inference. These statistics are combined in closed form into one shared guardrail, requiring a single round and no iterative optimization or prompt sharing. Across two model families and three safety tasks, FIG matches a centrally trained probe on all data and improves AUPRC by up to 2.6x over a guardrail from a single deployment. It also outperforms dedicated guard models while adding over 40x less latency. Adding noise once to the shared statistics comes within 0.015 AUPRC of DP-SGD at strong privacy, while needing one round instead of about 1,200 training rounds.",
+  "brief_source": "10de18652e884bc1",
+  "written_at": "2026-12-30T05:13:22.873606+00:00"
+ },
  "add3a60d46acf8e2": {
   "brief": "The release introduces three open-source tools, Vek-Sync 0.3.3, Via 0.4.3 and Vex 0.8.9, aimed at managing AI stacks. Together they let engineers keep one set of tool settings across several AI editors and share tasks and facts between AI tools. Vex handles moving AI memory between 14 databases without data loss. In a single-machine test, moving 2,000 memories with 32-number vectors took 195 ms to write into a local Typesense instance and 282 ms into Valkey.",
   "brief_source": "8e09d85358b4ea1e",
@@ -898,6 +903,11 @@
   "brief": "Bineric has released Heimdal, a model that replaces personal data in text with placeholders before the text is sent to any LLM, then puts the real values back into the model's answer, covering 25 European languages. On the third-party REDACT benchmark across 13 European languages, Heimdal left 7.9% of personal-data characters visible, compared with 12.9% for GLiNER2 and 16.0% for OpenAI privacy-filter, and it had the lowest leakage in all 13 languages. The authors also report lower leakage than GLiNER2 on every benchmark used and at most half the leakage of OpenAI privacy-filter, including on Gretel multilingual and nor-check, a new Norwegian benchmark. The article notes that Heimdal is not best everywhere, since bardsai v3 wins on Gretel English, and that all benchmarks are synthetic. Engineers evaluating PII redaction should weigh these results against the synthetic nature of the test data and the reported losses.",
   "brief_source": "f1d03d773dbfc633",
   "written_at": "2026-12-09T06:10:24.214519+00:00"
+ },
+ "ae3c7312cb6fc0f1": {
+  "brief": "The authors argue that strong scores on static, final-state coding benchmarks do not show that an agent can assist reliably in real projects, where requirements and environments change across turns. They build RealCodeBench from 100 scenarios reconstructed from recorded contributor-agent sessions, each combining engineering tasks, evolving user requests, and execution environments with external dependencies and dynamic events. Each turn is checked only against the requirements disclosed and still active at that point, which separates cross-turn regressions from changed user intent, and intermediate failures are penalized through a Lifecycle Score. Across nine coding agents, GPT-6.2 Sol has the highest success rate, satisfying every requirement in 22% of scenarios despite a mean Final Score of 88.81 out of 100. The main failure modes identified are violated constraints, stale state, and cross-turn regressions.",
+  "brief_source": "17fea9caa19ccac2",
+  "written_at": "2026-12-30T05:13:19.476470+00:00"
  },
  "ae460d66a64c312d": {
   "brief": "The paper examines how tool-using agents recover from execution failures by retrying calls or switching tools, and how such methods are then scored. When scoring counts recovery calls, an extra retry can turn a correct answer wrong: in one setup, emptying half the tool returns drops accuracy from 0.900 to 0.2625 while emitting 93% more calls, and a fixed repair policy shows the same drop, with no drop when its recovery calls are excluded. When scoring ignores calls, the recommended method depends on how accuracy is traded against tokens: across 50,050 episodes over nine recovery methods and five benchmarks, four standard trade-off methods recommend different methods. The author states that both cases can be determined before an experiment by checking the scoring rule and the accuracy-token weight at which rankings change. Recovery comparisons should therefore state what counts as success and what it is worth relative to cost.",

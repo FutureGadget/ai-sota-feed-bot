@@ -704,6 +704,11 @@
   "brief_source": "dc007affc68bf2c6",
   "written_at": "2026-12-29T14:13:48.393483+00:00"
  },
+ "1ced2b660ad90544": {
+  "brief": "The paper addresses a trade-off in speculative decoding: sliding-window drafters lose distant context, while full-history drafters need an O(L) KV cache that competes with concurrent requests or requires host offloading. BIFOCAL keeps a constant-size private ring for recent tokens and reads older keys and values straight from the target model's cache, using one target layer as a parameter-free selector. For multi-head latent attention targets, an MLA variant shares one compressed layout across near and far states, though it can add compute overhead at large batch sizes. For grouped-query attention targets, BIFOCAL-ANCHOR aligns near and far subspaces through learned local residuals on the target KV basis, since direct mixing starves final-layer far attention. Reported results show over 99.6% reduction in private draft KV at 128K tokens without host offload, with higher acceptance on LongCat-Flash-Lite and faster serving of 96 concurrent 64K-128K requests than host-offloaded HiDraft.",
+  "brief_source": "122ae1a257e94a07",
+  "written_at": "2026-12-30T05:13:21.225386+00:00"
+ },
  "1cedb0b1743b9bad": {
   "brief": "The paper introduces ScePA, which avoids storing past data and identifies each input's domain without being told it, using k-nearest-neighbor spherical codebooks built from frozen DINOv3 features. Domain-specific low-rank adaptation is applied to higher-order Chebyshev coefficients of a pretrained ChebyKAN, initialized in a null space inspired by GPM to reduce interference between domains. A shared classifier, regularized with weight anchoring and cosine constraints, keeps parameter overhead low while limiting forgetting. On DomainNet the routing component reaches 91.01% accuracy and 88.28% macro-F1, and oracle-routed average accuracy gains of 6.34, 2.70 and 0.70 points are reported over the strongest baselines on DomainNet, Office-Home and PACS. For engineers, the approach offers a way to add new domains sequentially without replaying old data, though the reported results come from the authors' experiments on these six benchmarks.",
   "brief_source": "b907307771ec5bbf",

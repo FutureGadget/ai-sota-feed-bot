@@ -1,42 +1,39 @@
 {
  "date": "2026-12-30",
  "diagnostics": {
-  "admitted": 4,
-  "candidates": 308,
-  "duplicate_url": 3,
+  "admitted": 0,
+  "candidates": 362,
+  "duplicate_url": 4,
   "items": 46,
-  "keeps": 147,
-  "new": 4,
-  "off_topic": 40,
-  "prior_story": 15,
+  "keeps": 184,
+  "new": 0,
+  "off_topic": 42,
+  "prior_story": 16,
   "rejected_gate": {
    "insufficient_evidence": 7,
-   "judge_drop": 22,
-   "off_topic": 40,
-   "score_low": 84
+   "judge_drop": 24,
+   "off_topic": 42,
+   "score_low": 96
   },
   "rejected_quota": {
    "role_quota": 1,
-   "source_quota": 68
+   "source_quota": 103
   },
   "rejected_quota_jobs": {
    "role_quota:new": 1,
-   "source_quota:new": 68
+   "source_quota:new": 103
   },
-  "releases": 8,
-  "reviews": 103,
-  "role_counts": {
-   "aggregator": 1,
-   "research": 3
-  },
+  "releases": 9,
+  "reviews": 116,
+  "role_counts": {},
   "role_quota_exempted": 0,
   "run_candidates": 140,
   "source_quota_exempted": 2,
-  "stale_story": 22,
+  "stale_story": 23,
   "stamped_previous_day": 0,
-  "stories": 155,
+  "stories": 193,
   "unjudged": 7,
-  "updated": 8,
+  "updated": 7,
   "written": true
  },
  "items": {
@@ -129,7 +126,7 @@
     "release_lane": 0.21
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-30T04:10:40.283551+00:00",
+   "last_seen": "2026-12-30T05:13:26.507609+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.929,
@@ -145,7 +142,7 @@
    "reader_score": 0.2348,
    "release_tier": null,
    "score_at_first_seen": 0.2348,
-   "seen_count": 5,
+   "seen_count": 6,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -426,7 +423,7 @@
     "platform_relevant": 0.95
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-30T04:10:40.283551+00:00",
+   "last_seen": "2026-12-30T05:13:26.507609+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -445,7 +442,7 @@
    "reader_score": 0.1757,
    "release_tier": null,
    "score_at_first_seen": 0.1757,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "practitioner_posts",
    "source": "x_hwchase17",
    "source_count": 1,
@@ -606,7 +603,7 @@
     "platform_relevant": 0.74
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-30T04:10:40.283551+00:00",
+   "last_seen": "2026-12-30T05:13:26.507609+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent",
@@ -626,7 +623,7 @@
    "reader_score": 0.0162,
    "release_tier": null,
    "score_at_first_seen": 0.0162,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "practitioner_posts",
    "source": "x_swyx",
    "source_count": 1,
@@ -697,7 +694,7 @@
    "time_decay_factor": 0.93,
    "title": "BenchAuditor: Benchmarks test AI",
    "traction": {
-    "github_stars": 153
+    "github_stars": 159
    },
    "type": "news",
    "url": "https://github.com/Benchmarks-Last-Exam/BenchAuditor",
@@ -1101,7 +1098,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-30T04:10:40.283551+00:00",
+   "last_seen": "2026-12-30T05:13:26.507609+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.892,
@@ -1118,7 +1115,7 @@
    "reader_score": 0.1232,
    "release_tier": null,
    "score_at_first_seen": 0.1232,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "research_watch",
    "source": "arxiv_llm_reliability",
    "source_count": 1,
@@ -1638,7 +1635,13 @@
   "story|title:lossslice decoupling context access from token updates in shared kv transformers": {
    "admission_rank": 44,
    "admitted_at": "2026-12-30T04:10:40.283551+00:00",
-   "also_covered": [],
+   "also_covered": [
+    {
+     "source": "arxiv_cs_cl",
+     "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
+     "url": "http://arxiv.org/abs/2612.46746v1"
+    }
+   ],
    "brief": "The paper addresses multi-turn agent training, where only 9 to 15 percent of token positions carry loss while later predictions still depend on the full context. In Shared-KV Transformers, upper layers read keys and values computed by lower layers, and LossSlice traces dependencies from supervised positions and spreads the remaining computation across GPUs. When upper layers read context only through shared KV, all parameter gradients are preserved while only supervised positions are updated in those layers. On Gemma-4-E4B this cuts three epochs of fine-tuning time by 1.47x on search and 1.37x on coding and speeds online GRPO policy updates by 1.20x. On DeepSeek-V4.1-Flash, replaying one window removes 94 percent of the post-tool prediction divergence caused by omitting local history and speeds 32K LoRA updates by 1.54x. The authors suggest looped Transformers can add depth at low training cost by repeating read-only layers under sparse supervision.",
    "content_excerpt": "In multi-turn agent training, short actions alternate with long tool outputs. Only 9--15% of positions contribute to the loss in two agent corpora, yet later predictions can depend on the entire preceding context. We show that retaining access to this context does not require updating every position at every layer. In Shared-KV Transformers, upper layers can read keys and values (KV) computed by lower layers. We introduce LossSlice, which traces dependencies from supervised positions and distributes the remaining work across GPUs. When upper layers read context solely through shared KV, LossSlice preserves all parameter gradients while updating only supervised positions in those layers. On Gemma-4-E4B, this speeds up three epochs of fine-tuning by 1.47times on search and 1.37times on coding over full training. It also accelerates online GRPO policy updates by 1.20times. When upper layers also exchange local states, sensitivity to distant context persists even as the influence of local connections decays with distance. On DeepSeek-V4.1-Flash, replaying one window removes 94% of the post-tool prediction divergence caused by omitting local history and speeds up 32K LoRA updates by 1.54times over full training. Our results suggest that looped Transformers can add depth at low training cost by repeating read-only layers under sparse supervision.",
    "first_seen": "2026-12-30T04:10:40.283551+00:00",
@@ -1658,7 +1661,7 @@
     "release_lane": 0.05
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-30T04:10:40.283551+00:00",
+   "last_seen": "2026-12-30T05:13:26.507609+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.744,
@@ -1675,10 +1678,10 @@
    "reader_score": 0.1736,
    "release_tier": null,
    "score_at_first_seen": 0.1736,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "research_watch",
    "source": "huggingface_daily_papers",
-   "source_count": 1,
+   "source_count": 2,
    "source_role": "aggregator",
    "source_summary_1line": "In multi-turn agent training, short actions alternate with long tool outputs. Only 9--15% of positions contribute to the loss in two agent corpora, yet later predictions can depend on the entire preceding context. We show that retaining access to this context does not require upd",
    "source_tune": null,
@@ -1813,7 +1816,7 @@
    "time_decay_factor": 0.984,
    "title": "Show HN: OpenFigma MCP – Let any AI agent read and edit your Figma designs",
    "traction": {
-    "github_stars": 5,
+    "github_stars": 6,
     "hn_comments": 0,
     "hn_points": 2
    },
@@ -2214,7 +2217,7 @@
     "platform_relevant": 0.73
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-30T04:10:40.283551+00:00",
+   "last_seen": "2026-12-30T05:13:26.507609+00:00",
    "llm_category": "",
    "matched_topics": [],
    "prefilter_score": 1.853,
@@ -2231,7 +2234,7 @@
    "reader_score": 0.0722,
    "release_tier": null,
    "score_at_first_seen": 0.0722,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "practitioner_posts",
    "source": "x_badlogicgames",
    "source_count": 1,
@@ -2273,7 +2276,7 @@
     "release_lane": 0.23
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-30T04:10:40.283551+00:00",
+   "last_seen": "2026-12-30T05:13:26.507609+00:00",
    "llm_category": "frontier_product",
    "matched_topics": [],
    "prefilter_score": 1.929,
@@ -2289,7 +2292,7 @@
    "reader_score": 0.0295,
    "release_tier": null,
    "score_at_first_seen": 0.0295,
-   "seen_count": 5,
+   "seen_count": 6,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -2880,5 +2883,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-30T04:10:40.283551+00:00"
+ "updated_at": "2026-12-30T05:13:26.507609+00:00"
 }

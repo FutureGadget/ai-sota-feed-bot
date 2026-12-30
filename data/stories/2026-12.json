@@ -1233,6 +1233,23 @@
   "url": "http://arxiv.org/abs/2612.45209v1",
   "why_it_matters": "Matches feed focus: agentic, evaluation."
  },
+ "04fabfa2e55c4d82": {
+  "first_seen": "2026-12-30T05:09:30.022945+00:00",
+  "id": "f942937753b06623",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-29T16:43:44+00:00",
+  "sid": "04fabfa2e55c4d82",
+  "source": "arxiv_cs_ai",
+  "summary": "Multi-tenant agent memory systems face a security property distinct from cross-tenant leakage: even when access control is enforced and every retrieved fragment carries valid provenance to a real record in a real tenant, the agent's downstream recall of the event described by those fragments may fabricate facts across confidentiality boundaries. We call this fragment-faithful, event-false recall: every output component may be supported by a real retrieved fragment, yet the composed event does not correspond to any single event within one tenant boundary. The problem is compositional: fragment-level authorization and provenance do not imply event-level correctness. We present MnemBound, a controlled boundary-integrity benchmark for multi-tenant agent memory. Across 14,400 responses from two open-weights instruction-tuned models, boundary-preserving retrieval produces 0 of 2,400 boundary-invalid recalls, while cross-boundary retrieval produces 2,378 of 2,400 boundary-invalid recalls (99.1%). This is a failure rate conditional on exposure: it measures what the agent does once evidence from several tenants reaches its context, not how often deployed systems put it there. Neither cautious prompting nor per-tenant block rendering materially reduces the failure. We further show that opaque fragment provenance is insufficient for post-hoc verification: reliable verification requires a trusted signal of whether the supplying fragments share a boundary, which a store can provide withou",
+  "summary_1line": "MnemBound is a benchmark showing that multi-tenant agent memory can yield recalls that combine real fragments from different tenants into events that never occurred, with 2,378 of 2,400 cross-boundary recalls invalid.",
+  "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.46914v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
+ },
  "04fd5b17fad11d3a": {
   "content_excerpt": "Large language models (LLMs) are increasingly deployed for long-horizon tasks, where inference costs accumulate over multiple turns and different turns may require different model capabilities. Unlike episode-level routing, multi-turn routing selects a model at each interaction step to better balance performance and cost under user preferences. However, learning effective multi-turn routers remains challenging because the long-term value of a routing action depends on future routing plans, and high-quality supervision is difficult to obtain under a limited real-environment rollout budget. We propose ProRe, a propose-and-refine multi-turn routing framework. At each state, a generative proposer samples routing plans composed of variable-duration macro-actions, and a plan-conditioned refiner ranks them by predicted terminal performance and cumulative cost under a user-specified preference, thereby incorporating future information into the current decision. To train ProRe efficiently, we introduce OnVir, an online data-collection strategy that replaces real-environment rollouts in Monte Carlo tree search (MCTS) with ProRe-generated virtual rollouts, discovering higher-quality routing trajectories under a fixed sampling budget. Extensive experiments show that ProRe and OnVir jointly improve routing performance across diverse long-horizon tasks and user preferences.",
   "first_seen": "2026-12-22T07:10:03.728108+00:00",
@@ -3092,6 +3109,13 @@
   "why_it_matters": "Matches feed focus: agentic, harness, eval."
  },
  "0f4c9ad3f82cdbc1": {
+  "also_covered": [
+   {
+    "source": "arxiv_cs_cl",
+    "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
+    "url": "http://arxiv.org/abs/2612.46746v1"
+   }
+  ],
   "content_excerpt": "In multi-turn agent training, short actions alternate with long tool outputs. Only 9--15% of positions contribute to the loss in two agent corpora, yet later predictions can depend on the entire preceding context. We show that retaining access to this context does not require updating every position at every layer. In Shared-KV Transformers, upper layers can read keys and values (KV) computed by lower layers. We introduce LossSlice, which traces dependencies from supervised positions and distributes the remaining work across GPUs. When upper layers read context solely through shared KV, LossSlice preserves all parameter gradients while updating only supervised positions in those layers. On Gemma-4-E4B, this speeds up three epochs of fine-tuning by 1.47times on search and 1.37times on coding over full training. It also accelerates online GRPO policy updates by 1.20times. When upper layers also exchange local states, sensitivity to distant context persists even as the influence of local connections decays with distance. On DeepSeek-V4.1-Flash, replaying one window removes 94% of the post-tool prediction divergence caused by omitting local history and speeds up 32K LoRA updates by 1.54times over full training. Our results suggest that looped Transformers can add depth at low training cost by repeating read-only layers under sparse supervision.",
   "first_seen": "2026-12-30T04:10:40.283551+00:00",
   "id": "2d07bac411a30e87",
@@ -5913,6 +5937,23 @@
   "title": "Trading Off Autonomy and Learning with Adaptive LLM Cascades",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.45373v1"
+ },
+ "1ced2b660ad90544": {
+  "first_seen": "2026-12-30T05:09:30.022945+00:00",
+  "id": "4172bcf920013fab",
+  "matched_topics": [
+   "agent",
+   "eval"
+  ],
+  "published": "2026-12-29T17:56:38+00:00",
+  "sid": "1ced2b660ad90544",
+  "source": "arxiv_cs_cl",
+  "summary": "Speculative decoding accelerates large language model inference by pairing a lightweight drafter with parallel target verification. In long-context scenarios, high acceptance depends on distant context, creating a memory-context trade-off: O(1) sliding-window drafters discard long-range evidence, whereas full-history drafters maintain an O(L) key-value (KV) cache that crowds out concurrent GPU requests or requires host offloading. To resolve this trade-off, we introduce BIFOCAL, which keeps an O(1) private ring for nearby tokens and reads distant KV directly from the target cache using one target layer as a parameter-free selector. For multi-head latent attention (MLA) targets, an MLA BIFOCAL drafter shares one compressed layout across near and far states. However, MLA drafting can increase compute-bound overhead at large batch sizes, and unaligned near-far KV mixing works only on MLA targets: on grouped-query attention (GQA) targets, combining independent private and target KV in one softmax starves final-layer far attention. To enable GQA drafting, we introduce BIFOCAL-ANCHOR, which aligns near and far subspaces via learned local residuals on the target KV basis. At 128K tokens, both designs cut private draft KV by over 99.6% without host offload. On LongCat-Flash-Lite, BIFOCAL achieves the highest acceptance across five long-context retrieval and agent benchmarks and serves 96 concurrent 64K-128K requests faster than host-offloaded HiDraft. On Qwen3-4B/8B, BIFOCAL-ANCHOR d",
+  "summary_1line": "BIFOCAL is a speculative decoding method for long-context LLM inference that uses an O(1) private ring for nearby tokens and reads distant KV from the target cache.",
+  "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.47059v1",
+  "why_it_matters": "Matches feed focus: agent, eval."
  },
  "1cedb0b1743b9bad": {
   "first_seen": "2026-12-11T12:06:34.616662+00:00",
@@ -40214,6 +40255,22 @@
   "type": "opinion",
   "url": "https://x.com/GoogleCloudTech/status/2130386981511205284"
  },
+ "adcbfe7cdd599b06": {
+  "first_seen": "2026-12-30T05:09:30.022945+00:00",
+  "id": "4eca4e17217d10c4",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-29T18:27:29+00:00",
+  "sid": "adcbfe7cdd599b06",
+  "source": "arxiv_cs_lg",
+  "summary": "Large Language Models (LLMs) are widely used for distributed inference, where separate instances of the model, each serving their own users, such as LLM-powered devices across a hospital's wards or agents from a multi-agent system. Ideally, each of these instances needs safety guardrails trained centrally on labelled data. However, these data are often inaccessible across deployments due to privacy and data-sharing constraints and dedicated guard models are often too large to run alongside small, locally deployed models. Hence, this paper presents Federated Inference Guardrail (FIG), a framework in which LLM deployments contribute their activation statistics across harmful and benign data classes captured during inference to build a shared guardrail in a closed form and in a single round, without prompt sharing and with no iterative optimizations. Across two model families and three safety tasks, FIG matches a centrally trained probe on all data, improving AUPRC by up to 2.6x over a guardrail built by a single deployment alone, and outperforms dedicated guard models while adding over 40x less latency. Within FIG, adding noise once to the shared statistics comes within 0.015 AUPRC of differentially privacy training (DP-SGD) at a strong privacy, in one round instead of about 1,200 training rounds.",
+  "summary_1line": "Researchers propose Federated Inference Guardrail (FIG), which builds a shared safety guardrail for distributed LLM deployments from activation statistics in one round, without sharing prompts.",
+  "title": "Democratizing AI Safety Training: A Framework for Federated Inference Guardrail Deployed on Language Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.47121v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "add3a60d46acf8e2": {
   "content_excerpt": "Today we're excited to release Vek-Sync 0.3.3, Via 0.4.3 and Vex 0.8.9. Together they let you keep one set of tool settings across all your AI editors, share tasks and facts between AI tools, and move your AI memory between 14 databases without losing anything on the way. On one machine, moving 2,000 memories with 32-number vectors into a local Typesense took 195 ms to write and into Valkey 282 ms",
   "first_seen": "2026-12-15T09:10:39.303896+00:00",
@@ -40357,6 +40414,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.13614v1",
   "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "ae3c7312cb6fc0f1": {
+  "first_seen": "2026-12-30T05:09:30.022945+00:00",
+  "id": "2118be2bb97a815d",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-29T17:06:59+00:00",
+  "sid": "ae3c7312cb6fc0f1",
+  "source": "arxiv_cs_cl",
+  "summary": "Strong performance on static, final-state coding benchmarks does not guarantee reliable real-world assistance, where requirements and environments evolve across turns and intermediate failures can require supervision and rework. We introduce RealCodeBench, an interactive benchmark of 100 multi-turn scenarios reconstructed from recorded contributor-agent sessions. These scenarios jointly model engineering tasks, evolving user interactions, and execution environments with external dependencies and dynamic events. Through scope-aware evaluation, RealCodeBench verifies each turn only against the requirements disclosed and still active at that point, distinguishing cross-turn regressions from changes in user intent and penalizing intermediate failures with a Lifecycle Score. Evaluating nine coding agents shows that even the highest-success agent (GPT-6.2 Sol) satisfies every requirement in only 22% of scenarios despite a mean Final Score of 88.81 out of 100. Our analysis highlights violated constraints, stale state, and cross-turn regressions as key failure modes.",
+  "summary_1line": "RealCodeBench is an interactive benchmark of 100 multi-turn coding scenarios rebuilt from recorded contributor-agent sessions, where the top agent, GPT-6.2 Sol, meets every requirement in only 22% of them.",
+  "title": "RealCodeBench: Bridging the Gap Between Coding Agent Benchmarks and Real-World Experience",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.46964v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
  },
  "ae460d66a64c312d": {
   "content_excerpt": "Tool-using agents recover from execution failures by retrying a call or switching tools, which is what lets one finish in a complex environment. Every comparison of such methods is scored by a rule that either counts the calls or ignores them, and each case can decide the result. Where they are counted, a repair that should have rescued a failure turns a correct episode into a wrong one: a tool returns empty, the agent retries, and the extra call breaks the match against the gold answer. The effect is not incidental: a reference agent, the middleware it ships with, and a benchmark's checker compose into it, emptying half the tool returns takes it from $0.900$ to $0.2625$ while emitting $93\\%$ more calls; a fixed repair policy falls the same way, and its identical runs scored with recovery calls excluded show no drop. Where they are not counted, the recommended method depends instead on how accuracy is traded against tokens: across $50{,}050$ episodes over nine recovery methods and five benchmarks, four standard ways of making that trade recommend different methods. Both are decidable before an experiment runs: which case applies is stated in the scoring rule, and the weight at which a ranking changes is a function of accuracy and tokens. A recovery comparison has to state what counts as success, and what success is worth against cost.",
@@ -54637,6 +54711,22 @@
   "title": "LLM-Written Transformers for Long Algorithmic Reasoning",
   "type": "news",
   "url": "https://github.com/mbzuai-oryx/LoopedWSP"
+ },
+ "ee5d6767d7654208": {
+  "first_seen": "2026-12-30T05:09:30.022945+00:00",
+  "id": "409077b5892a21ed",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-29T18:18:49+00:00",
+  "sid": "ee5d6767d7654208",
+  "source": "arxiv_cs_lg",
+  "summary": "Computer-use agents (CUAs) alternate between multimodal LLM calls and post-action waits for the graphical interface to update. Existing CUAs generate repetitive outputs during decoding and rely on fixed post-action delays, making them inefficient and leaving the GPU underutilized. To address these bottlenecks, we introduce EchoCUA, a lossless acceleration system that reuses earlier responses to accelerate decoding and repurposes post-action waits for speculative early inference. During decoding, EchoCUA merges candidate continuations retrieved from earlier responses with those from a lightweight draft model into a speculation tree verified in a single forward pass. After each action, EchoCUA uses adaptive visual stabilization to release screenshots promptly while concurrently prefilling shared context and launching speculative inference on candidate screenshots. Experiments on OSWorld and MobileWorld show that EchoCUA achieves a 1.55x-3.09x decoding speedup and reduces end-to-end task time by 39.7-53.8% over the autoregressive baseline while preserving task success rate.",
+  "summary_1line": "EchoCUA is a lossless acceleration system for computer-use agents that reuses earlier responses and overlaps speculative inference with post-action waits, reporting 1.55x-3.09x decoding speedup on OSWorld and MobileWorld.",
+  "title": "EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.47105v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "ee606b6b721f05fc": {
   "content_excerpt": "Sparse Mixture-of-Experts (MoE) policies equip long-horizon language agents with specialized capacity for diverse interaction contexts. Such policies entail two coupled decisions for each action: selecting an expert and generating the action under that selection. Existing agentic-RL methods typically apply the same credit to both decisions. We propose CF-MoE, which factorizes base agentic-RL credit into a context-conditioned contrast for expert selection and a complementary residual for action generation. These signals jointly optimize a contextual router and shared-private behavioral experts. At the original matched budgets, CF-MoE improves over PA-MoE in all nine Qwen3 benchmark-backbone combinations on ALFWorld, WebShop, and BFCL v4, with mean gains of 3.667 to 13.800 percentage points. On ALFWorld, factorization with shrinkage improves success when both methods receive the same local progress information.",

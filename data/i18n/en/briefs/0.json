@@ -304,6 +304,11 @@
   "brief_source": "35459557b217f7a7",
   "written_at": "2026-12-29T08:35:48.696821+00:00"
  },
+ "04fabfa2e55c4d82": {
+  "brief": "The paper introduces MnemBound, a benchmark for boundary integrity in multi-tenant agent memory, where every retrieved fragment is authorized and traceable to a real record yet the agent's recalled event can still be false. Across 14,400 responses from two open-weights instruction-tuned models, boundary-preserving retrieval produced zero boundary-invalid recalls out of 2,400, while cross-boundary retrieval produced 2,378 out of 2,400 (99.1%). The authors stress that this is a rate conditional on evidence from several tenants reaching the context, not an estimate of how often deployed systems expose it. Neither cautious prompting nor per-tenant block rendering meaningfully reduced the failure. For engineers, the finding means fragment-level access control and provenance do not guarantee event-level correctness, and post-hoc verification needs a trusted signal that the supplying fragments share a tenant boundary, which a store could supply without revealing tenant identity.",
+  "brief_source": "4519725385f04b3c",
+  "written_at": "2026-12-30T05:13:24.768610+00:00"
+ },
  "04fd5b17fad11d3a": {
   "brief": "The authors address routing of LLM calls across many turns of a long-horizon task, where each choice affects both final quality and cumulative cost. ProRe has a generative proposer that samples routing plans made of variable-length macro-actions, and a plan-conditioned refiner that ranks those plans by predicted terminal performance and cumulative cost under a user-specified preference. To train it within a limited real-environment rollout budget, OnVir replaces real rollouts in Monte Carlo tree search with ProRe-generated virtual rollouts, which the paper says finds higher-quality routing trajectories under a fixed sampling budget. The authors report that ProRe and OnVir together improve routing performance across diverse long-horizon tasks and user preferences. Engineers building multi-step LLM pipelines would use this as a way to route between models per step rather than per episode.",
   "brief_source": "1964c9dfebb37ae1",
