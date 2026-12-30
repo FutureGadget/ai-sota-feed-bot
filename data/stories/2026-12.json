@@ -2514,6 +2514,22 @@
   "type": "news",
   "url": "https://engineering.drawthings.ai/p/llm-and-quantization"
  },
+ "0b7f51bb06905b6f": {
+  "first_seen": "2026-12-30T19:07:50.175574+00:00",
+  "id": "44d538795498c8f4",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-29T14:44:53+00:00",
+  "sid": "0b7f51bb06905b6f",
+  "source": "arxiv_cs_cl",
+  "summary": "Vast intelligence archives make analogical recall a hard problem for both humans and machines. Humans tend to retrieve cases by superficial features instead of relational structures like modus operandi (MO). This paper presents a two-stage pipeline, modeled on MAC/FAC, over a synthetic criminal intelligence corpus, and tests whether machines perpetuate that human bias and whether LLMs can recover structural matches. Embedding search retrieves 20 candidates, and a local LLM re-ranks them by shared MO steps. Each of 10 target reports has planted surface and structural matches, so ranks are checked against known answers. At stage 1, surface matches outranked structural ones in all 10 targets, and 2 structural matches never reached the LLM. Stage 2 placed 7 of the remaining 8 in the top 7 shown to the analyst; embedding search alone would have placed only 3 of 10 there. An analogy lost at retrieval cannot be rescued later; therefore, tools that retrieve cases by embedding search, including retrieval-augmented generation (RAG) systems, should not rely solely on this technique.",
+  "summary_1line": "An arXiv paper tests a two-stage embedding-plus-LLM pipeline on a synthetic criminal intelligence corpus and finds embedding search alone places only 3 of 10 structural matches in the top 7.",
+  "title": "The Surface-Similarity Bias in Mind and Machine: A Two-Stage Test of Analogical Retrieval in Criminal Intelligence Reports",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.46721v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "0bcb55082c56199e": {
   "content_excerpt": "LLM inference, optimized for your Mac Continuous batching and tiered KV caching, managed directly from your menu bar. Install · Quickstart · Features · Models · CLI Configuration · Benchmarks · oMLX.ai Every LLM server I tried made me choose between convenience and control. I wanted to pin everyday models in memory, auto-swap heavier ones on demand, set context limits - and manage it all from a menu bar. oMLX persists KV cache across a hot in-memory tier and cold SSD tier - even when context changes mid-conversation, all past context stays cached and reusable across requests, making local LLMs practical for real coding work with tools like Claude Code. That's why I built it. Download the .dmg from Releases , drag to Applications, done. The app includes in-app auto-update, so future upgrades are just one click. The macOS app also installs a lightweight ~/.omlx/bin/omlx CLI shim so terminal commands and Apple Shortcuts can control the app-managed server. Requires macOS 15.0+ (Sequoia), Python 3.11–3.13, and Apple Silicon (M1/M2/M3/M4/M5). Note on native custom kernels: GLM-5.2, MiniMax M3, and Qwen3.5 need them. Without them those families silently fall back to much slower generic paths -- for GLM-5.2 the fused DSA prefill is roughly 30x faster with the kernels (measured 845 vs ~29 tok/s on an M3 Ultra), and the fallback also uses more memory (#2137). make install builds them and checks that each one loads. That needs full Xcode with the Metal toolchain ( xcodebuild -downloadCo",
   "first_seen": "2026-12-14T01:06:53.769481+00:00",
@@ -13486,7 +13502,7 @@
   "matched_topics": [
    "claude code"
   ],
-  "published": "2026-12-23T04:26:19+00:00",
+  "published": "2026-12-30T15:52:18+00:00",
   "sid": "3cdaba4def1a9610",
   "source": "search_agent_engineering_news",
   "summary": "Claude Code Alternatives: 10 Options Checked for 2026 Fello AI",
@@ -15128,6 +15144,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.03867v1",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "43a462c9ee66f388": {
+  "first_seen": "2026-12-30T19:07:50.175574+00:00",
+  "id": "433e339ad19c5c38",
+  "published": "2026-12-29T16:07:50+00:00",
+  "sid": "43a462c9ee66f388",
+  "source": "arxiv_cs_cl",
+  "summary": "Predicting errors before a language model generates an answer could help determine when to retrieve supporting evidence or defer a response. We introduce Before Words, a probe that estimates the risk of an incorrect answer from a single forward pass over the prompt. The way a model's internal representations change across layers may provide early indications of an incorrect answer. We follow the hidden state of the final prompt token through successive transformer layers and represent the sequence of updates as a path. Using path signatures, we capture interactions between changes that occur at different stages of this path. A small classifier then uses these features to predict answer correctness. Across three language models and three closed-book question answering datasets, Before Words achieves higher mean test AUROC than the strongest of four baselines in all nine settings, with an average gain of 0.0124. Our analysis shows that the path through the layers carries predictive information beyond its endpoint, suggesting that the evolution of internal representations is useful for anticipating errors before generation.",
+  "summary_1line": "Before Words is a probe that estimates the risk of an incorrect language model answer from one forward pass over the prompt, using path signatures of hidden-state changes across layers.",
+  "title": "Before Words: Path Signatures for Pre-Generation Error Prediction in Language Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.46864v1"
  },
  "43ac0f28c6be19c9": {
   "first_seen": "2026-12-23T14:08:59.181476+00:00",
@@ -30773,6 +30801,24 @@
   "url": "https://github.com/ethanplusai/designtaste",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "83af4354c611c921": {
+  "first_seen": "2026-12-30T19:07:50.175574+00:00",
+  "id": "415aa022808ca7ee",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.46308.png",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-28T19:00:00+00:00",
+  "sid": "83af4354c611c921",
+  "source": "huggingface_daily_papers",
+  "summary": "Robot-use agents place a vision-language model (VLM) inside the control loop, where long chains of thought slow each step and reinforcement learning (RL) is expensive. We introduce Robota-PD, a privileged distillation method that reduces both costs within pure RL. A student and a frozen teacher from the same VLM family start from the same state. The teacher holds a privilege, either higher reasoning effort or simulator ground truth, and influences the student only through rewards and advantages. Robota-PD-Fast shortens the reasoning of an existing agent: low-effort success rises from 13.3% to 46.3% on LIBERO and from 17.7% to 29.3% on zero-shot RoboDojo, with 2.5-2.7x fewer thinking tokens per turn. Robota-PD-Lite trains a new agent through an explicit perception harness. From RGB alone, it reaches 72.7% on LIBERO three-suite in 4k+ GPU-hours, compared with 73.6% in 13k+ for the RL-trained agent PEAR. On all four suites, it reaches 71.3% in 6k+, compared with 74.4% in 20k+. It also lowers PEAR's 3D localization error on real images from 3.30 to 2.85 cm and preserves the general capabilities of the base model.",
+  "summary_1line": "Robota-PD is a privileged distillation method that cuts reasoning length and RL training cost for vision-language robot-use agents, with results reported on LIBERO and RoboDojo.",
+  "title": "Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.46308",
+  "why_it_matters": "Matches feed focus: agent, harness."
+ },
  "83b33cd5699358d5": {
   "content_excerpt": "In Romanian a point separates thousands and a comma separates decimals. In English it is the other way round. A person who reads EUR 1.570,04 knows it is one thousand five hundred and seventy euros. A program that reads the same string as an English number can end up with 1.57. The form has no reason to object: 1.57 is a valid number. So I didn’t just check whether the agent finished. I counted separately what it saved correctly, what it saved wrong and when it saved nothing. The agent is Qwen3 4B, a small model running on my own computer. It reads the page through Chromium’s accessibility tree, without screenshots, and has a deterministic calculator for sums. Before the test it had to pass a separate trial: 23 of 24 correct answers in text and 24 of 24 in the browser. With three repeats of every combination that makes 864 runs, of which 862 finished. I interrupted the other two myself and left them marked as unobserved instead of repeating them. In the browser without the preview, the agent saved a wrong value in 18 of 143 runs with regional formats (12.6%) and in 7 of 144 with plain ones (4.9%). 144 planned runs per row. Two were interrupted: one in the browser with regional formats, one with the preview and plain formats. Compared task by task, plain formats had 7.14 percentage points fewer mistakes. The 95% confidence interval runs from −20.14 to +2.78, so it includes zero. On this data I can’t say that plain formats help in general. I went through the 75 wrong runs one b",
   "first_seen": "2026-12-26T07:07:18.937367+00:00",
@@ -33728,6 +33774,24 @@
   "title": "Self-Persisting Prompt Injection and Suffix-Cache Staleness in Context Language Models",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.36131v1"
+ },
+ "8fdcfd6fef685ae4": {
+  "first_seen": "2026-12-30T19:07:50.175574+00:00",
+  "id": "e44d7a62bd988836",
+  "image_url": "https://i.ytimg.com/vi/A-exnW0115U/hq720.jpg",
+  "matched_topics": [
+   "agentic",
+   "software delivery"
+  ],
+  "published": "2026-12-30T19:02:16+00:00",
+  "sid": "8fdcfd6fef685ae4",
+  "source": "ai_native_dev",
+  "summary": "Booking.com is moving from AI-assisted coding to automated software delivery across 4,000 engineers, and the bottleneck isn't the models, it's trust. Valerio Panzica, Senior Tech Product Manager at Booking.com, shares the assist, delegate and orchestrate phases of their agentic SDLC, the internal Agent Fabric platform behind it, and why autonomy increases with confidence. Recorded at AI DevCon New York 2026. What we cover: – Booking.com's three phases toward autonomous software delivery: assist, delegate, orchestrate – Rolling out AI coding agents to 4,000 engineers, with 90% weekly usage – Delegating migrations, feature flag cleanup and code review to agents – Five areas that build confidence, from context to golden paths – Agent Fabric: an internal platform for MCPs, skills and agents – Measuring impact and trust with the DX Core 4 Chapters: 00:00:00 - Introduction: Booking.com's engineering scale 00:02:38 - The vision: an agentic SDLC 00:04:17 - Assist: rolling out AI coding tools 00:07:04 - Delegate: centralize the foundation, decentralize innovation 00:10:39 - Toward orchestration: KTLO from Slack to production 00:11:55 - Trust is the real bottleneck 00:15:47 - Agent Fabric: a common agent platform 00:18:15 - Measuring impact and trust 00:20:37 - Three takeaways 00:21:37 - Q&A Register now for AI DevCon London 2027, June 7–9 at The Brewery, Moorgate: https://tessl.co/c3e Try Tessl today and build a software factory you can trust: https://tessl.co/n1x 🔔 Subscribe for week",
+  "summary_1line": "Booking.com describes its move from AI-assisted coding toward automated software delivery across 4,000 engineers, with trust as the main constraint, as presented by Valerio Panzica at AI DevCon New York 2026.",
+  "title": "How Booking.com Is Moving to an Agentic SDLC | Valerio Panzica",
+  "type": "video",
+  "url": "https://youtu.be/A-exnW0115U",
+  "why_it_matters": "Matches feed focus: agentic, software delivery."
  },
  "8fe10936aea51fcd": {
   "first_seen": "2026-12-15T05:08:18.704910+00:00",
@@ -49556,6 +49620,18 @@
   "title": "When AI Learns to Rewrite Its Own Source Code",
   "type": "news",
   "url": "https://neuralbitbrain.com/when-ai-learns-to-rewrite-its-own-source-code"
+ },
+ "d24aa6ea1ff5d01e": {
+  "first_seen": "2026-12-30T19:07:50.175574+00:00",
+  "id": "4695d4d94f93b892",
+  "published": "2026-12-29T04:43:45+00:00",
+  "sid": "d24aa6ea1ff5d01e",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Weight-space programming (WSP) changes the capability of a trained model by editing its weights with short programs, skipping costly training. A strong language model can now read the weights of an open-weight model and write programs to edit them. In recursive self-improvement (RSI), a model improves itself round after round, building on the results of its earlier attempts and keeping only what raises its score. In this paper, we combine the two areas in self-editing using small open-weight models. We propose HindsightEdit and ForesightEdit, two closely related variants of self-editing that guide the writing model. The first tells it why earlier edits failed, and the second lets the editor models try candidate editing program on itself with real forward passes before applying a change. Over four classification tasks, ForesightEdit raises the accuracy of Qwen3.5-4B and 9B by 12 to 13 points on average and HindsightEdit by 6 to 8, against 4 to 7 for the plain RSI loop.",
+  "summary_1line": "Researchers propose HindsightEdit and ForesightEdit, self-editing methods where small open-weight models rewrite their own weights via short programs; ForesightEdit adds trial forward passes before applying edits.",
+  "title": "Self-Editing of Small Open-Weight Language Models with Trial Forward Passes",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.45929v1"
  },
  "d272099cb017d9b1": {
   "content_excerpt": "A reconstructed session: a 7B model on llama.cpp, same machine, 95% of the prompt served from the KV cache. Almost every coding agent was designed for a remote API. They treat the model as a service on the other side of the internet, and a local model as just another URL . That design is the wrong one when the model is a process next door: it resends the same 20K tokens every turn, guesses token counts, ignores that your build and your GPU fight for the same RAM, and assumes 100 tokens per second that a laptop will never give you. OpenCola starts from the opposite assumption: the editor, the repo, the agent and the inference engine share one computer. Everything follows from that. If your model runs on your machine, OpenCola is the harness to use. The mission and every technical commitment behind it are in MANIFEST.md . 1. Install it. Download a prebuilt binary from the latest release for Linux, macOS or Windows, on x86_64 or ARM64. Make sure ~/.local/bin is on your PATH . On macOS the binary is not signed: if Gatekeeper blocks it, run xattr -d com.apple.quarantine ~/.local/bin/opencola . Open a new terminal and run opencola --version . Windows Terminal is recommended. The exec tool uses sh when one is on the PATH (Git for Windows, MSYS2), otherwise cmd.exe . Each release ships a SHA256SUMS file. Run this in the folder that holds the downloaded archive: The snippet above pipes the archive straight into tar . To verify it, download it with curl -fsSLO first, check it, then unp",

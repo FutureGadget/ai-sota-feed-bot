@@ -619,6 +619,11 @@
   "brief_source": "1809a65bcf66f045",
   "written_at": "2026-12-23T02:11:59.977382+00:00"
  },
+ "0b7f51bb06905b6f": {
+  "brief": "The authors built a two-stage retrieval pipeline modeled on MAC/FAC, where embedding search returns 20 candidates and a local LLM re-ranks them by shared modus operandi steps. They tested it on 10 target reports, each with planted surface matches and structural matches, so ranks could be checked against known answers. In stage 1, surface matches outranked structural ones in all 10 targets, and 2 structural matches never reached the LLM. In stage 2, the LLM placed 7 of the remaining 8 in the top 7 shown to the analyst, compared with 3 of 10 for embedding search alone. The authors conclude that analogies lost at the retrieval step cannot be recovered later, so RAG systems that rely solely on embedding search for case retrieval are insufficient.",
+  "brief_source": "2c5dbb425412e7e8",
+  "written_at": "2026-12-30T19:10:16.054153+00:00"
+ },
  "0bcb55082c56199e": {
   "brief": "oMLX is an inference server for Macs with Apple Silicon, requiring macOS 15.0 or later and Python 3.11 to 3.13. It pins frequently used models in memory, swaps heavier models in on demand, and sets context limits, all managed from the menu bar. Its KV cache is split into a hot in-memory tier and a cold SSD tier, so past context stays reusable across requests even when the conversation context changes. For GLM-5.2, MiniMax M3, and Qwen3.5, native custom Metal kernels are needed to avoid much slower generic fallback paths; the article reports roughly 845 versus about 29 tokens per second for GLM-5.2 fused DSA prefill on an M3 Ultra. Building those kernels requires full Xcode with the Metal toolchain, while the official DMG ships them precompiled, and the server exposes an OpenAI-compatible endpoint at localhost:8000/v1.",
   "brief_source": "c8be7099eb490442",

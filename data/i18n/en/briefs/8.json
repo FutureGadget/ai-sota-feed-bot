@@ -214,6 +214,11 @@
   "brief_source": "d4968720c93d47d0",
   "written_at": "2026-12-08T00:10:03.149265+00:00"
  },
+ "83af4354c611c921": {
+  "brief": "The method has a student model and a frozen teacher from the same VLM family start from the same state, with the teacher holding a privilege such as higher reasoning effort or simulator ground truth. The teacher shapes the student only through rewards and advantages, keeping the training pure RL. Robota-PD-Fast shortens an existing agent's reasoning, raising low-effort success from 13.3% to 46.3% on LIBERO and from 17.7% to 29.3% on zero-shot RoboDojo while using 2.5 to 2.7 times fewer thinking tokens per turn. Robota-PD-Lite trains a new agent from RGB alone through an explicit perception harness, reaching 72.7% on the LIBERO three-suite in 4k+ GPU-hours versus 73.6% in 13k+ for PEAR. Engineers building such agents get lower per-step latency and training cost, and the Lite variant also lowers PEAR's 3D localization error on real images from 3.30 to 2.85 cm while preserving base-model general capabilities.",
+  "brief_source": "6012c97137017644",
+  "written_at": "2026-12-30T19:10:14.342150+00:00"
+ },
  "83b33cd5699358d5": {
   "brief": "The author tested Qwen3 4B, a small model running locally, on booking tasks in a browser, comparing pages that use regional number formats such as 1.570,04 with plain ones. Across 864 runs, 862 finished, and the regional-format pages produced more wrong saved values, though the gap is not statistically conclusive. Most of the 75 wrong runs were not caused by the thousands separator, and mistakes concentrated in product reservations, which failed 21 times with regional formats and never with plain ones. Adding a review screen with a value preview changed the outcome in only one of 282 paired runs, because the preview showed the value of the chosen record rather than whether that record was the one requested. Engineers building similar agents should therefore check record identity, not just displayed values, before confirming an action.",
   "brief_source": "7be0ee54123b9006",
@@ -988,6 +993,11 @@
   "brief": "The paper argues that current automated web testing harnesses often record a pass when an action merely succeeds, the page changes, or an endpoint returns a success status, even when the expected condition was already true, no expectation was declared, or the observation window expired. Its method runs tests in an isolated headless session over a loopback-only channel and gates every request through authorization. It verifies action preconditions in an isolated execution world, separates causal verification from terminal-state observation, and checks negative business constraints through rejection, feedback freshness, and declared invariants. Outcomes are reduced to six states by a fixed priority order, and the authors formalize the decision criteria, analyze the failure modes each criterion excludes, and discuss the approach's limits. Engineers building such agents would get reports that can be audited step by step.",
   "brief_source": "e32f851fa35529dd",
   "written_at": "2026-12-30T14:09:53.791814+00:00"
+ },
+ "8fdcfd6fef685ae4": {
+  "brief": "Booking.com is progressing through three phases toward autonomous software delivery: assist, delegate and orchestrate. It has rolled out AI coding agents to 4,000 engineers, with 90% weekly usage, and is delegating migrations, feature flag cleanup and code review to agents. According to the talk, trust rather than model capability is the real bottleneck, and autonomy is meant to increase as confidence builds, supported by five areas from context to golden paths. The company's internal Agent Fabric platform provides a common home for MCPs, skills and agents, and impact is measured using the DX Core 4 framework.",
+  "brief_source": "d1f5a557832dd0fb",
+  "written_at": "2026-12-30T19:10:12.439566+00:00"
  },
  "8fe10936aea51fcd": {
   "brief": "The paper presents RH-Spec, a scheduler that lets an LLM agent's faster draft model keep generating candidate actions across consecutive positions instead of waiting for each batch to be verified. The window size adapts to recent verifier feedback, so the draft model keeps advancing as verification proceeds. To recover quickly from draft-verify mismatches, RH-Spec prepares multiple alternative branches at each lookahead position, with the number of branches set by a cost-aware multi-armed bandit. Across four agent setting-model combinations, RH-Spec yields the lowest average normalized latency, cutting latency over SP (k = 2) by 32.5%, 16.5%, 34.0%, and 19.5%. Ablations attribute 1.2% to 7.5% latency reduction for fixed-horizon SP and 8.3% to 25.4% for RH-Spec to rolling refill relative to their round-based variants.",
