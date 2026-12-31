@@ -464,6 +464,11 @@
   "brief_source": "71029be829f2bd3a",
   "written_at": "2026-12-09T12:11:47.762329+00:00"
  },
+ "3b227db78c3dbfee": {
+  "brief": "Rebut 是單一的確定性 Rust 執行檔，位於程式碼代理的寫入邊界之外，用來驗證測試完整性，並在隔離的暫存副本中執行限定於 diff 範圍的突變測試，不會更動儲存庫內任何位元組。它也能認證 RLVR 環境，並產出可離線驗證的 Ed25519 DSSE（in-toto v1）稽核收據，全程不需 LLM 成本。文中舉例：AI 代理把 src/pricing.py 的 qty >= 10 改成 qty > 10 並悄悄刪除 test_small_order，pytest 仍全數通過，但 rebut verify 能一次抓出三項失敗。原生支援 Python、TypeScript、JavaScript、Rust 與 Go，其他語言可透過 Open JSON Runner Protocol v1 接入。建議的導入方式是先在每個 PR 啟用零設定的 Layer-1（約 300 ms），再對 src/auth/** 等高風險的純邏輯目錄選擇性啟用 Layer-2 突變測試；另提供 GitHub Action、MCP 伺服器與多平台執行檔。",
+  "brief_source": "f4631727db4b3c0b",
+  "written_at": "2026-12-31T12:11:32.184558+00:00"
+ },
  "3b539b5766d03b2f": {
   "brief": "Quixotic AI 提供一套完整的開放堆疊，用於在 JVM 上執行本地 AI，範圍從 tokenizer 與模型格式到完整的多模態推論引擎。使用時需要 Java 25 以上版本與 JBang，首次執行會下載 CLI 與模型；若要更新到最新版本，可使用 jbang --fresh。從原始碼建置則需要 JDK 25、Maven 3.9，以及 cmake 和 C 編譯器來編譯原生 jam kernel。原始碼採用 Apache License 2.0 授權；jinfer 指令與 libjinfer、libtoknroll 函式庫等原生成品以 Oracle GraalVM 建置並內含其執行環境，適用 GraalVM Free Terms and Conditions，可免費使用（含商業用途），但收費販售且內含這些成品的產品不在涵蓋範圍內。",
   "brief_source": "062f82e1df13f0f5",

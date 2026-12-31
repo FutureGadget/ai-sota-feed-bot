@@ -464,6 +464,11 @@
   "brief_source": "71029be829f2bd3a",
   "written_at": "2026-12-09T12:11:09.407218+00:00"
  },
+ "3b227db78c3dbfee": {
+  "brief": "Rebut은 코딩 에이전트의 쓰기 경계 밖에서 동작하는 단일 결정론적 Rust 바이너리로, 테스트 무결성을 검증하고 격리된 임시 복사본에서 diff 범위 변이 테스트를 실행한다. 저장소는 전혀 수정하지 않으며, RLVR 환경 인증과 오프라인 검증이 가능한 Ed25519 DSSE(in-toto v1) 감사 영수증 발행도 지원하고, LLM 비용은 $0이다. 예를 들어 AI 에이전트가 src/pricing.py에서 off-by-one 버그를 넣고 test_small_order를 삭제하면 pytest는 100% 통과로 보고하지만, 설정 없는 rebut verify는 세 가지 실패를 한 번에 잡아낸다. Python, TS/JS, Rust, Go는 Tree-sitter AST 기반으로 기본 지원하며, Java, C#, C/C++ 등은 Open JSON Runner Protocol v1 어댑터로 처리한다. 권장 도입 방식은 모든 PR에 약 300ms짜리 Layer-1을 적용하고, 인증·결제 같은 고위험 순수 로직 폴더에만 Layer-2 변이 테스트를 선택적으로 켜는 것이다.",
+  "brief_source": "f4631727db4b3c0b",
+  "written_at": "2026-12-31T12:11:16.515215+00:00"
+ },
  "3b539b5766d03b2f": {
   "brief": "Quixotic AI는 JVM에서 로컬 AI를 구동하기 위한 완전한 오픈 스택을 제공한다. 토크나이저와 모델 포맷부터 멀티모달 추론 엔진까지 포함하며, 실행에는 Java 25 이상과 JBang이 필요하다. 첫 실행 때 CLI와 모델을 내려받고, JBang은 처음 해석한 버전을 유지하므로 최신 릴리스로 옮기려면 jbang --fresh jinfer@qxoticai --version을 쓴다. 소스 코드는 Apache License 2.0이다. jinfer 명령과 libjinfer, libtoknroll 라이브러리 같은 네이티브 아티팩트는 Oracle GraalVM으로 빌드되어 GraalVM Free Terms and Conditions에 따라 런타임을 포함하며, 상업적 사용도 무료지만 이를 번들로 넣어 유료로 판매하는 제품은 적용 대상이 아니다.",
   "brief_source": "062f82e1df13f0f5",

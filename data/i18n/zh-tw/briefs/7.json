@@ -534,6 +534,11 @@
   "brief_source": "4c3332c7b227af34",
   "written_at": "2026-12-19T11:10:39.189408+00:00"
  },
+ "7da4458fbec5aeea": {
+  "brief": "TestMu AI 推出 TestMu Embody，這是一個代管式代理沙箱，讓 AI 程式開發與測試代理能存取真實的 iOS 與 Android 裝置、模擬器，以及 macOS 與 Linux 桌面。代理透過單一 MCP 連線，即可租用機器、操作畫面、執行指令、安裝應用程式，並在完成後釋放環境。一般 AI 程式開發代理多半只在本機、容器或 Linux 雲端沙箱中運作，遇到需要其他作業系統、實體硬體或圖形介面的工作時會受限。Embody 以一個 MCP 伺服器提供六種機器類型，並設計為可搭配 Claude Code、Codex 與 Cursor 等既有代理框架，而非另推專屬代理或模型。其流程為以 lease_create 租用機器，用 look 檢視畫面、act 執行操作、wait_for 等待預期結果，最後以 lease_release 結束工作階段。",
+  "brief_source": "0fc37f70860b75d8",
+  "written_at": "2026-12-31T12:11:32.184558+00:00"
+ },
  "7e653d5a52617ad8": {
   "brief": "Amazon Ergo 是擁有 1.1 兆參數的 MoE 模型，每個 token 會送往 256 個路由專家中的 8 個與 1 個共享專家，每次前向傳遞約有 550 億參數處於啟用狀態。其專家採用 ReLU² 作為激活函數，使 GEMM2（下投影）的大部分輸入恰好為零，但一般的稠密 kernel 仍會載入這些對應的權重列。由於解碼階段 GPU 大量時間耗在讀取權重，團隊為 Blackwell 與 Hopper 打造了專用 kernel，讓 vLLM 能跳過這些載入。在批次大小為 16 時，路由專家的 GEMM2 輸入有 84–97% 為零，可跳過的權重列比例為 76–97%，且結果受工作負載影響很小。",
   "brief_source": "4904e5ff88fe0ae7",
