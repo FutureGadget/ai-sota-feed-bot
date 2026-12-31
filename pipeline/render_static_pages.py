@@ -4140,6 +4140,26 @@ WIKI_PAGE_CSS = """\
     .guide-body ul { padding-left:1.2rem; }
     .guide-body > :last-child { margin-bottom:0; }
 
+    /* The pattern catalog: each pattern drawn as steps, side-by-side agents stacked. */
+    .topic-patterns { margin-top:2.2rem; }
+    .pattern-nav { margin:1.2rem 0 0; padding:.95rem 1.2rem 1rem; list-style:none; border:1px solid var(--border);
+      border-radius:12px; background:var(--brief-wash); display:grid; gap:.7rem; }
+    .pattern-nav li { font-size:.9375rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .pattern-nav span { display:block; font-weight:650; }
+    .pattern-nav a { display:inline-block; margin-right:.9rem; }
+    .pattern-group { margin-top:2.2rem; }
+    .pattern-group > h3 { margin:0 0 .35rem; font-size:1.4rem; font-weight:650; line-height:calc(1.25 + var(--lead, 0)); }
+    .pattern-group > p { margin:0 0 1rem; color:var(--muted); line-height:calc(1.6 + var(--lead, 0)); }
+    .pattern { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .pattern h4 { margin:0 0 .7rem; font-size:1.15rem; font-weight:650; line-height:calc(1.35 + var(--lead, 0)); }
+    .flow { margin:0 0 .8rem; padding:0; list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 0; }
+    .flow-step { display:flex; flex-direction:column; gap:.3rem; position:relative; }
+    .flow-step + .flow-step { margin-left:1.7rem; }
+    .flow-step + .flow-step::before { content:"→"; position:absolute; left:-1.35rem; top:50%; transform:translateY(-50%); color:var(--muted); }
+    .flow-step span { padding:.25rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--brief-wash);
+      font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-align:center; }
+    .flow-repeat { margin:-.3rem 0 .8rem; font-size:.875rem; color:var(--muted); }
+
     /* Findings: the newest by title, then every entry grouped by theme. */
     .topic-findings { margin:2.6rem 0 0; }
     .topic-findings > .wiki-latest a { font-weight:450; }
@@ -4339,6 +4359,41 @@ def topic_guide_html(node: dict) -> str:
     )
 
 
+def topic_patterns_html(node: dict) -> str:
+    """The pattern catalog of a topic page (``## Patterns`` in its source)."""
+    patterns = node["patterns"]
+
+    def drawing(item: dict) -> str:
+        steps = "".join(
+            '<li class="flow-step">' + "".join(f"<span>{escape(squeeze(name))}</span>" for name in step["agents"]) + "</li>"
+            for step in item["flow"]
+        )
+        repeat = f'<p class="flow-repeat">↺ {escape(squeeze(item["repeat"]))}</p>' if item.get("repeat") else ""
+        return f'<ol class="flow">{steps}</ol>{repeat}'
+
+    nav = "".join(
+        f'<li><span>{escape(squeeze(group["title"]))}</span> '
+        + " ".join(f'<a href="#{escape(item["id"])}">{escape(squeeze(item["title"]))}</a>' for item in group["items"])
+        + "</li>"
+        for group in patterns["groups"]
+    )
+    groups = "".join(
+        f'<section class="pattern-group"><h3>{escape(squeeze(group["title"]))}</h3>{group["html"]}'
+        + "".join(
+            f'<section class="pattern" id="{escape(item["id"])}"><h4>{escape(squeeze(item["title"]))}</h4>'
+            f'{drawing(item)}<div class="guide-body">{item["html"]}</div></section>'
+            for item in group["items"]
+        )
+        + "</section>"
+        for group in patterns["groups"]
+    )
+    return (
+        f'<section class="topic-guide topic-patterns" id="patterns"{lang_attr(patterns.get("lang"))}>'
+        f'<h2 class="topic-dev-title">{escape(squeeze(node.get("question")) or "Patterns")}</h2>'
+        f'<div class="guide-body">{patterns["html"]}</div><ul class="pattern-nav">{nav}</ul>{groups}</section>'
+    )
+
+
 def topic_link_items(links: Sequence[topic_links.Link]) -> str:
     return "".join(
         f'<li><a href="{escape(link.href)}"{lang_attr(link.lang)}>{escape(squeeze(link.title))}</a></li>'
@@ -4421,7 +4476,7 @@ def wiki_latest_list(rows: list[dict], *, with_topic: bool) -> str:
 
 def render_topic_body(node: dict, nodes: dict, links: topic_links.TopicLinks = topic_links.TopicLinks()) -> str:
     """Body for a single /topic/<slug> node: the guide (or, without one, the
-    TL;DR), the Playbook techniques, the findings, graph cross-links and
+    TL;DR), the pattern catalog, the Playbook techniques, the findings, graph cross-links and
     Foundations concepts, the bounded overview, and a collapsed source ledger."""
     parts: list[str] = []
     guide = node.get("guide") or {}
@@ -4446,11 +4501,13 @@ def render_topic_body(node: dict, nodes: dict, links: topic_links.TopicLinks = t
             body_sections.append((heading, html))
     if lead_html:
         parts.append(f'<div class="topic-lead">{lead_html}</div>')
+    if node.get("patterns"):
+        parts.append(topic_patterns_html(node))
 
     techniques = links.techniques.get(str(node.get("slug")), [])
     if techniques:
         # A guide already links to the cards it uses; the rest must not compete with its order.
-        parts.append(topic_techniques_html(techniques, folded=bool(guide)))
+        parts.append(topic_techniques_html(techniques, folded=bool(guide or node.get("patterns"))))
 
     entries = [e for e in (node.get("entries") or []) if e.get("id")]
     themes = [t for t in (node.get("themes") or []) if t.get("key")]
@@ -6949,6 +7006,14 @@ def localized_page_html(
             # A plan half in each language misleads: show the current English one and say so.
             data["guide"] = {**page["source"]["guide"], "lang": locales.DEFAULT}
             data["question"] = page["source"]["question"]
+        pattern_fields = [f for f in fields if f.startswith("patterns.")]
+        # A name can be the same in both languages; a pattern's text cannot.
+        if data.get("patterns") and any(
+            i18n_fields.value_at(data, address) == text
+            for address, text in i18n_fields.entries(page["source"], pattern_fields)
+            if address[-1] == "html"
+        ):
+            data["patterns"] = {**page["source"]["patterns"], "lang": locales.DEFAULT}
         return topic_page_html(base_url, ident, data, wiki.get("nodes") or {}, locale_topic_links(page["locale"]), i18n_pages)
     return foundation_page_html(base_url, ident, data, i18n_pages)
 

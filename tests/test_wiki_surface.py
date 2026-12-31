@@ -299,6 +299,22 @@ class TopicGuideTest(unittest.TestCase):
             self.assertIn(f'<h1 class="wiki-headline">{TOPIC["title"]}</h1>', html)
 
 
+class TopicPatternsTest(unittest.TestCase):
+    def test_the_catalog_follows_the_lead_and_draws_each_pattern(self) -> None:
+        item = {"id": "pattern-fan-out", "title": "Fan out", "repeat": "until <done>", "html": "<p>How</p>",
+                "flow": [{"agents": ["Script"]}, {"agents": ["Worker", "Checker"]}]}
+        node = dict(TOPIC, question="Which pattern?", patterns={
+            "html": "<p>Start here.</p>", "groups": [{"title": "Your code decides", "html": "<p>A script.</p>", "items": [item]}]})
+        body = render.render_topic_body(node, NODES, render.topic_links.TopicLinks())
+        order = [body.index(mark) for mark in (
+            "topic-lead", 'id="patterns"', "Which pattern?", "Start here.", 'href="#pattern-fan-out"',
+            'id="pattern-fan-out"', "topic-findings")]
+        self.assertEqual(order, sorted(order))
+        self.assertIn('<li class="flow-step"><span>Script</span></li>'
+                      '<li class="flow-step"><span>Worker</span><span>Checker</span></li>', body)
+        self.assertIn("until &lt;done&gt;", body)
+
+
 class MapRecentTest(unittest.TestCase):
     def test_recently_filed_and_row_meta(self) -> None:
         wiki = dict(

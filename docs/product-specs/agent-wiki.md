@@ -97,6 +97,23 @@ the page shows the whole guide in English (`lang="en"`). While a translation
 lags behind its English page, the page keeps its last text and says at the top
 that the English page is newer, with a link.
 
+## The pattern catalog (2026-12-31)
+`/topic/agent-orchestration` answers "which multi-agent design pattern should I
+use?". Its `## Patterns` section comes right after the TL;DR:
+
+- An opening that says where to start (one agent, then a tool that spawns
+  workers, with limits) and what should make a builder change the pattern.
+- A jump list, then the patterns in four groups by **who decides what runs
+  next**: one agent, your code, a checker, the agents together.
+- Each pattern has a drawing made from its `**Flow:**` line, then How, Use when,
+  Evidence and Avoid when.
+
+`build_wiki.py` checks the format and applies the guide's source rules, so a
+number without a source, or a link to a removed entry, fails the build. The
+wiki-curator updates a pattern in the run that files an entry which changes it.
+A translation that lacks any pattern's text shows the whole catalog in English.
+The page's Playbook techniques fold, as on a page with a guide.
+
 ## Links to the other sections
 A topic page is where the sections about one problem meet
 (`pipeline/topic_links.py`, 2026-12-25). No link is stored: each render joins

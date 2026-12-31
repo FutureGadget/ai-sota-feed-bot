@@ -54,7 +54,7 @@ Schema: `config/wiki_schema.md`.
   - theme `verify-and-replan` — Verification loops and re-planning on failure (16)
   - theme `learned-planning` — Learning to plan from experience, RL, and code (11)
   - theme `measuring-planning` — Benchmarks for loops and long-horizon procedures (4)
-- [multi-agent](obstacles/multi-agent.md) — Coordinating multiple agents adds more failure than capability (85 entries, updated 2026-12-30)
+- [multi-agent](obstacles/multi-agent.md) — Coordinating multiple agents adds more failure than capability (85 entries, updated 2026-12-31)
   → solutions: agent-benchmarks, agent-orchestration, agent-tracing
   - theme `when-it-pays` — When extra agents beat one agent (10)
   - theme `topology-and-roles` — Topology, role allocation, and message flow (13)
@@ -62,7 +62,7 @@ Schema: `config/wiki_schema.md`.
   - theme `parallel-coding-agents` — Keeping parallel coding agents from colliding (11)
   - theme `oversight-and-safety` — Oversight, collusion, and authorization between agents (21)
   - theme `shared-context` — What each agent gets to see (11)
-- [agent-orchestration](solutions/agent-orchestration.md) — Orchestration patterns: topologies, handoffs, and harnesses (44 entries, updated 2026-12-21)
+- [agent-orchestration](solutions/agent-orchestration.md) — Multi-agent design patterns, and the harnesses that run them (44 entries, updated 2026-12-31)
   - theme `code-driven` — Coordination written as code, not tool calls (7)
   - theme `orchestrator-tooling` — Open-source orchestrators and multi-model routers (9)
   - theme `runtime-substrate` — The durable runtime underneath the agents (10)

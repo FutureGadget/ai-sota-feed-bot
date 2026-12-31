@@ -39,6 +39,7 @@ WIKI_DIR = ROOT / "data" / "wiki"
 ENTRIES_DIR = WIKI_DIR / "entries"
 INPUT_DIR = WIKI_DIR / "input"
 GUIDE_RE = re.compile(r"^## What to do\s*$", re.MULTILINE)
+PATTERNS_RE = re.compile(r"^## Patterns\s*$", re.MULTILINE)
 FRONT_MATTER_RE = re.compile(r"^---\n(.*?)\n---\n?", re.DOTALL)
 
 # Keyword cues per problem area (cheap routing for the curator; not a classifier).
@@ -139,6 +140,7 @@ def collect_topics() -> list[dict]:
                     "entry_count": len(entries),
                     "latest_entry_date": entries[0]["date"] if entries else None,
                     "has_guide": bool(GUIDE_RE.search(path.read_text(encoding="utf-8"))),
+                    "has_patterns": bool(PATTERNS_RE.search(path.read_text(encoding="utf-8"))),
                     "techniques": techniques.get(slug, []),
                     "_page_evidence": as_list(meta.get("evidence")),
                     "_entries": entries,

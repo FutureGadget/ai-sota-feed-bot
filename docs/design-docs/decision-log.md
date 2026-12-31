@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-31 (Multi-agent design patterns are a catalog inside Agent Know-How)
+
+- **Decision:** `/topic/agent-orchestration` gains a `## Patterns` section: 11 patterns in four groups by who decides what runs next, each with a drawing, when to use it, evidence and when to avoid it. It opens with the advice to start with one agent and give it a spawn tool with limits.
+- **Context / Problem:** The site held over 100 findings on multi-agent systems but no list of the designs, and no direct answer to "should one agent get a tool to spawn others?".
+- **Options considered:** A new page or topic (rejected: three topics would then cover one subject, and the curator would have to choose between them on every run). Playbook cards (rejected: a card is one technique, not a choice between designs). A `What to do` guide (rejected: its steps are an order to follow, and patterns are alternatives).
+- **Rationale:** The home page's row already opens this topic, and the daily wiki-curator already files the evidence there. The build checks the format and the sources, so a routine cannot leave the catalog broken.
+- **Impact:** `pipeline/build_wiki.py`, `render_static_pages.py`, `i18n_fields.py`, the wiki schema and the wiki-curator skill. A guide may now cite an entry of any topic. The topic's title changes; its URL does not.
+- **Rollback:** Revert the commit, then run `python pipeline/build_wiki.py` and `python pipeline/render_static_pages.py`.
+
 ## 2026-12-29 (The daily recap asks for the email right under its summary)
 
 - **Decision:** The daily recap shows an email form directly under "In 30 seconds", before the video (`daily_top`), in every language. The form at the end of the page stays. The home rail's form now offers "the daily recap", not "this list".

@@ -1,13 +1,14 @@
 ---
 slug: agent-orchestration
 kind: solution
-title: "Orchestration patterns: topologies, handoffs, and harnesses"
+title: "Multi-agent design patterns, and the harnesses that run them"
+question: "Which multi-agent design pattern should I use?"
 area: orchestration
 status: active
 obstacles: [multi-agent]
 related_storylines: []
 evidence: []
-updated: 2026-12-02
+updated: 2026-12-31
 themes:
   - key: code-driven
     title: Coordination written as code, not tool calls
@@ -24,11 +25,198 @@ themes:
 ---
 
 ## TL;DR
-Orchestration is the control plane of a multi-agent system: how the work is
-decomposed, which agent does what, how they hand off, and who — if anyone — is
-in charge. The pattern you pick (central orchestrator vs. decentralized, a fixed
-graph vs. one generated per task) sets the cost, latency, and reliability
-ceiling of the whole system.
+Multi-agent patterns differ in one thing: who decides what runs next. It can be
+one agent, your code, a checker, or the agents together. That choice sets the
+cost, the speed and how the system fails. Start with one agent, let it spawn
+workers when it needs help, and put a strict check on the result.
+
+## Patterns
+**Start with one agent. When it needs help, give it a tool that spawns workers.**
+A worker reads a lot in its own context and returns a short answer. Set three
+limits first: workers cannot spawn workers, a cap on how many run at once, and a
+token budget for the whole run.
+
+**Change the pattern when you can name the problem.** Workers get skipped: move the
+plan into code. Workers run for hours on separate parts: use a team with a shared
+task board. Wrong answers get through: add a check.
+
+**More tokens solve harder problems only when something can tell right from wrong.**
+Against baselines with the same budget, multi-agent setups
+[averaged 4.2 points lower](/topic/multi-agent#2026-11-16-matched-baselines-erase-multi-agent-gains).
+With a strict checker, extra attempts add up: Google's parallel provers, checked by the Lean
+compiler, solved [9 of the 353 open Erdős problems they tried](https://arxiv.org/pdf/2605.22763v1).
+
+### One agent decides
+The model picks the next step as it goes. This fits work you cannot plan in advance.
+
+#### One agent with tools and skills
+**Flow:** Task → Agent → Answer
+**Repeat:** calls tools until done
+
+**How:** One loop holds the whole context and loads instructions and tools when it needs them.
+
+**Use when:** Steps depend on each other, or everything fits in one context. Make this
+your baseline for every pattern below.
+
+**Evidence:** Across 180 configurations, multi-agent setups did
+[39-70% worse on step-by-step reasoning](https://arxiv.org/abs/2512.08296v2).
+
+**Avoid when:** Search results and logs crowd out the task, or the tool list grows past
+[30-50 definitions](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop).
+
+#### One agent that spawns workers
+**Flow:** Lead → Worker + Worker + Worker → Lead
+
+**How:** The lead calls a spawn tool with a task, the user's original request and the answer
+format it wants. Each worker starts clean and returns a summary. In Claude Code, set
+`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` to `1` to stop workers from
+[spawning workers](https://code.claude.com/docs/en/subagents).
+
+**Use when:** Side tasks are separate and mostly reading: research, code search, review.
+
+**Evidence:** Anthropic's research system beat a single agent [by 90.2% on its own
+test](https://www.anthropic.com/engineering/multi-agent-research-system). Multi-agent runs used
+[about 15x the tokens of a chat](https://www.anthropic.com/engineering/multi-agent-research-system).
+
+**Avoid when:** The lead cannot write a good brief. Handing off questions about facts the lead lacks
+[made answers worse](/topic/multi-agent#2026-11-13-delegation-no-consistent-gain).
+
+#### An agent that calls itself
+**Flow:** Agent → Code → Copy + Copy + Copy → Agent
+
+**How:** The input stays outside the prompt as a variable. The model writes code that
+splits it and calls a model on each piece.
+
+**Use when:** One input is far larger than the context window.
+
+**Evidence:** Recursive language models handled inputs
+[up to 100x beyond the context window](https://arxiv.org/html/2512.24601v2), with only one level of calls.
+
+**Avoid when:** The input fits. The same paper found results
+[slightly worse on short inputs](https://arxiv.org/html/2512.24601v2) and costs that vary widely.
+
+### Your code decides
+A script holds the plan and agents do the steps. You can test it, rerun it and predict its cost.
+
+#### Pipeline
+**Flow:** Draft → Review → Polish
+
+**How:** Each step gets the output of the step before it.
+
+**Use when:** You can [draw the flowchart before the model runs](/topic/agent-orchestration#2026-12-10-switch-statement-test).
+
+**Evidence:** Handoffs can cost more than they add. On a small model, a five-role pipeline cut math accuracy
+[from 75.0% to 45.0%](/topic/multi-agent#2026-07-30-two-calls-beat-five-agents).
+
+**Avoid when:** A bad early step ruins the rest, or the work must loop back. Pass every step the
+[full task, not only a summary](/topic/agent-orchestration#pb-pass-full-task-to-every-subagent).
+
+#### Fan out and merge
+**Flow:** Script → Worker + Worker + Worker → Merge
+
+**How:** A loop starts one worker for each item, then one step joins the results.
+
+**Use when:** Every item must be covered: a file audit, a migration, a large review.
+
+**Evidence:** [The loop guarantees coverage](/topic/agent-orchestration#2026-06-30-deep-agents-dynamic-subagents);
+a model that spawns workers one by one can stop early. Claude Code's workflows allow
+[up to 1,000 agent calls per run](https://code.claude.com/docs/en/workflows.md).
+
+**Avoid when:** Items depend on each other, or two workers would edit the same file.
+
+#### Route or hand off
+**Flow:** Request → Router → Specialist → Answer
+
+**How:** A classifier picks one specialist. In a handoff, the current agent passes the whole
+conversation to the next one.
+
+**Use when:** Requests fall into clear kinds that need different tools or permissions.
+
+**Evidence:** Microsoft advises [a plain dispatcher when the first message shows who should
+answer](https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns), and handoff only when
+that becomes clear later.
+
+**Avoid when:** Agents can pass a request back and forth. Cap the number of handoffs.
+
+### Something checks the work
+Add this to any pattern above. It is where extra tokens buy better answers.
+
+#### Maker and checker
+**Flow:** Maker → Checker → Result
+**Repeat:** until the check passes or the limit is reached
+
+**How:** One agent produces, and a test, compiler or second agent accepts or returns it with reasons.
+
+**Use when:** You can write down what correct means.
+
+**Evidence:** Sixteen agents built a C compiler of
+[100,000 lines for $20,000](https://www.anthropic.com/research/building-c-compiler). Its author says the
+checker must be nearly perfect, or the agents solve the wrong problem.
+
+**Avoid when:** The only rule is "no new comments". One review loop burned
+[about 10M of 17.2M tokens](/topic/multi-agent#2026-12-02-161-agent-fleet-review-loop) and never finished.
+
+#### Several tries, keep the best
+**Flow:** Task → Try + Try + Try → Judge → Best
+
+**How:** Agents solve the same task without seeing each other. A test or a judge picks one result
+or merges them.
+
+**Use when:** Checking an answer is much cheaper than finding it.
+
+**Evidence:** GitHub's code review found
+[66.2% of critical bugs with two labs' models mixed, against 61.3%](/topic/multi-agent#2026-12-02-copilot-review-mixed-reviewers),
+at the same price.
+
+**Avoid when:** You would only take a vote. Samples of one model
+[repeat the same wrong answer](/topic/multi-agent#2026-12-09-extra-calls-break-even).
+
+### The agents coordinate themselves
+No one holds the full plan. This is the hardest group to debug, so come here last.
+
+#### Team with a task board
+**Flow:** Task board → Agent + Agent + Agent → Merge gate
+**Repeat:** until the board is empty
+
+**How:** Long-running agents claim tasks from a shared list. Each works in its own copy, and one
+gate merges.
+
+**Use when:** Large parts are independent and take hours.
+
+**Evidence:** In two hours, 32 agents made NumPy
+[18.9x faster, against 3.7x for one](/topic/multi-agent#2026-11-22-replit-swarms-scale-with-independent-work).
+On Git, whose parts share files, a swarm barely beat one agent.
+
+**Avoid when:** Parts share files. On a web coding test, teams finished
+sooner but [passed no more tests, for 1.2-1.6x the cost](/topic/multi-agent#2026-12-02-web-bench-multi-agent-tools).
+
+#### Shared findings
+**Flow:** Agent + Agent + Agent → Shared store → Answer
+**Repeat:** until a time limit or no new facts
+
+**How:** Agents write what they learn to one store and build on each other's entries.
+
+**Use when:** Each agent holds different evidence.
+
+**Evidence:** Passing on facts scored
+[95.9%, and an open board 36.9%](/topic/multi-agent#2026-12-12-equal-budget-ladder-fact-forwarding),
+because agents copied each other's wrong answers.
+
+**Avoid when:** Everyone sees the same evidence, as in most debates. Store facts with their
+sources, never opinions.
+
+#### Message bus
+**Flow:** Event → Bus → Agent + Agent → Bus
+
+**How:** Agents subscribe to kinds of events, and a router delivers each one.
+
+**Use when:** Work arrives as events and you keep adding agent types, as in security alerts.
+
+**Evidence:** Anthropic lists it for
+[event-driven pipelines](https://claude.com/blog/multi-agent-coordination-patterns). We found no measured
+comparison with the other patterns.
+
+**Avoid when:** You cannot trace an event from end to end. A misrouted event fails silently.
 
 ## State of the art
 Orchestration is converging on **coordination written as code**. Harnesses
@@ -84,8 +272,8 @@ couples durable state and evals to one vendor's platform.
 This is distributed-systems design wearing an LLM hat: topology choice,
 backpressure, handoff schemas, and failure isolation. The actionable stance is
 to default to a single agent, reach for orchestration only when a task
-decomposes cleanly, prefer decentralized or contract-based handoffs over a fat
-central coordinator where you can trace them, and measure (see
+decomposes cleanly, start with one lead that spawns workers because it is the
+easiest shape to trace, and measure (see
 [agent benchmarks](/topic/agent-benchmarks)) that the multi-agent version
 actually beats the single-agent baseline on cost and reliability before you ship
 it.

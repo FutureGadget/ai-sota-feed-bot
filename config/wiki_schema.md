@@ -105,6 +105,24 @@ One or two sentences: what this problem/solution is, in plain terms.
 ### When to stop
 How to tell that the next step is not worth it.
 
+## Patterns              (solution pages only, optional: the pattern catalog)
+Which pattern to start with, and when to change it.
+
+### <Group: who decides what runs next>
+One or two sentences.
+
+#### <Pattern name>
+**Flow:** Lead → Worker + Worker → Lead
+**Repeat:** until the check passes      (optional)
+
+**How:** ...
+
+**Use when:** ...
+
+**Evidence:** a measured result, [with its source](/topic/multi-agent#2026-11-22-entry).
+
+**Avoid when:** ...
+
 ## State of the art
 The current synthesis across all entries: the main approaches, the consensus,
 and the open problem. Names patterns, not a list of every source — the entries
@@ -124,6 +142,7 @@ significance.
 |---|---|---|
 | `TL;DR` (required) | all | 80 |
 | `What to do` | all, optional | 650 |
+| `Patterns` | solution, optional | 1300 |
 | `State of the art` | all | 350 |
 | `Trade-offs` | solution | 200 |
 | `Why it matters for platform engineers` | all | 150 |
@@ -144,7 +163,7 @@ The one ordered plan for a builder who has the problem now. It opens the page.
 - Each step has a `**Do:**`, a `**Saves:**` and a `**Risk:**` paragraph.
 - Every number written in digits sits in the same sentence as a link to its
   source. Text in `code` marks is not checked.
-- A source is an entry of this topic (`/topic/<this slug>#<entry id>`), a
+- A source is a wiki entry (`/topic/<its topic>#<entry id>`), a
   published Playbook card (`/topic/<the card's topic>#<card id>`) or an
   `http(s)` page. A link to a topic page (`/topic/<slug>`) or to another
   step (`#step-<n>`) is allowed but is not a source.
@@ -153,7 +172,23 @@ The one ordered plan for a builder who has the problem now. It opens the page.
 - The guide, `State of the art` and the topic's Playbook cards must not
   contradict each other (the curator checks this).
 
-A page without the section is valid. The builder rejects a guide whose entry or
+### The pattern catalog: `Patterns` (enforced)
+
+A builder's list of designs to choose from, drawn on the page. Only
+`agent-orchestration` has one.
+
+- It opens with which pattern to start with. Then come `### <group>` headings,
+  each with a sentence and its `#### <pattern>` headings.
+- `**Flow:**` is the drawing: `→` between steps, `+` between agents that run
+  side by side, at least two steps, 1-24 characters a name. `**Repeat:**` is
+  the rule that ends a loop.
+- Each pattern has **How:**, **Use when:**, **Evidence:** and **Avoid when:**,
+  at most 110 words in all.
+- Numbers and links follow the guide's source rules. A link to another pattern
+  is `#pattern-<name>`.
+- A pattern's name makes its link, so do not rename one without a reason.
+
+A page without either section is valid. The builder rejects a guide or a catalog whose entry or
 card is gone, so whoever removes one also fixes the step.
 
 ## Entry format
@@ -218,7 +253,7 @@ the `themes:` list and update each affected entry's `theme:`.
    every `related_storylines` slug resolves in `data/storylines/index.json`.
 5. Only the allowed sections appear, each within its word cap; `TL;DR` exists.
    A `What to do` section follows the guide rules above, and its page has a
-   `question`.
+   `question`. A `Patterns` section follows the catalog rules above.
 6. 1-6 themes per page, each with a unique key, a title, and a summary within
    caps, and each used by at least one entry.
 7. Every entry lives under an existing topic's `entries/<slug>/` directory, is
@@ -237,7 +272,8 @@ the `themes:` list and update each affected entry's `theme:`.
 `{generated_at, areas[], latest_entries[], nodes{slug: node}}`. Each node has
 the overview `sections`, the optional `question` and `guide` (the optional
 `week` as `{html}`, and `steps[]` of `{n, title, html}`, with `n: null` for
-*When to stop*), `themes` (with counts), `entries` (newest first, each
+*When to stop*), the optional `patterns` (`{html, groups[]}`, each group
+`{title, html, items[]}`, each item `{id, title, flow[], repeat?, html}`), `themes` (with counts), `entries` (newest first, each
 with resolved evidence), `cross_entries` (entries from other topics listing this
 one in `also`), the symmetrized edges, the de-duplicated `evidence` ledger, and
 `updated` = the later of the page's `updated` and its newest entry date.

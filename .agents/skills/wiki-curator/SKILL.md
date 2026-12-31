@@ -42,7 +42,7 @@ python .agents/skills/wiki-curator/scripts/build_wiki_input.py
 #   --slug S             add a `focus` dossier: topic S's themes, entries, and every source it cites
 ```
 Writes `data/wiki/input/latest.json`: recent stories, plus every topic with
-its themes, entry counts, `has_guide`, and `techniques`, the topic's published
+its themes, entry counts, `has_guide`, `has_patterns`, and `techniques`, the topic's published
 Playbook cards with the `link` a guide cites. `stories[]` holds one row per story with `areas`,
 the problem areas its text matches. Stories already filed are not in the
 bundle.
@@ -101,7 +101,18 @@ For each genuinely new development:
    holds or no longer comes in that order), update that step in the same run
    and cite the new entry. Update `### This week` when the order changes. Bump
    the page's `updated`.
-6. Declare new obstacle↔solution edges from the obstacle's `solutions:`.
+6. If the entry concerns how agents are arranged (spawning, pipelines, teams,
+   checkers, shared state), read `## Patterns` in
+   `data/wiki/solutions/agent-orchestration.md`. The page marked `has_patterns`
+   in the bundle holds the catalog. In the same run:
+   - replace a pattern's **Evidence:** when the entry measures it better;
+   - change **Use when:**, **Avoid when:** or the opening advice when the entry
+     contradicts it;
+   - add a pattern only when at least two independent sources use the design and
+     no listed pattern has the same flow. Merge or remove the weakest one when
+     the section passes its word cap.
+   Bump the page's `updated`.
+7. Declare new obstacle↔solution edges from the obstacle's `solutions:`.
 
 Never invent sources: every sid must exist in `data/stories/index.json`, every
 `related_storylines` slug in the storylines index.
@@ -142,6 +153,9 @@ Skip this step when none applies. To write the guide:
   entries: rewrite it.
 - **Guide drift** — a guide step cites a removed entry or card, or disagrees
   with a newer entry: fix the step.
+- **Pattern drift** — a pattern in `## Patterns` disagrees with a newer entry or
+  with State of the art, or its docs link no longer says what it claims: fix the
+  pattern.
 - **Theme health** — a theme over ~15 entries, or two themes that overlap: split
   or merge (edit `themes:` and the affected entries' `theme:`).
 - **Misfiled entries** — an entry that belongs under another topic: move the
