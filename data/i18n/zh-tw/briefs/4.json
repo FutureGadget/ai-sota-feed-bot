@@ -39,6 +39,11 @@
   "brief_source": "826e6d0cc09e606a",
   "written_at": "2026-12-03T21:09:04.231636+00:00"
  },
+ "40c085c69cc0605b": {
+  "brief": "企業遷移至 AWS 時，區塊儲存磁碟區通常沿用地端佈建的大小，但多數 Amazon EBS 磁碟區類型（包括 gp3 與 io2）依佈建容量計費，未使用的空間也要付費。例如 1,000 GiB 的磁碟區只存放 300 GiB 資料，仍須按 1,000 GiB 付費。AWS 提供 Amazon EBS Adaptive Volumes（gp3a 與 io2a），效能與耐久性和 gp3、io2 相同，但依實際儲存的資料量計費，因此不必先調整磁碟大小。文中舉例，2,000 GiB 且存有 800 GiB 資料的磁碟區，gp3 每月約 160 美元，gp3a 約 78 美元。此外，AWS Transform 會在遷移評估階段為每個工作負載建議適合的 EBS 磁碟區類型，並延續到遷移執行。",
+  "brief_source": "85bc1e6829851bd2",
+  "written_at": "2026-12-31T19:10:55.797567+00:00"
+ },
  "410eebbb63e727e2": {
   "brief": "SSHush 是一款 macOS 的 SSH 代理程式，針對程式碼代理、編輯器擴充套件或套件安裝腳本等以使用者身分執行的程式所發出的簽署請求，會先顯示呼叫端應用程式、完整程序鏈、伺服器與儲存庫，再由使用者以 Touch ID 核准。一次核准可涵蓋終端機工作階段或應用程式直到 Mac 鎖定為止，也可限定單一儲存庫；VM 或容器內的請求一律需要詢問，Claude Code、Codex 與 Cursor Agent 則可依名稱辨識並設為每次詢問。金鑰可使用受 Secure Enclave 保護的 Ed25519 金鑰，或帶有 PIN 與觸控驗證的 YubiKey PIV 金鑰，且僅對指定的伺服器簽署，其他請求會被直接拒絕。專案不需帳號、不使用雲端，目前沒有預先建置的下載檔，需在搭載 Apple silicon、macOS 26 或更新版本的 Mac 上自行建置，並安裝 Xcode 26 或 Command Line Tools 與 Rust。",
   "brief_source": "32ecc4892d0512e1",

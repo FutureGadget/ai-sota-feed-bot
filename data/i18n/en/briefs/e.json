@@ -104,6 +104,11 @@
   "brief_source": "d91a5e38b1df571d",
   "written_at": "2026-12-29T12:10:22.128292+00:00"
  },
+ "e25b7c1d29702a0e": {
+  "brief": "The Claude Code version was run end to end with real models (2.1.358), using two agents, two cards, independent review and a gate. In OpenCode (2.6.7), one card was closed with its tests passing, though that code is on main and not yet released to npm. Codex and Antigravity versions are marked beta and were tested only against a simulated host, not inside the real CLI or app. Without the --gate flag, a project's package.json needs a test script or the run ends NOT VERIFIED. The author warns that a passing gate shows only that tests pass, not that they are good or unedited, so the diff should be reviewed.",
+  "brief_source": "54f222350f7c1622",
+  "written_at": "2026-12-31T19:10:32.021188+00:00"
+ },
  "e27024906e959c94": {
   "brief": "Standard diffusion and flow matching training averages absolute per-sample errors, which can mistake a hard noise level for a hard sample. The authors instead randomly pair samples in each minibatch, give both the same timestep but independent noise, and compare their flow matching errors using a normalized difference. The lower-error sample acts as a detached reference, and a logistic Bradley-Terry-style term emphasizes pairs with similar errors while saturating for large gaps. A single mixing coefficient balances this relative term against the absolute loss. Because RPBT works on per-sample scalar losses, it can be added to different prediction targets, architectures and timestep-weighting schemes without changing the model or pipeline, at O(n) overhead and no extra forward passes. Across 3 models and 5 datasets, the authors report consistent improvements in FID, CLIP score and LPIPS over absolute-loss training.",
   "brief_source": "688ea8a565b9c307",
