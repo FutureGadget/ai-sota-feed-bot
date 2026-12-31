@@ -1,43 +1,42 @@
 {
  "date": "2026-12-31",
  "diagnostics": {
-  "admitted": 6,
-  "candidates": 452,
-  "duplicate_url": 3,
-  "items": 53,
-  "keeps": 255,
-  "new": 6,
+  "admitted": 4,
+  "candidates": 466,
+  "duplicate_url": 2,
+  "items": 57,
+  "keeps": 259,
+  "new": 4,
   "off_topic": 41,
-  "prior_story": 23,
+  "prior_story": 25,
   "rejected_gate": {
-   "insufficient_evidence": 3,
-   "judge_drop": 30,
+   "insufficient_evidence": 4,
+   "judge_drop": 32,
    "off_topic": 41,
-   "score_low": 113
+   "score_low": 118
   },
   "rejected_quota": {
-   "role_quota": 126,
-   "source_quota": 36
+   "role_quota": 157,
+   "source_quota": 5
   },
   "rejected_quota_jobs": {
-   "role_quota:new": 126,
-   "source_quota:new": 36
+   "role_quota:new": 157,
+   "source_quota:new": 5
   },
-  "releases": 8,
-  "reviews": 126,
+  "releases": 10,
+  "reviews": 131,
   "role_counts": {
    "community": 2,
-   "practitioner": 1,
-   "research": 3
+   "launch": 2
   },
   "role_quota_exempted": 2,
   "run_candidates": 140,
   "source_quota_exempted": 5,
-  "stale_story": 24,
+  "stale_story": 25,
   "stamped_previous_day": 0,
-  "stories": 264,
-  "unjudged": 7,
-  "updated": 5,
+  "stories": 270,
+  "unjudged": 8,
+  "updated": 8,
   "written": true
  },
  "items": {
@@ -221,7 +220,7 @@
     "release_lane": 0.15
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-31T07:12:26.732134+00:00",
+   "last_seen": "2026-12-31T08:12:41.957132+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.992,
@@ -237,7 +236,7 @@
    "reader_score": 0.026,
    "release_tier": null,
    "score_at_first_seen": 0.026,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "practitioner_analysis",
    "source": "latent_space",
    "source_count": 1,
@@ -398,7 +397,7 @@
     "platform_relevant": 0.93
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-31T07:12:26.732134+00:00",
+   "last_seen": "2026-12-31T08:12:41.957132+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agentic"
@@ -417,7 +416,7 @@
    "reader_score": 0.0217,
    "release_tier": null,
    "score_at_first_seen": 0.0217,
-   "seen_count": 6,
+   "seen_count": 7,
    "slot": "practitioner_posts",
    "source": "x_bholmesdev",
    "source_count": 1,
@@ -491,6 +490,71 @@
    "utility_basis": "reader",
    "v2_slot": "vendor_general_updates",
    "why_it_matters": ""
+  },
+  "story|title:an edsl for ai systems to build agentic clusters using declarative workflows": {
+   "admission_rank": 57,
+   "admitted_at": "2026-12-31T08:12:41.957132+00:00",
+   "also_covered": [],
+   "brief": "Murf is a small domain-specific language for orchestrating groups of AI agents without building a full orchestration pipeline. Each agent is declared independently with its own model and instructions, while function-calling contracts are attached with a pipe operator and conversations are chained with a greater-than operator. It runs against locally available Ollama models through the ollama Python package, and each agent checks at creation time that its model exists, raising an error otherwise. If no model is set on an agent and no shared model is configured, creation fails. Execution starts with the first agent, passes each response to the next, and stops once the exit condition is met by the current speaker's response.",
+   "content_excerpt": "Murf is a lightweight agent orchestration DSL built around two principal objects, Murf and Loop , with a third object, Info , handling the resulting conversation history. Instead of defining an elaborate orchestration pipeline, Murf lets you describe a group of agents, give each one its own model and instructions, define when they should call external functions, and decide when the conversation should end. The syntax is deliberately compact. Agents are declared independently, instructions are appended with @ , API contracts are attached with | , and conversations are assembled with << and >> . The result is a small, readable way of describing multi-agent conversations without turning the orchestration itself into another engineering project. Humans have enough of those already. Want to keep up with the latest changes, release notes, news, or updates across my projects? Visit wowland.org , where I list all my projects and keep you up to date with what I'm working on. Now on PyPI! You no longer need to clone the repository, sacrifice a weekend, and manually summon the source code. Just install it: Remember: wowland-murf is the package name; murf is the import name. Two names, one project. Don't overthink it. Python already does enough of that. What it does · Get started · A quick example · How it fits together · Reference · Examples · Idiomatic Murf · Good to know · Design notes Murf uses the ollama Python package and communicates with locally available Ollama models. Make sure Ollama is running and that the models you intend to use are available. Each agent validates that its selected model is available in Ollama when it is created. An unavailable model raises an error rather than silently selecting something else. sharedmodel is initially None . If an agent is created without an individual model and no shared model has been configured, Murf raises an error. A model is mandatory, even if you are particularly optimistic about the agent's abilities. Let's create three agents, give them instructions, and let them discuss a small problem. The execution begins with Uno because Uno receives the initial prompt. Duo then receives Uno's response, and Tri receives Duo's response. The exit condition is checked against the response of the agent that is currently speaking. Once the configured exit condition is satisfied, execution stops. The important thing is that the entire orchestration is visible in one expression: Uno uses its own model, Duo inherits the shared mod",
+   "first_seen": "2026-12-31T08:12:41.957132+00:00",
+   "id": "f8f7104199818eb9",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.85,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-31T08:11:59.602590+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.79,
+   "judge_signals": {
+    "corporate_marketing": 0.07,
+    "keep": 0.79,
+    "platform_relevant": 0.98,
+    "release_lane": 0.17
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-31T08:12:41.957132+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agentic"
+   ],
+   "prefilter_score": 1.985,
+   "published": "Thu, 31 Dec 2026 07:57:14 +0000",
+   "rank_at_first_seen": 57,
+   "reader": {
+    "actionable": 0.54,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.03,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.1065,
+   "release_tier": null,
+   "score_at_first_seen": 0.1065,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": 0.0,
+   "story_cluster_id": "8b1ecf28852a76a6",
+   "story_key": "story|title:an edsl for ai systems to build agentic clusters using declarative workflows",
+   "summary_1line": "Murf is a lightweight Python agent orchestration DSL, published on PyPI as wowland-murf, that describes multi-agent conversations with compact syntax using the Murf, Loop and Info objects.",
+   "time_decay_factor": 0.996,
+   "title": "An EDSL for AI Systems to Build Agentic Clusters Using Declarative Workflows",
+   "traction": {
+    "github_stars": 1,
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://github.com/ghetea-patrick/murf",
+   "utility": 0.1065,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agentic."
   },
   "story|title:antigravity skills stop rewriting creator prompts 42 ai agent skills 100 film st": {
    "admission_rank": 2,
@@ -617,6 +681,68 @@
    "utility_basis": "reader",
    "v2_slot": "research_watch",
    "why_it_matters": "Matches feed focus: agent, evaluation."
+  },
+  "story|title:atelier canvas atelier canvas ai powered infinite canvas creative desktop studio": {
+   "admission_rank": 56,
+   "admitted_at": "2026-12-31T08:12:41.957132+00:00",
+   "also_covered": [],
+   "brief": "The GitHub repository zhengxinlan1995-code/Atelier-Canvas hosts Atelier Canvas, a desktop creative studio built on an infinite canvas and combining Tauri, React and the MCP protocol. The project is public under the MIT license and tagged with topics including image-generation, video-generation, infinite-canvas and mcp. The repository shows 153 stars, 56 forks, one open issue and 8 commits on the main branch. Its contents include a CLI tool, browser extensions, Electron and Tauri source directories, and a bundled third-party procedural-terrains component. The evidence is a repository landing page and does not describe specific release versions or measured performance.",
+   "content_excerpt": "GitHub - zhengxinlan1995-code/Atelier-Canvas: Atelier Canvas — AI-powered infinite canvas creative desktop studio (Tauri + React + MCP) · 守护设计师的肝和钱包 · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub. Pricing Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert zhengxinlan1995-code Atelier-Canvas Repository navigation Code Issues 1 ( 1 ) Pull requests Actions Projects Security and quality Insights More items Atelier-Canvas Public Notifications You must be signed in to change notification settings Fork 56 ( 56 ) Star 153 ( 153 ) You must be signed in to star a repository About Atelier Canvas — AI-powered infinite canvas creative desktop studio (Tauri + React + MCP) · 守护设计师的肝和钱包 Topics ai canvas creative-tools image-generation infinite-canvas mcp react tauri typescript video-generation Resources Readme MIT license Contributing Contributing Activity Stars 153 stars Watchers 2 watching Forks 56 forks Report repository main Branches Tags Go to file Code Open more actions menu Latest commit History 8 Commits 8 Commits Folders and files Name Name Last commit message Last commit date .github .github browser-extensions browser-extensions cli/ qiaodoumay-cli cli/ qiaodoumay-cli docs docs electron electron logo logo public public scripts scripts src-tauri src-tauri src src third_party/ procedural-terrains third_party/ procedural-terrains tools tools .env.example .env.example .gitignore .gitignore CHANGELOG.md CHANGELOG.md CONTRIBUTING.md CONTRIBUTING.md LICENSE LICENSE README.md README.md THIRD_PARTY_NOTICES.md THIRD_PARTY_NOTICES.md index.html index.html package-lock.json package-lock.json package.json package.json postcss.config.js postcss.config.js tailwind.config.js tailwind.config.js tsconfig.json tsconfig.json tsconfig.node.json tsconfig.node.json tsconfig.production.json tsconfig.production.json vite.config.production.ts vite.config.production.ts vite.config.ts vite.config.ts vitest.config.ts vitest.config.ts 赞助者.txt 赞助者.txt View all files Repository files navigation README Contributing MIT license More items Atelier Canvas 守护设计师的肝和钱包 · AI 驱动的多模态无限画布桌面创作工作室 赞助商 · 更新公告 · 效果展示 · 核心能力 · 系统架构 · 快速开始 · 目录结构 · 开源致谢与声明 · 联系方式 赞助商 SoonStudio SoonStudio（超速空间站） 是面向创作者与开发者的一站式多模态模型 API 平台，把 文本、图像、视频、音频 四类主流模型能力接入同一条创作流程——按能力发现模型、在 Playground 在线试跑，并通过 API 无缝连接画布工作流。Atelier Canvas 已内置原生通道支持（涵盖 OpenRouter、Runware、Fal、GPT Image",
+   "first_seen": "2026-12-31T08:12:41.957132+00:00",
+   "id": "4e6f741d0f5689a3",
+   "image_url": null,
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.77,
+   "judge_evidence_chars": 4000,
+   "judge_judged_at": "2026-12-31T08:11:59.601957+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.45,
+   "judge_signals": {
+    "corporate_marketing": 0.2,
+    "keep": 0.45,
+    "platform_relevant": 0.64,
+    "release_lane": 0.29
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-31T08:12:41.957132+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.998,
+   "published": "2026-12-31T08:05:24.222283+00:00",
+   "rank_at_first_seen": 56,
+   "reader": {
+    "actionable": 0.33,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.16,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.1678,
+   "release_tier": null,
+   "score_at_first_seen": 0.1678,
+   "seen_count": 1,
+   "slot": "skill_launches",
+   "source": "skill_radar_launches",
+   "source_count": 1,
+   "source_role": "launch",
+   "source_tune": 0.0,
+   "story_cluster_id": "f4c79d3b274b0caf",
+   "story_key": "story|title:atelier canvas atelier canvas ai powered infinite canvas creative desktop studio",
+   "summary_1line": "Atelier Canvas is an MIT-licensed open-source AI infinite-canvas creative desktop studio built with Tauri, React and MCP, listed on GitHub with 153 stars and 56 forks.",
+   "time_decay_factor": 0.998,
+   "title": "Atelier-Canvas: Atelier Canvas — AI-powered infinite canvas creative desktop studio (Tauri + React + MCP) · 守护设计师的肝和钱包",
+   "traction": {
+    "github_stars": 153
+   },
+   "type": "news",
+   "url": "https://github.com/zhengxinlan1995-code/Atelier-Canvas",
+   "utility": 0.1678,
+   "utility_basis": "reader",
+   "v2_slot": "skill_launches",
+   "why_it_matters": "Matches feed focus: agent."
   },
   "story|title:beyond the sampling frontier from evolutionary discoveries to generalizable capa": {
    "admission_rank": 10,
@@ -956,7 +1082,7 @@
     "platform_relevant": 0.65
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-31T07:12:26.732134+00:00",
+   "last_seen": "2026-12-31T08:12:41.957132+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.845,
@@ -973,7 +1099,7 @@
    "reader_score": 0.0131,
    "release_tier": null,
    "score_at_first_seen": 0.0131,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "practitioner_posts",
    "source": "x_swyx",
    "source_count": 1,
@@ -1124,7 +1250,7 @@
     "platform_relevant": 0.95
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-31T07:12:26.732134+00:00",
+   "last_seen": "2026-12-31T08:12:41.957132+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.895,
@@ -1141,7 +1267,7 @@
    "reader_score": 0.0129,
    "release_tier": null,
    "score_at_first_seen": 0.0129,
-   "seen_count": 6,
+   "seen_count": 7,
    "slot": "practitioner_posts",
    "source": "x_bholmesdev",
    "source_count": 1,
@@ -1558,7 +1684,7 @@
     "platform_relevant": 0.41
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-31T07:12:26.732134+00:00",
+   "last_seen": "2026-12-31T08:12:41.957132+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.854,
@@ -1575,7 +1701,7 @@
    "reader_score": 0.0021,
    "release_tier": null,
    "score_at_first_seen": 0.0021,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "practitioner_posts",
    "source": "x_poteto",
    "source_count": 1,
@@ -1646,7 +1772,8 @@
    "time_decay_factor": null,
    "title": "OpenPerspectiveAPI: Open Distillations of the Perspective API",
    "traction": {
-    "arxiv_accepted": 0
+    "arxiv_accepted": 0,
+    "hf_upvotes": 0
    },
    "type": "paper",
    "url": "http://arxiv.org/abs/2612.48737v1",
@@ -1654,6 +1781,68 @@
    "utility_basis": "reader",
    "v2_slot": "research_watch",
    "why_it_matters": ""
+  },
+  "story|title:orca flow multi model orca development skill dispatch workflow skill md referenc": {
+   "admission_rank": 55,
+   "admitted_at": "2026-12-31T08:12:41.957132+00:00",
+   "also_covered": [],
+   "brief": "The repository packages an AI development workflow called orca-flow, which routes tasks to different models depending on their complexity. According to the README, it works with GitHub, Gitea, GitLab, or local Git and can be set up by pointing an agent at the repository link. The workflow automatically assigns Git worktrees, runs parallel development, and performs cross-model review. The repository contains SKILL.md, reference files, agents, scripts, and a config.env.example, and the README describes a quick-start install by cloning it into a skills directory.",
+   "content_excerpt": "GitHub - Paul-Jeo/orca-flow: Multi-model Orca development skill & dispatch workflow (SKILL.md, references, flow.py) · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub. Pricing Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert Paul-Jeo orca-flow Repository navigation Code Issues Pull requests Actions Projects Security and quality Insights More items orca-flow Public Notifications You must be signed in to change notification settings Fork 11 ( 11 ) Star 152 ( 152 ) You must be signed in to star a repository About Multi-model Orca development skill & dispatch workflow (SKILL.md, references, flow.py) Resources Readme Activity Stars 152 stars Watchers 1 watching Forks 11 forks Report repository main Branches Tags Go to file Code Open more actions menu Latest commit History 8 Commits 8 Commits Folders and files Name Name Last commit message Last commit date agents agents assets assets references references scripts scripts .gitignore .gitignore README.md README.md SKILL.md SKILL.md config.env.example config.env.example View all files Repository files navigation README More items orca-flow 把你的 Orca 变成按轻重自动分工的 AI 研发工作流 自带你的模型与 Git 平台（GitHub / Gitea / GitLab / 本地），按任务轻重自动分配 Worktree、并行开发与跨模型审查——把链接丢给你的 Agent，一次对话就能配好。 30 秒快速开始 · Agent 自动引导 → · 查看工作流 快速使用 1. 安装 Skill macOS / Linux： git clone https://github.com/Paul-Jeo/orca-flow.git ~ /.agents/skills/orca-flow Windows (PowerShell)： git clone https: // github.com / Paul - Jeo / orca - flow.git \" $HOME \\.agents\\skills\\orca-flow \" (也可以直接把本仓库链接发给 Orca 里的 Agent，让它帮你克隆并走完下面的引导配置。) 2. 完成本机配置（二选一） 方式 A · 让你的 Agent 自动引导（推荐） ：直接对 Orca 里的 Agent 说 “读一下 orca-flow 的 README，帮我完成初始化配置” ——它会先静默探测你的模型和 Git 平台，再发 1 屏带默认值的确认单， 不填即默认 。 方式 B · 手配 .env ：把 config.env.example 复制到 ~/.config/orca-flow/config.env （内置单模型 / 双模型 / 全旗舰 3 组预设，支持 github / gitea / gitlab / local ），改好后自检即可： python -X utf8 -B ~ /.agents/skills/orca-flow/scripts/flow.py check 3. 日常怎么用（直接说人话） 配好后 不需要手敲脚本命令 ，在 Orca 对话里正常提需求即可： 改小 Bug / 单点微调 ： “按 orca-flow 帮我修一下登录页报错” → 自动走轻量小需求通道（复用常驻树或快速单修，0 冗余审查） 同时推进多个功能 ： “按 orca-flow 并行把 A 接口和 B 页面做了” → 自动拆互不冲突的独立 Worktree 并行推进 + Draft PR 与跨模型 Diff 审同步跑 高危改动 / 架构取舍 ： “这个涉及数据库迁移，按 orca-flow 走高危通道先出 1 页方案” → 先锁 Spec（按需双模型成品赛马），再由高危模型做唯一 1 层探针总审 纯文档 / README 更新 ： “按 orca-flow 更新一下项目 README” → 主会话直接秒办，不开多余 Worktree 核心能力 按任务轻重自动分流（T0–T4） 拒绝机械一刀切：纯文档主会话直办（0 Worktree）；小修复用常驻 小需求 树起新 Session；",
+   "first_seen": "2026-12-31T08:12:41.957132+00:00",
+   "id": "15dd00739e23cf44",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.92,
+   "judge_evidence_chars": 4000,
+   "judge_judged_at": "2026-12-31T08:11:59.602399+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.6,
+   "judge_signals": {
+    "corporate_marketing": 0.11,
+    "keep": 0.6,
+    "platform_relevant": 0.97,
+    "release_lane": 0.19
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-31T08:12:41.957132+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.998,
+   "published": "2026-12-31T08:05:24.222283+00:00",
+   "rank_at_first_seen": 55,
+   "reader": {
+    "actionable": 0.68,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.05,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.2117,
+   "release_tier": null,
+   "score_at_first_seen": 0.2117,
+   "seen_count": 1,
+   "slot": "skill_launches",
+   "source": "skill_radar_launches",
+   "source_count": 1,
+   "source_role": "launch",
+   "source_tune": 0.0,
+   "story_cluster_id": "f982d22b89a8aad4",
+   "story_key": "story|title:orca flow multi model orca development skill dispatch workflow skill md referenc",
+   "summary_1line": "orca-flow is a public GitHub repository offering a multi-model Orca development skill and dispatch workflow, built from SKILL.md, references, and flow.py, with 152 stars and 11 forks.",
+   "time_decay_factor": 0.998,
+   "title": "orca-flow: Multi-model Orca development skill & dispatch workflow (SKILL.md, references, flow.py)",
+   "traction": {
+    "github_stars": 152
+   },
+   "type": "news",
+   "url": "https://github.com/Paul-Jeo/orca-flow",
+   "utility": 0.2117,
+   "utility_basis": "reader",
+   "v2_slot": "skill_launches",
+   "why_it_matters": "Matches feed focus: agent."
   },
   "story|title:paperglass separating adjudication from serialization in agentic scientific docu": {
    "admission_rank": 49,
@@ -1678,7 +1867,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-31T05:10:15.521018+00:00",
+   "last_seen": "2026-12-31T08:12:41.957132+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.899,
@@ -1695,7 +1884,7 @@
    "reader_score": 0.2269,
    "release_tier": null,
    "score_at_first_seen": 0.2269,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "research_watch",
    "source": "arxiv_cs_cl",
    "source_count": 1,
@@ -1715,7 +1904,7 @@
    "utility": 0.2269,
    "utility_basis": "reader",
    "v2_slot": "research_watch",
-   "why_it_matters": ""
+   "why_it_matters": "Matches feed focus: agentic, evaluation."
   },
   "story|title:placement not variance redefining the axis of security for multi agent ai system": {
    "admission_rank": 35,
@@ -2237,7 +2426,7 @@
     "release_lane": 0.04
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-31T05:10:15.521018+00:00",
+   "last_seen": "2026-12-31T08:12:41.957132+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.867,
@@ -2254,7 +2443,7 @@
    "reader_score": 0.221,
    "release_tier": null,
    "score_at_first_seen": 0.221,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "research_watch",
    "source": "arxiv_agent_systems_research",
    "source_count": 1,
@@ -2274,7 +2463,7 @@
    "utility": 0.221,
    "utility_basis": "reader",
    "v2_slot": "research_watch",
-   "why_it_matters": ""
+   "why_it_matters": "Matches feed focus: agent."
   },
   "story|title:sqlact sql as the action space for web agents": {
    "admission_rank": 32,
@@ -2984,7 +3173,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-31T07:12:26.732134+00:00",
+   "last_seen": "2026-12-31T08:12:41.957132+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.896,
@@ -3000,7 +3189,7 @@
    "reader_score": 0.4495,
    "release_tier": null,
    "score_at_first_seen": 0.4495,
-   "seen_count": 2,
+   "seen_count": 3,
    "slot": "research_watch",
    "source": "arxiv_cs_cl",
    "source_count": 1,
@@ -3190,6 +3379,68 @@
    "v2_slot": "community_signal",
    "why_it_matters": "Matches feed focus: agentic."
   },
+  "story|variant:video|title:zero code ai product video pipelines with dify plugin and n8n verified node": {
+   "admission_rank": 54,
+   "admitted_at": "2026-12-31T08:12:41.957132+00:00",
+   "also_covered": [],
+   "brief": "The author, who states they maintain lxmone.xyz and wrote both integrations, argues that raw HTTP Request nodes break on video rendering because one-to-five-minute jobs time out and trigger automatic retries that double-bill accounts. Their two integrations, the Dify plugin wyun100/lxmone_video_api and the n8n node n8n-nodes-lxmone, use a single-attempt submission with backoff polling instead. The guide recommends keeping interactive creative work in Dify and moving unattended batch rendering of around twenty SKUs with three hooks each to n8n, which adds Split In Batches pacing, binary MP4 downloads and USD spend tracking. It states that the Dify plugin verifies the API key against GET https://lxmone.xyz/v1/models, which returns HTTP 401 with API_KEY_REQUIRED when the key is missing or invalid. The stated pricing, availability and download figures were checked by the author against the live catalog and repositories on 2026-12-31.",
+   "content_excerpt": "Disclosure: I maintain lxmone.xyz and authored both the official Dify Marketplace plugin ( wyun100/lxmone_video_api ) and the n8n Verified Node ( n8n-nodes-lxmone ). Every model rate, live availability flag, npm weekly download figure, and node parameter below was verified against the live catalog ( GET https://lxmone.xyz/api/v1/docs/model-catalog?lang=en ) and both repositories on 2026-12-31. Wiring an AI video API into a no-code tool with raw HTTP Request nodes starts cleanly and breaks within an afternoon. Video renders take one to five minutes. A raw POST /v1/videos node times out, an auto-retry fires, and your account gets billed twice for the same SKU. Add a manual Wait -> GET -> IF -> Loop polling cluster, base64 image bloat, and cross-origin CDN redirect bugs, and your \"zero-code\" ad workflow turns into eight fragile plumbing nodes before you generate a single product clip. That is why we shipped two dedicated integrations built on the same single-attempt submission and backoff-polling contract: This guide documents how both integrations actually fit together in production: when to stay in Dify, when to hand off to n8n, exact YAML and JSON definitions matching the real plugins, live per-second USD bills of materials for seedream-5.5 plus per-second official-relay video models, and four production failure modes that burn ad budgets if you ignore them. Most marketing teams try to force one tool to do two opposite jobs: interactive creative iteration and unattended SKU batch rendering. Keeping those two stages separate makes every failure cheaper to debug. If a single media buyer generates five exploratory clips a day while chatting with an LLM, Dify alone is enough. Once a catalog hits twenty SKUs with three hooks per SKU, moving execution to n8n pays off immediately because you get Split In Batches pacing, binary MP4 downloads straight to Google Drive or Slack, and structured USD spend ledgers. After installing wyun100/lxmone_video_api from the Dify Marketplace , paste your API key into the plugin credentials panel. Dify verifies the key immediately against GET https://lxmone.xyz/v1/models (which returns HTTP 401 with API_KEY_REQUIRED when missing or invalid, preventing silent misconfigurations). Inside a Dify Chatflow or Workflow, wire four tool steps in sequence: check live availability and USD pricing with list_models_pricing (zero auth), generate a locked vertical product still with generate_image ( seedream-5.5 ), animate it with generate_video",
+   "first_seen": "2026-12-31T08:12:41.957132+00:00",
+   "id": "b8706a75654be440",
+   "image_url": null,
+   "judge_category": "agent_engineering",
+   "judge_category_confidence": 0.93,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-31T08:11:59.602765+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.66,
+   "judge_signals": {
+    "corporate_marketing": 0.1,
+    "keep": 0.66,
+    "platform_relevant": 0.96,
+    "release_lane": 0.1
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-31T08:12:41.957132+00:00",
+   "llm_category": "platform",
+   "matched_topics": [],
+   "prefilter_score": 1.968,
+   "published": "Thu, 31 Dec 2026 07:41:09 +0000",
+   "rank_at_first_seen": 54,
+   "reader": {
+    "actionable": 0.71,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.67,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.2667,
+   "release_tier": null,
+   "score_at_first_seen": 0.2667,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": 0.0,
+   "story_cluster_id": "62c3475e54d22299",
+   "story_key": "story|variant:video|title:zero code ai product video pipelines with dify plugin and n8n verified node",
+   "summary_1line": "A guide from the maintainer of lxmone.xyz describes pairing its Dify Marketplace plugin and n8n Verified Node for zero-code AI product video pipelines, with production failure modes and cost figures.",
+   "time_decay_factor": 0.993,
+   "title": "Zero-Code AI Product Video Pipelines with Dify Plugin and N8n Verified Node",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/zero-code-ai-video-ad-pipeline-dify-official-plugin-n8n-verified-node/",
+   "utility": 0.2667,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
   "story|ver:95|title:zerolattice running a 95b language model at 2m context on a single 32 gb rtx 509": {
    "admission_rank": 11,
    "admitted_at": "2026-12-31T00:09:34.317961+00:00",
@@ -3255,5 +3506,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-31T07:12:26.732134+00:00"
+ "updated_at": "2026-12-31T08:12:41.957132+00:00"
 }

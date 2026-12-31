@@ -5150,6 +5150,22 @@
   "url": "https://github.com/afterlight-engineering/open-maker",
   "why_it_matters": "Matches feed focus: agent, codex, claude code."
  },
+ "17c2ff607dd287ac": {
+  "first_seen": "2026-12-31T08:10:05.147788+00:00",
+  "id": "6b428296fa5b2229",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-30T18:52:48+00:00",
+  "sid": "17c2ff607dd287ac",
+  "source": "arxiv_cs_lg",
+  "summary": "Changing a few pixels can be enough to flip an image classifier's prediction. Proving that no such perturbation exists is a combinatorial problem: even for five pixels, an MNIST image has over $10^{12}$ sets of pixels to rule out. FocusBranch tackles this problem by branch-and-bound over nodes, i.e., sets of perturbed images, and verifies more instances than earlier tools. However, its evaluation took hundreds of GPU-hours and still left 12% of the instances unresolved. We present FocusBranch 2, a re-engineered implementation that accelerates every stage of the verification process. (1) For searching nodes, it vectorizes the generator of covering blocks on the GPUs, and uses an Apriori join for building the next level of concrete nodes, which reduces the complexity from quadratic to almost linear. (2) For bounding nodes, it uses two fused kernels that read the coefficients of affine bounds only once, one for $\\ell_0$ concretization and one for ReLU back-substitution. It also adopts existing techniques, namely sparse back-substitution, pruning of stable neurons, and interval bounds. (3) For solving the remaining hard nodes, it splits their input boxes, which considerably reduces the reliance on a mixed-integer programming solver. On the same benchmark and GPU type, FocusBranch 2 verifies all instances that FocusBranch does, 8.2x faster in total running time. Among the 389 instances left unresolved by FocusBranch, FocusBranch 2 verifies 218 and refutes 29.",
+  "summary_1line": "FocusBranch 2 re-engineers the FocusBranch GPU verifier for few-pixel robustness, verifying all FocusBranch instances 8.2x faster and resolving 247 of 389 previously unresolved ones.",
+  "title": "FocusBranch 2: Fast Few-Pixel Robustness Verification on GPUs",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.49125v1",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "17c311cac84ac71e": {
   "first_seen": "2026-12-09T02:09:53.508545+00:00",
   "id": "7e1bc2492710a112",
@@ -6179,6 +6195,22 @@
   "title": "API to create agents in the cloud!",
   "type": "news",
   "url": "https://x.com/thorstenball/status/2128231431415660624",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "1c8f55ee9eda84e9": {
+  "first_seen": "2026-12-31T08:10:05.147788+00:00",
+  "id": "c50be064391d0d4c",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-30T17:30:08+00:00",
+  "sid": "1c8f55ee9eda84e9",
+  "source": "arxiv_cs_cl",
+  "summary": "Long-horizon LLM agents continually accumulate interaction history, but active context is finite: to continue operating, agents must decide what information to retain as context is compacted, before knowing what future tasks will need. We study this decision as bounded online semantic retention, in which each arriving memory must be rejected or admitted by evicting an incumbent under a fixed budget B. We introduce SAVOR, a Slate-Aware Valuation for Online Retention policy that jointly scores all B+1 potential removals. After a conversation trajectory ends, one-step hindsight judges each removal by how many future tasks the remaining memory can still support, yielding pairwise supervision while keeping inference causal. Across LoCoMo, PersonaMem-v2, and PerLTQA, the best fixed heuristic changes with the stream, and no fixed rule is reliable across all three. Trained jointly, SAVOR closes 37.8%, 39.3%, and 59.4% of the random-to-oracle gap on test trajectories, respectively, outperforming the best heuristic by 19.3, 1.6, and 23.2 points and the best Gemini rater by 14.1, 2.9, and 79.6 points. SAVOR gatekeeps when most arrivals are noise and curates when nearly every memory is evidence, while deciding in 8-12 ms on CPU.",
+  "summary_1line": "Researchers propose SAVOR, a learned policy that decides which memories an LLM agent keeps under a fixed context budget, trained on hindsight judgments of future task support.",
+  "title": "Learning What to Keep: Online Semantic Retention for Long-Horizon LLM Contexts",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.48925v1",
   "why_it_matters": "Matches feed focus: agent."
  },
  "1cc8809978c93e1c": {
@@ -23006,13 +23038,19 @@
   "content_excerpt": "Structured reconstruction of born-digital scientific documents requires semantic judgment over reading order, tables, equations, and citations, even though most target content already resides in the source. Asking multimodal language models to jointly perform adjudication and verbatim serialization couples distinct failure modes, causing omissions, numeric drift, and malformed markup. We study a model-agnostic output interface that separates these responsibilities: the model expresses decisions over provenance-scoped handles (referencing source lines, inspected table grids, host-compiled expressions, and revision-bound citation candidates), while a deterministic host runtime materializes and verifies the document. We instantiate this interface in PaperGlass on scientific PDFs targeting self-contained, reflowable HTML, where real-browser inspection directly verifies rendered mathematics, link navigation, and narrow-viewport layout. With the same interface, locally deployed Qwen4-35B-A3B and Qwen3.8 Flash Next both achieve 100% full-article delivery, up from 0% under single-pass conversion. Both backends reach zero-false-positive citation F1 (98.2% and 97.9%), 100% cross-page join F1, table TEDS above 96%, and zero page-level horizontal overflow across all tested viewports. In a controlled formula serialization study, switching from direct MathML to host-compiled LaTeX cuts mean output tokens per session by 61.4% on Qwen4-35B-A3B and 66.1% on Qwen3.8 Flash Next. Code and evalua",
   "first_seen": "2026-12-31T07:12:26.732134+00:00",
   "id": "f7d803ed5b93a045",
+  "matched_topics": [
+   "agentic",
+   "evaluation"
+  ],
   "published": "2026-12-30T17:14:03+00:00",
   "sid": "60339b12c553c79c",
   "source": "arxiv_cs_cl",
+  "summary": "Structured reconstruction of born-digital scientific documents requires semantic judgment over reading order, tables, equations, and citations, even though most target content already resides in the source. Asking multimodal language models to jointly perform adjudication and verbatim serialization couples distinct failure modes, causing omissions, numeric drift, and malformed markup. We study a model-agnostic output interface that separates these responsibilities: the model expresses decisions over provenance-scoped handles (referencing source lines, inspected table grids, host-compiled expressions, and revision-bound citation candidates), while a deterministic host runtime materializes and verifies the document. We instantiate this interface in PaperGlass on scientific PDFs targeting self-contained, reflowable HTML, where real-browser inspection directly verifies rendered mathematics, link navigation, and narrow-viewport layout. With the same interface, locally deployed Qwen4-35B-A3B and Qwen3.8 Flash Next both achieve 100% full-article delivery, up from 0% under single-pass conversion. Both backends reach zero-false-positive citation F1 (98.2% and 97.9%), 100% cross-page join F1, table TEDS above 96%, and zero page-level horizontal overflow across all tested viewports. In a controlled formula serialization study, switching from direct MathML to host-compiled LaTeX cuts mean output tokens per session by 61.4% on Qwen4-35B-A3B and 66.1% on Qwen3.8 Flash Next. Code and evalua",
   "summary_1line": "PaperGlass is an arXiv paper proposing an agentic interface that splits model adjudication from deterministic host serialization when reconstructing scientific PDFs into reflowable HTML, reporting 100% full-article delivery.",
   "title": "PaperGlass: Separating Adjudication from Serialization in Agentic Scientific Document Reconstruction",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.48894v1"
+  "url": "http://arxiv.org/abs/2612.48894v1",
+  "why_it_matters": "Matches feed focus: agentic, evaluation."
  },
  "607600de544099ef": {
   "content_excerpt": "GitHub - typeu910722-gife/nvidia-simready-3d: Claude 技能：用中文到 NVIDIA SimReady 免費 3D 素材庫找道具、減面，做成遊戲能用的 glTF · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for",
@@ -28006,6 +28044,23 @@
   "url": "http://arxiv.org/abs/2612.31265v1",
   "why_it_matters": "Matches feed focus: agent, harness."
  },
+ "729337ea1aaa0442": {
+  "content_excerpt": "GitHub - zhengxinlan1995-code/Atelier-Canvas: Atelier Canvas — AI-powered infinite canvas creative desktop studio (Tauri + React + MCP) · 守护设计师的肝和钱包 · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog Gi",
+  "first_seen": "2026-12-31T08:10:05.147788+00:00",
+  "id": "4e6f741d0f5689a3",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-31T08:05:24.222283+00:00",
+  "sid": "729337ea1aaa0442",
+  "source": "skill_radar_launches",
+  "summary": "Atelier Canvas — AI-powered infinite canvas creative desktop studio (Tauri + React + MCP) · 守护设计师的肝和钱包 New agent skill repository on GitHub: zhengxinlan1995-code/Atelier-Canvas, created 2026-12-29. 153 stars in 2 days (88 a day). 2 skills: dreamina-cli, qiaodoumay-cli. Capability: tooling-mcp. License: MIT.",
+  "summary_1line": "Atelier Canvas is an MIT-licensed open-source AI infinite-canvas creative desktop studio built with Tauri, React and MCP, listed on GitHub with 153 stars and 56 forks.",
+  "title": "Atelier-Canvas: Atelier Canvas — AI-powered infinite canvas creative desktop studio (Tauri + React + MCP) · 守护设计师的肝和钱包",
+  "type": "news",
+  "url": "https://github.com/zhengxinlan1995-code/Atelier-Canvas",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "72a1b057c4eaae1a": {
   "also_covered": [
    {
@@ -30695,13 +30750,18 @@
   "content_excerpt": "Tool-using LLM agents must follow procedures, such as verifying a customer before a refund. A runtime shield compiled from temporal-logic rules can block a rule-breaking call and tell the agent why. When it is active in training, no rule-breaking call runs. But do agents then learn the rules, which would add a second layer of defense, or lean on the shield? We train with GRPO under the shield, remove it at test, and measure the gap: how much joint success (task solved, no rule broken) is lost. On a synthetic order desk (Qwen3-1.7B, six seeds), agents trained with free blocks (no cost for a blocked call) had a gap in every seed, 0.38 on average (untrained model: 0.29). Two changes gave smaller gaps. The first, our main result, reuses the logs: we fine-tune on the joint-success episodes of the free-block run. With the blocked calls cut out of these episodes instead of kept in the context, the gap was smaller in every seed, 0.09 against 0.26 on average, and mean joint success without the shield was 0.82 against 0.60. With the second, a cost for each blocked call, the gap was on average about two-thirds smaller than the 0.38. On $τ^2$-bench telecom (Qwen3-4B), cutting gave a smaller gap in each of three seeds, by 0.12 on average (mostly from 9 of 40 test tasks), and mean joint success without the shield of 0.84 against 0.72. The cost result was less clear there: it rested on one seed of three, and the cost did not teach one rule. Our results suggest testing shield-trained agents ",
   "first_seen": "2026-12-31T04:10:32.159555+00:00",
   "id": "4f7cb7638289ae43",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-30T12:12:37+00:00",
   "sid": "8019a659dfaa8e40",
   "source": "arxiv_agent_systems_research",
+  "summary": "Tool-using LLM agents must follow procedures, such as verifying a customer before a refund. A runtime shield compiled from temporal-logic rules can block a rule-breaking call and tell the agent why. When it is active in training, no rule-breaking call runs. But do agents then learn the rules, which would add a second layer of defense, or lean on the shield? We train with GRPO under the shield, remove it at test, and measure the gap: how much joint success (task solved, no rule broken) is lost. On a synthetic order desk (Qwen3-1.7B, six seeds), agents trained with free blocks (no cost for a blocked call) had a gap in every seed, 0.38 on average (untrained model: 0.29). Two changes gave smaller gaps. The first, our main result, reuses the logs: we fine-tune on the joint-success episodes of the free-block run. With the blocked calls cut out of these episodes instead of kept in the context, the gap was smaller in every seed, 0.09 against 0.26 on average, and mean joint success without the shield was 0.82 against 0.60. With the second, a cost for each blocked call, the gap was on average about two-thirds smaller than the 0.38. On $τ^2$-bench telecom (Qwen3-4B), cutting gave a smaller gap in each of three seeds, by 0.12 on average (mostly from 9 of 40 test tasks), and mean joint success without the shield of 0.84 against 0.72. The cost result was less clear there: it rested on one seed of three, and the cost did not teach one rule. Our results suggest testing shield-trained agents ",
   "summary_1line": "Researchers find that LLM agents trained under a temporal-logic runtime shield lose much of their rule-following when the shield is removed, and that cutting blocked calls from training episodes shrinks this gap.",
   "title": "Shield-in-the-Loop Training of LLM Agents: Learning the Rules or Leaning on the Shield?",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.48328v1"
+  "url": "http://arxiv.org/abs/2612.48328v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "80384df3be303d4c": {
   "content_excerpt": "New model weights from tencent on Hugging Face. Task: audio-to-audio. Likes: 0, downloads: 0.",
@@ -39897,6 +39957,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.22791v1",
   "why_it_matters": "Matches feed focus: agent, harness."
+ },
+ "a4eb09012f93c4ff": {
+  "content_excerpt": "GitHub - Paul-Jeo/orca-flow: Multi-model Orca development skill & dispatch workflow (SKILL.md, references, flow.py) · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The",
+  "first_seen": "2026-12-31T08:10:05.147788+00:00",
+  "id": "15dd00739e23cf44",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-31T08:05:24.222283+00:00",
+  "sid": "a4eb09012f93c4ff",
+  "source": "skill_radar_launches",
+  "summary": "Multi-model Orca development skill & dispatch workflow (SKILL.md, references, flow.py) New agent skill repository on GitHub: Paul-Jeo/orca-flow, created 2026-12-26. 152 stars in 5 days (29 a day). 1 skill: orca-flow. Capability: orchestration.",
+  "summary_1line": "orca-flow is a public GitHub repository offering a multi-model Orca development skill and dispatch workflow, built from SKILL.md, references, and flow.py, with 152 stars and 11 forks.",
+  "title": "orca-flow: Multi-model Orca development skill & dispatch workflow (SKILL.md, references, flow.py)",
+  "type": "news",
+  "url": "https://github.com/Paul-Jeo/orca-flow",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "a51127287fc234ed": {
   "content_excerpt": "How does training produce the coupling that ablation reveals as apparent self-repair? We report all 42 predictions from dated protocols frozen before testing, including 16 marked failed. For direct effect $d$ and downstream response $r$, squared-error compensation is $κ=-(2E[dr]+E[r^2])/E[d^2]$, giving $-3$ for a unit-gain relay. Opposition along $d$ can increase total squared displacement. In two-path networks, shared dropout and multiplicative Gaussian noise each gave 9/10 counterweights vs 0/10 (all relays) with independent draws. This contrast survived post hoc correction of relay-biased unit selection. A second preregistered study separated sharing, initialization and penalty. With a linear branch and no noise, penalizing summed sensitivities produced opposition (10/10). Adding a difference penalty reversed it at comparable fit (10/10). With shared noise, equalizing the initial split at fixed function favored cooperation (10/10 paired contrasts). The difference penalty also acted selectively with a nonlinear branch. With linear branches, shared noise gave weak opposition (7/10) and protection in 3/10 (exploratory). In our three-layer induction transformers without dropout, per-example opposition was concentrated in final LayerNorm. Whole-head dropout lowered block coupling detectably only with one mask shared by all readers. In dropout-free Pythia, blocks opposed ablation in induction at 160M and on both tasks at 410M and above (one run per larger size), often after an e",
@@ -53010,6 +53087,18 @@
   "url": "https://github.com/quaylabshq/thencee",
   "why_it_matters": "Matches feed focus: agent, codex, claude code."
  },
+ "dcf7f3e47c37e5e2": {
+  "content_excerpt": "Disclosure: I maintain lxmone.xyz and authored both the official Dify Marketplace plugin ( wyun100/lxmone_video_api ) and the n8n Verified Node ( n8n-nodes-lxmone ). Every model rate, live availability flag, npm weekly download figure, and node parameter below was verified against the live catalog ( GET https://lxmone.xyz/api/v1/docs/model-catalog?lang=en ) and both repositories on 2026-12-31. Wiring an AI video API into a no-code tool with raw HTTP Request nodes starts cleanly and breaks within an afternoon. Video renders take one to five minutes. A raw POST /v1/videos node times out, an auto-retry fires, and your account gets billed twice for the same SKU. Add a manual Wait -> GET -> IF -> Loop polling cluster, base64 image bloat, and cross-origin CDN redirect bugs, and your \"zero-code\" ad workflow turns into eight fragile plumbing nodes before you generate a single product clip. That is why we shipped two dedicated integrations built on the same single-attempt submission and backoff-polling contract: This guide documents how both integrations actually fit together in production: when to stay in Dify, when to hand off to n8n, exact YAML and JSON definitions matching the real plugins, live per-second USD bills of materials for seedream-5.5 plus per-second official-relay video models, and four production failure modes that burn ad budgets if you ignore them. Most marketing teams try to force one tool to do two opposite jobs: interactive creative iteration and unattended SKU b",
+  "first_seen": "2026-12-31T08:10:05.147788+00:00",
+  "id": "b8706a75654be440",
+  "published": "2026-12-31T07:41:09+00:00",
+  "sid": "dcf7f3e47c37e5e2",
+  "source": "hackernews_ai",
+  "summary_1line": "A guide from the maintainer of lxmone.xyz describes pairing its Dify Marketplace plugin and n8n Verified Node for zero-code AI product video pipelines, with production failure modes and cost figures.",
+  "title": "Zero-Code AI Product Video Pipelines with Dify Plugin and N8n Verified Node",
+  "type": "news",
+  "url": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/zero-code-ai-video-ad-pipeline-dify-official-plugin-n8n-verified-node"
+ },
  "dcfb034eb904daba": {
   "content_excerpt": "Decision models return a probability for each option in one forward pass, which makes them cheap judges and classifiers. On the 600 multiple-choice questions in the test split of the typed-decisions benchmark, cyclic shifts of the options changed about 10% to 41% of the answers of 4 of 5 deployed models. An accuracy measured at one ordering therefore need not hold at another, and removing the dependence by averaging over orderings takes dozens of passes per question. On attention-only transformers, scoring each option in its own masked branch of a shared prefix removes this dependence in one pass. In the hybrid model Qwen3.5, however, 3 of every 4 blocks are Gated DeltaNet (GDN) layers, whose recurrent state the attention mask does not reach. We introduce Rev, decision models fine-tuned from Qwen3.5. Rev places the options and questions of a request in one prefix trie but runs the GDN layers along each option's path from a fresh state, so in exact arithmetic no option's score depends on the others. We also ran Rev with the attention mask alone, an execution it was not trained under, and reordered only each question's own options. Counting the 400 multiple-choice questions that no other multiple-choice question precedes in the trie, the 4B model changed its answer on at least 189 and the 27B model on at least 126. That is about as often as matched-size models that read all options in one input, or more. With isolated GDN state, each Rev model changed 1 of those 400 answers. Fo",
   "first_seen": "2026-12-14T03:12:06.220514+00:00",
@@ -53542,6 +53631,30 @@
   "title": "Beyond Source Records: Benchmarking Memory Control in LLM Agents",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06827v1"
+ },
+ "df707a31e6bb4d3b": {
+  "also_covered": [
+   {
+    "source": "arxiv_agent_systems_research",
+    "title": "Multi-Turn FlowBalance: Outcome-Grounded Self-Improvement for Interactive Agents",
+    "url": "http://arxiv.org/abs/2612.48151v1"
+   }
+  ],
+  "first_seen": "2026-12-31T08:10:05.147788+00:00",
+  "id": "73afee86abde87bb",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.48151.png",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-29T19:00:00+00:00",
+  "sid": "df707a31e6bb4d3b",
+  "source": "huggingface_daily_papers",
+  "summary": "Multi-turn reasoning agents must coordinate information gathering and action execution to complete a task. Learning from their own interactions requires preserving episode-level feedback across long histories that mix policy actions with environment observations. We introduce Multi-Turn FlowBalance and Multi-Turn FlowRL for outcome-grounded self-improvement. Both methods score only policy actions against a frozen reference, construct targets from complete episodes of the same task, and carry those targets into training segments through fixed group offsets and action-token weights. FlowRL uses terminal outcomes alone; FlowBalance adds guidance held fixed during each update. On finite interaction trees with fixed dynamics and terminal scores, we prove an exact improvement identity for the ideal outcome-only target, bound outcome degradation quadratically in residual guidance misalignment, and quantify the effects of episode segmentation. Across eight ALFWorld and AppWorld model--environment settings, a flow method leads every comparison with matched training budgets. FlowRL improves task success over group relative policy optimization (GRPO) by up to 4.69 percentage points on ALFWorld and 5.91 points on AppWorld. FlowBalance also improves on GRPO in AppWorld settings where competing baselines collapse. Focused behavioral studies show fewer state revisits with action-score normalization, successful completion of workflows left unfinished by baselines, and lower interaction cost.",
+  "summary_1line": "Researchers introduce Multi-Turn FlowBalance and Multi-Turn FlowRL, outcome-grounded self-improvement methods for multi-turn agents, reporting gains over GRPO on ALFWorld and AppWorld benchmarks.",
+  "title": "Multi-Turn FlowBalance: Outcome-Grounded Self-Improvement for Interactive Agents",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.48151",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "df74080860c346f1": {
   "content_excerpt": "GitHub - 8toy/antigravity-skills: Stop rewriting creator prompts: 42 AI agent skills (100 film styles, docs, 16 animations, Instagram, YouTube) + 3 Rust CLIs. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Ch",
@@ -58254,6 +58367,22 @@
   "type": "opinion",
   "url": "https://x.com/dexhorthy/status/2128957514918015130",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "f20dfe9c87f031c8": {
+  "content_excerpt": "Murf is a lightweight agent orchestration DSL built around two principal objects, Murf and Loop , with a third object, Info , handling the resulting conversation history. Instead of defining an elaborate orchestration pipeline, Murf lets you describe a group of agents, give each one its own model and instructions, define when they should call external functions, and decide when the conversation should end. The syntax is deliberately compact. Agents are declared independently, instructions are appended with @ , API contracts are attached with | , and conversations are assembled with > . The result is a small, readable way of describing multi-agent conversations without turning the orchestration itself into another engineering project. Humans have enough of those already. Want to keep up with the latest changes, release notes, news, or updates across my projects? Visit wowland.org , where I list all my projects and keep you up to date with what I'm working on. Now on PyPI! You no longer need to clone the repository, sacrifice a weekend, and manually summon the source code. Just install it: Remember: wowland-murf is the package name; murf is the import name. Two names, one project. Don't overthink it. Python already does enough of that. What it does · Get started · A quick example · How it fits together · Reference · Examples · Idiomatic Murf · Good to know · Design notes Murf uses the ollama Python package and communicates with locally available Ollama models. Make sure Ollama ",
+  "first_seen": "2026-12-31T08:10:05.147788+00:00",
+  "id": "f8f7104199818eb9",
+  "matched_topics": [
+   "agentic"
+  ],
+  "published": "2026-12-31T07:57:14+00:00",
+  "sid": "f20dfe9c87f031c8",
+  "source": "hackernews_ai",
+  "summary_1line": "Murf is a lightweight Python agent orchestration DSL, published on PyPI as wowland-murf, that describes multi-agent conversations with compact syntax using the Murf, Loop and Info objects.",
+  "title": "An EDSL for AI Systems to Build Agentic Clusters Using Declarative Workflows",
+  "type": "news",
+  "url": "https://github.com/ghetea-patrick/murf",
+  "why_it_matters": "Matches feed focus: agentic."
  },
  "f2140ef66994b7fb": {
   "content_excerpt": "Search the saved conversations of Codex, Claude Code, Antigravity, OpenCode and DeepSeek Harness (DSH) in one browser. Relais runs on your Linux PC and uses your existing logins and settings. One CLI is enough to get started. No Relais account or new API key required. Forgot which tool you used for a shop’s search filters? Search for filters , open the Codex thread and click Resume . Ask it to keep the filters for the next visit. You can close the browser while Codex works. Leave Relais running and your PC awake. Private access is optional. It requires Tailscale Serve on HTTPS port 443 and a passkey. You can answer prompts without enabling automatic approvals. The bell lists pending questions. Enable notifications on your phone to get an alert even after you close the page. When a reply links to an image or video in your project, tap its name to preview it in the conversation . You can zoom in on a screenshot or skip to the last few seconds of a video from your phone or laptop. DSH shows permission buttons in chat. With Codex and the other three tools , use the on-screen keys to answer in the live terminal. On your phone, open Active terminals and choose the session marked Needs input . In this example, tap Shift + ← to see the question, ↓ to select the browser and Enter to confirm. The reply appears on both screens. 16 seconds with a simulated agent and fictional data. Phone · Both screens · Still image Read the command npm run test:checkout and tap Deny or Allow once . Thes",
