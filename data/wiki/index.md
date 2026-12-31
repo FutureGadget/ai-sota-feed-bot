@@ -62,7 +62,7 @@ Schema: `config/wiki_schema.md`.
   - theme `parallel-coding-agents` — Keeping parallel coding agents from colliding (11)
   - theme `oversight-and-safety` — Oversight, collusion, and authorization between agents (21)
   - theme `shared-context` — What each agent gets to see (11)
-- [agent-orchestration](solutions/agent-orchestration.md) — Multi-agent design patterns, and the harnesses that run them (44 entries, updated 2026-12-31)
+- [agent-orchestration](solutions/agent-orchestration.md) — Design patterns for multi-agent systems and persistent agents (44 entries, updated 2026-12-31)
   - theme `code-driven` — Coordination written as code, not tool calls (7)
   - theme `orchestrator-tooling` — Open-source orchestrators and multi-model routers (9)
   - theme `runtime-substrate` — The durable runtime underneath the agents (10)

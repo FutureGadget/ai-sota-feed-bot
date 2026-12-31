@@ -51,11 +51,18 @@ def cited_storyline_labels(committed: dict) -> dict[str, str]:
     return labels
 
 
+def _months() -> dict[str, str]:
+    """sid -> the month file that holds it; the builders look a story's URL up there."""
+    index = Path(__file__).resolve().parents[1] / "data" / "stories" / "index.json"
+    return {sid: row.get("month") for sid, row in json.loads(index.read_text(encoding="utf-8")).items()}
+
+
 def recompiled(builder: Any, compile_index: Callable[[], tuple[dict, Any]], committed: dict) -> tuple[dict, Any]:
     """``compile_index()`` with ``builder``'s two stores replaced by what ``committed`` cites."""
     with tempfile.TemporaryDirectory() as tmp:
         stories, storylines = Path(tmp) / "stories.json", Path(tmp) / "storylines.json"
-        stories.write_text(json.dumps({sid: {"title": title} for sid, title in cited_story_titles(committed).items()}))
+        months = _months()
+        stories.write_text(json.dumps({sid: {"title": title, "month": months.get(sid)} for sid, title in cited_story_titles(committed).items()}))
         storylines.write_text(json.dumps({"storylines": [
             {"slug": slug, "label": label} for slug, label in cited_storyline_labels(committed).items()
         ]}))

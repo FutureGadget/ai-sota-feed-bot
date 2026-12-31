@@ -142,7 +142,7 @@ significance.
 |---|---|---|
 | `TL;DR` (required) | all | 80 |
 | `What to do` | all, optional | 650 |
-| `Patterns` | solution, optional | 1300 |
+| `Patterns` | solution, optional | 1700 |
 | `State of the art` | all | 350 |
 | `Trade-offs` | solution | 200 |
 | `Why it matters for platform engineers` | all | 150 |
@@ -181,7 +181,16 @@ A builder's list of designs to choose from, drawn on the page. Only
   each with a sentence and its `#### <pattern>` headings.
 - `**Flow:**` is the drawing: `→` between steps, `+` between agents that run
   side by side, at least two steps, 1-24 characters a name. `**Repeat:**` is
-  the rule that ends a loop.
+  the rule that ends a loop, or what wakes the agent again.
+- `**Checked:** YYYY-MM-DD` is the day someone last opened every source of the
+  pattern and found that it supports the text. The page shows it. Age never
+  fails the build; after 30 days the curator's bundle lists the pattern for a
+  recheck, and the ops summary counts it (`patterns_to_recheck`).
+- Every source is a paper or a publisher's own site: a host in
+  `config/wiki_sources.yaml`, or a known publisher in `config/reader_rank.yaml`
+  (`score.vouch.publishers`). For an entry or a card, the pages behind it count.
+  The owner decides on additions to either list.
+- **Evidence:** links to at least one source.
 - Each pattern has **How:**, **Use when:**, **Evidence:** and **Avoid when:**,
   at most 110 words in all.
 - Numbers and links follow the guide's source rules. A link to another pattern

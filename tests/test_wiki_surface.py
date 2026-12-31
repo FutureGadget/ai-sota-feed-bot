@@ -302,6 +302,7 @@ class TopicGuideTest(unittest.TestCase):
 class TopicPatternsTest(unittest.TestCase):
     def test_the_catalog_follows_the_lead_and_draws_each_pattern(self) -> None:
         item = {"id": "pattern-fan-out", "title": "Fan out", "repeat": "until <done>", "html": "<p>How</p>",
+                "checked": "2026-12-31", "sites": ["arxiv.org", "anthropic.com"],
                 "flow": [{"agents": ["Script"]}, {"agents": ["Worker", "Checker"]}]}
         node = dict(TOPIC, question="Which pattern?", patterns={
             "html": "<p>Start here.</p>", "groups": [{"title": "Your code decides", "html": "<p>A script.</p>", "items": [item]}]})
@@ -313,6 +314,7 @@ class TopicPatternsTest(unittest.TestCase):
         self.assertIn('<li class="flow-step"><span>Script</span></li>'
                       '<li class="flow-step"><span>Worker</span><span>Checker</span></li>', body)
         self.assertIn("until &lt;done&gt;", body)
+        self.assertIn('Sources: arxiv.org, anthropic.com · last checked <time datetime="2026-12-31">', body)
 
 
 class MapRecentTest(unittest.TestCase):

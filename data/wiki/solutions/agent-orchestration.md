@@ -1,8 +1,8 @@
 ---
 slug: agent-orchestration
 kind: solution
-title: "Multi-agent design patterns, and the harnesses that run them"
-question: "Which multi-agent design pattern should I use?"
+title: "Design patterns for multi-agent systems and persistent agents"
+question: "Which agent design pattern should I use?"
 area: orchestration
 status: active
 obstacles: [multi-agent]
@@ -28,7 +28,8 @@ themes:
 Multi-agent patterns differ in one thing: who decides what runs next. It can be
 one agent, your code, a checker, or the agents together. That choice sets the
 cost, the speed and how the system fails. Start with one agent, let it spawn
-workers when it needs help, and put a strict check on the result.
+workers when it needs help, and put a strict check on the result. For goals that
+last days, save the state outside the agent and start it fresh.
 
 ## Patterns
 **Start with one agent. When it needs help, give it a tool that spawns workers.**
@@ -46,12 +47,17 @@ Against baselines with the same budget, multi-agent setups
 With a strict checker, extra attempts add up: Google's parallel provers, checked by the Lean
 compiler, solved [9 of the 353 open Erdős problems they tried](https://arxiv.org/pdf/2605.22763v1).
 
+**When the goal outlasts one run, keep the state and restart the agents.** Use a
+[persistent agent](#pattern-persistent-agent), and add
+[short-lived workers](#pattern-persistent-lead-short-lived-workers) when its jobs get long.
+
 ### One agent decides
 The model picks the next step as it goes. This fits work you cannot plan in advance.
 
 #### One agent with tools and skills
 **Flow:** Task → Agent → Answer
 **Repeat:** calls tools until done
+**Checked:** 2026-12-31
 
 **How:** One loop holds the whole context and loads instructions and tools when it needs them.
 
@@ -66,6 +72,7 @@ your baseline for every pattern below.
 
 #### One agent that spawns workers
 **Flow:** Lead → Worker + Worker + Worker → Lead
+**Checked:** 2026-12-31
 
 **How:** The lead calls a spawn tool with a task, the user's original request and the answer
 format it wants. Each worker starts clean and returns a summary. In Claude Code, set
@@ -83,6 +90,7 @@ test](https://www.anthropic.com/engineering/multi-agent-research-system). Multi-
 
 #### An agent that calls itself
 **Flow:** Agent → Code → Copy + Copy + Copy → Agent
+**Checked:** 2026-12-31
 
 **How:** The input stays outside the prompt as a variable. The model writes code that
 splits it and calls a model on each piece.
@@ -100,19 +108,22 @@ A script holds the plan and agents do the steps. You can test it, rerun it and p
 
 #### Pipeline
 **Flow:** Draft → Review → Polish
+**Checked:** 2026-12-31
 
 **How:** Each step gets the output of the step before it.
 
-**Use when:** You can [draw the flowchart before the model runs](/topic/agent-orchestration#2026-12-10-switch-statement-test).
+**Use when:** The task splits cleanly into
+[steps you know in advance](https://www.anthropic.com/engineering/building-effective-agents).
 
-**Evidence:** Handoffs can cost more than they add. On a small model, a five-role pipeline cut math accuracy
+**Evidence:** Handoffs can cost more than they add. On a small model, a five-role pipeline that passed JSON cut math accuracy
 [from 75.0% to 45.0%](/topic/multi-agent#2026-07-30-two-calls-beat-five-agents).
 
 **Avoid when:** A bad early step ruins the rest, or the work must loop back. Pass every step the
-[full task, not only a summary](/topic/agent-orchestration#pb-pass-full-task-to-every-subagent).
+full task, not only a summary.
 
 #### Fan out and merge
 **Flow:** Script → Worker + Worker + Worker → Merge
+**Checked:** 2026-12-31
 
 **How:** A loop starts one worker for each item, then one step joins the results.
 
@@ -126,6 +137,7 @@ a model that spawns workers one by one can stop early. Claude Code's workflows a
 
 #### Route or hand off
 **Flow:** Request → Router → Specialist → Answer
+**Checked:** 2026-12-31
 
 **How:** A classifier picks one specialist. In a handoff, the current agent passes the whole
 conversation to the next one.
@@ -144,6 +156,7 @@ Add this to any pattern above. It is where extra tokens buy better answers.
 #### Maker and checker
 **Flow:** Maker → Checker → Result
 **Repeat:** until the check passes or the limit is reached
+**Checked:** 2026-12-31
 
 **How:** One agent produces, and a test, compiler or second agent accepts or returns it with reasons.
 
@@ -153,11 +166,13 @@ Add this to any pattern above. It is where extra tokens buy better answers.
 [100,000 lines for $20,000](https://www.anthropic.com/research/building-c-compiler). Its author says the
 checker must be nearly perfect, or the agents solve the wrong problem.
 
-**Avoid when:** The only rule is "no new comments". One review loop burned
-[about 10M of 17.2M tokens](/topic/multi-agent#2026-12-02-161-agent-fleet-review-loop) and never finished.
+**Avoid when:** The checker has no clear pass rule. Microsoft advises
+[a cap on rounds and a fallback](https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns),
+such as a human review, when the cap is reached.
 
 #### Several tries, keep the best
 **Flow:** Task → Try + Try + Try → Judge → Best
+**Checked:** 2026-12-31
 
 **How:** Agents solve the same task without seeing each other. A test or a judge picks one result
 or merges them.
@@ -177,6 +192,7 @@ No one holds the full plan. This is the hardest group to debug, so come here las
 #### Team with a task board
 **Flow:** Task board → Agent + Agent + Agent → Merge gate
 **Repeat:** until the board is empty
+**Checked:** 2026-12-31
 
 **How:** Long-running agents claim tasks from a shared list. Each works in its own copy, and one
 gate merges.
@@ -187,26 +203,27 @@ gate merges.
 [18.9x faster, against 3.7x for one](/topic/multi-agent#2026-11-22-replit-swarms-scale-with-independent-work).
 On Git, whose parts share files, a swarm barely beat one agent.
 
-**Avoid when:** Parts share files. On a web coding test, teams finished
-sooner but [passed no more tests, for 1.2-1.6x the cost](/topic/multi-agent#2026-12-02-web-bench-multi-agent-tools).
+**Avoid when:** Parts share files or depend on each other. There, Claude Code's own guide prefers
+[one session or subagents](https://code.claude.com/docs/en/agent-teams).
 
 #### Shared findings
 **Flow:** Agent + Agent + Agent → Shared store → Answer
 **Repeat:** until a time limit or no new facts
+**Checked:** 2026-12-31
 
 **How:** Agents write what they learn to one store and build on each other's entries.
 
 **Use when:** Each agent holds different evidence.
 
-**Evidence:** Passing on facts scored
-[95.9%, and an open board 36.9%](/topic/multi-agent#2026-12-12-equal-budget-ladder-fact-forwarding),
-because agents copied each other's wrong answers.
+**Evidence:** When facts were split between agents, passing on facts scored
+[0.96, and an open message board 0.37](https://arxiv.org/html/2611.32606).
 
 **Avoid when:** Everyone sees the same evidence, as in most debates. Store facts with their
 sources, never opinions.
 
 #### Message bus
 **Flow:** Event → Bus → Agent + Agent → Bus
+**Checked:** 2026-12-31
 
 **How:** Agents subscribe to kinds of events, and a router delivers each one.
 
@@ -217,6 +234,61 @@ sources, never opinions.
 comparison with the other patterns.
 
 **Avoid when:** You cannot trace an event from end to end. A misrouted event fails silently.
+
+### Agents that stay
+These patterns set how long an agent lives. Combine them with any pattern above.
+
+#### Persistent agent
+**Flow:** Event or timer → Agent → Saved state
+**Repeat:** sleeps until the next event
+**Checked:** 2026-12-31
+
+**How:** Something wakes the agent. It reads its goals and notes, does a step, saves and stops.
+Keep the log [outside the process](https://www.anthropic.com/engineering/managed-agents), so a new one can
+resume after a crash.
+
+**Use when:** The goal outlasts one run: watching a repository, following up, a build over many sessions.
+
+**Evidence:** Without saved progress, agents
+[left features half done or called the project finished](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents).
+Kept context can also mislead: over a series of tasks, DeepSeek v4 Pro
+[lost 5.9 points](https://arxiv.org/abs/2611.41417v1), while two other models held level.
+
+**Avoid when:** A scheduled script would do, or
+[nobody watches its bill and actions](https://www.langchain.com/blog/building-persistent-agents).
+
+#### Persistent lead, short-lived workers
+**Flow:** Event → Lead → Worker + Worker → Lead → Saved state
+**Repeat:** the lead stays, the workers end
+**Checked:** 2026-12-31
+
+**How:** One agent keeps the goals and the memory and talks to people. It hands long jobs to
+background workers, which start clean, return a result and end.
+
+**Use when:** You need both kinds. Start here: only one agent has memory to keep correct.
+
+**Evidence:** LangChain reports that [DeepSeek's always-on agent](https://www.langchain.com/blog/building-persistent-agents)
+is split this way. We found no measured comparison with the other patterns.
+
+**Avoid when:** Jobs are small. The lead
+[can do those itself](https://www.langchain.com/blog/patterns-for-building-persistent-agents).
+
+#### Persistent team
+**Flow:** Planner → Worker + Worker + Worker → Judge
+**Repeat:** each cycle starts fresh from saved state
+**Checked:** 2026-12-31
+
+**How:** Roles last for days, single agents do not. Planners add tasks, workers finish them alone, and
+a judge decides whether to go on. Give each role its own memory.
+
+**Use when:** One large goal needs days of parallel work and has a strict check.
+
+**Evidence:** Cursor ran [hundreds of workers for close to a week](https://cursor.com/blog/scaling-agents) on one browser.
+Memory owned by each role beat the best other method
+[by 5.69 points](https://arxiv.org/abs/2612.17124v1).
+
+**Avoid when:** Agents would run it as equals. In Cursor's first design,
+[20 agents worked at the pace of two or three](https://cursor.com/blog/scaling-agents).
 
 ## State of the art
 Orchestration is converging on **coordination written as code**. Harnesses

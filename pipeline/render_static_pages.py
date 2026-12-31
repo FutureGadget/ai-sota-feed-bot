@@ -4158,6 +4158,7 @@ WIKI_PAGE_CSS = """\
     .flow-step + .flow-step::before { content:"→"; position:absolute; left:-1.35rem; top:50%; transform:translateY(-50%); color:var(--muted); }
     .flow-step span { padding:.25rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--brief-wash);
       font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-align:center; }
+    .pattern-sources { margin:.7rem 0 0; font-size:.875rem; line-height:calc(1.5 + var(--lead, 0)); color:var(--muted); }
     .flow-repeat { margin:-.3rem 0 .8rem; font-size:.875rem; color:var(--muted); }
 
     /* Findings: the newest by title, then every entry grouped by theme. */
@@ -4381,7 +4382,9 @@ def topic_patterns_html(node: dict) -> str:
         f'<section class="pattern-group"><h3>{escape(squeeze(group["title"]))}</h3>{group["html"]}'
         + "".join(
             f'<section class="pattern" id="{escape(item["id"])}"><h4>{escape(squeeze(item["title"]))}</h4>'
-            f'{drawing(item)}<div class="guide-body">{item["html"]}</div></section>'
+            f'{drawing(item)}<div class="guide-body">{item["html"]}</div>'
+            f'<p class="pattern-sources">Sources: {escape(", ".join(item["sites"]))} · last checked '
+            f'<time datetime="{escape(item["checked"])}">{escape(wiki_short_date(item["checked"]))}</time></p></section>'
             for item in group["items"]
         )
         + "</section>"

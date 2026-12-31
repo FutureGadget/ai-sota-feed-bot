@@ -675,7 +675,7 @@ Source of truth is markdown; `index.json` is the only file served/bundled.
   guide compiles to `question` and `guide: {week?: {html}, steps: [{n,
   title, html}]}` on its node in `index.json`. A `## Patterns` catalog compiles
   to `patterns: {html, groups: [{title, html, items: [{id, title,
-  flow: [{agents: [name]}], repeat?, html}]}]}`.
+  flow: [{agents: [name]}], repeat?, html, checked, sites: [host]}]}]}`.
 - `data/wiki/index.json` — compiled by `pipeline/build_wiki.py`: `{generated_at,
   areas:[{area,label,obstacles:[slug],solutions:[slug]}], latest_entries:[{id,topic,topic_title,
   kind,date,title}], nodes:{slug:{slug,kind,title,area,status,summary,

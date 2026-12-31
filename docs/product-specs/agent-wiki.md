@@ -98,20 +98,27 @@ lags behind its English page, the page keeps its last text and says at the top
 that the English page is newer, with a link.
 
 ## The pattern catalog (2026-12-31)
-`/topic/agent-orchestration` answers "which multi-agent design pattern should I
+`/topic/agent-orchestration` answers "which agent design pattern should I
 use?". Its `## Patterns` section comes right after the TL;DR:
 
 - An opening that says where to start (one agent, then a tool that spawns
   workers, with limits) and what should make a builder change the pattern.
-- A jump list, then the patterns in four groups by **who decides what runs
-  next**: one agent, your code, a checker, the agents together.
+- A jump list, then four groups by **who decides what runs next** (one agent,
+  your code, a checker, the agents together) and one by **how long an agent
+  lives** (a persistent agent, a persistent lead with short-lived workers, a
+  persistent team).
 - Each pattern has a drawing made from its `**Flow:**` line, then How, Use when,
-  Evidence and Avoid when.
+  Evidence and Avoid when, and ends with the sites it rests on and the day
+  they were last checked.
 
 `build_wiki.py` checks the format and applies the guide's source rules, so a
 number without a source, or a link to a removed entry, fails the build. The
 wiki-curator updates a pattern in the run that files an entry which changes it.
-A translation that lacks any pattern's text shows the whole catalog in English.
+Only papers and publishers on the owner's lists may back a pattern
+(`config/wiki_sources.yaml`, `config/reader_rank.yaml`); the build refuses any
+other site. After 30 days without a check, the daily curator opens a pattern's
+sources again, at most two patterns a run, and fixes or removes what no longer
+holds. A translation that lacks any pattern's text shows the whole catalog in English.
 The page's Playbook techniques fold, as on a page with a guide.
 
 ## Links to the other sections

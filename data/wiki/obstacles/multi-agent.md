@@ -73,7 +73,7 @@ is still research.
 The durable lesson: default to one agent, benchmark against best-of-N on the
 same budget, and add agents only when they see different data and the
 handoffs are cheap and well-typed. To choose a pattern, see
-[multi-agent design patterns](/topic/agent-orchestration#patterns).
+[agent design patterns](/topic/agent-orchestration#patterns).
 
 ## Why it matters for platform engineers
 Every extra agent is extra tokens, extra latency, and extra failure surface, so

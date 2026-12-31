@@ -6,7 +6,8 @@ whose text matches at least one obstacle area once, with `areas`, every area
 whose keywords it matches. Stories a topic page or entry already cites are
 gated out (`desk_order.rank_bundle`), so the curator sees only what is new.
 Also emits the current topic list with each topic's themes, entry counts,
-published Playbook cards (`techniques`) and whether its page has a guide.
+published Playbook cards (`techniques`), whether its page has a guide, and the
+patterns due for a recheck of their sources (`patterns_to_recheck`).
 
 `--slug S` adds a `focus` dossier for one topic: its themes, its entries, and
 every source it cites (title, url, source, dates, summary), for rewriting the
@@ -37,6 +38,7 @@ import yaml  # noqa: E402
 
 WIKI_DIR = ROOT / "data" / "wiki"
 ENTRIES_DIR = WIKI_DIR / "entries"
+RECHECKS_PER_RUN = 2
 INPUT_DIR = WIKI_DIR / "input"
 GUIDE_RE = re.compile(r"^## What to do\s*$", re.MULTILINE)
 PATTERNS_RE = re.compile(r"^## Patterns\s*$", re.MULTILINE)
@@ -99,6 +101,7 @@ def topic_techniques() -> dict[str, list[dict]]:
 def collect_topics() -> list[dict]:
     topics = []
     techniques = topic_techniques()
+    recheck = {slug: due[:RECHECKS_PER_RUN] for slug, due in topic_links.patterns_to_recheck(ROOT / "data").items()}
     for sub in ("obstacles", "solutions"):
         d = WIKI_DIR / sub
         for path in sorted(d.glob("*.md")) if d.is_dir() else []:
@@ -141,6 +144,7 @@ def collect_topics() -> list[dict]:
                     "latest_entry_date": entries[0]["date"] if entries else None,
                     "has_guide": bool(GUIDE_RE.search(path.read_text(encoding="utf-8"))),
                     "has_patterns": bool(PATTERNS_RE.search(path.read_text(encoding="utf-8"))),
+                    **({"patterns_to_recheck": recheck[slug]} if recheck.get(slug) else {}),
                     "techniques": techniques.get(slug, []),
                     "_page_evidence": as_list(meta.get("evidence")),
                     "_entries": entries,

@@ -1,5 +1,14 @@
 # Decision Log
 
+## 2026-12-31 (Patterns rest on papers and known publishers, and are rechecked)
+
+- **Decision:** The pattern catalog may cite only papers and publishers on the owner's lists (`config/wiki_sources.yaml`, `score.vouch.publishers`). Each pattern carries `**Checked:**`, the day its sources were last opened; the page shows it with the sites. After 30 days the daily wiki-curator opens the sources again, at most two patterns a run. Three patterns for persistent agents join the catalog.
+- **Context / Problem:** The owner asked how the catalog stays current and wanted credible sources. New stories could update a pattern, but nothing looked at an old one again, and four lines rested on personal blogs.
+- **Options considered:** Failing the build on an old date (rejected: the hourly site would break because time passed). Allowing any site with a "weak source" label (rejected: the reader would have to judge it). A separate topic for persistent agents (rejected: the useful answer is how the two combine, and one page can show it).
+- **Rationale:** A rule in the build holds on every run; an instruction alone does not. Two patterns a run checks all 14 within a week each month.
+- **Impact:** `pipeline/build_wiki.py`, `pipeline/topic_links.py`, the curator's bundle and skill, the ops summary (`patterns_to_recheck`). Findings from other sites still become wiki entries, but cannot back a pattern. The build does not open links, so a wrong number behind an outside link is caught by the recheck, not by the build.
+- **Rollback:** Revert the commit, then run `python pipeline/build_wiki.py` and `python pipeline/render_static_pages.py`.
+
 ## 2026-12-31 (Multi-agent design patterns are a catalog inside Agent Know-How)
 
 - **Decision:** `/topic/agent-orchestration` gains a `## Patterns` section: 11 patterns in four groups by who decides what runs next, each with a drawing, when to use it, evidence and when to avoid it. It opens with the advice to start with one agent and give it a spawn tool with limits.
