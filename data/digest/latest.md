@@ -2,98 +2,86 @@
 
 Focus: AI Platform Engineering
 
-## 1. 2027 is the year you trust your agents and stop reviewing code line-by-line.
+## 1. Qwen-Audio-4-TTS Goes Global at $20 per 1M Characters
+- Type: news | Source: search_cn_open_weight_labs
+- URL: https://news.google.com/rss/articles/CBMieEFVX3lxTFBHRHNCNHlZNzJsTUJwMGJhZy0ydHJHX2tWX1FSZV9reDV6UGYzc3dLSHk0N1JYQndXcS1PN2FNaWphNUJua25OYW5NbkE1clVoR3hBNWFqNng2SGJKSlZSMVFYVV95QkxJZHN1QkRjVU1NNmhNNUxpMQ?oc=5
+- Score: 3.404 | Reliability: 1.0
+- Why it matters: 
+
+## 2. LGMem: Lightweight Graph Memory for Long-Term Conversational Agents
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.48131v1
+- Score: 3.751 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
+
+## 3. Teaching Video Agents When and Where to Look with Counterfactual Information Gain
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.48290v1
+- Score: 3.732 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
+
+## 4. TraCo: Trajectory Compilation for Recognizing Emerging Information Needs in LLM Agents
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.48189v1
+- Score: 3.471 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 5. 2027 is the year you trust your agents and stop reviewing code line-by-line.
 - Type: opinion | Source: x_bholmesdev
 - URL: https://x.com/BHolmesDev/status/2138414486814089223
-- Score: 3.313 | Reliability: 1.0
+- Score: 3.188 | Reliability: 1.0
 - Why it matters: Matches feed focus: agentic.
 
-## 2. When Agents Don't Take "No": Curbing Guardrail Evasion while Keeping Utility
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.47713v1
-- Score: 3.714 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness, eval.
-
-## 3. SQLAct: SQL as the Action Space for Web Agents
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.47759v1
-- Score: 3.584 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 4. Enhancing Trustworthiness of Fine-Tuned LLMs via Regularized Subset Selection
-- Type: paper | Source: arxiv_llm_reliability
-- URL: http://arxiv.org/abs/2612.47773v1
-- Score: 3.414 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 5. Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation
+## 6. MAGI-2 on vLLM-Omni: Day-0 Support for OpenSource Largest MoE Diffusion Model
 - Type: news | Source: vllm_blog
-- URL: https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu
-- Score: 3.068 | Reliability: 1.0
+- URL: https://vllm.ai/blog/2026-12-29-magi2-day0
+- Score: 2.504 | Reliability: 1.0
 - Why it matters: 
 
-## 6. QCon AI New York 2026: The Future of the Engineering Org
-- Type: news | Source: infoq_ai_ml
-- URL: https://www.infoq.com/news/2026/12/future-engineering-org/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 2.877 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 7. wow, pi durable on pi roam can resume commands with no downtime at all after it restarts because it's independent of…
-- Type: opinion | Source: x_badlogicgames
-- URL: https://x.com/badlogicgames/status/2138443002410373218
-- Score: 2.835 | Reliability: 1.0
-- Why it matters: 
-
-## 8. Projects vs bots
+## 7. Projects vs bots
 - Type: opinion | Source: x_hwchase17
 - URL: https://x.com/hwchase17/status/2138310465486987474
-- Score: 2.371 | Reliability: 1.0
+- Score: 2.268 | Reliability: 1.0
 - Why it matters: 
 
-## 9. Cloudflare Infire is a Rust Inference Engine Designed for More Efficient GPU Utilization
-- Type: news | Source: infoq_ai_ml
-- URL: https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 2.355 | Reliability: 1.0
-- Why it matters: 
-
-## 10. Agent-Ready Audit Logs: Detecting Suspicious Activity on Modal
+## 8. Agent-Ready Audit Logs: Detecting Suspicious Activity on Modal
 - Type: news | Source: modal_blog
 - URL: https://modal.com/blog/agent-ready-audit-logs-detecting-suspicious-activity-on-modal
-- Score: 2.352 | Reliability: 1.0
+- Score: 2.255 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 11. Prune in Token Space, Recover in Logit Space: Residual Visual Compression for Efficient Diffusion VLMs
-- Type: paper | Source: arxiv_llm_reliability
-- URL: http://arxiv.org/abs/2612.48193v1
-- Score: 3.058 | Reliability: 1.0
-- Why it matters: 
+## 9. Do you still need an agent SDK?
+- Type: news | Source: strands_blog
+- URL: https://strandsagents.com/blog/do-you-need-an-agent-sdk/
+- Score: 2.191 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 12. DECAF: Cost-based Dynamic Agentic Planning under Budget Constraints
-- Type: paper | Source: huggingface_daily_papers
-- URL: https://arxiv.org/abs/2612.47551
-- Score: 3.019 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic.
-
-## 13. DeepSeek and Doubao quietly modified their business licenses.
-- Type: news | Source: search_cn_open_weight_labs
-- URL: https://news.google.com/rss/articles/CBMiU0FVX3lxTE8tVTRkdzJjbU5RbGx4T19pRURDZ2xabEFXSVdXcFdPak9xTDAyRHVDT0RhU2JxcjJNd0VTa1N3T005ZlowRnpmdW9KS1QteEotQ2J3?oc=5
-- Score: 2.192 | Reliability: 1.0
-- Why it matters: 
-
-## 14. Bringing real-time security oversight to AI agents
+## 10. Bringing real-time security oversight to AI agents
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
-- Score: 1.567 | Reliability: 1.0
+- Score: 1.566 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 15. codex 0.181.0-alpha.32
+## 11. Coverage Is Not Credit: Auditing Tool-Use Decisions and Text Planning in Agentic Reinforcement Learning
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.48111v1
+- Score: 3.355 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic, eval.
+
+## 12. Segment-Level Reward Optimization for Temporally Grounded and Fine-Grained Video Descriptions
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.48287v1
+- Score: 3.34 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
+
+## 13. codex 0.181.0-alpha.31
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32
-- Score: 1.118 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.31
+- Score: 1.101 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 16. vllm v0.36.0rc2
+## 14. vllm v0.36.0rc2
 - Type: release | Source: vllm_releases
 - URL: https://github.com/vllm-project/vllm/releases/tag/v0.36.0rc2
-- Score: 0.373 | Reliability: 1.0
+- Score: 0.371 | Reliability: 1.0
 - Why it matters:
