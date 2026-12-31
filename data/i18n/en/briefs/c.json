@@ -419,6 +419,11 @@
   "brief_source": "919427f3d43992b4",
   "written_at": "2026-12-03T23:12:21.836938+00:00"
  },
+ "c7c4bbf57d6465d8": {
+  "brief": "The paper examines what happens when generation pauses mid-draft and an API closes the assistant turn or leaves it open, and finds that both choices fail in different situations. The authors trace both failures to a single internal shift they call the Turn-Start Reset, which they measure by comparing open continuation against an empty user turn across three pretrained base models and their instruction-tuned versions. They report that chat post-training raises this shift across middle layers, and that steering five middle layers or a small set of heads restores control where blocking attention to the prior draft does not. Based on this, they define three modes: Bypass, which keeps the turn open when no new user edit arrives and lifts code pass rates on Hermes Agent v0.14.0 across 11 open models by a mean of +31.5 percentage points; Dampen, which subtracts the reset vector on additions; and Amplify, which adds it on refinements, error corrections and task switches. Amplify is reported to gain +3.74 percentage points over closed turns across four model families and four user-edit tasks, and +12.6 points across five families and six tasks.",
+  "brief_source": "0e388b0a5f4d35b6",
+  "written_at": "2026-12-31T02:12:47.780949+00:00"
+ },
  "c7e4917a814c5706": {
   "brief": "The authors argue that an LLM's verbalized confidence reflects the incentives and context it is given, not only its internal signals. They frame confidence elicitation as a mechanism design problem and introduce a correctness-enhanced Brier payoff, which rewards truthful probability reports and penalizes misreporting. They also present batch contrastive elicitation, which asks several questions together so the model can compare familiarity, ambiguity, and complexity against a local reference set. Tested on four benchmarks with five open-weight and proprietary models, both techniques improved calibration and the ability to separate correct from incorrect answers, with larger gains for stronger models and harder factual tasks. Engineers can apply these methods without parameter updates or access to model internals.",
   "brief_source": "95fb7539d89e632e",

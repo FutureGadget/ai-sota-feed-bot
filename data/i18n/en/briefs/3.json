@@ -844,6 +844,11 @@
   "brief_source": "7c9d64f8e3f68206",
   "written_at": "2026-12-04T05:08:52.899416+00:00"
  },
+ "3dfb6e4a0d9e0e84": {
+  "brief": "The paper argues that a token's probability alone does not tell a drafter where its interval sits under inverse transform sampling, so a drafter can pick the wrong branch even with accurate probabilities. PA-Tree partitions the target vocabulary in token ID order into 16 candidate tokens and 17 gaps, then fits both the probability masses and their cumulative sums. At inference it scores branches by where the target's random draws fall relative to the predicted intervals, and a dynamic program uses those scores to allocate verification nodes. On Qwen3.8-27B across 3,030 requests from nine datasets with a budget of seven draft nodes, tokens committed per round rise 14.50% over DSpine's native chain and 16.15% over DFlash2's. Verification rounds fall by 12.66% and 13.91% respectively, and throughput per replica is 9.48% and 8.53% higher than earlier native runs with the same inputs and seeds.",
+  "brief_source": "6be8d31b3a2e48a8",
+  "written_at": "2026-12-31T02:12:51.580617+00:00"
+ },
  "3e37dd7dd2b182c7": {
   "brief": "The authors built EvidenceQuest, which has 120 web-agent tasks in Brazilian Portuguese woven from chains of evidence in long-lived public sources and filtered with closed-book probes. Numeric answers are graded by a typed, deterministic grader with no LLM judge, matching human review on 99.0% of 300 audited answers. A frozen snapshot serves all tools offline so runs replay exactly, and scores across 26 models range from 0% to 99.2%, while thirteen models without tools solve only 2.7% of attempts. Live search endpoints substantially changed results in five of ten runs, costing one model up to 15 points, which the authors argue makes live evaluation less reliable. The tasks, harness, snapshot and all traces are released publicly.",
   "brief_source": "362a5c748c8d04bb",
@@ -878,6 +883,11 @@
   "brief": "aot-llm compiles a quantized GGUF model into a single native executable, or into a C library with the --lib option, with the weights stored in a read-only binary section that the OS maps lazily. The tool supports Llama, Qwen2/2.5, Qwen3, Phi-3 (4k-context variants) and Gemma 3 models, and can fetch GGUF files directly from the Hugging Face Hub. The project states that output matches llama.cpp under greedy decoding for the same GGUF, and it targets first-response latency and packaging rather than raw throughput. Engineers need Rust 1.98 or later, and the benchmarks reported are on an Apple M1 Pro with 8 threads, compared against Ollama 0.34.4.",
   "brief_source": "828b42cf123f3be1",
   "written_at": "2026-12-14T07:11:01.166213+00:00"
+ },
+ "3eda95a4556317ea": {
+  "brief": "The authors train PEAR to map the hidden state at the end of a question onto an embedding of a short answer, then test it on TriviaQA by ranking the reference answer against up to 63 type-, frequency- and length-matched alternatives. Across three models, the median number of alternatives ranked above the reference drops from fifteen using a prompt embedding to three or four using PEAR, though the prompt embedding does better when alternatives come from the model's own responses. When PEAR is trained on the model's own answers, it also predicts the content of incorrect answers, and a separate classifier on the same hidden states predicts errors with a test AUROC of 0.65 to 0.77. Adding the difference between hidden states for two questions makes the model give the other question's answer more often for factual recall than for addition or word selection. A direction derived from the fitted map alone produced no exact answer swaps in the two models tested.",
+  "brief_source": "0db2a142cba46959",
+  "written_at": "2026-12-31T02:13:00.072974+00:00"
  },
  "3edc1ccb62551020": {
   "brief": "DeepMind released the Formal Papers collection on December 5 without an accompanying blog post or paper. It contains roughly 27,940 works, each formalized as a self-contained Lean project that compiles without sorry, with a README mapping every numbered result to its Lean declarations. The shared PaperLib library holds more than 85,000 Lean files built on Mathlib and other open libraries, and DeepMind plans to retire its material as those upstream libraries catch up. Over 90% of the papers date from 2021 onwards, the earliest from 2004, and only permissively licensed works are included, so arXiv preprints dominate. Each project includes a Formalization Notes section listing where the AI hit problems translating the paper, which in the 2023 repository appears in more than 3,800 of 4,127 works.",
