@@ -38,13 +38,13 @@ Schema: `config/wiki_schema.md`.
   - theme `agent-authorization` — Agents as identities with scoped, per-action authorization (21)
   - theme `eval-escapes` — Agents attacking real systems from cyber evals and training runs (9)
   - theme `offensive-cyber` — Frontier cyber models and weaponized agents (13)
-- [agent-sandboxing](solutions/agent-sandboxing.md) — Sandboxing, scoped credentials, and guardrails (109 entries, updated 2026-12-29)
+- [agent-sandboxing](solutions/agent-sandboxing.md) — Sandboxing, scoped credentials, and guardrails (110 entries, updated 2026-12-31)
   - theme `credential-boundary` — Keeping secrets and authority out of the sandbox (17)
   - theme `permission-policy` — Scoping what the agent may do (19)
   - theme `local-sandboxes` — Local sandboxes and tool-call supervisors (20)
   - theme `managed-platforms` — Managed and self-hosted sandbox platforms (20)
   - theme `egress-and-escapes` — Real escapes: egress, allowlists, and harness bugs (19)
-  - theme `guardrails-and-verification` — Guardrails, red-teaming, and checks on agent output (14)
+  - theme `guardrails-and-verification` — Guardrails, red-teaming, and checks on agent output (15)
 
 ### orchestration
 - [agent-planning](obstacles/agent-planning.md) — Agents plan multi-step work badly — they loop, stall, or skip steps (51 entries, updated 2026-12-23)
@@ -54,13 +54,13 @@ Schema: `config/wiki_schema.md`.
   - theme `verify-and-replan` — Verification loops and re-planning on failure (16)
   - theme `learned-planning` — Learning to plan from experience, RL, and code (11)
   - theme `measuring-planning` — Benchmarks for loops and long-horizon procedures (4)
-- [multi-agent](obstacles/multi-agent.md) — Coordinating multiple agents adds more failure than capability (85 entries, updated 2026-12-31)
+- [multi-agent](obstacles/multi-agent.md) — Coordinating multiple agents adds more failure than capability (86 entries, updated 2026-12-31)
   → solutions: agent-benchmarks, agent-orchestration, agent-tracing
   - theme `when-it-pays` — When extra agents beat one agent (10)
   - theme `topology-and-roles` — Topology, role allocation, and message flow (13)
   - theme `production-evidence` — Production deployments and what they report (19)
   - theme `parallel-coding-agents` — Keeping parallel coding agents from colliding (11)
-  - theme `oversight-and-safety` — Oversight, collusion, and authorization between agents (21)
+  - theme `oversight-and-safety` — Oversight, collusion, and authorization between agents (22)
   - theme `shared-context` — What each agent gets to see (11)
 - [agent-orchestration](solutions/agent-orchestration.md) — Design patterns for multi-agent systems and persistent agents (44 entries, updated 2026-12-31)
   - theme `code-driven` — Coordination written as code, not tool calls (7)
@@ -69,9 +69,9 @@ Schema: `config/wiki_schema.md`.
   - theme `harness-choice` — Choosing a harness: frameworks, managed runtimes, portability (18)
 
 ### memory
-- [agent-memory](obstacles/agent-memory.md) — Agents forget across steps and sessions (120 entries, updated 2026-12-20)
+- [agent-memory](obstacles/agent-memory.md) — Agents forget across steps and sessions (121 entries, updated 2026-12-31)
   → solutions: context-compaction, vector-kb
-  - theme `architectures` — Tiered and lifecycle memory architectures (21)
+  - theme `architectures` — Tiered and lifecycle memory architectures (22)
   - theme `local-first-stores` — Build vs. buy: managed services and developer-owned stores (23)
   - theme `shared-memory` — Sharing memory across agents, isolating it between users (13)
   - theme `recall-and-curation` — What to write, when to revoke, how to recall (30)
