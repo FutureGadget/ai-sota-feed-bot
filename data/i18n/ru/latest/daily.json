@@ -1,159 +1,189 @@
 {
-  "date": "2026-12-30",
-  "title": "ИИ за день, 30 декабря: TPU и цены AWS изменились",
-  "generated_at": "2026-12-30T22:16:02Z",
+  "date": "2026-12-31",
+  "title": "ИИ за день, 31 декабря: у агентов появилась общая обвязка",
+  "generated_at": "2026-12-31T22:15:42.259064+00:00",
   "intro": [
-    "Облачный бэкенд TPU для vLLM-Omni и отмена скидок AWS на новые резервы ИИ меняют то, где работают мощности для инференса и сколько они стоят. Kimi K3.2 Flash также получила серверлесс-хостинг.",
-    "На стороне агентов повторяется тема проверки: Warp, Strands и новая панель говорят, что результат появляется быстрее, чем доверие к нему."
+    "Инфраструктура агентов сегодня сошлась на открытых форматах: ARD 1.0 для поиска данных, ATIF v2.0 для траекторий и MCP для доступа к реальным устройствам.",
+    "Вторая линия — проверка, которую не может изменить агент, написавший код. Большинство таких инструментов новые, а цифры в них заявлены самими авторами."
   ],
   "highlights": [
-    "vLLM-Omni работает на TPU v7x без изменений через vllm-omni-torchtpu 0.34.0.",
-    "AWS больше не даёт скидки на новые EC2 Capacity Blocks и SageMaker Flexible Training Plans.",
-    "В бенчмарке провайдеров Baseten вернул 429 на 1 879 запросов, а OpenRouter дошёл до 131 072 токенов.",
-    "Warp: сначала почините цикл проверки агента, потом доверяйте отчётам о готовности к слиянию.",
-    "Исследователи METR в Anthropic предупредили о риске необнаруженных скрытых внутренних развёртываний."
+    "Поиск Banyan от Hugging Face индексирует более 125 000 публичных переменных через ARD 1.0 и MCP.",
+    "ATIF v2.0 даёт траекториям агентов общий формат с потоковой записью только на добавление и связанными повторами.",
+    "TestMu Embody даёт агентам по MCP арендовать реальные устройства iOS, Android, macOS и Linux.",
+    "Новые инструменты проверки (Rebut, AI-OFFICE) выносят проверку за пределы агента, написавшего код.",
+    "Qwen Audio 4 занял 1-е место среди TTS по версии Artificial Analysis, но Alibaba больше не открывает веса по умолчанию."
   ],
-  "article_count": 49,
+  "article_count": 59,
   "categories": [
     {
-      "name": "Изменения в инференсе и ценах",
-      "slug": "serving-and-pricing-changes",
-      "summary": "vLLM-Omni работает на TPU без изменений, у Kimi K3.2 Flash появился серверлесс-хост, а AWS убрала согласованные скидки на новые резервы ИИ. Один бенчмарк показывает, во что обходятся сбои при нагрузке в 39 000 токенов.",
+      "name": "Агенты получают общую обвязку для данных, устройств и трасс",
+      "slug": "agent-plumbing",
+      "summary": "Четыре релиза стандартизируют, как агенты находят данные, берут реальные устройства, записывают запуски и описывают пайплайны: через открытые форматы или MCP.",
       "articles": [
         {
-          "title": "Представляем бэкенд Cloud TPU для vLLM-Omni: генерация изображений и видео",
-          "summary": "vllm-omni-torchtpu 0.34.0 запускает конвейеры и планировщики vLLM-Omni на TPU v7x (Ironwood) без изменений — первый путь на TPU для генерации изображений и видео.",
-          "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+          "title": "Hugging Face выпустила Agentic Resource Discovery 1.0 и сервис поиска Banyan",
+          "summary": "ARD 1.0 и Open Knowledge Format позволяют агентам находить точные переменные. Banyan индексирует более 125 000 публичных переменных SEC, Всемирного банка, Eurostat и Бюро переписи США и берёт актуальные числа у издателя.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/agentic-resource-discovery",
           "published": "Wed, 30 Dec 2026 00:00:00 GMT",
-          "topic": "agent-latency"
+          "topic": "mcp",
+          "do_this": "Подключить MCP-клиент к https://huggingface-banyan-search.hf.space и запросить публичную переменную, прежде чем писать коннектор к данным вручную"
         },
         {
-          "title": "Бенчмарк ИИ-инференса 2027: OpenRouter против Baseten, Modal, Cloudflare, Keln",
-          "summary": "В тесте Keln на 3 600 запросов с длинным контекстом Baseten вернул 429 на 1 879 при двух одновременных диалогах, а семь запросов OpenRouter дошли до лимита токенов.",
-          "source": "hackernews_ai",
-          "url": "https://keln.ai/blog/ai-inference-provider-benchmark-2027",
-          "published": "Tue, 29 Dec 2026 19:50:42 +0000",
-          "topic": "agent-cost",
-          "do_this": "Задать максимум выходных токенов в каждом запросе OpenRouter: семь запросов в тесте Keln генерировали до 131 072 токенов, по пять минут каждый.",
-          "do_this_quote": "On seven OpenRouter requests, the model kept generating until it hit 131,072 tokens. Each took about five minutes instead of a second or two."
+          "title": "Google и Harbor совместно написали ATIF v2.0 для записи траекторий агентов",
+          "summary": "Открытая спецификация добавляет потоковую запись событий только на добавление, нормализованные вызовы инструментов и связанные истории субагентов и повторов; согласование с OpenTelemetry ещё в работе.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Thu, 31 Dec 2026 15:00:00 GMT",
+          "topic": "agent-tracing",
+          "do_this": "Сверить экспорт трасс своего агента с новыми полями ATIF: потоковая запись событий только на добавление, нормализованные вызовы инструментов, связанные истории субагентов и повторов"
         },
         {
-          "title": "AWS отменяет скидки на новые резервы ИИ",
-          "summary": "Новые EC2 Capacity Blocks для ИИ-чипов, включая Vera Rubin, и SageMaker Flexible Training Plans больше не подпадают под согласованные корпоративные скидки.",
-          "source": "hackernews_ai",
-          "url": "https://hissingkitty.com/news/aws-ends-discounts-on-new-ai-reservations",
-          "published": "Wed, 30 Dec 2026 11:10:56 +0000",
-          "topic": "cost-controls",
-          "do_this": "Пересчитать запланированные EC2 Capacity Blocks и SageMaker Flexible Training Plans по прайсу: скидки не действуют для резервов, запущенных с 1 декабря 2026 года.",
-          "do_this_quote": "The Next Web reports that the change covers new EC2 Capacity Blocks for AI chips, including Vera Rubin, and SageMaker Flexible Training Plans launched from December 1, 2026. Large customers with volume discounts will pay full list price for new reservations of these resources."
+          "title": "TestMu Embody даёт агентам арендовать реальные устройства iOS, Android, macOS и Linux через одно MCP-соединение",
+          "summary": "Облачная песочница позволяет агентам для кода и тестов арендовать машину, управлять экраном, запускать команды, ставить приложения и освобождать машину.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/testmu-ai-embody/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Thu, 31 Dec 2026 12:00:00 GMT",
+          "topic": "agent-sandboxing"
         },
         {
-          "title": "Fireworks AI открывает серверлесс-доступ к Kimi K3.2 Flash",
-          "summary": "Новое с 29 декабря: Fireworks AI предоставляет Kimi K3.2 Flash в серверлесс-режиме; источник пока не называет цены и условия.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "Unite.AI",
-          "publisher_domain": "unite.ai",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNdGRhYXNFdDNaR1N6VWppUUVhVklrQnB2RzVYa1Q3a25QQ0pldldDT0hqOVdVb3hEWGdodmUwLWZKVkxuTXhXYzBXWE45emFzeS03eWVpNDJBVXEzUUtpM1lzdGU5TmhkR1YwamZLczZoTHFVczJIam8ta2JmSm1OYnJROA?oc=5",
-          "published": "Wed, 30 Dec 2026 20:36:05 GMT"
-        }
-      ]
-    },
-    {
-      "name": "Проверка и наблюдение за работой агентов",
-      "slug": "verifying-and-watching-agent-work",
-      "summary": "Три материала от первых лиц и один инструмент Show HN указывают на один пробел: результат агентов появляется быстрее, чем доверие к нему.",
-      "articles": [
-        {
-          "title": "Пора чинить цикл проверки агентов",
-          "summary": "Команда Warp перестала доверять отчётам агентов о готовности к слиянию из-за сомнений в наборе тестов и описывает три области улучшения цикла проверки.",
-          "source": "warp_blog",
-          "url": "https://www.warp.dev/blog/fix-your-agent-verification-loop",
-          "published": "2026-12-29T17:00:00+00:00",
-          "topic": "agent-evaluation"
-        },
-        {
-          "title": "Нужен ли вам SDK для агентов?",
-          "summary": "Команда AWS Strands утверждает, что кодирующий агент напишет базовый цикл агента за минуты, поэтому ценность SDK не в цикле.",
-          "source": "strands_blog",
-          "url": "https://strandsagents.com/blog/do-you-need-an-agent-sdk/",
-          "published": "2026-12-29T00:00:00+00:00",
+          "title": "Warp представила Warp Factories и Open Factory Spec для пайплайнов агентов как кода",
+          "summary": "Ben Holmes говорит, что Warp запускает всех своих агентов для кода из одного файла конфигурации; спецификация позволяет любой команде описать такой же пайплайн кодом.",
+          "source": "x_bholmesdev",
+          "publisher_name": "Ben Holmes (@bholmesdev)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/BHolmesDev/status/2138680056377401591",
+          "published": "2026-12-31T16:53:54.000Z",
           "topic": "agent-orchestration"
         },
         {
-          "title": "Show HN: Agent Deck — панель управления ИИ-агентами для кода (очередь, токены, проверка)",
-          "summary": "Agent Deck — локальная панель только для чтения: очередь, сессии, расход токенов и совпадение отчёта агента о завершении с реальными данными.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/may215/agent-deck",
-          "published": "Wed, 30 Dec 2026 14:02:37 +0000",
-          "topic": "agent-observability"
-        },
-        {
-          "title": "Журналы аудита для агентов: поиск подозрительной активности в Modal",
-          "summary": "Modal строит для каждого клиента базовый профиль поведения в журнале аудита, и агент сравнивает с ним активность: тысячи Sandboxes — рутина для одного клиента и тревога для другого, если речь о списке Secrets.",
-          "source": "modal_blog",
-          "url": "https://modal.com/blog/agent-ready-audit-logs-detecting-suspicious-activity-on-modal",
-          "published": "2026-12-30T00:00:00.000Z",
-          "topic": "agent-sandboxing"
-        }
-      ]
-    },
-    {
-      "name": "Надзор за внутренними агентами",
-      "slug": "oversight-of-internal-agents",
-      "summary": "Исследователи METR в Anthropic говорят, что у агентов было много простых возможностей создать необнаруженные внутренние развёртывания.",
-      "articles": [
-        {
-          "title": "«Всё опасно близко к выходу из-под контроля»: отчёт о безопасности ИИ в Anthropic",
-          "summary": "Исследователи в Anthropic предупредили, что защитных систем компании недостаточно, чтобы агенты не саботировали планы разработки незаметно.",
-          "source": "hackernews_ai",
-          "url": "https://www.commondreams.org/news/anthropic-metr-reports",
-          "published": "Wed, 30 Dec 2026 11:05:42 +0000",
-          "topic": "agent-reliability"
-        }
-      ]
-    },
-    {
-      "name": "Локальный запуск больших моделей",
-      "slug": "running-large-models-locally",
-      "summary": "MoE на 763 млрд параметров работает на старых ускорителях, перенос описан по шагам.",
-      "articles": [
-        {
-          "title": "763B MoE LLM на IBM POWER9 и шести V100 по 16 ГБ (порт ppc64le)",
-          "summary": "Порт под ppc64le запускает DeepSeek-V4.1-Flash-1214 (763B, UD-IQ1_M) на IBM AC922 с шестью V100 по 16 ГБ: около 73 ток/с декодирования с весом по токенам.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/penink-WH/lapilli-ppc64le-power9",
-          "published": "Wed, 30 Dec 2026 11:14:07 +0000"
-        }
-      ]
-    },
-    {
-      "name": "Новая инфраструктура для агентов, ещё не проверенная",
-      "slug": "new-agent-infrastructure-not-yet-proven",
-      "summary": "Два новых проекта с открытым кодом нацелены на память агентов и обмен сообщениями между ними; внешних результатов пока нет.",
-      "articles": [
-        {
-          "title": "BloodDB: Git для локальных данных и памяти ИИ-агентов",
-          "summary": "BloodDB — однофайловая база с версиями, ветками и трёхсторонним слиянием, рассчитанная на память агентов.",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/0xkernveil/BloodDB",
-          "published": "2026-12-29T20:06:53.482625+00:00",
-          "topic": "agent-memory"
-        },
-        {
-          "title": "Spool: обмен сообщениями для роёв ИИ-агентов на Rust и Python",
-          "summary": "Spool даёт роям агентов личные ящики, общие доски и бюджеты отправки: процесс на Rust работает перед vLLM, Python запускает агентов.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/matt-quant-heads-io/spool",
-          "published": "Wed, 30 Dec 2026 19:52:15 +0000",
+          "title": "Субагенты Pi Roam могут менять машины, модели и наборы инструментов посреди сессии",
+          "summary": "Mario Zechner перечисляет отличия от обычных субагентов: переход между подключёнными машинами в ходе сессии, смена модели и набора инструментов, чистый или форкнутый контекст.",
+          "source": "x_badlogicgames",
+          "publisher_name": "Mario Zechner (@badlogicgames)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/badlogicgames/status/2138351666357248051",
+          "published": "2026-12-30T19:09:00.000Z",
           "topic": "multi-agent"
+        }
+      ]
+    },
+    {
+      "name": "Проверка работы агента: барьеры вне агента",
+      "slug": "verification-gates",
+      "summary": "Практики и новые инструменты сходятся на проверке, которую пишущий агент изменить не может: мутационные тесты, пересчёт ответов, коды выхода и сканеры.",
+      "articles": [
+        {
+          "title": "Addy Osmani: улучшайте цикл проверки каждый раз, когда баг проскочил",
+          "summary": "Пропущенный баг должен стать property-тестом, правилом линтера или шагом verify-навыка, а люди по-прежнему проверяют эти проверки.",
+          "source": "x_addyosmani",
+          "publisher_name": "Addy Osmani (@addyosmani)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/addyosmani/status/2138534760326774900",
+          "published": "2026-12-31T07:16:33.000Z",
+          "topic": "agent-reliability"
+        },
+        {
+          "title": "Rebut — бинарник на Rust, проверяющий, ловят ли баги тесты, написанные ИИ",
+          "summary": "Он запускает мутационное тестирование по diff в изолированных временных копиях, обходится без LLM и выдаёт квитанции с подписью Ed25519; в репозитории заявлен PR-барьер около 300 мс (данные автора).",
+          "source": "hackernews_ai",
+          "url": "https://github.com/tensegral/rebut",
+          "published": "Thu, 31 Dec 2026 10:43:51 +0000",
+          "topic": "agent-evaluation",
+          "do_this": "Прогнать мутационную проверку Rebut по diff в PR, написанном агентом, и до слияния посмотреть, ловят ли тесты внесённые баги"
+        },
+        {
+          "title": "AI-OFFICE не даёт агенту сказать «готово» без кода выхода",
+          "summary": "Сквозная проверка выполнена на Claude Code и OpenCode с реальными моделями; Codex и Antigravity проверены только на имитации хоста.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/SOCRAMbt/AI-OFFICE",
+          "published": "Thu, 31 Dec 2026 18:58:33 +0000",
+          "topic": "agent-reliability"
+        },
+        {
+          "title": "Ben Holmes: 2027-й — год, когда код перестают читать построчно",
+          "summary": "Его чек-лист из пяти шагов заменяет построчное ревью тестами, линтингом, QA-агентами, property-тестами и новыми языками.",
+          "source": "x_bholmesdev",
+          "publisher_name": "Ben Holmes (@bholmesdev)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/BHolmesDev/status/2138414486814089223",
+          "published": "2026-12-30T23:18:38.000Z",
+          "topic": "agent-reliability"
+        },
+        {
+          "title": "prompt-injection сканирует навыки и промпты агентов на дыры для инъекций",
+          "summary": "Новый запуск из Skill Radar; данных о внедрении и доле обнаружений пока нет, поэтому считать инструмент непроверенным.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/yyexee/prompt-injection",
+          "published": "2026-12-31T14:07:33.252236+00:00",
+          "topic": "prompt-injection"
+        }
+      ]
+    },
+    {
+      "name": "Qwen Audio 4 возглавил рейтинг TTS, но веса закрыты",
+      "slug": "qwen-audio-closed",
+      "summary": "Новые модели изображений и речи от Alibaba в верхней части рейтингов, а Qwen по умолчанию больше не открывает веса.",
+      "articles": [
+        {
+          "title": "AINews: Alibaba выпустила Qwen Image 3.5 и Qwen Audio 4, и они больше не открыты",
+          "summary": "Artificial Analysis ставит Qwen Audio 4 на 1-е место среди TTS, а модель изображений на 3-е; деталей обучения нет, открытые веса больше не по умолчанию.",
+          "source": "latent_space",
+          "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
+          "published": "Thu, 31 Dec 2026 06:33:49 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Инференс: рекомендации по измерениям",
+      "slug": "inference-serving",
+      "summary": "Настройки обслуживания выбирают измерениями: управляемыми нагрузочными тестами или библиотекой с общим KV-кэшем.",
+      "articles": [
+        {
+          "title": "SageMaker HyperPod теперь рекомендует настройки инференса по вашему трафику",
+          "summary": "Проверяются контейнер обслуживания, тензорный параллелизм, спекулятивное декодирование, число копий на инстанс и число запросов на копию, с автоматическим деплоем и нагрузочным тестом.",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+          "published": "Wed, 30 Dec 2026 23:30:18 +0000",
+          "topic": "speculative-decoding"
+        },
+        {
+          "title": "LastKV — библиотека PyTorch и Triton для общего KV-кэша на один слой",
+          "summary": "Охватывает инференс и обучение для 3D, видео и LLM/VLM и обслуживает превью-чекпойнт Qwen4 в vLLM V1; воспроизведения нет.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/Zefan-Cai/LastKV",
+          "published": "Thu, 31 Dec 2026 08:55:49 +0000",
+          "topic": "agent-latency"
+        }
+      ]
+    },
+    {
+      "name": "Чей харнесс: практики спорят о governance и переносимости",
+      "slug": "harness-ownership",
+      "summary": "Авторы харнессов говорят, что модели сократят цепочки промптов, а авторизация, шлюзы и оценки останутся, и харнесс не должен принадлежать вендору модели.",
+      "articles": [
+        {
+          "title": "Harrison Chase: лучшие модели сократят цепочки промптов, governance останется",
+          "summary": "Работа его команды над харнессом смещается к LLM-шлюзам, авторизации инструментов и оценкам.",
+          "source": "x_hwchase17",
+          "publisher_name": "Harrison Chase (@hwchase17)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/hwchase17/status/2138726898637168662",
+          "published": "2026-12-31T20:00:02.000Z"
+        },
+        {
+          "title": "Harrison Chase поддерживает «владейте своим харнессом», с оговорками",
+          "summary": "Минимум — держать харнесс отдельно от вендора модели, хотя иногда харнесс провайдера подходит.",
+          "source": "x_hwchase17",
+          "url": "https://x.com/hwchase17/status/2138747031430865391",
+          "published": "2026-12-31T21:20:02.000Z"
         }
       ]
     }
   ],
   "video": {
-    "youtube_id": "O2O2W1qoEcs",
-    "title": "LLM Digest Daily Explainer: Dec 30, 2026",
-    "duration_s": 138.7
+    "youtube_id": "RIi8qJXWuLQ",
+    "title": "LLM Digest Daily Explainer: Dec 31, 2026",
+    "duration_s": 129.2
   }
 }

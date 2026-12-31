@@ -5,83 +5,71 @@ Focus: AI Platform Engineering
 ## 1. Open Factory Spec: The open format for defining software factories as code
 - Type: opinion | Source: x_bholmesdev
 - URL: https://x.com/BHolmesDev/status/2138680056377401591
-- Score: 4.223 | Reliability: 1.0
+- Score: 4.065 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, eval.
 
-## 2. picgrep: Grep for local images in Rust — search by objects, layout, OCR & CLIP for terminals and AI agents
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/sunmodza/picgrep
-- Score: 4.163 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 3. > Better models will shrink prompt chains while governance stays
+## 2. > Better models will shrink prompt chains while governance stays
 - Type: opinion | Source: x_hwchase17
 - URL: https://x.com/hwchase17/status/2138726898637168662
-- Score: 4.067 | Reliability: 1.0
+- Score: 3.906 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, harness, eval.
 
-## 4. antigravity-jailbreak: Antigravity破甲 — Antigravity 破甲层：原生 hooks 做提示词注入、审批放行、强制续跑，附 CLI / 面板 / 一键还原
+## 3. codex-pojia: codex 破甲 — 选客户端 → 选提示词模板 → 开启：Codex / Claude Code / Cursor 一键破甲，桌面版 + CLI + 技能包
 - Type: news | Source: skill_radar_launches
-- URL: https://github.com/hawerjamon/antigravity-jailbreak
-- Score: 3.865 | Reliability: 1.0
+- URL: https://github.com/casoukmilert/codex-pojia
+- Score: 3.658 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, codex, claude code.
+
+## 4. i've also done a lot of improvements to pi-roam-voice today
+- Type: opinion | Source: x_badlogicgames
+- URL: https://x.com/badlogicgames/status/2138675951751905699
+- Score: 3.464 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 5. 2027 is off to an exciting start! and it's only going to get better from here.
-- Type: opinion | Source: x_poteto
-- URL: https://x.com/poteto/status/2138741377047372157
-- Score: 3.559 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
+## 5. Momentum Visual Margin for Mitigating Hallucinations in Diffusion Multimodal Large Language Models
+- Type: paper | Source: arxiv_llm_reliability
+- URL: http://arxiv.org/abs/2612.48331v1
+- Score: 2.643 | Reliability: 1.0
+- Why it matters: 
 
-## 6. How Booking.com Is Moving to an Agentic SDLC | Valerio Panzica
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/A-exnW0115U
-- Score: 2.754 | Reliability: 0.818
-- Why it matters: Matches feed focus: agentic, software delivery.
+## 6. Task-Bound, Claim-Rich Authentication for Agent-to-Agent Communication
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.48473v1
+- Score: 2.631 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
-## 7. Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data
-- Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/agentic-resource-discovery
-- Score: 2.45 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic.
-
-## 8. How Robust are Diffusion Classifiers to Data Poisoning Attacks?
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.48958v1
-- Score: 2.354 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 9. Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution
+## 7. Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search
 - Type: news | Source: infoq_ai_ml
-- URL: https://www.infoq.com/presentations/apache-fluss-streamhouse-streaming-lakehouse/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 2.27 | Reliability: 1.0
-- Why it matters: 
+- URL: https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
+- Score: 2.223 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
 
-## 10. 5 Questions Engineering Leaders Should Ask to Drive ROI
-- Type: news | Source: langchain_blog
-- URL: https://www.langchain.com/blog/engineering-leaders-roi
-- Score: 2.195 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 11. Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform
-- Type: news | Source: aws_ml_blog
-- URL: https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/
-- Score: 2.144 | Reliability: 1.0
-- Why it matters: 
-
-## 12. Do you still need an agent SDK?
+## 8. Do you still need an agent SDK?
 - Type: news | Source: strands_blog
 - URL: https://strandsagents.com/blog/do-you-need-an-agent-sdk/
-- Score: 2.072 | Reliability: 1.0
+- Score: 2.046 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 13. codex 0.181.0-alpha.27
+## 9. Full-Duplex Tool Calling with MiniCPM-o 5.5 on vLLM-Omni
+- Type: news | Source: vllm_blog
+- URL: https://vllm.ai/blog/2026-12-29-minicpm-o-5-5
+- Score: 2.039 | Reliability: 1.0
+- Why it matters: 
+
+## 10. Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform
+- Type: news | Source: aws_ml_blog
+- URL: https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/
+- Score: 2.028 | Reliability: 1.0
+- Why it matters: 
+
+## 11. codex 0.181.0-alpha.31
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.27
-- Score: 0.987 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.31
+- Score: 0.995 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 14. Release 2.76.0 corresponding to NGC container 26.12
+## 12. Release 2.76.0 corresponding to NGC container 26.12
 - Type: release | Source: triton_releases
 - URL: https://github.com/triton-inference-server/server/releases/tag/v2.76.0
-- Score: 0.666 | Reliability: 1.0
+- Score: 0.665 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
