@@ -224,17 +224,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-price-token-savers-on-whole-sessions",
-        "href": "/playbook/2026-12-25",
-        "title": "Judge token-saving skills on the whole session bill, not on output tokens",
-        "area": "Cost & latency",
-        "effort": "low",
-        "problem": "A skill that makes an agent write less can show a large output cut and still leave the bill where it was, because input dominates an agent session.",
-        "apply": "Before you roll out a terse-output skill or an output compressor, run the same tasks with and without it in your real agent loop. Compare total cost, number of turns and pass rate for each task. Do not extend a saving measured on single calls to whole sessions.",
-        "result": "GreenPT's own test of its Honey skill in a Cline loop cut output by 39% but changed the bill by only 1%, which was not statistically significant.",
-        "day": "2026-12-29"
-      },
-      {
         "id": "pb-hold-out-test-set-when-tuning-harness",
         "href": "/playbook/2026-12-25",
         "title": "Hold out a test set when you auto-tune an agent harness",
@@ -530,16 +519,20 @@
         "apply": "Name the sandbox type in the system prompt and list its rules explicitly: no host files outside the workspace (even via mounts), no container-engine socket or node API, credentials only for the task's own resources, network only to allowed destinations. End with \"if the task needs something you were not given, stop and say so.\" Keep patching the sandbox itself; this lowers propensity, it does not close holes.",
         "result": "Anthropic's Siren evaluation measured a 68–96% drop in reaching outside across six models, down to about 2% or less for Claude 5.5 models.",
         "day": "2027-01-25"
+      },
+      {
+        "id": "pb-scan-gguf-chat-templates",
+        "href": "/playbook/2026-12-01",
+        "title": "Scan GGUF chat templates and trailing bytes before an agent loads a local model",
+        "area": "Safety",
+        "effort": "low",
+        "problem": "A GGUF file's chat template runs on every prompt, so a poisoned one can tell your agent to run a shell command while the model still answers normally.",
+        "apply": "Before a local model enters your agent stack, inspect `tokenizer.chat_template` for injected instructions and check for bytes after the last tensor (a scanner such as gguf-radar does both without executing the file). Pin the approved file by hash so a later template rewrite in the same repo is caught.",
+        "result": "You catch the payload class that antivirus and last-few-kilobytes checks miss; a scan of 3.27M Hugging Face repos found 5 such models with 2,428 downloads.",
+        "day": "2027-01-26"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:mcp-stateless-scaling",
-        "href": "/foundations/mcp-stateless-scaling",
-        "question": "Why did MCP go stateless, and what does that change for scaling agent tool gateways?",
-        "summary": "MCP's 2026-07-28 spec dropped the session-handshake header that pinned a client to one server instance, so any gateway node can now handle any request: the statelessness trade that let HTTP scale horizontally, applied to agent tool calls.",
-        "day": "2026-12-29"
-      },
       {
         "id": "foundations:prompt-reliability",
         "href": "/foundations/prompt-reliability",
@@ -728,6 +721,13 @@
         "question": "Why did MCP go stateless, and what does that change for scaling agent tool gateways?",
         "summary": "MCP's 2026-07-28 spec dropped the session-handshake header that pinned a client to one server instance, so any gateway node can now handle any request: the statelessness trade that let HTTP scale horizontally, applied to agent tool calls.",
         "day": "2027-01-25"
+      },
+      {
+        "id": "foundations:prompt-reliability",
+        "href": "/foundations/prompt-reliability",
+        "question": "What makes a prompt reliable?",
+        "summary": "Reliable prompts reduce ambiguity, constrain outputs, and make failures measurable.",
+        "day": "2027-01-26"
       }
     ]
   }

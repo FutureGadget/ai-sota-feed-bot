@@ -204,6 +204,11 @@
   "brief_source": "52d2ec033b28d30b",
   "written_at": "2026-12-12T09:10:18.950045+00:00"
  },
+ "7383b16ce4cbe0b3": {
+  "brief": "Teams serving large language models on HyperPod previously had to tune five settings by hand through repeated deploy, load test and redeploy cycles, which took over an hour for three configurations in the authors' Llama-3.2-3B-Instruct runs. The recommendation job now tests candidate containers, tensor parallelism degrees and batch sizes against a goal of maximum throughput, lower time to first token, or lower cost, applying EAGLE 3 speculative decoding or kernel tuning as the goal requires. Each candidate is benchmarked with NVIDIA AIPerf on a node the job temporarily adds to the HyperPod cluster, and measurements disturbed by other workloads are discarded. The job returns a ranked list of recommendations with supporting measurements, and it saves a measured Kubernetes Deployment and Service, plus an InferenceEndpointConfig when the cluster runs the HyperPod inference operator, so engineers no longer write these manifests by hand.",
+  "brief_source": "99c9e9f06e834176",
+  "written_at": "2026-12-31T00:09:32.317831+00:00"
+ },
  "73b51fb80c027f6c": {
   "brief": "The paper observes that LLM agents using tools can fail mid-trajectory when a tool times out, returns a malformed response, or gives inconsistent content, and that prior tool-use training assumes reliable responses. It introduces an operational taxonomy of these interruptions covering runtime execution, response integrity, and content consistency. Based on this taxonomy, the authors present TRIAL, an interruption-aware reinforcement learning framework that trains models on controlled interruptions alongside clean tool-use trajectories. Across three model scales and five benchmarks, TRIAL reportedly scores higher on average than base models and GRPO baselines, recovers from perturbations more often, and adds fewer extra interaction steps. The authors also report that TRIAL-trained models keep their general-task performance on seven out-of-domain benchmarks.",
   "brief_source": "2c5f1e4cb645e8bd",

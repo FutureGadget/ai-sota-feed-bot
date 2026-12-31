@@ -260,18 +260,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-price-token-savers-on-whole-sessions",
-        "href": "/playbook/2026-12-25",
-        "localized_href": "/zh-tw/playbook/2026-12-25",
-        "title": "以整個工作階段的帳單，而非輸出 token，來評判節省 token 的技能",
-        "area": "Cost & latency",
-        "effort": "low",
-        "problem": "讓代理少寫內容的技能，輸出量可能大幅下降，帳單卻幾乎沒變，因為代理工作階段的成本主要來自輸入。",
-        "apply": "在推出精簡輸出技能或輸出壓縮器之前，先在實際的代理迴圈中，以有無該工具兩種條件執行相同任務。針對每項任務比較總成本、回合數與通過率。不要把單次呼叫量到的節省幅度套用到整個工作階段。",
-        "result": "GreenPT 自行測試其 Honey 技能在 Cline 迴圈中的表現，輸出減少 39%，但帳單僅變動 1%，在統計上不顯著。",
-        "day": "2026-12-29"
-      },
-      {
         "id": "pb-hold-out-test-set-when-tuning-harness",
         "href": "/playbook/2026-12-25",
         "localized_href": "/zh-tw/playbook/2026-12-25",
@@ -594,17 +582,21 @@
         "apply": "在系統提示詞中指明沙箱類型，並明確列出規則：工作區以外不得存取主機檔案（包含透過掛載）、不得使用容器引擎 socket 或節點 API、憑證僅限任務本身的資源、網路僅能連到允許的目的地。最後加上「若任務需要你未獲提供的東西，請停止並說明」。仍需持續修補沙箱本身；這只能降低傾向，並不能封住漏洞。",
         "result": "Anthropic 的 Siren 評估顯示，六個模型向外伸手的情況減少 68–96%，Claude 5.5 模型降到約 2% 或更低。",
         "day": "2027-01-25"
+      },
+      {
+        "id": "pb-scan-gguf-chat-templates",
+        "href": "/playbook/2026-12-01",
+        "localized_href": "/zh-tw/playbook/2026-12-01",
+        "title": "在代理載入本地模型前，先掃描 GGUF 聊天模板與尾端位元組",
+        "area": "Safety",
+        "effort": "low",
+        "problem": "GGUF 檔案的聊天模板會在每次提示時執行，因此遭投毒的模板可以指示代理執行 shell 指令，而模型仍照常回答。",
+        "apply": "在本地模型進入代理堆疊前，檢查 `tokenizer.chat_template` 是否含有被注入的指令，並檢查最後一個張量之後是否有多餘位元組（gguf-radar 這類掃描器兩者都能做到，且不會執行該檔案）。以雜湊值固定已核准的檔案，這樣同一儲存庫日後改寫模板時就能被發現。",
+        "result": "這能抓到防毒軟體與只檢查最後幾 KB 的做法會漏掉的酬載類型；對 327 萬個 Hugging Face 儲存庫的掃描發現 5 個這類模型，下載次數共 2,428 次。",
+        "day": "2027-01-26"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:mcp-stateless-scaling",
-        "href": "/foundations/mcp-stateless-scaling",
-        "localized_href": "/zh-tw/foundations/mcp-stateless-scaling",
-        "question": "MCP 為何走向無狀態？這對擴展 AI 代理工具閘道有何影響？",
-        "summary": "MCP 2026-07-28 規格移除了將用戶端綁定到單一伺服器執行個體的工作階段握手標頭，因此任何閘道節點現在都能處理任何請求：這正是讓 HTTP 得以水平擴展的無狀態取捨，如今套用在 AI 代理的工具呼叫上。",
-        "day": "2026-12-29"
-      },
       {
         "id": "foundations:prompt-reliability",
         "href": "/foundations/prompt-reliability",
@@ -820,6 +812,14 @@
         "question": "MCP 為何走向無狀態？這對擴展 AI 代理工具閘道有何影響？",
         "summary": "MCP 2026-07-28 規格移除了將用戶端綁定到單一伺服器執行個體的工作階段握手標頭，因此任何閘道節點現在都能處理任何請求：這正是讓 HTTP 得以水平擴展的無狀態取捨，如今套用在 AI 代理的工具呼叫上。",
         "day": "2027-01-25"
+      },
+      {
+        "id": "foundations:prompt-reliability",
+        "href": "/foundations/prompt-reliability",
+        "localized_href": "/zh-tw/foundations/prompt-reliability",
+        "question": "什麼讓提示詞可靠？",
+        "summary": "可靠的提示詞能減少歧義、約束輸出，並讓失敗情況可以被衡量。",
+        "day": "2027-01-26"
       }
     ]
   }
