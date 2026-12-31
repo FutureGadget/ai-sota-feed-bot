@@ -679,6 +679,11 @@
   "brief_source": "a4b56edd89a7a242",
   "written_at": "2026-12-09T08:10:46.892927+00:00"
  },
+ "ef8c013fd8ebe2bf": {
+  "brief": "這個概念驗證專案仿照作業系統微核心的設計，讓本機執行的開放權重模型 Qwen 2.5 14B 4-bit（透過 Apple MLX）在不使用前沿 API、不微調權重、也不依賴重複提示詞前綴的情況下，達成 100% 政策合規。作者不重新訓練權重，因為權重會在合約變更後過時，而是在開機時透過 Model Context Protocol (MCP) 擴充模型的主動推理。測試涵蓋 5 個跨部門營運情境（The Creswell Grand Theatre），在 Apple MacBook Pro（M5 Pro、48GB 統一記憶體）上完全離線執行，並以 HF_HUB_OFFLINE=1 與僅限 loopback 的 socket 限制強制隔離網路。程式結束時會關閉 mlx_lm.server 與 FastAPI UI，把統一記憶體全數還給 macOS。專案採 MIT 授權，微核心模式、MCP 閘控架構與反事實測試框架皆可調整後用於其他領域。",
+  "brief_source": "2ba12e369de171c4",
+  "written_at": "2026-12-31T16:11:00.049171+00:00"
+ },
  "ef8ccc98d0a5f868": {
   "brief": "文章指出，資料表終究需要保留規則：法規如 GDPR 限制個資的保存期限，過期資料也會增加儲存成本，並干擾分析師與 AI 代理的查詢。傳統做法需為每張表撰寫排程的 DELETE 作業與 VACUUM，大規模下形同另一套管線。Auto-TTL 是 Databricks Unity Catalog 受管資料表的一行式保留政策，由 Predictive Optimization 在背景刪除過期資料列並清除儲存中的檔案，支援受管 Delta Lake 表、受管 Apache Iceberg™ 表及 Apache Spark™ Declarative Pipelines 的串流資料表。政策包含以天數表示的到期期限，以及 DATE、TIMESTAMP 或 TIMESTAMP_NTZ 類型的時間欄位。由於 DELETE 與 VACUUM 為非同步執行，各自最多可能延遲三天，加上預設七天的已刪除檔案保留期，資料並不會在第 30 天就從儲存中消失。",
   "brief_source": "17d6763f9827cfb2",
