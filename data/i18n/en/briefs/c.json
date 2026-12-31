@@ -469,6 +469,11 @@
   "brief_source": "eb4b11f5f9b288fe",
   "written_at": "2026-12-19T04:10:19.569959+00:00"
  },
+ "c8d01062009b7ac6": {
+  "brief": "The paper addresses the high inference cost of diffusion vision-language models, which reprocess many visual tokens at each denoising step. It introduces Residual Visual Compression (ReVC), which keeps Step 1 at full resolution and estimates the logit residual from a single compressed reference forward pass, then reuses that residual across later steps while compressed tokens track context updates. The authors report that across four dVLMs and nine benchmarks, ReVC improves accuracy by 17.7% relative to RedVTP at 90% nominal compression, retaining 97.5% of full-resolution accuracy at a 2.71x speedup. On long-sequence generation, it reports the lowest hallucination and highest recall among compared compressors, with 94.5% final-answer retention at 1.96x to 2.02x speedup. For engineers, the method requires no retraining and changes only how compressed decoding is performed.",
+  "brief_source": "552dfc0d08e9543b",
+  "written_at": "2026-12-31T03:12:20.902884+00:00"
+ },
  "c8d1baed801868e0": {
   "brief": "The authors translated the 541 English IFEval prompts into Moroccan Darija using Gemma, then a native speaker reviewed them and kept 520 prompts covering 778 instructions across 25 types. The reviewer revised task requirements and adapted seven checker implementations, and recognizing the Arabic comma changed 42 instruction outcomes on fixed answers. On this benchmark, Gemma 4 31B passed every strict check on 465 prompts (89.42%) while Ministral 3 8B passed 202 (38.85%). The scores only measure compliance with automatically checked requirements, so factual accuracy, helpfulness and naturalness remain largely unassessed. Engineers evaluating Darija instruction following should note that a single reviewer made the final decisions and that model outputs informed some revisions.",
   "brief_source": "fc4147d3bb8dc6d1",
