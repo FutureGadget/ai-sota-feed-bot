@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-tw">
+<html lang="zh-tw" data-editorial-opened="/topic/agent-latency">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -300,6 +300,27 @@
     .guide-body ul { padding-left:1.2rem; }
     .guide-body > :last-child { margin-bottom:0; }
 
+    /* The pattern catalog: each pattern drawn as steps, side-by-side agents stacked. */
+    .topic-patterns { margin-top:2.2rem; }
+    .pattern-nav { margin:1.2rem 0 0; padding:.95rem 1.2rem 1rem; list-style:none; border:1px solid var(--border);
+      border-radius:12px; background:var(--brief-wash); display:grid; gap:.7rem; }
+    .pattern-nav li { font-size:.9375rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .pattern-nav span { display:block; font-weight:650; }
+    .pattern-nav a { display:inline-block; margin-right:.9rem; }
+    .pattern-group { margin-top:2.2rem; }
+    .pattern-group > h3 { margin:0 0 .35rem; font-size:1.4rem; font-weight:650; line-height:calc(1.25 + var(--lead, 0)); }
+    .pattern-group > p { margin:0 0 1rem; color:var(--muted); line-height:calc(1.6 + var(--lead, 0)); }
+    .pattern { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .pattern h4 { margin:0 0 .7rem; font-size:1.15rem; font-weight:650; line-height:calc(1.35 + var(--lead, 0)); }
+    .flow { margin:0 0 .8rem; padding:0; list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 0; }
+    .flow-step { display:flex; flex-direction:column; gap:.3rem; position:relative; }
+    .flow-step + .flow-step { margin-left:1.7rem; }
+    .flow-step + .flow-step::before { content:"→"; position:absolute; left:-1.35rem; top:50%; transform:translateY(-50%); color:var(--muted); }
+    .flow-step span { padding:.25rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--brief-wash);
+      font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-align:center; }
+    .pattern-sources { margin:.7rem 0 0; font-size:.875rem; line-height:calc(1.5 + var(--lead, 0)); color:var(--muted); }
+    .flow-repeat { margin:-.3rem 0 .8rem; font-size:.875rem; color:var(--muted); }
+
     /* Findings: the newest by title, then every entry grouped by theme. */
     .topic-findings { margin:2.6rem 0 0; }
     .topic-findings > .wiki-latest a { font-weight:450; }
@@ -417,7 +438,6 @@
     </header>
 
     <section id="recap">
-      <p class="muted translation-behind">這份譯文比英文頁面舊。 <a href="/topic/agent-latency" hreflang="en">閱讀最新的英文頁面</a></p>
       <section class="wiki-hero"><p class="wiki-kicker"><a href="/map">Agent Know-How</a></p><h1 class="wiki-headline">代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴</h1><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-latency">Latency</a><span class="sep">·</span>active<span class="sep">·</span>105 entries<span class="sep">·</span>109 sources<span class="sep">·</span>updated 2026-12-30</p></section>
       <!-- range is included in the custom hero -->
 
@@ -557,7 +577,7 @@
 <p>其設計取向是：「模型是一套工作流程，而不只是一組權重。」該工作流程會擷取資料、計算特徵、執行推論並進行後處理，使用者程式碼也隨之一併發布。</p>
 <p>在一項 CPU 推薦基準測試中，程序內 JNI 推論在每秒 120 筆請求的負載下，可維持每秒 89 筆（p99 為 7,850 ms，錯誤率 1.7%）。同機部署的容器則處理了每秒 119 筆（p99 為 1,130 ms，無錯誤）。講者表示，這只是針對單一工作負載的結果，並非排名。自行代管的上限為單一八 GPU 節點，約 300B 參數。</p>
 <p>對開發者而言，延遲預算取決於整個工作流程，而非推論引擎。</p></div><ul class="entry-sources"><li><a href="/story/371064e1a9f2a65e">Netflix at QCon AI NY 2026: One Infrastructure, Every Model</a></li></ul></article><article class="wiki-entry" id="2026-12-21-gpt-live-12-video-delegation"><p class="entry-meta"><time datetime="2026-12-21">Dec 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-21-gpt-live-12-video-delegation">GPT-Live-1.2 為持續運作的語音前端加入影片與委派工作功能</a></h4><div class="entry-body"><p>GPT-Live-1.2 將 GPT-Live 的音訊架構擴展到影片。其前端能看、聽、說，並將請求交給後端推理模型處理。前端無法直接存取工具。</p>
-<p><code>speech_eagerness</code> 設定可控制即時模型介入對話的積極程度。對 AI 代理平台而言，該模型可負責互動，應用程式則將請求委派給後端。</p></div><ul class="entry-sources"><li><a href="/story/cf7ad457584481b0">[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-orchestration">Orchestration patterns: topologies, handoffs, and harnesses</a></p></article><article class="wiki-entry" id="2026-12-20-alice-full-duplex-voice-runtime"><p class="entry-meta"><time datetime="2026-12-20">Dec 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-20-alice-full-duplex-voice-runtime">ALICE 在語音使用者讓出發言權前暫緩外部寫入</a></h4><div class="entry-body"><p>Project Alicization 技術報告描述了 ALICE，這是一個開源的全雙工語音執行環境，會以推測方式草擬語音，在使用者讓出發言權前延後外部寫入，並透過 ACP 將較長的工作委派給程式開發代理。作者回報在有回應的輪次中，首次音訊的中位數為 0.589 秒，在 Full-Duplex-Bench 上的打斷回應率為 90.5%；這些是技術報告中的自行回報結果。此控制模式對語音代理很重要：若執行中的工具仍可能改變外部狀態，光是打斷音訊並不夠。</p></div><ul class="entry-sources"><li><a href="/story/0444b0eba294ceaf">Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech</a></li></ul></article><details class="topic-more"><summary>Show 9 earlier entries</summary><article class="wiki-entry" id="2026-12-10-amphionlive-full-duplex-delegation"><p class="entry-meta"><time datetime="2026-12-10">Dec 10, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-10-amphionlive-full-duplex-delegation">AmphionLive 將常駐的語音前端與非同步後端代理結合，每 80 ms 判斷一次對話輪替</a></h4><div class="entry-body"><p><strong>AmphionLive</strong> 是一款開源的全雙工語音代理，包含資料、模型，以及可接入 Claude Code、Codex CLI、Pi 與 DeepSeek Harness 的 harness。</p>
+<p><code>speech_eagerness</code> 設定可控制即時模型介入對話的積極程度。對 AI 代理平台而言，該模型可負責互動，應用程式則將請求委派給後端。</p></div><ul class="entry-sources"><li><a href="/story/cf7ad457584481b0">[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-orchestration">Design patterns for multi-agent systems and persistent agents</a></p></article><article class="wiki-entry" id="2026-12-20-alice-full-duplex-voice-runtime"><p class="entry-meta"><time datetime="2026-12-20">Dec 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-20-alice-full-duplex-voice-runtime">ALICE 在語音使用者讓出發言權前暫緩外部寫入</a></h4><div class="entry-body"><p>Project Alicization 技術報告描述了 ALICE，這是一個開源的全雙工語音執行環境，會以推測方式草擬語音，在使用者讓出發言權前延後外部寫入，並透過 ACP 將較長的工作委派給程式開發代理。作者回報在有回應的輪次中，首次音訊的中位數為 0.589 秒，在 Full-Duplex-Bench 上的打斷回應率為 90.5%；這些是技術報告中的自行回報結果。此控制模式對語音代理很重要：若執行中的工具仍可能改變外部狀態，光是打斷音訊並不夠。</p></div><ul class="entry-sources"><li><a href="/story/0444b0eba294ceaf">Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech</a></li></ul></article><details class="topic-more"><summary>Show 9 earlier entries</summary><article class="wiki-entry" id="2026-12-10-amphionlive-full-duplex-delegation"><p class="entry-meta"><time datetime="2026-12-10">Dec 10, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-10-amphionlive-full-duplex-delegation">AmphionLive 將常駐的語音前端與非同步後端代理結合，每 80 ms 判斷一次對話輪替</a></h4><div class="entry-body"><p><strong>AmphionLive</strong> 是一款開源的全雙工語音代理，包含資料、模型，以及可接入 Claude Code、Codex CLI、Pi 與 DeepSeek Harness 的 harness。</p>
 <ul><li><strong>分工：</strong>小型 Thinker-Talker 前端（1.7B、4B 或 9B，以 LoRA 從公開 LLM 調整而成）負責對話，並每 80 ms 做出輪替與插話（barge-in）判斷。後端 LLM 代理則以非同步方式執行工具呼叫。</li><li><strong>效果：</strong>使用者能聽到任務進度、隨時打斷，或在代理說話的同時引導正在執行的任務；說話、工具呼叫與聆聽並行運作。</li><li><strong>資料：</strong>EmiliaDuplex，共 5.58 萬小時生成的雙聲道對話，內含非同步委派。</li></ul>
 <p>作者表示，9B 模型在工具使用方面領先已評估的開放全雙工模型。對開發者而言，語音代理將說話迴圈與工作迴圈解耦，藉此隱藏工具延遲，與程式開發 harness 採用的重疊執行模式相同。</p></div><ul class="entry-sources"><li><a href="/story/f05233fd116c8057">AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent</a></li></ul></article><article class="wiki-entry" id="2026-11-24-nightwatch-proactive-perception"><p class="entry-meta"><time datetime="2026-11-24">Nov 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-24-nightwatch-proactive-perception">一個 0.8B 的監看模型盯著畫面，使電腦操作代理的非推理等待時間減少 33%</a></h4><div class="entry-body"><p><em>NightWatch</em> 將電腦操作 VLM 代理與一個 <strong>0.8B</strong> 的監控模型搭配，後者會串流介面狀態，讓主代理不必再以固定間隔休眠，或反覆截圖來確認頁面是否載入完成。它在 OSWorld 上將非推理的實際耗時縮短 <strong>33%</strong>，並將 DynaCU-Bench 成功率從 <strong>39.5% 提升至 44.2%</strong>。</p>
 <p>對開發者而言：電腦操作代理的許多延遲來自等待，而非推論。一個小而便宜、能在介面就緒時發出訊號的監看程式，不必改動主模型即可挽回這些時間。</p></div><ul class="entry-sources"><li><a href="/story/271d24131ba5b79a">Don&#x27;t Sleep, Keep Watch: Proactive Perception for Computer-Use Agents</a></li></ul></article><article class="wiki-entry" id="2026-11-23-overnight-run-waiting-on-proof"><p class="entry-meta"><time datetime="2026-11-23">Nov 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-23-overnight-run-waiting-on-proof">一次整夜的 Claude Code 執行，將 66% 的實際耗時花在 UI 測試與模擬器檢查，只有 26% 用於模型</a></h4><div class="entry-body"><p>一位開發者記錄了一次 14.6 小時的運行：一個管理者工作階段驅動 11 個功能代理，以及 Opus 與 Codex 審查者。UI 測試執行占實際耗時的 <strong>33%</strong>，模擬器檢查與影片另占 <strong>33%</strong>；模型思考與撰寫占 <strong>26%</strong>，程式碼審查占 5%，建置占 1%。單一類別的 UI 測試執行了 191 次，審查後的修正輪次占去整晚的三分之一。</p>

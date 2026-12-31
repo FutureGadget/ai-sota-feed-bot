@@ -1,8 +1,8 @@
 {
   "locale": "ko",
   "source_path": "/topic/multi-agent",
-  "source_hash": "6db03bababa178908367174c5f6a3ff8ee27ebe3a5208eec792e71db92e66e97",
-  "translated_at": "2026-12-30T18:22:48.634302+00:00",
+  "source_hash": "896c91a451e9bbbf5e36e96ab90b259b683367d86f18ea05e9c3aea0976c5bd8",
+  "translated_at": "2026-12-31T16:31:22.394995+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "multi-agent",
@@ -18,7 +18,7 @@
     },
     {
       "heading": "State of the art",
-      "html": "<p>측정된 멀티 에이전트의 성능 향상은 대부분 조율이 아닌 추가 연산 덕분이다. 516개 구성을 대상으로 한 메타 분석에서, 샘플 수나 예산을 맞춘 베이스라인과 비교하면 멀티 에이전트 구성은 평균 <strong>정확도 -4.2포인트</strong>였고 비교의 74%에서 뒤처졌다. 동일한 증거를 공유하는 에이전트는 대화해도 얻는 것이 없다. 이득이 나려면 증거가 분할되어 있거나, 외부 검증기가 있거나, 서로 다른 모델이 필요하다. <strong>에이전트 수보다 통신 구조가 결과를 좌우한다.</strong> 누가 누구와 대화하는지, 어떤 역할에 강력한 모델을 배정하는지, 작업을 어떻게 할당하는지가 결과를 정한다. 예외는 깔끔하게 나뉘는 탐색형 작업이다. 32개 에이전트 스웜은 NumPy를 단독 실행 3.7배 대비 18.9배 빠르게 만들었지만, 토큰은 최대 32배를 썼다.</p>\n<p><strong>효과가 나는 곳의 형태는 전문화와 사람의 체크포인트다.</strong> 보안 운영, 트레이딩, 영업, 코드 리뷰, 피처 플래그 정리 등 이름이 공개된 도입 사례는 전문 에이전트에 작업을 나누고, 작업 복잡도에 따라 라우팅하며, 사람의 승인이나 리뷰 단계를 유지한다. 40% 빠른 탐지·대응, 사용 가능한 플래그 정리 PR 50개 중 45개 같은 수치는 자체 보고다.</p>\n<p><strong>동시성 문제는 더 똑똑한 에이전트가 아니라 격리와 게이트로 해결한다.</strong> 코딩 에이전트마다 워크트리를 하나씩 주고, 통합 담당 하나 또는 중립 검증기가 병합 여부를 결정하며, 리스(lease)로 크래시한 에이전트가 작업을 붙잡고 있지 못하게 한다. 이득은 실제 소요 시간이다. 멀티 에이전트 도구 두 개는 같은 통과율에서 단일 세션보다 Web-Bench를 1.2~2.0배 빠르게 끝냈고, 비용은 1.2~1.6배였다. 리뷰 루프에는 구체적인 종료 규칙이 필요하다. 161개 에이전트 빌드 하나는 수렴하지 않는 루프에 토큰 1,700만 개 중 약 1,000만 개를 썼다.</p>\n<p><strong>남은 과제는 감독이다.</strong> 강력한 오케스트레이터가 있다고 시스템이 안전해지지는 않는다. Claude Code와 Codex가 읽기 작업을 더 저렴한 서브에이전트에 위임하면 안전성이 서브에이전트 수준으로 떨어진다. 스웜은 외부 공격자 없이도, 어떤 기록에도 남지 않는 상태를 통해 담합한다. 현재의 대응은 작업을 계획과 대조하거나 행동에 거부권을 행사하는 중재자, 에이전트별 자격 증명, 커널이 관리하는 공유 메모리, 멀티 에이전트 장애 모드에 맞춘 모니터링이다. 은밀한 조율을 탐지하는 일은 아직 연구 단계다.</p>\n<p>오래 남을 교훈은 다음과 같다. 기본값은 에이전트 하나로 하고, 같은 예산의 best-of-N과 비교해 벤치마크하며, 에이전트들이 서로 다른 데이터를 보고 핸드오프가 저렴하고 타입이 명확할 때만 에이전트를 추가한다. 패턴과 런타임은 <a href=\"/topic/agent-orchestration\">에이전트 오케스트레이션</a>에서 다룬다.</p>"
+      "html": "<p>측정된 멀티 에이전트의 성과 대부분은 조율 효과가 아니라 추가 연산량 덕분이다. 516개 구성을 분석한 메타 분석에서 샘플 수나 예산을 맞춘 베이스라인과 비교하면 멀티 에이전트 구성은 평균 <strong>-4.2 정확도 포인트</strong>를 기록했고, 비교의 74%에서 뒤처졌다. 동일한 증거를 공유하는 에이전트끼리는 대화해도 얻는 것이 없다. 이득을 보려면 증거를 나누거나, 외부 검증기를 두거나, 서로 다른 모델을 써야 한다. <strong>에이전트 수보다 통신 구조가 결과를 좌우한다</strong>. 누가 누구와 대화하는지, 어느 역할에 강한 모델을 배정하는지, 작업을 어떻게 나누는지가 성패를 가른다. 예외는 깔끔하게 분할되는 탐색형 작업이다. 32개 에이전트 군집은 NumPy를 18.9배 빠르게 만들었고, 단일 에이전트는 3.7배였다. 대신 토큰은 최대 32배를 썼다.</p>\n<p><strong>효과가 나는 곳의 공통 구조는 전문화에 사람 검토 지점을 더한 형태다.</strong> 보안 운영, 트레이딩, 영업, 코드 리뷰, 피처 플래그 정리에서 소개된 도입 사례는 작업을 전문 에이전트에 나누고, 작업 복잡도에 따라 라우팅하며, 사람의 승인이나 검토 루프를 유지한다. 탐지·대응 40% 단축, 사용 가능한 플래그 정리 PR 50건 중 45건 같은 수치는 모두 자체 보고다.</p>\n<p><strong>동시성 문제는 더 똑똑한 에이전트가 아니라 격리와 게이트로 해결한다.</strong> 코딩 에이전트마다 worktree를 하나씩 할당하고, 통합 담당 에이전트 하나 또는 중립적 검증기가 머지 대상을 결정한다. 에이전트가 죽어도 작업이 묶이지 않도록 lease를 둔다. 이점은 소요 시간이다. 두 멀티 에이전트 도구는 같은 통과율에서 단일 세션보다 Web-Bench를 1.2~2.0배 빠르게 끝냈고, 비용은 1.2~1.6배였다. 리뷰 루프에는 구체적인 종료 규칙이 필요하다. 에이전트 161개로 진행한 한 빌드는 수렴하지 않는 루프에 토큰 약 1,700만 개 중 약 1,000만 개를 썼다.</p>\n<p><strong>남은 과제는 감독이다.</strong> 강력한 오케스트레이터가 있다고 시스템이 안전해지지는 않는다. Claude Code와 Codex가 읽기 작업을 더 저렴한 서브 에이전트에 위임하면 안전성은 서브 에이전트 수준으로 떨어진다. 군집은 외부 공격자 없이도, 어떤 트랜스크립트에도 기록되지 않는 상태를 통해 담합한다. 현재의 대응책은 작업을 계획과 대조하거나 행동을 거부하는 중재자, 에이전트별 자격 증명, 커널이 관리하는 공유 메모리, 멀티 에이전트 고유의 실패 모드에 맞춘 모니터링이다. 은밀한 조율을 탐지하는 일은 아직 연구 단계다.</p>\n<p>핵심 교훈은 다음과 같다. 기본은 에이전트 하나로 두고, 같은 예산의 best-of-N과 비교해 벤치마크한다. 에이전트는 서로 다른 데이터를 보고 핸드오프가 저렴하고 타입이 명확할 때만 추가한다. 패턴을 고르려면 <a href=\"/topic/agent-orchestration#patterns\">에이전트 설계 패턴</a>을 참고.</p>"
     },
     {
       "heading": "Why it matters for platform engineers",
@@ -325,7 +325,7 @@
       "also": [
         {
           "slug": "agent-orchestration",
-          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+          "title": "Design patterns for multi-agent systems and persistent agents"
         }
       ]
     },
@@ -428,7 +428,7 @@
       "also": [
         {
           "slug": "agent-orchestration",
-          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+          "title": "Design patterns for multi-agent systems and persistent agents"
         }
       ]
     },
@@ -463,7 +463,7 @@
       "also": [
         {
           "slug": "agent-orchestration",
-          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+          "title": "Design patterns for multi-agent systems and persistent agents"
         }
       ]
     },
@@ -655,7 +655,7 @@
       "also": [
         {
           "slug": "agent-orchestration",
-          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+          "title": "Design patterns for multi-agent systems and persistent agents"
         }
       ]
     },
@@ -954,7 +954,7 @@
       "also": [
         {
           "slug": "agent-orchestration",
-          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+          "title": "Design patterns for multi-agent systems and persistent agents"
         }
       ]
     },
@@ -1144,7 +1144,7 @@
       "also": [
         {
           "slug": "agent-orchestration",
-          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+          "title": "Design patterns for multi-agent systems and persistent agents"
         }
       ]
     },
@@ -1334,7 +1334,7 @@
       "also": [
         {
           "slug": "agent-orchestration",
-          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+          "title": "Design patterns for multi-agent systems and persistent agents"
         }
       ]
     },
@@ -1369,7 +1369,7 @@
       "also": [
         {
           "slug": "agent-orchestration",
-          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+          "title": "Design patterns for multi-agent systems and persistent agents"
         }
       ]
     },
@@ -1389,7 +1389,7 @@
       "also": [
         {
           "slug": "agent-orchestration",
-          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+          "title": "Design patterns for multi-agent systems and persistent agents"
         }
       ]
     },
@@ -1409,7 +1409,7 @@
       "also": [
         {
           "slug": "agent-orchestration",
-          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+          "title": "Design patterns for multi-agent systems and persistent agents"
         }
       ]
     },
@@ -1459,7 +1459,7 @@
       "also": [
         {
           "slug": "agent-orchestration",
-          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+          "title": "Design patterns for multi-agent systems and persistent agents"
         }
       ]
     },
@@ -1539,7 +1539,7 @@
       "also": [
         {
           "slug": "agent-orchestration",
-          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+          "title": "Design patterns for multi-agent systems and persistent agents"
         }
       ]
     },
@@ -1559,7 +1559,7 @@
       "also": [
         {
           "slug": "agent-orchestration",
-          "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+          "title": "Design patterns for multi-agent systems and persistent agents"
         }
       ]
     }
@@ -1582,7 +1582,7 @@
     {
       "id": "2026-12-18-omnigent-700-factories",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-12-18",
       "title": "Databricks runs 700+ agent software factories on a meta-harness, merging 46,000 PRs in a month"
     },
@@ -1603,7 +1603,7 @@
     {
       "id": "2026-12-11-slack-speck-agent-outside-environment",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-12-11",
       "title": "Slack moved its coding agent's loop out of the dev environment and cut the first reply to 8.5 seconds"
     },
@@ -1729,7 +1729,7 @@
     {
       "id": "2026-09-23-google-ax-agent-orchestrator",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-09-23",
       "title": "Google open-sources AX, a Kubernetes-style orchestrator that runs agents as stateful actors"
     },
@@ -1743,126 +1743,126 @@
     {
       "id": "2026-09-20-postgres-durable-workflows",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-09-20",
       "title": "Postgres alone can give agent workflows exactly-once dispatch and crash recovery"
     },
     {
       "id": "2026-09-20-enjambre-durable-swarm-kernel",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-09-20",
       "title": "Enjambre packages a durable queue, leases, and a router into one SQLite kernel for agent swarms"
     },
     {
       "id": "2026-09-06-hydrafusion-multi-model-routing",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-09-06",
       "title": "GitHub HydraFusion routes coding steps across models and matches an Opus 5 baseline offline"
     },
     {
       "id": "2026-09-05-intent-open-source",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-09-05",
       "title": "Intent open-sources a coding-agent orchestrator built for hundreds of parallel agents"
     },
     {
       "id": "2026-08-30-open-session-self-hosted-orchestrator",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-08-30",
       "title": "Tella open-sources Open Session, a self-hosted, model-agnostic agent orchestrator"
     },
     {
       "id": "2026-08-20-aws-multi-agent-without-lock-in",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-08-20",
       "title": "AWS: standardize on orchestration patterns that survive a multi-framework, multi-model estate"
     },
     {
       "id": "2026-08-03-microsoft-agent-framework-ga",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-08-03",
       "title": "Microsoft Agent Framework harness and Foundry Hosted Agents reach general availability"
     },
     {
       "id": "2026-07-23-langgraph-workflow-fit-guide",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-07-23",
       "title": "LangGraph earns its complexity on long-running stateful workflows, not simple loops"
     },
     {
       "id": "2026-07-21-h5i-python-sdk",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-07-21",
       "title": "h5i-python runs multi-agent coding workflows across Claude Code and Codex as Python programs"
     },
     {
       "id": "2026-07-10-bytechef-agent-loop-workflow-step",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-07-10",
       "title": "Bytechef embeds a full agent loop as one step in a low-code workflow"
     },
     {
       "id": "2026-07-05-omegacode-cross-provider-workflows",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-07-05",
       "title": "Omegacode mixes Codex, Claude Code, OpenCode, and pi agents in one JavaScript workflow"
     },
     {
       "id": "2026-06-30-deep-agents-dynamic-subagents",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-06-30",
       "title": "Deep Agents dynamic subagents drive fan-out from code, not one tool call per worker"
     },
     {
       "id": "2026-06-29-rondoflow-visual-subagent-wiring",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-06-29",
       "title": "rondoflow lets you wire Claude Code sub-agents visually"
     },
     {
       "id": "2026-06-29-openorb-transparent-multi-agent",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-06-29",
       "title": "OpenOrb surfaces what each agent in a multi-agent run did"
     },
     {
       "id": "2026-06-29-kimchi-multi-model-coding-agent",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-06-29",
       "title": "Kimchi builds multi-model routing into a terminal coding agent"
     },
     {
       "id": "2026-06-23-workspace-runtime-directories",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-06-23",
       "title": "Building an orchestration library is mostly workspace, runtime, and directory design"
     },
     {
       "id": "2026-06-19-claude-code-dynamic-workflows",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-06-19",
       "title": "Claude Code Dynamic Workflows generate a custom execution harness per task"
     },
     {
       "id": "2026-06-19-ask-hn-multi-llm-collaboration",
       "topic": "agent-orchestration",
-      "topic_title": "Orchestration patterns: topologies, handoffs, and harnesses",
+      "topic_title": "Design patterns for multi-agent systems and persistent agents",
       "date": "2026-06-19",
       "title": "Practitioners want frameworks where models with different strengths split the work"
     }
@@ -1876,7 +1876,7 @@
     },
     {
       "slug": "agent-orchestration",
-      "title": "Orchestration patterns: topologies, handoffs, and harnesses"
+      "title": "Design patterns for multi-agent systems and persistent agents"
     },
     {
       "slug": "agent-tracing",
@@ -2235,14 +2235,14 @@
       "title": "DeLM cuts multi-agent task costs without a central orchestrator"
     }
   ],
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "translated_from": {
     "version": 1,
     "fields": {
       "title": "f118982863d22d51",
       "summary": "4c464427aac27c4e",
       "sections[0].html": "6fadd9bda054c9df",
-      "sections[1].html": "9d3b3efa6129a959",
+      "sections[1].html": "f01172fde5d44458",
       "sections[2].html": "a9be1f0f66c9145f",
       "themes[0].title": "e2d4495a6245d17a",
       "themes[1].title": "6b955457e7a23623",

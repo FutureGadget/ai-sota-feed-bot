@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-tw">
+<html lang="zh-tw" data-editorial-opened="/topic/agent-observability">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -300,6 +300,27 @@
     .guide-body ul { padding-left:1.2rem; }
     .guide-body > :last-child { margin-bottom:0; }
 
+    /* The pattern catalog: each pattern drawn as steps, side-by-side agents stacked. */
+    .topic-patterns { margin-top:2.2rem; }
+    .pattern-nav { margin:1.2rem 0 0; padding:.95rem 1.2rem 1rem; list-style:none; border:1px solid var(--border);
+      border-radius:12px; background:var(--brief-wash); display:grid; gap:.7rem; }
+    .pattern-nav li { font-size:.9375rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .pattern-nav span { display:block; font-weight:650; }
+    .pattern-nav a { display:inline-block; margin-right:.9rem; }
+    .pattern-group { margin-top:2.2rem; }
+    .pattern-group > h3 { margin:0 0 .35rem; font-size:1.4rem; font-weight:650; line-height:calc(1.25 + var(--lead, 0)); }
+    .pattern-group > p { margin:0 0 1rem; color:var(--muted); line-height:calc(1.6 + var(--lead, 0)); }
+    .pattern { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .pattern h4 { margin:0 0 .7rem; font-size:1.15rem; font-weight:650; line-height:calc(1.35 + var(--lead, 0)); }
+    .flow { margin:0 0 .8rem; padding:0; list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 0; }
+    .flow-step { display:flex; flex-direction:column; gap:.3rem; position:relative; }
+    .flow-step + .flow-step { margin-left:1.7rem; }
+    .flow-step + .flow-step::before { content:"→"; position:absolute; left:-1.35rem; top:50%; transform:translateY(-50%); color:var(--muted); }
+    .flow-step span { padding:.25rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--brief-wash);
+      font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-align:center; }
+    .pattern-sources { margin:.7rem 0 0; font-size:.875rem; line-height:calc(1.5 + var(--lead, 0)); color:var(--muted); }
+    .flow-repeat { margin:-.3rem 0 .8rem; font-size:.875rem; color:var(--muted); }
+
     /* Findings: the newest by title, then every entry grouped by theme. */
     .topic-findings { margin:2.6rem 0 0; }
     .topic-findings > .wiki-latest a { font-weight:450; }
@@ -417,7 +438,6 @@
     </header>
 
     <section id="recap">
-      <p class="muted translation-behind">這份譯文比英文頁面舊。 <a href="/topic/agent-observability" hreflang="en">閱讀最新的英文頁面</a></p>
       <section class="wiki-hero"><p class="wiki-kicker"><a href="/map">Agent Know-How</a></p><h1 class="wiki-headline">你看不出代理為何做出那些行為</h1><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-observability">Observability</a><span class="sep">·</span>active<span class="sep">·</span>44 entries<span class="sep">·</span>44 sources<span class="sep">·</span>updated 2026-12-27</p></section>
       <!-- range is included in the custom hero -->
 
@@ -446,7 +466,7 @@
 <p>「讀取追蹤並告訴我哪裡出問題」成為一項託管的代理式產品，而不是儀表板。</p></div><ul class="entry-sources"><li><a href="/story/8d1dc5b79d8b1372">June 2026: LangChain Newsletter — Fleet On-Call Copilot, Deep Agents Rubrics, and More</a></li></ul></article><article class="wiki-entry" id="2026-06-30-halo-model-reads-traces-for-failure-modes"><p class="entry-meta"><time datetime="2026-06-30">Jun 30, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-30-halo-model-reads-traces-for-failure-modes">HALO 讓模型分析代理追蹤，找出反覆出現的 harness 層級失敗模式</a></h4><div class="entry-body"><p><strong>HALO</strong> 是開源的本機除錯工具，可匯入 Langfuse、Arize/OpenInference 或 JSONL 追蹤，並使用以 RLM 為基礎的引擎找出<strong>反覆出現的 harness 層級失敗模式</strong>。它會產生報告，可交給 Cursor 或 Claude Code 用來修補代理，另有桌面應用程式可針對這些追蹤回答問題。</p>
 <p>工程師不必再逐一閱讀每個 span：由模型讀取追蹤，人類則審閱歸納出的模式。</p></div><ul class="entry-sources"><li><a href="/story/5d7159ca706a44c0">Show HN: RLM-based local debugger for AI agent traces</a></li></ul></article></details></section><section class="topic-theme" id="theme-agentic-rca"><header class="topic-theme-head"><h3>代理執行根因分析與待命值班</h3><span class="topic-theme-meta">15 entries · latest Dec 18, 2026</span><p>當遙測資料已預先關聯且由人類核准變更時，正式環境中的 RCA 與分流代理才能運作；基準測試顯示端到端的 oncall 準確率仍然偏低。</p></header><article class="wiki-entry" id="2026-12-18-lakebase-slayer-factory"><p class="entry-meta"><time datetime="2026-12-18">Dec 18, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-18-lakebase-slayer-factory">Databricks 的 SLAyer 每小時調查低於警報門檻的可用性下滑，只對已驗證的成因提出修復</a></h4><div class="entry-body"><p>Databricks 開發了 SLAyer，用來調查 Lakebase 中那些不會觸發任何呼叫的小幅可用性下滑。它每小時會把每一次下滑作為一個案件記錄到 Postgres，因此工作不會因單一代理工作階段中斷而遺失。</p>
 <ul><li><strong>檢查者分離：</strong>一組代理提出成因，另一組負責查核。CLI 根據已記錄的查詢而非代理的書面說明來計算信心度，因為代理傾向抓住第一個出現的錯誤。</li><li><strong>工程師會確認或駁回每個成因；</strong>只有在成因未被駁回，且一週內有效的不良端點分鐘數超過 5 時，修復工作程式才會開啟 PR。每個團隊最多同時有三個開啟中的自動化 PR。</li><li><strong>特徵：</strong>同一成因累積三個已確認案件後，會成為經程式碼驗證的捷徑，使調查成本降低約 35%（廠商自行公布）。</li></ul>
-<p>每個 PR 仍須經人工核准，不會自動部署。</p></div><ul class="entry-sources"><li><a href="/story/001c2f7f08ab332e">Using Lakebase to make Lakebase more reliable</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-orchestration">Orchestration patterns: topologies, handoffs, and harnesses</a></p></article><article class="wiki-entry" id="2026-12-16-rca-harness-analysis-split"><p class="entry-meta"><time datetime="2026-12-16">Dec 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-16-rca-harness-analysis-split">在代理式根因分析中，由模型還是由 harness 進行分析，會讓 30 個模型的結果出現差異</a></h4><div class="entry-body"><p>一項對照研究探討，根因分析（RCA）代理應該自行執行程式碼來分析原始遙測資料，還是稽核 harness 已經算好的證據。研究使用來自三個 RCAEval 微服務系統的 47 個故障注入案例，並設定三種存取模式：</p>
+<p>每個 PR 仍須經人工核准，不會自動部署。</p></div><ul class="entry-sources"><li><a href="/story/001c2f7f08ab332e">Using Lakebase to make Lakebase more reliable</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-orchestration">Design patterns for multi-agent systems and persistent agents</a></p></article><article class="wiki-entry" id="2026-12-16-rca-harness-analysis-split"><p class="entry-meta"><time datetime="2026-12-16">Dec 16, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-16-rca-harness-analysis-split">在代理式根因分析中，由模型還是由 harness 進行分析，會讓 30 個模型的結果出現差異</a></h4><div class="entry-body"><p>一項對照研究探討，根因分析（RCA）代理應該自行執行程式碼來分析原始遙測資料，還是稽核 harness 已經算好的證據。研究使用來自三個 RCAEval 微服務系統的 47 個故障注入案例，並設定三種存取模式：</p>
 <ul><li>無遙測資料；</li><li>可存取原始資料的持久性 Python 沙箱；</li><li>唯讀工具，提供統計式 RCA 方法 BARO 的指標排名，但不含其最終判斷。</li></ul>
 <p>單獨使用 BARO 作為非 LLM 的參考基準。作者共執行了來自七個系列的 17 個本機模型，以及 13 個託管模型。</p>
 <p>研究結論是：效能無法僅歸因於模型能力，模型與 harness 之間如何劃分分析工作，應視為一項設計選擇來評估。摘要並未提供各模式的分數，因此在選邊之前，建議先閱讀論文。</p></div><ul class="entry-sources"><li><a href="/story/a40b0e417c7a8e49">Harness Matters: Code Execution versus Analytical Tools for Agentic Root Cause Analysis</a></li></ul></article><article class="wiki-entry" id="2026-12-15-whatsapp-waops-alert-investigation"><p class="entry-meta"><time datetime="2026-12-15">Dec 15, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-15-whatsapp-waops-alert-investigation">WhatsApp 的 WaOps 代理在 41% 的警報中找出確切根本原因，4% 的情況下給出誤導性結果</a></h4><div class="entry-body"><p>WaOps 會在警報觸發時即時調查 WhatsApp 100 多項服務的基礎設施警報，每月達數千筆。</p>

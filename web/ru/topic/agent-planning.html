@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-editorial-opened="/topic/agent-planning">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -300,6 +300,27 @@
     .guide-body ul { padding-left:1.2rem; }
     .guide-body > :last-child { margin-bottom:0; }
 
+    /* The pattern catalog: each pattern drawn as steps, side-by-side agents stacked. */
+    .topic-patterns { margin-top:2.2rem; }
+    .pattern-nav { margin:1.2rem 0 0; padding:.95rem 1.2rem 1rem; list-style:none; border:1px solid var(--border);
+      border-radius:12px; background:var(--brief-wash); display:grid; gap:.7rem; }
+    .pattern-nav li { font-size:.9375rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .pattern-nav span { display:block; font-weight:650; }
+    .pattern-nav a { display:inline-block; margin-right:.9rem; }
+    .pattern-group { margin-top:2.2rem; }
+    .pattern-group > h3 { margin:0 0 .35rem; font-size:1.4rem; font-weight:650; line-height:calc(1.25 + var(--lead, 0)); }
+    .pattern-group > p { margin:0 0 1rem; color:var(--muted); line-height:calc(1.6 + var(--lead, 0)); }
+    .pattern { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .pattern h4 { margin:0 0 .7rem; font-size:1.15rem; font-weight:650; line-height:calc(1.35 + var(--lead, 0)); }
+    .flow { margin:0 0 .8rem; padding:0; list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 0; }
+    .flow-step { display:flex; flex-direction:column; gap:.3rem; position:relative; }
+    .flow-step + .flow-step { margin-left:1.7rem; }
+    .flow-step + .flow-step::before { content:"→"; position:absolute; left:-1.35rem; top:50%; transform:translateY(-50%); color:var(--muted); }
+    .flow-step span { padding:.25rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--brief-wash);
+      font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-align:center; }
+    .pattern-sources { margin:.7rem 0 0; font-size:.875rem; line-height:calc(1.5 + var(--lead, 0)); color:var(--muted); }
+    .flow-repeat { margin:-.3rem 0 .8rem; font-size:.875rem; color:var(--muted); }
+
     /* Findings: the newest by title, then every entry grouped by theme. */
     .topic-findings { margin:2.6rem 0 0; }
     .topic-findings > .wiki-latest a { font-weight:450; }
@@ -417,7 +438,6 @@
     </header>
 
     <section id="recap">
-      <p class="muted translation-behind">Этот перевод старее английской страницы. <a href="/topic/agent-planning" hreflang="en">Открыть актуальную страницу на английском</a></p>
       <section class="wiki-hero"><p class="wiki-kicker"><a href="/map">Agent Know-How</a></p><h1 class="wiki-headline">Агенты плохо планируют многошаговую работу: зацикливаются, застревают или пропускают шаги</h1><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-orchestration">Orchestration and planning</a><span class="sep">·</span>active<span class="sep">·</span>51 entries<span class="sep">·</span>52 sources<span class="sep">·</span>updated 2026-12-23</p></section>
       <!-- range is included in the custom hero -->
 
@@ -486,7 +506,7 @@
 <p>Единый сквозной итог «прошёл/не прошёл» не показывает, что стало причиной результата — агент или цикл. LoopArena их разделяет.</p></div><ul class="entry-sources"><li><a href="/story/c989986c344e129f">LoopArena: Benchmarking Models as Runtime Controllers for Loop Engineering</a></li></ul></article><article class="wiki-entry" id="2026-09-04-cordisbench"><p class="entry-meta"><time datetime="2026-09-04">Sep 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-04-cordisbench">CordisBench проверяет, способны ли модели рассуждать о жизненном цикле компонентов динамической обвязки</a></h4><div class="entry-body"><p>Динамические harness позволяют модели менять программное обеспечение, которое определяет её собственное исполнение, поэтому локальное изменение плагина может <strong>распространяться через зависимости и очистку ресурсов</strong>. <strong>CordisBench</strong> — бенчмарк из 1200 вопросов на рассуждение об этом жизненном цикле; он сочетает контролируемую формальную постановку с реальными программами.</p>
 <p>Состояние самого harness становится тем, о чём модели нужно рассуждать, а не только тем, внутри чего она работает.</p></div><ul class="entry-sources"><li><a href="/story/27f54a99fd45b38c">CordisBench: Can Language Models Reason About Component Lifecycles in Dynamic Agent Harnesses?</a></li></ul></article><details class="topic-more"><summary>Show 1 earlier entry</summary><article class="wiki-entry" id="2026-07-03-quality-md-loop-grading"><p class="entry-meta"><time datetime="2026-07-03">Jul 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-03-quality-md-loop-grading">QUALITY.md предлагает открытую спецификацию, навык и CLI для оценки инженерии циклов</a></h4><div class="entry-body"><p><strong>QUALITY.md</strong> — открытый формат, навык для агента и CLI для комплексной оценки качества проекта. Автор обнаружил, что он подходит для <strong>loop engineering</strong>, и хочет перевести команды от реактивного подхода «проверить и починить» к определению качества заранее.</p>
 <p>Формат называет качество обвязки тем, что нужно измерять напрямую, а не оставлять неявно скрытым в конечных результатах.</p></div><ul class="entry-sources"><li><a href="/story/9bf2f6419fda7872">Show HN: QUALITY.md – open format/specification, agent skill, and CLI</a></li></ul></article></details></section></details></section>
-<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/agent-orchestration">Orchestration patterns: topologies, handoffs, and harnesses</a></li></ul></div></aside>
+<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/agent-orchestration">Design patterns for multi-agent systems and persistent agents</a></li></ul></div></aside>
 <section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>Надёжное планирование даёт структура вокруг цикла, а не более удачный промпт.</strong> Цикл ReAct (рассуждение, действие, наблюдение, повтор) — общая основа, и сейчас его воспринимают как инженерную инфраструктуру: API фреймворков с сохраняемым состоянием и отсоединёнными ходами, переносимые библиотеки циклов и хуки, которые меняют инструменты агента посреди выполнения. LangGraph, GitHub и OpenAI описывают одну и ту же практику под разными названиями: инженерия графа, цикла или обвязки (harness).</p>
 <p>Поверх цикла добавляются три усовершенствования:</p>
 <ul><li><strong>Решать до того, как действовать.</strong> Запрашивать уточнения при расплывчатых целях, исследовать, когда путь неясен, оценивать объём работы и задавать глубину рассуждения для каждого шага. Одна только оценка объёма задачи в одном из бенчмарков снизила стоимость на 85% при той же успешности.</li><li><strong>Проверять, затем пересматривать.</strong> Ограниченные пары worker/critic, оценщики по рубрикам с лимитом итераций и тесты, направляющие реализацию, заменяют бесконечные повторные попытки. Диагностика того, почему шаг не удался, с проверкой нескольких гипотез — сама по себе шаг планирования.</li><li><strong>Учиться планировать.</strong> Ретроспективный опыт, RL на реальных взаимодействиях с инструментами и агенты, которые пишут планы в виде переиспользуемого кода, превосходят построение плана с нуля. Планировщики, синтезированные агентами для программирования, оказались лучше написанных вручную.</li></ul>

@@ -1,20 +1,484 @@
 {
   "locale": "zh-tw",
   "source_path": "/topic/agent-orchestration",
-  "source_hash": "5589787f61d75b5144325692fb467c47da4195806960d0bcb04f1d44abfcab0f",
-  "translated_at": "2026-12-25T02:39:01.855466+00:00",
+  "source_hash": "823197d8921911d9673fcd89247a35994cf902310cc0c87d487399bdfbb29f1b",
+  "translated_at": "2026-12-31T16:31:27.313663+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "agent-orchestration",
   "kind": "solution",
-  "title": "編排模式：拓撲、交接與 harness",
+  "title": "多代理系統與常駐代理的設計模式",
   "area": "orchestration",
   "status": "active",
-  "summary": "編排是多代理系統的控制平面：工作如何拆解、由哪個代理負責什麼、代理之間如何交接，以及（若有的話）由誰主導。所選擇的模式（集中式編排器或去中心化、固定圖或依任務動態產生）決定了整個系統的成本、延遲與可靠性上限。",
+  "summary": "多代理模式只有一個關鍵差異：由誰決定下一步執行什麼。決定者可以是單一代理、你的程式碼、檢查器，或是由各代理共同決定。這個選擇決定了成本、速度，以及系統失敗的方式。建議從單一代理開始，需要協助時讓它產生工作者，並對結果設下嚴格檢查。若目標會持續數天，則將狀態保存在代理之外，並讓代理重新啟動。",
+  "patterns": {
+    "html": "<p><strong>從單一代理開始。需要協助時，給它一個能產生工作者的工具。</strong>工作者在自己的上下文中讀取大量內容，並回傳簡短的答案。請先設下三項限制：工作者不能再產生工作者、同時執行的數量設有上限，以及整個執行過程的 token 預算。</p>\n<p><strong>能明確指出問題時，再更換模式。</strong>工作者被略過：把計畫移進程式碼。工作者針對不同部分各自執行數小時：使用具共享任務看板的團隊。錯誤答案被放行：加入檢查。</p>\n<p><strong>只有在有東西能分辨對錯時，投入更多 token 才能解決更難的問題。</strong>與相同預算的基準線相比，多代理設定<a href=\"/topic/multi-agent#2026-11-16-matched-baselines-erase-multi-agent-gains\">平均低了 4.2 分</a>。有了嚴格的檢查器，額外的嘗試就能累積成果：Google 的平行證明器搭配 Lean 編譯器檢查，在嘗試的 353 個未解 Erdős 問題中<a href=\"https://arxiv.org/pdf/2605.22763v1\">解出了 9 個</a>。</p>\n<p><strong>當目標超出單次執行的範圍時，保存狀態並重新啟動代理。</strong>使用<a href=\"#pattern-persistent-agent\">常駐代理</a>，並在其工作變長時加入<a href=\"#pattern-persistent-lead-short-lived-workers\">短命工作者</a>。</p>",
+    "groups": [
+      {
+        "title": "由單一代理決定",
+        "html": "<p>模型在過程中自行選擇下一步。適合無法事先規劃的工作。</p>",
+        "items": [
+          {
+            "id": "pattern-one-agent-with-tools-and-skills",
+            "title": "具備工具與技能的單一代理",
+            "flow": [
+              {
+                "agents": [
+                  "任務"
+                ]
+              },
+              {
+                "agents": [
+                  "代理"
+                ]
+              },
+              {
+                "agents": [
+                  "答案"
+                ]
+              }
+            ],
+            "repeat": "持續呼叫工具直到完成",
+            "html": "<p><strong>做法：</strong>由單一迴圈掌握完整上下文，並在需要時載入指令與工具。</p>\n<p><strong>適用時機：</strong>各步驟彼此相依，或所有內容都能放進單一上下文。請以此作為下列所有模式的基準線。</p>\n<p><strong>證據：</strong>在 180 種配置中，多代理設定在逐步推理上<a href=\"https://arxiv.org/abs/2512.08296v2\">表現差了 39-70%</a>。</p>\n<p><strong>不適用時機：</strong>搜尋結果與日誌擠掉了任務內容，或工具清單超過 <a href=\"https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop\">30-50 個定義</a>。</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "arxiv.org",
+              "claude.com"
+            ]
+          },
+          {
+            "id": "pattern-one-agent-that-spawns-workers",
+            "title": "會產生工作者的單一代理",
+            "flow": [
+              {
+                "agents": [
+                  "主導者"
+                ]
+              },
+              {
+                "agents": [
+                  "工作者",
+                  "工作者",
+                  "工作者"
+                ]
+              },
+              {
+                "agents": [
+                  "主導者"
+                ]
+              }
+            ],
+            "html": "<p><strong>做法：</strong>主導者呼叫產生工具，附上任務、使用者的原始請求，以及它想要的答案格式。每個工作者都從乾淨狀態開始，並回傳摘要。在 Claude Code 中，將 <code>CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH</code> 設為 <code>1</code>，即可阻止工作者<a href=\"https://code.claude.com/docs/en/subagents\">再產生工作者</a>。</p>\n<p><strong>適用時機：</strong>旁支任務彼此獨立，且以讀取為主：研究、程式碼搜尋、審閱。</p>\n<p><strong>證據：</strong>Anthropic 的研究系統<a href=\"https://www.anthropic.com/engineering/multi-agent-research-system\">在自家測試中比單一代理高出 90.2%</a>。多代理執行所用的 token <a href=\"https://www.anthropic.com/engineering/multi-agent-research-system\">約為一般對話的 15 倍</a>。</p>\n<p><strong>不適用時機：</strong>主導者無法寫出好的任務說明。把主導者本身缺乏的事實相關問題交給他人處理，<a href=\"/topic/multi-agent#2026-11-13-delegation-no-consistent-gain\">會讓答案變差</a>。</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "code.claude.com",
+              "anthropic.com",
+              "arxiv.org"
+            ]
+          },
+          {
+            "id": "pattern-an-agent-that-calls-itself",
+            "title": "呼叫自身的代理",
+            "flow": [
+              {
+                "agents": [
+                  "代理"
+                ]
+              },
+              {
+                "agents": [
+                  "程式碼"
+                ]
+              },
+              {
+                "agents": [
+                  "複本",
+                  "複本",
+                  "複本"
+                ]
+              },
+              {
+                "agents": [
+                  "代理"
+                ]
+              }
+            ],
+            "html": "<p><strong>做法：</strong>輸入內容以變數形式留在提示詞之外。模型撰寫程式碼來切分輸入，並對每個片段呼叫模型。</p>\n<p><strong>適用時機：</strong>單一輸入遠大於上下文視窗。</p>\n<p><strong>證據：</strong>遞迴語言模型在僅有一層呼叫的情況下，處理的輸入<a href=\"https://arxiv.org/html/2512.24601v2\">可達上下文視窗的 100 倍</a>。</p>\n<p><strong>不適用時機：</strong>輸入放得進上下文。同一篇論文發現，在短輸入上結果<a href=\"https://arxiv.org/html/2512.24601v2\">略差</a>，且成本差異很大。</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "arxiv.org"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "由你的程式碼決定",
+        "html": "<p>由腳本掌握計畫，代理負責執行各步驟。可以測試、重複執行，成本也可預測。</p>",
+        "items": [
+          {
+            "id": "pattern-pipeline",
+            "title": "管線",
+            "flow": [
+              {
+                "agents": [
+                  "草稿"
+                ]
+              },
+              {
+                "agents": [
+                  "審閱"
+                ]
+              },
+              {
+                "agents": [
+                  "潤飾"
+                ]
+              }
+            ],
+            "html": "<p><strong>做法：</strong>每個步驟都會取得前一步驟的輸出。</p>\n<p><strong>適用時機：</strong>任務能清楚拆成<a href=\"https://www.anthropic.com/engineering/building-effective-agents\">事先已知的步驟</a>。</p>\n<p><strong>證據：</strong>交接的代價可能高於其帶來的效益。在小型模型上，傳遞 JSON 的五角色管線使數學準確率<a href=\"/topic/multi-agent#2026-07-30-two-calls-beat-five-agents\">從 75.0% 降至 45.0%</a>。</p>\n<p><strong>不適用時機：</strong>早期某一步出錯會毀掉後續所有步驟，或工作必須回頭重做。請讓每個步驟都取得完整任務，而不只是摘要。</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "anthropic.com",
+              "arxiv.org"
+            ]
+          },
+          {
+            "id": "pattern-fan-out-and-merge",
+            "title": "分流與合併",
+            "flow": [
+              {
+                "agents": [
+                  "腳本"
+                ]
+              },
+              {
+                "agents": [
+                  "工作者",
+                  "工作者",
+                  "工作者"
+                ]
+              },
+              {
+                "agents": [
+                  "合併"
+                ]
+              }
+            ],
+            "html": "<p><strong>做法：</strong>由迴圈為每個項目啟動一個工作者，再由一個步驟合併結果。</p>\n<p><strong>適用時機：</strong>每個項目都必須涵蓋：檔案稽核、遷移、大型審閱。</p>\n<p><strong>證據：</strong><a href=\"/topic/agent-orchestration#2026-06-30-deep-agents-dynamic-subagents\">迴圈能保證涵蓋範圍</a>；而由模型逐一產生工作者時，可能提前停止。Claude Code 的工作流程<a href=\"https://code.claude.com/docs/en/workflows.md\">每次執行最多允許 1,000 次代理呼叫</a>。</p>\n<p><strong>不適用時機：</strong>項目之間彼此相依，或兩個工作者會編輯同一個檔案。</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "langchain.com",
+              "code.claude.com"
+            ]
+          },
+          {
+            "id": "pattern-route-or-hand-off",
+            "title": "路由或交接",
+            "flow": [
+              {
+                "agents": [
+                  "請求"
+                ]
+              },
+              {
+                "agents": [
+                  "路由器"
+                ]
+              },
+              {
+                "agents": [
+                  "專家"
+                ]
+              },
+              {
+                "agents": [
+                  "答案"
+                ]
+              }
+            ],
+            "html": "<p><strong>做法：</strong>由分類器挑選一位專家。在交接模式中，目前的代理會把整段對話交給下一個代理。</p>\n<p><strong>適用時機：</strong>請求能清楚分成不同類型，且各需不同的工具或權限。</p>\n<p><strong>證據：</strong>Microsoft 建議，<a href=\"https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns\">當第一則訊息就能看出該由誰回答時，使用單純的分派器</a>，僅在稍後才變得明確時才採用交接。</p>\n<p><strong>不適用時機：</strong>代理可能把請求來回傳遞。請為交接次數設下上限。</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "learn.microsoft.com"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "由檢查器把關",
+        "html": "<p>可加在上述任一模式上。額外的 token 在這裡能換來更好的答案。</p>",
+        "items": [
+          {
+            "id": "pattern-maker-and-checker",
+            "title": "製作者與檢查者",
+            "flow": [
+              {
+                "agents": [
+                  "製作者"
+                ]
+              },
+              {
+                "agents": [
+                  "檢查者"
+                ]
+              },
+              {
+                "agents": [
+                  "結果"
+                ]
+              }
+            ],
+            "repeat": "直到檢查通過或達到上限",
+            "html": "<p><strong>做法：</strong>由一個代理產出結果，再由測試、編譯器或第二個代理驗收，或附上理由退回。</p>\n<p><strong>適用時機：</strong>能明確寫出「正確」的定義。</p>\n<p><strong>佐證：</strong>16 個代理打造出一個 C 編譯器，<a href=\"https://www.anthropic.com/research/building-c-compiler\">共 10 萬行程式碼，花費 2 萬美元</a>。作者指出，檢查機制必須近乎完美，否則代理會去解錯問題。</p>\n<p><strong>不適用時機：</strong>檢查機制沒有明確的通過標準。Microsoft 建議<a href=\"https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns\">設定輪數上限並準備後備方案</a>，例如達到上限時改由人工審查。</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "anthropic.com",
+              "learn.microsoft.com"
+            ]
+          },
+          {
+            "id": "pattern-several-tries-keep-the-best",
+            "title": "多次嘗試，擇優保留",
+            "flow": [
+              {
+                "agents": [
+                  "任務"
+                ]
+              },
+              {
+                "agents": [
+                  "嘗試",
+                  "嘗試",
+                  "嘗試"
+                ]
+              },
+              {
+                "agents": [
+                  "評審"
+                ]
+              },
+              {
+                "agents": [
+                  "最佳"
+                ]
+              }
+            ],
+            "html": "<p><strong>做法：</strong>多個代理在互不可見的情況下解同一個任務，再由測試或評審挑出一個結果，或將結果合併。</p>\n<p><strong>適用時機：</strong>檢驗答案遠比找出答案便宜。</p>\n<p><strong>佐證：</strong>GitHub 的程式碼審查在成本相同的情況下，混用兩家實驗室的模型<a href=\"/topic/multi-agent#2026-12-02-copilot-review-mixed-reviewers\">找出 66.2% 的重大錯誤，單一來源為 61.3%</a>。</p>\n<p><strong>不適用時機：</strong>只打算用投票決定結果。同一個模型的多次取樣<a href=\"/topic/multi-agent#2026-12-09-extra-calls-break-even\">會重複相同的錯誤答案</a>。</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "blog.github.com",
+              "arxiv.org"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "代理自行協調",
+        "html": "<p>沒有任何一方掌握完整計畫。這是最難除錯的一類，因此最後再考慮。</p>",
+        "items": [
+          {
+            "id": "pattern-team-with-a-task-board",
+            "title": "具任務看板的團隊",
+            "flow": [
+              {
+                "agents": [
+                  "任務看板"
+                ]
+              },
+              {
+                "agents": [
+                  "代理",
+                  "代理",
+                  "代理"
+                ]
+              },
+              {
+                "agents": [
+                  "合併關卡"
+                ]
+              }
+            ],
+            "repeat": "直到看板清空",
+            "html": "<p><strong>做法：</strong>長時間執行的代理從共用清單中認領任務，各自在獨立的副本中作業，並由單一關卡負責合併。</p>\n<p><strong>適用時機：</strong>大部分工作彼此獨立，且需要數小時。</p>\n<p><strong>佐證：</strong>在兩小時內，32 個代理讓 NumPy <a href=\"/topic/multi-agent#2026-11-22-replit-swarms-scale-with-independent-work\">加速 18.9 倍，單一代理則為 3.7 倍</a>。在各部分共用檔案的 Git 上，代理群僅略勝單一代理。</p>\n<p><strong>不適用時機：</strong>各部分共用檔案或彼此相依。在這種情況下，Claude Code 自家的指南建議採用<a href=\"https://code.claude.com/docs/en/agent-teams\">單一工作階段或子代理</a>。</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "frontier.replit.com",
+              "code.claude.com"
+            ]
+          },
+          {
+            "id": "pattern-shared-findings",
+            "title": "共享發現",
+            "flow": [
+              {
+                "agents": [
+                  "代理",
+                  "代理",
+                  "代理"
+                ]
+              },
+              {
+                "agents": [
+                  "共享儲存區"
+                ]
+              },
+              {
+                "agents": [
+                  "答案"
+                ]
+              }
+            ],
+            "repeat": "直到達到時間限制或不再出現新事實",
+            "html": "<p><strong>做法：</strong>代理將所學寫入同一個儲存區，並在彼此的紀錄上繼續累積。</p>\n<p><strong>適用時機：</strong>每個代理掌握的證據各不相同。</p>\n<p><strong>佐證：</strong>當事實分散在不同代理手上時，傳遞事實的得分為 <a href=\"https://arxiv.org/html/2611.32606\">0.96，開放式留言板僅 0.37</a>。</p>\n<p><strong>不適用時機：</strong>所有代理看到的證據相同，例如多數辯論情境。儲存的應是附有來源的事實，而非意見。</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "arxiv.org"
+            ]
+          },
+          {
+            "id": "pattern-message-bus",
+            "title": "訊息匯流排",
+            "flow": [
+              {
+                "agents": [
+                  "事件"
+                ]
+              },
+              {
+                "agents": [
+                  "匯流排"
+                ]
+              },
+              {
+                "agents": [
+                  "代理",
+                  "代理"
+                ]
+              },
+              {
+                "agents": [
+                  "匯流排"
+                ]
+              }
+            ],
+            "html": "<p><strong>做法：</strong>代理訂閱特定類型的事件，由路由器將每個事件送達。</p>\n<p><strong>適用時機：</strong>工作以事件形式出現，且代理類型持續增加，例如資安警示。</p>\n<p><strong>佐證：</strong>Anthropic 將其列為<a href=\"https://claude.com/blog/multi-agent-coordination-patterns\">事件驅動管線</a>的做法。我們未找到與其他模式的實測比較。</p>\n<p><strong>不適用時機：</strong>無法端到端追蹤事件。路由錯誤的事件會無聲地失敗。</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "claude.com"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "常駐的代理",
+        "html": "<p>這些模式決定代理的存活時間，可與上述任一模式搭配。</p>",
+        "items": [
+          {
+            "id": "pattern-persistent-agent",
+            "title": "常駐代理",
+            "flow": [
+              {
+                "agents": [
+                  "事件或計時器"
+                ]
+              },
+              {
+                "agents": [
+                  "代理"
+                ]
+              },
+              {
+                "agents": [
+                  "已保存狀態"
+                ]
+              }
+            ],
+            "repeat": "休眠直到下一個事件",
+            "html": "<p><strong>做法：</strong>由外部觸發喚醒代理。代理讀取目標與筆記，執行一個步驟後儲存並停止。日誌應保存在<a href=\"https://www.anthropic.com/engineering/managed-agents\">程序之外</a>，以便新的代理在當機後接手。</p>\n<p><strong>適用時機：</strong>目標的時間跨度超過單次執行，例如監看儲存庫、後續追蹤，或橫跨多個工作階段的建置。</p>\n<p><strong>佐證：</strong>沒有保存進度時，代理<a href=\"https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents\">會讓功能только做到一半，或直接宣告專案完成</a>。保留的上下文也可能造成誤導：在一系列任務中，DeepSeek v4 Pro <a href=\"https://arxiv.org/abs/2611.41417v1\">退步 5.9 分</a>，另外兩個模型則持平。</p>\n<p><strong>不適用時機：</strong>用排程腳本就能解決，或<a href=\"https://www.langchain.com/blog/building-persistent-agents\">無人監看其費用與行動</a>。</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "anthropic.com",
+              "arxiv.org",
+              "langchain.com"
+            ]
+          },
+          {
+            "id": "pattern-persistent-lead-short-lived-workers",
+            "title": "常駐主導者，短命工作者",
+            "flow": [
+              {
+                "agents": [
+                  "事件"
+                ]
+              },
+              {
+                "agents": [
+                  "主導者"
+                ]
+              },
+              {
+                "agents": [
+                  "工作者",
+                  "工作者"
+                ]
+              },
+              {
+                "agents": [
+                  "主導者"
+                ]
+              },
+              {
+                "agents": [
+                  "已保存狀態"
+                ]
+              }
+            ],
+            "repeat": "主導者持續存在，工作者結束",
+            "html": "<p><strong>做法：</strong>由一個代理掌管目標與記憶，並與人對話。它把耗時的工作交給背景工作者，這些工作者從乾淨狀態啟動，回傳結果後即結束。</p>\n<p><strong>適用時機：</strong>兩種角色都需要。建議從這裡開始：只有一個代理有記憶需要維持正確。</p>\n<p><strong>佐證：</strong>LangChain 指出，<a href=\"https://www.langchain.com/blog/building-persistent-agents\">DeepSeek 的常駐代理</a>就是這樣拆分的。我們未找到與其他模式的實測比較。</p>\n<p><strong>不適用時機：</strong>工作都很小。主導代理<a href=\"https://www.langchain.com/blog/patterns-for-building-persistent-agents\">自己就能處理</a>。</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "langchain.com"
+            ]
+          },
+          {
+            "id": "pattern-persistent-team",
+            "title": "常駐團隊",
+            "flow": [
+              {
+                "agents": [
+                  "規劃者"
+                ]
+              },
+              {
+                "agents": [
+                  "工作者",
+                  "工作者",
+                  "工作者"
+                ]
+              },
+              {
+                "agents": [
+                  "評審"
+                ]
+              }
+            ],
+            "repeat": "每個週期都從已保存狀態重新開始",
+            "html": "<p><strong>做法：</strong>角色能持續數天，單一代理則不行。規劃者新增任務，工作者獨立完成任務，由評審決定是否繼續。每個角色擁有各自的記憶。</p>\n<p><strong>適用時機：</strong>單一大型目標需要數天的平行作業，且有嚴格的檢查。</p>\n<p><strong>佐證：</strong>Cursor 讓<a href=\"https://cursor.com/blog/scaling-agents\">數百個工作者花近一週</a>打造一個瀏覽器。由各角色自己持有的記憶，<a href=\"https://arxiv.org/abs/2612.17124v1\">比最佳的其他方法高出 5.69 分</a>。</p>\n<p><strong>不適用時機：</strong>讓代理以平等地位運作。在 Cursor 的第一版設計中，<a href=\"https://cursor.com/blog/scaling-agents\">20 個代理只有兩三個代理的工作速度</a>。</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "cursor.com",
+              "arxiv.org"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "question": "該選用哪種代理設計模式？",
   "sections": [
     {
       "heading": "TL;DR",
-      "html": "<p>編排是多代理系統的控制平面：工作如何拆解、由哪個代理負責什麼、代理之間如何交接，以及（若有的話）由誰主導。所選擇的模式（集中式編排器或去中心化、固定圖或依任務動態產生）決定了整個系統的成本、延遲與可靠性上限。</p>"
+      "html": "<p>多代理模式只在一件事上有差異：由誰決定接下來執行什麼。可以是單一代理、你的程式碼、檢查器，或由代理共同決定。這項選擇決定了成本、速度與系統的失敗方式。建議從單一代理開始，需要協助時再讓它生成工作者，並對結果設下嚴格的檢查。對於持續數天的目標，應將狀態保存在代理之外，並讓代理從乾淨狀態重新啟動。</p>"
     },
     {
       "heading": "State of the art",
@@ -26,7 +490,7 @@
     },
     {
       "heading": "Why it matters for platform engineers",
-      "html": "<p>這是披著 LLM 外衣的分散式系統設計：拓撲選擇、背壓、交接 schema 與故障隔離。可行的做法是預設使用單一代理，只在任務能乾淨拆解時才採用編排；在能追蹤的前提下，優先選擇去中心化或基於契約的交接，而非臃腫的集中式協調器；並在上線前衡量（參見<a href=\"/topic/agent-benchmarks\">代理基準測試</a>），確認多代理版本在成本與可靠性上確實優於單一代理基線。</p>"
+      "html": "<p>這其實是披著 LLM 外衣的分散式系統設計：拓撲選擇、背壓、交接結構描述與故障隔離。可行的做法是預設使用單一代理，僅在任務能清楚拆解時才採用編排；先從由一個主導代理生成工作者的形式開始，因為這種形態最容易追蹤；並在上線前衡量（參見<a href=\"/topic/agent-benchmarks\">代理基準測試</a>），確認多代理版本在成本與可靠性上確實優於單一代理基線。</p>"
     }
   ],
   "themes": [
@@ -1332,16 +1796,127 @@
       "title": "Ask HN: Multi-LLM orchestration frameworks that collaborate?"
     }
   ],
-  "updated": "2026-12-21",
+  "updated": "2026-12-31",
   "translated_from": {
     "version": 1,
     "fields": {
-      "title": "9ae0d691565ec1d2",
-      "summary": "4f9437f8b120a3b6",
-      "sections[0].html": "325a32382c29cdac",
+      "title": "505d5f903c6ab0a7",
+      "question": "c4518b55804a58fe",
+      "summary": "0087b3cf54ed8845",
+      "patterns.html": "4ab00e9620d65008",
+      "patterns.groups[0].title": "67b47a4eeaf14f6d",
+      "patterns.groups[1].title": "c2cb343c064fb59e",
+      "patterns.groups[2].title": "e85d61026b7672bb",
+      "patterns.groups[3].title": "f3c02f0bd028821c",
+      "patterns.groups[4].title": "0c9a5e090742c7e6",
+      "patterns.groups[0].html": "a13741b82c0faf49",
+      "patterns.groups[1].html": "5e0c62baf9484b68",
+      "patterns.groups[2].html": "0d86f48a8f4f2f63",
+      "patterns.groups[3].html": "406801b585f44d4a",
+      "patterns.groups[4].html": "7d703e51b95027a2",
+      "patterns.groups[0].items[0].title": "66fd81db8a59f61d",
+      "patterns.groups[0].items[1].title": "d930557ee8ca0586",
+      "patterns.groups[0].items[2].title": "3b90fa3ba739de55",
+      "patterns.groups[1].items[0].title": "37e1c775f452d695",
+      "patterns.groups[1].items[1].title": "a0215eab6c28e11d",
+      "patterns.groups[1].items[2].title": "7087acbf3151f711",
+      "patterns.groups[2].items[0].title": "e759ceb0925abd45",
+      "patterns.groups[2].items[1].title": "99994d0856e8228c",
+      "patterns.groups[3].items[0].title": "cca90a03b9e6a2bf",
+      "patterns.groups[3].items[1].title": "de68fb4a2adae2ce",
+      "patterns.groups[3].items[2].title": "279890c85e540037",
+      "patterns.groups[4].items[0].title": "a9694ad35a48b74a",
+      "patterns.groups[4].items[1].title": "5c75fa5a1e1364c9",
+      "patterns.groups[4].items[2].title": "c322f92d2e5eee68",
+      "patterns.groups[0].items[0].flow[0].agents[0]": "4bc74b21357c6cf5",
+      "patterns.groups[0].items[0].flow[1].agents[0]": "11b39c93777e8f1f",
+      "patterns.groups[0].items[0].flow[2].agents[0]": "b2a3aa602762a782",
+      "patterns.groups[0].items[1].flow[0].agents[0]": "645978287991a6f4",
+      "patterns.groups[0].items[1].flow[1].agents[0]": "a67b04cd5c491d4d",
+      "patterns.groups[0].items[1].flow[1].agents[1]": "a67b04cd5c491d4d",
+      "patterns.groups[0].items[1].flow[1].agents[2]": "a67b04cd5c491d4d",
+      "patterns.groups[0].items[1].flow[2].agents[0]": "645978287991a6f4",
+      "patterns.groups[0].items[2].flow[0].agents[0]": "11b39c93777e8f1f",
+      "patterns.groups[0].items[2].flow[1].agents[0]": "340f463033e0fd5d",
+      "patterns.groups[0].items[2].flow[2].agents[0]": "e21f935f11d7e966",
+      "patterns.groups[0].items[2].flow[2].agents[1]": "e21f935f11d7e966",
+      "patterns.groups[0].items[2].flow[2].agents[2]": "e21f935f11d7e966",
+      "patterns.groups[0].items[2].flow[3].agents[0]": "11b39c93777e8f1f",
+      "patterns.groups[1].items[0].flow[0].agents[0]": "ebf12ef47cf575b3",
+      "patterns.groups[1].items[0].flow[1].agents[0]": "aff0766a5290e117",
+      "patterns.groups[1].items[0].flow[2].agents[0]": "770341d6e89e04e8",
+      "patterns.groups[1].items[1].flow[0].agents[0]": "102acc10e67a297d",
+      "patterns.groups[1].items[1].flow[1].agents[0]": "a67b04cd5c491d4d",
+      "patterns.groups[1].items[1].flow[1].agents[1]": "a67b04cd5c491d4d",
+      "patterns.groups[1].items[1].flow[1].agents[2]": "a67b04cd5c491d4d",
+      "patterns.groups[1].items[1].flow[2].agents[0]": "8851aaa7d08ca1ae",
+      "patterns.groups[1].items[2].flow[0].agents[0]": "59f03d642b41e22f",
+      "patterns.groups[1].items[2].flow[1].agents[0]": "065d8e6c0bf74a69",
+      "patterns.groups[1].items[2].flow[2].agents[0]": "8302f971b58fc720",
+      "patterns.groups[1].items[2].flow[3].agents[0]": "b2a3aa602762a782",
+      "patterns.groups[2].items[0].flow[0].agents[0]": "287f49559f868ebc",
+      "patterns.groups[2].items[0].flow[1].agents[0]": "2e7448215149f0bf",
+      "patterns.groups[2].items[0].flow[2].agents[0]": "6e7d50e84f4731ef",
+      "patterns.groups[2].items[1].flow[0].agents[0]": "4bc74b21357c6cf5",
+      "patterns.groups[2].items[1].flow[1].agents[0]": "85d6c0718cfecca1",
+      "patterns.groups[2].items[1].flow[1].agents[1]": "85d6c0718cfecca1",
+      "patterns.groups[2].items[1].flow[1].agents[2]": "85d6c0718cfecca1",
+      "patterns.groups[2].items[1].flow[2].agents[0]": "aed6fc7b38a3b6ae",
+      "patterns.groups[2].items[1].flow[3].agents[0]": "c47d21c643c02c57",
+      "patterns.groups[3].items[0].flow[0].agents[0]": "8aec510a3b332efc",
+      "patterns.groups[3].items[0].flow[1].agents[0]": "11b39c93777e8f1f",
+      "patterns.groups[3].items[0].flow[1].agents[1]": "11b39c93777e8f1f",
+      "patterns.groups[3].items[0].flow[1].agents[2]": "11b39c93777e8f1f",
+      "patterns.groups[3].items[0].flow[2].agents[0]": "fda83edc90a2ebf5",
+      "patterns.groups[3].items[1].flow[0].agents[0]": "11b39c93777e8f1f",
+      "patterns.groups[3].items[1].flow[0].agents[1]": "11b39c93777e8f1f",
+      "patterns.groups[3].items[1].flow[0].agents[2]": "11b39c93777e8f1f",
+      "patterns.groups[3].items[1].flow[1].agents[0]": "b0a5d01ac86926d3",
+      "patterns.groups[3].items[1].flow[2].agents[0]": "b2a3aa602762a782",
+      "patterns.groups[3].items[2].flow[0].agents[0]": "4e1f49a9c8ae8a15",
+      "patterns.groups[3].items[2].flow[1].agents[0]": "bb3d83ff198b139d",
+      "patterns.groups[3].items[2].flow[2].agents[0]": "11b39c93777e8f1f",
+      "patterns.groups[3].items[2].flow[2].agents[1]": "11b39c93777e8f1f",
+      "patterns.groups[3].items[2].flow[3].agents[0]": "bb3d83ff198b139d",
+      "patterns.groups[4].items[0].flow[0].agents[0]": "0fb3b4b213e46ad5",
+      "patterns.groups[4].items[0].flow[1].agents[0]": "11b39c93777e8f1f",
+      "patterns.groups[4].items[0].flow[2].agents[0]": "9e023db243ab0b7e",
+      "patterns.groups[4].items[1].flow[0].agents[0]": "4e1f49a9c8ae8a15",
+      "patterns.groups[4].items[1].flow[1].agents[0]": "645978287991a6f4",
+      "patterns.groups[4].items[1].flow[2].agents[0]": "a67b04cd5c491d4d",
+      "patterns.groups[4].items[1].flow[2].agents[1]": "a67b04cd5c491d4d",
+      "patterns.groups[4].items[1].flow[3].agents[0]": "645978287991a6f4",
+      "patterns.groups[4].items[1].flow[4].agents[0]": "9e023db243ab0b7e",
+      "patterns.groups[4].items[2].flow[0].agents[0]": "38581d183b73c1b8",
+      "patterns.groups[4].items[2].flow[1].agents[0]": "a67b04cd5c491d4d",
+      "patterns.groups[4].items[2].flow[1].agents[1]": "a67b04cd5c491d4d",
+      "patterns.groups[4].items[2].flow[1].agents[2]": "a67b04cd5c491d4d",
+      "patterns.groups[4].items[2].flow[2].agents[0]": "aed6fc7b38a3b6ae",
+      "patterns.groups[0].items[0].repeat": "ea054e905a1f3bc2",
+      "patterns.groups[2].items[0].repeat": "3eff4879babf9648",
+      "patterns.groups[3].items[0].repeat": "f40ed963b0d735fc",
+      "patterns.groups[3].items[1].repeat": "69a1b038bf436c28",
+      "patterns.groups[4].items[0].repeat": "a43048593b843d86",
+      "patterns.groups[4].items[1].repeat": "4e0766c9751e6199",
+      "patterns.groups[4].items[2].repeat": "35bcccd32e5b9216",
+      "patterns.groups[0].items[0].html": "74cc652fe385051a",
+      "patterns.groups[0].items[1].html": "9ac882ccd42533fc",
+      "patterns.groups[0].items[2].html": "aa1337e6445ed5a9",
+      "patterns.groups[1].items[0].html": "957af1457d1f6b99",
+      "patterns.groups[1].items[1].html": "9b61a33dcc9a0619",
+      "patterns.groups[1].items[2].html": "93bba89fcb681dab",
+      "patterns.groups[2].items[0].html": "763d914dc109e746",
+      "patterns.groups[2].items[1].html": "d454f9b8dcbd3e86",
+      "patterns.groups[3].items[0].html": "edc11c17a16318d5",
+      "patterns.groups[3].items[1].html": "c9329639fdbfee42",
+      "patterns.groups[3].items[2].html": "a12c471dd4ff37b5",
+      "patterns.groups[4].items[0].html": "259654d5167c3558",
+      "patterns.groups[4].items[1].html": "0eecdde5991f8a35",
+      "patterns.groups[4].items[2].html": "07bca909f314b76f",
+      "sections[0].html": "aaf258c840285013",
       "sections[1].html": "9e4f9e63469656fd",
       "sections[2].html": "cef79c10f3024773",
-      "sections[3].html": "3aff7f088fc7d305",
+      "sections[3].html": "9e659efbaf3c32b9",
       "themes[0].title": "24c5dc560e6f0723",
       "themes[1].title": "64835e2e9a50c221",
       "themes[2].title": "e11009fa1f499ce5",

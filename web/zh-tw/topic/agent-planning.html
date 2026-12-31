@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-tw">
+<html lang="zh-tw" data-editorial-opened="/topic/agent-planning">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -300,6 +300,27 @@
     .guide-body ul { padding-left:1.2rem; }
     .guide-body > :last-child { margin-bottom:0; }
 
+    /* The pattern catalog: each pattern drawn as steps, side-by-side agents stacked. */
+    .topic-patterns { margin-top:2.2rem; }
+    .pattern-nav { margin:1.2rem 0 0; padding:.95rem 1.2rem 1rem; list-style:none; border:1px solid var(--border);
+      border-radius:12px; background:var(--brief-wash); display:grid; gap:.7rem; }
+    .pattern-nav li { font-size:.9375rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .pattern-nav span { display:block; font-weight:650; }
+    .pattern-nav a { display:inline-block; margin-right:.9rem; }
+    .pattern-group { margin-top:2.2rem; }
+    .pattern-group > h3 { margin:0 0 .35rem; font-size:1.4rem; font-weight:650; line-height:calc(1.25 + var(--lead, 0)); }
+    .pattern-group > p { margin:0 0 1rem; color:var(--muted); line-height:calc(1.6 + var(--lead, 0)); }
+    .pattern { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .pattern h4 { margin:0 0 .7rem; font-size:1.15rem; font-weight:650; line-height:calc(1.35 + var(--lead, 0)); }
+    .flow { margin:0 0 .8rem; padding:0; list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 0; }
+    .flow-step { display:flex; flex-direction:column; gap:.3rem; position:relative; }
+    .flow-step + .flow-step { margin-left:1.7rem; }
+    .flow-step + .flow-step::before { content:"→"; position:absolute; left:-1.35rem; top:50%; transform:translateY(-50%); color:var(--muted); }
+    .flow-step span { padding:.25rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--brief-wash);
+      font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-align:center; }
+    .pattern-sources { margin:.7rem 0 0; font-size:.875rem; line-height:calc(1.5 + var(--lead, 0)); color:var(--muted); }
+    .flow-repeat { margin:-.3rem 0 .8rem; font-size:.875rem; color:var(--muted); }
+
     /* Findings: the newest by title, then every entry grouped by theme. */
     .topic-findings { margin:2.6rem 0 0; }
     .topic-findings > .wiki-latest a { font-weight:450; }
@@ -417,7 +438,6 @@
     </header>
 
     <section id="recap">
-      <p class="muted translation-behind">這份譯文比英文頁面舊。 <a href="/topic/agent-planning" hreflang="en">閱讀最新的英文頁面</a></p>
       <section class="wiki-hero"><p class="wiki-kicker"><a href="/map">Agent Know-How</a></p><h1 class="wiki-headline">AI 代理規劃多步驟工作的能力不佳——容易陷入迴圈、停滯或跳過步驟</h1><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-orchestration">Orchestration and planning</a><span class="sep">·</span>active<span class="sep">·</span>51 entries<span class="sep">·</span>52 sources<span class="sep">·</span>updated 2026-12-23</p></section>
       <!-- range is included in the custom hero -->
 
@@ -486,7 +506,7 @@
 <p>單一的端到端通過／失敗結果，無法判斷問題出在代理還是迴圈。LoopArena 將兩者區分開來。</p></div><ul class="entry-sources"><li><a href="/story/c989986c344e129f">LoopArena: Benchmarking Models as Runtime Controllers for Loop Engineering</a></li></ul></article><article class="wiki-entry" id="2026-09-04-cordisbench"><p class="entry-meta"><time datetime="2026-09-04">Sep 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-04-cordisbench">CordisBench 測試模型能否推理動態 harness 的元件生命週期</a></h4><div class="entry-body"><p>動態 harness 讓模型能修改塑造自身執行方式的軟體，因此一處本地外掛變更可能<strong>透過相依關係與清理流程層層傳播</strong>。<strong>CordisBench</strong> 是包含 1,200 道題目的基準測試，用來評估這類生命週期推理，結合了受控的形式化設定與真實程式。</p>
 <p>harness 自身的狀態成為模型必須推理的對象，而不只是在其中執行。</p></div><ul class="entry-sources"><li><a href="/story/27f54a99fd45b38c">CordisBench: Can Language Models Reason About Component Lifecycles in Dynamic Agent Harnesses?</a></li></ul></article><details class="topic-more"><summary>Show 1 earlier entry</summary><article class="wiki-entry" id="2026-07-03-quality-md-loop-grading"><p class="entry-meta"><time datetime="2026-07-03">Jul 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-03-quality-md-loop-grading">QUALITY.md 提出用於評量迴圈工程的開放規格、技能與 CLI</a></h4><div class="entry-body"><p><strong>QUALITY.md</strong> 是一種開放格式、代理技能與 CLI，用於對專案進行整體品質評估。作者發現它適合 <strong>loop engineering</strong>，並希望讓團隊從被動的審查與修補心態，轉為事先定義品質。</p>
 <p>它將 harness 品質列為可直接衡量的項目，而不是隱含在最終結果之中。</p></div><ul class="entry-sources"><li><a href="/story/9bf2f6419fda7872">Show HN: QUALITY.md – open format/specification, agent skill, and CLI</a></li></ul></article></details></section></details></section>
-<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/agent-orchestration">Orchestration patterns: topologies, handoffs, and harnesses</a></li></ul></div></aside>
+<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/agent-orchestration">Design patterns for multi-agent systems and persistent agents</a></li></ul></div></aside>
 <section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>穩健的規劃來自圍繞迴圈建立的結構，而不是更好的提示詞。</strong>ReAct 迴圈（推理、行動、觀察、重複）是共同的基礎，目前業界已將它視為工程化的基礎設施：具備持久化狀態與分離式回合（detached turns）的框架 API、可移植的迴圈函式庫，以及能在執行途中更動代理工具的 hook。LangGraph、GitHub 與 OpenAI 以不同名稱描述同一種做法：graph、loop 或 harness engineering。</p>
 <p>迴圈之上疊加了三項改進：</p>
 <ul><li><strong>先判斷再承諾。</strong>目標含糊時請求釐清，路徑不明時先探索，估算任務所需的工作量，並為每個步驟設定推理強度。在某項基準測試中，僅靠範圍估算就在成功率相同的情況下將成本降低 85%。</li><li><strong>先驗證，再修正。</strong>有界的 worker/critic 配對、設有迭代上限的評分標準（rubric）評分器，以及引導實作的測試，取代了無止境的重試。跨多個假設診斷某個步驟為何失敗，本身就是一個規劃步驟。</li><li><strong>學習計畫。</strong>事後經驗（hindsight experience）、以真實工具互動進行的強化學習，以及把計畫寫成可重複使用程式碼的代理，表現都優於從零重新推導計畫。程式碼代理合成的規劃器勝過人工設計的規劃器。</li></ul>

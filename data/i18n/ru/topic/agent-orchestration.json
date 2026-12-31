@@ -1,20 +1,484 @@
 {
   "locale": "ru",
   "source_path": "/topic/agent-orchestration",
-  "source_hash": "5589787f61d75b5144325692fb467c47da4195806960d0bcb04f1d44abfcab0f",
-  "translated_at": "2026-12-25T02:39:01.486487+00:00",
+  "source_hash": "823197d8921911d9673fcd89247a35994cf902310cc0c87d487399bdfbb29f1b",
+  "translated_at": "2026-12-31T16:31:24.874065+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "agent-orchestration",
   "kind": "solution",
-  "title": "Паттерны оркестрации: топологии, передачи управления и харнессы",
+  "title": "Паттерны проектирования мультиагентных систем и постоянных агентов",
   "area": "orchestration",
   "status": "active",
-  "summary": "Оркестрация — это control plane мультиагентной системы: как работа разбивается на части, какой агент что делает, как они передают друг другу управление и кто (если вообще кто-то) главный. Выбранный паттерн (центральный оркестратор или децентрализованная схема, фиксированный граф или граф, сгенерированный под каждую задачу) задаёт потолок стоимости, задержки и надёжности всей системы.",
+  "summary": "Мультиагентные паттерны отличаются одним: кто решает, что запускать дальше. Это может быть один агент, ваш код, проверяющий или сами агенты вместе. От этого выбора зависят стоимость, скорость и то, как система ломается. Начните с одного агента, позволяйте ему запускать воркеров, когда нужна помощь, и добавьте строгую проверку результата. Для целей, которые занимают дни, храните состояние вне агента и запускайте агента заново.",
+  "patterns": {
+    "html": "<p><strong>Начните с одного агента. Когда ему нужна помощь, дайте ему инструмент, который запускает воркеров.</strong> Воркер много читает в собственном контексте и возвращает короткий ответ. Сначала задайте три ограничения: воркеры не могут запускать воркеров, есть лимит на число одновременно работающих и есть бюджет токенов на весь запуск.</p>\n<p><strong>Меняйте паттерн, когда можете назвать проблему.</strong> Воркеры пропускаются: перенесите план в код. Воркеры часами работают над отдельными частями: используйте команду с общей доской задач. Неверные ответы проходят дальше: добавьте проверку.</p>\n<p><strong>Больше токенов помогает решать более сложные задачи, только если есть способ отличить правильное от неправильного.</strong> По сравнению с базовыми схемами с тем же бюджетом мультиагентные конфигурации <a href=\"/topic/multi-agent#2026-11-16-matched-baselines-erase-multi-agent-gains\">в среднем показали на 4,2 пункта меньше</a>. Со строгим проверяющим дополнительные попытки окупаются: параллельные доказатели Google, результаты которых проверял компилятор Lean, решили <a href=\"https://arxiv.org/pdf/2605.22763v1\">9 из 353 открытых задач Эрдёша, за которые взялись</a>.</p>\n<p><strong>Когда цель требует больше одного запуска, сохраняйте состояние и перезапускайте агентов.</strong> Используйте <a href=\"#pattern-persistent-agent\">постоянного агента</a> и добавьте <a href=\"#pattern-persistent-lead-short-lived-workers\">короткоживущих воркеров</a>, когда его задачи становятся длинными.</p>",
+    "groups": [
+      {
+        "title": "Решает один агент",
+        "html": "<p>Модель выбирает следующий шаг по ходу работы. Подходит для задач, которые нельзя спланировать заранее.</p>",
+        "items": [
+          {
+            "id": "pattern-one-agent-with-tools-and-skills",
+            "title": "Один агент с инструментами и навыками",
+            "flow": [
+              {
+                "agents": [
+                  "Задача"
+                ]
+              },
+              {
+                "agents": [
+                  "Агент"
+                ]
+              },
+              {
+                "agents": [
+                  "Ответ"
+                ]
+              }
+            ],
+            "repeat": "вызывает инструменты, пока не закончит",
+            "html": "<p><strong>Как работает:</strong> Один цикл хранит весь контекст и загружает инструкции и инструменты по мере необходимости.</p>\n<p><strong>Когда использовать:</strong> Шаги зависят друг от друга или всё помещается в один контекст. Берите это как базовый вариант для сравнения с любым паттерном ниже.</p>\n<p><strong>Данные:</strong> В 180 конфигурациях мультиагентные системы показали <a href=\"https://arxiv.org/abs/2512.08296v2\">на 39–70% худшие результаты в пошаговом рассуждении</a>.</p>\n<p><strong>Когда не стоит:</strong> Результаты поиска и логи вытесняют задачу из контекста или список инструментов вырастает больше чем до <a href=\"https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop\">30–50 описаний</a>.</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "arxiv.org",
+              "claude.com"
+            ]
+          },
+          {
+            "id": "pattern-one-agent-that-spawns-workers",
+            "title": "Один агент, который запускает воркеров",
+            "flow": [
+              {
+                "agents": [
+                  "Лидер"
+                ]
+              },
+              {
+                "agents": [
+                  "Воркер",
+                  "Воркер",
+                  "Воркер"
+                ]
+              },
+              {
+                "agents": [
+                  "Лидер"
+                ]
+              }
+            ],
+            "html": "<p><strong>Как работает:</strong> Лидер вызывает инструмент запуска с задачей, исходным запросом пользователя и нужным форматом ответа. Каждый воркер стартует с чистого контекста и возвращает краткую сводку. В Claude Code переменная <code>CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH</code> со значением <code>1</code> не даёт воркерам <a href=\"https://code.claude.com/docs/en/subagents\">запускать воркеров</a>.</p>\n<p><strong>Когда использовать:</strong> Побочные задачи независимы и в основном сводятся к чтению: исследование, поиск по коду, ревью.</p>\n<p><strong>Данные:</strong> Исследовательская система Anthropic превзошла одиночного агента <a href=\"https://www.anthropic.com/engineering/multi-agent-research-system\">на 90,2% на собственном тесте</a>. Мультиагентные запуски потребляли <a href=\"https://www.anthropic.com/engineering/multi-agent-research-system\">примерно в 15 раз больше токенов, чем чат</a>.</p>\n<p><strong>Когда не стоит:</strong> Лидер не может написать хорошее задание. Передача вопросов о фактах, которых у лидера нет, <a href=\"/topic/multi-agent#2026-11-13-delegation-no-consistent-gain\">ухудшала ответы</a>.</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "code.claude.com",
+              "anthropic.com",
+              "arxiv.org"
+            ]
+          },
+          {
+            "id": "pattern-an-agent-that-calls-itself",
+            "title": "Агент, который вызывает сам себя",
+            "flow": [
+              {
+                "agents": [
+                  "Агент"
+                ]
+              },
+              {
+                "agents": [
+                  "Код"
+                ]
+              },
+              {
+                "agents": [
+                  "Копия",
+                  "Копия",
+                  "Копия"
+                ]
+              },
+              {
+                "agents": [
+                  "Агент"
+                ]
+              }
+            ],
+            "html": "<p><strong>Как работает:</strong> Входные данные остаются вне промпта в виде переменной. Модель пишет код, который делит их на части и вызывает модель для каждой.</p>\n<p><strong>Когда использовать:</strong> Один вход намного больше контекстного окна.</p>\n<p><strong>Данные:</strong> Рекурсивные языковые модели справлялись со входами <a href=\"https://arxiv.org/html/2512.24601v2\">до 100 раз больше контекстного окна</a>, причём всего с одним уровнем вызовов.</p>\n<p><strong>Когда не стоит:</strong> Вход помещается в контекст. В той же статье на коротких входах результаты оказались <a href=\"https://arxiv.org/html/2512.24601v2\">немного хуже</a>, а стоимость сильно менялась.</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "arxiv.org"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Решает ваш код",
+        "html": "<p>Скрипт хранит план, а агенты выполняют шаги. Такое решение можно тестировать, перезапускать и предсказывать его стоимость.</p>",
+        "items": [
+          {
+            "id": "pattern-pipeline",
+            "title": "Конвейер",
+            "flow": [
+              {
+                "agents": [
+                  "Черновик"
+                ]
+              },
+              {
+                "agents": [
+                  "Ревью"
+                ]
+              },
+              {
+                "agents": [
+                  "Доводка"
+                ]
+              }
+            ],
+            "html": "<p><strong>Как работает:</strong> Каждый шаг получает результат предыдущего.</p>\n<p><strong>Когда использовать:</strong> Задача чётко делится на <a href=\"https://www.anthropic.com/engineering/building-effective-agents\">шаги, известные заранее</a>.</p>\n<p><strong>Данные:</strong> Передачи могут стоить больше, чем дают. На небольшой модели конвейер из пяти ролей, передававший JSON, снизил точность в математике <a href=\"/topic/multi-agent#2026-07-30-two-calls-beat-five-agents\">с 75,0% до 45,0%</a>.</p>\n<p><strong>Когда не стоит:</strong> Ошибка на раннем шаге портит всё остальное или работу нужно возвращать назад. Передавайте каждому шагу полную задачу, а не только сводку.</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "anthropic.com",
+              "arxiv.org"
+            ]
+          },
+          {
+            "id": "pattern-fan-out-and-merge",
+            "title": "Разветвление и слияние",
+            "flow": [
+              {
+                "agents": [
+                  "Скрипт"
+                ]
+              },
+              {
+                "agents": [
+                  "Воркер",
+                  "Воркер",
+                  "Воркер"
+                ]
+              },
+              {
+                "agents": [
+                  "Слияние"
+                ]
+              }
+            ],
+            "html": "<p><strong>Как работает:</strong> Цикл запускает по одному воркеру на каждый элемент, затем один шаг объединяет результаты.</p>\n<p><strong>Когда использовать:</strong> Нужно охватить каждый элемент: аудит файлов, миграция, большое ревью.</p>\n<p><strong>Данные:</strong> <a href=\"/topic/agent-orchestration#2026-06-30-deep-agents-dynamic-subagents\">Цикл гарантирует полный охват</a>, а модель, запускающая воркеров по одному, может остановиться раньше. Воркфлоу Claude Code допускают <a href=\"https://code.claude.com/docs/en/workflows.md\">до 1000 вызовов агентов за запуск</a>.</p>\n<p><strong>Когда не стоит:</strong> Элементы зависят друг от друга или два воркера будут править один и тот же файл.</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "langchain.com",
+              "code.claude.com"
+            ]
+          },
+          {
+            "id": "pattern-route-or-hand-off",
+            "title": "Маршрутизация или передача",
+            "flow": [
+              {
+                "agents": [
+                  "Запрос"
+                ]
+              },
+              {
+                "agents": [
+                  "Маршрутизатор"
+                ]
+              },
+              {
+                "agents": [
+                  "Специалист"
+                ]
+              },
+              {
+                "agents": [
+                  "Ответ"
+                ]
+              }
+            ],
+            "html": "<p><strong>Как работает:</strong> Классификатор выбирает одного специалиста. При передаче текущий агент отдаёт следующему весь диалог.</p>\n<p><strong>Когда использовать:</strong> Запросы делятся на чёткие типы, которым нужны разные инструменты или права.</p>\n<p><strong>Данные:</strong> Microsoft советует <a href=\"https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns\">простой диспетчер, когда по первому сообщению видно, кто должен отвечать</a>, и передачу только тогда, когда это становится ясно позже.</p>\n<p><strong>Когда не стоит:</strong> Агенты могут передавать запрос друг другу туда и обратно. Ограничьте число передач.</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "learn.microsoft.com"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Работу проверяет кто-то ещё",
+        "html": "<p>Добавляйте это к любому из паттернов выше. Здесь дополнительные токены покупают более качественные ответы.</p>",
+        "items": [
+          {
+            "id": "pattern-maker-and-checker",
+            "title": "Исполнитель и проверяющий",
+            "flow": [
+              {
+                "agents": [
+                  "Исполнитель"
+                ]
+              },
+              {
+                "agents": [
+                  "Проверяющий"
+                ]
+              },
+              {
+                "agents": [
+                  "Результат"
+                ]
+              }
+            ],
+            "repeat": "пока проверка не пройдёт или не будет достигнут лимит",
+            "html": "<p><strong>Как это работает:</strong> один агент выдаёт результат, а тест, компилятор или второй агент принимает его либо возвращает с объяснением причин.</p>\n<p><strong>Когда использовать:</strong> когда можно записать, что считается правильным результатом.</p>\n<p><strong>Свидетельства:</strong> шестнадцать агентов написали компилятор C на <a href=\"https://www.anthropic.com/research/building-c-compiler\">100 000 строк за $20 000</a>. Его автор говорит, что проверка должна быть почти безупречной, иначе агенты решат не ту задачу.</p>\n<p><strong>Когда не стоит использовать:</strong> когда у проверки нет чёткого правила прохождения. Microsoft советует <a href=\"https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns\">ограничить число раундов и предусмотреть запасной вариант</a>, например проверку человеком, если лимит исчерпан.</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "anthropic.com",
+              "learn.microsoft.com"
+            ]
+          },
+          {
+            "id": "pattern-several-tries-keep-the-best",
+            "title": "Несколько попыток, выбор лучшей",
+            "flow": [
+              {
+                "agents": [
+                  "Задача"
+                ]
+              },
+              {
+                "agents": [
+                  "Попытка",
+                  "Попытка",
+                  "Попытка"
+                ]
+              },
+              {
+                "agents": [
+                  "Судья"
+                ]
+              },
+              {
+                "agents": [
+                  "Лучший"
+                ]
+              }
+            ],
+            "html": "<p><strong>Как это работает:</strong> агенты решают одну и ту же задачу, не видя друг друга. Тест или судья выбирает один результат либо объединяет их.</p>\n<p><strong>Когда использовать:</strong> когда проверить ответ намного дешевле, чем найти его.</p>\n<p><strong>Свидетельства:</strong> в ревью кода GitHub смешение моделей двух лабораторий выявило <a href=\"/topic/multi-agent#2026-12-02-copilot-review-mixed-reviewers\">66,2% критических багов против 61,3%</a> при той же цене.</p>\n<p><strong>Когда не стоит использовать:</strong> когда вы просто проводите голосование. Выборки одной модели <a href=\"/topic/multi-agent#2026-12-09-extra-calls-break-even\">повторяют один и тот же неверный ответ</a>.</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "blog.github.com",
+              "arxiv.org"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Агенты координируются сами",
+        "html": "<p>Полного плана нет ни у кого. Эту группу сложнее всего отлаживать, поэтому обращайтесь к ней в последнюю очередь.</p>",
+        "items": [
+          {
+            "id": "pattern-team-with-a-task-board",
+            "title": "Команда с доской задач",
+            "flow": [
+              {
+                "agents": [
+                  "Доска задач"
+                ]
+              },
+              {
+                "agents": [
+                  "Агент",
+                  "Агент",
+                  "Агент"
+                ]
+              },
+              {
+                "agents": [
+                  "Барьер слияния"
+                ]
+              }
+            ],
+            "repeat": "пока доска не опустеет",
+            "html": "<p><strong>Как это работает:</strong> долго работающие агенты берут задачи из общего списка. Каждый работает в своей копии, а слияние проходит через один шлюз.</p>\n<p><strong>Когда использовать:</strong> когда крупные части независимы и занимают часы.</p>\n<p><strong>Свидетельства:</strong> за два часа 32 агента ускорили NumPy <a href=\"/topic/multi-agent#2026-11-22-replit-swarms-scale-with-independent-work\">в 18,9 раза против 3,7 раза у одного агента</a>. На Git, части которого используют общие файлы, рой едва обошёл одного агента.</p>\n<p><strong>Когда не стоит использовать:</strong> когда части делят файлы или зависят друг от друга. В таких случаях собственное руководство Claude Code рекомендует <a href=\"https://code.claude.com/docs/en/agent-teams\">одну сессию или субагентов</a>.</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "frontier.replit.com",
+              "code.claude.com"
+            ]
+          },
+          {
+            "id": "pattern-shared-findings",
+            "title": "Общие находки",
+            "flow": [
+              {
+                "agents": [
+                  "Агент",
+                  "Агент",
+                  "Агент"
+                ]
+              },
+              {
+                "agents": [
+                  "Общее хранилище"
+                ]
+              },
+              {
+                "agents": [
+                  "Ответ"
+                ]
+              }
+            ],
+            "repeat": "до лимита времени или пока не появятся новые факты",
+            "html": "<p><strong>Как это работает:</strong> агенты записывают то, что узнали, в одно хранилище и опираются на записи друг друга.</p>\n<p><strong>Когда использовать:</strong> когда у каждого агента свои данные.</p>\n<p><strong>Свидетельства:</strong> когда факты были распределены между агентами, передача фактов дала <a href=\"https://arxiv.org/html/2611.32606\">0,96, а открытая доска сообщений — 0,37</a>.</p>\n<p><strong>Когда не стоит использовать:</strong> когда все видят одни и те же данные, как в большинстве дебатов. Храните факты вместе с источниками, но не мнения.</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "arxiv.org"
+            ]
+          },
+          {
+            "id": "pattern-message-bus",
+            "title": "Шина сообщений",
+            "flow": [
+              {
+                "agents": [
+                  "Событие"
+                ]
+              },
+              {
+                "agents": [
+                  "Шина"
+                ]
+              },
+              {
+                "agents": [
+                  "Агент",
+                  "Агент"
+                ]
+              },
+              {
+                "agents": [
+                  "Шина"
+                ]
+              }
+            ],
+            "html": "<p><strong>Как это работает:</strong> агенты подписываются на типы событий, а маршрутизатор доставляет каждое событие.</p>\n<p><strong>Когда использовать:</strong> когда работа поступает в виде событий и вы постоянно добавляете новые типы агентов, как в случае оповещений безопасности.</p>\n<p><strong>Свидетельства:</strong> Anthropic указывает этот паттерн для <a href=\"https://claude.com/blog/multi-agent-coordination-patterns\">событийно-ориентированных конвейеров</a>. Измеренного сравнения с другими паттернами мы не нашли.</p>\n<p><strong>Когда не стоит использовать:</strong> когда нельзя проследить событие от начала до конца. Неверно маршрутизированное событие теряется молча.</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "claude.com"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Агенты, которые остаются",
+        "html": "<p>Эти паттерны определяют, как долго живёт агент. Их можно сочетать с любым паттерном выше.</p>",
+        "items": [
+          {
+            "id": "pattern-persistent-agent",
+            "title": "Постоянный агент",
+            "flow": [
+              {
+                "agents": [
+                  "Событие или таймер"
+                ]
+              },
+              {
+                "agents": [
+                  "Агент"
+                ]
+              },
+              {
+                "agents": [
+                  "Сохранённое состояние"
+                ]
+              }
+            ],
+            "repeat": "спит до следующего события",
+            "html": "<p><strong>Как это работает:</strong> что-то пробуждает агента. Он читает свои цели и заметки, делает шаг, сохраняет состояние и останавливается. Журнал стоит хранить <a href=\"https://www.anthropic.com/engineering/managed-agents\">вне процесса</a>, чтобы после сбоя новый процесс мог продолжить работу.</p>\n<p><strong>Когда использовать:</strong> когда цель живёт дольше одного запуска: наблюдение за репозиторием, последующие обращения, сборка на протяжении многих сессий.</p>\n<p><strong>Свидетельства:</strong> без сохранённого прогресса агенты <a href=\"https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents\">оставляли функции недоделанными или объявляли проект завершённым</a>. Сохранённый контекст тоже может вводить в заблуждение: на серии задач DeepSeek v4 Pro <a href=\"https://arxiv.org/abs/2611.41417v1\">потерял 5,9 пункта</a>, а две другие модели удержались на прежнем уровне.</p>\n<p><strong>Когда не стоит использовать:</strong> когда хватит скрипта по расписанию или <a href=\"https://www.langchain.com/blog/building-persistent-agents\">никто не следит за расходами и действиями агента</a>.</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "anthropic.com",
+              "arxiv.org",
+              "langchain.com"
+            ]
+          },
+          {
+            "id": "pattern-persistent-lead-short-lived-workers",
+            "title": "Постоянный лидер, короткоживущие воркеры",
+            "flow": [
+              {
+                "agents": [
+                  "Событие"
+                ]
+              },
+              {
+                "agents": [
+                  "Лидер"
+                ]
+              },
+              {
+                "agents": [
+                  "Воркер",
+                  "Воркер"
+                ]
+              },
+              {
+                "agents": [
+                  "Лидер"
+                ]
+              },
+              {
+                "agents": [
+                  "Сохранённое состояние"
+                ]
+              }
+            ],
+            "repeat": "лидер остаётся, воркеры завершаются",
+            "html": "<p><strong>Как это работает:</strong> один агент хранит цели и память и общается с людьми. Долгие задачи он передаёт фоновым исполнителям, которые стартуют с чистого листа, возвращают результат и завершаются.</p>\n<p><strong>Когда использовать:</strong> когда нужны оба типа агентов. Начинать стоит с этого паттерна: память, которую нужно поддерживать в корректном состоянии, есть только у одного агента.</p>\n<p><strong>Свидетельства:</strong> LangChain сообщает, что <a href=\"https://www.langchain.com/blog/building-persistent-agents\">постоянно работающий агент DeepSeek</a> устроен именно так. Измеренного сравнения с другими паттернами мы не нашли.</p>\n<p><strong>Когда не стоит использовать:</strong> когда задачи небольшие. Ведущий агент <a href=\"https://www.langchain.com/blog/patterns-for-building-persistent-agents\">может выполнить их сам</a>.</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "langchain.com"
+            ]
+          },
+          {
+            "id": "pattern-persistent-team",
+            "title": "Постоянная команда",
+            "flow": [
+              {
+                "agents": [
+                  "Планировщик"
+                ]
+              },
+              {
+                "agents": [
+                  "Воркер",
+                  "Воркер",
+                  "Воркер"
+                ]
+              },
+              {
+                "agents": [
+                  "Судья"
+                ]
+              }
+            ],
+            "repeat": "каждый цикл начинается заново с сохранённого состояния",
+            "html": "<p><strong>Как это работает:</strong> роли существуют днями, отдельные агенты — нет. Планировщики добавляют задачи, исполнители выполняют их самостоятельно, а судья решает, продолжать ли. У каждой роли своя память.</p>\n<p><strong>Когда использовать:</strong> когда одной крупной цели нужны дни параллельной работы и строгая проверка.</p>\n<p><strong>Свидетельства:</strong> Cursor запускал <a href=\"https://cursor.com/blog/scaling-agents\">сотни исполнителей почти на неделю</a> для создания одного браузера. Память, принадлежащая каждой роли, обошла лучший из других методов <a href=\"https://arxiv.org/abs/2612.17124v1\">на 5,69 пункта</a>.</p>\n<p><strong>Когда не стоит использовать:</strong> когда агенты работали бы как равные. В первой версии Cursor <a href=\"https://cursor.com/blog/scaling-agents\">20 агентов работали в темпе двух-трёх</a>.</p>",
+            "checked": "2026-12-31",
+            "sites": [
+              "cursor.com",
+              "arxiv.org"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "question": "Какой паттерн проектирования агента выбрать?",
   "sections": [
     {
       "heading": "TL;DR",
-      "html": "<p>Оркестрация — это control plane мультиагентной системы: как работа разбивается на части, какой агент что делает, как они передают друг другу управление и кто (если вообще кто-то) главный. Выбранный паттерн (центральный оркестратор или децентрализованная схема, фиксированный граф или граф, сгенерированный под каждую задачу) задаёт потолок стоимости, задержки и надёжности всей системы.</p>"
+      "html": "<p>Мультиагентные паттерны различаются одним: кто решает, что запускать дальше. Это может быть один агент, ваш код, проверяющий или сами агенты вместе. От этого выбора зависят стоимость, скорость и характер сбоев системы. Начните с одного агента, пусть он порождает исполнителей, когда нужна помощь, и поставьте строгую проверку на результат. Для целей, рассчитанных на дни, сохраняйте состояние вне агента и запускайте его заново.</p>"
     },
     {
       "heading": "State of the art",
@@ -26,7 +490,7 @@
     },
     {
       "heading": "Why it matters for platform engineers",
-      "html": "<p>Это проектирование распределённых систем в обёртке LLM: выбор топологии, backpressure, схемы передачи управления и изоляция сбоев. Практическая позиция такова: по умолчанию брать одного агента, обращаться к оркестрации только когда задача чисто раскладывается на части, предпочитать децентрализованные передачи или передачи на основе контрактов, а не раздутый центральный координатор там, где их можно трассировать, и перед выпуском измерять (см. <a href=\"/topic/agent-benchmarks\">бенчмарки агентов</a>), что мультиагентная версия действительно превосходит одиночного агента по стоимости и надёжности.</p>"
+      "html": "<p>Это проектирование распределённых систем в обёртке из LLM: выбор топологии, backpressure, схемы передачи задач и изоляция сбоев. Практическая позиция такова: по умолчанию брать одного агента, переходить к оркестрации только тогда, когда задача чисто разбивается на части, начинать с одного ведущего агента, который порождает исполнителей, — эту схему проще всего отслеживать, — и до выпуска измерить (см. <a href=\"/topic/agent-benchmarks\">бенчмарки агентов</a>), что мультиагентная версия действительно превосходит одиночного агента по стоимости и надёжности.</p>"
     }
   ],
   "themes": [
@@ -1332,16 +1796,127 @@
       "title": "Ask HN: Multi-LLM orchestration frameworks that collaborate?"
     }
   ],
-  "updated": "2026-12-21",
+  "updated": "2026-12-31",
   "translated_from": {
     "version": 1,
     "fields": {
-      "title": "9ae0d691565ec1d2",
-      "summary": "4f9437f8b120a3b6",
-      "sections[0].html": "325a32382c29cdac",
+      "title": "505d5f903c6ab0a7",
+      "question": "c4518b55804a58fe",
+      "summary": "0087b3cf54ed8845",
+      "patterns.html": "4ab00e9620d65008",
+      "patterns.groups[0].title": "67b47a4eeaf14f6d",
+      "patterns.groups[1].title": "c2cb343c064fb59e",
+      "patterns.groups[2].title": "e85d61026b7672bb",
+      "patterns.groups[3].title": "f3c02f0bd028821c",
+      "patterns.groups[4].title": "0c9a5e090742c7e6",
+      "patterns.groups[0].html": "a13741b82c0faf49",
+      "patterns.groups[1].html": "5e0c62baf9484b68",
+      "patterns.groups[2].html": "0d86f48a8f4f2f63",
+      "patterns.groups[3].html": "406801b585f44d4a",
+      "patterns.groups[4].html": "7d703e51b95027a2",
+      "patterns.groups[0].items[0].title": "66fd81db8a59f61d",
+      "patterns.groups[0].items[1].title": "d930557ee8ca0586",
+      "patterns.groups[0].items[2].title": "3b90fa3ba739de55",
+      "patterns.groups[1].items[0].title": "37e1c775f452d695",
+      "patterns.groups[1].items[1].title": "a0215eab6c28e11d",
+      "patterns.groups[1].items[2].title": "7087acbf3151f711",
+      "patterns.groups[2].items[0].title": "e759ceb0925abd45",
+      "patterns.groups[2].items[1].title": "99994d0856e8228c",
+      "patterns.groups[3].items[0].title": "cca90a03b9e6a2bf",
+      "patterns.groups[3].items[1].title": "de68fb4a2adae2ce",
+      "patterns.groups[3].items[2].title": "279890c85e540037",
+      "patterns.groups[4].items[0].title": "a9694ad35a48b74a",
+      "patterns.groups[4].items[1].title": "5c75fa5a1e1364c9",
+      "patterns.groups[4].items[2].title": "c322f92d2e5eee68",
+      "patterns.groups[0].items[0].flow[0].agents[0]": "4bc74b21357c6cf5",
+      "patterns.groups[0].items[0].flow[1].agents[0]": "11b39c93777e8f1f",
+      "patterns.groups[0].items[0].flow[2].agents[0]": "b2a3aa602762a782",
+      "patterns.groups[0].items[1].flow[0].agents[0]": "645978287991a6f4",
+      "patterns.groups[0].items[1].flow[1].agents[0]": "a67b04cd5c491d4d",
+      "patterns.groups[0].items[1].flow[1].agents[1]": "a67b04cd5c491d4d",
+      "patterns.groups[0].items[1].flow[1].agents[2]": "a67b04cd5c491d4d",
+      "patterns.groups[0].items[1].flow[2].agents[0]": "645978287991a6f4",
+      "patterns.groups[0].items[2].flow[0].agents[0]": "11b39c93777e8f1f",
+      "patterns.groups[0].items[2].flow[1].agents[0]": "340f463033e0fd5d",
+      "patterns.groups[0].items[2].flow[2].agents[0]": "e21f935f11d7e966",
+      "patterns.groups[0].items[2].flow[2].agents[1]": "e21f935f11d7e966",
+      "patterns.groups[0].items[2].flow[2].agents[2]": "e21f935f11d7e966",
+      "patterns.groups[0].items[2].flow[3].agents[0]": "11b39c93777e8f1f",
+      "patterns.groups[1].items[0].flow[0].agents[0]": "ebf12ef47cf575b3",
+      "patterns.groups[1].items[0].flow[1].agents[0]": "aff0766a5290e117",
+      "patterns.groups[1].items[0].flow[2].agents[0]": "770341d6e89e04e8",
+      "patterns.groups[1].items[1].flow[0].agents[0]": "102acc10e67a297d",
+      "patterns.groups[1].items[1].flow[1].agents[0]": "a67b04cd5c491d4d",
+      "patterns.groups[1].items[1].flow[1].agents[1]": "a67b04cd5c491d4d",
+      "patterns.groups[1].items[1].flow[1].agents[2]": "a67b04cd5c491d4d",
+      "patterns.groups[1].items[1].flow[2].agents[0]": "8851aaa7d08ca1ae",
+      "patterns.groups[1].items[2].flow[0].agents[0]": "59f03d642b41e22f",
+      "patterns.groups[1].items[2].flow[1].agents[0]": "065d8e6c0bf74a69",
+      "patterns.groups[1].items[2].flow[2].agents[0]": "8302f971b58fc720",
+      "patterns.groups[1].items[2].flow[3].agents[0]": "b2a3aa602762a782",
+      "patterns.groups[2].items[0].flow[0].agents[0]": "287f49559f868ebc",
+      "patterns.groups[2].items[0].flow[1].agents[0]": "2e7448215149f0bf",
+      "patterns.groups[2].items[0].flow[2].agents[0]": "6e7d50e84f4731ef",
+      "patterns.groups[2].items[1].flow[0].agents[0]": "4bc74b21357c6cf5",
+      "patterns.groups[2].items[1].flow[1].agents[0]": "85d6c0718cfecca1",
+      "patterns.groups[2].items[1].flow[1].agents[1]": "85d6c0718cfecca1",
+      "patterns.groups[2].items[1].flow[1].agents[2]": "85d6c0718cfecca1",
+      "patterns.groups[2].items[1].flow[2].agents[0]": "aed6fc7b38a3b6ae",
+      "patterns.groups[2].items[1].flow[3].agents[0]": "c47d21c643c02c57",
+      "patterns.groups[3].items[0].flow[0].agents[0]": "8aec510a3b332efc",
+      "patterns.groups[3].items[0].flow[1].agents[0]": "11b39c93777e8f1f",
+      "patterns.groups[3].items[0].flow[1].agents[1]": "11b39c93777e8f1f",
+      "patterns.groups[3].items[0].flow[1].agents[2]": "11b39c93777e8f1f",
+      "patterns.groups[3].items[0].flow[2].agents[0]": "fda83edc90a2ebf5",
+      "patterns.groups[3].items[1].flow[0].agents[0]": "11b39c93777e8f1f",
+      "patterns.groups[3].items[1].flow[0].agents[1]": "11b39c93777e8f1f",
+      "patterns.groups[3].items[1].flow[0].agents[2]": "11b39c93777e8f1f",
+      "patterns.groups[3].items[1].flow[1].agents[0]": "b0a5d01ac86926d3",
+      "patterns.groups[3].items[1].flow[2].agents[0]": "b2a3aa602762a782",
+      "patterns.groups[3].items[2].flow[0].agents[0]": "4e1f49a9c8ae8a15",
+      "patterns.groups[3].items[2].flow[1].agents[0]": "bb3d83ff198b139d",
+      "patterns.groups[3].items[2].flow[2].agents[0]": "11b39c93777e8f1f",
+      "patterns.groups[3].items[2].flow[2].agents[1]": "11b39c93777e8f1f",
+      "patterns.groups[3].items[2].flow[3].agents[0]": "bb3d83ff198b139d",
+      "patterns.groups[4].items[0].flow[0].agents[0]": "0fb3b4b213e46ad5",
+      "patterns.groups[4].items[0].flow[1].agents[0]": "11b39c93777e8f1f",
+      "patterns.groups[4].items[0].flow[2].agents[0]": "9e023db243ab0b7e",
+      "patterns.groups[4].items[1].flow[0].agents[0]": "4e1f49a9c8ae8a15",
+      "patterns.groups[4].items[1].flow[1].agents[0]": "645978287991a6f4",
+      "patterns.groups[4].items[1].flow[2].agents[0]": "a67b04cd5c491d4d",
+      "patterns.groups[4].items[1].flow[2].agents[1]": "a67b04cd5c491d4d",
+      "patterns.groups[4].items[1].flow[3].agents[0]": "645978287991a6f4",
+      "patterns.groups[4].items[1].flow[4].agents[0]": "9e023db243ab0b7e",
+      "patterns.groups[4].items[2].flow[0].agents[0]": "38581d183b73c1b8",
+      "patterns.groups[4].items[2].flow[1].agents[0]": "a67b04cd5c491d4d",
+      "patterns.groups[4].items[2].flow[1].agents[1]": "a67b04cd5c491d4d",
+      "patterns.groups[4].items[2].flow[1].agents[2]": "a67b04cd5c491d4d",
+      "patterns.groups[4].items[2].flow[2].agents[0]": "aed6fc7b38a3b6ae",
+      "patterns.groups[0].items[0].repeat": "ea054e905a1f3bc2",
+      "patterns.groups[2].items[0].repeat": "3eff4879babf9648",
+      "patterns.groups[3].items[0].repeat": "f40ed963b0d735fc",
+      "patterns.groups[3].items[1].repeat": "69a1b038bf436c28",
+      "patterns.groups[4].items[0].repeat": "a43048593b843d86",
+      "patterns.groups[4].items[1].repeat": "4e0766c9751e6199",
+      "patterns.groups[4].items[2].repeat": "35bcccd32e5b9216",
+      "patterns.groups[0].items[0].html": "74cc652fe385051a",
+      "patterns.groups[0].items[1].html": "9ac882ccd42533fc",
+      "patterns.groups[0].items[2].html": "aa1337e6445ed5a9",
+      "patterns.groups[1].items[0].html": "957af1457d1f6b99",
+      "patterns.groups[1].items[1].html": "9b61a33dcc9a0619",
+      "patterns.groups[1].items[2].html": "93bba89fcb681dab",
+      "patterns.groups[2].items[0].html": "763d914dc109e746",
+      "patterns.groups[2].items[1].html": "d454f9b8dcbd3e86",
+      "patterns.groups[3].items[0].html": "edc11c17a16318d5",
+      "patterns.groups[3].items[1].html": "c9329639fdbfee42",
+      "patterns.groups[3].items[2].html": "a12c471dd4ff37b5",
+      "patterns.groups[4].items[0].html": "259654d5167c3558",
+      "patterns.groups[4].items[1].html": "0eecdde5991f8a35",
+      "patterns.groups[4].items[2].html": "07bca909f314b76f",
+      "sections[0].html": "aaf258c840285013",
       "sections[1].html": "9e4f9e63469656fd",
       "sections[2].html": "cef79c10f3024773",
-      "sections[3].html": "3aff7f088fc7d305",
+      "sections[3].html": "9e659efbaf3c32b9",
       "themes[0].title": "24c5dc560e6f0723",
       "themes[1].title": "64835e2e9a50c221",
       "themes[2].title": "e11009fa1f499ce5",

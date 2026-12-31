@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-editorial-opened="/topic/agent-latency">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -300,6 +300,27 @@
     .guide-body ul { padding-left:1.2rem; }
     .guide-body > :last-child { margin-bottom:0; }
 
+    /* The pattern catalog: each pattern drawn as steps, side-by-side agents stacked. */
+    .topic-patterns { margin-top:2.2rem; }
+    .pattern-nav { margin:1.2rem 0 0; padding:.95rem 1.2rem 1rem; list-style:none; border:1px solid var(--border);
+      border-radius:12px; background:var(--brief-wash); display:grid; gap:.7rem; }
+    .pattern-nav li { font-size:.9375rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .pattern-nav span { display:block; font-weight:650; }
+    .pattern-nav a { display:inline-block; margin-right:.9rem; }
+    .pattern-group { margin-top:2.2rem; }
+    .pattern-group > h3 { margin:0 0 .35rem; font-size:1.4rem; font-weight:650; line-height:calc(1.25 + var(--lead, 0)); }
+    .pattern-group > p { margin:0 0 1rem; color:var(--muted); line-height:calc(1.6 + var(--lead, 0)); }
+    .pattern { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .pattern h4 { margin:0 0 .7rem; font-size:1.15rem; font-weight:650; line-height:calc(1.35 + var(--lead, 0)); }
+    .flow { margin:0 0 .8rem; padding:0; list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 0; }
+    .flow-step { display:flex; flex-direction:column; gap:.3rem; position:relative; }
+    .flow-step + .flow-step { margin-left:1.7rem; }
+    .flow-step + .flow-step::before { content:"→"; position:absolute; left:-1.35rem; top:50%; transform:translateY(-50%); color:var(--muted); }
+    .flow-step span { padding:.25rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--brief-wash);
+      font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-align:center; }
+    .pattern-sources { margin:.7rem 0 0; font-size:.875rem; line-height:calc(1.5 + var(--lead, 0)); color:var(--muted); }
+    .flow-repeat { margin:-.3rem 0 .8rem; font-size:.875rem; color:var(--muted); }
+
     /* Findings: the newest by title, then every entry grouped by theme. */
     .topic-findings { margin:2.6rem 0 0; }
     .topic-findings > .wiki-latest a { font-weight:450; }
@@ -417,7 +438,6 @@
     </header>
 
     <section id="recap">
-      <p class="muted translation-behind">이 번역은 영문 페이지보다 오래되었습니다. <a href="/topic/agent-latency" hreflang="en">최신 영문 페이지 보기</a></p>
       <section class="wiki-hero"><p class="wiki-kicker"><a href="/map">Agent Know-How</a></p><h1 class="wiki-headline">에이전트 루프는 호출당 레이턴시를 곱절로 키워 느리고 비싼 실행을 만든다</h1><p class="wiki-readout"><span class="on">Obstacle</span><span class="sep">·</span><a href="/map#area-latency">Latency</a><span class="sep">·</span>active<span class="sep">·</span>105 entries<span class="sep">·</span>109 sources<span class="sep">·</span>updated 2026-12-30</p></section>
       <!-- range is included in the custom hero -->
 
@@ -557,7 +577,7 @@
 <p>설계의 핵심은 &quot;모델은 가중치 묶음이 아니라 워크플로&quot;라는 관점이다. 워크플로는 데이터를 가져와 피처를 계산하고, 추론을 실행한 뒤 후처리를 수행하며, 사용자 코드도 함께 배포된다.</p>
 <p>CPU 기반 추천 벤치마크 한 건에서, 인프로세스 JNI 추론은 초당 120건이 들어오는 조건에서 89건을 처리했다(p99 7,850ms, 오류율 1.7%). 같은 위치에 둔 컨테이너는 119건을 처리했고(p99 1,130ms) 오류는 없었다. 발표자들은 이를 순위가 아니라 하나의 워크로드에서 나온 결과라고 설명한다. 자체 호스팅은 8-GPU 노드 한 대, 약 300B 파라미터가 한계다.</p>
 <p>개발자에게 시사하는 점: 레이턴시 예산은 엔진이 아니라 워크플로 전체에 걸려 있다.</p></div><ul class="entry-sources"><li><a href="/story/371064e1a9f2a65e">Netflix at QCon AI NY 2026: One Infrastructure, Every Model</a></li></ul></article><article class="wiki-entry" id="2026-12-21-gpt-live-12-video-delegation"><p class="entry-meta"><time datetime="2026-12-21">Dec 21, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-21-gpt-live-12-video-delegation">GPT-Live-1.2, 연속 음성 프론트엔드에 영상과 위임 작업 기능 추가</a></h4><div class="entry-body"><p>GPT-Live-1.2는 GPT-Live의 오디오 아키텍처를 영상으로 확장한다. 프론트엔드는 보고, 듣고, 말할 수 있으며, 요청을 백엔드 추론 모델에 넘길 수 있다. 프론트엔드는 도구에 직접 접근하지 못한다.</p>
-<p><code>speech_eagerness</code> 설정은 라이브 모델이 얼마나 적극적으로 끼어들지 조절한다. 에이전트 플랫폼에서는 모델이 상호작용을 처리하는 동안 애플리케이션이 요청을 백엔드에 위임할 수 있다.</p></div><ul class="entry-sources"><li><a href="/story/cf7ad457584481b0">[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-orchestration">Orchestration patterns: topologies, handoffs, and harnesses</a></p></article><article class="wiki-entry" id="2026-12-20-alice-full-duplex-voice-runtime"><p class="entry-meta"><time datetime="2026-12-20">Dec 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-20-alice-full-duplex-voice-runtime">ALICE, 음성 사용자가 발언권을 넘길 때까지 외부 쓰기를 보류</a></h4><div class="entry-body"><p>Project Alicization 기술 보고서는 오픈소스 풀 듀플렉스 음성 런타임 ALICE를 소개한다. ALICE는 음성을 추측적으로 미리 작성하고, 사용자가 발언권을 넘길 때까지 외부 쓰기를 지연하며, 더 긴 작업은 ACP를 통해 코딩 에이전트에 위임한다. 저자들은 응답한 턴에서 첫 오디오까지 중앙값 0.589초, Full-Duplex-Bench에서 중단 응답률 90.5%를 기록했다고 밝혔으며, 이는 기술 보고서에 실린 자체 보고 결과다. 이 제어 패턴은 음성 에이전트에 중요하다. 진행 중인 도구가 여전히 외부 상태를 바꿀 수 있다면 오디오를 끊는 것만으로는 충분하지 않기 때문이다.</p></div><ul class="entry-sources"><li><a href="/story/0444b0eba294ceaf">Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech</a></li></ul></article><details class="topic-more"><summary>Show 9 earlier entries</summary><article class="wiki-entry" id="2026-12-10-amphionlive-full-duplex-delegation"><p class="entry-meta"><time datetime="2026-12-10">Dec 10, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-10-amphionlive-full-duplex-delegation">AmphionLive는 상시 작동하는 음성 프론트엔드와 비동기 백엔드 에이전트를 결합해 80ms마다 턴 전환을 결정한다</a></h4><div class="entry-body"><p><strong>AmphionLive</strong>는 오픈소스 풀듀플렉스 음성 에이전트로, 데이터와 모델, 그리고 Claude Code, Codex CLI, Pi, DeepSeek Harness에 연결되는 하니스로 구성된다.</p>
+<p><code>speech_eagerness</code> 설정은 라이브 모델이 얼마나 적극적으로 끼어들지 조절한다. 에이전트 플랫폼에서는 모델이 상호작용을 처리하는 동안 애플리케이션이 요청을 백엔드에 위임할 수 있다.</p></div><ul class="entry-sources"><li><a href="/story/cf7ad457584481b0">[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod</a></li></ul><p class="entry-also">Also relevant to <a href="/topic/agent-orchestration">Design patterns for multi-agent systems and persistent agents</a></p></article><article class="wiki-entry" id="2026-12-20-alice-full-duplex-voice-runtime"><p class="entry-meta"><time datetime="2026-12-20">Dec 20, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-20-alice-full-duplex-voice-runtime">ALICE, 음성 사용자가 발언권을 넘길 때까지 외부 쓰기를 보류</a></h4><div class="entry-body"><p>Project Alicization 기술 보고서는 오픈소스 풀 듀플렉스 음성 런타임 ALICE를 소개한다. ALICE는 음성을 추측적으로 미리 작성하고, 사용자가 발언권을 넘길 때까지 외부 쓰기를 지연하며, 더 긴 작업은 ACP를 통해 코딩 에이전트에 위임한다. 저자들은 응답한 턴에서 첫 오디오까지 중앙값 0.589초, Full-Duplex-Bench에서 중단 응답률 90.5%를 기록했다고 밝혔으며, 이는 기술 보고서에 실린 자체 보고 결과다. 이 제어 패턴은 음성 에이전트에 중요하다. 진행 중인 도구가 여전히 외부 상태를 바꿀 수 있다면 오디오를 끊는 것만으로는 충분하지 않기 때문이다.</p></div><ul class="entry-sources"><li><a href="/story/0444b0eba294ceaf">Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech</a></li></ul></article><details class="topic-more"><summary>Show 9 earlier entries</summary><article class="wiki-entry" id="2026-12-10-amphionlive-full-duplex-delegation"><p class="entry-meta"><time datetime="2026-12-10">Dec 10, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-12-10-amphionlive-full-duplex-delegation">AmphionLive는 상시 작동하는 음성 프론트엔드와 비동기 백엔드 에이전트를 결합해 80ms마다 턴 전환을 결정한다</a></h4><div class="entry-body"><p><strong>AmphionLive</strong>는 오픈소스 풀듀플렉스 음성 에이전트로, 데이터와 모델, 그리고 Claude Code, Codex CLI, Pi, DeepSeek Harness에 연결되는 하니스로 구성된다.</p>
 <ul><li><strong>구조 분리:</strong> 공개 LLM을 LoRA로 적응시킨 소형 Thinker-Talker 프론트엔드(1.7B, 4B, 9B)가 대화를 처리하고 80ms마다 턴테이킹과 끼어들기(barge-in) 여부를 결정한다. 백엔드 LLM 에이전트는 툴 호출을 비동기로 실행한다.</li><li><strong>효과:</strong> 사용자는 진행 상황을 듣거나, 말을 끊거나, 실행 중인 작업의 방향을 바꿀 수 있다. 말하기, 툴 호출, 듣기가 동시에 진행된다.</li><li><strong>데이터:</strong> 비동기 위임이 포함된 2채널 대화 55.8k 시간 분량을 생성한 EmiliaDuplex.</li></ul>
 <p>저자들은 9B 모델이 평가 대상 오픈 풀듀플렉스 모델 가운데 툴 사용 부문에서 가장 앞선다고 밝혔다. 개발자 관점에서 보면, 음성 에이전트는 말하는 루프와 작업하는 루프를 분리해 툴 레이턴시를 가린다. 코딩 하니스가 쓰는 것과 같은 중첩 실행 패턴이다.</p></div><ul class="entry-sources"><li><a href="/story/f05233fd116c8057">AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent</a></li></ul></article><article class="wiki-entry" id="2026-11-24-nightwatch-proactive-perception"><p class="entry-meta"><time datetime="2026-11-24">Nov 24, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-24-nightwatch-proactive-perception">화면을 지켜보는 0.8B 모니터가 컴퓨터 사용 에이전트의 비추론 대기 시간을 33% 줄였다</a></h4><div class="entry-body"><p><em>NightWatch</em>는 컴퓨터 사용 VLM 에이전트에 인터페이스 상태를 스트리밍하는 <strong>0.8B</strong> 모니터링 모델을 결합한다. 덕분에 메인 에이전트는 페이지가 로드됐는지 확인하려고 일정 시간 대기하거나 스크린샷을 반복해서 찍지 않아도 된다. OSWorld에서 추론 외 실제 소요 시간을 <strong>33%</strong> 줄였고, DynaCU-Bench 성공률을 <strong>39.5%에서 44.2%</strong>로 높였다.</p>
 <p>개발자에게: 컴퓨터 사용 에이전트에서 지연의 상당 부분은 추론이 아니라 대기다. 인터페이스가 준비되면 신호를 보내는 작고 저렴한 감시 모델이 메인 모델을 건드리지 않고도 그 시간을 되찾아 준다.</p></div><ul class="entry-sources"><li><a href="/story/271d24131ba5b79a">Don&#x27;t Sleep, Keep Watch: Proactive Perception for Computer-Use Agents</a></li></ul></article><article class="wiki-entry" id="2026-11-23-overnight-run-waiting-on-proof"><p class="entry-meta"><time datetime="2026-11-23">Nov 23, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-11-23-overnight-run-waiting-on-proof">하룻밤 동안 돌린 Claude Code 실행에서 실제 경과 시간의 66%가 UI 테스트와 시뮬레이터 확인에, 26%가 모델에 쓰였다</a></h4><div class="entry-body"><p>한 개발자가 매니저 세션이 기능 에이전트 11개와 Opus·Codex 리뷰어를 움직인 14.6시간 실행의 시간을 측정했다. UI 테스트 실행이 실제 소요 시간의 <strong>33%</strong>, 시뮬레이터 확인과 영상이 또 <strong>33%</strong>를 차지했고, 모델의 사고와 작성은 <strong>26%</strong>, 코드 리뷰는 5%, 빌드는 1%였다. 단일 클래스 UI 테스트는 191번 실행됐으며, 리뷰 후 수정 라운드가 밤의 3분의 1을 차지했다.</p>
