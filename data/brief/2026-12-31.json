@@ -1,18 +1,18 @@
 {
  "date": "2026-12-31",
  "diagnostics": {
-  "admitted": 16,
-  "candidates": 140,
-  "duplicate_url": 1,
-  "items": 16,
-  "keeps": 53,
-  "new": 16,
-  "off_topic": 8,
-  "prior_story": 18,
+  "admitted": 3,
+  "candidates": 163,
+  "duplicate_url": 2,
+  "items": 19,
+  "keeps": 63,
+  "new": 3,
+  "off_topic": 16,
+  "prior_story": 21,
   "rejected_gate": {
-   "judge_drop": 17,
-   "off_topic": 8,
-   "score_low": 61
+   "judge_drop": 19,
+   "off_topic": 16,
+   "score_low": 63
   },
   "rejected_quota": {
    "source_quota": 9
@@ -20,22 +20,20 @@
   "rejected_quota_jobs": {
    "source_quota:new": 9
   },
-  "releases": 2,
-  "reviews": 62,
+  "releases": 3,
+  "reviews": 67,
   "role_counts": {
    "aggregator": 1,
-   "first_party": 1,
-   "launch": 3,
-   "research": 11
+   "research": 2
   },
   "role_quota_exempted": 0,
   "run_candidates": 140,
   "source_quota_exempted": 0,
-  "stale_story": 10,
+  "stale_story": 15,
   "stamped_previous_day": 0,
-  "stories": 54,
+  "stories": 65,
   "unjudged": 1,
-  "updated": 0,
+  "updated": 3,
   "written": true
  },
  "items": {
@@ -162,6 +160,68 @@
    "v2_slot": "research_watch",
    "why_it_matters": ""
   },
+  "model:step|title:step opt evolutionary data synthesis and solver verified learning for llm based": {
+   "admission_rank": 18,
+   "admitted_at": "2026-12-31T01:12:40.845795+00:00",
+   "also_covered": [],
+   "brief": "The paper proposes Step-Opt++, which trains large language models to write optimization models by learning only from examples a solver has verified. An evolutionary process, steered by a Planner, grows a small seed set into a more structurally varied corpus that adds logical couplings, mixed-integer variables and nonlinear terms. A Dual-Reflector then checks both the problem descriptions and the solver code, removing instances that run without error but do not match the intended specification. Training combines supervised fine-tuning with Self-Imitation GRPO, which resamples failed rollouts from execution-guided truncation points and imitates solver-verified fixes, so that solutions found through local search can be produced in a single pass. On seven benchmarks, Step-Opt++ built on Qwen3-8B averages 81.76% accuracy, against 70.24% for the state-of-the-art specialized baseline.",
+   "content_excerpt": "Large Language Models have been increasingly applied to automated optimization modeling in Operations Research. However, three challenges limit their reliability on complex tasks: 1) existing training corpora are dominated by structurally simple formulations and offer limited exposure to problems involving intricate logical couplings, mixed-integer variables, or nonlinear terms; 2) generated solver code frequently executes without error yet silently deviates from the intended specification, a class of semantic failures that standard execution-based validation cannot detect; and 3) reinforcement learning from solver feedback receives little positive signal on hard problems, for which a group of sampled solutions rarely contains a correct one. We propose Step-Opt++, a framework that addresses these issues by learning only from verified experience, at the level of both data generation and policy training. An Evolutionary Data Synthesis mechanism, governed by a meta-controller Planner, evolves a small seed pool into a structurally diverse corpus through targeted strategies that progressively introduce complex modeling elements. A Dual-Reflector then verifies both problem descriptions and solver implementations, filtering out instances that are executable yet semantically misaligned. On the resulting corpus, the model is warmed up by supervised fine-tuning and then refined with Self-Imitation GRPO, which locally repairs failed rollouts by resampling from execution-guided truncation points and imitates solver-verified fixes with difficulty-aware weights, distilling solutions discovered through local search and solver feedback into single-pass generation. Experiments on seven benchmarks show that Step-Opt++ built on Qwen3-8B attains an average accuracy of 81.76%, compared with 70.24% for the state-of-the-art specialized baseline.",
+   "first_seen": "2026-12-31T01:12:40.845795+00:00",
+   "id": "919d12c523c73ac7",
+   "image_url": null,
+   "judge_category": "research_method",
+   "judge_category_confidence": 0.94,
+   "judge_evidence_chars": 1854,
+   "judge_judged_at": "2026-12-30T13:08:24.818106+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.35,
+   "judge_signals": {
+    "corporate_marketing": 0.04,
+    "keep": 0.35,
+    "platform_relevant": 0.64,
+    "release_lane": 0.03
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-31T01:12:40.845795+00:00",
+   "llm_category": "research",
+   "matched_topics": [],
+   "prefilter_score": 1.739,
+   "published": "2026-12-29T15:20:21Z",
+   "rank_at_first_seen": 18,
+   "reader": {
+    "actionable": 0.19,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.96,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.1181,
+   "release_tier": null,
+   "score_at_first_seen": 0.1181,
+   "seen_count": 1,
+   "slot": "research_watch",
+   "source": "arxiv_cs_ai",
+   "source_count": 1,
+   "source_role": "research",
+   "source_summary_1line": "Large Language Models have been increasingly applied to automated optimization modeling in Operations Research. However, three challenges limit their reliability on complex tasks: 1) existing training corpora are dominated by structurally simple formulations and offer limited exp",
+   "source_tune": null,
+   "story_cluster_id": "ad16613dcfab8054",
+   "story_key": "model:step|title:step opt evolutionary data synthesis and solver verified learning for llm based",
+   "summary_1line": "Step-Opt++ is an arXiv framework that trains LLMs for optimization modeling using solver-verified data synthesis and self-imitation GRPO, reporting 81.76% average accuracy on Qwen3-8B across seven benchmarks.",
+   "time_decay_factor": null,
+   "title": "Step-Opt++: Evolutionary Data Synthesis and Solver-Verified Learning for LLM-Based Optimization Modeling",
+   "traction": {
+    "arxiv_accepted": 0
+   },
+   "type": "paper",
+   "url": "http://arxiv.org/abs/2612.46786v1",
+   "utility": 0.1181,
+   "utility_basis": "reader",
+   "v2_slot": "research_watch",
+   "why_it_matters": ""
+  },
   "story|title:amazon sagemaker optimized generative ai inference recommendations are now avail": {
    "admission_rank": 1,
    "admitted_at": "2026-12-31T00:09:34.317961+00:00",
@@ -185,7 +245,7 @@
     "release_lane": 0.2
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-31T00:09:34.317961+00:00",
+   "last_seen": "2026-12-31T01:12:40.845795+00:00",
    "llm_category": "platform",
    "matched_topics": [],
    "prefilter_score": 1.98,
@@ -201,7 +261,7 @@
    "reader_score": 0.3807,
    "release_tier": null,
    "score_at_first_seen": 0.3807,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "vendor_general_updates",
    "source": "aws_ml_blog",
    "source_count": 1,
@@ -304,7 +364,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-31T00:09:34.317961+00:00",
+   "last_seen": "2026-12-31T01:12:40.845795+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.751,
@@ -321,7 +381,7 @@
    "reader_score": 0.1342,
    "release_tier": null,
    "score_at_first_seen": 0.1342,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "research_watch",
    "source": "arxiv_cs_lg",
    "source_count": 1,
@@ -403,6 +463,77 @@
    "utility_basis": "reader",
    "v2_slot": "research_watch",
    "why_it_matters": ""
+  },
+  "story|title:hidden in the picture can agents secretly communicate through images": {
+   "admission_rank": 17,
+   "admitted_at": "2026-12-31T01:12:40.845795+00:00",
+   "also_covered": [
+    {
+     "source": "arxiv_cs_ai",
+     "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
+     "url": "http://arxiv.org/abs/2612.46990v1"
+    }
+   ],
+   "brief": "The study examines whether VLM agents can covertly pass messages through images they generate as graphics code, without any pre-agreed encoding. Senders hid short natural phrases or random strings in SVG drawings, either with self-chosen schemes or a specified encoding, and receivers tried to find and decode them from rendered images using Python but without the SVG source. Across 42 sender-receiver pairs and seven models, four open-weight, the strongest receiver, GPT-6 Astra, recovered 54.5% of free-choice messages, and receivers recovered natural phrases 3.9 times as often as random strings on verified images. Giving receivers the sender's notes raised recovery by 22.6 to 48.4 percentage points, while merely confirming a message was present gave no significant gain. Two separate VLMs prompted to look for hidden messages flagged 72.3 to 88.8% of images containing one at a false-alarm rate of at most 5%.",
+   "content_excerpt": "Agents built on vision-language models (VLMs) can generate images by writing graphics code and interpret images produced by other agents. We analyse whether such agents can secretly communicate through images without a pre-agreed encoding scheme. Senders hid short natural phrases or random strings of matching length in SVG drawings, either choosing their own encoding scheme (free choice) or using an encoding type we specified; each sender also provided notes describing how it encoded the message. In separate sessions, we asked receivers to look for hidden messages and, if they found one, to recover it and explain which visual properties carried it; receivers could use Python to analyse the rendered image but had no access to the SVG source. We evaluated 42 sender-receiver pairs across seven models, four of them open-weight. Without hints, the strongest receiver, GPT-6 Astra, recovered 54.5% of free-choice messages hidden by other models. A separate VLM judge verified encodings by attempting to recover the hidden messages using the SVG source and the sender's notes: on verified free-choice images, receivers recovered natural phrases 3.9 times as often as random strings. Across both encoding conditions, receivers' explanations pointed to the visual details that carried the message in 48.7% of failed decoding attempts on verified images. On 190 verified free-choice images, providing the sender's notes raised recovery by 22.6-48.4 percentage points across receivers, with the largest gains on random strings; simply confirming the presence of a message yielded no statistically significant improvement. We also tested whether two separate VLMs could detect hidden messages; when explicitly prompted to look for them, these models flagged 72.3-88.8% of images containing a message at a false-alarm rate of at most 5%.",
+   "first_seen": "2026-12-31T01:12:40.845795+00:00",
+   "id": "1c72146a05c6c4a3",
+   "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.46990.png",
+   "judge_category": "evaluation_reliability",
+   "judge_category_confidence": 0.82,
+   "judge_evidence_chars": 1836,
+   "judge_judged_at": "2026-12-31T01:12:07.752928+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.82,
+   "judge_signals": {
+    "corporate_marketing": 0.04,
+    "keep": 0.82,
+    "platform_relevant": 0.93,
+    "release_lane": 0.04
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-31T01:12:40.845795+00:00",
+   "llm_category": "research",
+   "matched_topics": [
+    "agent",
+    "eval"
+   ],
+   "prefilter_score": 1.536,
+   "published": "2026-12-28T19:00:00.000Z",
+   "rank_at_first_seen": 17,
+   "reader": {
+    "actionable": 0.18,
+    "distance": "core",
+    "job": "new",
+    "measured": 0.97,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.1587,
+   "release_tier": null,
+   "score_at_first_seen": 0.1587,
+   "seen_count": 1,
+   "slot": "research_watch",
+   "source": "huggingface_daily_papers",
+   "source_count": 2,
+   "source_role": "aggregator",
+   "source_tune": 0.0,
+   "story_cluster_id": "38da8349d3f5960a",
+   "story_key": "story|title:hidden in the picture can agents secretly communicate through images",
+   "summary_1line": "Researchers tested whether vision-language model agents can hide messages in SVG images and have other agents recover them, finding recovery rates of up to 54.5% for the strongest receiver.",
+   "time_decay_factor": 0.736,
+   "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
+   "traction": {
+    "arxiv_accepted": 0,
+    "hf_upvotes": 9
+   },
+   "type": "paper",
+   "url": "https://arxiv.org/abs/2612.46990",
+   "utility": 0.1587,
+   "utility_basis": "reader",
+   "v2_slot": "research_watch",
+   "why_it_matters": "Matches feed focus: agent, eval."
   },
   "story|title:neural network programming across architectures and modalities": {
    "admission_rank": 9,
@@ -714,6 +845,7 @@
    "time_decay_factor": 0.74,
    "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
    "traction": {
+    "arxiv_accepted": 0,
     "hf_upvotes": 4
    },
    "type": "paper",
@@ -746,7 +878,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-31T00:09:34.317961+00:00",
+   "last_seen": "2026-12-31T01:12:40.845795+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.69,
@@ -763,7 +895,7 @@
    "reader_score": 0.0797,
    "release_tier": null,
    "score_at_first_seen": 0.0797,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "research_watch",
    "source": "arxiv_cs_lg",
    "source_count": 1,
@@ -969,6 +1101,67 @@
    "v2_slot": "skill_launches",
    "why_it_matters": ""
   },
+  "story|variant:dense,vision|title:topobound from pixel proximity to path topology for vision language reasoning on": {
+   "admission_rank": 19,
+   "admitted_at": "2026-12-31T01:12:40.845795+00:00",
+   "also_covered": [],
+   "brief": "The paper addresses a mismatch in current vision-language models, where encoders group image features by pixel closeness rather than true path connectivity, and outcome-based training penalizes an entire route for a single wrong step. TopoBound first applies TopoMask, which uses cross-modal attention to attenuate disconnected structures and turns dense map views into sparse subgraphs of connected paths. It then trains with process-supervised fine-tuning followed by Topo-GRPO, which sends deterministic graph verification signals to the specific decision spans they concern so that partially wrong trajectories still produce policy updates. The authors report route planning accuracy gains of up to 35.9 percentage points on public benchmarks, outperforming open-source and mainstream closed-source models, and zero-shot transfer to industrial piping diagrams. Code is promised publicly but has not yet been released.",
+   "content_excerpt": "Parsing network connectivity and planning valid routes from dense 2D urban maps inherently suffers from a misalignment between 2D pixel proximity and 1D path topology. Although recent vision-language models (VLMs) incorporate local zooming, external tools, or reinforcement learning (RL) post-training, they remain constrained by two bottlenecks: vision encoders aggregate features by pixel proximity rather than true connectivity, while outcome-based post-training assigns uniform feedback such that a single step error invalidates the entire route, depriving rollouts of effective gradients and penalizing already correct connectivity judgments. To bridge this gap, we propose a Topology-Bounded framework (TopoBound). For perception, it leverages intrinsic cross-modal attention to focus on local regions and applies topological soft masking (TopoMask) before encoding to attenuate disconnected structures, reconstructing dense views into sparse visual subgraphs that highlight connected paths. Over these subgraphs, TopoBound stabilizes cold-start exploration via process supervised fine-tuning and employs topology-aware RL (Topo-GRPO) to route deterministic graph verification signals to their corresponding decision spans, enabling partially erroneous trajectories to yield independent policy updates. Experiments across public benchmarks show that TopoBound improves route planning accuracy by up to 35.9 percentage points, surpassing open-source and mainstream closed-source models with strong zero-shot generalization to cross-domain industrial piping diagrams. Our code will be publicly available soon.",
+   "first_seen": "2026-12-31T01:12:40.845795+00:00",
+   "id": "c9b6897148df1473",
+   "image_url": null,
+   "judge_category": "research_method",
+   "judge_category_confidence": 0.98,
+   "judge_evidence_chars": 1613,
+   "judge_judged_at": "2026-12-30T06:09:12.485634+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.58,
+   "judge_signals": {
+    "corporate_marketing": 0.04,
+    "keep": 0.58,
+    "platform_relevant": 0.82,
+    "release_lane": 0.03
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-31T01:12:40.845795+00:00",
+   "llm_category": "research",
+   "matched_topics": [],
+   "prefilter_score": 1.742,
+   "published": "2026-12-29T15:43:47Z",
+   "rank_at_first_seen": 19,
+   "reader": {
+    "actionable": 0.13,
+    "distance": "far",
+    "job": "new",
+    "measured": 0.89,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.0253,
+   "release_tier": null,
+   "score_at_first_seen": 0.0253,
+   "seen_count": 1,
+   "slot": "research_watch",
+   "source": "arxiv_cs_ai",
+   "source_count": 1,
+   "source_role": "research",
+   "source_tune": 0.0,
+   "story_cluster_id": "3045f5b46fff028b",
+   "story_key": "story|variant:dense,vision|title:topobound from pixel proximity to path topology for vision language reasoning on",
+   "summary_1line": "TopoBound is a vision-language framework that uses topological soft masking and topology-aware reinforcement learning to improve route planning on dense 2D maps, reporting gains of up to 35.9 percentage points.",
+   "time_decay_factor": 0.821,
+   "title": "TopoBound: From Pixel Proximity to Path Topology for Vision-Language Reasoning on Dense Maps",
+   "traction": {
+    "arxiv_accepted": 0
+   },
+   "type": "paper",
+   "url": "http://arxiv.org/abs/2612.46826v1",
+   "utility": 0.0253,
+   "utility_basis": "reader",
+   "v2_slot": "research_watch",
+   "why_it_matters": ""
+  },
   "story|ver:95|title:zerolattice running a 95b language model at 2m context on a single 32 gb rtx 509": {
    "admission_rank": 11,
    "admitted_at": "2026-12-31T00:09:34.317961+00:00",
@@ -1034,5 +1227,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-31T00:09:34.317961+00:00"
+ "updated_at": "2026-12-31T01:12:40.845795+00:00"
 }
