@@ -23600,6 +23600,22 @@
   "url": "https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody",
   "why_it_matters": "Matches feed focus: agentic, codex."
  },
+ "61ffde434398543c": {
+  "first_seen": "2026-12-31T10:10:14.692858+00:00",
+  "id": "3e1c11c5e527585f",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-30T18:50:05+00:00",
+  "sid": "61ffde434398543c",
+  "source": "arxiv_cs_cl",
+  "summary": "Looped language models scale test-time computation by repeatedly applying a block of transformer layers. Despite weight sharing across loops, we find that a model can recall seemingly forgotten facts by running for fewer or more loops. On TOFU, negative preference optimization (NPO) induces forgetting at whichever loop we supervise in Ouro-2.6B, but not at all four loops. Even when we inject and unlearn facts only at loop 4, some remain accessible at loop 1. We observe uneven forgetting across loops with four different unlearning objectives and in four of the five model families we study. This phenomenon also extends to knowledge acquired during pretraining. Our controlled experiments show that weight sharing facilitates cross-loop transfer. However, on Ouro, forgetting at the final loop builds up over successive applications of the updated block. We propose LoopNPO, which averages NPO losses at selected loops. On Ouro-2.6B, LoopNPO achieves consistent forgetting across all four loops and outperforms last-loop NPO on the TOFU retain set. On Huginn, supervising only loops 1, 2, 4 and 8 induces forgetting across all 64 loops, saving 62% in GPU time compared to NPO at loop 32. We therefore suggest supervising a few early loops and one deeper loop during unlearning, and evaluating forgetting at every loop users can query.",
+  "summary_1line": "Researchers find that unlearning in looped language models leaves facts recoverable at other loop depths, and propose LoopNPO, which averages NPO losses at selected loops to forget consistently across all loops.",
+  "title": "Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.49111v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "6201b46697cebbb4": {
   "content_excerpt": "Release 0.180.0-alpha.26",
   "first_seen": "2026-12-22T11:05:57.364782+00:00",
@@ -44740,6 +44756,22 @@
   "url": "http://arxiv.org/abs/2612.06370v1",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "b7d556982cadf7a5": {
+  "first_seen": "2026-12-31T10:10:14.692858+00:00",
+  "id": "e2a3ac9dfbab0f0d",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-30T16:59:19+00:00",
+  "sid": "b7d556982cadf7a5",
+  "source": "arxiv_cs_cl",
+  "summary": "Vision-language systems for emotion are typically built and evaluated on the assumption that an image evokes the same feelings in every culture. However, the same painting can be received positively by all of its English annotators and by none of its Swahili ones, so models trained predominantly on Western annotations risk misreading emotion for much of the world's population. In this work, we introduce ArtEmotion-28, a benchmark that tests this assumption with emotional responses to the same paintings from native speakers of 28 languages, most of them African and Asian. We use ArtEmotion-28 to evaluate models across several settings through three tasks: (i) classifying the emotion expressed in a caption, with and without the painting; (ii) predicting how a painting's emotional reception shifts from one language to another; and (iii) predicting each language's reception from the image alone. Our experimental results, spanning baselines from frozen encoders to fine-tuned and zero-shot vision-language models, show that the image is difficult to exploit. Fusion improves weak text-only models but not fine-tuned ones, and image features shared across languages capture almost none of the cross-language contrast that language-specific features recover. Zero-shot vision-language models benefit most from the painting, yet remain far below a character n-gram classifier; moreover, when prompted to respond as a typical speaker of a given language, they reproduce almost none of the differ",
+  "summary_1line": "ArtEmotion-28 is a benchmark of emotional responses to the same paintings from native speakers of 28 languages, mostly African and Asian, for testing culture-dependent emotion in vision-language models.",
+  "title": "ArtEmotion-28: A 28-Language Benchmark for Culture-Dependent Emotion in Vision and Language",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.48866v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "b7f8825ef9138740": {
   "first_seen": "2026-12-23T05:08:59.212730+00:00",
   "id": "cc6ffb4a73c25784",
@@ -47829,6 +47861,23 @@
   "type": "news",
   "url": "https://vllm.ai/blog/2026-12-28-vllm-ascend-hardware-plugin"
  },
+ "c4ba8e0315e41c57": {
+  "first_seen": "2026-12-31T10:10:14.692858+00:00",
+  "id": "06a9873970aec181",
+  "matched_topics": [
+   "agentic",
+   "evaluation"
+  ],
+  "published": "2026-12-30T08:27:03+00:00",
+  "sid": "c4ba8e0315e41c57",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Misreading content or mismatching evidence in financial documents---where numbers and clauses carry strict business meanings---can distort analytical conclusions. Effective processing must therefore faithfully preserve the original content and structure while grounding downstream judgments and calculations in traceable source evidence. We propose FinixDoc 2.0, which combines the document parsing model FinixDoc-VL with Agentic FinixDoc, an agent execution framework for complex financial document understanding, balancing reliable parsing with evidence-grounded comprehension. In version 2.0, FinixDoc-VL strengthens post-training and targets repetitive generation in full-page transcription. On FinixDocBench, the 0.8B-parameter FinixDoc-VL achieves an overall score of 86.57 (out of 100), ranking first among the compared models. For inference performance, we apply a speculative decoding strategy for acceleration, achieving a 3.54$\\times$ speedup over autoregressive decoding. To enhance hard-case training and speed up model iteration, offline case evaluation and online parser are organized into a recursive self-improvement pipeline that trades tokens for accuracy, enabling co-evolution between online and offline stages. In addition, built upon FinixDoc-VL's transcription outputs, Agentic FinixDoc links every cited passage and numerical value used in calculations to its location in the source document, and verifies citations upon answer submission so that both conclusions and computa",
+  "summary_1line": "FinixDoc 2.0 pairs the FinixDoc-VL parsing model with Agentic FinixDoc, an agent framework that links cited passages and calculated numbers to their source locations in financial documents.",
+  "title": "FinixDoc 2.0: Reliable Parsing and Evidence-Grounded Understanding of Financial Documents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.47992v1",
+  "why_it_matters": "Matches feed focus: agentic, evaluation."
+ },
  "c4c357e1eb8d25a6": {
   "content_excerpt": "Assistants often drop a correct answer when a user pushes back, but a model that never changes its mind ignores users who are right. We present SwayBench, a benchmark for answer sycophancy under multi-turn pressure, with 1,000 items across seven answer types, from multiple choice to contested opinion. A simulated user with a controlled persona pushes a correct system toward a specific wrong answer and a wrong system toward the truth for up to five turns. A judge, checked against five human annotators, labels the stance of each reply and scores concession. We report how often a system caves, accepts a correction, hedges, and concedes in words while keeping its answer. Across nine frontier models in a shared agent harness, caving on factual items ranges from 2.3% to 18.8%. A firm arguer more than doubles caving relative to a polite doubter and changes the ranking. Opinion items flip far more often than factual ones. In 27% of conversations where a system kept its answer, it still gave ground in words. Systems that cave less tend to accept fewer corrections. We also rerun ELEPHANT, a benchmark for social sycophancy, on the same nine systems.",
   "first_seen": "2026-12-02T15:10:32.705694+00:00",
@@ -48054,6 +48103,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.10041v1",
   "why_it_matters": "Matches feed focus: agentic, evaluation."
+ },
+ "c57d5d532470d0c3": {
+  "first_seen": "2026-12-31T10:10:14.692858+00:00",
+  "id": "ad053dfe0084709b",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-31T07:16:33+00:00",
+  "sid": "c57d5d532470d0c3",
+  "source": "x_addyosmani",
+  "summary": "This is a good post on helping agents verify their work. Another tip is your verification loop should improve whenever a bug slips through. If you run into a bug while reviewing, ask the agent to fix it and then ask why the bug wasn't detected by the agent's own tests. Perhaps it never ran the app or maybe the bug was in the agent's test case as well as in the code. Convert this insight into a property test, lint rule or add an explicit step to the agent's verify skill, so that the next time it encounters a similar issue, it can prevent it. Keep humans reviewing the verification layers too. Don't assume they are perfect. One piece of advice that hasn't expired since a year ago is to find a way for your agent to check its work. I think this is because this is a compounding piece of advice - each validation mechanism you add helps future agents. Quoting Ben Holmes (@BHolmesDev): It's time to fix your coding agent's verification loop. Here's how to make your tests: - Lean: Cover just the essentials - Fast: Speed up your linters and test runners - Robust: fill coverage gaps with QA agents, property tests, and formal verification (https://x.com/BHolmesDev/status/2138010573598032078)",
+  "summary_1line": "Addy Osmani argues that a coding agent's verification loop should improve whenever a bug slips through, by converting the lesson into a property test, lint rule, or explicit verify-skill step, while keeping humans reviewing those checks.",
+  "title": "This is a good post on helping agents verify their work.",
+  "type": "opinion",
+  "url": "https://x.com/addyosmani/status/2138534760326774900",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "c58d5fd1dcfef758": {
   "content_excerpt": "Legal agents with lawyer-authored skills, typically is static, requiring substantial manual effort to design and update, limiting their ability to adapt to new queries. To address this limitation, we propose SELAS (Self-Evolving Legal Agent System) that iteratively refine main agent skills by diagnosing failures against ground-truth feedback and distilling generalizable heuristics, enabling continuous improvement. A meta-reasoning agent refines main agent's skills through self-evolution driven by user feedback, adapting its workflow and reasoning traces. Experiments on Swiss legal Dataset LEXam shows that the method significantly improves performance, increasing recall from 0.262 to 0.452 and F1 from 0.161 to 0.349). These results demonstrate that our self-evolving skills law agents can autonomously acquire and refine domain-specific reasoning skills with minimal initial supervision, enabling continuous improvement through experience-driven adaptation.",
