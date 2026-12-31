@@ -494,6 +494,11 @@
   "brief_source": "cc4e9d59888b4c83",
   "written_at": "2026-12-25T02:20:47.936459+00:00"
  },
+ "0efbb822297ee760": {
+  "brief": "LastKV 是一套統一的 PyTorch 與 Triton 函式庫，針對 3D、影片以及 LLM/VLM 三種生成式模態，提供單層共享 KV cache 的推論與訓練，並共用單一的零近似運算子層，本身不依賴 vLLM。ZefanCai/LastKV-Qwen4-Preview 可在支援 Qwen4 的 vLLM V1 環境中部署，支援 blend、sliding_1c、sliding_1c_blend_1c 三種模式，滑動視窗與 APC 相容，並會自動解析 lastkv_alphas.safetensors。標準 Transformer（Full-KV Turbo）與 LastKV Turbo 使用相同的融合 Triton kernel、打包投影、微批次 I/O、超過 1M token 的分塊 cuDNN FA，以及多 GPU CUDA Graphs。完整的吞吐量、延遲、記憶體、並行與時間範圍數據，詳見 benchmarks/README.md 與 benchmarks/results/。程式碼採用 MIT License，而 lastkv/integrations/vllm/qwen4_overlay/ 下源自 vLLM 的檔案則保留原有的 Apache-2.0 授權標頭。",
+  "brief_source": "0d1b069df2601847",
+  "written_at": "2026-12-31T15:10:37.436243+00:00"
+ },
  "0f0de1bd2fe9d693": {
   "brief": "這項研究探討企業導入 LLM 時所需的可重複、可解釋評估，聚焦於使用二元準則的 LLM-as-a-judge 評估。研究比較評審對同一份檢核表評分的四種機制：Aggregated-Score、Aggregated-Count、Batched 與 Per-Criterion。四種機制都以同一批固定答案進行測試，資料為 Ocado 生產環境品質關卡的匿名專有資料集，包含 63 組問答與 182 條由領域專家（SME）撰寫的準則。每種機制各執行 100 次，並使用來自不同供應商的兩個評審模型：Gemini 與 Sonnet。",
   "brief_source": "eb75bd50465e9fff",
