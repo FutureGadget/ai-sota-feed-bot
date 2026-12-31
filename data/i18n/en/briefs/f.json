@@ -414,6 +414,11 @@
   "brief_source": "889b4929de475409",
   "written_at": "2026-12-24T15:10:23.282604+00:00"
  },
+ "f5cb235141f353e0": {
+  "brief": "The paper proposes CD-Spec, a training-free method that speeds up blockwise decoding in continuous diffusion and flow language models. Instead of waiting for each block to complete all T refinement steps, it treats a block's interim predicted tokens as provisional prefixes and advances the active block and several future blocks together in one packed forward pass. When interim predictions change, downstream blocks are redirected to the updated prefix, and a bounded Vault caches detached trajectories so they can be restored if an earlier prefix recurs. A marginal-cost gate uses profiled GPU step latency to limit speculative depth and avoid compute saturation. Across six configurations of four models from the Lafa, LLaCO, and Sigma families on four benchmarks, the authors report 1.50x to 4.94x average decoding speedup while keeping the native sampling rule unchanged.",
+  "brief_source": "186cbd2712cad896",
+  "written_at": "2026-12-31T09:08:22.688892+00:00"
+ },
  "f5dc832de4af1a63": {
   "brief": "The authors introduce CoLES, a suite of six varied tasks with 520K curated training examples, because existing continual learning benchmarks use limited data and narrow task formats. Using it on four LLMs, they compare classical continual learning methods with modern post-training paradigms. They report that shared LoRA learns less and forgets more than full fine-tuning, and that sequential full fine-tuning on Qwen3-4B yields positive backward transfer and beats joint training by 1.31 points. They also find that format hijacking can make retained capabilities look forgotten when knowledge is in fact intact. Their proposed update-free, length-normalized gradient metric for task-specific plasticity shows an overall negative correlation with task performance.",
   "brief_source": "aa38c9dbd3d3c194",
