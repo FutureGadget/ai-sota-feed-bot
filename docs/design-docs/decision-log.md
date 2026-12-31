@@ -1,5 +1,23 @@
 # Decision Log
 
+## 2026-12-31 (Patterns rest on papers and known publishers, and are rechecked)
+
+- **Decision:** The pattern catalog may cite only papers and publishers on the owner's lists (`config/wiki_sources.yaml`, `score.vouch.publishers`). Each pattern carries `**Checked:**`, the day its sources were last opened; the page shows it with the sites. After 30 days the daily wiki-curator opens the sources again, at most two patterns a run. Three patterns for persistent agents join the catalog.
+- **Context / Problem:** The owner asked how the catalog stays current and wanted credible sources. New stories could update a pattern, but nothing looked at an old one again, and four lines rested on personal blogs.
+- **Options considered:** Failing the build on an old date (rejected: the hourly site would break because time passed). Allowing any site with a "weak source" label (rejected: the reader would have to judge it). A separate topic for persistent agents (rejected: the useful answer is how the two combine, and one page can show it).
+- **Rationale:** A rule in the build holds on every run; an instruction alone does not. Two patterns a run checks all 14 within a week each month.
+- **Impact:** `pipeline/build_wiki.py`, `pipeline/topic_links.py`, the curator's bundle and skill, the ops summary (`patterns_to_recheck`). Findings from other sites still become wiki entries, but cannot back a pattern. The build does not open links, so a wrong number behind an outside link is caught by the recheck, not by the build.
+- **Rollback:** Revert the commit, then run `python pipeline/build_wiki.py` and `python pipeline/render_static_pages.py`.
+
+## 2026-12-31 (Multi-agent design patterns are a catalog inside Agent Know-How)
+
+- **Decision:** `/topic/agent-orchestration` gains a `## Patterns` section: 11 patterns in four groups by who decides what runs next, each with a drawing, when to use it, evidence and when to avoid it. It opens with the advice to start with one agent and give it a spawn tool with limits.
+- **Context / Problem:** The site held over 100 findings on multi-agent systems but no list of the designs, and no direct answer to "should one agent get a tool to spawn others?".
+- **Options considered:** A new page or topic (rejected: three topics would then cover one subject, and the curator would have to choose between them on every run). Playbook cards (rejected: a card is one technique, not a choice between designs). A `What to do` guide (rejected: its steps are an order to follow, and patterns are alternatives).
+- **Rationale:** The home page's row already opens this topic, and the daily wiki-curator already files the evidence there. The build checks the format and the sources, so a routine cannot leave the catalog broken.
+- **Impact:** `pipeline/build_wiki.py`, `render_static_pages.py`, `i18n_fields.py`, the wiki schema and the wiki-curator skill. A guide may now cite an entry of any topic. The topic's title changes; its URL does not.
+- **Rollback:** Revert the commit, then run `python pipeline/build_wiki.py` and `python pipeline/render_static_pages.py`.
+
 ## 2026-12-29 (The daily recap asks for the email right under its summary)
 
 - **Decision:** The daily recap shows an email form directly under "In 30 seconds", before the video (`daily_top`), in every language. The form at the end of the page stays. The home rail's form now offers "the daily recap", not "this list".

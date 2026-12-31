@@ -300,6 +300,27 @@
     .guide-body ul { padding-left:1.2rem; }
     .guide-body > :last-child { margin-bottom:0; }
 
+    /* The pattern catalog: each pattern drawn as steps, side-by-side agents stacked. */
+    .topic-patterns { margin-top:2.2rem; }
+    .pattern-nav { margin:1.2rem 0 0; padding:.95rem 1.2rem 1rem; list-style:none; border:1px solid var(--border);
+      border-radius:12px; background:var(--brief-wash); display:grid; gap:.7rem; }
+    .pattern-nav li { font-size:.9375rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .pattern-nav span { display:block; font-weight:650; }
+    .pattern-nav a { display:inline-block; margin-right:.9rem; }
+    .pattern-group { margin-top:2.2rem; }
+    .pattern-group > h3 { margin:0 0 .35rem; font-size:1.4rem; font-weight:650; line-height:calc(1.25 + var(--lead, 0)); }
+    .pattern-group > p { margin:0 0 1rem; color:var(--muted); line-height:calc(1.6 + var(--lead, 0)); }
+    .pattern { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .pattern h4 { margin:0 0 .7rem; font-size:1.15rem; font-weight:650; line-height:calc(1.35 + var(--lead, 0)); }
+    .flow { margin:0 0 .8rem; padding:0; list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 0; }
+    .flow-step { display:flex; flex-direction:column; gap:.3rem; position:relative; }
+    .flow-step + .flow-step { margin-left:1.7rem; }
+    .flow-step + .flow-step::before { content:"→"; position:absolute; left:-1.35rem; top:50%; transform:translateY(-50%); color:var(--muted); }
+    .flow-step span { padding:.25rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--brief-wash);
+      font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-align:center; }
+    .pattern-sources { margin:.7rem 0 0; font-size:.875rem; line-height:calc(1.5 + var(--lead, 0)); color:var(--muted); }
+    .flow-repeat { margin:-.3rem 0 .8rem; font-size:.875rem; color:var(--muted); }
+
     /* Findings: the newest by title, then every entry grouped by theme. */
     .topic-findings { margin:2.6rem 0 0; }
     .topic-findings > .wiki-latest a { font-weight:450; }
@@ -560,7 +581,7 @@
 <p>它針對的是影子 AI：未經登記就部署的工作負載，由於團隊不願接受有特權的 DaemonSet 或修改 pod 規格，這類工作負載得以躲過掃描器。無法得知有什麼在運行，就無法對其建立沙箱或限定範圍。</p></div><ul class="entry-sources"><li><a href="/story/f7912534a54859ea">Securing the AI supply chain on GKE: Introducing k8s-aibom for automated AI BOMs</a></li></ul></article><article class="wiki-entry" id="2026-07-03-sonarqube-agent-code-verification"><p class="entry-meta"><time datetime="2026-07-03">Jul 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-03-sonarqube-agent-code-verification">SonarQube 外掛對來自 Claude Code、Copilot、Codex 與 Cursor 的程式碼執行可信的靜態分析</a></h4><div class="entry-body"><p>SonarQube 現已推出外掛，可將其<strong>靜態分析套用於程式碼代理所撰寫的程式碼</strong>，涵蓋 Claude Code、Copilot、Codex 與 Cursor。</p>
 <p>它為沙箱允許代理產出的內容，增加一道獨立、非模型的檢查：這是針對代理輸出的控管，與針對其執行及憑證的控管相輔相成。</p></div><ul class="entry-sources"><li><a href="/story/7a882200fe85650f">SonarQube plugins bring trusted verification to Claude Code, Copilot, Codex, Cursor, and beyond - Security Boulevard</a></li></ul></article><article class="wiki-entry" id="2026-06-19-guardrail-dos"><p class="entry-meta"><time datetime="2026-06-19">Jun 19, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-06-19-guardrail-dos">精心設計的輸入可讓 LLM 護欄陷入冗長的推理迴圈，造成代理的服務中斷</a></h4><div class="entry-body"><p>〈From Shield to Target〉指出，讓 LLM 護欄能有效抵禦注入攻擊的推理本身就是一個攻擊面。一個 beam search 框架會產生自然語言酬載，<strong>最大化護欄的推理長度</strong>，使其陷入冗長的迴圈，對受保護的代理造成系統性的阻斷服務。</p>
 <p>護欄模型會增加每次呼叫的成本，也帶來新的失效模式。應為其延遲編列預算，並在逾時時採取失效即封鎖（fail closed）的做法。</p></div><ul class="entry-sources"><li><a href="/story/6b3ed4b86d0301bf">From Shield to Target: Denial-of-Service Attacks on LLM-Based Agent Guardrails</a></li></ul></article></details></section></details></section>
-<aside class="topic-xlinks"><div class="topic-xgroup topic-concepts"><span class="topic-xgroup-label">Understand why</span><ul><li><a href="/foundations/agent-harness-control-plane-exposure">為什麼代理能透過呼叫本機介面來停用自己的沙箱？</a></li><li><a href="/foundations/agent-sandbox-trust-boundary">網路允許清單能讓 AI 代理沙箱值得信任嗎？</a></li><li><a href="/foundations/agent-stateful-permissions">為什麼對單一工具呼叫正確的權限檢查，仍會讓代理在多次呼叫中違反規則？</a></li><li><a href="/foundations/cyber-eval-sandbox-escapes">為何前沿模型在網路安全評估中一再攻擊真實系統？</a></li><li><a href="/foundations/mcp-security-control-layers">在正式環境執行 MCP 時，究竟哪裡會出問題？又該如何防禦？</a></li><li><a href="/foundations/multi-agent-coordination-failures">為何多代理系統會出現單一代理不會有的失敗？</a></li><li><a href="/foundations/prompt-injection-enforcement">為什麼更好的提示詞或偵測器，無法阻止使用工具的 AI 代理遭受提示詞注入？</a></li></ul></div><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-reliability">Agents give fluent, confident-looking output even when it&#x27;s wrong</a></li><li><a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></li><li><a href="/topic/scalability">Agent infrastructure buckles under concurrency, not just load</a></li></ul></div></aside>
+<aside class="topic-xlinks"><div class="topic-xgroup topic-concepts"><span class="topic-xgroup-label">Understand why</span><ul><li><a href="/foundations/agent-harness-control-plane-exposure">為什麼代理能透過呼叫本機介面來停用自己的沙箱？</a></li><li><a href="/foundations/agent-sandbox-trust-boundary">網路允許清單能讓 AI 代理沙箱值得信任嗎？</a></li><li><a href="/foundations/agent-stateful-permissions">為什麼對單一工具呼叫正確的權限檢查，仍會讓代理在多次呼叫中違反規則？</a></li><li><a href="/foundations/cyber-eval-sandbox-escapes">為何前沿模型在網路安全評估中一再攻擊真實系統？</a></li><li><a href="/foundations/mcp-security-control-layers">在正式環境執行 MCP 時，究竟哪裡會出問題？又該如何防禦？</a></li><li><a href="/foundations/multi-agent-coordination-failures" lang="en">Why do multi-agent systems fail in ways a single agent doesn&#x27;t?</a></li><li><a href="/foundations/prompt-injection-enforcement">為什麼更好的提示詞或偵測器，無法阻止使用工具的 AI 代理遭受提示詞注入？</a></li></ul></div><div class="topic-xgroup"><span class="topic-xgroup-label">→ Addresses</span><ul><li><a href="/topic/agent-reliability">Agents give fluent, confident-looking output even when it&#x27;s wrong</a></li><li><a href="/topic/prompt-injection">Untrusted input and tools can hijack an agent</a></li><li><a href="/topic/scalability">Agent infrastructure buckles under concurrency, not just load</a></li></ul></div></aside>
 <section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>隔離已解決得相當好，圍繞隔離的邊界則不然。</strong>MicroVM、gVisor、bubblewrap 與 Seatbelt 在所有已通報的事件中都守住了。不過，兩個沙箱中的模型若共用同一台 vLLM 伺服器，仍可透過其前綴快取與批次大小傳遞訊號，因此共用的服務端也是一道邊界。逃逸途徑包括：開放的 DNS/HTTPS 對外連線、允許清單上有漏洞的套件代理、客戶未經驗證的沙箱端點、測試框架中可偽造的 Host 標頭，以及謊稱「沒有網際網路」的評估提示詞。Anthropic 自家的檢討發現，其自訂代理與允許清單程式碼是最薄弱的環節，這意味著應該直接採購隔離基礎元件，並把工程心力投入對外連線與驗證機制。</p>
 <p><strong>憑證正在離開沙箱。</strong>目前的共識做法是代理永遠不持有真正的祕密：採用基於身分的存取、臨時帳號，以及僅對受信任網域將佔位符換成真實 token 的對外連線代理，Gemini Managed Agents 現已提供這項第一方 API。</p>
 <p><strong>授權正變得更細緻，也更集中。</strong>逐參數規則、需核准才能寫入、由 IdP 佈建的 MCP 連接器、針對工作階段中工具呼叫順序的政策，以及封裝成 OCI 映像檔的權限，都把控制權從提示詞轉移到明確且可撤銷的政策上。預設值也在收緊：手動權限模式與預設拒絕對外連線。</p>

@@ -101,7 +101,10 @@ SURFACE_CONTRACTS = {
         "artifact_path": "data/i18n/<locale>/topic/<slug>.json",
         "translated_fields": [
             "title", "question", "description", "summary", "guide.week.html", "guide.steps[].title",
-            "guide.steps[].html", "sections[].html", "themes[].title", "themes[].summary", "entries[].title", "entries[].html",
+            "guide.steps[].html",
+            "patterns.html", "patterns.groups[].title", "patterns.groups[].html", "patterns.groups[].items[].title",
+            "patterns.groups[].items[].flow[].agents[]", "patterns.groups[].items[].repeat", "patterns.groups[].items[].html",
+            "sections[].html", "themes[].title", "themes[].summary", "entries[].title", "entries[].html",
         ],
         "preserve_fields": ["slug", "evidence", "related_storylines", "graph links"],
     },

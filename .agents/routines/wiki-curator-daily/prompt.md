@@ -18,7 +18,7 @@ The schema is authoritative if it disagrees with the skill.
 The wiki-curator skill owns the domain steps. Run it in order, exactly as
 written: build the ingest bundle, file genuinely new on-brand stories as dated
 entries under `data/wiki/entries/<slug>/`, update topic overviews only where
-the synthesis changed, then lint the full existing graph. One override: skip
+the synthesis changed, recheck the patterns the bundle names, then lint the full existing graph. One override: skip
 the skill's own commit/push step — this routine's own commit and publish steps
 below replace it.
 
@@ -35,7 +35,7 @@ python pipeline/build_wiki.py
 Fix all schema or reference errors and repeat until the command reports
 `WIKI_BUILD_OK`.
 
-If there is nothing genuinely new and no lint issue, exit successfully
+If there is nothing genuinely new, no pattern to recheck and no lint issue, exit successfully
 without changing files or creating an empty commit.
 
 Otherwise, run `python pipeline/render_static_pages.py` successfully, then
@@ -60,5 +60,5 @@ wiki: <slugs touched>
 Publish directly to `main` using the shared rebase-and-retry contract in
 `COMMON.md`. Do not open a pull request or publish to a feature branch.
 
-Report the nodes created or updated, lint issues fixed, validation result,
+Report the nodes created or updated, patterns rechecked and what changed, lint issues fixed, validation result,
 commit status, and push status.

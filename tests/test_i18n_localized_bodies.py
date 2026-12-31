@@ -165,6 +165,16 @@ class LocalizedPageTests(unittest.TestCase):
             self.assertIn(node["guide"]["steps"][1]["html"], guide)
             self.assertIn(f"{MARK} {render.escape(render.squeeze(node['title']))}", html)
 
+    def test_a_half_translated_pattern_catalog_is_shown_in_english_and_marked(self):
+        slug, node = next((slug, node) for slug, node in sorted(self.wiki["nodes"].items()) if node.get("patterns"))
+        self.assertIn('id="patterns">', self.render("topic", slug, node, translated(node, "topic")))
+        partial = translated(node, "topic")
+        del partial["patterns"]["groups"][1]["items"][0]["html"]
+        html = self.render("topic", slug, node, partial)
+        self.assertIn('id="patterns" lang="en">', html)
+        catalog = html[html.index('id="patterns"'):html.index('id="techniques"')]
+        self.assertNotIn(MARK, catalog[catalog.index("</h2>"):])
+
     def test_a_foundations_page_shows_every_translated_field(self):
         slug, concept = sorted(render.load_foundations()["concepts"].items())[0]
         html = self.render("foundations", slug, concept, translated(concept, "foundations"))

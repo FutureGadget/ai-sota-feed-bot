@@ -6,11 +6,6 @@
   <title>Agent evaluation: Measuring whether an agent actually worked is hard | LLM Digest</title>
   <meta name="description" content="A chatbot is graded on its final answer; an agent has to be graded on what it did — the multi-step trajectory of tool calls, retries, and decisions that led there. Outputs are non-deterministic, &quot;correct-looking&quot; answers can come from broken paths,…" />
   <link rel="canonical" href="https://www.llm-digest.com/topic/agent-evaluation" />
-  <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/agent-evaluation" />
-  <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/topic/agent-evaluation" />
-  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/topic/agent-evaluation" />
-  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/agent-evaluation" />
-  <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/topic/agent-evaluation" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -299,6 +294,27 @@
     .guide-body ul { padding-left:1.2rem; }
     .guide-body > :last-child { margin-bottom:0; }
 
+    /* The pattern catalog: each pattern drawn as steps, side-by-side agents stacked. */
+    .topic-patterns { margin-top:2.2rem; }
+    .pattern-nav { margin:1.2rem 0 0; padding:.95rem 1.2rem 1rem; list-style:none; border:1px solid var(--border);
+      border-radius:12px; background:var(--brief-wash); display:grid; gap:.7rem; }
+    .pattern-nav li { font-size:.9375rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .pattern-nav span { display:block; font-weight:650; }
+    .pattern-nav a { display:inline-block; margin-right:.9rem; }
+    .pattern-group { margin-top:2.2rem; }
+    .pattern-group > h3 { margin:0 0 .35rem; font-size:1.4rem; font-weight:650; line-height:calc(1.25 + var(--lead, 0)); }
+    .pattern-group > p { margin:0 0 1rem; color:var(--muted); line-height:calc(1.6 + var(--lead, 0)); }
+    .pattern { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .pattern h4 { margin:0 0 .7rem; font-size:1.15rem; font-weight:650; line-height:calc(1.35 + var(--lead, 0)); }
+    .flow { margin:0 0 .8rem; padding:0; list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 0; }
+    .flow-step { display:flex; flex-direction:column; gap:.3rem; position:relative; }
+    .flow-step + .flow-step { margin-left:1.7rem; }
+    .flow-step + .flow-step::before { content:"→"; position:absolute; left:-1.35rem; top:50%; transform:translateY(-50%); color:var(--muted); }
+    .flow-step span { padding:.25rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--brief-wash);
+      font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-align:center; }
+    .pattern-sources { margin:.7rem 0 0; font-size:.875rem; line-height:calc(1.5 + var(--lead, 0)); color:var(--muted); }
+    .flow-repeat { margin:-.3rem 0 .8rem; font-size:.875rem; color:var(--muted); }
+
     /* Findings: the newest by title, then every entry grouped by theme. */
     .topic-findings { margin:2.6rem 0 0; }
     .topic-findings > .wiki-latest a { font-weight:450; }
@@ -408,9 +424,6 @@
       </nav>
       <div class="site-actions-fallback" aria-label="Page actions">
         <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/topic/agent-evaluation" data-share-title="Agent evaluation: Measuring whether an agent actually worked is hard" data-copied-label="Link copied">Share this page</button>
-        <a class="site-language-action" href="/ko/topic/agent-evaluation" data-language-link data-language-locale="ko" hidden data-language-offer="이 페이지는 한국어로도 볼 수 있습니다." data-language-read="한국어로 읽기 →" aria-label="Read this page in Korean" title="Read in Korean"><span class="ico ico-globe" aria-hidden="true"></span><span>KO</span></a>
-        <a class="site-language-action" href="/ru/topic/agent-evaluation" data-language-link data-language-locale="ru" hidden data-language-offer="Эта страница есть и на русском." data-language-read="Читать на русском →" aria-label="Read this page in Russian" title="Read in Russian"><span class="ico ico-globe" aria-hidden="true"></span><span>RU</span></a>
-        <a class="site-language-action" href="/zh-tw/topic/agent-evaluation" data-language-link data-language-locale="zh-tw" hidden data-language-offer="這個頁面也有繁體中文版。" data-language-read="以繁體中文閱讀 →" aria-label="Read this page in Traditional Chinese" title="Read in Traditional Chinese"><span class="ico ico-globe" aria-hidden="true"></span><span>ZH-TW</span></a>
         <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
       </div>
 

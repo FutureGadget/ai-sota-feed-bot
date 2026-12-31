@@ -175,6 +175,7 @@ def topic_links_log_fields(block: dict[str, Any]) -> str:
         f" topic_links_concepts={block['concepts']}"
         f" topic_links_unlinked={','.join(block['unlinked']) or 'none'}"
         f" topics_without_links={','.join(block['topics_without_links']) or 'none'}"
+        f" patterns_to_recheck={block['patterns_to_recheck']}"
     )
 
 

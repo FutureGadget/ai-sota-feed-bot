@@ -6,11 +6,6 @@
   <title>Agent planning: Agents plan multi-step work badly — they loop, stall, or skip steps | LLM Digest</title>
   <meta name="description" content="Give an agent a goal that takes ten steps and it will often take the wrong ones: charge ahead on an ambiguous request instead of asking, follow a plan that drifts, get stuck in a retry loop, or skip a step it needed. Planning, turning a goal into…" />
   <link rel="canonical" href="https://www.llm-digest.com/topic/agent-planning" />
-  <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/topic/agent-planning" />
-  <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/topic/agent-planning" />
-  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/topic/agent-planning" />
-  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/topic/agent-planning" />
-  <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/topic/agent-planning" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -299,6 +294,27 @@
     .guide-body ul { padding-left:1.2rem; }
     .guide-body > :last-child { margin-bottom:0; }
 
+    /* The pattern catalog: each pattern drawn as steps, side-by-side agents stacked. */
+    .topic-patterns { margin-top:2.2rem; }
+    .pattern-nav { margin:1.2rem 0 0; padding:.95rem 1.2rem 1rem; list-style:none; border:1px solid var(--border);
+      border-radius:12px; background:var(--brief-wash); display:grid; gap:.7rem; }
+    .pattern-nav li { font-size:.9375rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .pattern-nav span { display:block; font-weight:650; }
+    .pattern-nav a { display:inline-block; margin-right:.9rem; }
+    .pattern-group { margin-top:2.2rem; }
+    .pattern-group > h3 { margin:0 0 .35rem; font-size:1.4rem; font-weight:650; line-height:calc(1.25 + var(--lead, 0)); }
+    .pattern-group > p { margin:0 0 1rem; color:var(--muted); line-height:calc(1.6 + var(--lead, 0)); }
+    .pattern { scroll-margin-top:5rem; padding:1.1rem 0 1.2rem; border-top:1px solid var(--border); }
+    .pattern h4 { margin:0 0 .7rem; font-size:1.15rem; font-weight:650; line-height:calc(1.35 + var(--lead, 0)); }
+    .flow { margin:0 0 .8rem; padding:0; list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 0; }
+    .flow-step { display:flex; flex-direction:column; gap:.3rem; position:relative; }
+    .flow-step + .flow-step { margin-left:1.7rem; }
+    .flow-step + .flow-step::before { content:"→"; position:absolute; left:-1.35rem; top:50%; transform:translateY(-50%); color:var(--muted); }
+    .flow-step span { padding:.25rem .6rem; border:1px solid var(--border); border-radius:8px; background:var(--brief-wash);
+      font-size:.875rem; line-height:calc(1.4 + var(--lead, 0)); text-align:center; }
+    .pattern-sources { margin:.7rem 0 0; font-size:.875rem; line-height:calc(1.5 + var(--lead, 0)); color:var(--muted); }
+    .flow-repeat { margin:-.3rem 0 .8rem; font-size:.875rem; color:var(--muted); }
+
     /* Findings: the newest by title, then every entry grouped by theme. */
     .topic-findings { margin:2.6rem 0 0; }
     .topic-findings > .wiki-latest a { font-weight:450; }
@@ -408,9 +424,6 @@
       </nav>
       <div class="site-actions-fallback" aria-label="Page actions">
         <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/topic/agent-planning" data-share-title="Agent planning: Agents plan multi-step work badly — they loop, stall, or skip steps" data-copied-label="Link copied">Share this page</button>
-        <a class="site-language-action" href="/ko/topic/agent-planning" data-language-link data-language-locale="ko" hidden data-language-offer="이 페이지는 한국어로도 볼 수 있습니다." data-language-read="한국어로 읽기 →" aria-label="Read this page in Korean" title="Read in Korean"><span class="ico ico-globe" aria-hidden="true"></span><span>KO</span></a>
-        <a class="site-language-action" href="/ru/topic/agent-planning" data-language-link data-language-locale="ru" hidden data-language-offer="Эта страница есть и на русском." data-language-read="Читать на русском →" aria-label="Read this page in Russian" title="Read in Russian"><span class="ico ico-globe" aria-hidden="true"></span><span>RU</span></a>
-        <a class="site-language-action" href="/zh-tw/topic/agent-planning" data-language-link data-language-locale="zh-tw" hidden data-language-offer="這個頁面也有繁體中文版。" data-language-read="以繁體中文閱讀 →" aria-label="Read this page in Traditional Chinese" title="Read in Traditional Chinese"><span class="ico ico-globe" aria-hidden="true"></span><span>ZH-TW</span></a>
         <button id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
       </div>
 
@@ -486,7 +499,7 @@
 <p>A single end-to-end pass/fail cannot tell whether the agent or the loop caused the outcome. LoopArena separates them.</p></div><ul class="entry-sources"><li><a href="/story/c989986c344e129f">LoopArena: Benchmarking Models as Runtime Controllers for Loop Engineering</a></li></ul></article><article class="wiki-entry" id="2026-09-04-cordisbench"><p class="entry-meta"><time datetime="2026-09-04">Sep 4, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-09-04-cordisbench">CordisBench tests whether models can reason about a dynamic harness&#x27;s component lifecycle</a></h4><div class="entry-body"><p>Dynamic harnesses let a model change the software that shapes its own execution, so a local plugin change can <strong>propagate through dependencies and cleanup</strong>. <strong>CordisBench</strong> is a 1,200-question benchmark of that lifecycle reasoning, combining a controlled formal setting with real programs.</p>
 <p>The harness&#x27;s own state becomes something the model has to reason about, not just run inside.</p></div><ul class="entry-sources"><li><a href="/story/27f54a99fd45b38c">CordisBench: Can Language Models Reason About Component Lifecycles in Dynamic Agent Harnesses?</a></li></ul></article><details class="topic-more"><summary>Show 1 earlier entry</summary><article class="wiki-entry" id="2026-07-03-quality-md-loop-grading"><p class="entry-meta"><time datetime="2026-07-03">Jul 3, 2026</time><span class="sep">·</span>1 source</p><h4 class="entry-title"><a href="#2026-07-03-quality-md-loop-grading">QUALITY.md proposes an open spec, skill, and CLI for grading loop engineering</a></h4><div class="entry-body"><p><strong>QUALITY.md</strong> is an open format, agent skill, and CLI for holistic quality evaluation of a project. Its author found it suited <strong>loop engineering</strong>, and wants to move teams from a reactive review-and-repair mindset to defining quality up front.</p>
 <p>It names harness quality as something to measure directly instead of leaving it implicit in end results.</p></div><ul class="entry-sources"><li><a href="/story/9bf2f6419fda7872">Show HN: QUALITY.md – open format/specification, agent skill, and CLI</a></li></ul></article></details></section></details></section>
-<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/agent-orchestration">Orchestration patterns: topologies, handoffs, and harnesses</a></li></ul></div></aside>
+<aside class="topic-xlinks"><div class="topic-xgroup"><span class="topic-xgroup-label">→ Solved by</span><ul><li><a href="/topic/agent-orchestration">Design patterns for multi-agent systems and persistent agents</a></li></ul></div></aside>
 <section class="topic-section"><div class="topic-rail">State of the art</div><div class="topic-prose"><p><strong>Robust planning comes from structure around the loop, not a better prompt.</strong> The ReAct loop (reason, act, observe, repeat) is the shared base, and the field now treats it as engineered infrastructure: framework APIs with persisted state and detached turns, portable loop libraries, and hooks that change an agent&#x27;s tools mid-run. LangGraph, GitHub, and OpenAI describe the same practice under different names: graph, loop, or harness engineering.</p>
 <p>Three refinements sit on top of the loop:</p>
 <ul><li><strong>Decide before committing.</strong> Ask for clarification on vague goals, explore when the path is unclear, estimate how much work a task needs, and set reasoning effort per step. Scope estimation alone cut cost 85% at equal success in one benchmark.</li><li><strong>Verify, then revise.</strong> Bounded worker/critic pairs, rubric graders with an iteration cap, and tests that guide implementation replace open-ended retry. Diagnosing why a step failed, across several hypotheses, is itself a planning step.</li><li><strong>Learn the plan.</strong> Hindsight experience, RL on real tool interactions, and agents that write plans as reusable code all beat re-deriving a plan cold. Coding agents&#x27; synthesized planners outperformed hand-engineered ones.</li></ul>

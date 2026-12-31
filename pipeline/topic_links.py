@@ -20,10 +20,12 @@ from __future__ import annotations
 import json
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Iterator
 
 TOPIC_PREFIX = "/topic/"
+PATTERN_RECHECK_DAYS = 30
 # A measured result is worth more to a builder than a claimed one.
 EVIDENCE_ORDER = {"source-measured": 0, "source-claimed": 1}
 
@@ -205,6 +207,25 @@ def load(data_dir: Path, web_dir: Path, locale: str) -> TopicLinks:
     return TopicLinks(dict(techniques), dict(concepts), {sid: links for sid, links in stories.items() if links})
 
 
+def patterns_to_recheck(data_dir: Path, today: date | None = None) -> dict[str, list[dict[str, str]]]:
+    """topic -> its catalog patterns whose sources nobody opened for ``PATTERN_RECHECK_DAYS``, oldest first."""
+    today = today or datetime.now(timezone.utc).date()
+    nodes = (_read(data_dir / "wiki" / "index.json") or {}).get("nodes") or {}
+    due = {
+        slug: sorted(
+            (
+                {"id": item["id"], "title": item["title"], "checked": item["checked"]}
+                for group in (node.get("patterns") or {}).get("groups") or []
+                for item in group["items"]
+                if (today - date.fromisoformat(item["checked"])).days >= PATTERN_RECHECK_DAYS
+            ),
+            key=lambda item: item["checked"],
+        )
+        for slug, node in nodes.items()
+    }
+    return {slug: items for slug, items in due.items() if items}
+
+
 def coverage(data_dir: Path) -> dict[str, Any]:
     """How much of each section is linked, for the daily ops summary."""
     nodes = (_read(data_dir / "wiki" / "index.json") or {}).get("nodes") or {}
@@ -221,5 +242,6 @@ def coverage(data_dir: Path) -> dict[str, Any]:
             [card for card, topic in cards if topic not in nodes]
             + [slug for slug, topics in concepts.items() if not topics or not set(topics) <= set(nodes)]
         ),
+        "patterns_to_recheck": sum(len(due) for due in patterns_to_recheck(data_dir).values()),
         "topics_without_links": sorted(slug for slug in nodes if slug not in linked),
     }

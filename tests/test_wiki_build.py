@@ -4,10 +4,11 @@ import json
 import sys
 import tempfile
 import unittest
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-from pipeline import build_wiki
+from pipeline import build_wiki, topic_links
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import committed_index  # noqa: E402
@@ -85,7 +86,7 @@ class WikiFixture(unittest.TestCase):
         (self.wiki / "obstacles" / "agent-evaluation.md").write_text(OBSTACLE)
         (self.wiki / "solutions" / "llm-as-judge.md").write_text(SOLUTION)
         stories = root / "stories.json"
-        stories.write_text(json.dumps({sid: {"title": f"Story {sid}"} for sid in ("aaaa", "bbbb", "cccc")}))
+        stories.write_text(json.dumps({sid: {"title": f"Story {sid}", "month": "2026-09"} for sid in ("aaaa", "bbbb", "cccc")}))
         storylines = root / "storylines.json"
         storylines.write_text(json.dumps({"storylines": [{"slug": "agent-evals", "label": "Agent evals"}]}))
         self.write_entry("agent-evaluation", "2026-09-20-trajectory-judging", entry(
@@ -99,6 +100,7 @@ class WikiFixture(unittest.TestCase):
             patch.object(build_wiki, "WIKI_DIR", self.wiki),
             patch.object(build_wiki, "ENTRIES_DIR", self.wiki / "entries"),
             patch.object(build_wiki, "STORIES_INDEX", stories),
+            patch.object(build_wiki, "STORIES_DIR", root),
             patch.object(build_wiki, "STORYLINES_INDEX", storylines),
         ]
         for p in self.patches:
@@ -299,15 +301,15 @@ class GuideTest(WikiFixture):
         (self.wiki / "entries" / "agent-evaluation" / "2026-09-28-shift.md").rename(
             self.wiki / "entries" / "agent-evaluation" / "2026-09-28-renamed.md")
         errors = "\n".join(self.compile_errors())
-        self.assertIn("step 1: /topic/agent-evaluation#2026-09-28-shift is not an entry of this topic", errors)
-        self.assertIn("step 3: /topic/llm-as-judge#pb-judge is not an entry", errors)
+        self.assertIn("step 1: /topic/agent-evaluation#2026-09-28-shift is not a wiki entry", errors)
+        self.assertIn("step 3: /topic/llm-as-judge#pb-judge is not a wiki entry", errors)
 
     def test_a_number_needs_a_source_in_its_sentence_that_states_it(self) -> None:
         self.assertIn('step 1: a number has no source link in its sentence: "**Do:** Log 30 runs."',
                       self.errors_after("Log every run.", "Log 30 runs."))
         self.assertIn("step 2: a number has no source link", self.errors_after("See [judges](/topic/llm-as-judge).", "See 3 [judges](/topic/llm-as-judge)."))
         self.assertIn("step 1: 90 is in none of /topic/agent-evaluation#2026-09-28-shift", self.errors_after("a 100x gap", "a 90x gap"))
-        self.assertIn("step 3: a step title holds no numbers", self.errors_after("### 3. Gate", "### 3. Gate 2 releases"))
+        self.assertIn("step 3: a title holds no numbers", self.errors_after("### 3. Gate", "### 3. Gate 2 releases"))
         self.assertEqual(self.errors_after("Log every run.", "Log every run with `n=30`."), "")
 
     def test_the_week_block_is_four_labelled_lines_before_the_steps(self) -> None:
@@ -324,7 +326,7 @@ class GuideTest(WikiFixture):
             (week + "\nAnd more.", "'### This week' must be the bullets"),
             (week.replace("Tune.", "word " * 70), "'### This week' is 86 words (max 70)"),
             (week.replace("Log runs.", "Log 30 runs."), "'This week': a number has no source link"),
-            (week.replace("#step-2", "#step-9"), "'This week': #step-9 is not an entry of this topic"),
+            (week.replace("#step-2", "#step-9"), "'This week': #step-9 is not a wiki entry"),
         ):
             with self.subTest(message=message):
                 with_week(bad)
@@ -338,6 +340,115 @@ class GuideTest(WikiFixture):
         self.assertIn("http(s) source", self.errors_after("https://example.com/study", "javascript:alert(1)"))
         self.guide(GUIDE, question="")
         self.assertIn("needs `question:`", "\n".join(self.compile_errors()))
+
+
+TODAY = datetime.now(timezone.utc).date()
+PATTERNS = """## Patterns
+Start with [one agent](#pattern-one-agent).
+
+### One agent decides
+The model picks.
+
+#### One agent
+**Flow:** Task → Agent → Answer
+**Repeat:** until done
+**Checked:** 2026-09-30
+
+**How:** One loop.
+
+**Use when:** Always.
+
+**Evidence:** It degrades [100x](/topic/agent-evaluation#2026-09-28-shift).
+
+**Avoid when:** Never.
+
+### Your code decides
+A script holds the plan.
+
+#### Fan out & merge
+**Flow:** Script → Worker + Worker → Merge
+**Checked:** 2026-09-29
+
+**How:** A loop.
+
+**Use when:** Many items.
+
+**Evidence:** Anthropic [uses it](https://www.anthropic.com/engineering/x).
+
+**Avoid when:** Items depend on each other.
+
+"""
+
+
+class PatternsTest(WikiFixture):
+    def setUp(self) -> None:
+        super().setUp()
+        self.write_entry("agent-evaluation", "2026-09-28-shift", entry(
+            "Agents degrade 100x", "2026-09-28", "benchmarks", ["bbbb", "aaaa"]))
+        self.story_urls("https://arxiv.org/abs/1")
+        self.patterns(PATTERNS)
+
+    def patterns(self, text: str) -> None:
+        (self.wiki / "solutions" / "llm-as-judge.md").write_text(
+            SOLUTION.replace("## TL;DR", text + "## TL;DR"), encoding="utf-8")
+
+    def story_urls(self, url: str) -> None:
+        (self.wiki.parent / "2026-09.json").write_text(json.dumps({sid: {"url": url} for sid in ("aaaa", "bbbb")}))
+
+    def errors_after(self, old: str, new: str) -> str:
+        self.assertIn(old, PATTERNS)
+        self.patterns(PATTERNS.replace(old, new))
+        return "\n".join(self.compile_errors())
+
+    def test_a_catalog_compiles_to_groups_of_drawn_patterns(self) -> None:
+        nodes = self.compile_ok()["nodes"]
+        catalog = nodes["llm-as-judge"]["patterns"]
+        one, fan = (group["items"][0] for group in catalog["groups"])
+        self.assertEqual([g["title"] for g in catalog["groups"]], ["One agent decides", "Your code decides"])
+        self.assertEqual((one["id"], one["repeat"]), ("pattern-one-agent", "until done"))
+        self.assertEqual((fan["id"], fan["flow"]), ("pattern-fan-out-merge", [
+            {"agents": ["Script"]}, {"agents": ["Worker", "Worker"]}, {"agents": ["Merge"]}]))
+        self.assertNotIn("Flow:", fan["html"])
+        self.assertNotIn("Patterns", [s["heading"] for s in nodes["llm-as-judge"]["sections"]])
+        self.assertNotIn("patterns", nodes["agent-evaluation"])
+
+    def test_a_broken_catalog_fails_the_build(self) -> None:
+        for old, new, message in (
+            ("**Flow:** Script → Worker + Worker → Merge\n", "", "'Fan out & merge' needs '**Flow:**"),
+            ("**Avoid when:** Never.", "", "needs a line for **Avoid when:**"),
+            ("Many items.", "Over 30 items.", "a number has no source link"),
+            ("[100x]", "[90x]", "90 is in none of /topic/agent-evaluation#2026-09-28-shift"),
+            ("#2026-09-28-shift", "#2026-09-28-gone", "is not a wiki entry"),
+            ("#pattern-one-agent", "#pattern-gone", "#pattern-gone is not a wiki entry"),
+            ("#### Fan out & merge", "#### One agent", "is there twice"),
+            ("One loop.", "word " * 111, "(max 110)"),
+            ("**Checked:** 2026-09-30\n", "", "'One agent' needs '**Checked:** YYYY-MM-DD'"),
+            ("**Checked:** 2026-09-30", f"**Checked:** {TODAY + timedelta(days=3)}", "not a future day"),
+            ("Anthropic [uses it](https://www.anthropic.com/engineering/x).", "None.", "'Fan out & merge': **Evidence:** needs a link"),
+            ("https://www.anthropic.com/engineering/x", "https://someone.medium.com/x", "rests on someone.medium.com, which is not a paper"),
+            ("Start with [one agent](#pattern-one-agent).", "", "must open with which pattern"),
+        ):
+            with self.subTest(message=message):
+                self.assertIn(message, self.errors_after(old, new))
+
+
+    def test_a_pattern_names_the_sites_behind_its_links(self) -> None:
+        catalog = self.compile_ok()["nodes"]["llm-as-judge"]["patterns"]
+        self.assertEqual([i["sites"] for g in catalog["groups"] for i in g["items"]], [["arxiv.org"], ["anthropic.com"]])
+
+    def test_an_entry_is_as_credible_as_the_story_behind_it(self) -> None:
+        self.story_urls("https://someone.example/post")
+        self.assertIn("#2026-09-28-shift rests on someone.example", "\n".join(self.compile_errors()))
+
+    def test_a_pattern_is_due_for_a_recheck_after_30_days_oldest_first(self) -> None:
+        (self.wiki / "index.json").write_text(json.dumps(self.compile_ok()))
+
+        def due(day: date) -> list[str]:
+            return [i["id"] for i in topic_links.patterns_to_recheck(self.wiki.parent, day).get("llm-as-judge", [])]
+
+        self.assertEqual(due(date(2026, 10, 28)), [])
+        self.assertEqual(due(date(2026, 10, 29)), ["pattern-fan-out-merge"])
+        self.assertEqual(due(date(2026, 11, 29)), ["pattern-fan-out-merge", "pattern-one-agent"])
 
 
 class CommittedIndexTest(unittest.TestCase):

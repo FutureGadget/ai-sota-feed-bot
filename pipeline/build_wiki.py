@@ -14,7 +14,8 @@ Two kinds of source file:
 
 - **topic pages** ``data/wiki/{obstacles,solutions}/<slug>.md`` — a short,
   word-capped overview (TL;DR, State of the art, Why it matters, Trade-offs),
-  an optional ordered guide (What to do) whose numbers each carry a source,
+  an optional ordered guide (What to do) and an optional pattern catalog
+  (Patterns), whose numbers each carry a source,
   plus the page's declared ``themes``;
 - **entries** ``data/wiki/entries/<slug>/<YYYY-MM-DD>-<name>.md`` — one dated,
   source-backed development filed under one theme of that topic. New sources
@@ -36,13 +37,15 @@ import argparse
 import json
 import re
 import sys
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import reader_rank  # noqa: E402
 import topic_links  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,6 +53,9 @@ DATA_DIR = ROOT / "data"
 WIKI_DIR = DATA_DIR / "wiki"
 ENTRIES_DIR = WIKI_DIR / "entries"
 STORIES_INDEX = ROOT / "data" / "stories" / "index.json"
+STORIES_DIR = ROOT / "data" / "stories"
+WIKI_SOURCES = ROOT / "config" / "wiki_sources.yaml"
+READER_RANK = ROOT / "config" / "reader_rank.yaml"
 STORYLINES_INDEX = ROOT / "data" / "storylines" / "index.json"
 
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}$")
@@ -78,16 +84,18 @@ AREA_LABELS = dict(AREAS)
 # a page readable in a minute; new material goes into entries, not here.
 WHY_HEADING = "Why it matters for platform engineers"
 GUIDE_HEADING = "What to do"
+PATTERNS_HEADING = "Patterns"
 SECTION_LIMITS: dict[str, int] = {
     "TL;DR": 80,
     GUIDE_HEADING: 650,
+    PATTERNS_HEADING: 1700,
     "State of the art": 350,
     WHY_HEADING: 150,
     "Trade-offs": 200,
 }
 SECTIONS_BY_KIND = {
     "obstacle": ["TL;DR", GUIDE_HEADING, "State of the art", WHY_HEADING],
-    "solution": ["TL;DR", GUIDE_HEADING, "State of the art", "Trade-offs", WHY_HEADING],
+    "solution": ["TL;DR", GUIDE_HEADING, PATTERNS_HEADING, "State of the art", "Trade-offs", WHY_HEADING],
 }
 GUIDE_WEEK = "This week"
 GUIDE_WEEK_LABELS = ["Day one", "Midweek", "End of week", "Later"]
@@ -95,6 +103,9 @@ GUIDE_WEEK_MAX_WORDS = 70
 GUIDE_STOP = "When to stop"
 GUIDE_LABELS = ("Do", "Saves", "Risk")
 GUIDE_STEPS = (3, 8)
+PATTERN_LABELS = ("How", "Use when", "Evidence", "Avoid when")
+PATTERN_MAX_WORDS = 110
+PATTERN_BOX_MAX_CHARS = 24
 QUESTION_MAX_CHARS = 60
 MAX_THEMES = 6
 THEME_TITLE_MAX_CHARS = 80
@@ -266,27 +277,167 @@ def parse_guide(slug: str, body: str, errors: Errors) -> list[dict]:
     return steps
 
 
-def check_guide_sources(slug: str, steps: list[dict], entries: list[dict], cards: dict[str, dict], pages: dict, errors: Errors) -> None:
-    """Check each link and number of a guide.
+def parse_patterns(slug: str, body: str, errors: Errors) -> dict:
+    """A ``## Patterns`` body: a lead, then ``### Group`` blocks of ``#### Pattern``.
+
+    ``**Flow:** Lead → Worker + Worker → Lead`` becomes the boxes of the
+    pattern's drawing: ``→`` separates steps, ``+`` separates agents that run
+    side by side. The optional ``**Repeat:**`` line is the loop's exit rule.
+    ``**Checked:**`` is the day someone last opened every source of the pattern.
+    """
+    where = f"'## {PATTERNS_HEADING}'"
+    lead, *blocks = re.split(r"^###\s+", body, flags=re.MULTILINE)
+    if not lead.strip():
+        errors.add(slug, f"{where} must open with which pattern to start with")
+    groups, seen = [], set()
+    for block in blocks:
+        head, *items = re.split(r"^####\s+", block, flags=re.MULTILINE)
+        title, _, intro = head.partition("\n")
+        group = {"title": title.strip(), "body": intro.strip(), "items": []}
+        if not group["body"] or not items:
+            errors.add(slug, f"{where} group {group['title']!r} needs a sentence and at least one '#### <pattern>'")
+        for item in items:
+            name, _, text = item.partition("\n")
+            name = name.strip()
+            fields = dict(re.findall(r"^\*\*(Flow|Repeat|Checked):\*\*[ \t]+(.+)$", text, re.MULTILINE))
+            text = re.sub(r"^\*\*(?:Flow|Repeat|Checked):\*\*.*\n?", "", text, flags=re.MULTILINE).strip()
+            flow = [[box.strip() for box in step.split("+")] for step in fields.get("Flow", "").split("→")]
+            pid = "pattern-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+            at = f"{where} pattern {name!r}"
+            if pid in seen:
+                errors.add(slug, f"{at} is there twice")
+            seen.add(pid)
+            if len(flow) < 2 or not all(box and len(box) <= PATTERN_BOX_MAX_CHARS for step in flow for box in step):
+                errors.add(slug, f"{at} needs '**Flow:** A → B + C → D' with names of 1-{PATTERN_BOX_MAX_CHARS} chars")
+            checked = fields.get("Checked", "").strip()
+            if not is_past_day(checked):
+                errors.add(slug, f"{at} needs '**Checked:** YYYY-MM-DD', the day its sources were last opened (not a future day)")
+            missing = [label for label in PATTERN_LABELS if not re.search(rf"^\*\*{label}:\*\*\s+\S", text, re.MULTILINE)]
+            if missing:
+                errors.add(slug, f"{at} needs a line for " + ", ".join(f"**{label}:**" for label in missing))
+            if word_count(text) > PATTERN_MAX_WORDS:
+                errors.add(slug, f"{at} is {word_count(text)} words (max {PATTERN_MAX_WORDS})")
+            group["items"].append({"id": pid, "title": name, "flow": flow, "repeat": fields.get("Repeat", "").strip(), "checked": checked, "body": text})
+        groups.append(group)
+    if not groups:
+        errors.add(slug, f"{where} has no '### <group>'")
+    return {"body": lead.strip(), "groups": groups}
+
+
+def pattern_blocks(patterns: dict) -> list[dict]:
+    """Every text of a catalog that ``check_sources`` reads, with its place."""
+    blocks = [{"where": f"'## {PATTERNS_HEADING}' lead", "title": "", "body": patterns["body"]}]
+    for group in patterns["groups"]:
+        for part in (group, *group["items"]):
+            text = f"{part['body']}\n\n{part.get('repeat', '')}".strip()
+            blocks.append({"where": f"'## {PATTERNS_HEADING}' {part['title']!r}", "title": part["title"], "body": text})
+    return blocks
+
+
+def is_past_day(value: str) -> bool:
+    """True for a YYYY-MM-DD that is today or earlier, anywhere on Earth."""
+    try:
+        return date.fromisoformat(value) <= (datetime.now(timezone.utc) + timedelta(hours=14)).date()
+    except ValueError:
+        return False
+
+
+def site(url: str) -> str:
+    return (urlsplit(url).hostname or "").removeprefix("www.")
+
+
+def story_urls(sids: set[str], stories: dict) -> dict[str, str]:
+    """sid -> URL, from the month files that hold ``sids``."""
+    found: dict[str, str] = {}
+    for month in sorted({str(stories[sid].get("month")) for sid in sids if sid in stories}):
+        path = STORIES_DIR / f"{month}.json"
+        for sid, story in (json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}).items():
+            if sid in sids:
+                found[sid] = str(story.get("url") or "")
+    return found
+
+
+def check_credible(slug: str, patterns: dict, entries: dict[str, list[dict]], cards: dict[str, dict], stories: dict, errors: Errors) -> dict[str, list[str]]:
+    """Refuse a catalog link that rests on a site outside ``config/wiki_sources.yaml``
+    and the owner's known publishers. Returns pattern id -> the sites it rests on.
+
+    An entry or a card is as good as the pages behind it, so all of them count.
+    """
+    allowed = yaml.safe_load(WIKI_SOURCES.read_text(encoding="utf-8"))
+    vouch = yaml.safe_load(READER_RANK.read_text(encoding="utf-8"))["score"]["vouch"]
+    credible = [*allowed["papers"], *allowed["publishers"], *vouch["publishers"]]
+    by_link = {f"/topic/{topic}#{e['id']}": e["evidence"] for topic, items in entries.items() for e in items}
+    card_urls = {f"{card['topic_url']}#{card_id}": str(card.get("source_url") or "") for card_id, card in cards.items()}
+    parts = [("", f"'## {PATTERNS_HEADING}' lead", patterns["body"])]
+    for group in patterns["groups"]:
+        parts.append(("", f"'## {PATTERNS_HEADING}' {group['title']!r}", group["body"]))
+        parts += [(item["id"], f"'## {PATTERNS_HEADING}' {item['title']!r}", item["body"]) for item in group["items"]]
+    links = {part: [href for _, href in LINK_RE.findall(body)] for _, part, body in parts}
+    urls = story_urls({sid for hrefs in links.values() for href in hrefs for sid in by_link.get(href, [])}, stories)
+    sites: dict[str, list[str]] = {}
+    for pid, where, body in parts:
+        found = []
+        for href in links[where]:
+            behind = [urls.get(sid, "") for sid in by_link[href]] if href in by_link else [card_urls[href]] if href in card_urls else [href] if href.startswith("http") else []
+            for url in behind:
+                if not reader_rank.known_publisher(url, credible):
+                    errors.add(slug, f"{where}: {href} rests on {site(url) or 'no known page'}, which is not a paper or a publisher in config/wiki_sources.yaml or config/reader_rank.yaml")
+                elif site(url) not in found:
+                    found.append(site(url))
+        evidence = re.search(r"^\*\*Evidence:\*\*(.*?)(?=^\*\*|\Z)", body, re.MULTILINE | re.DOTALL)
+        if pid and not (evidence and any(href.startswith("http") or href in by_link or href in card_urls for _, href in LINK_RE.findall(evidence.group(1)))):
+            errors.add(slug, f"{where}: **Evidence:** needs a link to its source")
+        if pid:
+            sites[pid] = found
+    return sites
+
+
+def compiled_patterns(patterns: dict, sites: dict[str, list[str]]) -> dict:
+    return {
+        "html": md_to_html(patterns["body"]),
+        "groups": [
+            {
+                "title": group["title"],
+                "html": md_to_html(group["body"]),
+                "items": [
+                    {
+                        "id": item["id"],
+                        "title": item["title"],
+                        "flow": [{"agents": step} for step in item["flow"]],
+                        **({"repeat": item["repeat"]} if item["repeat"] else {}),
+                        "html": md_to_html(item["body"]),
+                        "checked": item["checked"],
+                        "sites": sites[item["id"]],
+                    }
+                    for item in group["items"]
+                ],
+            }
+            for group in patterns["groups"]
+        ],
+    }
+
+
+def check_sources(slug: str, blocks: list[dict], anchors: set[str], entries: dict[str, list[dict]], cards: dict[str, dict], pages: dict, errors: Errors) -> None:
+    """Check each link and number of a guide's or a catalog's ``blocks`` ({where, title, body}).
 
     A number needs a source link in its own sentence. When the sentence links
     only to entries and cards, one of them must also state the number.
+    ``anchors`` are the places on the page itself that a block may link to.
     """
-    texts = {f"/topic/{slug}#{e['id']}": f"{e['title']} {e['body']}" for e in entries}
+    texts = {f"/topic/{topic}#{e['id']}": f"{e['title']} {e['body']}" for topic, items in entries.items() for e in items}
     for card_id, card in cards.items():
         texts[f"{card['topic_url']}#{card_id}"] = " ".join(str(card.get(k) or "") for k in ("title", "problem", "apply", "result"))
-    anchors = {f"#step-{s['n']}" for s in steps if s["n"]}
-    for step in steps:
-        where = f"'## {GUIDE_HEADING}' step {step['n'] or repr(step['title'])}"
-        if numbers(step["title"]):
-            errors.add(slug, f"{where}: a step title holds no numbers; put them in the text next to a source link")
-        for sentence in filter(None, (s.strip() for s in SENTENCE_END_RE.split(step["body"]) if s)):
+    for block in blocks:
+        where = block["where"]
+        if numbers(block["title"]):
+            errors.add(slug, f"{where}: a title holds no numbers; put them in the text next to a source link")
+        for sentence in filter(None, (s.strip() for s in SENTENCE_END_RE.split(block["body"]) if s)):
             sources = []
             for _, href in LINK_RE.findall(sentence):
                 if href in texts or re.match(r"^https?://[^\s/]+\.[^\s]+$", href):
                     sources.append(href)
                 elif href not in anchors and not (href.startswith("/topic/") and href.removeprefix("/topic/") in pages):
-                    errors.add(slug, f"{where}: {href} is not an entry of this topic, a published Playbook card (/topic/<its topic>#<card id>), a topic page, a step (#step-<n>) or an http(s) source")
+                    errors.add(slug, f"{where}: {href} is not a wiki entry (/topic/<its topic>#<entry id>), a published Playbook card (/topic/<its topic>#<card id>), a topic page, a step (#step-<n>), a pattern (#pattern-<name>) or an http(s) source")
             stated = numbers(re.sub(r"`[^`]*`", "", LINK_RE.sub(r"\1", sentence)))
             if not stated:
                 continue
@@ -380,6 +531,8 @@ def validate_page_body(slug: str, page: dict, errors: Errors) -> None:
         errors.add(slug, f"`question:` is {len(page['_question'])} chars (max {QUESTION_MAX_CHARS})")
     guide = next((b for h, b in page["sections"] if h == GUIDE_HEADING), None)
     page["_guide"] = parse_guide(slug, guide, errors) if guide is not None else []
+    patterns = next((b for h, b in page["sections"] if h == PATTERNS_HEADING), None)
+    page["_patterns"] = parse_patterns(slug, patterns, errors) if patterns is not None else None
     if guide is not None and not page["_question"]:
         errors.add(slug, f"a page with '## {GUIDE_HEADING}' needs `question:`, the problem as a builder would search for it")
 
@@ -599,13 +752,18 @@ def build_index(
                 seen.add(ev["sid"])
                 evidence.append(ev)
 
-        sections = [(h, b) for h, b in p.get("sections", []) if b and h != GUIDE_HEADING]
+        sections = [(h, b) for h, b in p.get("sections", []) if b and h not in (GUIDE_HEADING, PATTERNS_HEADING)]
         guide = {}
         if p["_guide"]:
-            check_guide_sources(slug, p["_guide"], entries.get(slug, []), cards, pages, errors)
+            steps = [{**s, "where": f"'## {GUIDE_HEADING}' step {s['n'] or repr(s['title'])}"} for s in p["_guide"]]
+            check_sources(slug, steps, {f"#step-{s['n']}" for s in steps if s["n"]}, entries, cards, pages, errors)
             blocks = [{"n": s["n"], "title": s["title"], "html": md_to_html(s["body"])} for s in p["_guide"]]
             week = {"week": {"html": blocks.pop(0)["html"]}} if blocks[0]["title"] == GUIDE_WEEK else {}
             guide["guide"] = {**week, "steps": blocks}
+        if p["_patterns"]:
+            anchors = {f"#{item['id']}" for group in p["_patterns"]["groups"] for item in group["items"]}
+            check_sources(slug, pattern_blocks(p["_patterns"]), anchors, entries, cards, pages, errors)
+            guide["patterns"] = compiled_patterns(p["_patterns"], check_credible(slug, p["_patterns"], entries, cards, stories, errors))
         if p["_question"]:
             guide["question"] = p["_question"]
         summary = md_plain(next((b for h, b in sections if h == "TL;DR"), ""))

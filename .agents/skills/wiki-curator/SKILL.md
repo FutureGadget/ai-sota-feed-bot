@@ -42,8 +42,9 @@ python .agents/skills/wiki-curator/scripts/build_wiki_input.py
 #   --slug S             add a `focus` dossier: topic S's themes, entries, and every source it cites
 ```
 Writes `data/wiki/input/latest.json`: recent stories, plus every topic with
-its themes, entry counts, `has_guide`, and `techniques`, the topic's published
-Playbook cards with the `link` a guide cites. `stories[]` holds one row per story with `areas`,
+its themes, entry counts, `has_guide`, `has_patterns`, and `techniques`, the topic's published
+Playbook cards with the `link` a guide cites. `patterns_to_recheck` names up to two patterns
+whose sources were last opened 30 or more days ago. `stories[]` holds one row per story with `areas`,
 the problem areas its text matches. Stories already filed are not in the
 bundle.
 
@@ -101,7 +102,24 @@ For each genuinely new development:
    holds or no longer comes in that order), update that step in the same run
    and cite the new entry. Update `### This week` when the order changes. Bump
    the page's `updated`.
-6. Declare new obstacle↔solution edges from the obstacle's `solutions:`.
+6. If the entry concerns how agents are arranged (spawning, pipelines, teams,
+   checkers, shared state), read `## Patterns` in
+   `data/wiki/solutions/agent-orchestration.md`. The page marked `has_patterns`
+   in the bundle holds the catalog. In the same run:
+   - replace a pattern's **Evidence:** when the entry measures it better;
+   - change **Use when:**, **Avoid when:** or the opening advice when the entry
+     contradicts it;
+   - add a pattern only when at least two independent sources use the design and
+     no listed pattern has the same flow. Merge or remove the weakest one when
+     the section passes its word cap;
+   - cite only papers and publishers on the lists `config/wiki_schema.md` names,
+     and cite whoever measured the number, not a write-up of it. File a finding
+     from any other site as an entry only. Never add a site to
+     `config/wiki_sources.yaml`; name it in your final run report instead;
+   - when a pattern's only evidence is a company's report on its own product,
+     name the company in the text.
+   Bump the page's `updated`.
+7. Declare new obstacle↔solution edges from the obstacle's `solutions:`.
 
 Never invent sources: every sid must exist in `data/stories/index.json`, every
 `related_storylines` slug in the storylines index.
@@ -137,11 +155,33 @@ Skip this step when none applies. To write the guide:
 - Link at least three steps to one of the topic's `techniques`.
 - Rewrite any State of the art sentence that gives another order or number.
 
-### 4. Lint (every run, whole graph)
+### 4. Recheck old patterns
+Do this for each pattern in `patterns_to_recheck`, also on a day with no new
+stories:
+
+1. Open every source the pattern links to with WebFetch. For an entry link,
+   open the story behind it. Ask for the sentences that state each claim and
+   number.
+2. Search the web once for a newer or contradicting result from a paper or a
+   listed publisher. Read the topic's newer entries too.
+3. Fix each line the sources no longer support. Replace weaker or older
+   evidence with better evidence. Remove the pattern when no credible source
+   supports it, and fix the links to it.
+4. Set `**Checked:**` to today only when every source opened and supports its
+   claim. Replace a source that does not open; if you cannot, leave the date and
+   name the pattern in your final run report.
+
+Set `**Checked:**` on a new pattern the same way. Do not change it for an edit
+that opened only some of the sources. Bump the page's `updated`.
+
+### 5. Lint (every run, whole graph)
 - **Overview drift** — a topic's State of the art no longer reflects its newest
   entries: rewrite it.
 - **Guide drift** — a guide step cites a removed entry or card, or disagrees
   with a newer entry: fix the step.
+- **Pattern drift** — a pattern in `## Patterns` disagrees with a newer entry or
+  with State of the art, or its docs link no longer says what it claims: fix the
+  pattern.
 - **Theme health** — a theme over ~15 entries, or two themes that overlap: split
   or merge (edit `themes:` and the affected entries' `theme:`).
 - **Misfiled entries** — an entry that belongs under another topic: move the
@@ -153,13 +193,13 @@ Skip this step when none applies. To write the guide:
 `build_wiki.py --check` catches the mechanical problems (caps, unknown themes,
 unresolved sids, dangling edges); the judgment calls are yours.
 
-### 5. Log
+### 6. Log
 Append one line to `data/wiki/log.md`, at most 60 words:
 ```text
-YYYY-MM-DD  ingest+lint  <slugs touched>  — <N> entries filed (<entry titles, shortened>); overview rewrites: <slugs or none>; guide: <slug or none>; lint: <fixes or clean>.
+YYYY-MM-DD  ingest+lint  <slugs touched>  — <N> entries filed (<entry titles, shortened>); overview rewrites: <slugs or none>; guide: <slug or none>; rechecked: <patterns or none>; lint: <fixes or clean>.
 ```
 
-### 6. Compile + validate
+### 7. Compile + validate
 ```bash
 python pipeline/build_wiki.py --check            # or --check --slug <slug> while editing one topic
 python pipeline/build_wiki.py                    # writes data/wiki/index.json + index.md
@@ -167,7 +207,7 @@ python pipeline/build_wiki.py                    # writes data/wiki/index.json +
 Exits non-zero with `WIKI_BUILD_FAIL …` listing every problem. Fix them all and
 re-run until it prints `WIKI_BUILD_OK`.
 
-### 7. Render + publish
+### 8. Render + publish
 ```bash
 python pipeline/render_static_pages.py   # regenerates web/map.html + the topic pages of every language
 git add data/wiki/ web/map.html web/topic/ web/ko/topic/ web/ru/topic/ web/zh-tw/topic/
