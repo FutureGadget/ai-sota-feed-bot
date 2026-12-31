@@ -183,6 +183,23 @@
   "url": "https://github.com/rithvik-708/turbo.cpp",
   "why_it_matters": "Matches feed focus: harness."
  },
+ "00f2549afa89222b": {
+  "first_seen": "2026-12-31T07:09:45.517397+00:00",
+  "id": "104ddaa7491369a3",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-30T17:37:30+00:00",
+  "sid": "00f2549afa89222b",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Tool-using agents often take a second look at a proposed action before it executes, but end-to-end evaluations do not show when this check helps or what it should show. We separate the two questions in controlled experiments with five open-weight models on the Berkeley Function Calling Leaderboard (BFCL) and $τ$-bench, randomizing when a look happens and varying what it shows. A look helps before the first error and far less after it, but finding the wrong calls is not enough. On BFCL, a look that adds no information at exactly those calls raises task success by 3 points, whereas replacing them with correct ones raises it by 39. When the environment would reject a call, showing its error message in advance helps, but when a wrong call would run without error, none of the deployable cues we tested helps reliably across models. A check built from these findings raises Qwen3-8B's BFCL success from 18.1% to 39.3%. Without any modification, the same check also raises the official score on ToolSandbox and on two of the three $τ^2$-bench domains, although the gain on retail is not reliable. This suggests that tools should explain their rejections and allow trial runs, and that checks should be judged by where they look and what they show.",
+  "summary_1line": "An arXiv study finds that a pre-execution check helps tool-using agents mainly before their first error, and that showing error messages for rejected calls helps while silent wrong calls gain little from the cues tested.",
+  "title": "When a Second Look Helps Tool-Using Agents: Timing and Information in Pre-Execution Checks",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.48948v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
  "00f82bc33a5efcfd": {
   "content_excerpt": "Looped diffusion language models combine masked diffusion, which unmasks a sequence over many denoising steps, with looped transformers, which apply the same block of layers several times. They iterate along two axes, over denoising steps and over loop iterations within each step, and along each, more iterations buy quality at the cost of speed. In their standard form, however, both axes meet the same bottleneck: only the partially unmasked sequence passes from one denoising step to the next, while the final hidden states and predictions at the positions that stay masked, and the state of the loop, are discarded. Carries relieve this bottleneck by passing the discarded state on to the next step: horizontal carries, developed for non-looped models, pass on the final hidden states or predictions, and a vertical carry starts the next step's loop from where the previous one ended. Our main goal is to study the two carries separately and, above all, in combination, which the doubly iterative nature of looped diffusion models makes natural. To obtain models suited to evaluating carries on challenging generative tasks, we first compare looped and non-looped models trained from scratch in the standard language-modeling setting at up to 1.3B parameters. As for autoregressive models, looping improves likelihood and every downstream task, most of all math and reasoning. We find that horizontal carries improve quality when denoising steps are many and that the vertical carry lets the mod",
   "first_seen": "2026-12-17T00:07:42.133574+00:00",
@@ -5281,6 +5298,17 @@
   "type": "news",
   "url": "https://github.com/iliyavalchanov/rex-agent"
  },
+ "1868a8aacf59124e": {
+  "first_seen": "2026-12-31T07:12:26.732134+00:00",
+  "id": "51c370cf0fe0c815",
+  "published": "2026-12-30T16:07:51+00:00",
+  "sid": "1868a8aacf59124e",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "Perspective API, a closed service for measuring text toxicity, is scheduled to shut down at the end of 2026, and the authors present OpenPerspectiveAPI, an open model distilled from it.",
+  "title": "OpenPerspectiveAPI: Open Distillations of the Perspective API",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.48737v1"
+ },
  "1875e87589fdfb3c": {
   "content_excerpt": "Interventions on a language model's internal state can change later output by changing an intermediate token that the model then reads. A future-token effect therefore does not establish that influence persists internally after the intermediate token is fixed. We introduce a six-cell intervention assay and a four-stage causal-validity ladder to distinguish this public route from private influence that survives token control. In occupation completion, planning nodes selected using noun-related criteria without requiring an article effect in Qwen3 4B-14B act predominantly through the generated article: under a policy conditioned on a/an, article-policy changes reproduce 82-94% of their pooled effect on the planned noun's first-token log probability. An attribution-selected feature set in Gemma 3 270M provides an extreme case: article replay reproduces the intervention's top noun on 20/20 held-out prompts, and restoring the baseline article rescues the baseline noun on 20/20. Private influence remains available: targeted patches move nouns with the article fixed in Gemma 3 270M-27B and Qwen3 8B-32B. A size-normalized assay finds greater private capacity at larger sizes without a consistent decline in public share. In constructed steering vectors, removing a small article-sensitive component largely removes the public shift while preserving private efficacy. Public effects factor into article-policy movement and the difference between continuation branches, explaining amplificati",
   "first_seen": "2026-12-14T04:10:33.568628+00:00",
@@ -5331,6 +5359,7 @@
   "url": "http://arxiv.org/abs/2612.42665v1"
  },
  "18a5243f114963e2": {
+  "content_excerpt": "AI agents built on large language models (LLMs) stop to ask clarifying questions when a request is underspecified. Often the question is a multiple-choice menu. The agent writes the options itself, usually puts its favourite first, and may mark it as recommended. So is the agent asking or confirming? We study the answers to 21,289 such questions that agents put to more than 3,000 people in two public logs, SWE-chat and Agent Arena. Developers working with coding agents take the agent's first option in 59% of the questions. They answer something else in 31% and leave 10% open. For general users, the three shares are 33%, 46% and 21%. We then give a sample of the same questions to LLM-based user simulators. People often leave the menu: they type their own answer or give none. Developers do so in 17% of the sampled questions and general users in 34%. Three Claude models acting as the user do so in at most 4%, even when told how often people do. This accounts for most of their surplus of first options. Once on the menu, Claude Opus 5.6 takes the first option about as often as people. The assistant bias of simulated users looks like siding with the agent, but it is mostly a user who never walks away. Asked for probabilities instead of an answer, Opus predicts which option a person will take better than fixed answer rates do. When an agent asks several questions at once, people mostly leave or keep the menu for all of them. A user simulator should therefore decide about the menu fi",
   "first_seen": "2026-12-31T06:06:08.702565+00:00",
   "id": "fed4c233542860b2",
   "matched_topics": [
@@ -11018,6 +11047,22 @@
   "url": "http://arxiv.org/abs/2612.21771v1",
   "why_it_matters": "Matches feed focus: agent, eval."
  },
+ "314d1f037bfab94d": {
+  "first_seen": "2026-12-31T07:09:45.517397+00:00",
+  "id": "31573a7eca73aefb",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-30T17:59:30+00:00",
+  "sid": "314d1f037bfab94d",
+  "source": "arxiv_cs_lg",
+  "summary": "Neural networks deployed on microcontrollers often need to be updated to remain accurate for new users and new classes. However, a program operation in NOR flash can only clear bits, whereas setting a bit requires a complete 4 KB block to be erased. Installing a retrained network usually means erasing almost every block of the previous version. In this paper, we propose InPlace, a training method in which the server knows the bytes stored on the device and restricts training to weight values that can be reached by clearing bits. At most 10% of the weights change per update. In addition, a small set of auxiliary parameters is retrained and written to blank flash. We evaluate InPlace in simulation on networks with 22,848 to 277,920 weights, with replay of earlier data for all methods. No weight block has to be erased, although the auxiliary parameters still require an occasional erase in a separate area. On the largest network, the mean accuracy over the last 5 of 17 successive updates differs from that of an unconstrained full update by -0.07 percentage points (95% confidence interval -0.21 to +0.06). On the smaller networks, InPlace is 0.8 to 1.1 points less accurate. An alternative without weight erases rounds a freely trained update to reachable values and then retrains the auxiliary parameters. On all data seen so far, it differs from InPlace by at most 0.5 points. Its download is 9% to 49% larger if all weights may change. On an ESP32, the installer recovered from 889 inc",
+  "summary_1line": "Researchers propose InPlace, a training method that updates neural network weights in NOR flash by only clearing bits, avoiding block erases, with at most 10% of weights changing per update.",
+  "title": "In-Place Updating of Neural Network Weights in NOR Flash Memory Without Erase Operations",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.48998v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "316fca21681a1d31": {
   "first_seen": "2026-12-14T07:07:09.661600+00:00",
   "id": "ffaa62146bae9fa0",
@@ -12245,6 +12290,7 @@
   "published": "2026-12-31T02:19:56+00:00",
   "sid": "3610293a3bdd817b",
   "source": "x_poteto",
+  "summary": "new prompt i'm trying \"do you have high conviction in your recommendations? would you be willing to risk your life for these decisions?\"",
   "summary_1line": "Lauren shares a prompt she is trying that asks an AI whether it has high conviction in its recommendations and would risk its life for them.",
   "title": "new prompt i'm trying",
   "type": "opinion",
@@ -13379,6 +13425,22 @@
   "title": "Solar Mini 4.5: Hybrid Attention for Efficient Long-Context Inference",
   "type": "news",
   "url": "https://www.upstage.ai/blog/en/solar-mini-4-5-tech-blog"
+ },
+ "3ae98a2560db0fd4": {
+  "content_excerpt": "- YouTube Terms Privacy More About Press Copyright Contact us Creators Advertise Developers Policy & Safety How YouTube works Test new features NFL Sunday Ticket",
+  "first_seen": "2026-12-31T07:09:45.517397+00:00",
+  "id": "f35b84fd67d626bf",
+  "matched_topics": [
+   "agentic"
+  ],
+  "published": "2026-12-31T06:49:54+00:00",
+  "sid": "3ae98a2560db0fd4",
+  "source": "hackernews_ai",
+  "summary_1line": "A YouTube video titled \"AI Trends 2027: What's next for AI agents and agentic AI\" is linked from Hacker News AI; the supplied evidence shows only YouTube's site footer, so its content is not described.",
+  "title": "AI Trends 2027: What's next for AI agents and agentic AI [video]",
+  "type": "news",
+  "url": "https://www.youtube.com/watch?v=2esNdX4-djY",
+  "why_it_matters": "Matches feed focus: agentic."
  },
  "3afa1613c012c0c9": {
   "content_excerpt": "Release 0.181.0-alpha.19",
@@ -22940,6 +23002,18 @@
   "url": "http://arxiv.org/abs/2612.41276v1",
   "why_it_matters": "Matches feed focus: agentic, evaluation."
  },
+ "60339b12c553c79c": {
+  "content_excerpt": "Structured reconstruction of born-digital scientific documents requires semantic judgment over reading order, tables, equations, and citations, even though most target content already resides in the source. Asking multimodal language models to jointly perform adjudication and verbatim serialization couples distinct failure modes, causing omissions, numeric drift, and malformed markup. We study a model-agnostic output interface that separates these responsibilities: the model expresses decisions over provenance-scoped handles (referencing source lines, inspected table grids, host-compiled expressions, and revision-bound citation candidates), while a deterministic host runtime materializes and verifies the document. We instantiate this interface in PaperGlass on scientific PDFs targeting self-contained, reflowable HTML, where real-browser inspection directly verifies rendered mathematics, link navigation, and narrow-viewport layout. With the same interface, locally deployed Qwen4-35B-A3B and Qwen3.8 Flash Next both achieve 100% full-article delivery, up from 0% under single-pass conversion. Both backends reach zero-false-positive citation F1 (98.2% and 97.9%), 100% cross-page join F1, table TEDS above 96%, and zero page-level horizontal overflow across all tested viewports. In a controlled formula serialization study, switching from direct MathML to host-compiled LaTeX cuts mean output tokens per session by 61.4% on Qwen4-35B-A3B and 66.1% on Qwen3.8 Flash Next. Code and evalua",
+  "first_seen": "2026-12-31T07:12:26.732134+00:00",
+  "id": "f7d803ed5b93a045",
+  "published": "2026-12-30T17:14:03+00:00",
+  "sid": "60339b12c553c79c",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "PaperGlass is an arXiv paper proposing an agentic interface that splits model adjudication from deterministic host serialization when reconstructing scientific PDFs into reflowable HTML, reporting 100% full-article delivery.",
+  "title": "PaperGlass: Separating Adjudication from Serialization in Agentic Scientific Document Reconstruction",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.48894v1"
+ },
  "607600de544099ef": {
   "content_excerpt": "GitHub - typeu910722-gife/nvidia-simready-3d: Claude 技能：用中文到 NVIDIA SimReady 免費 3D 素材庫找道具、減面，做成遊戲能用的 glTF · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for",
   "first_seen": "2026-12-29T02:08:00.194536+00:00",
@@ -24583,6 +24657,22 @@
   "title": "MurdokuBench: Interactive Multimodal Reasoning with Verifiable Solutions",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.41301v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "65fbb409c7ea05ed": {
+  "content_excerpt": "A clean-sheet, local-first AI workstation for Desktop & Terminal ( vool ). Not another wrapper around an agent framework. Apache-2.0 · 68.2K shipped SLOC · 0 npm dependencies · Native Tauri v2 ( ~91 MiB Win / ~117 MiB Mac installed incl. Node 22 PQ-TLS, ~115 MiB RAM) · $0 Offline Local Models + Sterile Cloud Escalation. Why It's Different · Install · VOOL CLI & Spark · Screenshots · 9 Pillars · Benchmarks · Architecture · Facts with Proof · Security Guides on vool.dev : Local AI ( $0 Offline) · OpenRouter Desktop · Free AI APIs · Compare Agents · VOOL Spark & Gift · VOOL News ⭐ 100% Independent & Open Source ( Apache-2.0 , 0 telemetry, 0 VC lock-in): If VOOL saves you RAM, cloud tokens, or subscription fees, please click ★ Star at the top-right of this repo so more builders can discover it. VOOL Goblin ( v1.1.4 ) is a clean-sheet, local-first AI workstation. Not another wrapper around an agent framework. Most AI desktop apps and coding agents wrap Electron ( ~1 GB RAM), pull hundreds of megabytes of third-party packages, and send your saved personal context to cloud servers on every message. VOOL is built around a much tighter integration boundary — one self-contained runtime where the desktop app, terminal CLI, local memory, sandboxed tools, and wire-level prompt caching are designed together from scratch: VOOL Spark & VOOL Gift: Prepaid cloud AI with no accounts, no subscriptions, and no 5-hour lockouts. Top up as needed ( $5 / $15 / $10 Burst with +10% USDC bonus), redeem ",
+  "first_seen": "2026-12-31T07:09:45.517397+00:00",
+  "id": "1052ee9f6c7c69be",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-31T06:06:30+00:00",
+  "sid": "65fbb409c7ea05ed",
+  "source": "hackernews_ai",
+  "summary_1line": "VOOL Goblin v1.1.4 is an Apache-2.0 local-first AI desktop and terminal workspace built on Tauri v2, with local models at no cost and optional cloud escalation.",
+  "title": "VOOL Goblin – Native, local-first AI agent workspace (Tauri, Rust)",
+  "type": "news",
+  "url": "https://github.com/Parad0x-Labs/vool",
   "why_it_matters": "Matches feed focus: agent."
  },
  "6601895a8ad03f3a": {
@@ -47287,6 +47377,19 @@
   "type": "news",
   "url": "https://obscurify.ai/blog/unlinkable_inference"
  },
+ "c35b107a1ee42b69": {
+  "content_excerpt": "Longtime readers will know that we have been big Qwen fans in this house for being one of the top Chinese AI tigers . They have just released one of the best image models in the world… and the best TTS model period. After the personnel moves of the past year , the future was less certain, but the team continues to show that they can consistently ship at the frontier… just not releasing open weights by default. There’s nothing released on training detail, so just know that there is Audio ( tweet , which AA ranks the #1 TTS model in the world , above Mistral Voxtral, Fish Audio, and ElevenLabs v4!!) Anthropic Enterprise and Privacy Backlash: Fingerprinting, ZDR Rollback and Research Refusals Additional device fingerprinting found in Claude Desktop : Following Anthropic's removal of Umber Finch, developers inspected recent macOS builds ( 20.3155.2 and 20.10192.1 ) and documented two additional fingerprinting systems—third-party fraud vendor Sift and an apparently in-house collector codenamed Glistening Summit ( @gocacheme , @WildVariable01 , @kimmonismus ). Technical findings : Sift reportedly transmits 77–78 parameters—including persistent audio and GPU fingerprints, CPU thread count, device memory, screen resolution, and session IDs—to s-cdn.anthropic.com via a 1×1 GIF request prior to prompt submission; Anthropic's site lists Sift for all products except Claude for Government ( @WildVariable01 , @kimmonismus ). Glistening Summit shares Umber Finch's device_check_token endpoin",
+  "first_seen": "2026-12-31T07:09:45.517397+00:00",
+  "id": "6bff9736dd1a50bc",
+  "published": "2026-12-31T06:33:49+00:00",
+  "sid": "c35b107a1ee42b69",
+  "source": "latent_space",
+  "summary": "December 30, 2026 — Qwen Image 3.5 and Audio 4 TTS",
+  "summary_1line": "Alibaba's Qwen team released Qwen Image 3.5 and Qwen Audio 4, which the source ranks as a top-three image model and the top TTS model, but without open weights by default.",
+  "title": "[AINews] Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open",
+  "type": "news",
+  "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo"
+ },
  "c35bdb5fc2f579d8": {
   "first_seen": "2026-12-08T16:05:45.965274+00:00",
   "id": "46ff8e0e127a69ce",
@@ -52410,6 +52513,23 @@
   "url": "http://arxiv.org/abs/2612.04896v1",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "dafefe944d3e46d4": {
+  "first_seen": "2026-12-31T07:09:45.517397+00:00",
+  "id": "220ee055fd02ef52",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-30T18:41:28+00:00",
+  "sid": "dafefe944d3e46d4",
+  "source": "arxiv_cs_cl",
+  "summary": "Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available. Reinforcement learning (RL) and inference-time search have driven major gains in verifiable domains such as math and coding, but these gains rely on a verification-generation (VG) gap: checking a solution is easier than producing one. In open-ended tasks, however, this gap cannot be assumed, because a verifier must first infer what constitutes success. This raises a central question: can an agent construct or widen such a gap at deployment time from a small amount of environment interaction and use this gap to aid policy adaptation? We formulate this as a reward discovery setting and propose a framework, Meta-Rubrics, which infers a reward function, represented as a natural-language rubric, which can accurately assign credit to guide policy behavior at deployment time. In this framework, a rubric generator infers task-specific evaluation criteria, and an LLM judge applies these criteria to produce scalar scores and criterion-level feedback for candidate trajectories. The generator and judge are jointly optimized with RL over branched rollouts so that induced scores recover oracle reward orderings on held-out trajectories. At deployment time, this inferred reward can rank candidate responses or supply a signal for lightweight policy optimization with RL. We evaluate Meta-Rubrics on user simulation in Human",
+  "summary_1line": "Meta-Rubrics is a framework that infers a natural-language rubric as a reward function at deployment time, using a rubric generator and an LLM judge trained jointly with RL to rank candidate responses for unseen open-ended tasks.",
+  "title": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.49083v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
  "db046e313092493f": {
   "content_excerpt": "This guide is for anyone with an app idea who wants an AI agent to build it, and wants something in the App Store at the end, not a demo. It doesn’t care which AI you use. Claude, GPT, Gemini, a local model on your own GPU, any mix of them. The process is the part that matters, and it works the same with any of them. Everything here comes from building SevenRack , a word game scorekeeper that’s now in the App Store. The seven-part series has the full story. This post is the short, general version. Each section ends with what I did, and a link to where I wrote about it. Don’t build the app in one long chat. Plan it once, write the plan down as tickets, and let the agent build it in small pieces that get checked. Once that’s set up, you mostly get out of the way. For me, setting up Jira and connecting it to the planning agent was about an hour of tinkering on a weekend. After that I was hands off, and the agents worked through the board. Less than you’d think. I vibe-coded all of SevenRack, in a language and architecture I’m least familiar with. I didn’t write the code, and you don’t have to either. Where my 16 years as a software engineer helped most was planning. You can plan a project really well, and that’s what keeps an agent on track. But a good plan also expects that some of it won’t work out. Plan for the moment you’ll need to go back and revisit a step, because in a stack you barely know, you will. The planner writes the spec, the tickets and the rules. This needs judg",
   "first_seen": "2026-12-08T00:09:57.730979+00:00",
@@ -56931,6 +57051,24 @@
   "url": "http://arxiv.org/abs/2612.33075v1",
   "why_it_matters": "Matches feed focus: agent, codex."
  },
+ "ee4418e00f71c7c7": {
+  "first_seen": "2026-12-31T07:09:45.517397+00:00",
+  "id": "31038ef34d97e0f9",
+  "matched_topics": [
+   "agent",
+   "harness",
+   "eval"
+  ],
+  "published": "2026-12-30T17:25:50+00:00",
+  "sid": "ee4418e00f71c7c7",
+  "source": "arxiv_cs_cl",
+  "summary": "When an agent solves a task after an edit to its harness, would it have succeeded anyway? We independently retest 63 apparent fixes on OfficeQA. In 23 cases, all prior attempts had failed. Even in this group, the original harnesses achieve a mean pass rate of 31.9% over six new trials per case. We introduce EviMap, a shared memory for optimizing the prompts, tools, and control logic of language agents. EviMap uses task histories to guide edits and assesses overall gains separately from individual fixes. Across three searches per method, EviMap improves mean test accuracy over the Meta-Harness baseline in VERSE by 6.3 percentage points on OfficeQA and 8.6 on BrowseComp-Plus. The two methods perform similarly on AppWorld. Even when the evaluator uses these histories, replacing the proposer's diary with the map and its guidance raises mean OfficeQA accuracy from 62.6% to 64.8%.",
+  "summary_1line": "EviMap is a shared memory for optimizing the prompts, tools and control logic of language agents, and it beats the Meta-Harness baseline by 6.3 points on OfficeQA and 8.6 on BrowseComp-Plus.",
+  "title": "EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.48915v1",
+  "why_it_matters": "Matches feed focus: agent, harness, eval."
+ },
  "ee5146fb78421f96": {
   "also_covered": [
    {
@@ -58526,6 +58664,18 @@
   "title": "MergePipe: A Budget-Aware Data Management System for Scalable LLM Merging",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04074v1"
+ },
+ "f3d8382cbd27cdd8": {
+  "first_seen": "2026-12-31T07:09:45.517397+00:00",
+  "id": "3523c7f44c743686",
+  "published": "2026-12-30T18:08:29+00:00",
+  "sid": "f3d8382cbd27cdd8",
+  "source": "arxiv_cs_lg",
+  "summary": "The key-value (KV) cache dominates the memory of long-context inference and is increasingly stored and shared across memory tiers. We present FaP, a training-free transform coder for the KV cache. Tokens of different kinds, such as attention sinks, delimiters and ordinary content, have different statistics, so no single basis suits them all. The coder therefore learns several principal-component bases per layer and codes each token in the one that represents it with the least error. Keys are coded in coordinates compatible with the rotary position embedding (RoPE) and weighted by how much the queries use each direction. FaP then gives each coefficient between 0 and 8 bits, choosing the split that minimises the measured distortion within the bit budget (a Lagrangian rule), and charges every piece of metadata to that budget. We compare it with five published methods under the same prefill, calibration data and bit accounting. The recipe was frozen on four development models and run unchanged on five instruction-tuned models not used in development, one from a new family. At 3 bits, FaP keeps 73-83% of LongBench answers identical to the uncompressed model, against 58-76% for AATC, the strongest published transform coder. The gap is significant on every model after Holm correction, and also at 2.7 bits and under chunked prefill. FaP wins all 20 comparisons with four 3-3.5-bit baselines (KVTC, WUSH-KV, KIVI-style, Hadamard-int3). In official LongBench score we detect no difference",
+  "summary_1line": "FaP is a training-free transform coder for the KV cache that learns several per-layer PCA bases and allocates 0 to 8 bits per coefficient, keeping 73-83% of LongBench answers identical to the uncompressed model at 3 bits.",
+  "title": "Three Bits Are Enough: Training-Free Transform Coding of the Key-Value Cache",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.49014v1"
  },
  "f3de7969978b9a51": {
   "first_seen": "2026-12-16T06:06:53.114568+00:00",

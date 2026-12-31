@@ -279,6 +279,11 @@
   "brief_source": "86c73c3cbadf6a3c",
   "written_at": "2026-12-04T05:09:32.239965+00:00"
  },
+ "f3d8382cbd27cdd8": {
+  "brief": "The paper presents FaP, a method that compresses the key-value cache used in long-context inference without any training. It groups tokens by kind, such as attention sinks, delimiters and ordinary content, and codes each token in the principal-component basis that represents it with the least error. Keys are coded in coordinates compatible with rotary position embedding and weighted by query usage, and a Lagrangian rule assigns each coefficient between 0 and 8 bits while charging metadata to the budget. At 3 bits, FaP keeps 73-83% of LongBench answers identical to the uncompressed model, versus 58-76% for AATC, and it wins all 20 comparisons against four 3-3.5-bit baselines. Real byte buffers decode bit-identically at 3.0 bits per element, giving a resident cache of 0.19 of fp16, and the ablations identify metadata cost, attention sinks away from position 0, and value sinks as the points where 3-bit caches fail.",
+  "brief_source": "ce54ca21c1c82e76",
+  "written_at": "2026-12-31T07:12:26.497914+00:00"
+ },
  "f3de7969978b9a51": {
   "brief": "The authors present NeoGFM, a transformer model with neighbour attention that is trained on synthetic graphs produced by a new general graph prior generator. The generator creates diverse graphs with complex interactions among node features, targets and topology, and the model is designed for both node and link tasks. On 41 real-world datasets, NeoGFM is reported to rank consistently among the top performers when compared with classical methods, graph neural networks and other graph foundation models. The paper also reports faster inference and lower memory overhead than these alternatives. The authors release all code and weights as open source and provide analysis of the prior, the architecture and the training process.",
   "brief_source": "5a600a333e2935b2",

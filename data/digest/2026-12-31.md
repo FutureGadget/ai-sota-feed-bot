@@ -2,92 +2,98 @@
 
 Focus: AI Platform Engineering
 
-## 1. I wrote a deep dive to go into more detail:
-- Type: opinion | Source: x_bholmesdev
-- URL: https://x.com/BHolmesDev/status/2138418003528274295
-- Score: 3.006 | Reliability: 1.0
+## 1. [AINews] Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open
+- Type: news | Source: latent_space
+- URL: https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/
+- Score: 3.603 | Reliability: 1.0
+- Why it matters: 
+
+## 2. EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.48915v1
+- Score: 3.473 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness, eval.
+
+## 3. Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.49083v1
+- Score: 3.403 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, evaluation.
+
+## 4. When a Second Look Helps Tool-Using Agents: Timing and Information in Pre-Execution Checks
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.48948v1
+- Score: 3.274 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, evaluation.
+
+## 5. VOOL Goblin – Native, local-first AI agent workspace (Tauri, Rust)
+- Type: news | Source: hackernews_ai
+- URL: https://github.com/Parad0x-Labs/vool
+- Score: 3.109 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 2. LOOM: A General-Purpose Data System Design for Pushing Verifiable Environments to the Capability Frontier
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.48987v1
-- Score: 3.838 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, evaluation.
-
-## 3. Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.49042v1
-- Score: 3.56 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, evaluation.
-
-## 4. ProtoGuard: Safe and Token-Efficient LLM Agent Interaction Through Formal Protocols
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.48936v1
-- Score: 3.541 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
-
-## 5. guys, Pangram has a shockingly high false positive rate. They're advertising sentence level detection!??! do you know…
-- Type: opinion | Source: x_swyx
-- URL: https://x.com/swyx/status/2138456364330443216
-- Score: 2.865 | Reliability: 1.0
-- Why it matters: 
-
-## 6. My AI Homelab – 2yr later
-- Type: news | Source: hackernews_ai
-- URL: https://benarent.co.uk/blog/ai-homelab-two-years-later/
-- Score: 2.626 | Reliability: 1.0
-- Why it matters: 
-
-## 7. MAGI-2 on vLLM-Omni: Day-0 Support for OpenSource Largest MoE Diffusion Model
+## 6. Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation
 - Type: news | Source: vllm_blog
-- URL: https://vllm.ai/blog/2026-12-29-magi2-day0
-- Score: 2.518 | Reliability: 1.0
+- URL: https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu
+- Score: 3.088 | Reliability: 1.0
 - Why it matters: 
 
-## 8. Human directed agent swarm claims to have found a lot of fraud by City of Austin
-- Type: news | Source: hackernews_ai
-- URL: https://twitter.com/atxdatadigger/status/2131392602280694217
-- Score: 2.356 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 7. 2027 is the year you trust your agents and stop reviewing code line-by-line.
+- Type: opinion | Source: x_bholmesdev
+- URL: https://x.com/BHolmesDev/status/2138414486814089223
+- Score: 2.937 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic.
 
-## 9. It's time to fix your agent verification loop
+## 8. new prompt i'm trying
+- Type: opinion | Source: x_poteto
+- URL: https://x.com/poteto/status/2138460115108057535
+- Score: 2.781 | Reliability: 1.0
+- Why it matters: 
+
+## 9. AI Trends 2027: What's next for AI agents and agentic AI [video]
+- Type: news | Source: hackernews_ai
+- URL: https://www.youtube.com/watch?v=2esNdX4-djY
+- Score: 2.384 | Reliability: 1.0
+- Why it matters: Matches feed focus: agentic.
+
+## 10. It's time to fix your agent verification loop
 - Type: news | Source: warp_blog
 - URL: https://www.warp.dev/blog/fix-your-agent-verification-loop
-- Score: 2.183 | Reliability: 1.0
+- Score: 2.184 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 10. Do you still need an agent SDK?
-- Type: news | Source: strands_blog
-- URL: https://strandsagents.com/blog/do-you-need-an-agent-sdk/
-- Score: 2.109 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 11. GraphSim: A Library for GNN-based Rigid-Body Physics Prediction
+## 11. In-Place Updating of Neural Network Weights in NOR Flash Memory Without Erase Operations
 - Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.49119v1
-- Score: 3.408 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, evaluation.
+- URL: http://arxiv.org/abs/2612.48998v1
+- Score: 3.26 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
 
-## 12. Return to the Rules: Black-Box LLMs Synthesizing Self-Evolving White-Box Decision Strategies on AI-Esport Bench
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.49047v1
-- Score: 3.395 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, evaluation.
+## 12. Three Bits Are Enough: Training-Free Transform Coding of the Key-Value Cache
+- Type: paper | Source: arxiv_cs_lg
+- URL: http://arxiv.org/abs/2612.49014v1
+- Score: 3.071 | Reliability: 1.0
+- Why it matters: 
 
-## 13. Bringing real-time security oversight to AI agents
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
-- Score: 1.167 | Reliability: 1.0
+## 13. Agent-Ready Audit Logs: Detecting Suspicious Activity on Modal
+- Type: news | Source: modal_blog
+- URL: https://modal.com/blog/agent-ready-audit-logs-detecting-suspicious-activity-on-modal
+- Score: 2.098 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 14. codex 0.181.0-alpha.26
+## 14. Dedicated cryptanalysis safeguards for Gemini
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/
+- Score: 1.551 | Reliability: 1.0
+- Why it matters: 
+
+## 15. codex 0.181.0-alpha.32
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.26
-- Score: 1.053 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32
+- Score: 1.092 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 15. vllm v0.36.0rc2
+## 16. vllm v0.36.0
 - Type: release | Source: vllm_releases
-- URL: https://github.com/vllm-project/vllm/releases/tag/v0.36.0rc2
-- Score: 0.37 | Reliability: 1.0
-- Why it matters:
+- URL: https://github.com/vllm-project/vllm/releases/tag/v0.36.0
+- Score: 0.902 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, claude code.
