@@ -1,0 +1,184 @@
+{
+  "date": "2026-12-31",
+  "title": "What happened in AI — Dec 31, 2026",
+  "generated_at": "2026-12-31T22:15:42.259064+00:00",
+  "intro": [
+    "Agent infrastructure converged on open formats today: ARD 1.0 for data discovery, ATIF v2.0 for trajectories and MCP for real-device access.",
+    "The second thread is verification that the writing agent cannot edit. Most of those tools are new and self-reported."
+  ],
+  "highlights": [
+    "Hugging Face's Banyan search indexes over 125,000 public variables through ARD 1.0 and MCP.",
+    "ATIF v2.0 gives agent trajectories a shared format with append-only streaming and linked retries.",
+    "TestMu Embody lets agents lease real iOS, Android, macOS and Linux devices over MCP.",
+    "New verification tools (Rebut, AI-OFFICE) put the check outside the agent that wrote the code.",
+    "Qwen Audio 4 ranks #1 in TTS on Artificial Analysis, but Alibaba no longer opens weights by default."
+  ],
+  "article_count": 59,
+  "categories": [
+    {
+      "name": "Agents get shared plumbing for data, devices and traces",
+      "slug": "agent-plumbing",
+      "summary": "Four releases standardize how agents find data, borrow real devices, record runs and define pipelines, all through open formats or MCP.",
+      "articles": [
+        {
+          "title": "Hugging Face ships Agentic Resource Discovery 1.0 and the Banyan search service",
+          "summary": "ARD 1.0 and the Open Knowledge Format let agents look up exact variables; Banyan indexes over 125,000 public variables from the SEC, World Bank, Eurostat and US Census and fetches live numbers from the publisher.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/agentic-resource-discovery",
+          "published": "Wed, 30 Dec 2026 00:00:00 GMT",
+          "topic": "mcp",
+          "do_this": "Point your MCP client at https://huggingface-banyan-search.hf.space and query a public variable before you hand-build a data connector."
+        },
+        {
+          "title": "Google and Harbor co-author ATIF v2.0 for recording agent trajectories",
+          "summary": "The open spec adds append-only event streaming, normalized tool calls and linked subagent and retry histories; OpenTelemetry alignment is still in progress.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Thu, 31 Dec 2026 15:00:00 GMT",
+          "topic": "agent-tracing",
+          "do_this": "Check your agent's trace export against ATIF's new fields: append-only event streaming, normalized tool calls, and linked subagent and retry histories."
+        },
+        {
+          "title": "TestMu Embody lets agents lease real iOS, Android, macOS and Linux devices over one MCP connection",
+          "summary": "The hosted sandbox lets coding and testing agents lease a machine, drive its screen, run commands, install apps and release it when done.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/testmu-ai-embody/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Thu, 31 Dec 2026 12:00:00 GMT",
+          "topic": "agent-sandboxing"
+        },
+        {
+          "title": "Warp announces Warp Factories and the Open Factory Spec for agent pipelines as code",
+          "summary": "Ben Holmes says Warp runs all its coding agents from one configuration file; the spec lets any team define the same kind of pipeline as code.",
+          "source": "x_bholmesdev",
+          "publisher_name": "Ben Holmes (@bholmesdev)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/BHolmesDev/status/2138680056377401591",
+          "published": "2026-12-31T16:53:54.000Z",
+          "topic": "agent-orchestration"
+        },
+        {
+          "title": "Pi Roam subagents can change machines, models and toolsets mid-session",
+          "summary": "Mario Zechner lists what separates them from typical subagents: mid-session moves between connected machines, model and toolset changes, and a clean or forked context.",
+          "source": "x_badlogicgames",
+          "publisher_name": "Mario Zechner (@badlogicgames)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/badlogicgames/status/2138351666357248051",
+          "published": "2026-12-30T19:09:00.000Z",
+          "topic": "multi-agent"
+        }
+      ]
+    },
+    {
+      "name": "Checking agent work: gates that sit outside the agent",
+      "slug": "verification-gates",
+      "summary": "Practitioners and new tools converge on verification that the writing agent cannot edit: mutation tests, recomputed answers, exit codes and scanners.",
+      "articles": [
+        {
+          "title": "Addy Osmani: improve the verify loop every time a bug slips through",
+          "summary": "A missed bug should become a property test, lint rule or verify-skill step, with humans still reviewing those checks.",
+          "source": "x_addyosmani",
+          "publisher_name": "Addy Osmani (@addyosmani)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/addyosmani/status/2138534760326774900",
+          "published": "2026-12-31T07:16:33.000Z",
+          "topic": "agent-reliability"
+        },
+        {
+          "title": "Rebut is a single Rust binary that checks whether AI-written tests catch bugs",
+          "summary": "It runs diff-scoped mutation testing in isolated temp copies, uses no LLM, and emits Ed25519-signed receipts; the repo claims about a 300 ms PR gate (self-reported).",
+          "source": "hackernews_ai",
+          "url": "https://github.com/tensegral/rebut",
+          "published": "Thu, 31 Dec 2026 10:43:51 +0000",
+          "topic": "agent-evaluation",
+          "do_this": "Run Rebut's diff-scoped mutation check on a PR your agent wrote and see whether its tests catch the injected bugs before you merge."
+        },
+        {
+          "title": "AI-OFFICE makes a coding agent earn an exit code before it can say done",
+          "summary": "Verified end to end on Claude Code and OpenCode with real models; the Codex and Antigravity setups are tested only against a simulated host.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/SOCRAMbt/AI-OFFICE",
+          "published": "Thu, 31 Dec 2026 18:58:33 +0000",
+          "topic": "agent-reliability"
+        },
+        {
+          "title": "Ben Holmes: 2027 is the year to stop reviewing code line by line",
+          "summary": "His five-step checklist replaces line review with tests, linting, QA agents, property testing and new languages.",
+          "source": "x_bholmesdev",
+          "publisher_name": "Ben Holmes (@bholmesdev)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/BHolmesDev/status/2138414486814089223",
+          "published": "2026-12-30T23:18:38.000Z",
+          "topic": "agent-reliability"
+        },
+        {
+          "title": "prompt-injection scans agent skills and prompts for injection holes",
+          "summary": "A new Skill Radar launch; no adoption or detection-rate data yet, so treat it as unproven.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/yyexee/prompt-injection",
+          "published": "2026-12-31T14:07:33.252236+00:00",
+          "topic": "prompt-injection"
+        }
+      ]
+    },
+    {
+      "name": "Qwen Audio 4 tops a TTS ranking, but the weights stay closed",
+      "slug": "qwen-audio-closed",
+      "summary": "Alibaba's new image and speech models rank near the top while Qwen stops releasing open weights by default.",
+      "articles": [
+        {
+          "title": "AINews: Alibaba ships Qwen Image 3.5 and Qwen Audio 4, no longer open",
+          "summary": "Artificial Analysis ranks Qwen Audio 4 the #1 TTS model and the image model #3; the post says no training details came out and open weights are no longer the default.",
+          "source": "latent_space",
+          "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
+          "published": "Thu, 31 Dec 2026 06:33:49 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Inference serving gets measured recommendations",
+      "slug": "inference-serving",
+      "summary": "Serving choices are being picked by measurement, either with managed load tests or with a shared-KV-cache library.",
+      "articles": [
+        {
+          "title": "SageMaker HyperPod now recommends inference setups measured on your own traffic",
+          "summary": "It tests serving container, tensor parallelism, speculative decoding, copies per instance and request concurrency, with automated deployment and load testing.",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+          "published": "Wed, 30 Dec 2026 23:30:18 +0000",
+          "topic": "speculative-decoding"
+        },
+        {
+          "title": "LastKV is a PyTorch and Triton library for one-layer shared KV cache",
+          "summary": "It covers inference and training for 3D, video and LLM/VLM models and serves a Qwen4 preview checkpoint in vLLM V1; unreplicated.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/Zefan-Cai/LastKV",
+          "published": "Thu, 31 Dec 2026 08:55:49 +0000",
+          "topic": "agent-latency"
+        }
+      ]
+    },
+    {
+      "name": "Who owns the harness: practitioners argue for governance and portability",
+      "slug": "harness-ownership",
+      "summary": "Harness builders say models will shrink prompt chains while auth, gateways and evals stay, and that the harness should not belong to the model vendor.",
+      "articles": [
+        {
+          "title": "Harrison Chase: better models shrink prompt chains, governance stays",
+          "summary": "His team's harness work is shifting toward LLM gateways, tool auth and evals.",
+          "source": "x_hwchase17",
+          "publisher_name": "Harrison Chase (@hwchase17)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/hwchase17/status/2138726898637168662",
+          "published": "2026-12-31T20:00:02.000Z"
+        },
+        {
+          "title": "Harrison Chase backs owning your harness, with exceptions",
+          "summary": "The bare minimum is keeping the harness separate from your model vendor, though he says a provider harness is sometimes the right call.",
+          "source": "x_hwchase17",
+          "url": "https://x.com/hwchase17/status/2138747031430865391",
+          "published": "2026-12-31T21:20:02.000Z"
+        }
+      ]
+    }
+  ]
+}

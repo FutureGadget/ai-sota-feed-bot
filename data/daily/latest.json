@@ -1,159 +1,184 @@
 {
-  "date": "2026-12-30",
-  "title": "What happened in AI — Dec 30, 2026",
-  "generated_at": "2026-12-30T22:16:02Z",
+  "date": "2026-12-31",
+  "title": "What happened in AI — Dec 31, 2026",
+  "generated_at": "2026-12-31T22:15:42.259064+00:00",
   "intro": [
-    "vLLM-Omni's Cloud TPU backend and AWS's end to discounts on new AI reservations change where serving capacity runs and what it costs. Kimi K3.2 Flash also gained a serverless host.",
-    "On the agent side, verification is the recurring theme: Warp, Strands and a new dashboard all say output arrives faster than trust in it."
+    "Agent infrastructure converged on open formats today: ARD 1.0 for data discovery, ATIF v2.0 for trajectories and MCP for real-device access.",
+    "The second thread is verification that the writing agent cannot edit. Most of those tools are new and self-reported."
   ],
   "highlights": [
-    "vLLM-Omni now runs unmodified on TPU v7x via vllm-omni-torchtpu 0.34.0.",
-    "AWS no longer discounts new EC2 Capacity Blocks and SageMaker Flexible Training Plans.",
-    "A provider benchmark caught Baseten rate-limiting 1,879 requests and OpenRouter runaway generations of 131,072 tokens.",
-    "Warp says to fix your agent verification loop before trusting merge-ready reports.",
-    "METR researchers at Anthropic warn agents could create undetected rogue internal deployments."
+    "Hugging Face's Banyan search indexes over 125,000 public variables through ARD 1.0 and MCP.",
+    "ATIF v2.0 gives agent trajectories a shared format with append-only streaming and linked retries.",
+    "TestMu Embody lets agents lease real iOS, Android, macOS and Linux devices over MCP.",
+    "New verification tools (Rebut, AI-OFFICE) put the check outside the agent that wrote the code.",
+    "Qwen Audio 4 ranks #1 in TTS on Artificial Analysis, but Alibaba no longer opens weights by default."
   ],
-  "article_count": 49,
+  "article_count": 59,
   "categories": [
     {
-      "name": "Serving and pricing changes",
-      "slug": "serving-and-pricing-changes",
-      "summary": "vLLM-Omni now runs unmodified on TPU, Kimi K3.2 Flash has a serverless host, and AWS removed negotiated discounts from new AI reservations; one provider benchmark shows what a 39,000-token agent workload costs in failures.",
+      "name": "Agents get shared plumbing for data, devices and traces",
+      "slug": "agent-plumbing",
+      "summary": "Four releases standardize how agents find data, borrow real devices, record runs and define pipelines, all through open formats or MCP.",
       "articles": [
         {
-          "title": "Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation",
-          "summary": "vllm-omni-torchtpu 0.34.0 runs vLLM-Omni's pipelines and schedulers unmodified on TPU v7x (Ironwood), a first TPU path for image and video generation serving.",
-          "source": "vllm_blog",
-          "url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+          "title": "Hugging Face ships Agentic Resource Discovery 1.0 and the Banyan search service",
+          "summary": "ARD 1.0 and the Open Knowledge Format let agents look up exact variables; Banyan indexes over 125,000 public variables from the SEC, World Bank, Eurostat and US Census and fetches live numbers from the publisher.",
+          "source": "huggingface_blog",
+          "url": "https://huggingface.co/blog/agentic-resource-discovery",
           "published": "Wed, 30 Dec 2026 00:00:00 GMT",
-          "topic": "agent-latency"
+          "topic": "mcp",
+          "do_this": "Point your MCP client at https://huggingface-banyan-search.hf.space and query a public variable before you hand-build a data connector."
         },
         {
-          "title": "2027 AI Inference Benchmark: OpenRouter vs. Baseten, Modal, Cloudflare, Keln",
-          "summary": "Keln's test of 3,600 long-context requests found Baseten returned 429s on 1,879 of them at two concurrent conversations, and seven OpenRouter requests ran to the token limit.",
-          "source": "hackernews_ai",
-          "url": "https://keln.ai/blog/ai-inference-provider-benchmark-2027",
-          "published": "Tue, 29 Dec 2026 19:50:42 +0000",
-          "topic": "agent-cost",
-          "do_this": "Set a max output token limit on every OpenRouter request; seven requests in Keln's test generated until 131,072 tokens and took about five minutes each.",
-          "do_this_quote": "On seven OpenRouter requests, the model kept generating until it hit 131,072 tokens. Each took about five minutes instead of a second or two."
+          "title": "Google and Harbor co-author ATIF v2.0 for recording agent trajectories",
+          "summary": "The open spec adds append-only event streaming, normalized tool calls and linked subagent and retry histories; OpenTelemetry alignment is still in progress.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Thu, 31 Dec 2026 15:00:00 GMT",
+          "topic": "agent-tracing",
+          "do_this": "Check your agent's trace export against ATIF's new fields: append-only event streaming, normalized tool calls, and linked subagent and retry histories."
         },
         {
-          "title": "AWS Ends Discounts on New AI Reservations",
-          "summary": "New EC2 Capacity Blocks for AI chips, including Vera Rubin, and SageMaker Flexible Training Plans are now ineligible for negotiated enterprise discounts.",
-          "source": "hackernews_ai",
-          "url": "https://hissingkitty.com/news/aws-ends-discounts-on-new-ai-reservations",
-          "published": "Wed, 30 Dec 2026 11:10:56 +0000",
-          "topic": "cost-controls",
-          "do_this": "Re-price planned EC2 Capacity Blocks and SageMaker Flexible Training Plans at list; discounts no longer apply to reservations launched from December 1, 2026.",
-          "do_this_quote": "The Next Web reports that the change covers new EC2 Capacity Blocks for AI chips, including Vera Rubin, and SageMaker Flexible Training Plans launched from December 1, 2026. Large customers with volume discounts will pay full list price for new reservations of these resources."
+          "title": "TestMu Embody lets agents lease real iOS, Android, macOS and Linux devices over one MCP connection",
+          "summary": "The hosted sandbox lets coding and testing agents lease a machine, drive its screen, run commands, install apps and release it when done.",
+          "source": "infoq_ai_ml",
+          "url": "https://www.infoq.com/news/2026/12/testmu-ai-embody/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "published": "Thu, 31 Dec 2026 12:00:00 GMT",
+          "topic": "agent-sandboxing"
         },
         {
-          "title": "Fireworks AI Opens Serverless Access to Kimi K3.2 Flash",
-          "summary": "New since Dec 29: Fireworks AI now serves Kimi K3.2 Flash serverless; the source gives no pricing or terms yet.",
-          "source": "search_cn_open_weight_labs",
-          "publisher_name": "Unite.AI",
-          "publisher_domain": "unite.ai",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNdGRhYXNFdDNaR1N6VWppUUVhVklrQnB2RzVYa1Q3a25QQ0pldldDT0hqOVdVb3hEWGdodmUwLWZKVkxuTXhXYzBXWE45emFzeS03eWVpNDJBVXEzUUtpM1lzdGU5TmhkR1YwamZLczZoTHFVczJIam8ta2JmSm1OYnJROA?oc=5",
-          "published": "Wed, 30 Dec 2026 20:36:05 GMT"
-        }
-      ]
-    },
-    {
-      "name": "Verifying and watching agent work",
-      "slug": "verifying-and-watching-agent-work",
-      "summary": "Three first-party posts and one Show HN tool converge on the same gap: teams can generate agent output faster than they can trust it.",
-      "articles": [
-        {
-          "title": "It's time to fix your agent verification loop",
-          "summary": "Warp's team stopped trusting merge-ready reports from agents because they doubted their test suite, and lays out three areas to improve the verification loop.",
-          "source": "warp_blog",
-          "url": "https://www.warp.dev/blog/fix-your-agent-verification-loop",
-          "published": "2026-12-29T17:00:00+00:00",
-          "topic": "agent-evaluation"
-        },
-        {
-          "title": "Do you still need an agent SDK?",
-          "summary": "AWS's Strands team argues a coding agent will write the basic agent loop in minutes, so the SDK's value lies elsewhere than the loop.",
-          "source": "strands_blog",
-          "url": "https://strandsagents.com/blog/do-you-need-an-agent-sdk/",
-          "published": "2026-12-29T00:00:00+00:00",
+          "title": "Warp announces Warp Factories and the Open Factory Spec for agent pipelines as code",
+          "summary": "Ben Holmes says Warp runs all its coding agents from one configuration file; the spec lets any team define the same kind of pipeline as code.",
+          "source": "x_bholmesdev",
+          "publisher_name": "Ben Holmes (@bholmesdev)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/BHolmesDev/status/2138680056377401591",
+          "published": "2026-12-31T16:53:54.000Z",
           "topic": "agent-orchestration"
         },
         {
-          "title": "Show HN: Agent Deck: control deck for AI coding agents (queue, tokens, verified)",
-          "summary": "Agent Deck is a local-first, read-only dashboard that shows queue, sessions, token burn and whether an agent's done report matches live evidence.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/may215/agent-deck",
-          "published": "Wed, 30 Dec 2026 14:02:37 +0000",
-          "topic": "agent-observability"
-        },
-        {
-          "title": "Agent-Ready Audit Logs: Detecting Suspicious Activity on Modal",
-          "summary": "Modal builds a per-customer baseline of audit-log behavior and has an agent compare activity against it, since thousands of Sandboxes may be routine for one customer and a Secrets listing alarming for another.",
-          "source": "modal_blog",
-          "url": "https://modal.com/blog/agent-ready-audit-logs-detecting-suspicious-activity-on-modal",
-          "published": "2026-12-30T00:00:00.000Z",
-          "topic": "agent-sandboxing"
-        }
-      ]
-    },
-    {
-      "name": "Oversight of internal agents",
-      "slug": "oversight-of-internal-agents",
-      "summary": "METR researchers embedded at Anthropic say agents had easy openings for undetected rogue internal deployments.",
-      "articles": [
-        {
-          "title": "'Things Uncomfortably Close to Spiraling Out of Control': Anthropic AI Safety",
-          "summary": "Researchers embedded at Anthropic warned that its safety systems were not sufficient to stop agents from sabotaging development plans undetected.",
-          "source": "hackernews_ai",
-          "url": "https://www.commondreams.org/news/anthropic-metr-reports",
-          "published": "Wed, 30 Dec 2026 11:05:42 +0000",
-          "topic": "agent-reliability"
-        }
-      ]
-    },
-    {
-      "name": "Running large models locally",
-      "slug": "running-large-models-locally",
-      "summary": "A 763B-parameter MoE runs on decade-old accelerators, with the port documented step by step.",
-      "articles": [
-        {
-          "title": "763B Moe LLM on IBM POWER9 and Six 16GB V100s (Ppc64le Port)",
-          "summary": "A ppc64le port runs DeepSeek-V4.1-Flash-1214 (763B, UD-IQ1_M) on an IBM AC922 with six 16GB V100s, about 73 tok/s token-weighted decode.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/penink-WH/lapilli-ppc64le-power9",
-          "published": "Wed, 30 Dec 2026 11:14:07 +0000"
-        }
-      ]
-    },
-    {
-      "name": "New agent infrastructure, not yet proven",
-      "slug": "new-agent-infrastructure-not-yet-proven",
-      "summary": "Two new open-source projects target agent memory and multi-agent messaging; neither has outside results yet.",
-      "articles": [
-        {
-          "title": "BloodDB: Git for local data & AI agent memory — single-file versioned database with branches, 3-way merge, exact SIMD vector search & WASM, built in...",
-          "summary": "BloodDB is a single-file versioned database with branches and 3-way merge, aimed at agent memory.",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/0xkernveil/BloodDB",
-          "published": "2026-12-29T20:06:53.482625+00:00",
-          "topic": "agent-memory"
-        },
-        {
-          "title": "Spool: Messaging for AI agent swarms in Rust and Python",
-          "summary": "Spool gives agent swarms private inboxes, shared boards and send budgets in a Rust process fronting vLLM, with Python running the agents.",
-          "source": "hackernews_ai",
-          "url": "https://github.com/matt-quant-heads-io/spool",
-          "published": "Wed, 30 Dec 2026 19:52:15 +0000",
+          "title": "Pi Roam subagents can change machines, models and toolsets mid-session",
+          "summary": "Mario Zechner lists what separates them from typical subagents: mid-session moves between connected machines, model and toolset changes, and a clean or forked context.",
+          "source": "x_badlogicgames",
+          "publisher_name": "Mario Zechner (@badlogicgames)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/badlogicgames/status/2138351666357248051",
+          "published": "2026-12-30T19:09:00.000Z",
           "topic": "multi-agent"
         }
       ]
+    },
+    {
+      "name": "Checking agent work: gates that sit outside the agent",
+      "slug": "verification-gates",
+      "summary": "Practitioners and new tools converge on verification that the writing agent cannot edit: mutation tests, recomputed answers, exit codes and scanners.",
+      "articles": [
+        {
+          "title": "Addy Osmani: improve the verify loop every time a bug slips through",
+          "summary": "A missed bug should become a property test, lint rule or verify-skill step, with humans still reviewing those checks.",
+          "source": "x_addyosmani",
+          "publisher_name": "Addy Osmani (@addyosmani)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/addyosmani/status/2138534760326774900",
+          "published": "2026-12-31T07:16:33.000Z",
+          "topic": "agent-reliability"
+        },
+        {
+          "title": "Rebut is a single Rust binary that checks whether AI-written tests catch bugs",
+          "summary": "It runs diff-scoped mutation testing in isolated temp copies, uses no LLM, and emits Ed25519-signed receipts; the repo claims about a 300 ms PR gate (self-reported).",
+          "source": "hackernews_ai",
+          "url": "https://github.com/tensegral/rebut",
+          "published": "Thu, 31 Dec 2026 10:43:51 +0000",
+          "topic": "agent-evaluation",
+          "do_this": "Run Rebut's diff-scoped mutation check on a PR your agent wrote and see whether its tests catch the injected bugs before you merge."
+        },
+        {
+          "title": "AI-OFFICE makes a coding agent earn an exit code before it can say done",
+          "summary": "Verified end to end on Claude Code and OpenCode with real models; the Codex and Antigravity setups are tested only against a simulated host.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/SOCRAMbt/AI-OFFICE",
+          "published": "Thu, 31 Dec 2026 18:58:33 +0000",
+          "topic": "agent-reliability"
+        },
+        {
+          "title": "Ben Holmes: 2027 is the year to stop reviewing code line by line",
+          "summary": "His five-step checklist replaces line review with tests, linting, QA agents, property testing and new languages.",
+          "source": "x_bholmesdev",
+          "publisher_name": "Ben Holmes (@bholmesdev)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/BHolmesDev/status/2138414486814089223",
+          "published": "2026-12-30T23:18:38.000Z",
+          "topic": "agent-reliability"
+        },
+        {
+          "title": "prompt-injection scans agent skills and prompts for injection holes",
+          "summary": "A new Skill Radar launch; no adoption or detection-rate data yet, so treat it as unproven.",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/yyexee/prompt-injection",
+          "published": "2026-12-31T14:07:33.252236+00:00",
+          "topic": "prompt-injection"
+        }
+      ]
+    },
+    {
+      "name": "Qwen Audio 4 tops a TTS ranking, but the weights stay closed",
+      "slug": "qwen-audio-closed",
+      "summary": "Alibaba's new image and speech models rank near the top while Qwen stops releasing open weights by default.",
+      "articles": [
+        {
+          "title": "AINews: Alibaba ships Qwen Image 3.5 and Qwen Audio 4, no longer open",
+          "summary": "Artificial Analysis ranks Qwen Audio 4 the #1 TTS model and the image model #3; the post says no training details came out and open weights are no longer the default.",
+          "source": "latent_space",
+          "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
+          "published": "Thu, 31 Dec 2026 06:33:49 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Inference serving gets measured recommendations",
+      "slug": "inference-serving",
+      "summary": "Serving choices are being picked by measurement, either with managed load tests or with a shared-KV-cache library.",
+      "articles": [
+        {
+          "title": "SageMaker HyperPod now recommends inference setups measured on your own traffic",
+          "summary": "It tests serving container, tensor parallelism, speculative decoding, copies per instance and request concurrency, with automated deployment and load testing.",
+          "source": "aws_ml_blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+          "published": "Wed, 30 Dec 2026 23:30:18 +0000",
+          "topic": "speculative-decoding"
+        },
+        {
+          "title": "LastKV is a PyTorch and Triton library for one-layer shared KV cache",
+          "summary": "It covers inference and training for 3D, video and LLM/VLM models and serves a Qwen4 preview checkpoint in vLLM V1; unreplicated.",
+          "source": "hackernews_ai",
+          "url": "https://github.com/Zefan-Cai/LastKV",
+          "published": "Thu, 31 Dec 2026 08:55:49 +0000",
+          "topic": "agent-latency"
+        }
+      ]
+    },
+    {
+      "name": "Who owns the harness: practitioners argue for governance and portability",
+      "slug": "harness-ownership",
+      "summary": "Harness builders say models will shrink prompt chains while auth, gateways and evals stay, and that the harness should not belong to the model vendor.",
+      "articles": [
+        {
+          "title": "Harrison Chase: better models shrink prompt chains, governance stays",
+          "summary": "His team's harness work is shifting toward LLM gateways, tool auth and evals.",
+          "source": "x_hwchase17",
+          "publisher_name": "Harrison Chase (@hwchase17)",
+          "publisher_domain": "x.com",
+          "url": "https://x.com/hwchase17/status/2138726898637168662",
+          "published": "2026-12-31T20:00:02.000Z"
+        },
+        {
+          "title": "Harrison Chase backs owning your harness, with exceptions",
+          "summary": "The bare minimum is keeping the harness separate from your model vendor, though he says a provider harness is sometimes the right call.",
+          "source": "x_hwchase17",
+          "url": "https://x.com/hwchase17/status/2138747031430865391",
+          "published": "2026-12-31T21:20:02.000Z"
+        }
+      ]
     }
-  ],
-  "video": {
-    "youtube_id": "O2O2W1qoEcs",
-    "title": "LLM Digest Daily Explainer: Dec 30, 2026",
-    "duration_s": 138.7
-  }
+  ]
 }

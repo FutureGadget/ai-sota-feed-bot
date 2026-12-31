@@ -1,0 +1,131 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/daily/2026-12-31",
+  "source_hash": "b10511dc1d93c23f6522340304c07d89823b2c5284f4ae3ac0a7a90a43db881c",
+  "translated_at": "2026-12-31T22:18:38Z",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "title": "12月31日 AI 每日回顧：代理有了共用管線",
+  "intro": [
+    "今天代理基礎設施向開放格式靠攏：資料探索用 ARD 1.0，軌跡記錄用 ATIF v2.0，真實裝置存取走 MCP。",
+    "第二條線是寫程式的代理改不了的驗證。這類工具多半剛問世，數字也都是自行回報。"
+  ],
+  "highlights": [
+    "Hugging Face 的 Banyan 搜尋透過 ARD 1.0 與 MCP 索引逾 125,000 個公開變數。",
+    "ATIF v2.0 讓代理軌跡有共通格式，支援僅附加的事件串流與串連的重試紀錄。",
+    "TestMu Embody 讓代理透過 MCP 租用真實的 iOS、Android、macOS 與 Linux 裝置。",
+    "Rebut、AI-OFFICE 等新驗證工具把檢查放在寫程式的代理之外。",
+    "Qwen Audio 4 登上 Artificial Analysis TTS 榜首，但阿里巴巴不再預設開放權重。"
+  ],
+  "categories": [
+    {
+      "name": "代理的資料、裝置與軌跡有了共用管線",
+      "summary": "四項發表用開放格式或 MCP，統一代理找資料、租真實裝置、記錄執行與定義管線的方式。",
+      "articles": [
+        {
+          "url": "https://huggingface.co/blog/agentic-resource-discovery",
+          "title": "Hugging Face 推出 Agentic Resource Discovery 1.0 與 Banyan 搜尋服務",
+          "summary": "ARD 1.0 與 Open Knowledge Format 讓代理找到精確的變數；Banyan 索引 SEC、世界銀行、Eurostat 與美國普查局逾 125,000 個公開變數，並直接向發布單位取得即時數字。",
+          "do_this": "把 MCP 用戶端接到 https://huggingface-banyan-search.hf.space，先查一個公開變數，再決定要不要自己寫資料連接器"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Google 與 Harbor 共同制定記錄代理軌跡的 ATIF v2.0",
+          "summary": "這份開放規格新增僅附加的事件串流、正規化的工具呼叫，以及串連的子代理與重試紀錄；與 OpenTelemetry 的對齊仍在進行。",
+          "do_this": "拿代理的追蹤匯出對照 ATIF 的新欄位：僅附加的事件串流、正規化的工具呼叫、串連的子代理與重試紀錄"
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/testmu-ai-embody/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "TestMu Embody 讓代理透過單一 MCP 連線租用真實 iOS、Android、macOS 與 Linux 裝置",
+          "summary": "這個代管沙箱讓寫程式與測試的代理租用機器、操作畫面、執行指令、安裝應用程式，用完再釋放。"
+        },
+        {
+          "url": "https://x.com/BHolmesDev/status/2138680056377401591",
+          "title": "Warp 發表 Warp Factories 與 Open Factory Spec，把代理管線寫成程式碼",
+          "summary": "Ben Holmes 表示 Warp 用同一份設定檔執行所有程式代理；這套規格讓任何團隊都能用程式碼定義同類管線。"
+        },
+        {
+          "url": "https://x.com/badlogicgames/status/2138351666357248051",
+          "title": "Pi Roam 的子代理能在工作階段中換機器、換模型、換工具組",
+          "summary": "Mario Zechner 列出與一般子代理的差異：在已連線機器間中途移動、更換模型與工具組、使用乾淨或分岔的情境。"
+        }
+      ]
+    },
+    {
+      "name": "驗證代理的成果：把關卡放在代理之外",
+      "summary": "實務者與新工具都走向寫程式的代理改不了的驗證：突變測試、重新計算的答案、結束碼與掃描器。",
+      "articles": [
+        {
+          "url": "https://x.com/addyosmani/status/2138534760326774900",
+          "title": "Addy Osmani：每次有 bug 漏網，就改進驗證迴圈",
+          "summary": "漏掉的 bug 應轉成屬性測試、lint 規則或驗證技能的一個步驟，這些檢查仍由人審閱。"
+        },
+        {
+          "url": "https://github.com/tensegral/rebut",
+          "title": "Rebut 是用 Rust 寫的單一執行檔，檢查 AI 寫的測試抓不抓得到 bug",
+          "summary": "它在隔離的暫存副本中對 diff 做突變測試，不用 LLM，並產出 Ed25519 簽章的收據；儲存庫宣稱 PR 關卡約 300 毫秒（自行回報）。",
+          "do_this": "對代理寫的 PR 跑 Rebut 的 diff 突變檢查，合併前先看測試抓不抓得到注入的 bug"
+        },
+        {
+          "url": "https://github.com/SOCRAMbt/AI-OFFICE",
+          "title": "AI-OFFICE 要求程式代理拿到結束碼才能說完成",
+          "summary": "已在 Claude Code 與 OpenCode 用真實模型端到端驗證；Codex 與 Antigravity 只在模擬主機上測過。"
+        },
+        {
+          "url": "https://x.com/BHolmesDev/status/2138414486814089223",
+          "title": "Ben Holmes：2027 年別再逐行審程式碼",
+          "summary": "他的五步驟檢查表用測試、lint、QA 代理、屬性測試與新語言取代逐行審查。"
+        },
+        {
+          "url": "https://github.com/yyexee/prompt-injection",
+          "title": "prompt-injection 掃描代理技能與提示詞中的注入漏洞",
+          "summary": "這是 Skill Radar 的新上架項目；目前沒有採用或偵測率數據，應視為尚未驗證。"
+        }
+      ]
+    },
+    {
+      "name": "Qwen Audio 4 登上 TTS 榜首，權重卻不開放",
+      "summary": "阿里巴巴的新影像與語音模型名列前茅，但 Qwen 不再預設開放權重。",
+      "articles": [
+        {
+          "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
+          "title": "AINews：阿里巴巴推出 Qwen Image 3.5 與 Qwen Audio 4，不再開放",
+          "summary": "Artificial Analysis 將 Qwen Audio 4 排為 TTS 第一，影像模型排第三；文中沒有訓練細節，開放權重也不再是預設。"
+        }
+      ]
+    },
+    {
+      "name": "推論服務改用實測建議",
+      "summary": "服務設定改由託管的負載測試，或共用 KV 快取函式庫的實測來挑選。",
+      "articles": [
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+          "title": "SageMaker HyperPod 現在依你的流量實測推薦推論設定",
+          "summary": "它測試服務容器、張量平行、推測解碼、每個執行個體的副本數與每個副本的並行請求，並自動部署與負載測試。"
+        },
+        {
+          "url": "https://github.com/Zefan-Cai/LastKV",
+          "title": "LastKV 是支援單層共用 KV 快取的 PyTorch 與 Triton 函式庫",
+          "summary": "涵蓋 3D、影片與 LLM/VLM 的推論和訓練，可在 vLLM V1 提供 Qwen4 預覽檢查點；尚無重現結果。"
+        }
+      ]
+    },
+    {
+      "name": "框架歸誰：實務者談治理與可攜性",
+      "summary": "框架作者說模型會縮短提示詞鏈，但授權、閘道與評估仍會留下，框架也不該屬於模型供應商。",
+      "articles": [
+        {
+          "url": "https://x.com/hwchase17/status/2138726898637168662",
+          "title": "Harrison Chase：更好的模型會縮短提示詞鏈，治理依然留下",
+          "summary": "他的團隊在框架上的工作正轉向 LLM 閘道、工具授權與評估等治理。"
+        },
+        {
+          "url": "https://x.com/hwchase17/status/2138747031430865391",
+          "title": "Harrison Chase 支持自己掌握框架，但留有例外",
+          "summary": "最低限度是讓框架與模型供應商分開，不過有時用供應商的框架也行。"
+        }
+      ]
+    }
+  ],
+  "description": "Banyan、ATIF v2.0 與 Embody 用開放格式和 MCP 統一代理的資料、軌跡與裝置存取，新的驗證工具則在寫程式的代理之外檢查成果。"
+}

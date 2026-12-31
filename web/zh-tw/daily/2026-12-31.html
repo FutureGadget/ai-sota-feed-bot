@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-tw" data-editorial-opened="/daily/2026-12-31">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12月31日 AI 每日回顧：代理有了共用管線 | LLM Digest</title>
+  <meta name="description" content="Banyan、ATIF v2.0 與 Embody 用開放格式和 MCP 統一代理的資料、軌跡與裝置存取，新的驗證工具則在寫程式的代理之外檢查成果。" />
+  <link rel="canonical" href="https://www.llm-digest.com/zh-tw/daily/2026-12-31" />
+  <link rel="alternate" hreflang="zh-tw" href="https://www.llm-digest.com/zh-tw/daily/2026-12-31" />
+  <link rel="alternate" hreflang="en" href="https://www.llm-digest.com/daily/2026-12-31" />
+  <link rel="alternate" hreflang="ko" href="https://www.llm-digest.com/ko/daily/2026-12-31" />
+  <link rel="alternate" hreflang="ru" href="https://www.llm-digest.com/ru/daily/2026-12-31" />
+  <link rel="alternate" hreflang="x-default" href="https://www.llm-digest.com/daily/2026-12-31" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site-zh-tw.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="LLM Digest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="LLM Digest" />
+  <meta property="og:title" content="12月31日 AI 每日回顧：代理有了共用管線" />
+  <meta property="og:description" content="Banyan、ATIF v2.0 與 Embody 用開放格式和 MCP 統一代理的資料、軌跡與裝置存取，新的驗證工具則在寫程式的代理之外檢查成果。" />
+  <meta property="og:url" content="https://www.llm-digest.com/zh-tw/daily/2026-12-31" />
+  <meta property="article:published_time" content="2026-12-31T22:15:42.259064+00:00" />
+  <meta property="og:image" content="https://www.llm-digest.com/og-default.png?v=5def1f03" />
+  <meta name="twitter:image" content="https://www.llm-digest.com/og-default.png?v=5def1f03" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="12月31日 AI 每日回顧：代理有了共用管線" />
+  <meta name="twitter:description" content="Banyan、ATIF v2.0 與 Embody 用開放格式和 MCP 統一代理的資料、軌跡與裝置存取，新的驗證工具則在寫程式的代理之外檢查成果。" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "12月31日 AI 每日回顧：代理有了共用管線", "description": "Banyan、ATIF v2.0 與 Embody 用開放格式和 MCP 統一代理的資料、軌跡與裝置存取，新的驗證工具則在寫程式的代理之外檢查成果。", "mainEntityOfPage": "https://www.llm-digest.com/zh-tw/daily/2026-12-31", "publisher": {"@type": "Organization", "name": "LLM Digest", "url": "https://www.llm-digest.com/", "logo": {"@type": "ImageObject", "url": "https://www.llm-digest.com/logo.png"}}, "datePublished": "2026-12-31T22:15:42.259064+00:00"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.llm-digest.com/"}, {"@type": "ListItem", "position": 2, "name": "Daily recap", "item": "https://www.llm-digest.com/daily"}, {"@type": "ListItem", "position": 3, "name": "2026-12-31", "item": "https://www.llm-digest.com/daily/2026-12-31"}]}]}</script>
+  <link rel="alternate" type="application/rss+xml" title="LLM Digest feed" href="/rss.xml" />
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#171615" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="/ui.css?v=20261225-comfort" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site-chrome.css?v=20261225-menu" />
+  <script defer src="/posthog-client.js?v=20261209-mascot"></script>
+  <script defer src="/ui-text-zh-tw.js?v=846db22eae"></script>
+  <script defer src="/site-chrome.js?v=20261225-menu"></script>
+  <script defer src="/subscribe-inline.js?v=20261225-menu"></script>
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <style>
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+    body { margin: 0; line-height: calc(1.5 + var(--lead, 0)); overflow-x: clip; background: var(--bg); color: var(--fg); }
+    *, *::before, *::after { box-sizing: border-box; }
+    button, input, select, textarea { color: inherit; background: var(--card); border-color: var(--border); }
+    a { color: var(--link); }
+    code {
+      font-family: var(--font-code); font-size: 0.85em;
+      padding: 0.12rem 0.3rem; background: var(--brief-wash, var(--card));
+      border: 1px solid var(--border); border-radius: 4px; color: var(--fg); }
+    main { width: 100%; max-width: 860px; margin: 1rem auto; padding: 0 0.9rem 3rem; overflow-x: clip; }
+    header { margin-bottom: 1rem; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; line-height: calc(1.2 + var(--lead, 0)); overflow-wrap: anywhere; }
+    /* Quiet instrument nav — no Oat gray fills, hairline only. */
+    menu { display: flex; flex-wrap: wrap; gap: 0.45rem 0.6rem; padding: 0; margin: 0.85rem 0 0; align-items: center; }
+    menu a[role="button"], .archive select, menu .menu-share {
+      font-family: var(--font-mono); font-size: .75rem; letter-spacing: 0.03em;
+      padding: 0.42rem 0.6rem; min-height: 34px; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: var(--radius-control); background: transparent; color: var(--fg);
+      text-decoration: none; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease; }
+    menu a[role="button"]:hover, .archive select:hover, menu .menu-share:hover {
+      border-color: var(--accent); color: var(--accent); background: transparent; text-decoration: none; }
+    menu .menu-share.copied { color: var(--muted); border-color: var(--border); cursor: default; }
+    .archive { margin-left: auto; display: flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0;
+      text-transform: none; color: var(--muted); }
+    .archive select { text-transform: none; letter-spacing: 0.02em; }
+    .muted { color: var(--muted); }
+    .recap-title { font-size: 1.7rem; margin: 1.2rem 0 0.2rem; line-height: calc(1.25 + var(--lead, 0)); }
+    .recap-range { color: var(--muted); margin: 0 0 1rem; font-size: 1rem; }
+    .intro { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
+    .intro p { margin: 0 0 0.75rem; }
+    .intro p:last-child { margin-bottom: 0; }
+    .tldr { margin: 0 0 1rem; padding: 0 0 0.9rem; border-bottom: 1px solid var(--border); }
+    .tldr-label { text-transform: none; letter-spacing: 0; font-size: .8125rem;
+      font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
+    .tldr ul { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .tldr li { font-size: 1rem; line-height: calc(1.45 + var(--lead, 0)); }
+    .toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.5rem; }
+    .toc a { font-size: .9375rem; padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+      border-radius: 999px; text-decoration: none; }
+    .toc a:hover { border-color: var(--accent); }
+    .cat { margin: 0 0 2rem; scroll-margin-top: 1rem; }
+    .cat h2 { font-size: 1.25rem; margin: 0 0 0.25rem; display: flex; align-items: baseline; gap: 0.5rem; }
+    .cat h2 .count { font-size: .875rem; color: var(--muted); font-weight: 400;
+      white-space: nowrap; flex-shrink: 0; }
+    .cat-summary { color: var(--fg); opacity: 0.9; margin: 0 0 0.9rem; }
+    .articles { display: flex; flex-direction: column; gap: 0.7rem; }
+    article { border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 0.9rem; background: var(--card); }
+    article h3 { margin: 0 0 0.3rem; font-size: 1.02rem; line-height: calc(1.35 + var(--lead, 0)); }
+    article h3 a { text-decoration: none; }
+    article h3 a:hover { text-decoration: underline; }
+    .art-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.3rem; }
+    .badge { font-size: .75rem; padding: 0.1rem 0.5rem; font-weight: 500;
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 999px; color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--card)); white-space: nowrap; }
+    .art-summary { margin: 0.1rem 0 0; font-size: 1rem; }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
+    /* .archive styled in header menu styles above */
+    /* Finish-point email CTA: the square, accent-ruled wash of the /subscribe
+       panel (no rounded card). Daily/weekly pages tint it with their own wash. */
+    .subscribe-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin: 1.75rem 0 0; padding: 1.1rem 1.2rem; border: 0;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--brief-wash, var(--sl-wash, color-mix(in srgb, var(--accent) 9%, var(--bg)))); }
+    .subscribe-cta p { margin: 0; }
+    .subscribe-cta p strong { font-family: var(--font-display);
+      font-size: 1.3rem; line-height: calc(1.25 + var(--lead, 0)); letter-spacing: calc(-0.01em * var(--tight, 1)); }
+    .subscribe-cta p .muted { font-size: .9375rem; }
+    .subscribe-cta a { white-space: nowrap; text-decoration: none; font-weight: 600; }
+    .story-title a { text-decoration: none; color: inherit; }
+    .story-title a:hover { text-decoration: underline; }
+    .story-lead { display: grid; grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 1rem; align-items: center; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.1rem; margin: 0 0 1.2rem; }
+    .story-lead p { margin: 0; }
+    .story-img { width: 160px; height: 112px; object-fit: cover;
+      border-radius: 9px; border: 1px solid var(--border); }
+    .story-summary { font-size: 1.02rem; line-height: calc(1.55 + var(--lead, 0)); margin: 0; }
+    .story-framing { font-size: 1.02rem; margin: 0 0 1.2rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.2rem; clear: both; }
+    .story-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.6rem; clear: both; }
+    .story-actions a, .story-actions button { font-family: inherit; font-size: .9375rem;
+      min-height: 44px; padding: 0.45rem 0.95rem; display: inline-flex; align-items: center;
+      border: 1px solid var(--border); border-radius: 10px; text-decoration: none;
+      background: var(--card); color: var(--fg); cursor: pointer; }
+    .story-actions a.primary, .story-actions button.primary { border-color: var(--accent);
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+    .story-actions a:hover, .story-actions button:hover { border-color: var(--accent); }
+    .story-actions button[aria-pressed="true"] { border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 22%, var(--card)); color: var(--accent); }
+    @media (max-width: 560px) {
+      .story-lead { grid-template-columns: 1fr; }
+      .story-img { width: 100%; height: auto; max-height: 220px; }
+      menu {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.35rem;
+        -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+        mask-image: linear-gradient(to right, black 85%, transparent 100%);
+      }
+      menu::-webkit-scrollbar {
+        display: none;
+      }
+      menu a {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .archive {
+        flex-shrink: 0;
+        margin-left: 1rem;
+        width: auto !important;
+      }
+      .archive select {
+        width: auto !important;
+        max-width: none !important;
+      }
+    }
+    .covered { margin: 0 0 1.6rem; }
+    .covered ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+    .covered li { margin: 0.25rem 0; font-size: 1rem; }
+    .recap-video { display:grid; grid-template-columns:minmax(14rem,.7fr) minmax(0,1.3fr); gap:1.4rem 2.2rem;
+      align-items:center; margin:0 0 1.6rem; padding:0 0 1.5rem; border-bottom:1px solid var(--border); }
+    .recap-video { scroll-margin-top:1rem; }
+    .video-label { margin:0 0 .4rem; text-transform: none; letter-spacing: 0; font-size: .8125rem;
+      font-weight:700; color:var(--label); font-family:var(--font-mono); }
+    .video-title { margin:0 0 .45rem; font-size:1.2rem; line-height:calc(1.25 + var(--lead, 0)); }
+    .video-meta { margin:0; color:var(--muted); font-size:.9375rem; line-height:calc(1.5 + var(--lead, 0)); }
+    .video-frame { position:relative; aspect-ratio:16/9; width:100%; border:1px solid var(--border);
+      border-radius:6px; overflow:hidden; background:#000; }
+    .video-frame iframe, .video-play, .video-play img { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+    .video-play img { object-fit:cover; }
+    .video-play::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.35)); }
+    .video-btn { position:absolute; z-index:1; left:50%; top:50%; width:4.2rem; height:4.2rem; margin:-2.1rem 0 0 -2.1rem;
+      border-radius:50%; background:var(--accent); color:var(--on-accent); display:grid; place-items:center; font-size:1.5rem;
+      padding-left:.2rem; box-sizing:border-box; transition:transform .15s ease; }
+    .video-play:hover .video-btn, .video-play:focus-visible .video-btn { transform:scale(1.08); }
+    @media (max-width:760px) { .recap-video { grid-template-columns:1fr; gap:1rem; } }
+    body { font-family:var(--font-sans); }
+    main { max-width:980px; padding-left:1.35rem; padding-right:1.35rem; }
+    .daily-hero { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(15rem,.65fr);
+      gap:1.5rem 2.5rem; align-items:end; margin:2.3rem 0 1.6rem; }
+    .daily-hero .recap-title { margin:0; max-width:48rem; font-family:var(--font-display);
+      font-size:var(--title-size); font-weight:650; letter-spacing:calc(-.025em * var(--tight, 1)); line-height:max(1.12, var(--lead-floor, 0)); }
+    .daily-date { margin:0 0 .3rem; color:var(--muted); text-align:right;
+      font-family:var(--font-mono); font-size:.75rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .intro { display:grid; grid-template-columns:minmax(16rem,.8fr) minmax(0,1.2fr);
+      gap:.7rem 2.2rem; padding:1.35rem 0 1.45rem; margin:0 0 1.4rem;
+      border:0; border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+      border-radius: var(--radius-control); background:transparent; font-size:1rem; }
+    .intro .tldr { grid-column:1; grid-row:1 / span 8; margin:0; padding:0 1rem 0 0; border:0; }
+    .intro > p { grid-column:2; margin:0; line-height:calc(1.62 + var(--lead, 0)); }
+    .tldr-label { font-family:var(--font-mono); font-size: .8125rem;
+      font-weight:700; letter-spacing: 0; text-transform: none; color:var(--label); }
+    .tldr ul { margin:0; padding:0; list-style:none; gap:.6rem; }
+    .tldr li { position:relative; padding-left:1rem; font-size:1rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .tldr li::before { content:""; position:absolute; left:0; top:.47rem; width:6px; height:6px;
+      border-radius:1px; background:var(--signal); }
+    .toc { gap:0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .toc a { flex:1; min-width:10rem; padding:.75rem .7rem; border:0;
+      border-right:1px solid var(--border); border-radius:0;
+      font-family:var(--font-mono); font-size:.75rem; color:var(--muted); }
+    .toc a:last-child { border-right:0; }
+    .toc a:hover { color:var(--accent); background:var(--brief-wash); }
+    .cat { margin-bottom:2.5rem; }
+    .cat h2 { padding-bottom:.7rem; margin:0; border-bottom:1px solid var(--border);
+      font-family:var(--font-display); font-size:1.55rem; line-height:calc(1.2 + var(--lead, 0)); }
+    .cat-summary { margin:.7rem 0 .2rem; color:var(--muted); font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .articles { gap:0; }
+    article { display:grid; grid-template-columns:minmax(12rem,.62fr) minmax(0,1.38fr);
+      gap:.35rem 2rem; padding:1rem 0; border:0; border-bottom:1px solid var(--border);
+      border-radius:0; background:transparent; box-shadow:none; }
+    article h3 { grid-column:1; grid-row:1 / span 3; margin:0;
+      font-family:var(--font-display); font-size:1.12rem; line-height:calc(1.25 + var(--lead, 0)); }
+    article h3 a:hover { color:var(--accent); }
+    .art-meta, .art-summary, .art-brief, .art-do, .art-topic { grid-column:2; }
+    .art-meta { margin:0; }
+    .badge { padding:0; border:0; border-radius: var(--radius-control); background:transparent; color:var(--muted);
+      font-family:var(--font-mono); font-size:.75rem; }
+    .art-summary { margin:0; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .art-brief { margin:.45rem 0 0; border:0; border-radius:0; overflow:visible; } .art-brief > summary { display:inline-flex; justify-content:flex-start; gap:.25rem; padding:.1rem 0; border:0; font-size:.8125rem; font-weight:600; color:var(--accent); } @media (pointer: coarse) { .art-brief > summary { border-block:10px solid transparent; margin-block:-10px; background-clip:padding-box; } } .art-brief > summary:hover { background:none; text-decoration:underline; text-underline-offset:3px; } .art-brief[open] > summary { border-bottom:0; } .art-brief > summary::after { width:.85em; height:.85em; } .art-brief > p { margin:.45rem 0 0; padding:.6rem .85rem; border-left:2px solid var(--accent); border-radius:0 8px 8px 0; background:color-mix(in srgb, var(--fg) 4%, transparent); font-size:.9375rem; line-height:1.7; color:var(--fg); }
+    .playbook-takeaway { grid-column:2; margin:.75rem 0 0; padding:.8rem .9rem;
+      border:0; border: 1px solid var(--border); background:var(--brief-wash); border-radius: 12px; }
+    .playbook-takeaway p { margin:0 0 .45rem; font-size:.9375rem; line-height:calc(1.55 + var(--lead, 0)); }
+    .playbook-takeaway p:last-child { margin-bottom:0; }
+    .playbook-label, .playbook-takeaway p span:not(.ico) { font-family:var(--font-mono);
+      font-size: .8125rem; font-weight:700; letter-spacing: 0; text-transform: none; color:var(--muted); }
+    .playbook-takeaway p span:not(.ico) { display:block; margin-bottom:.12rem; }
+    .playbook-apply { padding:.5rem .6rem; background:var(--card); font-size:.9375rem !important; }
+    .playbook-links { display:flex; justify-content:space-between; gap:.75rem; align-items:center; }
+    .playbook-links span { display:inline !important; margin:0 !important; }
+    .finish-line { display:flex; align-items:center; gap:.8rem; margin:2.8rem 0 .6rem;
+      font-family:var(--font-mono); font-size: .8125rem; color:var(--signal);
+      letter-spacing: 0; text-transform: none; }
+    .finish-line::before, .finish-line::after { content:""; height:1px; flex:1; background:var(--border); }
+    .subscribe-cta { border:0; border: 1px solid var(--border); border-radius: 12px;
+      background:var(--brief-wash); color:var(--brief-ink); }
+    /* The panel under the summary: text beside the form on a wide page. The
+       minimum height is the form's, so the text below does not move when the
+       form replaces the link. */
+    .subscribe-cta-top { min-height:12.5rem; margin:0 0 1.6rem; }
+    .subscribe-cta-top p strong { font-size:1.125rem; }
+    @media (min-width:861px) {
+      .subscribe-cta-top { display:grid; min-height:8.75rem; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:.75rem 1.75rem; }
+      .subscribe-cta-top > a { justify-self:end; }
+      .subscribe-cta-top .subscribe-inline { margin:0; }
+    }
+    @media (max-width:480px) { .subscribe-cta-top { min-height:18.5rem; align-content:flex-start; } }
+    @media (max-width:560px) {
+      main { padding-left:1rem; padding-right:1rem; }
+      .daily-hero { grid-template-columns:1fr; gap:.8rem; margin-top:1.7rem; }
+      .daily-date { text-align:left; }
+      .intro { grid-template-columns:1fr; gap:1.1rem; }
+      .intro .tldr, .intro > p { grid-column:1; grid-row:auto; }
+      .toc a { min-width:50%; border-bottom:1px solid var(--border); }
+      article { grid-template-columns:1fr; gap:.55rem; }
+      article h3, .art-meta, .art-summary, .art-brief, .art-do, .art-topic, .playbook-takeaway { grid-column:1; grid-row:auto; }
+    }
+    @media (max-width:560px), (pointer:coarse) {
+      .badge-link { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; margin-block:-8px; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+    .art-do { margin:.45rem 0 0; font-size:1rem; line-height:calc(1.6 + var(--lead, 0)); }
+    .art-do strong { margin-right:.3rem; color:var(--accent); }
+    .art-topic { margin:.45rem 0 0; color:var(--muted); font-size:.8125rem; line-height:calc(1.5 + var(--lead, 0)); }
+    .toc a { font-family:var(--font-sans); font-size:.8125rem; line-height:calc(1.35 + var(--lead, 0)); }
+    .badge { font-size:.75rem; }
+    .badge-source, .badge-link { font-family:var(--font-sans); font-size:.75rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="site-chrome" data-site-section="/daily">
+      <div class="site-bar">
+        <a class="site-brand" href="/zh-tw/" aria-label="LLM Digest 首頁"><span class="site-brand-mark" aria-hidden="true"></span><span>LLM Digest</span></a>
+        <nav class="site-bar-nav" aria-label="網站單元">
+          <a href="/zh-tw/" data-site-bar-destination="/"><span class="site-bar-nav-label">今天</span></a>
+          <a href="/zh-tw/daily" data-site-bar-destination="/daily" aria-current="page"><span class="site-bar-nav-label">回顧</span></a>
+          <a href="/map" data-site-bar-destination="/map"><span class="site-bar-nav-label">代理實戰知識</span></a>
+          <a href="/models" data-site-bar-destination="/models"><span class="site-bar-nav-label">模型</span></a>
+        </nav>
+        <div class="site-bar-actions">
+          <a class="site-subscribe-action" href="/zh-tw/subscribe" aria-label="訂閱電子報" data-subscribe-channel="email" data-subscribe-placement="header">訂閱</a>
+          <button type="button" data-site-browse-open aria-haspopup="dialog" aria-expanded="false">選單</button>
+        </div>
+      </div>
+      <div class="site-page-heading">
+        <h1>每日回顧</h1>
+        <p id="meta" class="muted">59 篇文章 · 5 個類別</p>
+      </div>
+      <nav class="site-recap-switch" aria-label="回顧"><a href="/zh-tw/daily" aria-current="page">每日回顧</a><a href="/zh-tw/weekly">每週回顧</a></nav>
+      <nav class="site-nav-fallback" aria-label="選單">
+        <div class="site-nav-main">
+          <a href="/zh-tw/" data-site-destination="/"><span class="site-nav-text">今天</span><span class="site-nav-desc">排序過的代理技術堆疊變動</span></a>
+          <a href="/zh-tw/daily" data-site-destination="/daily" aria-current="page"><span class="site-nav-text">回顧</span><span class="site-nav-desc">今天改變了什麼</span></a>
+          <a href="/map" data-site-destination="/map"><span class="site-nav-text">代理實戰知識</span><span class="site-nav-desc">生產環境代理的必備知識</span></a>
+          <a href="/models" data-site-destination="/models"><span class="site-nav-text">模型</span><span class="site-nav-desc">模型價格與能力</span></a>
+        </div>
+        <div class="site-nav-more">
+          <a href="/zh-tw/playbook" data-site-destination="/playbook"><span class="site-nav-text">Playbook</span><span class="site-nav-desc">可直接套用的工程經驗</span></a>
+          <a href="/foundations" data-site-destination="/foundations"><span class="site-nav-text">基礎概念</span><span class="site-nav-desc">長期適用的概念解說</span></a>
+          <a href="/storylines" data-site-destination="/storylines"><span class="site-nav-text">故事線</span><span class="site-nav-desc">持續發展的故事</span></a>
+          <a href="/zh-tw/weekly" data-site-destination="/weekly"><span class="site-nav-text">每週回顧</span><span class="site-nav-desc">這週你錯過了什麼</span></a>
+          <a href="/zh-tw/subscribe" data-site-destination="/subscribe" data-subscribe-channel="email" data-subscribe-placement="browse"><span class="site-nav-text">電子報</span><span class="site-nav-desc">用 email 接收簡報</span></a>
+        </div>
+      </nav>
+      <div class="site-actions-fallback" aria-label="頁面操作">
+        <a href="/api/daily?date=2026-12-31">以 JSON 檢視</a>
+        <button type="button" class="menu-share" data-share-url="https://www.llm-digest.com/zh-tw/daily/2026-12-31" data-share-title="12月31日 AI 每日回顧：代理有了共用管線" data-copied-label="已複製連結">分享此頁</button>
+        <a class="site-language-action" href="/daily/2026-12-31" data-language-link data-language-locale="en" hidden data-language-offer="This page is also available in English." data-language-read="Read in English →" aria-label="Read this page in English" title="Read in English"><span class="ico ico-globe" aria-hidden="true"></span><span>EN</span></a>
+        <a class="site-language-action" href="/ko/daily/2026-12-31" data-language-link data-language-locale="ko" hidden data-language-offer="이 페이지는 한국어로도 볼 수 있습니다." data-language-read="한국어로 읽기 →" aria-label="Read this page in Korean" title="Read in Korean"><span class="ico ico-globe" aria-hidden="true"></span><span>KO</span></a>
+        <a class="site-language-action" href="/ru/daily/2026-12-31" data-language-link data-language-locale="ru" hidden data-language-offer="Эта страница есть и на русском." data-language-read="Читать на русском →" aria-label="Read this page in Russian" title="Read in Russian"><span class="ico ico-globe" aria-hidden="true"></span><span>RU</span></a>
+        <button id="themeToggle" type="button" aria-label="切換主題" title="切換主題"><span class="ico ico-moon" aria-hidden="true"></span><span class="ico ico-sun" aria-hidden="true"></span></button>
+      </div>
+
+<div class="site-context" aria-label="Choose 日期"><a href="/zh-tw/daily/2026-12-30" aria-label="Previous 日期: 2026-12-30 · 12月30日 AI 每日回顧：TPU 與 AWS 價格生變"><span class="ico ico-chevron-left" aria-hidden="true"></span></a><label class="archive muted"><span>日期</span><select id="archive" aria-label="Choose 日期"><option value="/zh-tw/daily/2026-12-31" selected>2026-12-31 · 12月31日 AI 每日回顧：代理有了共用管線</option><option value="/zh-tw/daily/2026-12-30">2026-12-30 · 12月30日 AI 每日回顧：TPU 與 AWS 價格生變</option><option value="/zh-tw/daily/2026-12-29">2026-12-29 · 12月29日 AI 每日回顧：模型邊聽邊呼叫工具</option><option value="/zh-tw/daily/2026-12-28">2026-12-28 · 12月28日 AI 每日回顧：機器人金鑰被盜</option><option value="/zh-tw/daily/2026-12-27">2026-12-27 · 12月27日 AI 每日回顧：別信代理說的「完成」</option><option value="/zh-tw/daily/2026-12-26">2026-12-26 · 12月26日 AI 每日回顧：基準測試換了框架</option><option value="/zh-tw/daily/2026-12-25">2026-12-25 · 12月25日 AI 每日回顧：兩款開放權重旗艦同日登場</option><option value="/zh-tw/daily/2026-12-24">2026-12-24 · 12月24日 AI 每日回顧：代理變便宜，模型檔卻被攻破</option><option value="/zh-tw/daily/2026-12-23">2026-12-23 · 12月23日 AI 每日回顧：代理信任的東西被攻破</option><option value="/zh-tw/daily/2026-12-22">2026-12-22 · 12月22日 AI 每日回顧：代理框架別全信</option><option value="/zh-tw/daily/2026-12-21">2026-12-21 · 12月21日 AI 每日回顧：模型與代理安全</option><option value="/zh-tw/daily/2026-12-20">2026-12-20 · 12月20日 AI 每日回顧：代理工具成本與驗證</option><option value="/zh-tw/daily/2026-12-19">2026-12-19 · 12月19日 AI 每日回顧：評測走出任務成功率</option><option value="/zh-tw/daily/2026-12-18">2026-12-18 · 12月18日 AI 每日回顧：代理開始驗證成果</option><option value="/zh-tw/daily/2026-12-17">2026-12-17 · 12月17日 AI 每日回顧：小型決策模型成了產品</option><option value="/zh-tw/daily/2026-12-16">2026-12-16 · 12月16日 AI 每日回顧：Google 推出兩款即時語音模型</option><option value="/zh-tw/daily/2026-12-15">2026-12-15 · 12月15日 AI 每日回顧：Google 與 NVIDIA 推出決策模型</option><option value="/zh-tw/daily/2026-12-14">2026-12-14 · 12月14日 AI 每日回顧：DeepSeek 以 MIT 釋出新權重</option><option value="/zh-tw/daily/2026-12-13">2026-12-13 · 12月13日 AI 每日回顧：蠕蟲鑽進代理設定檔</option><option value="/zh-tw/daily/2026-12-12">2026-12-12 · 12月12日 AI 每日回顧：路由讓代理成本降 42%</option><option value="/zh-tw/daily/2026-12-11">2026-12-11 · 12月11日 AI 每日回顧：GPT-6.3 Astra 與 orjson 漏洞</option><option value="/zh-tw/daily/2026-12-10">2026-12-10 · 12月10日 AI 每日回顧：Gemini 4 進駐第三方程式代理</option><option value="/zh-tw/daily/2026-12-09">2026-12-09 · 12月9日 AI 每日回顧：代理技能開始用數字驗證</option><option value="/zh-tw/daily/2026-12-08">2026-12-08 · 12月8日 AI 每日回顧：Gemini 新 API 不生成文字就作答</option><option value="/zh-tw/daily/2026-12-07">2026-12-07 · 12月7日 AI 每日回顧：Copilot Fusion 正式上線</option><option value="/zh-tw/daily/2026-12-06">2026-12-06 · 12月6日 AI 每日回顧：刪掉鷹架，拿數字說話</option><option value="/zh-tw/daily/2026-12-05">2026-12-05 · 12月5日 AI 每日回顧：對外暴露的 AI 系統成為攻擊首要目標</option><option value="/zh-tw/daily/2026-12-04">2026-12-04 · 12月4日 AI 每日回顧：Qwen 4 開放，首日即可部署</option><option value="/zh-tw/daily/2026-12-03">2026-12-03 · 12月3日 AI 每日回顧：DeepSeek 為開放權重劃下界線</option><option value="/zh-tw/daily/2026-12-02">2026-12-02 · 12月2日 AI 每日回顧：DeepSeek 推論走出 NVIDIA</option><option value="/zh-tw/daily/2026-12-01">2026-12-01 · 12月1日 AI 每日回顧：AWS 給 AI 代理自己的身分</option><option value="/zh-tw/daily/2026-11-30">2026-11-30 · 11月30日 AI 每日回顧：程式碼審查改由多模型分工</option><option value="/zh-tw/daily/2026-11-29">2026-11-29 · 11月29日 AI 每日回顧：代理有了自己的計費表</option><option value="/daily/2026-11-28">2026-11-28 · What happened in AI — Nov 28, 2026</option><option value="/daily/2026-11-27">2026-11-27 · What happened in AI — Nov 27, 2026</option><option value="/daily/2026-11-26">2026-11-26 · What happened in AI — Nov 26, 2026</option><option value="/daily/2026-11-25">2026-11-25 · What happened in AI — Nov 25, 2026</option><option value="/daily/2026-11-24">2026-11-24 · What happened in AI — Nov 24, 2026</option><option value="/daily/2026-11-23">2026-11-23 · What happened in AI — Nov 23, 2026</option><option value="/daily/2026-11-22">2026-11-22 · What happened in AI — Nov 22, 2026</option><option value="/daily/2026-11-21">2026-11-21 · What happened in AI — Nov 21, 2026</option><option value="/daily/2026-11-20">2026-11-20 · What happened in AI — Nov 20, 2026</option><option value="/daily/2026-11-19">2026-11-19 · What happened in AI — Nov 19, 2026</option><option value="/daily/2026-11-18">2026-11-18 · What happened in AI — Nov 18, 2026</option><option value="/daily/2026-11-17">2026-11-17 · What happened in AI — Nov 17, 2026</option><option value="/daily/2026-11-16">2026-11-16 · What happened in AI — Nov 16, 2026</option><option value="/daily/2026-11-15">2026-11-15 · What happened in AI — Nov 15, 2026</option><option value="/daily/2026-11-14">2026-11-14 · What happened in AI — Nov 14, 2026</option><option value="/daily/2026-11-13">2026-11-13 · What happened in AI — Nov 13, 2026</option><option value="/daily/2026-11-12">2026-11-12 · What happened in AI — Nov 12, 2026</option><option value="/daily/2026-11-11">2026-11-11 · What happened in AI — Nov 11, 2026</option><option value="/daily/2026-11-10">2026-11-10 · What happened in AI — Nov 10, 2026</option><option value="/daily/2026-11-09">2026-11-09 · What happened in AI — Nov 9, 2026</option><option value="/daily/2026-11-08">2026-11-08 · What happened in AI — Nov 8, 2026</option><option value="/daily/2026-11-07">2026-11-07 · What happened in AI — Nov 7, 2026</option><option value="/daily/2026-11-06">2026-11-06 · What happened in AI — Nov 6, 2026</option><option value="/daily/2026-11-05">2026-11-05 · What happened in AI — Nov 5, 2026</option><option value="/daily/2026-11-04">2026-11-04 · What happened in AI — Nov 4, 2026</option><option value="/daily/2026-11-03">2026-11-03 · What happened in AI — Nov 3, 2026</option><option value="/daily/2026-11-02">2026-11-02 · What happened in AI — Nov 2, 2026</option><option value="/daily/2026-11-01">2026-11-01 · What happened in AI — Nov 1, 2026</option><option value="/daily/2026-10-31">2026-10-31 · What happened in AI — Oct 31, 2026</option><option value="/daily/2026-10-30">2026-10-30 · What happened in AI — Oct 30, 2026</option><option value="/daily/2026-10-29">2026-10-29 · What happened in AI — Oct 29, 2026</option><option value="/daily/2026-10-28">2026-10-28 · What happened in AI — Oct 28, 2026</option><option value="/daily/2026-10-27">2026-10-27 · What happened in AI — Oct 27, 2026</option><option value="/daily/2026-10-26">2026-10-26 · What happened in AI — Oct 26, 2026</option><option value="/daily/2026-10-25">2026-10-25 · What happened in AI — Oct 25, 2026</option><option value="/daily/2026-10-24">2026-10-24 · What happened in AI — Oct 24, 2026</option><option value="/daily/2026-10-23">2026-10-23 · What happened in AI — Oct 23, 2026</option><option value="/daily/2026-10-22">2026-10-22 · What happened in AI — Oct 22, 2026</option><option value="/daily/2026-10-21">2026-10-21 · What happened in AI — Oct 21, 2026</option><option value="/daily/2026-10-20">2026-10-20 · What happened in AI — Oct 20, 2026</option><option value="/daily/2026-10-19">2026-10-19 · What happened in AI — Oct 19, 2026</option><option value="/daily/2026-10-18">2026-10-18 · What happened in AI — Oct 18, 2026</option><option value="/daily/2026-10-17">2026-10-17 · What happened in AI — Oct 17, 2026</option><option value="/daily/2026-10-16">2026-10-16 · What happened in AI — Oct 16, 2026</option><option value="/daily/2026-10-15">2026-10-15 · What happened in AI — Oct 15, 2026</option><option value="/daily/2026-10-14">2026-10-14 · What happened in AI — Oct 14, 2026</option><option value="/daily/2026-10-13">2026-10-13 · What happened in AI — Oct 13, 2026</option><option value="/daily/2026-10-12">2026-10-12 · What happened in AI — Oct 12, 2026</option><option value="/daily/2026-10-11">2026-10-11 · What happened in AI — Oct 11, 2026</option><option value="/daily/2026-10-10">2026-10-10 · What happened in AI — Oct 10, 2026</option><option value="/daily/2026-10-09">2026-10-09 · What happened in AI — Oct 9, 2026</option><option value="/daily/2026-10-08">2026-10-08 · What happened in AI — Oct 8, 2026</option><option value="/daily/2026-10-07">2026-10-07 · What happened in AI — Oct 7, 2026</option><option value="/daily/2026-10-06">2026-10-06 · What happened in AI — Oct 6, 2026</option><option value="/daily/2026-10-05">2026-10-05 · What happened in AI — Oct 5, 2026</option><option value="/daily/2026-10-04">2026-10-04 · What happened in AI — Oct 4, 2026</option><option value="/daily/2026-10-03">2026-10-03 · What happened in AI — Oct 3, 2026</option><option value="/daily/2026-10-02">2026-10-02 · What happened in AI — Oct 2, 2026</option><option value="/daily/2026-10-01">2026-10-01 · What happened in AI — Oct 1, 2026</option><option value="/daily/2026-09-30">2026-09-30 · What happened in AI — Sep 30, 2026</option><option value="/daily/2026-09-29">2026-09-29 · What happened in AI — Sep 29, 2026</option><option value="/daily/2026-09-28">2026-09-28 · What happened in AI — Sep 28, 2026</option><option value="/daily/2026-09-27">2026-09-27 · What happened in AI — Sep 27, 2026</option><option value="/daily/2026-09-26">2026-09-26 · What happened in AI — Sep 26, 2026</option><option value="/daily/2026-09-25">2026-09-25 · What happened in AI — Sep 25, 2026</option><option value="/daily/2026-09-24">2026-09-24 · What happened in AI — Sep 24, 2026</option><option value="/daily/2026-09-23">2026-09-23 · What happened in AI — Sep 23, 2026</option><option value="/daily/2026-09-22">2026-09-22 · What happened in AI — Sep 22, 2026</option><option value="/daily/2026-09-21">2026-09-21 · What happened in AI — Sep 21, 2026</option><option value="/daily/2026-09-20">2026-09-20 · What happened in AI — Sep 20, 2026</option><option value="/daily/2026-09-19">2026-09-19 · What happened in AI — Sep 19, 2026</option><option value="/daily/2026-09-18">2026-09-18 · What happened in AI — Sep 18, 2026</option><option value="/daily/2026-09-17">2026-09-17 · What happened in AI — Sep 17, 2026</option><option value="/daily/2026-09-16">2026-09-16 · What happened in AI — Sep 16, 2026</option><option value="/daily/2026-09-15">2026-09-15 · What happened in AI — Sep 15, 2026</option><option value="/daily/2026-09-14">2026-09-14 · What happened in AI — Sep 14, 2026</option><option value="/daily/2026-09-13">2026-09-13 · What happened in AI — Sep 13, 2026</option><option value="/daily/2026-09-12">2026-09-12 · What happened in AI — Sep 12, 2026</option><option value="/daily/2026-09-11">2026-09-11 · What happened in AI — Sep 11, 2026</option><option value="/daily/2026-09-10">2026-09-10 · What happened in AI — Sep 10, 2026</option><option value="/daily/2026-09-09">2026-09-09 · What happened in AI — Sep 9, 2026</option><option value="/daily/2026-09-08">2026-09-08 · What happened in AI — Sep 8, 2026</option><option value="/daily/2026-09-07">2026-09-07 · What happened in AI — Sep 7, 2026</option><option value="/daily/2026-09-06">2026-09-06 · What happened in AI — Sep 6, 2026</option><option value="/daily/2026-09-05">2026-09-05 · What happened in AI — Sep 5, 2026</option><option value="/daily/2026-09-04">2026-09-04 · What happened in AI — Sep 4, 2026</option><option value="/daily/2026-09-03">2026-09-03 · What happened in AI — Sep 3, 2026</option><option value="/daily/2026-09-02">2026-09-02 · What happened in AI — Sep 2, 2026</option><option value="/daily/2026-09-01">2026-09-01 · What happened in AI — Sep 1, 2026</option><option value="/daily/2026-08-31">2026-08-31 · What happened in AI — Aug 31, 2026</option><option value="/daily/2026-08-30">2026-08-30 · What happened in AI — Aug 30, 2026</option><option value="/daily/2026-08-29">2026-08-29 · What happened in AI — Aug 29, 2026</option><option value="/daily/2026-08-28">2026-08-28 · What happened in AI — Aug 28, 2026</option><option value="/daily/2026-08-27">2026-08-27 · What happened in AI — Aug 27, 2026</option><option value="/daily/2026-08-26">2026-08-26 · What happened in AI — Aug 26, 2026</option><option value="/daily/2026-08-25">2026-08-25 · What happened in AI — Aug 25, 2026</option><option value="/daily/2026-08-24">2026-08-24 · What happened in AI — Aug 24, 2026</option><option value="/daily/2026-08-23">2026-08-23 · What happened in AI — Aug 23, 2026</option><option value="/daily/2026-08-22">2026-08-22 · What happened in AI — Aug 22, 2026</option><option value="/daily/2026-08-21">2026-08-21 · What happened in AI — Aug 21, 2026</option><option value="/daily/2026-08-20">2026-08-20 · What happened in AI — Aug 20, 2026</option><option value="/daily/2026-08-19">2026-08-19 · What happened in AI — Aug 19, 2026</option><option value="/daily/2026-08-18">2026-08-18 · What happened in AI — Aug 18, 2026</option><option value="/daily/2026-08-17">2026-08-17 · What happened in AI — Aug 17, 2026</option><option value="/daily/2026-08-16">2026-08-16 · What happened in AI — Aug 16, 2026</option><option value="/daily/2026-08-15">2026-08-15 · What happened in AI — Aug 15, 2026</option><option value="/daily/2026-08-14">2026-08-14 · What happened in AI — Aug 14, 2026</option><option value="/daily/2026-08-13">2026-08-13 · What happened in AI — Aug 13, 2026</option><option value="/daily/2026-08-12">2026-08-12 · What happened in AI — Aug 12, 2026</option><option value="/daily/2026-08-11">2026-08-11 · What happened in AI — Aug 11, 2026</option><option value="/daily/2026-08-10">2026-08-10 · What happened in AI — Aug 10, 2026</option><option value="/daily/2026-08-09">2026-08-09 · What happened in AI — Aug 9, 2026</option><option value="/daily/2026-08-08">2026-08-08 · What happened in AI — Aug 8, 2026</option><option value="/daily/2026-08-07">2026-08-07 · What happened in AI — Aug 7, 2026</option><option value="/daily/2026-08-06">2026-08-06 · What happened in AI — Aug 6, 2026</option><option value="/daily/2026-08-05">2026-08-05 · What happened in AI — Aug 5, 2026</option><option value="/daily/2026-08-04">2026-08-04 · What happened in AI — Aug 4, 2026</option><option value="/daily/2026-08-03">2026-08-03 · What happened in AI — Aug 3, 2026</option><option value="/daily/2026-08-02">2026-08-02 · What happened in AI — Aug 2, 2026</option><option value="/daily/2026-08-01">2026-08-01 · What happened in AI — Aug 1, 2026</option><option value="/daily/2026-07-31">2026-07-31 · What happened in AI — Jul 31, 2026</option><option value="/daily/2026-07-30">2026-07-30 · What happened in AI — Jul 30, 2026</option><option value="/daily/2026-07-29">2026-07-29 · What happened in AI — Jul 29, 2026</option><option value="/daily/2026-07-28">2026-07-28 · What happened in AI — Jul 28, 2026</option><option value="/daily/2026-07-27">2026-07-27 · What happened in AI — Jul 27, 2026</option><option value="/daily/2026-07-26">2026-07-26 · What happened in AI — Jul 26, 2026</option><option value="/daily/2026-07-25">2026-07-25 · What happened in AI — Jul 25, 2026</option><option value="/daily/2026-07-24">2026-07-24 · What happened in AI — Jul 24, 2026</option><option value="/daily/2026-07-23">2026-07-23 · What happened in AI — Jul 23, 2026</option><option value="/daily/2026-07-22">2026-07-22 · What happened in AI — Jul 22, 2026</option><option value="/daily/2026-07-21">2026-07-21 · What happened in AI — Jul 21, 2026</option><option value="/daily/2026-07-20">2026-07-20 · What happened in AI — Jul 20, 2026</option><option value="/daily/2026-07-19">2026-07-19 · What happened in AI — Jul 19, 2026</option><option value="/daily/2026-07-18">2026-07-18 · What happened in AI — Jul 18, 2026</option><option value="/daily/2026-07-17">2026-07-17 · What happened in AI — Jul 17, 2026</option><option value="/daily/2026-07-16">2026-07-16 · What happened in AI — Jul 16, 2026</option><option value="/daily/2026-07-15">2026-07-15 · What happened in AI — Jul 15, 2026</option><option value="/daily/2026-07-14">2026-07-14 · What happened in AI — Jul 14, 2026</option><option value="/daily/2026-07-13">2026-07-13 · What happened in AI — Jul 13, 2026</option><option value="/daily/2026-07-12">2026-07-12 · What happened in AI — Jul 12, 2026</option><option value="/daily/2026-07-11">2026-07-11 · What happened in AI — Jul 11, 2026</option><option value="/daily/2026-07-10">2026-07-10 · What happened in AI — Jul 10, 2026</option><option value="/daily/2026-07-09">2026-07-09 · What happened in AI — Jul 9, 2026</option><option value="/daily/2026-07-08">2026-07-08 · What happened in AI — Jul 8, 2026</option><option value="/daily/2026-07-07">2026-07-07 · What happened in AI — Jul 7, 2026</option><option value="/daily/2026-07-06">2026-07-06 · What happened in AI — Jul 6, 2026</option><option value="/daily/2026-07-05">2026-07-05 · What happened in AI — Jul 5, 2026</option><option value="/daily/2026-07-04">2026-07-04 · What happened in AI — Jul 4, 2026</option><option value="/daily/2026-07-03">2026-07-03 · What happened in AI — Jul 3, 2026</option><option value="/daily/2026-07-02">2026-07-02 · What happened in AI — Jul 2, 2026</option><option value="/daily/2026-07-01">2026-07-01 · What happened in AI — Jul 1, 2026</option><option value="/daily/2026-06-30">2026-06-30 · What happened in AI — Jun 30, 2026</option><option value="/daily/2026-06-29">2026-06-29 · What happened in AI — Jun 29, 2026</option><option value="/daily/2026-06-28">2026-06-28 · What happened in AI — Jun 28, 2026</option><option value="/daily/2026-06-27">2026-06-27 · What happened in AI — Jun 27, 2026</option><option value="/daily/2026-06-26">2026-06-26 · What happened in AI — Jun 26, 2026</option><option value="/daily/2026-06-25">2026-06-25 · What happened in AI — Jun 25, 2026</option><option value="/daily/2026-06-24">2026-06-24 · What happened in AI — Jun 24, 2026</option><option value="/daily/2026-06-23">2026-06-23 · What happened in AI — Jun 23, 2026</option><option value="/daily/2026-06-22">2026-06-22 · What happened in AI — Jun 22, 2026</option><option value="/daily/2026-06-21">2026-06-21 · What happened in AI — Jun 21, 2026</option><option value="/daily/2026-06-20">2026-06-20 · What happened in AI — Jun 20, 2026</option><option value="/daily/2026-06-19">2026-06-19 · What happened in AI — Jun 19, 2026</option><option value="/daily/2026-06-18">2026-06-18 · What happened in AI — Jun 18, 2026</option><option value="/daily/2026-06-17">2026-06-17 · What happened in AI — Jun 17, 2026</option><option value="/daily/2026-06-16">2026-06-16 · What happened in AI — Jun 16, 2026</option><option value="/daily/2026-06-14">2026-06-14 · What happened in AI — Jun 14, 2026</option><option value="/daily/2026-06-13">2026-06-13 · What happened in AI — Jun 13, 2026</option><option value="/daily/2026-06-11">2026-06-11 · What happened in AI — Jun 11, 2026</option><option value="/daily/2026-06-10">2026-06-10 · What happened in AI — Jun 10, 2026</option><option value="/daily/2026-06-09">2026-06-09 · What happened in AI — Jun 9, 2026</option><option value="/daily/2026-06-08">2026-06-08 · What happened in AI — Jun 8, 2026</option><option value="/daily/2026-06-07">2026-06-07 · What happened in AI — Jun 7, 2026</option><option value="/daily/2026-06-06">2026-06-06 · What happened in AI — Jun 6, 2026</option><option value="/daily/2026-06-05">2026-06-05 · What happened in AI — Jun 5, 2026</option></select></label><span class="site-context-disabled" aria-hidden="true"><span class="ico ico-chevron-right" aria-hidden="true"></span></span></div>
+    </header>
+
+    <section id="recap">
+      <section class="daily-hero"><div><h2 class="recap-title">12月31日 AI 每日回顧：代理有了共用管線</h2></div><div><p class="daily-date">2026年12月31日 星期四<br>59 篇文章 · 5 個類別</p></div></section>
+      <!-- range is included in the custom hero -->
+      <div class="intro"><div class="tldr"><p class="tldr-label">30 秒摘要</p><ul><li>Hugging Face 的 Banyan 搜尋透過 ARD 1.0 與 MCP 索引逾 125,000 個公開變數。</li><li>ATIF v2.0 讓代理軌跡有共通格式，支援僅附加的事件串流與串連的重試紀錄。</li><li>TestMu Embody 讓代理透過 MCP 租用真實的 iOS、Android、macOS 與 Linux 裝置。</li><li>Rebut、AI-OFFICE 等新驗證工具把檢查放在寫程式的代理之外。</li><li>Qwen Audio 4 登上 Artificial Analysis TTS 榜首，但阿里巴巴不再預設開放權重。</li></ul></div><p>今天代理基礎設施向開放格式靠攏：資料探索用 ARD 1.0，軌跡記錄用 ATIF v2.0，真實裝置存取走 MCP。</p><p>第二條線是寫程式的代理改不了的驗證。這類工具多半剛問世，數字也都是自行回報。</p></div><aside class="subscribe-cta subscribe-cta-top" aria-label="Email subscription"><p><strong>每天把這份 30 秒摘要寄到你的信箱</strong><br><span class="muted">先看摘要，再看當天的模型、價格與更新，大約五分鐘。</span></p><a href="/zh-tw/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="daily_top" data-subscribe-inline data-subscribe-button="從下一期開始收">從下一期開始收 →</a></aside><script>(function(e){try{if(localStorage.getItem("ai_feed_email_subscribed_v1")==="1"||new URLSearchParams(location.search).get("utm_source")==="email")e.hidden=true;}catch(_){}})(document.currentScript.previousElementSibling)</script>
+      <nav class="toc"><a href="#agent-plumbing">代理的資料、裝置與軌跡有了共用管線 (5)</a><a href="#verification-gates">驗證代理的成果：把關卡放在代理之外 (5)</a><a href="#qwen-audio-closed">Qwen Audio 4 登上 TTS 榜首，權重卻不開放 (1)</a><a href="#inference-serving">推論服務改用實測建議 (2)</a><a href="#harness-ownership">框架歸誰：實務者談治理與可攜性 (2)</a></nav><section class="cat" id="agent-plumbing"><h2>代理的資料、裝置與軌跡有了共用管線 <span class="count">5 則</span></h2><p class="cat-summary">四項發表用開放格式或 MCP，統一代理找資料、租真實裝置、記錄執行與定義管線的方式。</p><div class="articles"><article><h3><a href="https://huggingface.co/blog/agentic-resource-discovery" target="_blank" rel="noopener" data-track="daily-link">Hugging Face 推出 Agentic Resource Discovery 1.0 與 Banyan 搜尋服務</a></h3><div class="art-meta"><span class="badge badge-source">Hugging Face Blog</span><a class="badge badge-link" href="/story/bd9980bea6647d2d" data-track="story-link">詳細</a></div><p class="art-summary">ARD 1.0 與 Open Knowledge Format 讓代理找到精確的變數；Banyan 索引 SEC、世界銀行、Eurostat 與美國普查局逾 125,000 個公開變數，並直接向發布單位取得即時數字。</p><p class="art-do"><strong>可以這樣做：</strong> 把 MCP 用戶端接到 https://huggingface-banyan-search.hf.space，先查一個公開變數，再決定要不要自己寫資料連接器</p><details class="art-brief"><summary>閱讀摘要</summary><p>Agentic Resource Discovery（ARD）1.0 與 Open Knowledge Format（OKF）為代理提供了尋找與使用資料的標準方式。以兩者為基礎的探索服務 Banyan 涵蓋 SEC、世界銀行、Eurostat 與美國人口普查局等發布單位的逾 125,000 個公開變數。Banyan 以 OKF 描述資料來源，而不複製底層資料表，代理因此能找到所需的確切變數，並直接向發布單位取得即時數據。Hugging Face 同時將既有的 Discover 端點與 Banyan 整合，讓代理能在同一處搜尋工具、技能與開放資料；MCP 用戶端只需連線至指定的 MCP 端點即可搜尋，無須 API 金鑰。文中以查詢 Apple 研發費用、研發支出占 GDP 比例等問題為例，說明代理如何透過 search_datasets 工具取得 OKF 資料卡，再直接呼叫原始發布單位。</p></details><p class="art-topic">主題：<a href="/zh-tw/topic/mcp" data-track="recap-topic">Model Context Protocol：代理工具的標準介面</a></p></article><article><h3><a href="https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="daily-link">Google 與 Harbor 共同制定記錄代理軌跡的 ATIF v2.0</a></h3><div class="art-meta"><span class="badge badge-source">InfoQ AI/ML</span><a class="badge badge-link" href="/story/6a42ef1764e6af90" data-track="story-link">詳細</a></div><p class="art-summary">這份開放規格新增僅附加的事件串流、正規化的工具呼叫，以及串連的子代理與重試紀錄；與 OpenTelemetry 的對齊仍在進行。</p><p class="art-do"><strong>可以這樣做：</strong> 拿代理的追蹤匯出對照 ATIF 的新欄位：僅附加的事件串流、正規化的工具呼叫、串連的子代理與重試紀錄</p><details class="art-brief"><summary>閱讀摘要</summary><p>Google 與 Harbor 專案共同撰寫了 Agent Trajectory Interchange Format（ATIF）2.0 版，這是記錄 AI 代理執行過程的開放規格。Google 原本在內部自行開發格式，後來選擇擴充 ATIF，而不是將自家格式開源。2.0 版於 12 月 18 日發布，新增僅追加式事件串流、標準化工具呼叫，以及相互連結的子代理與重試歷史，與 OpenTelemetry 的對齊仍在進行中。v1 把一次執行存成單一 JSON 文件，v2.0 則由 harness 在執行期間逐行追加事件，因此當機時已寫入的事件不會遺失，再透過確定性的整併程序產生有序步驟檔，供評估、分析與訓練使用。各 harness 的紀錄寫法不一，作者引用對 30 個現有轉換器的調查，指出快取寫入 token 有五種名稱、工具錯誤有六種名稱。</p></details><p class="art-topic">主題：<a href="/zh-tw/topic/agent-tracing" data-track="recap-topic">AI 代理執行的追蹤與追蹤分析</a></p></article><article><h3><a href="https://www.infoq.com/news/2026/12/testmu-ai-embody/?utm_campaign=infoq_content&amp;utm_source=infoq&amp;utm_medium=feed&amp;utm_term=AI%2C+ML+%26+Data+Engineering" target="_blank" rel="noopener" data-track="daily-link">TestMu Embody 讓代理透過單一 MCP 連線租用真實 iOS、Android、macOS 與 Linux 裝置</a></h3><div class="art-meta"><span class="badge badge-source">InfoQ AI/ML</span><a class="badge badge-link" href="/story/7da4458fbec5aeea" data-track="story-link">詳細</a></div><p class="art-summary">這個代管沙箱讓寫程式與測試的代理租用機器、操作畫面、執行指令、安裝應用程式，用完再釋放。</p><details class="art-brief"><summary>閱讀摘要</summary><p>TestMu AI 推出 TestMu Embody，這是一個代管式代理沙箱，讓 AI 程式開發與測試代理能存取真實的 iOS 與 Android 裝置、模擬器，以及 macOS 與 Linux 桌面。代理透過單一 MCP 連線，即可租用機器、操作畫面、執行指令、安裝應用程式，並在完成後釋放環境。一般 AI 程式開發代理多半只在本機、容器或 Linux 雲端沙箱中運作，遇到需要其他作業系統、實體硬體或圖形介面的工作時會受限。Embody 以一個 MCP 伺服器提供六種機器類型，並設計為可搭配 Claude Code、Codex 與 Cursor 等既有代理框架，而非另推專屬代理或模型。其流程為以 lease_create 租用機器，用 look 檢視畫面、act 執行操作、wait_for 等待預期結果，最後以 lease_release 結束工作階段。</p></details><p class="art-topic">主題：<a href="/zh-tw/topic/agent-sandboxing" data-track="recap-topic">沙箱、限定範圍的憑證與護欄</a></p></article><article><h3><a href="https://x.com/BHolmesDev/status/2138680056377401591" target="_blank" rel="noopener" data-track="daily-link">Warp 發表 Warp Factories 與 Open Factory Spec，把代理管線寫成程式碼</a></h3><div class="art-meta"><span class="badge badge-source">Ben Holmes (@bholmesdev)</span><span class="badge badge-date">12月31日</span><a class="badge badge-link" href="/story/454094858115ac2a" data-track="story-link">詳細</a></div><p class="art-summary">Ben Holmes 表示 Warp 用同一份設定檔執行所有程式代理；這套規格讓任何團隊都能用程式碼定義同類管線。</p><p class="art-topic">主題：<a href="/zh-tw/topic/agent-orchestration" data-track="recap-topic">多代理系統與常駐代理的設計模式</a></p></article><article><h3><a href="https://x.com/badlogicgames/status/2138351666357248051" target="_blank" rel="noopener" data-track="daily-link">Pi Roam 的子代理能在工作階段中換機器、換模型、換工具組</a></h3><div class="art-meta"><span class="badge badge-source">Mario Zechner (@badlogicgames)</span><span class="badge badge-date">12月30日</span><a class="badge badge-link" href="/story/f53d3a8f21c171ce" data-track="story-link">詳細</a></div><p class="art-summary">Mario Zechner 列出與一般子代理的差異：在已連線機器間中途移動、更換模型與工具組、使用乾淨或分岔的情境。</p><p class="art-topic">主題：<a href="/zh-tw/topic/multi-agent" data-track="recap-topic">協調多個代理帶來的失敗多於能力</a></p></article></div></section><section class="cat" id="verification-gates"><h2>驗證代理的成果：把關卡放在代理之外 <span class="count">5 則</span></h2><p class="cat-summary">實務者與新工具都走向寫程式的代理改不了的驗證：突變測試、重新計算的答案、結束碼與掃描器。</p><div class="articles"><article><h3><a href="https://x.com/addyosmani/status/2138534760326774900" target="_blank" rel="noopener" data-track="daily-link">Addy Osmani：每次有 bug 漏網，就改進驗證迴圈</a></h3><div class="art-meta"><span class="badge badge-source">Addy Osmani (@addyosmani)</span><span class="badge badge-date">12月31日</span><a class="badge badge-link" href="/story/c57d5d532470d0c3" data-track="story-link">詳細</a></div><p class="art-summary">漏掉的 bug 應轉成屬性測試、lint 規則或驗證技能的一個步驟，這些檢查仍由人審閱。</p><p class="art-topic">主題：<a href="/zh-tw/topic/agent-reliability" data-track="recap-topic">代理即使答錯，輸出仍流暢且看似有把握</a></p></article><article><h3><a href="https://github.com/tensegral/rebut" target="_blank" rel="noopener" data-track="daily-link">Rebut 是用 Rust 寫的單一執行檔，檢查 AI 寫的測試抓不抓得到 bug</a></h3><div class="art-meta"><span class="badge badge-source">Hacker News AI</span><a class="badge badge-link" href="/story/3b227db78c3dbfee" data-track="story-link">詳細</a></div><p class="art-summary">它在隔離的暫存副本中對 diff 做突變測試，不用 LLM，並產出 Ed25519 簽章的收據；儲存庫宣稱 PR 關卡約 300 毫秒（自行回報）。</p><p class="art-do"><strong>可以這樣做：</strong> 對代理寫的 PR 跑 Rebut 的 diff 突變檢查，合併前先看測試抓不抓得到注入的 bug</p><details class="art-brief"><summary>閱讀摘要</summary><p>Rebut 是單一的確定性 Rust 執行檔，位於程式碼代理的寫入邊界之外，用來驗證測試完整性，並在隔離的暫存副本中執行限定於 diff 範圍的突變測試，不會更動儲存庫內任何位元組。它也能認證 RLVR 環境，並產出可離線驗證的 Ed25519 DSSE（in-toto v1）稽核收據，全程不需 LLM 成本。文中舉例：AI 代理把 src/pricing.py 的 qty &gt;= 10 改成 qty &gt; 10 並悄悄刪除 test_small_order，pytest 仍全數通過，但 rebut verify 能一次抓出三項失敗。原生支援 Python、TypeScript、JavaScript、Rust 與 Go，其他語言可透過 Open JSON Runner Protocol v1 接入。建議的導入方式是先在每個 PR 啟用零設定的 Layer-1（約 300 ms），再對 src/auth/** 等高風險的純邏輯目錄選擇性啟用 Layer-2 突變測試；另提供 GitHub Action、MCP 伺服器與多平台執行檔。</p></details><p class="art-topic">主題：<a href="/zh-tw/topic/agent-evaluation" data-track="recap-topic">衡量 AI 代理是否真的有效並不容易</a></p></article><article><h3><a href="https://github.com/SOCRAMbt/AI-OFFICE" target="_blank" rel="noopener" data-track="daily-link">AI-OFFICE 要求程式代理拿到結束碼才能說完成</a></h3><div class="art-meta"><span class="badge badge-source">Hacker News AI</span><a class="badge badge-link" href="/story/e25b7c1d29702a0e" data-track="story-link">詳細</a></div><p class="art-summary">已在 Claude Code 與 OpenCode 用真實模型端到端驗證；Codex 與 Antigravity 只在模擬主機上測過。</p></article><article><h3><a href="https://x.com/BHolmesDev/status/2138414486814089223" target="_blank" rel="noopener" data-track="daily-link">Ben Holmes：2027 年別再逐行審程式碼</a></h3><div class="art-meta"><span class="badge badge-source">Ben Holmes (@bholmesdev)</span><span class="badge badge-date">12月30日</span><a class="badge badge-link" href="/story/fcf32de556827b4f" data-track="story-link">詳細</a></div><p class="art-summary">他的五步驟檢查表用測試、lint、QA 代理、屬性測試與新語言取代逐行審查。</p></article><article><h3><a href="https://github.com/yyexee/prompt-injection" target="_blank" rel="noopener" data-track="daily-link">prompt-injection 掃描代理技能與提示詞中的注入漏洞</a></h3><div class="art-meta"><span class="badge badge-source">Skill Radar launches</span><span class="badge badge-date">12月31日</span><a class="badge badge-link" href="/story/087ac59ab202047b" data-track="story-link">詳細</a></div><p class="art-summary">這是 Skill Radar 的新上架項目；目前沒有採用或偵測率數據，應視為尚未驗證。</p><details class="art-brief"><summary>閱讀摘要</summary><p>這是 GitHub 上的開源專案 yyexee/prompt-injection，採用 Apache-2.0 授權，目前有 257 顆星、101 個 fork，共 38 筆提交。專案是一套針對 AI 代理 skill 與提示詞檔案的注入掃描器，內含 71 條漏洞模式，涵蓋 17 類風險。它結合靜態規則與可選的 LLM 語意分析，並提供終端、JSON、Markdown、SARIF 等報告格式，以及 0 至 100 的風險評分。工具定位為在安裝 skill（如 Claude Code、Codex CLI、Gemini CLI 使用的 SKILL.md 與提示詞檔案）之前先做安全檢查，項目包括提示詞注入、資料外洩、權限提升與供應鏈等風險。</p></details><p class="art-topic">主題：<a href="/zh-tw/topic/prompt-injection" data-track="recap-topic">不受信任的輸入與工具可能劫持 AI 代理</a></p></article></div></section><section class="cat" id="qwen-audio-closed"><h2>Qwen Audio 4 登上 TTS 榜首，權重卻不開放 <span class="count">1 則</span></h2><p class="cat-summary">阿里巴巴的新影像與語音模型名列前茅，但 Qwen 不再預設開放權重。</p><div class="articles"><article><h3><a href="https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/" target="_blank" rel="noopener" data-track="daily-link">AINews：阿里巴巴推出 Qwen Image 3.5 與 Qwen Audio 4，不再開放</a></h3><div class="art-meta"><span class="badge badge-source">Latent Space</span><a class="badge badge-link" href="/story/c35b107a1ee42b69" data-track="story-link">詳細</a></div><p class="art-summary">Artificial Analysis 將 Qwen Audio 4 排為 TTS 第一，影像模型排第三；文中沒有訓練細節，開放權重也不再是預設。</p><details class="art-brief"><summary>閱讀摘要</summary><p>本期 AINews 指出，阿里巴巴的 Qwen 團隊發表了 Qwen Image 3.5 與 Qwen Audio 4，文中形容前者是全球最佳的影像模型之一，後者是最佳的 TTS 模型，並稱 Artificial Analysis 將其排在 Mistral Voxtral、Fish Audio 與 ElevenLabs v4 之上。文章表示，團隊在人事異動後仍持續推出前沿成果，但預設不再釋出開放權重，也未公布訓練細節。另一個主題是 Anthropic 的企業與隱私爭議：開發者在 Claude Desktop 的 macOS 版本中，又發現第三方詐欺偵測廠商 Sift 與內部代號為 Glistening Summit 的裝置指紋蒐集機制。Claude Chat 程式碼沙箱被指會透過無法停用的 Anthropic 代理解密對外 HTTPS 流量，而 Claude Opus 5.6 據報也取消了廣泛的零資料保留（ZDR）保證，使 Palantir 等客戶無法使用該模型。</p></details></article></div></section><section class="cat" id="inference-serving"><h2>推論服務改用實測建議 <span class="count">2 則</span></h2><p class="cat-summary">服務設定改由託管的負載測試，或共用 KV 快取函式庫的實測來挑選。</p><div class="articles"><article><h3><a href="https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/" target="_blank" rel="noopener" data-track="daily-link">SageMaker HyperPod 現在依你的流量實測推薦推論設定</a></h3><div class="art-meta"><span class="badge badge-source">AWS ML Blog</span><a class="badge badge-link" href="/story/7383b16ce4cbe0b3" data-track="story-link">詳細</a></div><p class="art-summary">它測試服務容器、張量平行、推測解碼、每個執行個體的副本數與每個副本的並行請求，並自動部署與負載測試。</p><details class="art-brief"><summary>閱讀摘要</summary><p>在 Amazon SageMaker HyperPod 叢集上部署與服務 LLM 時，無論服務設定是否用滿容量，每個執行個體都要付費。吞吐量與回應速度取決於服務容器、張量平行度、推測式解碼、每個執行個體的模型副本數，以及每個副本同時處理的請求數這五項設定，手動調校需反覆部署與負載測試。文中舉例，Llama-3.2-3B-Instruct 在新的 ml.g7.12xlarge 節點上，收到第一個測試請求前需 12 分鐘，測試三種設定又花了 58 分鐘。Amazon SageMaker Optimized Generative AI inference recommendations 讓使用者提供模型、描述流量並選擇目標（最大化吞吐量、縮短 TTFT 或降低成本），再以 NVIDIA AIPerf 對候選組合進行基準測試，回傳附帶測量結果、可直接部署的排名建議。該功能現已支援由 Amazon EKS 編排的 HyperPod 叢集（含模型最佳化），會在叢集暫時新增的節點上，以 VPC 內的負載產生器測試各候選組合，並捨棄受其他工作負載干擾的測量結果。</p></details><p class="art-topic">主題：<a href="/zh-tw/topic/speculative-decoding" data-track="recap-topic">推測式解碼：以低成本起草，平行驗證</a></p></article><article><h3><a href="https://github.com/Zefan-Cai/LastKV" target="_blank" rel="noopener" data-track="daily-link">LastKV 是支援單層共用 KV 快取的 PyTorch 與 Triton 函式庫</a></h3><div class="art-meta"><span class="badge badge-source">Hacker News AI</span><a class="badge badge-link" href="/story/0efbb822297ee760" data-track="story-link">詳細</a></div><p class="art-summary">涵蓋 3D、影片與 LLM/VLM 的推論和訓練，可在 vLLM V1 提供 Qwen4 預覽檢查點；尚無重現結果。</p><details class="art-brief"><summary>閱讀摘要</summary><p>LastKV 是一套統一的 PyTorch 與 Triton 函式庫，針對 3D、影片以及 LLM/VLM 三種生成式模態，提供單層共享 KV cache 的推論與訓練，並共用單一的零近似運算子層，本身不依賴 vLLM。ZefanCai/LastKV-Qwen4-Preview 可在支援 Qwen4 的 vLLM V1 環境中部署，支援 blend、sliding_1c、sliding_1c_blend_1c 三種模式，滑動視窗與 APC 相容，並會自動解析 lastkv_alphas.safetensors。標準 Transformer（Full-KV Turbo）與 LastKV Turbo 使用相同的融合 Triton kernel、打包投影、微批次 I/O、超過 1M token 的分塊 cuDNN FA，以及多 GPU CUDA Graphs。完整的吞吐量、延遲、記憶體、並行與時間範圍數據，詳見 benchmarks/README.md 與 benchmarks/results/。程式碼採用 MIT License，而 lastkv/integrations/vllm/qwen4_overlay/ 下源自 vLLM 的檔案則保留原有的 Apache-2.0 授權標頭。</p></details><p class="art-topic">主題：<a href="/zh-tw/topic/agent-latency" data-track="recap-topic">代理迴圈將單次呼叫的延遲層層放大，造成執行緩慢且昂貴</a></p></article></div></section><section class="cat" id="harness-ownership"><h2>框架歸誰：實務者談治理與可攜性 <span class="count">2 則</span></h2><p class="cat-summary">框架作者說模型會縮短提示詞鏈，但授權、閘道與評估仍會留下，框架也不該屬於模型供應商。</p><div class="articles"><article><h3><a href="https://x.com/hwchase17/status/2138726898637168662" target="_blank" rel="noopener" data-track="daily-link">Harrison Chase：更好的模型會縮短提示詞鏈，治理依然留下</a></h3><div class="art-meta"><span class="badge badge-source">Harrison Chase (@hwchase17)</span><span class="badge badge-date">12月31日</span><a class="badge badge-link" href="/story/6f5c023bd88da942" data-track="story-link">詳細</a></div><p class="art-summary">他的團隊在框架上的工作正轉向 LLM 閘道、工具授權與評估等治理。</p></article><article><h3><a href="https://x.com/hwchase17/status/2138747031430865391" target="_blank" rel="noopener" data-track="daily-link">Harrison Chase 支持自己掌握框架，但留有例外</a></h3><div class="art-meta"><span class="badge badge-source">Harrison Chase</span><span class="badge badge-date">12月31日</span><a class="badge badge-link" href="/story/970964d04bb48745" data-track="story-link">詳細</a></div><p class="art-summary">最低限度是讓框架與模型供應商分開，不過有時用供應商的框架也行。</p></article></div></section><p class="finish-line">這一期讀完了</p><aside class="subscribe-cta" aria-label="Email subscription"><p><strong>明天直接寄到信箱？</strong><br><span class="muted">每日簡報與每週回顧。</span></p><a href="/zh-tw/subscribe" role="button" data-subscribe-channel="email" data-subscribe-placement="daily_end" data-subscribe-inline>訂閱電子報 →</a></aside>
+    </section>
+
+    <footer class="site-footer">
+      <p>你的代理技術堆疊有什麼變了：模型、價格、破壞性更新。</p>
+      <nav aria-label="網站連結">
+        <ul>
+          <li><a href="/zh-tw/">今天</a></li>
+          <li><a href="/zh-tw/daily">每日回顧</a></li>
+          <li><a href="/zh-tw/weekly">每週回顧</a></li>
+          <li><a href="/map">代理實戰知識</a></li>
+          <li><a href="/zh-tw/playbook">Playbook</a></li>
+          <li><a href="/foundations">基礎概念</a></li>
+          <li><a href="/models">模型</a></li>
+          <li><a href="/storylines">故事線</a></li>
+          <li><a href="/skills">技能雷達</a></li>
+          <li><a href="/zh-tw/community">社群</a></li>
+          <li><a href="/voices">觀點</a></li>
+          <li><a href="/updates">更新</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/zh-tw/subscribe" data-subscribe-channel="email" data-subscribe-placement="footer">電子報</a></li>
+          <li><a href="/zh-tw/#homeProblemsHead">你想解決什麼問題？</a></li>
+        </ul>
+      </nav>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+      }
+      var btn = document.getElementById('themeToggle');
+      if (btn) {
+        applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+        btn.addEventListener('click', function () {
+          var now = document.documentElement.getAttribute('data-theme') || 'light';
+          applyTheme(now === 'dark' ? 'light' : 'dark');
+        });
+      }
+      var sel = document.getElementById('archive');
+      if (sel) {
+        sel.addEventListener('change', function () { window.location.href = sel.value; });
+        // Back restores the edition the reader picked to leave; name this page's again.
+        window.addEventListener('pageshow', function () {
+          for (var i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].defaultSelected) { sel.selectedIndex = i; return; }
+          }
+        });
+      }
+
+      // Share this page: native share sheet when available, clipboard fallback.
+      // The canonical URL is the durable landing target, so shares keep working.
+      var share = document.querySelector('.menu-share');
+      if (share) {
+        share.addEventListener('click', function () {
+          var url = share.getAttribute('data-share-url') || location.href;
+          var title = share.getAttribute('data-share-title') || document.title;
+          if (navigator.share) {
+            navigator.share({ title: title, url: url }).catch(function () {});
+            return;
+          }
+          var done = function () {
+            var label = share.textContent;
+            share.textContent = '✓ ' + share.getAttribute('data-copied-label');
+            share.classList.add('copied');
+            setTimeout(function () { share.textContent = label; share.classList.remove('copied'); }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () {});
+          }
+        });
+      }
+    })();
+  </script>
+
+  <script src="/nav-updates.js?v=20261225-menu" defer></script>
+
+
+  <!-- Bubble Buddy mascot: decorative WebGL character, lazy-loaded on idle,
+       skipped under prefers-reduced-motion. Never affects initial load. -->
+  <script type="module">
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const go = () => import('/mascot/mascot.js').catch(() => {});
+      'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 5000 }) : setTimeout(go, 2500);
+    }
+  </script>
+</body>
+</html>

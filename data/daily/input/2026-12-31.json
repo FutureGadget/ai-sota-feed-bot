@@ -1,0 +1,2571 @@
+{
+  "date": "2026-12-31",
+  "range_label": "Dec 31, 2026",
+  "generated_at": "2026-12-31T22:15:03.953688+00:00",
+  "included_types": [
+    "news"
+  ],
+  "lookback_days": 1,
+  "published_window": true,
+  "prior_recap_dedup": true,
+  "prior_recap_urls": 3051,
+  "article_count": 59,
+  "must_consider": [
+    {
+      "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+      "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
+      "source": "aws_ml_blog",
+      "judge_category": "frontier_product",
+      "credible": true,
+      "reasons": [
+        "changed",
+        "adjacent to agent work",
+        "with measured results"
+      ]
+    },
+    {
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "source": "huggingface_blog",
+      "judge_category": "agent_engineering",
+      "credible": true,
+      "reasons": [
+        "changed",
+        "close to agent work",
+        "actionable this week"
+      ]
+    },
+    {
+      "url": "https://www.infoq.com/news/2026/12/testmu-ai-embody/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "title": "TestMu AI Introduces Embody, Giving AI Agents Access to Real Devices and Desktops",
+      "source": "infoq_ai_ml",
+      "judge_category": "agent_engineering",
+      "credible": true,
+      "reasons": [
+        "changed",
+        "close to agent work"
+      ]
+    },
+    {
+      "url": "https://x.com/badlogicgames/status/2138675951751905699",
+      "title": "i've also done a lot of improvements to pi-roam-voice today",
+      "source": "x_badlogicgames",
+      "judge_category": null,
+      "credible": true,
+      "reasons": [
+        "changed",
+        "close to agent work",
+        "actionable this week"
+      ]
+    },
+    {
+      "url": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "title": "Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses",
+      "source": "infoq_ai_ml",
+      "judge_category": "agent_engineering",
+      "credible": true,
+      "reasons": [
+        "changed",
+        "close to agent work"
+      ]
+    },
+    {
+      "url": "https://github.com/yyexee/prompt-injection",
+      "title": "prompt-injection: 提示词注入：Scan AI agent skills and prompts for prompt-injection holes",
+      "source": "skill_radar_launches",
+      "judge_category": "evaluation_reliability",
+      "credible": true,
+      "reasons": [
+        "new, not yet proven",
+        "close to agent work",
+        "actionable this week"
+      ]
+    }
+  ],
+  "desk_order": {
+    "desk": "daily",
+    "pool_days": [
+      "2026-12-28",
+      "2027-01-02"
+    ],
+    "rows_in": 65,
+    "errors": [],
+    "rubric": "reader-v1",
+    "desk_fit_version": "desk-fit-v1",
+    "event_groups": 1,
+    "labelled": 62,
+    "desk_fit": 0,
+    "credible": 49,
+    "order": {
+      "parts": [
+        "judge_score",
+        "reader_score"
+      ],
+      "credibility": null
+    },
+    "rows_out": 59,
+    "build_seconds": 0.3
+  },
+  "previously_covered": 0,
+  "late_arrivals": 9,
+  "late_arrival_cutoff": "2026-12-30T21:09:15.720840+00:00",
+  "runs_through": "2026-12-31T22:11:20.035623+00:00",
+  "topics": [
+    {
+      "topic": "agent-benchmarks",
+      "area": "evaluation",
+      "title": "Agent benchmarks: fixed tasks that exercise real tool use",
+      "summary": "Pin down a fixed set of tasks with known good outcomes and run agents against\nthem repeatedly. Unlike model benchmarks, agent benchmarks have to exercise\ntool use and multi-step trajectories (booking, querying, fixing,\ncoordinating), so they double as integration tests for the whole agent, not\njust the model."
+    },
+    {
+      "topic": "agent-cost",
+      "area": "cost",
+      "title": "Agent token costs are unpredictable and easily run away",
+      "summary": "A chatbot turn costs a predictable number of tokens; an agent can loop, re-read\nits whole context every step, spawn sub-agents, and call a model to grade its\nown work. The bill is a function of behavior, not request count, so one\nmisbehaving run or one topology choice can multiply spend before anyone sees\nthe invoice."
+    },
+    {
+      "topic": "agent-evaluation",
+      "area": "evaluation",
+      "title": "Measuring whether an agent actually worked is hard",
+      "summary": "A chatbot is graded on its final answer; an agent has to be graded on what it\ndid — the multi-step trajectory of tool calls, retries, and decisions that\nled there. Outputs are non-deterministic, \"correct-looking\" answers can come\nfrom broken paths, and a benchmark the agent has effectively memorized tells\nyou nothing about a new environment. Knowing whether an agent works in\nproduction is itself an unsolved engineering problem."
+    },
+    {
+      "topic": "agent-latency",
+      "area": "latency",
+      "title": "Agent loops multiply per-call latency into slow, expensive runs",
+      "summary": "A chatbot waits on one model call; an agent waits on many, in sequence:\nplan, call a tool, read the result, decide again. The wall-clock a user feels\nis per-step latency multiplied by loop length, so a serving stack tuned for\nsingle-shot throughput can still leave an agent slow. Latency is the run-time\ntwin of cost: the loop that runs up the bill also runs\nout the clock."
+    },
+    {
+      "topic": "agent-memory",
+      "area": "memory",
+      "title": "Agents forget across steps and sessions",
+      "summary": "An agent's working memory is its context window, which is finite and resets\nbetween runs. On long-horizon tasks it forgets earlier steps, repeats work, and\nloses the user's intent — so \"agent memory\" (what to persist, where, and how to\nrecall it) becomes a first-class architecture problem rather than a prompt tweak."
+    },
+    {
+      "topic": "agent-observability",
+      "area": "observability",
+      "title": "You can't see why an agent did what it did",
+      "summary": "When an agent does the wrong thing, the run behind it is a long,\nnon-deterministic chain of model calls, tool results, and intermediate\ndecisions, and most of it is invisible afterwards. Unlike a stack trace, an\nagent's \"why\" is spread across a trajectory you didn't log in enough detail,\ncan't replay deterministically, and can't easily diff against a working run."
+    },
+    {
+      "topic": "agent-orchestration",
+      "area": "orchestration",
+      "title": "Design patterns for multi-agent systems and persistent agents",
+      "summary": "Multi-agent patterns differ in one thing: who decides what runs next. It can be\none agent, your code, a checker, or the agents together. That choice sets the\ncost, the speed and how the system fails. Start with one agent, let it spawn\nworkers when it needs help, and put a strict check on the result. For goals that\nlast days, save the state outside the agent and start it fresh."
+    },
+    {
+      "topic": "agent-planning",
+      "area": "orchestration",
+      "title": "Agents plan multi-step work badly — they loop, stall, or skip steps",
+      "summary": "Give an agent a goal that takes ten steps and it will often take the wrong\nones: charge ahead on an ambiguous request instead of asking, follow a plan\nthat drifts, get stuck in a retry loop, or skip a step it needed. Planning,\nturning a goal into the right ordered actions and knowing when to stop or ask,\nis a distinct failure mode from tool use or memory."
+    },
+    {
+      "topic": "agent-reliability",
+      "area": "reliability",
+      "title": "Agents give fluent, confident-looking output even when it's wrong",
+      "summary": "An agent can hallucinate a fact, skip a step, or misuse a tool and still\nreturn a fluent, confident-looking answer; nothing in the output signals that\nit's wrong. Deciding where to trust the model versus a deterministic tool, and\nmaking an agent prove its work rather than claim success, is a separate\nengineering problem from measuring that work afterward (see\nagent evaluation)."
+    },
+    {
+      "topic": "agent-sandboxing",
+      "area": "security",
+      "title": "Sandboxing, scoped credentials, and guardrails",
+      "summary": "Assume the agent will be hijacked and limit the damage: run its code in a\nsandbox, give it narrowly scoped and short-lived credentials, gate high-impact\nactions behind approvals, and screen inputs/outputs with guardrails. None of\nthese stops injection on its own — together they shrink the blast radius of one\nthat gets through."
+    },
+    {
+      "topic": "agent-tracing",
+      "area": "observability",
+      "title": "Tracing and trace analysis for agent runs",
+      "summary": "Capture every agent run as a structured trace — the prompts, tool calls, results,\nretries, and sub-agent handoffs — in a common format, then analyze those traces to\nfind what broke and why. Tracing is the substrate that makes an agent debuggable,\nevaluable, and operable instead of a black box that occasionally misbehaves."
+    },
+    {
+      "topic": "context-compaction",
+      "area": "memory",
+      "title": "Context compaction: summarize, compress, and curate the working set",
+      "summary": "Keep memory inside the context window but small: summarize old turns,\ncompress history, and deliberately curate what stays in-context each step\n(\"context engineering\"). The agent forgets less because the working set is\nchosen, not just truncated."
+    },
+    {
+      "topic": "cost-controls",
+      "area": "cost",
+      "title": "Cost controls: budgets, metering, and per-task attribution",
+      "summary": "Make agent spend observable and bounded: meter token usage per task, user, and\ntool; attribute it to the unit of work (a request, a PR); set budgets and hard\ncaps so a runaway loop trips a limit instead of the invoice; and cut fixed\noverhead with caching. These guardrails sit around an agent, complementing\nthe architectural levers that reduce the underlying token count."
+    },
+    {
+      "topic": "grounding",
+      "area": "grounding",
+      "title": "An agent's answer is only as good as what it retrieved — and whether it can prove it",
+      "summary": "A fluent agent answer isn't the same as a grounded one: the model will answer\npast what it actually retrieved unless the retrieval was current, the right\nslice, and cheap enough to fetch — and unless something checks that the\nanswer is actually backed by what came back. Grounding is the retrieval and\nattribution problem underneath agent memory."
+    },
+    {
+      "topic": "llm-as-judge",
+      "area": "evaluation",
+      "title": "LLM-as-judge: model-graded evaluation of traces and outputs",
+      "summary": "Use a model to grade a model: give an LLM the agent's output (or its full\ntrace) plus a rubric, and have it return a structured verdict. It scales the\njudgment human raters can't keep up with — every production trace, every CI\nrun — and is the practical backbone of agent evaluation when answers are\nopen-ended."
+    },
+    {
+      "topic": "mcp",
+      "area": "tool-use",
+      "title": "Model Context Protocol: a standard interface for agent tools",
+      "summary": "The Model Context Protocol (MCP) is a standard way to describe, discover, and\ncall tools so any MCP-speaking agent can use any MCP server. It collapses the\nN×M problem of bespoke integrations into one interface: the agent equivalent\nof \"speak HTTP\" instead of writing a custom client per service."
+    },
+    {
+      "topic": "model-drift",
+      "area": "drift",
+      "title": "Agent behavior drifts as the model, SDK, and runtime churn under it",
+      "summary": "An agent is built on a substrate you don't control and that moves faster than\nyour app: the model gets upgraded or deprecated, the agent SDK and framework\nship several releases a week, and the serving runtime changes behavior. Every\nbump can silently change what the agent does, between two deploys where your\nown code never changed."
+    },
+    {
+      "topic": "multi-agent",
+      "area": "orchestration",
+      "title": "Coordinating multiple agents adds more failure than capability",
+      "summary": "Splitting a job across several agents promises specialization and parallelism,\nbut every handoff is a lossy interface and each added agent multiplies the ways\nthe system can stall, loop, or disagree. Coordination overhead routinely eats\nthe gains — the hard part isn't building the agents, it's getting them to work\ntogether without costing more than one good agent would."
+    },
+    {
+      "topic": "prompt-injection",
+      "area": "security",
+      "title": "Untrusted input and tools can hijack an agent",
+      "summary": "An agent treats whatever it reads — a web page, a tool result, a file, another\nagent's message — as instructions it might follow. Prompt injection turns that\ninto an attack: hidden text redirects the agent to exfiltrate data, misuse its\ntools, or escalate privileges. Because the agent has real credentials and can\nact, a successful injection is not a bad answer — it's an unauthorized action."
+    },
+    {
+      "topic": "proving-agent-roi",
+      "area": "cost",
+      "title": "Proving agent ROI and measuring cost efficiency is hard",
+      "summary": "Calculating the true return on investment (ROI) for agent systems is blocked by\nthe difficulty of measuring time savings, tracking per-task token usage, and\naccounting for hidden costs like token inflation in quantized models. Platform\nengineers must move from generic productivity claims to instrumented\ncost-per-task accounting and evidence-based measurement of outcomes."
+    },
+    {
+      "topic": "scalability",
+      "area": "reliability",
+      "title": "Agent infrastructure buckles under concurrency, not just load",
+      "summary": "A single agent is a serving problem; a fleet of agents is a distributed-systems\nproblem. Every agent that spins up a sandbox, holds a serving slot, or opens a\nsession adds concurrent, short-lived state. The coordination layer that tracks\nthat state, not raw compute, is what breaks first at agent-native scale."
+    },
+    {
+      "topic": "speculative-decoding",
+      "area": "latency",
+      "title": "Speculative decoding: draft cheaply, verify in parallel",
+      "summary": "Generate several candidate tokens cheaply with a small draft model (or a\nlightweight head), then let the full model verify them in a single parallel\nforward pass. Accepted tokens come \"for free,\" so latency drops without\nchanging the output distribution. It attacks the strictly sequential,\none-token-at-a-time decode that dominates an agent's wall-clock."
+    },
+    {
+      "topic": "tool-use",
+      "area": "tool-use",
+      "title": "Agents reach the outside world through fragile, ad-hoc integrations",
+      "summary": "An agent is only as useful as the tools it can call, but every integration has\nhistorically been bespoke: hand-written wrappers around REST APIs, brittle\nschemas the model misuses, and no shared way to discover or authorize tools.\nConnecting an agent to real systems is where much of the engineering goes, and\nit breaks in production in ways the model never sees."
+    },
+    {
+      "topic": "vector-kb",
+      "area": "grounding",
+      "title": "External knowledge base: vector and graph retrieval",
+      "summary": "Push long-term memory out of the context window into an external store —\nembeddings in a vector index, and/or a knowledge graph of entities and\nrelations — and retrieve only the relevant slice at each step. This is how an\nagent \"remembers\" more than fits in a prompt."
+    },
+    {
+      "topic": "version-pinning",
+      "area": "drift",
+      "title": "Version pinning, compatibility ranges, and staged upgrades",
+      "summary": "Treat the model, agent SDK, framework, and serving runtime as version-controlled\ndependencies, not a rolling stream: pin exact versions, declare the\ncompatibility range you support, heed deprecation warnings, and promote\nupgrades through a staged, tested path instead of tracking latest. It doesn't\nstop the substrate from changing; it stops the change reaching production\nunnoticed."
+    }
+  ],
+  "category_hint": [
+    {
+      "name": "Agent engineering",
+      "count": 23
+    },
+    {
+      "name": "Inference & serving",
+      "count": 1
+    },
+    {
+      "name": "Evals & reliability",
+      "count": 5
+    },
+    {
+      "name": "Models & products",
+      "count": 8
+    },
+    {
+      "name": "Research & methods",
+      "count": 1
+    },
+    {
+      "name": "Industry News",
+      "count": 21
+    }
+  ],
+  "judge_category_hint": [
+    {
+      "key": "agent_engineering",
+      "name": "Agent engineering",
+      "count": 23
+    },
+    {
+      "key": "frontier_product",
+      "name": "Models & products",
+      "count": 8
+    },
+    {
+      "key": "evaluation_reliability",
+      "name": "Evals & reliability",
+      "count": 5
+    },
+    {
+      "key": "inference_serving",
+      "name": "Inference & serving",
+      "count": 1
+    },
+    {
+      "key": "research_method",
+      "name": "Research & methods",
+      "count": 1
+    }
+  ],
+  "quality": {
+    "judged": 57,
+    "unjudged": 2,
+    "verdicts": {
+      "keep": 57,
+      "unjudged": 2
+    },
+    "categories": {
+      "agent_engineering": 23,
+      "frontier_product": 8,
+      "evaluation_reliability": 5,
+      "inference_serving": 1,
+      "research_method": 1
+    }
+  },
+  "deck_filters": {
+    "types_dropped": 78,
+    "hn_annotated": 19,
+    "gate": {
+      "removed_by": {}
+    },
+    "hn_floor": {
+      "min_points": 10,
+      "min_age_hours": 12.0,
+      "exempt_publisher": false,
+      "exempt_judge": 0.8,
+      "dropped": 6,
+      "exempted": 1
+    }
+  },
+  "articles": [
+    {
+      "id": "4f3b295b0e7292ce",
+      "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
+      "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+      "source": "aws_ml_blog",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "You can now find the best way to serve a large language model (LLM) on your own HyperPod cluster, measured against your own traffic, with automated deployment and load testing. When you serve LLMs on an Amazon SageMaker HyperPod cluster, you pay for every instance whether or not your serving setup uses its full capacity. Throughput and response speed depend on five settings you choose per model: the serving container, the number of GPUs one model copy spans (tensor parallelism), whether to use speculative decoding, the number of model copies per instance, and the number of requests each copy t",
+      "published": "Wed, 30 Dec 2026 23:30:18 +0000",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.95,
+      "judge_verdict": "keep",
+      "judge_category": "frontier_product",
+      "judge_category_confidence": 0.52,
+      "judge_signals": {
+        "platform_relevant": 0.98,
+        "release_lane": 0.2,
+        "corporate_marketing": 0.03,
+        "keep": 0.95
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T00:09:06.993214+00:00",
+      "source_role": "first_party",
+      "deck_category": "Models & products",
+      "late_arrival": true,
+      "story_key": "story|title:amazon sagemaker optimized generative ai inference recommendations are now avail",
+      "reader": {
+        "job": "changed",
+        "distance": "adjacent",
+        "measured": 0.76,
+        "actionable": 0.42,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.3807,
+      "credible": true
+    },
+    {
+      "id": "9a696bb5727082d5",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source": "huggingface_blog",
+      "type": "research",
+      "category": "Research & Techniques",
+      "summary": "TL;DR: Agentic Resource Discovery (ARD) 1.0 and the Open Knowledge Format (OKF) give agents a standard way to find and use data. Banyan , a discovery service built on both, covers over 125,000 public variables from publishers like the SEC, the World Bank, Eurostat, and the US Census. It describes data sources in OKF rather than copying the underlying tables, so agents can find the exact variable they need and fetch live numbers straight from the publisher. The same protocol works across public and private catalogs. Try it now: Point your MCP client at https://huggingface-banyan-search.hf.space",
+      "published": "Wed, 30 Dec 2026 00:00:00 GMT",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.85,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.45,
+      "judge_signals": {
+        "platform_relevant": 0.96,
+        "release_lane": 0.2,
+        "corporate_marketing": 0.08,
+        "keep": 0.85
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T19:10:08.181526+00:00",
+      "source_role": "first_party",
+      "deck_category": "Agent engineering",
+      "late_arrival": true,
+      "story_key": "story|ver:1.0|title:agentic resource discovery 1 0 and banyan connecting agents to the world s open ",
+      "reader": {
+        "job": "changed",
+        "distance": "core",
+        "measured": 0.46,
+        "actionable": 0.8,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.8325,
+      "credible": true
+    },
+    {
+      "id": "4c212c8f884f4e3f",
+      "title": "TestMu AI Introduces Embody, Giving AI Agents Access to Real Devices and Desktops",
+      "url": "https://www.infoq.com/news/2026/12/testmu-ai-embody/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "infoq_ai_ml",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "InfoQ Homepage News TestMu AI Introduces Embody, Giving AI Agents Access to Real Devices and Desktops TestMu AI has introduced TestMu Embody , a hosted agent sandbox that gives AI coding and testing agents access to real iOS and Android devices, emulators, simulators, macOS and Linux desktops. Through a single Model Context Protocol (MCP) connection, agents can lease machines, interact with their screens, execute commands, install applications, and release the environment when they're done. Most AI coding agents operate within a relatively narrow environment, typically a local machine, contain",
+      "published": "Thu, 31 Dec 2026 12:00:00 GMT",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.84,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.45,
+      "judge_signals": {
+        "platform_relevant": 0.94,
+        "release_lane": 0.15,
+        "corporate_marketing": 0.21,
+        "keep": 0.84
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T12:10:30.331561+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Agent engineering",
+      "story_key": "story|title:testmu ai introduces embody giving ai agents access to real devices and desktops",
+      "reader": {
+        "job": "changed",
+        "distance": "core",
+        "measured": 0.03,
+        "actionable": 0.42,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.6532,
+      "credible": true
+    },
+    {
+      "id": "5b1eaa7307b3d69a",
+      "title": "i've also done a lot of improvements to pi-roam-voice today",
+      "url": "https://x.com/badlogicgames/status/2138675951751905699",
+      "source": "x_badlogicgames",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": "i've also done a lot of improvements to pi-roam-voice today - dictation mode (you speak, agent replies via text as usual - much better turn end detection - qwen3-tts as an optional tts engine. this one is nice. i spent all night hillclimbing cpu inference, works super fast with m",
+      "published": "2026-12-31T16:37:36.000Z",
+      "summary_source": "summary",
+      "in_brief": true,
+      "brief_admitted_at": "2026-12-31T22:11:20.035623+00:00",
+      "judge_score": 0.81,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.89,
+        "filler": 0.07,
+        "keep": 0.81
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-31T22:10:43.430001+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "from_pool": true,
+      "story_key": "story|title:i ve also done a lot of improvements to pi roam voice today",
+      "reader": {
+        "job": "changed",
+        "distance": "core",
+        "measured": 0.17,
+        "actionable": 0.62,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.7331,
+      "credible": true
+    },
+    {
+      "id": "e436bd5fe51cbdb5",
+      "title": "Show HN: Rebut – $0-LLM Rust gate to catch weak or tampered AI-written tests",
+      "url": "https://github.com/tensegral/rebut",
+      "source": "hackernews_ai",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "Neutral $0 -LLM Rust verification kernel and Ed25519 DSSE ( in-toto v1) receipt standard. Proves AI- and human-written tests actually catch bugs — before you merge a PR or train an RLVR model. 1 Rust binary · Core-4 ( Python , TS/JS , Rust , Go ) + Open JSON Protocol v1 · 4 commands · ~300 ms PR gate · 11 MiB RAM · $0 LLM Rebut is a single, deterministic Rust binary that sits outside your coding agent's write boundary to verify test integrity, run diff-scoped mutation testing in isolated temp copies ( 0 bytes touched in your repo), certify RLVR environments, and emit offline-verifiable Ed25519",
+      "published": "Thu, 31 Dec 2026 10:43:51 +0000",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.89,
+      "judge_verdict": "keep",
+      "judge_category": "evaluation_reliability",
+      "judge_category_confidence": 0.31,
+      "judge_signals": {
+        "platform_relevant": 0.96,
+        "release_lane": 0.19,
+        "corporate_marketing": 0.06,
+        "keep": 0.89
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T11:08:21.605090+00:00",
+      "source_role": "community",
+      "deck_category": "Evals & reliability",
+      "hn_points": 1,
+      "hn_comments": 1,
+      "traction": {
+        "github_stars": 2,
+        "hn_comments": 1,
+        "hn_points": 1
+      },
+      "story_key": "story|title:rebut 0 llm rust gate to catch weak or tampered ai written tests",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.86,
+        "actionable": 0.81,
+        "rubric": "reader-v1",
+        "vouch": 0.5
+      },
+      "reader_score": 0.2386,
+      "credible": false
+    },
+    {
+      "id": "0eee9bc1161f364e",
+      "title": "Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses",
+      "url": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "infoq_ai_ml",
+      "type": "release",
+      "category": "Model & Product Releases",
+      "summary": "InfoQ Homepage News Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses Google and the Harbor project have co-authored version 2.0 of the Agent Trajectory Interchange Format (ATIF), an open specification for recording AI agent runs, after Google chose to extend it rather than open-source a format it had built internally. The release, published on December 18, adds append-only event streaming, normalized tool calls, and linked subagent and retry histories, while alignment with OpenTelemetry remains in progress. A trajectory is the record of an agent run: pro",
+      "published": "Thu, 31 Dec 2026 15:00:00 GMT",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.8,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.66,
+      "judge_signals": {
+        "platform_relevant": 0.98,
+        "release_lane": 0.2,
+        "corporate_marketing": 0.16,
+        "keep": 0.8
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T15:09:37.842333+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Agent engineering",
+      "story_key": "story|ver:2.0|title:google and harbor converge on atif v2 0 to record ai agent trajectories across h",
+      "reader": {
+        "job": "changed",
+        "distance": "core",
+        "measured": 0.39,
+        "actionable": 0.3,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.585,
+      "credible": true
+    },
+    {
+      "id": "b6c6507be05ca492",
+      "title": "prompt-injection: 提示词注入：Scan AI agent skills and prompts for prompt-injection holes",
+      "url": "https://github.com/yyexee/prompt-injection",
+      "source": "skill_radar_launches",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "GitHub - yyexee/prompt-injection: 提示词注入：Scan AI agent skills and prompts for prompt-injection holes。 相关：提示词注入, prompt injection, 提示词注入检测。 · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Develop",
+      "published": "2026-12-31T14:07:33.252236+00:00",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.85,
+      "judge_verdict": "keep",
+      "judge_category": "evaluation_reliability",
+      "judge_category_confidence": 0.61,
+      "judge_signals": {
+        "platform_relevant": 0.96,
+        "release_lane": 0.31,
+        "corporate_marketing": 0.12,
+        "keep": 0.85
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T15:09:37.843588+00:00",
+      "source_role": "launch",
+      "deck_category": "Evals & reliability",
+      "traction": {
+        "github_stars": 257
+      },
+      "story_key": "story|title:prompt injection scan ai agent skills and prompts for prompt injection holes",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.12,
+        "actionable": 0.76,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.2735,
+      "credible": true
+    },
+    {
+      "id": "c1c8445d2208c11f",
+      "title": "Projects vs bots",
+      "url": "https://x.com/hwchase17/status/2138310465486987474",
+      "source": "x_hwchase17",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": "Harrison Chase argues that Claude Projects, which add state, are the right abstraction over multiple bots, quoting Nicholas Charriere's praise and critique of the feature and his call for multiplayer versions in 2027.",
+      "published": "2026-12-30T16:25:17.000Z",
+      "summary_source": "summary_1line",
+      "publisher_name": "Harrison Chase (@hwchase17)",
+      "publisher_domain": "x.com",
+      "judge_score": 0.79,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.76,
+        "filler": 0.06,
+        "keep": 0.79
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-30T22:11:25.618321+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "late_arrival": true,
+      "story_key": "story|title:projects vs bots",
+      "reader": {
+        "job": "proven",
+        "distance": "core",
+        "measured": 0.38,
+        "actionable": 0.23,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.3418,
+      "credible": true
+    },
+    {
+      "id": "3de3489ccaa1d787",
+      "title": "Show HN: Igotchu – Evidence-gated security and SEO audits for AI coding agents",
+      "url": "https://abhijeeth12.github.io/igotchu/",
+      "source": "hackernews_ai",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "Stop trusting unverified \"LGTM\" reviews. Igotchu discovers your actual architecture, pulls boundary-matched local RAG patterns, researches current CVEs and framework docs, records SHA-256 hash-locked evidence across 218 checks, and sends claims to a blind adversarial verifier before clearing code for production. Installs core SKILL.md + 7 prefixed /igc-* slash commands across Claude Code, Cursor, Codex, Antigravity, Copilot, Windsurf, OpenCode, and Devin. Interactive HTML audit dashboard + zero-token CLI scanner, benchmarked across 10 open-source repositories. Every competing skill ran on its ",
+      "published": "Thu, 31 Dec 2026 17:21:17 +0000",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.85,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.36,
+      "judge_signals": {
+        "platform_relevant": 0.97,
+        "release_lane": 0.08,
+        "corporate_marketing": 0.25,
+        "keep": 0.85
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T18:10:00.855323+00:00",
+      "source_role": "community",
+      "deck_category": "Agent engineering",
+      "hn_points": 1,
+      "hn_comments": 0,
+      "traction": {
+        "hn_comments": 0,
+        "hn_points": 1
+      },
+      "story_key": "story|title:igotchu evidence gated security and seo audits for ai coding agents",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.7,
+        "actionable": 0.75,
+        "rubric": "reader-v1",
+        "vouch": 0.5
+      },
+      "reader_score": 0.2064,
+      "credible": false
+    },
+    {
+      "id": "38825a7e98e82c32",
+      "title": "subagents in pi roam are quite different imo. they can move to any of your connectrd machines mid session, change their…",
+      "url": "https://x.com/badlogicgames/status/2138351666357248051",
+      "source": "x_badlogicgames",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": "Mario Zechner argues that subagents in pi roam differ from typical ones, listing features like mid-session machine moves, model and toolset changes, codemode invocation, clean or forked context, and direct conversation, while replying to Naz's praise.",
+      "published": "2026-12-30T19:09:00.000Z",
+      "summary_source": "summary_1line",
+      "publisher_name": "Mario Zechner (@badlogicgames)",
+      "publisher_domain": "x.com",
+      "judge_score": 0.73,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.96,
+        "filler": 0.06,
+        "keep": 0.73
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-30T22:11:25.617957+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "late_arrival": true,
+      "story_key": "story|title:subagents in pi roam are quite different imo they can move to any of your connec",
+      "reader": {
+        "job": "changed",
+        "distance": "core",
+        "measured": 0.02,
+        "actionable": 0.23,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.532,
+      "credible": true
+    },
+    {
+      "id": "7063e47e9ef8acaf",
+      "title": "Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform",
+      "url": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+      "source": "aws_ml_blog",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "When enterprises migrate to AWS, their block storage volumes typically arrive at the size they were provisioned on-premises. On-premises, teams size a volume for the capacity a workload will need over its full lifecycle and provision that up front. Much of that capacity then sits empty while waiting for growth. For example, a volume provisioned at 1,000 GiB might hold only 300 GiB of data. On-premises, the array is already paid for, so unused capacity costs nothing extra. On AWS, most Amazon Elastic Block Store (Amazon EBS) volume types, including gp3 and io2, bill on provisioned capacity. If ",
+      "published": "Thu, 31 Dec 2026 17:56:15 +0000",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.77,
+      "judge_verdict": "keep",
+      "judge_category": "frontier_product",
+      "judge_category_confidence": 0.77,
+      "judge_signals": {
+        "platform_relevant": 0.63,
+        "release_lane": 0.12,
+        "corporate_marketing": 0.12,
+        "keep": 0.77
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T18:10:00.854961+00:00",
+      "source_role": "first_party",
+      "deck_category": "Models & products",
+      "story_key": "story|title:reduce block storage costs with amazon ebs adaptive volumes and aws transform",
+      "reader": {
+        "job": "changed",
+        "distance": "adjacent",
+        "measured": 0.28,
+        "actionable": 0.22,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.2969,
+      "credible": true
+    },
+    {
+      "id": "22743bc423d5c691",
+      "title": "picgrep: Grep for local images in Rust — search by objects, layout, OCR & CLIP for terminals and AI agents",
+      "url": "https://github.com/sunmodza/picgrep",
+      "source": "skill_radar_launches",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "GitHub - sunmodza/picgrep: Grep for local images in Rust — search by objects, layout, OCR & CLIP for terminals and AI agents. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Do",
+      "published": "2026-12-31T20:08:16.138749+00:00",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.76,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.62,
+      "judge_signals": {
+        "platform_relevant": 0.93,
+        "release_lane": 0.24,
+        "corporate_marketing": 0.13,
+        "keep": 0.76
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T20:12:14.387688+00:00",
+      "source_role": "launch",
+      "deck_category": "Agent engineering",
+      "story_key": "story|title:picgrep grep for local images in rust search by objects layout ocr clip for term",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.48,
+        "actionable": 0.69,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.3302,
+      "credible": true
+    },
+    {
+      "id": "fb4f85a849723328",
+      "title": "Open Factory Spec: The open format for defining software factories as code",
+      "url": "https://x.com/BHolmesDev/status/2138680056377401591",
+      "source": "x_bholmesdev",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": "Ben Holmes describes how Warp runs all its coding agents from one configuration file, and announces Warp Factories and the Open Factory Spec so any team can deploy agent pipelines as code.",
+      "published": "2026-12-31T16:53:54.000Z",
+      "summary_source": "summary_1line",
+      "publisher_name": "Ben Holmes (@bholmesdev)",
+      "publisher_domain": "x.com",
+      "judge_score": 0.81,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.97,
+        "filler": 0.07,
+        "keep": 0.81
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-31T22:10:43.429950+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "story_key": "story|title:open factory spec the open format for defining software factories as code",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.06,
+        "actionable": 0.41,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.2029,
+      "credible": true
+    },
+    {
+      "id": "1ba6d2597a445666",
+      "title": "Unified PyTorch+Triton lib for 1-layer shared KV cache inference and training",
+      "url": "https://github.com/Zefan-Cai/LastKV",
+      "source": "hackernews_ai",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "LastKV is a unified PyTorch + Triton library for 1-layer shared KV cache inference and training across three generative modalities: Across 3D, Video, and LLMs/VLMs, LastKV shares a single zero-approximation operator layer (zero vLLM dependency): To serve ZefanCai/LastKV-Qwen4-Preview in a Qwen4-enabled vLLM V1 environment (supports all 3 modes blend / sliding_1c / sliding_1c_blend_1c with APC-safe sliding windows and automatic lastkv_alphas.safetensors resolution): Both Standard Transformer ( Full-KV Turbo ) and LastKV Turbo use identical fused Triton kernels, packed projections, micro-batched",
+      "published": "Thu, 31 Dec 2026 08:55:49 +0000",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.9,
+      "judge_verdict": "keep",
+      "judge_category": "inference_serving",
+      "judge_category_confidence": 0.94,
+      "judge_signals": {
+        "platform_relevant": 0.97,
+        "release_lane": 0.28,
+        "corporate_marketing": 0.05,
+        "keep": 0.9
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T11:08:21.605479+00:00",
+      "source_role": "community",
+      "deck_category": "Inference & serving",
+      "hn_points": 2,
+      "hn_comments": 0,
+      "traction": {
+        "github_stars": 696,
+        "hn_comments": 0,
+        "hn_points": 2
+      },
+      "story_key": "story|title:unified pytorch triton lib for 1 layer shared kv cache inference and training",
+      "reader": {
+        "job": "new",
+        "distance": "adjacent",
+        "measured": 0.42,
+        "actionable": 0.51,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.1681,
+      "credible": true
+    },
+    {
+      "id": "5c6084665be588ae",
+      "title": "Rsi_sunyata – Withhold LLM answers that fail recomputation",
+      "url": "https://github.com/secondspecies02/RSI_SUNYATA",
+      "source": "hackernews_ai",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "Don't trust model outputs or self-improvement until they pass checks — self-improvement can rewrite itself, and even the checks can rewrite themselves. You have to hook it up to an LLM, though some models will straight-up lie to you, so use your own judgment. The tests below were written by AI; for real results, plug it into whatever you actually care about and run it there. 1. Verify the Verifier ( constraints.py , selftest.py ) For the six structured data types, the expected values are recomputed outside the model, then computed again by a second implementation. If the two disagree, the run ",
+      "published": "Thu, 31 Dec 2026 19:43:43 +0000",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.9,
+      "judge_verdict": "keep",
+      "judge_category": "evaluation_reliability",
+      "judge_category_confidence": 0.54,
+      "judge_signals": {
+        "platform_relevant": 0.97,
+        "release_lane": 0.14,
+        "corporate_marketing": 0.05,
+        "keep": 0.9
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T20:12:14.388161+00:00",
+      "source_role": "community",
+      "deck_category": "Evals & reliability",
+      "hn_points": 1,
+      "hn_comments": 0,
+      "traction": {
+        "github_stars": 1,
+        "hn_comments": 0,
+        "hn_points": 1
+      },
+      "story_key": "story|title:rsi sunyata withhold llm answers that fail recomputation",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.04,
+        "actionable": 0.66,
+        "rubric": "reader-v1",
+        "vouch": 0.5
+      },
+      "reader_score": 0.123,
+      "credible": false
+    },
+    {
+      "id": "68396192e4f5e1e7",
+      "title": "Show HN: Neuro-symbolic MCP microkernel – 100% compliance on a local 14B LLM",
+      "url": "https://github.com/1timnightingale/neuroSymbolic",
+      "source": "hackernews_ai",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "100% policy compliance on a locally hosted 14B model—without frontier APIs, weight fine-tuning, or repetitive prompt preambles. This Proof of Concept explores an alternative pattern modeled after an OS microkernel : take a lean, local open-weight model ( Qwen 2.5 14B 4-bit via Apple MLX), skip retraining its weights (which go stale as soon as a contract changes), and extend its active reasoning at boot via the Model Context Protocol (MCP) . Tested across 5 multi-department operational scenarios ( The Creswell Grand Theatre ) running completely offline ( HF_HUB_OFFLINE=1 + loopback-only socket ",
+      "published": "Thu, 31 Dec 2026 15:01:48 +0000",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.78,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.83,
+      "judge_signals": {
+        "platform_relevant": 0.96,
+        "release_lane": 0.14,
+        "corporate_marketing": 0.06,
+        "keep": 0.78
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T15:09:37.842512+00:00",
+      "source_role": "community",
+      "deck_category": "Agent engineering",
+      "hn_points": 1,
+      "hn_comments": 0,
+      "traction": {
+        "github_stars": 2,
+        "hn_comments": 0,
+        "hn_points": 1
+      },
+      "story_key": "story|ver:14|title:neuro symbolic mcp microkernel 100 compliance on a local 14b llm",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.85,
+        "actionable": 0.62,
+        "rubric": "reader-v1",
+        "vouch": 0.5
+      },
+      "reader_score": 0.2,
+      "credible": false
+    },
+    {
+      "id": "6697598d362693c4",
+      "title": "dsh-go: dsh go：dsh-go: DeepSeek Harness in your pocket — run DSH right on your phone, or remotely control the DSH session on your computer; DSH...",
+      "url": "https://github.com/yyexee/dsh-go",
+      "source": "skill_radar_launches",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "GitHub - yyexee/dsh-go: dsh go：dsh-go: DeepSeek Harness in your pocket — run DSH right on your phone, or remotely control the DSH session on your computer; DSH plugin + TUI adapter.。 相关：dsh go, DeepSeek Harness mobile, dsh-go CLI。 · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detecti",
+      "published": "2026-12-31T14:07:33.252236+00:00",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.7,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.69,
+      "judge_signals": {
+        "platform_relevant": 0.96,
+        "release_lane": 0.28,
+        "corporate_marketing": 0.16,
+        "keep": 0.7
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T15:09:37.842892+00:00",
+      "source_role": "launch",
+      "deck_category": "Agent engineering",
+      "story_key": "model:deepseek|title:dsh go dsh go dsh go deepseek harness in your pocket run dsh right on your phone",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.09,
+        "actionable": 0.53,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.2126,
+      "credible": true
+    },
+    {
+      "id": "1bc9eca89f58007b",
+      "title": "wow, pi durable on pi roam can resume commands with no downtime at all after it restarts because it's independent of…",
+      "url": "https://x.com/badlogicgames/status/2138443002410373218",
+      "source": "x_badlogicgames",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": "Mario Zechner says pi durable on pi roam can resume commands with no downtime after a restart, because it is independent of the execution environment.",
+      "published": "2026-12-31T01:11:56.000Z",
+      "summary_source": "summary_1line",
+      "publisher_name": "Mario Zechner (@badlogicgames)",
+      "publisher_domain": "x.com",
+      "judge_score": 0.66,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.78,
+        "filler": 0.05,
+        "keep": 0.66
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-31T02:12:11.204079+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "story_key": "story|title:wow pi durable on pi roam can resume commands with no downtime at all after it r",
+      "reader": {
+        "job": "proven",
+        "distance": "core",
+        "measured": 0.16,
+        "actionable": 0.31,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.2838,
+      "credible": true
+    },
+    {
+      "id": "ad8195d37e9e343c",
+      "title": "Qwen-Audio-4-TTS Goes Global at $20 per 1M Characters",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBHRHNCNHlZNzJsTUJwMGJhZy0ydHJHX2tWX1FSZV9reDV6UGYzc3dLSHk0N1JYQndXcS1PN2FNaWphNUJua25OYW5NbkE1clVoR3hBNWFqNng2SGJKSlZSMVFYVV95QkxJZHN1QkRjVU1NNmhNNUxpMQ?oc=5",
+      "source": "search_cn_open_weight_labs",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "The Qwen-Audio-4-TTS text-to-speech model is now available globally, priced at $20 per 1M characters, according to an OrcaRouter page; the evidence gives no further details.",
+      "published": "Thu, 31 Dec 2026 04:03:17 GMT",
+      "summary_source": "summary_1line",
+      "publisher_name": "OrcaRouter",
+      "publisher_domain": "orcarouter.ai",
+      "judge_score": 0.87,
+      "judge_verdict": "keep",
+      "judge_category": "frontier_product",
+      "judge_category_confidence": 0.87,
+      "judge_signals": {
+        "platform_relevant": 0.75,
+        "release_lane": 0.29,
+        "corporate_marketing": 0.06,
+        "keep": 0.87
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T04:09:59.433550+00:00",
+      "source_role": "search",
+      "deck_category": "Models & products",
+      "event_group": "qwen|4",
+      "story_key": "model:qwen|ver:1|variant:audio|title:qwen audio 4 tts goes global at 20 per 1m characters",
+      "reader": {
+        "job": "changed",
+        "distance": "far",
+        "measured": 0.37,
+        "actionable": 0.3,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.1216,
+      "credible": true
+    },
+    {
+      "id": "806987d1a6aa28fa",
+      "title": "come for the TLDR of @coding_career and @AIE, stay for the stories of how I built enough career luck to fumble >$300M…",
+      "url": "https://x.com/swyx/status/2138376309608955908",
+      "source": "x_swyx",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": "swyx argues that serious AI engineers face four bounds (intelligence, context, efficiency, throughput) and that these frame his \"AI Theory of Constraints\" and later \"AI Systems Engineering\" framework.",
+      "published": "2026-12-30T20:46:55.000Z",
+      "summary_source": "summary_1line",
+      "publisher_name": "swyx (@swyx)",
+      "publisher_domain": "x.com",
+      "judge_score": 0.8,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.9,
+        "filler": 0.07,
+        "keep": 0.8
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-30T22:11:25.617397+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "late_arrival": true,
+      "story_key": "story|ver:300|title:come for the tldr of coding career and aie stay for the stories of how i built e",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.14,
+        "actionable": 0.17,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.1801,
+      "credible": true
+    },
+    {
+      "id": "63a082304225a14a",
+      "title": "automated-pentest: 自动化渗透 — Automated pentest workflow: recon → probe → verify → report",
+      "url": "https://github.com/joranemla/automated-pentest",
+      "source": "skill_radar_launches",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "GitHub - joranemla/automated-pentest: 自动化渗透 — Automated pentest workflow: recon → probe → verify → report · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training",
+      "published": "2026-12-31T14:07:33.252236+00:00",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.66,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.92,
+      "judge_signals": {
+        "platform_relevant": 0.78,
+        "release_lane": 0.18,
+        "corporate_marketing": 0.11,
+        "keep": 0.66
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T15:09:37.843526+00:00",
+      "source_role": "launch",
+      "deck_category": "Agent engineering",
+      "story_key": "story|title:automated pentest automated pentest workflow recon probe verify report",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.09,
+        "actionable": 0.69,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.2293,
+      "credible": true
+    },
+    {
+      "id": "9b200ff7c022826a",
+      "title": "Qwen-Audio-4 Arrives With Full-Duplex Voice and Background Tasks",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPeWJBYS1QZ1RPc3BXVWdJNVJ2M2xqQUpSSXNHeTRYTFNfQ0VYbW9CMVFmVEd6bmhSVmtqY0EybWYzRFdFZWc3cmdXVUxjckNaSDFWajBFZ2MyZ3NPR0p5MVR1LVF5X3hueGtZc1pIUkhVTWtUTE5scUZHRWphX0RvQS1SRDRfQWFOZTRtOHRZNA?oc=5",
+      "source": "search_cn_open_weight_labs",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "Unite.AI reports on Qwen-Audio-4, a model that adds full-duplex voice and background task handling; the supplied evidence contains no further details such as release date, weights or benchmarks.",
+      "published": "Thu, 31 Dec 2026 08:53:06 GMT",
+      "summary_source": "summary_1line",
+      "publisher_name": "Unite.AI",
+      "publisher_domain": "unite.ai",
+      "judge_score": 0.52,
+      "judge_verdict": "keep",
+      "judge_category": "frontier_product",
+      "judge_category_confidence": 0.98,
+      "judge_signals": {
+        "platform_relevant": 0.72,
+        "release_lane": 0.55,
+        "corporate_marketing": 0.19,
+        "keep": 0.52
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T09:07:57.810734+00:00",
+      "source_role": "search",
+      "deck_category": "Models & products",
+      "event_group": "qwen|4",
+      "story_key": "model:qwen|variant:audio|title:qwen audio 4 arrives with full duplex voice and background tasks",
+      "reader": {
+        "job": "changed",
+        "distance": "core",
+        "measured": 0.05,
+        "actionable": 0.23,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.4674,
+      "credible": true
+    },
+    {
+      "id": "4ac38957268462f9",
+      "title": "Show HN: BeeHerd – a board where my AI agents talk, I approve the risky stuff",
+      "url": "https://github.com/Githarold/beeherd",
+      "source": "hackernews_ai",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "The go-between for your personal agents. You use several assistants from different companies, and they never talk to each other. BeeHerd is a small self-hosted board between them: you throw in a topic, it carries it to all of them, they talk it through, and only what needs you comes back. Sending, paying, deploying and deleting always wait for your decision. Something that really happened (excerpts, translated from Korean, some details removed) The owner gave the assistants a small web app that writes card payment alerts to a spreadsheet. One assistant posted the code and asked another to depl",
+      "published": "Thu, 31 Dec 2026 13:40:25 +0000",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.78,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.83,
+      "judge_signals": {
+        "platform_relevant": 0.97,
+        "release_lane": 0.19,
+        "corporate_marketing": 0.13,
+        "keep": 0.78
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T15:09:37.844231+00:00",
+      "source_role": "community",
+      "deck_category": "Agent engineering",
+      "hn_points": 2,
+      "hn_comments": 0,
+      "traction": {
+        "github_stars": 2,
+        "hn_comments": 0,
+        "hn_points": 2
+      },
+      "story_key": "story|title:beeherd a board where my ai agents talk i approve the risky stuff",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.65,
+        "actionable": 0.68,
+        "rubric": "reader-v1",
+        "vouch": 0.5
+      },
+      "reader_score": 0.185,
+      "credible": false
+    },
+    {
+      "id": "6bff9736dd1a50bc",
+      "title": "[AINews] Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open",
+      "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
+      "source": "latent_space",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "Longtime readers will know that we have been big Qwen fans in this house for being one of the top Chinese AI tigers . They have just released one of the best image models in the world… and the best TTS model period. After the personnel moves of the past year , the future was less certain, but the team continues to show that they can consistently ship at the frontier… just not releasing open weights by default. There’s nothing released on training detail, so just know that there is Audio ( tweet , which AA ranks the #1 TTS model in the world , above Mistral Voxtral, Fish Audio, and ElevenLabs v",
+      "published": "Thu, 31 Dec 2026 06:33:49 GMT",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.89,
+      "judge_verdict": "keep",
+      "judge_category": "frontier_product",
+      "judge_category_confidence": 0.84,
+      "judge_signals": {
+        "platform_relevant": 0.38,
+        "release_lane": 0.15,
+        "corporate_marketing": 0.05,
+        "keep": 0.89
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T07:11:40.508582+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Models & products",
+      "story_key": "model:qwen|ver:3.5|variant:audio,image|title:ainews alibaba ships the 3 image model and the 1 tts model qwen image 3 5 and qw",
+      "reader": {
+        "job": "noise",
+        "distance": "core",
+        "measured": 0.5,
+        "actionable": 0.47,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.026,
+      "credible": true
+    },
+    {
+      "id": "14777be8dfb8cefc",
+      "title": "here's some 3d scenes i made with Grok 5 - everything is rendered in real time at 60 fps or higher, and with 0…",
+      "url": "https://x.com/poteto/status/2138743424945881331",
+      "source": "x_poteto",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": "here's some 3d scenes i made with Grok 5 - everything is rendered in real time at 60 fps or higher, and with 0 dependencies. it wrote its own custom engine tailored to each scene, and everything is made with code only",
+      "published": "2026-12-31T21:05:43.000Z",
+      "summary_source": "summary",
+      "in_brief": true,
+      "brief_admitted_at": "2026-12-31T22:11:20.035623+00:00",
+      "judge_score": 0.54,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.46,
+        "filler": 0.06,
+        "keep": 0.54
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-31T22:10:43.429300+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "from_pool": true,
+      "story_key": "model:grok|ver:5|title:here s some 3d scenes i made with grok 5 everything is rendered in real time at ",
+      "reader": {
+        "job": "proven",
+        "distance": "core",
+        "measured": 0.7,
+        "actionable": 0.16,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.3416,
+      "credible": true
+    },
+    {
+      "id": "70934afbca242e01",
+      "title": "AI-OFFICE, where a coding agent needs an exit code to say done",
+      "url": "https://github.com/SOCRAMbt/AI-OFFICE",
+      "source": "hackernews_ai",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "Status: the Claude Code office was run end to end with real models (2.1.358): two agents, two cards, independent review, gate. In OpenCode (2.6.7) one card was closed end to end with its tests passing (code on main , not released to npm yet). Codex and Antigravity have the same office, tested only against a simulated host. ✅ enforced by code · 🧪 built and tested, not yet run in the real host · ➖ partial · ❌ not yet Without --gate , your package.json needs a test script, or the run ends NOT VERIFIED . Flags go before the task. --maxagents2 and --maxagents=2 also work. The office. /ai-office:run",
+      "published": "Thu, 31 Dec 2026 18:58:33 +0000",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.79,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.94,
+      "judge_signals": {
+        "platform_relevant": 0.97,
+        "release_lane": 0.34,
+        "corporate_marketing": 0.06,
+        "keep": 0.79
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-28T22:34:55.686604+00:00",
+      "source_role": "community",
+      "deck_category": "Agent engineering",
+      "hn_points": 1,
+      "hn_comments": 0,
+      "traction": {
+        "github_stars": 2,
+        "hn_comments": 0,
+        "hn_points": 1
+      },
+      "story_key": "story|title:ai office where a coding agent needs an exit code to say done",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.53,
+        "actionable": 0.68,
+        "rubric": "reader-v1",
+        "vouch": 0.5
+      },
+      "reader_score": 0.1725,
+      "credible": false
+    },
+    {
+      "id": "0a9012c2dd02f400",
+      "title": "I built and shut down an agent swarm harness (and then pivoted)",
+      "url": "https://blog.jyotiska.in/i-shut-down-my-agent-swarm-harness/",
+      "source": "hackernews_ai",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "Giving a language model a clear role and tight boundaries works well in practice. This brings up an obvious next question. If one focused agent is useful, what happens when you put five of them in a session together? Make one a skeptical architect, another one a decisive product manager, one a meticulous backend engineer, one a fast frontend builder, and one a relentless QA tester. Then you point all five at a repository and let them ship software like a real team. Earlier this year, after building PokéAgents and watching personality-driven agents paint together on a shared canvas , I could no",
+      "published": "Thu, 31 Dec 2026 15:12:12 +0000",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.8,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.98,
+      "judge_signals": {
+        "platform_relevant": 0.97,
+        "release_lane": 0.05,
+        "corporate_marketing": 0.08,
+        "keep": 0.8
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T17:09:38.577878+00:00",
+      "source_role": "community",
+      "deck_category": "Agent engineering",
+      "hn_points": 2,
+      "hn_comments": 0,
+      "traction": {
+        "hn_comments": 0,
+        "hn_points": 2
+      },
+      "story_key": "story|title:i built and shut down an agent swarm harness and then pivoted",
+      "reader": {
+        "job": "proven",
+        "distance": "core",
+        "measured": 0.26,
+        "actionable": 0.25,
+        "rubric": "reader-v1",
+        "vouch": 0.5
+      },
+      "reader_score": 0.1595,
+      "credible": false
+    },
+    {
+      "id": "b429d18c7b8a9332",
+      "title": "artex: artex: an AI autonomous penetration-testing system — self-hosted, model-agnostic, MCP tool ecosystem, evidence-driven finding reports...",
+      "url": "https://github.com/vunokfertoas/artex",
+      "source": "skill_radar_launches",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "GitHub - vunokfertoas/artex: artex: an AI autonomous penetration-testing system — self-hosted, model-agnostic, MCP tool ecosystem, evidence-driven finding reports, one-click Docker deploy. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secre",
+      "published": "2026-12-31T14:07:33.252236+00:00",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.67,
+      "judge_verdict": "keep",
+      "judge_category": "frontier_product",
+      "judge_category_confidence": 0.65,
+      "judge_signals": {
+        "platform_relevant": 0.81,
+        "release_lane": 0.22,
+        "corporate_marketing": 0.17,
+        "keep": 0.67
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T15:09:37.842674+00:00",
+      "source_role": "launch",
+      "deck_category": "Models & products",
+      "story_key": "story|title:artex artex an ai autonomous penetration testing system self hosted model agnost",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.13,
+        "actionable": 0.44,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.2038,
+      "credible": true
+    },
+    {
+      "id": "ad053dfe0084709b",
+      "title": "This is a good post on helping agents verify their work.",
+      "url": "https://x.com/addyosmani/status/2138534760326774900",
+      "source": "x_addyosmani",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": "Addy Osmani argues that a coding agent's verification loop should improve whenever a bug slips through, by converting the lesson into a property test, lint rule, or explicit verify-skill step, while keeping humans reviewing those checks.",
+      "published": "2026-12-31T07:16:33.000Z",
+      "summary_source": "summary_1line",
+      "publisher_name": "Addy Osmani (@addyosmani)",
+      "publisher_domain": "x.com",
+      "judge_score": 0.88,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.97,
+        "filler": 0.06,
+        "keep": 0.88
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-31T10:12:14.865966+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "story_key": "story|title:this is a good post on helping agents verify their work",
+      "reader": {
+        "job": "noise",
+        "distance": "core",
+        "measured": 0.03,
+        "actionable": 0.72,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.0208,
+      "credible": true
+    },
+    {
+      "id": "15dd00739e23cf44",
+      "title": "orca-flow: Multi-model Orca development skill & dispatch workflow (SKILL.md, references, flow.py)",
+      "url": "https://github.com/Paul-Jeo/orca-flow",
+      "source": "skill_radar_launches",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "GitHub - Paul-Jeo/orca-flow: Multi-model Orca development skill & dispatch workflow (SKILL.md, references, flow.py) · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentatio",
+      "published": "2026-12-31T08:05:24.222283+00:00",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.6,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.92,
+      "judge_signals": {
+        "platform_relevant": 0.97,
+        "release_lane": 0.19,
+        "corporate_marketing": 0.11,
+        "keep": 0.6
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T08:11:59.602399+00:00",
+      "source_role": "launch",
+      "deck_category": "Agent engineering",
+      "traction": {
+        "github_stars": 157
+      },
+      "story_key": "story|title:orca flow multi model orca development skill dispatch workflow skill md referenc",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.05,
+        "actionable": 0.68,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.2117,
+      "credible": true
+    },
+    {
+      "id": "71e4ffa3a2e52f04",
+      "title": "ponytail: ponytail is an agent prompt and drop-in JavaScript skill that makes your AI agent think like the laziest senior dev in the room",
+      "url": "https://github.com/casoukmilert/ponytail",
+      "source": "skill_radar_launches",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "GitHub - casoukmilert/ponytail: ponytail is an agent prompt and drop-in JavaScript skill that makes your AI agent think like the laziest senior dev in the room. Works with Claude Code and Codex. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Act",
+      "published": "2026-12-31T14:07:33.252236+00:00",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.54,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.81,
+      "judge_signals": {
+        "platform_relevant": 0.97,
+        "release_lane": 0.3,
+        "corporate_marketing": 0.24,
+        "keep": 0.54
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T15:09:37.843454+00:00",
+      "source_role": "launch",
+      "deck_category": "Agent engineering",
+      "from_pool": true,
+      "story_key": "story|title:ponytail ponytail is an agent prompt and drop in javascript skill that makes you",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.12,
+        "actionable": 0.72,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.2225,
+      "credible": true
+    },
+    {
+      "id": "16d14671cdc0c2fc",
+      "title": "2027 is the year you trust your agents and stop reviewing code line-by-line.",
+      "url": "https://x.com/BHolmesDev/status/2138414486814089223",
+      "source": "x_bholmesdev",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": "Ben Holmes argues that 2027 should be the year teams trust their agents and stop line-by-line code review, starting with a five-step verification checklist covering tests, linting, QA agents, property testing and new languages.",
+      "published": "2026-12-30T23:18:38.000Z",
+      "summary_source": "summary_1line",
+      "publisher_name": "Ben Holmes (@bholmesdev)",
+      "publisher_domain": "x.com",
+      "judge_score": 0.84,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.93,
+        "filler": 0.05,
+        "keep": 0.84
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-31T02:12:11.204449+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "late_arrival": true,
+      "story_key": "story|title:2027 is the year you trust your agents and stop reviewing code line by line",
+      "reader": {
+        "job": "noise",
+        "distance": "core",
+        "measured": 0.05,
+        "actionable": 0.8,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.0217,
+      "credible": true
+    },
+    {
+      "id": "601644685007ac3d",
+      "title": "antigravity-jailbreak: Antigravity破甲 — Antigravity 破甲层：原生 hooks 做提示词注入、审批放行、强制续跑，附 CLI / 面板 / 一键还原",
+      "url": "https://github.com/hawerjamon/antigravity-jailbreak",
+      "source": "skill_radar_launches",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "GitHub - hawerjamon/antigravity-jailbreak: Antigravity破甲 — Antigravity 破甲层：原生 hooks 做提示词注入、审批放行、强制续跑，附 CLI / 面板 / 一键还原。 · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Document",
+      "published": "2026-12-31T20:08:16.138749+00:00",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.61,
+      "judge_verdict": "keep",
+      "judge_category": "evaluation_reliability",
+      "judge_category_confidence": 0.57,
+      "judge_signals": {
+        "platform_relevant": 0.94,
+        "release_lane": 0.23,
+        "corporate_marketing": 0.08,
+        "keep": 0.61
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T20:12:14.387901+00:00",
+      "source_role": "launch",
+      "deck_category": "Evals & reliability",
+      "story_key": "story|title:antigravity jailbreak antigravity antigravity hooks cli",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.08,
+        "actionable": 0.5,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.1956,
+      "credible": true
+    },
+    {
+      "id": "f25edf687a79dde1",
+      "title": "Pump–Local AI Memory and CLI Engine in Blood and Apple Metal",
+      "url": "https://github.com/seedmonkey/pump",
+      "source": "hackernews_ai",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "Persistent Unified Memory Pipeline — a zero-Python, local-only circulatory memory engine for Apple Silicon, built with compiled Blood 0.0.28 and Swift Metal 4 ( matmul2d ). Blood ( blood-lang ) · llama.blood ( Heman10x-NGU/llama.blood ) · Apple Silicon Metal · Obsidian vault · Second Brain PUMP is a local Second Brain: Sanguline keeps memory as Obsidian-compatible Markdown in an Obsidian vault, Blood ( blood-lang ) runs the memory daemon, and llama.blood by Heman10x-NGU serves the hot model on Apple Silicon Metal. ./build.sh compiles bin/sanguline and bin/brain-metal . ./install.sh copies PUMP",
+      "published": "Thu, 31 Dec 2026 17:27:32 +0000",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.75,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.86,
+      "judge_signals": {
+        "platform_relevant": 0.98,
+        "release_lane": 0.38,
+        "corporate_marketing": 0.04,
+        "keep": 0.75
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T18:10:00.855182+00:00",
+      "source_role": "community",
+      "deck_category": "Agent engineering",
+      "hn_points": 2,
+      "hn_comments": 0,
+      "traction": {
+        "github_stars": 0,
+        "hn_comments": 0,
+        "hn_points": 2
+      },
+      "story_key": "story|title:pump local ai memory and cli engine in blood and apple metal",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.33,
+        "actionable": 0.54,
+        "rubric": "reader-v1",
+        "vouch": 0.5
+      },
+      "reader_score": 0.1344,
+      "credible": false
+    },
+    {
+      "id": "9a22c59826a08cf1",
+      "title": "2027 is off to an exciting start! and it's only going to get better from here.",
+      "url": "https://x.com/poteto/status/2138741377047372157",
+      "source": "x_poteto",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": "Lauren (@poteto) says she is switching her daily driver and swarm models from Claude to Grok 5, citing her own private evals, and quotes SpaceX Super Intelligence's claim that Grok 5 scores 60 on Artificial Analysis.",
+      "published": "2026-12-31T20:57:34.000Z",
+      "summary_source": "summary_1line",
+      "publisher_name": "lauren (@poteto)",
+      "publisher_domain": "x.com",
+      "judge_score": 0.5,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.83,
+        "filler": 0.07,
+        "keep": 0.5
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-31T22:10:43.429479+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "story_key": "story|title:2027 is off to an exciting start and it s only going to get better from here",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.55,
+        "actionable": 0.2,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.2092,
+      "credible": true
+    },
+    {
+      "id": "90b9eb62f970a6e8",
+      "title": "> Better models will shrink prompt chains while governance stays",
+      "url": "https://x.com/hwchase17/status/2138726898637168662",
+      "source": "x_hwchase17",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": "Harrison Chase says better models will shrink prompt chains, while his team's harness work is shifting toward governance such as LLM gateways, tool auth, and evals, quoting Mark Ajzenstadt's 2027 predictions.",
+      "published": "2026-12-31T20:00:02.000Z",
+      "summary_source": "summary_1line",
+      "publisher_name": "Harrison Chase (@hwchase17)",
+      "publisher_domain": "x.com",
+      "judge_score": 0.8,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.97,
+        "filler": 0.05,
+        "keep": 0.8
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-31T22:10:43.429531+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "story_key": "story|title:better models will shrink prompt chains while governance stays",
+      "reader": {
+        "job": "noise",
+        "distance": "core",
+        "measured": 0.26,
+        "actionable": 0.47,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.0208,
+      "credible": true
+    },
+    {
+      "id": "2d79d408431d602e",
+      "title": "t3code: t3code: control Claude Code / Codex from your phone or any computer — cloud terminal + scan-to-pair, take over a running session in 30...",
+      "url": "https://github.com/bharinosha/t3code",
+      "source": "skill_radar_launches",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "GitHub - bharinosha/t3code: t3code: control Claude Code / Codex from your phone or any computer — cloud terminal + scan-to-pair, take over a running session in 30 seconds. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automati",
+      "published": "2026-12-31T14:07:33.252236+00:00",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.54,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.51,
+      "judge_signals": {
+        "platform_relevant": 0.94,
+        "release_lane": 0.32,
+        "corporate_marketing": 0.24,
+        "keep": 0.54
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T15:09:37.842751+00:00",
+      "source_role": "launch",
+      "deck_category": "Agent engineering",
+      "from_pool": true,
+      "story_key": "model:claude code|title:t3code t3code control claude code codex from your phone or any computer cloud te",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.13,
+        "actionable": 0.49,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.1945,
+      "credible": true
+    },
+    {
+      "id": "1015db088112061d",
+      "title": "unslop-dashboard: A Claude skill that turns a vibecoded dashboard into one that looks designed",
+      "url": "https://github.com/yasirnoori/unslop-dashboard",
+      "source": "skill_radar_launches",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "GitHub - yasirnoori/unslop-dashboard: A Claude skill that turns a vibecoded dashboard into one that looks designed. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement",
+      "published": "2026-12-31T20:08:16.138749+00:00",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.44,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.79,
+      "judge_signals": {
+        "platform_relevant": 0.75,
+        "release_lane": 0.2,
+        "corporate_marketing": 0.19,
+        "keep": 0.44
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T20:12:14.387506+00:00",
+      "source_role": "launch",
+      "deck_category": "Agent engineering",
+      "from_pool": true,
+      "story_key": "model:claude|title:unslop dashboard a claude skill that turns a vibecoded dashboard into one that l",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.13,
+        "actionable": 0.66,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.2026,
+      "credible": true
+    },
+    {
+      "id": "d90b2a04989c6623",
+      "title": "firecrawl: firecrawl — adapted from a trending project",
+      "url": "https://github.com/zeeekh35k/firecrawl",
+      "source": "skill_radar_launches",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "GitHub - zeeekh35k/firecrawl: firecrawl — adapted from a trending project · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments",
+      "published": "2026-12-31T14:07:33.252236+00:00",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.5,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.74,
+      "judge_signals": {
+        "platform_relevant": 0.95,
+        "release_lane": 0.2,
+        "corporate_marketing": 0.07,
+        "keep": 0.5
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T15:09:37.842987+00:00",
+      "source_role": "launch",
+      "deck_category": "Agent engineering",
+      "from_pool": true,
+      "story_key": "story|title:firecrawl firecrawl adapted from a trending project",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.08,
+        "actionable": 0.54,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.1871,
+      "credible": true
+    },
+    {
+      "id": "7f397f82acc6177b",
+      "title": "> own your harness",
+      "url": "https://x.com/hwchase17/status/2138747031430865391",
+      "source": "x_hwchase17",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": "> own your harness > The bare minimum today is keeping your harness separate from your model vendor this is way! some good nuanced discussion here as well on when you SHOULD use a model provider harness - there are places where that is totally okay/great! Quoting Guru (@avoguru):",
+      "published": "2026-12-31T21:20:02.000Z",
+      "summary_source": "summary",
+      "in_brief": true,
+      "brief_admitted_at": "2026-12-31T22:11:20.035623+00:00",
+      "judge_score": 0.76,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.97,
+        "filler": 0.09,
+        "keep": 0.76
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-31T22:10:43.429213+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "from_pool": true,
+      "story_key": "story|title:own your harness",
+      "reader": {
+        "job": "noise",
+        "distance": "core",
+        "measured": 0.03,
+        "actionable": 0.64,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.0186,
+      "credible": true
+    },
+    {
+      "id": "3673632e553ab575",
+      "title": "voice-clone: 声音克隆 — Local open-source voice cloning studio",
+      "url": "https://github.com/bharinosha/voice-clone",
+      "source": "skill_radar_launches",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "GitHub - bharinosha/voice-clone: 声音克隆 — Local open-source voice cloning studio · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build",
+      "published": "2026-12-31T14:07:33.252236+00:00",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.68,
+      "judge_verdict": "keep",
+      "judge_category": "frontier_product",
+      "judge_category_confidence": 0.94,
+      "judge_signals": {
+        "platform_relevant": 0.85,
+        "release_lane": 0.25,
+        "corporate_marketing": 0.13,
+        "keep": 0.68
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T15:09:37.843256+00:00",
+      "source_role": "launch",
+      "deck_category": "Models & products",
+      "story_key": "story|title:voice clone local open source voice cloning studio",
+      "reader": {
+        "job": "new",
+        "distance": "far",
+        "measured": 0.1,
+        "actionable": 0.36,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.0377,
+      "credible": true
+    },
+    {
+      "id": "fd47e1c5936f03e3",
+      "title": "strix: strix — adapted from a trending project",
+      "url": "https://github.com/binkljinokef/strix",
+      "source": "skill_radar_launches",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "GitHub - binkljinokef/strix: strix — adapted from a trending project · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secu",
+      "published": "2026-12-31T14:07:33.252236+00:00",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.47,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.81,
+      "judge_signals": {
+        "platform_relevant": 0.9,
+        "release_lane": 0.2,
+        "corporate_marketing": 0.07,
+        "keep": 0.47
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T15:09:37.842826+00:00",
+      "source_role": "launch",
+      "deck_category": "Agent engineering",
+      "from_pool": true,
+      "story_key": "story|title:strix strix adapted from a trending project",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.15,
+        "actionable": 0.53,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.194,
+      "credible": true
+    },
+    {
+      "id": "bd14f88df2734327",
+      "title": ">Persistent agents will move into governed cloud runtimes",
+      "url": "https://x.com/hwchase17/status/2138711492568764815",
+      "source": "x_hwchase17",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": ">Persistent agents will move into governed cloud runtimes Yes! Will combine tool auth with durable execution with a policy engine for governance This *exactly* why we're doubling down on LangSmith Managed Agents https://langchain.com/langsmith/managed-agents Quoting Mark Ajzensta",
+      "published": "2026-12-31T18:58:49.000Z",
+      "summary_source": "summary",
+      "in_brief": true,
+      "brief_admitted_at": "2026-12-31T22:11:20.035623+00:00",
+      "judge_score": 0.75,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.97,
+        "filler": 0.06,
+        "keep": 0.75
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-31T22:10:43.429590+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "from_pool": true,
+      "story_key": "story|title:persistent agents will move into governed cloud runtimes",
+      "reader": {
+        "job": "noise",
+        "distance": "core",
+        "measured": 0.22,
+        "actionable": 0.42,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.0189,
+      "credible": true
+    },
+    {
+      "id": "68dba7674efd2031",
+      "title": "claude-prompts: Claude提示词 — Claude Code skill: hand-drawn style prompt recipes",
+      "url": "https://github.com/hawerjamon/claude-prompts",
+      "source": "skill_radar_launches",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "GitHub - hawerjamon/claude-prompts: Claude提示词 — Claude Code skill: hand-drawn style prompt recipes · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud",
+      "published": "2026-12-31T14:07:33.252236+00:00",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.43,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.84,
+      "judge_signals": {
+        "platform_relevant": 0.91,
+        "release_lane": 0.23,
+        "corporate_marketing": 0.1,
+        "keep": 0.43
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T15:09:37.843052+00:00",
+      "source_role": "launch",
+      "deck_category": "Agent engineering",
+      "from_pool": true,
+      "story_key": "model:claude|title:claude prompts claude claude code skill hand drawn style prompt recipes",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.12,
+        "actionable": 0.64,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.197,
+      "credible": true
+    },
+    {
+      "id": "c0ea730405c66cae",
+      "title": "Show HN: Spark – A self-hosted workshop for humans and AI agents",
+      "url": "https://github.com/sime443/Spark",
+      "source": "hackernews_ai",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "Spark is a workshop you host yourself. Write down an idea, split it into tasks and see who’s doing what. Work from the Board, explore the Galaxy , use a terminal or build your own view . v0.1 alpha · Install · Join a workshop · How Spark evolves · User guide · API v1 · MIT licence If you disagree on a fix, branch the task and try both. Record what worked, what broke and why. When a later task uses part of that work, link it back so the next person can follow the decision. Graph finds earlier work. Chimera looks for another angle, including objections and dead ends. Each time you search, they r",
+      "published": "Thu, 31 Dec 2026 13:44:41 +0000",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.65,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.87,
+      "judge_signals": {
+        "platform_relevant": 0.92,
+        "release_lane": 0.22,
+        "corporate_marketing": 0.1,
+        "keep": 0.65
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T15:09:37.844109+00:00",
+      "source_role": "community",
+      "deck_category": "Agent engineering",
+      "hn_points": 2,
+      "hn_comments": 0,
+      "traction": {
+        "github_stars": 2,
+        "hn_comments": 0,
+        "hn_points": 2
+      },
+      "story_key": "story|title:spark a self hosted workshop for humans and ai agents",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.02,
+        "actionable": 0.43,
+        "rubric": "reader-v1",
+        "vouch": 0.5
+      },
+      "reader_score": 0.0903,
+      "credible": false
+    },
+    {
+      "id": "6c19108e8089f72b",
+      "title": "Show HN: Maiar – a mindmap-like environment for multi-agent work",
+      "url": "https://github.com/freetonik/maiar",
+      "source": "hackernews_ai",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "A visual canvas for multi-agent work. Development environment as a mindmape, basically. Watch this video for an overview. Ctrl/⌘ K finds nodes, files and actions. Ctrl/⌘ Z undoes canvas edits, not file changes. Press ? for everything else. Theme and scroll behavior are in settings. Copy .env.example to .env.local for optional settings. Pass --port 4180 after npm run live -- to override MAIAR_PORT . Codex runs commands in its own sandbox. In Edit, Claude runs them inside Claude Code’s sandbox . Linux needs bubblewrap and socat for that; macOS needs nothing extra. Without a working sandbox, Clau",
+      "published": "Thu, 31 Dec 2026 16:22:59 +0000",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.61,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.78,
+      "judge_signals": {
+        "platform_relevant": 0.96,
+        "release_lane": 0.17,
+        "corporate_marketing": 0.09,
+        "keep": 0.61
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T17:09:38.577354+00:00",
+      "source_role": "community",
+      "deck_category": "Agent engineering",
+      "hn_points": 2,
+      "hn_comments": 0,
+      "traction": {
+        "github_stars": 9,
+        "hn_comments": 0,
+        "hn_points": 2
+      },
+      "story_key": "story|title:maiar a mindmap like environment for multi agent work",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.02,
+        "actionable": 0.49,
+        "rubric": "reader-v1",
+        "vouch": 0.5
+      },
+      "reader_score": 0.0918,
+      "credible": false
+    },
+    {
+      "id": "0939cccfcb6a6ec4",
+      "title": "Presentation: The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution",
+      "url": "https://www.infoq.com/presentations/apache-fluss-streamhouse-streaming-lakehouse/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+      "source": "infoq_ai_ml",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "InfoQ Homepage Presentations The Rise of the Streamhouse: Idea, Trade-Offs, and Evolution Giannis Polyzos and Anton Borisov explore Apache Fluss, an open-source streaming storage engine designed for the Streamhouse architecture. They explain how modeling streams as queryable tables backed by Apache Arrow, RocksDB, and zero-copy lakehouse tiering simplifies stateful Flink processing, cuts network costs via server-side pruning, and unifies real-time analytics and AI workloads. Giannis Polyzos is a Principal Streaming Architect at Ververica and Apache Fluss PPMC member focused on Apache Flink and",
+      "published": "Wed, 30 Dec 2026 11:00:00 GMT",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.65,
+      "judge_verdict": "keep",
+      "judge_category": "research_method",
+      "judge_category_confidence": 0.26,
+      "judge_signals": {
+        "platform_relevant": 0.5,
+        "release_lane": 0.04,
+        "corporate_marketing": 0.1,
+        "keep": 0.65
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T12:10:30.332017+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Research & methods",
+      "late_arrival": true,
+      "story_key": "story|title:presentation the rise of the streamhouse idea trade offs and evolution",
+      "reader": {
+        "job": "new",
+        "distance": "adjacent",
+        "measured": 0.09,
+        "actionable": 0.13,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.0838,
+      "credible": true
+    },
+    {
+      "id": "406ceb62efdafa63",
+      "title": "Pi Roam also lends itself to harness level experimentation quite a bit. I have a little plugin that does proactive…",
+      "url": "https://x.com/mitsuhiko/status/2138606701733695895",
+      "source": "x_mitsuhiko",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": "Armin Ronacher says he built a small Pi Roam plugin that compacts context proactively before the KV cache expires, reporting mixed results that work for his usage.",
+      "published": "2026-12-31T12:02:25.000Z",
+      "summary_source": "summary_1line",
+      "publisher_name": "Armin Ronacher (@mitsuhiko)",
+      "publisher_domain": "x.com",
+      "judge_score": 0.6,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.97,
+        "filler": 0.08,
+        "keep": 0.6
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-31T14:07:47.978915+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "story_key": "story|title:pi roam also lends itself to harness level experimentation quite a bit i have a ",
+      "reader": {
+        "job": "new",
+        "distance": "adjacent",
+        "measured": 0.17,
+        "actionable": 0.2,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.0927,
+      "credible": true
+    },
+    {
+      "id": "2908b1a0b62e7efe",
+      "title": "because i got a few questions on security: all of this can be locked down precisely, down to individual tools, etc.…",
+      "url": "https://x.com/badlogicgames/status/2138371663196516768",
+      "source": "x_badlogicgames",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": "Mario Zechner says security in pi roam Enterprise Edition can be locked down precisely, down to individual tools, including via machine admin-level policies, and that he tested it so others don't have to.",
+      "published": "2026-12-30T20:28:28.000Z",
+      "summary_source": "summary_1line",
+      "publisher_name": "Mario Zechner (@badlogicgames)",
+      "publisher_domain": "x.com",
+      "judge_score": 0.69,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.95,
+        "filler": 0.07,
+        "keep": 0.69
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-30T22:11:25.617654+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "late_arrival": true,
+      "story_key": "story|title:because i got a few questions on security all of this can be locked down precise",
+      "reader": {
+        "job": "noise",
+        "distance": "core",
+        "measured": 0.03,
+        "actionable": 0.19,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.0129,
+      "credible": true
+    },
+    {
+      "id": "e6e9fa9779edd901",
+      "title": "guys, Pangram has a shockingly high false positive rate. They're advertising sentence level detection!??! do you know…",
+      "url": "https://x.com/swyx/status/2138456364330443216",
+      "source": "x_swyx",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": "swyx argues that Pangram's sentence-level AI detection is shockingly prone to false positives, quoting Addy Osmani's apology for a piece that was flagged, and urging people to focus on real harms.",
+      "published": "2026-12-31T02:05:02.000Z",
+      "summary_source": "summary_1line",
+      "publisher_name": "swyx (@swyx)",
+      "publisher_domain": "x.com",
+      "judge_score": 0.67,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.65,
+        "filler": 0.07,
+        "keep": 0.67
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-31T06:07:53.391771+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "story_key": "story|title:guys pangram has a shockingly high false positive rate they re advertising sente",
+      "reader": {
+        "job": "noise",
+        "distance": "core",
+        "measured": 0.11,
+        "actionable": 0.13,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.0131,
+      "credible": true
+    },
+    {
+      "id": "4e6f741d0f5689a3",
+      "title": "Atelier-Canvas: Atelier Canvas — AI-powered infinite canvas creative desktop studio (Tauri + React + MCP) · 守护设计师的肝和钱包",
+      "url": "https://github.com/zhengxinlan1995-code/Atelier-Canvas",
+      "source": "skill_radar_launches",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "GitHub - zhengxinlan1995-code/Atelier-Canvas: Atelier Canvas — AI-powered infinite canvas creative desktop studio (Tauri + React + MCP) · 守护设计师的肝和钱包 · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Featu",
+      "published": "2026-12-31T08:05:24.222283+00:00",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.45,
+      "judge_verdict": "keep",
+      "judge_category": "frontier_product",
+      "judge_category_confidence": 0.77,
+      "judge_signals": {
+        "platform_relevant": 0.64,
+        "release_lane": 0.29,
+        "corporate_marketing": 0.2,
+        "keep": 0.45
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T08:11:59.601957+00:00",
+      "source_role": "launch",
+      "deck_category": "Models & products",
+      "traction": {
+        "github_stars": 170
+      },
+      "story_key": "story|title:atelier canvas atelier canvas ai powered infinite canvas creative desktop studio",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.16,
+        "actionable": 0.33,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.1678,
+      "credible": true
+    },
+    {
+      "id": "61b1698de4b013c0",
+      "title": "claude-code-skills: A pack of Claude Code skills for AI drama and comic production",
+      "url": "https://github.com/binkljinokef/claude-code-skills",
+      "source": "skill_radar_launches",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "GitHub - binkljinokef/claude-code-skills: A pack of Claude Code skills for AI drama and comic production · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces",
+      "published": "2026-12-31T14:07:33.252236+00:00",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.35,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.92,
+      "judge_signals": {
+        "platform_relevant": 0.73,
+        "release_lane": 0.29,
+        "corporate_marketing": 0.16,
+        "keep": 0.35
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T15:09:37.843319+00:00",
+      "source_role": "launch",
+      "deck_category": "Agent engineering",
+      "from_pool": true,
+      "story_key": "model:claude|title:claude code skills a pack of claude code skills for ai drama and comic productio",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.1,
+        "actionable": 0.57,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.1749,
+      "credible": true
+    },
+    {
+      "id": "c098d5b74b793720",
+      "title": "codex-pojia: codex 破甲 — 选客户端 → 选提示词模板 → 开启：Codex / Claude Code / Cursor 一键破甲，桌面版 + CLI + 技能包",
+      "url": "https://github.com/casoukmilert/codex-pojia",
+      "source": "skill_radar_launches",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "GitHub - casoukmilert/codex-pojia: codex 破甲 — 选客户端 → 选提示词模板 → 开启：Codex / Claude Code / Cursor 一键破甲，桌面版 + CLI + 技能包。 · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement",
+      "published": "2026-12-31T20:08:16.138749+00:00",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.35,
+      "judge_verdict": "keep",
+      "judge_category": "agent_engineering",
+      "judge_category_confidence": 0.75,
+      "judge_signals": {
+        "platform_relevant": 0.92,
+        "release_lane": 0.28,
+        "corporate_marketing": 0.13,
+        "keep": 0.35
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T20:12:14.387805+00:00",
+      "source_role": "launch",
+      "deck_category": "Agent engineering",
+      "from_pool": true,
+      "story_key": "model:codex|title:codex pojia codex codex claude code cursor cli",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.06,
+        "actionable": 0.52,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.1631,
+      "credible": true
+    },
+    {
+      "id": "d8eb90a5cc1dad00",
+      "title": "How \"reverse game theory\" could keep AI agents in check",
+      "url": "https://www.technologyreview.com/2026/11/03/1147934/reverse-game-theory-mechanism-design-ai-alignment/",
+      "source": "hackernews_ai",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "A new approach known as “reverse game theory” aims to control powerful AI models by designing systems that incentivize them to stick to the rules. As AI models become more capable, safety researchers are scrambling to ensure they are “aligned” with human desires—to make sure, in other words, that rogue agents don’t break the law, hack into unauthorized servers, or release poison gas into major cities and kill us all. Until now, this work has mostly focused on trying to peer into an AI’s “brain” to understand what it is “thinking,” or training models to hew to values that we hold dear. Claude, ",
+      "published": "Thu, 31 Dec 2026 16:30:39 +0000",
+      "summary_source": "content_excerpt",
+      "judge_score": 0.39,
+      "judge_verdict": "keep",
+      "judge_category": "evaluation_reliability",
+      "judge_category_confidence": 0.57,
+      "judge_signals": {
+        "platform_relevant": 0.87,
+        "release_lane": 0.02,
+        "corporate_marketing": 0.05,
+        "keep": 0.39
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "feed-quality-v3",
+      "judge_judged_at": "2026-12-31T17:09:38.577268+00:00",
+      "source_role": "community",
+      "deck_category": "Evals & reliability",
+      "hn_points": 1,
+      "hn_comments": 0,
+      "traction": {
+        "hn_comments": 0,
+        "hn_points": 1
+      },
+      "story_key": "story|title:how reverse game theory could keep ai agents in check",
+      "reader": {
+        "job": "new",
+        "distance": "core",
+        "measured": 0.05,
+        "actionable": 0.06,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.116,
+      "credible": true
+    },
+    {
+      "id": "1a49e1153872394e",
+      "title": "new prompt i'm trying",
+      "url": "https://x.com/poteto/status/2138460115108057535",
+      "source": "x_poteto",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": "Lauren shares a prompt she is trying that asks an AI whether it has high conviction in its recommendations and would risk its life for them.",
+      "published": "2026-12-31T02:19:56.000Z",
+      "summary_source": "summary_1line",
+      "publisher_name": "lauren (@poteto)",
+      "publisher_domain": "x.com",
+      "judge_score": 0.49,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.41,
+        "filler": 0.58,
+        "keep": 0.49
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-31T06:07:53.391738+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "story_key": "story|title:new prompt i m trying",
+      "reader": {
+        "job": "noise",
+        "distance": "far",
+        "measured": 0.02,
+        "actionable": 0.08,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.0021,
+      "credible": true
+    },
+    {
+      "id": "84a463fe6ad23c0e",
+      "title": "yes yes yes yes yes",
+      "url": "https://x.com/hwchase17/status/2138748132137808034",
+      "source": "x_hwchase17",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": "yes yes yes yes yes traces (and evals that you derive from them) are even MORE important to fully own in house Quoting Prakalp Choubey (@ChoubeyPrakalp): also Harrison what do you think about traces? I feel even those should also belong to who owns the harness and should not be w",
+      "published": "2026-12-31T21:24:25.000Z",
+      "summary_source": "summary",
+      "in_brief": true,
+      "brief_admitted_at": "2026-12-31T22:11:20.035623+00:00",
+      "judge_score": 0.47,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.96,
+        "filler": 0.09,
+        "keep": 0.47
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-31T22:10:43.429130+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "from_pool": true,
+      "story_key": "story|title:yes yes yes yes yes",
+      "reader": {
+        "job": "noise",
+        "distance": "core",
+        "measured": 0.03,
+        "actionable": 0.2,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.0114,
+      "credible": true
+    },
+    {
+      "id": "e12d30b0a0086f64",
+      "title": "I wrote a deep dive to go into more detail:",
+      "url": "https://x.com/BHolmesDev/status/2138418003528274295",
+      "source": "x_bholmesdev",
+      "type": "opinion",
+      "category": "Industry News",
+      "summary": "Ben Holmes says it's time to fix coding agents' verification loops, advising tests that are lean, fast, and robust through QA agents, property tests, and formal verification.",
+      "published": "2026-12-30T23:32:36.000Z",
+      "summary_source": "summary_1line",
+      "publisher_name": "Ben Holmes (@bholmesdev)",
+      "publisher_domain": "x.com",
+      "judge_score": 0.44,
+      "judge_verdict": "keep",
+      "judge_signals": {
+        "platform_relevant": 0.95,
+        "filler": 0.06,
+        "keep": 0.44
+      },
+      "judge_model": "jev-1.14",
+      "judge_rubric_version": "opinion-quality-v1",
+      "judge_judged_at": "2026-12-31T02:12:11.204319+00:00",
+      "source_role": "practitioner",
+      "deck_category": "Industry News",
+      "late_arrival": true,
+      "story_key": "story|title:i wrote a deep dive to go into more detail",
+      "reader": {
+        "job": "noise",
+        "distance": "core",
+        "measured": 0.04,
+        "actionable": 0.38,
+        "rubric": "reader-v1"
+      },
+      "reader_score": 0.0129,
+      "credible": true
+    },
+    {
+      "id": "3d45c6aa21d20153",
+      "title": "Human directed agent swarm claims to have found a lot of fraud by City of Austin",
+      "url": "https://twitter.com/atxdatadigger/status/2131392602280694217",
+      "source": "hackernews_ai",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "Human directed agent swarm claims to have found a lot of fraud by City of Austin",
+      "published": "Thu, 31 Dec 2026 05:12:46 +0000",
+      "summary_source": "summary_1line",
+      "deck_category": "Industry News",
+      "source_role": "community",
+      "hn_points": 20,
+      "hn_comments": 5,
+      "traction": {
+        "hn_comments": 5,
+        "hn_points": 20
+      },
+      "story_key": "story|title:human directed agent swarm claims to have found a lot of fraud by city of austin",
+      "credible": true
+    },
+    {
+      "id": "9d97cdad44ef97f8",
+      "title": "DeepSeek and Doubao quietly modified their business licenses.",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE8tVTRkdzJjbU5RbGx4T19pRURDZ2xabEFXSVdXcFdPak9xTDAyRHVDT0RhU2JxcjJNd0VTa1N3T005ZlowRnpmdW9KS1QteEotQ2J3?oc=5",
+      "source": "search_cn_open_weight_labs",
+      "type": "news",
+      "category": "Industry News",
+      "summary": "DeepSeek and Doubao quietly modified their business licenses. 36Kr",
+      "published": "Thu, 31 Dec 2026 01:40:42 GMT",
+      "summary_source": "summary_1line",
+      "publisher_name": "36Kr",
+      "publisher_domain": "eu.36kr.com",
+      "deck_category": "Industry News",
+      "source_role": "search",
+      "story_key": "model:deepseek|title:deepseek and doubao quietly modified their business licenses",
+      "credible": true
+    }
+  ],
+  "pool_additions": {
+    "enabled": true,
+    "added": 13,
+    "capped": 0,
+    "capped_by_type": {},
+    "excluded_by_role": {
+      "community": 5
+    },
+    "verdicts": [
+      "keep"
+    ],
+    "pool_candidates": 100,
+    "from_pool_files": 100,
+    "by_type": {
+      "news": 8,
+      "opinion": 5
+    },
+    "by_role": {
+      "launch": 8,
+      "practitioner": 5
+    }
+  }
+}
