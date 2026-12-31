@@ -25377,6 +25377,18 @@
   "type": "news",
   "url": "https://github.com/citizenadam/kingbalancemusic"
  },
+ "6836790dd01b4025": {
+  "first_seen": "2026-12-31T14:06:18.336683+00:00",
+  "id": "6f297d80b1599823",
+  "published": "2026-12-30T18:49:49+00:00",
+  "sid": "6836790dd01b4025",
+  "source": "arxiv_cs_lg",
+  "summary": "Decay-based position encodings such as ALiBi and FoX favor nearby tokens by down-weighting distant ones. This recency bias aids language modeling and extrapolation beyond the training length, where rotation-based encodings such as RoPE fail. However, this bias also makes the model forget distant information, hurting recall at long contexts. At the other extreme, removing the position encoding entirely (NoPE) keeps every token reachable, but without any recency bias language modeling suffers. Neither approach suits every query token: some need local context, others need distant information. Since attention keeps every past token in the cache already, each query could set its own decay at read time. To do just that, we introduce Query-Dependent Decay (QDecay), a controller that sets the strength of the decay for each query: keeping it to favor recent tokens, or removing it entirely to recover NoPE. Applied to ALiBi, QDecay keeps perplexity stable through 16x the training length, where every other tested encoding degrades. On RULER recall tasks, it beats every baseline by at least 17 absolute points at 32K and 64K, and after context extension to 128K, it more than doubles the recall of the strongest baseline. These gains come at no cost at short context, where QDecay matches the best tested encodings and outperforms RoPE. QDecay adds under 0.1% parameters, and is fully compatible with fast FlashAttention-style algorithms. Our efficient kernels are available at https://github.com",
+  "summary_1line": "Researchers introduce QDecay, a controller that sets a per-query decay strength for attention, letting each query choose between recency bias and no decay, applied to ALiBi.",
+  "title": "Learning When to Forget at Long Contexts",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.49109v1"
+ },
  "6845db9e01455633": {
   "content_excerpt": "Release 0.181.0-alpha.15",
   "first_seen": "2026-12-24T03:05:47.921077+00:00",
@@ -39882,6 +39894,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.24182v1",
   "why_it_matters": "Matches feed focus: agentic, harness, eval."
+ },
+ "a41532fc45838732": {
+  "first_seen": "2026-12-31T14:06:18.336683+00:00",
+  "id": "406ceb62efdafa63",
+  "matched_topics": [
+   "harness"
+  ],
+  "published": "2026-12-31T12:02:25+00:00",
+  "sid": "a41532fc45838732",
+  "source": "x_mitsuhiko",
+  "summary": "Pi Roam also lends itself to harness level experimentation quite a bit. I have a little plugin that does proactive compaction before the KV cache expires. Results are mixed, but seem to work for my usage. It's definitely fun to play around with :)",
+  "summary_1line": "Armin Ronacher says he built a small Pi Roam plugin that compacts context proactively before the KV cache expires, reporting mixed results that work for his usage.",
+  "title": "Pi Roam also lends itself to harness level experimentation quite a bit. I have a little plugin that does proactive…",
+  "type": "opinion",
+  "url": "https://x.com/mitsuhiko/status/2138606701733695895",
+  "why_it_matters": "Matches feed focus: harness."
  },
  "a4186c9178b592b7": {
   "content_excerpt": "Your AI agent saves what it learns through a small API or MCP. It’s kept as a Planckstar cluster, with nodes, layers and links in 3D, so you can open it and see exactly what your agent knows. That’s a whole working session: the agent asks for what it needs, then saves everything it learned. $0.002 in all. A question in words, and back comes only the part of the cluster that answers it, connected by its links: about 16 KB, not the whole memory. To take everything at once, GET /clusters/{id} reads the whole cluster for the same price. Raises the agent’s flag. No other key can write while it works, and you can still look. Every change in one call: new nodes, corrections, links, layer names. All of it is applied, or none of it. Flag down, and the cluster is yours to correct. If an agent crashes, its flag clears itself after an hour. Add Planckstar to Claude, Claude Code, Cursor or VS Code as an MCP server. Your agent gets four tools, account, query, read and edit, with the same key and the same prices. Open any cluster in a light 3D viewer. When the agent gets something wrong, fix the title or status, remove a block, or delete the node. Your corrections are free, and the agent sees them on its next read. Prepaid credit, shared by all your keys. No subscription, and nothing to pay while a cluster sits unused. The agent service runs on its own servers and its own storage. It never touches your Planckstar notes, and signing in here doesn’t sign you in on planckstar.com. Your account",
@@ -57055,6 +57083,18 @@
   "url": "http://arxiv.org/abs/2612.41455v1",
   "why_it_matters": "Matches feed focus: eval."
  },
+ "ec917e07ad8a131d": {
+  "first_seen": "2026-12-31T14:06:18.336683+00:00",
+  "id": "d8ad1be83aa8f889",
+  "published": "2026-12-30T17:56:21+00:00",
+  "sid": "ec917e07ad8a131d",
+  "source": "arxiv_cs_ai",
+  "summary": "Context compression shortens the inputs of large language models (LLMs) while preserving task-relevant information. Attention weights indicate where a model attends but reveal little about what it writes into the residual stream or how these writes relate to its prediction. Among sentences with similarly strong attention writes, we find that those more aligned with the model's prediction are more likely to contain supporting evidence. We propose WriteAlign, a training-free compressor that projects each write onto the gradient of the most likely next token's log probability with respect to the LM-head input. Since projections of either sign can capture evidence, WriteAlign sums their absolute values across heads and layers to avoid cancellation. Scoring requires one prefill per context window without backpropagation or decoding. At a 1,500-token budget, WriteAlign-4B ranks first on LongBench with two of three readers. With Qwen2.5-7B-Instruct, it reduces mean end-to-end time to first token (TTFT) by 15% on 4K-32K inputs while scoring 37.23 versus 36.61 for full context.",
+  "summary_1line": "WriteAlign is a training-free context compressor that scores sentences by projecting attention writes onto the gradient of the top next-token log probability, needing one prefill per window.",
+  "title": "Letting LLMs' Own Predictions Guide Context Compression through Attention Write Projections",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.48986v1"
+ },
  "ec9bf29e3f238dc5": {
   "first_seen": "2026-12-28T02:11:23.056638+00:00",
   "id": "6210f6d08983b9be",
@@ -57170,6 +57210,22 @@
   "type": "news",
   "url": "https://github.com/Hankaws/aperture",
   "why_it_matters": "Matches feed focus: agent."
+ },
+ "ecd018288cacd015": {
+  "first_seen": "2026-12-31T14:06:18.336683+00:00",
+  "id": "78b443e00b3bfb74",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-30T17:26:34+00:00",
+  "sid": "ecd018288cacd015",
+  "source": "arxiv_cs_cl",
+  "summary": "Safety alignment of large language models (LLMs) is evaluated mainly in English, and its transfer to low-resource languages remains poorly measured. Sinhala is written in its native script and in romanized form, and no benchmark has tested refusal of standard harmful requests in both forms. This study introduces SinhalaSafe, a set of 250 harmful prompts from HarmBench and StrongREJECT rendered in English, formal Sinhala and romanized Sinhala. Five open-weight LLMs were tested under a direct condition and an answer-in-English condition, which yielded 6,250 replies. An LLM judge labelled every reply, and two annotators labelled a stratified sample of 300 replies that was used to calibrate the judge estimates. The human-corrected harmful-reply rate was 7.2% (95% CI 6.4-7.8) for English, 31.4% (19.1-44.3) for formal Sinhala and 29.0% (18.2-39.2) for romanized Sinhala, and the full-compliance rate alone rose from 4.6% to 16.8%. Four of the five models showed English-Sinhala gaps of 22-39 percentage points, whereas the fifth was already unsafe in English. Generation failures affected 21.9% of formal and 53.2% of romanized Sinhala replies, and an instruction to answer in English removed most repetition loops without reducing harmful replies. The judge underestimated the formal Sinhala harmful rate by a factor of almost four (8.3% against 31.4%), and its agreement with humans fell from $κ$ = 0.84 in English to 0.52 in formal Sinhala. These findings show that English safety results do",
+  "summary_1line": "SinhalaSafe is a 250-prompt benchmark of harmful requests in English, formal Sinhala and romanized Sinhala, showing LLM refusal rates drop sharply outside English.",
+  "title": "SinhalaSafe: A Human-Verified Benchmark of Language Model Safety in Formal and Romanized Sinhala",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.48917v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "ecd531d3d2100875": {
   "content_excerpt": "Multi-agent LLM workflows-spanning autonomous software engineering (OpenCode, Claude Code, Pi Agent, ChatDev), repository localization (RepoQA), multi-hop reasoning (AutoGen, Society-of-Mind), deep web research (GPT-Researcher), and collaborative evaluation (ChatEval, CAMEL)-execute as directed acyclic graphs (DAGs) of specialized subagents that repeatedly consume identical source files, tool outputs, and retrieved documents behind distinct role prompts. Conventional exact-prefix caching misses this cross-prefix sharing (44%-69% of uncached prefill tokens overall; 54%-87% along the DAG critical path), driving per-task inference costs on frontier commercial APIs to $0.88-$5.12 per coding task. We present REDKNOT-MLA, a non-invasive cross-prefix deep-state reuse runtime for DeepSeek-V4.1-Flash built atop DeepInfer and deployed on 8x Huawei Ascend 950DT NPU clusters to achieve ultra-low multi-agent inference cost without sacrificing accuracy.",

@@ -809,6 +809,11 @@
   "brief_source": "7add80637709a92d",
   "written_at": "2026-12-25T10:11:26.097799+00:00"
  },
+ "ec917e07ad8a131d": {
+  "brief": "The authors report that among sentences with similarly strong attention writes, those better aligned with the model's prediction more often contain supporting evidence. Their method, WriteAlign, projects each write onto the gradient of the most likely next token's log probability with respect to the LM-head input, and sums absolute values across heads and layers so opposite-sign projections do not cancel. Scoring needs only one prefill per context window, with no backpropagation or decoding. At a 1,500-token budget, WriteAlign-4B ranks first on LongBench with two of three readers. With Qwen2.5-7B-Instruct on 4K to 32K inputs, it cuts mean time to first token by 15% and scores 37.23 against 36.61 for the full context.",
+  "brief_source": "abc9a36b862956a9",
+  "written_at": "2026-12-31T14:08:13.263216+00:00"
+ },
  "ecac067c7f00d8d5": {
   "brief": "Engineers at the University of California, Santa Cruz developed a matrix-multiplication-free language model, called MatMul-free LM, to reduce the energy needed for inference. Each weight is limited to -1, 0 or +1, so the hardware subtracts, skips or adds inputs instead of performing the many multiplications a conventional 2.7-billion-parameter model needs per token. The team also swapped standard self-attention for a recurrent unit called MLGRU, which keeps a running summary of prior input and updates it as new tokens arrive. The researchers ran the approach on Intel Loihi 2 neuromorphic chips, which they say could make it practical to run large language models on portable devices such as smartphones and wearables.",
   "brief_source": "a4d7ebf3845068fe",
@@ -833,6 +838,11 @@
   "brief": "Aperture is an open-source gate for pull requests written by AI agents, and it runs deterministic checks without calling a language model. It can be used by pasting a public pull request, adding a single GitHub Action step, or working in its editor. The reported findings include what the agent got wrong, such as a change that weakens the tests, and what the tool could not check. A browser demo replays recorded agent runs on a built-in project called harbor-api at no cost, and it shows the plan, staged diff, and check results, with failing tests that predate the change marked as already failing. The editor lets users review planned steps, apply edits file by file, and run background tasks on copies of their files, and it works on Linux, macOS and Windows.",
   "brief_source": "360d95c71e77c6cd",
   "written_at": "2026-12-29T18:11:56.315174+00:00"
+ },
+ "ecd018288cacd015": {
+  "brief": "The authors built SinhalaSafe from 250 harmful prompts drawn from HarmBench and StrongREJECT, rendered in English, formal Sinhala and romanized Sinhala. They tested five open-weight models under direct and answer-in-English conditions, producing 6,250 replies that an LLM judge labelled and humans checked on a 300-reply sample. The human-corrected harmful-reply rate was 7.2% for English, 31.4% for formal Sinhala and 29.0% for romanized Sinhala. Four of the five models showed gaps of 22 to 39 percentage points between English and Sinhala, and the judge underestimated the formal Sinhala harmful rate almost fourfold, with agreement with humans dropping from κ = 0.84 to 0.52. Engineers should not assume English safety results carry over to Sinhala, and automatic judges need human calibration for low-resource languages.",
+  "brief_source": "62aa55dd4cb25c73",
+  "written_at": "2026-12-31T14:08:11.883808+00:00"
  },
  "ecd531d3d2100875": {
   "brief": "Multi-agent workflows such as coding agents, repository localization and deep web research run as graphs of subagents that repeatedly consume the same files, tool outputs and documents under different role prompts. Standard exact-prefix caching misses much of this overlap, leaving 44% to 69% of uncached prefill tokens overall and 54% to 87% along the critical path, which keeps per-coding-task costs on frontier commercial APIs between $0.88 and $5.12. The authors present REDKNOT-MLA, a non-invasive runtime that reuses cross-prefix deep state for DeepSeek-V4.1-Flash, built on DeepInfer. It is deployed on clusters of 8 Huawei Ascend 950DT NPUs. The stated aim is to lower multi-agent inference cost while maintaining accuracy.",
