@@ -375,6 +375,7 @@ window.UI = {
     "/storyline/multimodal-document": "/zh-tw/storyline/multimodal-document",
     "/storyline/multimodal-reasoning": "/zh-tw/storyline/multimodal-reasoning",
     "/storyline/muse-meta": "/zh-tw/storyline/muse-meta",
+    "/storyline/nano-banana-2026-12-10": "/zh-tw/storyline/nano-banana-2026-12-10",
     "/storyline/nano-banana": "/zh-tw/storyline/nano-banana",
     "/storyline/nemotron-3-5": "/zh-tw/storyline/nemotron-3-5",
     "/storyline/neural-networks": "/zh-tw/storyline/neural-networks",
