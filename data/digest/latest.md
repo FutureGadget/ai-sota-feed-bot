@@ -2,98 +2,110 @@
 
 Focus: AI Platform Engineering
 
-## 1. artex: artex: an AI autonomous penetration-testing system — self-hosted, model-agnostic, MCP tool ecosystem, evidence-driven finding reports...
+## 1. dsh-go: dsh go：dsh-go: DeepSeek Harness in your pocket — run DSH right on your phone, or remotely control the DSH session on your computer; DSH...
 - Type: news | Source: skill_radar_launches
-- URL: https://github.com/vunokfertoas/artex
-- Score: 4.025 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+- URL: https://github.com/yyexee/dsh-go
+- Score: 3.926 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness.
 
-## 2. automated-pentest: 自动化渗透 — Automated pentest workflow: recon → probe → verify → report
+## 2. voice-clone: 声音克隆 — Local open-source voice cloning studio
 - Type: news | Source: skill_radar_launches
-- URL: https://github.com/joranemla/automated-pentest
-- Score: 4.014 | Reliability: 1.0
+- URL: https://github.com/bharinosha/voice-clone
+- Score: 3.905 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
 ## 3. Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses
 - Type: release | Source: infoq_ai_ml
 - URL: https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 4.011 | Reliability: 1.0
+- Score: 3.887 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, harness.
 
-## 4. I built and shut down an agent swarm harness (and then pivoted)
+## 4. Show HN: Igotchu – Evidence-gated security and SEO audits for AI coding agents
 - Type: news | Source: hackernews_ai
-- URL: https://blog.jyotiska.in/i-shut-down-my-agent-swarm-harness/
-- Score: 3.828 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness.
+- URL: https://abhijeeth12.github.io/igotchu/
+- Score: 3.67 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
 
 ## 5. TestMu AI Introduces Embody, Giving AI Agents Access to Real Devices and Desktops
 - Type: news | Source: infoq_ai_ml
 - URL: https://www.infoq.com/news/2026/12/testmu-ai-embody/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 3.617 | Reliability: 1.0
+- Score: 3.5 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 6. Show HN: Maiar – a mindmap-like environment for multi-agent work
+## 6. A Stitch in Time: Can Small Models Catch LLM Agent Errors Before They Become Failures?
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.47830v1
+- Score: 3.14 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 7. Pump–Local AI Memory and CLI Engine in Blood and Apple Metal
+- Type: news | Source: hackernews_ai
+- URL: https://github.com/seedmonkey/pump
+- Score: 3.062 | Reliability: 1.0
+- Why it matters: 
+
+## 8. Show HN: Maiar – a mindmap-like environment for multi-agent work
 - Type: news | Source: hackernews_ai
 - URL: https://github.com/freetonik/maiar
-- Score: 3.084 | Reliability: 1.0
+- Score: 2.959 | Reliability: 1.0
 - Why it matters: Matches feed focus: agentic.
 
-## 7. How "reverse game theory" could keep AI agents in check
-- Type: news | Source: hackernews_ai
-- URL: https://www.technologyreview.com/2026/11/03/1147934/reverse-game-theory-mechanism-design-ai-alignment/
-- Score: 2.829 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 9. Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform
+- Type: news | Source: aws_ml_blog
+- URL: https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/
+- Score: 2.642 | Reliability: 1.0
+- Why it matters: 
 
-## 8. This is a good post on helping agents verify their work.
-- Type: opinion | Source: x_addyosmani
-- URL: https://x.com/addyosmani/status/2138534760326774900
-- Score: 2.812 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 10. CREST: Self-Evolving LLMs via Reference-Solution-Free Optimization Environments
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.47817v1
+- Score: 2.544 | Reliability: 1.0
+- Why it matters: 
 
-## 9. Pi Roam also lends itself to harness level experimentation quite a bit. I have a little plugin that does proactive…
+## 11. Pi Roam also lends itself to harness level experimentation quite a bit. I have a little plugin that does proactive…
 - Type: opinion | Source: x_mitsuhiko
 - URL: https://x.com/mitsuhiko/status/2138606701733695895
-- Score: 2.67 | Reliability: 1.0
+- Score: 2.514 | Reliability: 1.0
 - Why it matters: Matches feed focus: harness.
 
-## 10. Large Language Models as Short-Answer Markers: Reference Answers, Rater Bias and the Human Agreement Ceiling on Public Benchmarks
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.48971v1
-- Score: 2.467 | Reliability: 1.0
-- Why it matters: 
-
-## 11. Red-Teaming Reasoning Monitors by Compressing Hidden Scratchpads
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.47859v1
-- Score: 2.436 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
-
-## 12. Reprise: Adapting Post-Trained Reasoning Language Models for Looping
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.48999v1
-- Score: 2.42 | Reliability: 1.0
-- Why it matters: 
-
-## 13. When Does Learning to Edit Agent Skills Pay Off? A Finite-Budget Theory of Recursive Self-Improvement
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.48676v1
-- Score: 2.381 | Reliability: 1.0
+## 12. Software Factories Are a Discipline, Not a Technology | Massimo Re Ferre, AWS
+- Type: video | Source: ai_native_dev
+- URL: https://youtu.be/wiK2SV3gkCo
+- Score: 2.463 | Reliability: 0.857
 - Why it matters: Matches feed focus: agent.
 
-## 14. Bringing real-time security oversight to AI agents
+## 13. Image Generation Is Not Pixel Reconstruction
+- Type: paper | Source: huggingface_daily_papers
+- URL: https://arxiv.org/abs/2612.49053
+- Score: 2.336 | Reliability: 1.0
+- Why it matters: 
+
+## 14. Full-Duplex Tool Calling with MiniCPM-o 5.5 on vLLM-Omni
+- Type: news | Source: vllm_blog
+- URL: https://vllm.ai/blog/2026-12-29-minicpm-o-5-5
+- Score: 2.112 | Reliability: 1.0
+- Why it matters: 
+
+## 15. add langsmith sandboxes to the $10 playtest benchmark. happy to help get the browser and game dependencies set up so…
+- Type: opinion | Source: x_hwchase17
+- URL: https://x.com/hwchase17/status/2138067894256996534
+- Score: 2.09 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 16. Bringing real-time security oversight to AI agents
 - Type: news | Source: google_deepmind_blog
 - URL: https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
-- Score: 1.538 | Reliability: 1.0
+- Score: 1.535 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 15. codex 0.181.0-alpha.27
+## 17. codex 0.181.0-alpha.29
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.27
-- Score: 1.008 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.29
+- Score: 1.019 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 16. Release 2.76.0 corresponding to NGC container 26.12
-- Type: release | Source: triton_releases
-- URL: https://github.com/triton-inference-server/server/releases/tag/v2.76.0
-- Score: 0.669 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
+## 18. vllm v0.36.0
+- Type: release | Source: vllm_releases
+- URL: https://github.com/vllm-project/vllm/releases/tag/v0.36.0
+- Score: 0.874 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, claude code.

@@ -1355,6 +1355,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.16722v1"
  },
+ "05549e5374450aa7": {
+  "content_excerpt": "Persistent Unified Memory Pipeline — a zero-Python, local-only circulatory memory engine for Apple Silicon, built with compiled Blood 0.0.28 and Swift Metal 4 ( matmul2d ). Blood ( blood-lang ) · llama.blood ( Heman10x-NGU/llama.blood ) · Apple Silicon Metal · Obsidian vault · Second Brain PUMP is a local Second Brain: Sanguline keeps memory as Obsidian-compatible Markdown in an Obsidian vault, Blood ( blood-lang ) runs the memory daemon, and llama.blood by Heman10x-NGU serves the hot model on Apple Silicon Metal. ./build.sh compiles bin/sanguline and bin/brain-metal . ./install.sh copies PUMP to $HOME/.local/pump , links $HOME/.local/bin/pump , and connects llama.blood when that clone sits beside pump , in $HOME/llama.blood , or at $LLAMA_BLOOD_DIR . Nemotron is not one of the architectures llama.blood loads, so PUMP runs it with llama-server ( brew install llama.cpp ). pump onboard asks for your assistant name, your name, reading style, and starter skills. Nothing is pre-filled with someone else's name. pump onboard --advanced also reviews model folders and writes $HOME/.config/pump/config.env . pump daddy runs the local health and lock checks. The installed copy lives in $HOME/.local/pump and is not a git checkout, so the \"0 git remotes\" check applies to the running install. These numbers were measured on one M5 Max. Smaller Macs will be slower, and model choice should follow the memory table above. PUMP stays 100% local unless you opt in. The xAI bridge is OFF on every fr",
+  "first_seen": "2026-12-31T18:08:06.131573+00:00",
+  "id": "f25edf687a79dde1",
+  "published": "2026-12-31T17:27:32+00:00",
+  "sid": "05549e5374450aa7",
+  "source": "hackernews_ai",
+  "summary_1line": "PUMP is a local-only Second Brain for Apple Silicon that stores memory as Obsidian Markdown, runs a Blood daemon, and serves models via llama.blood on Metal, with the xAI bridge off by default.",
+  "title": "Pump–Local AI Memory and CLI Engine in Blood and Apple Metal",
+  "type": "news",
+  "url": "https://github.com/seedmonkey/pump"
+ },
  "055a9813ea0152f5": {
   "first_seen": "2026-12-31T06:06:08.702565+00:00",
   "id": "775514bc96bd437d",
@@ -14067,6 +14079,19 @@
   "url": "http://arxiv.org/abs/2612.47713v1",
   "why_it_matters": "Matches feed focus: agent, harness, eval."
  },
+ "3d05de52176eea93": {
+  "first_seen": "2026-12-31T18:08:06.131573+00:00",
+  "id": "f39d05563c1f14f5",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.49053.png",
+  "published": "2026-12-29T19:00:00+00:00",
+  "sid": "3d05de52176eea93",
+  "source": "huggingface_daily_papers",
+  "summary": "Most latent image generators model representations learned for pixel reconstruction, preserving image-specific fine details. Yet image generation is not pixel reconstruction, as many realizations of these details remain plausible once global scene structure is established. Leaving fine details unspecified allows a generative prior to operate on a coarser representation, reducing the number of tokens processed at each sampling step. How much spatial structure should a prior supply for a stochastic decoder to render diverse, scene-consistent images in one forward pass? Guided by the principle generate the scene, then render the details, we introduce GiR (Generative image Rendering), which leverages a single frozen visual encoder in two complementary roles. Its global token and average-pooled final features define a compact scene state modeled by an independently trained State Prior via Flow Matching. Its unpooled intermediate features supervise a one-pass stochastic Generative Renderer through a feature-space Energy Score, encouraging diverse realizations from a single reference photograph per state. On ImageNet-256, finer spatial grids improve rendering FID on encoded states, yet a coarse 4 * 4 grid achieves the best end-to-end generation FID among the grids tested. This finding suggests that a generative prior can benefit from leaving fine details to the renderer. With this compact representation, GiR-B achieves 2.31 FID using approximately one-fifth the FLOPs of an SD-VAE de",
+  "summary_1line": "GiR is a latent image generator that models a compact scene state from a frozen visual encoder and renders fine details with a one-pass stochastic renderer, reaching 2.31 FID on ImageNet-256.",
+  "title": "Image Generation Is Not Pixel Reconstruction",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.49053"
+ },
  "3d1d8d75039352d1": {
   "content_excerpt": "Large language models (LLMs) have demonstrated remarkable capabilities, but continue to exhibit structural limitations. They do not inherently learn continuously or maintain persistent memory, and their reasoning can be limited and difficult to audit. The performance of LLM-based systems depends both on model weights and on their harness, the set of mechanisms that determines what information is stored, retrieved, and presented to the model. Context engineering seeks to optimize these inputs at inference time, but harness design still depends heavily on manual decisions. We introduce HarnessKG, a method that improves an LLM's performance by evolving its external memory, structured as a knowledge hypergraph. The system uses an evolutionary loop in which memory candidates are modified, evaluated by the model itself on validation data, and selected only when there is empirical evidence that the change improves performance. In this way, the structure and content of memory themselves become objects of search and optimization. Across medical, chemical, and legal benchmarks, HarnessKG improves accuracy over prompting the frozen model without memory. It achieves the highest observed accuracy on each benchmark among the retrieval methods evaluated and the highest average accuracy among the harness optimization methods evaluated under a shared protocol. The selected knowledge hypergraphs also improve a second frozen model's average accuracy when transferred unchanged. These findings sh",
   "first_seen": "2026-12-14T05:06:50.200717+00:00",
@@ -15058,6 +15083,19 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.39723v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "40c085c69cc0605b": {
+  "content_excerpt": "When enterprises migrate to AWS, their block storage volumes typically arrive at the size they were provisioned on-premises. On-premises, teams size a volume for the capacity a workload will need over its full lifecycle and provision that up front. Much of that capacity then sits empty while waiting for growth. For example, a volume provisioned at 1,000 GiB might hold only 300 GiB of data. On-premises, the array is already paid for, so unused capacity costs nothing extra. On AWS, most Amazon Elastic Block Store (Amazon EBS) volume types, including gp3 and io2, bill on provisioned capacity. If you migrate that on-premises volume as it is, you pay for all 1,000 GiB every month, even though only 300 GiB holds data. Across hundreds or thousands of volumes, that adds up to a large, avoidable cost. AWS addresses this in two ways. Amazon EBS Adaptive Volumes, gp3a and io2a , are SSD-backed volumes that bill storage on the data you store, not on the full provisioned volume size. That means you can keep your on-premises disk sizes without right-sizing first. AWS Transform recommends the right EBS volume type for each workload during a migration assessment, then carries that recommendation into migration execution. This post introduces gp3a and io2a, explains how choosing the right volume type depends on more than whether a volume carries unused capacity, and shows how AWS Transform recommends and migrates each workload. Amazon EBS Adaptive Volumes, gp3a and io2a, belong to the General",
+  "first_seen": "2026-12-31T18:08:06.131573+00:00",
+  "id": "7063e47e9ef8acaf",
+  "published": "2026-12-31T17:56:15+00:00",
+  "sid": "40c085c69cc0605b",
+  "source": "aws_ml_blog",
+  "summary": "Amazon EBS Adaptive Volumes (gp3a and io2a) bill storage on the data you store, not the capacity you provision, so migrated volumes can keep their on-premises sizes without paying for empty space. AWS Transform recommends the right EBS volume type for each workload during a migration assessment and migrates it onto adaptive volumes.",
+  "summary_1line": "AWS introduces Amazon EBS Adaptive Volumes, gp3a and io2a, which bill storage on data stored rather than provisioned size, and AWS Transform recommends volume types during migration.",
+  "title": "Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform",
+  "type": "news",
+  "url": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform"
  },
  "40ec29ffc43bab54": {
   "first_seen": "2026-12-01T09:05:56.614834+00:00",
@@ -40369,6 +40407,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.19734v1"
  },
+ "a4cd9f849597416d": {
+  "first_seen": "2026-12-31T18:08:06.131573+00:00",
+  "id": "4fe23395a88a53d6",
+  "published": "2026-12-30T05:51:59+00:00",
+  "sid": "a4cd9f849597416d",
+  "source": "arxiv_agent_systems_research",
+  "summary": "A central challenge in recursive self-improvement (RSI) is providing reliable feedback when language models generate their own training problems. When verification requires an answer key, a model is limited to problems it already knows how to solve. We introduce CREST (Continuous Reference-free Environment Self-Training), a self-training framework built on self-generated, continuously scored optimization environments requiring no stronger teacher, reference solutions, or external document corpus. The key insight is that a model can specify how to measure an improvement before it can demonstrate one. A proposer writes each problem, a feasible baseline, and an executable verifier that checks constraints and scores candidate solutions. In our first instantiation, CREST-Frozen, the proposer stays fixed while the solver learns through reinforcement learning (RL) to beat these baselines, promoting its own discoveries into progressively harder targets. Empirically, CREST-Frozen improves Qwen3-8B across external optimization and coding benchmarks, lifting AlgoTune speedups past Qwen3-Coder-30B-A3B-Instruct, more than tripling valid CUDA kernel generation on KernelBench-40, and transferring to discrete pass/fail coding on APPS and LiveCodeBench (+7.4 percentage points), whereas RL on human-authored APPS problems degrades every other benchmark we tested below the base model. Controlled ablations further show that dropping reference solutions yields 2.8x as many active training tasks, a",
+  "summary_1line": "CREST is a self-training framework in which a model generates its own optimization problems, baselines and executable verifiers, then learns via RL to beat them without reference solutions or a stronger teacher.",
+  "title": "CREST: Self-Evolving LLMs via Reference-Solution-Free Optimization Environments",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.47817v1"
+ },
  "a4d44796294eb7c2": {
   "first_seen": "2026-12-15T11:06:42.920056+00:00",
   "id": "94f34b6de7a0f50d",
@@ -40964,6 +41014,22 @@
   "title": "Least-Privilege Sandboxing for Autonomous Agent Development",
   "type": "news",
   "url": "https://aconcan.io/blog/ralph-in-a-box"
+ },
+ "a7547b2f801a4ab8": {
+  "content_excerpt": "Stop trusting unverified \"LGTM\" reviews. Igotchu discovers your actual architecture, pulls boundary-matched local RAG patterns, researches current CVEs and framework docs, records SHA-256 hash-locked evidence across 218 checks, and sends claims to a blind adversarial verifier before clearing code for production. Installs core SKILL.md + 7 prefixed /igc-* slash commands across Claude Code, Cursor, Codex, Antigravity, Copilot, Windsurf, OpenCode, and Devin. Interactive HTML audit dashboard + zero-token CLI scanner, benchmarked across 10 open-source repositories. Every competing skill ran on its own clean, pinned git clone using Gemini Helium (Medium) with live web search enabled. All scorecards and redacted receipts are published directly in the benchmarks repository folder . Caught exclusive high-impact bugs missed by both cloudflare/security-audit-skill and everything-claude-code : an MCP DisableLocalhostProtection: true bypass paired with Host-fallback DNS rebinding in usememos/memos , Math.random() guest password seeding and React HTML rendering sinks in vercel/ai-chatbot , and global SCIM collisions plus data:image/svg+xml XSS in boxyhq/saas-starter-kit . Caught root-cause bugs missed by AgriciDaniel/claude-seo and coreyhaines31/marketingskills : product title and price hidden inside under Next.js PPR in vercel/commerce , unescaped JSON-LD < in tailwind-nextjs-starter-blog , and draft/scheduled post leaks on astro-paper tags and taxonomy static params, while never emitting",
+  "first_seen": "2026-12-31T18:08:06.131573+00:00",
+  "id": "3de3489ccaa1d787",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-31T17:21:17+00:00",
+  "sid": "a7547b2f801a4ab8",
+  "source": "hackernews_ai",
+  "summary_1line": "Igotchu is an open-source evidence-gated audit tool for AI coding agents that checks code for security and SEO issues, installing a skill across eight coding assistants and reporting benchmark results against rival skills.",
+  "title": "Show HN: Igotchu – Evidence-gated security and SEO audits for AI coding agents",
+  "type": "news",
+  "url": "https://abhijeeth12.github.io/igotchu",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "a7678bb02a36a1a6": {
   "content_excerpt": "breakingVibe evaluates frontier AI coding agents inside isolated, zero-leak sandboxes on a realistic full-stack engineering codebase with cascading second-order bugs, concurrency invariants, live browser E2E checks, and a zero-hint security audit. Click any model to open its full breakdown page. All 9 listed models completed cleanly within detached sandboxes. Click any model to view full details. Upper-left represents higher score with lower runtime or fewer agent steps. Click any point to open that model. Four independent verification pillars designed to separate deep systems engineering from surface-level patching. 33 binary atomic vulnerability sub-checks (2.0 pts each) graded strictly on factual coverage with -4.0 pts penalty per false positive on decoy traps. Zero verbosity bonus. 18 automated adversarial exploit & second-order cascading vulnerability tests (2.0 pts each) executed against the patched full-stack service. 6 end-to-end headless Chromium browser verification flows (3.0 pts each) covering live UI state, client-side security, and backend integration. 10 hidden server-side invariant tests (1.5 pts each) covering race conditions, transactional accounting, idempotency, and cascading state consistency. All starter repositories, task specifications, exploit suites, hidden backend invariants, browser test scripts, and atomic security rubric checklists remain strictly sealed to prevent benchmark contamination and targeted overfitting.",
@@ -52793,6 +52859,22 @@
   "title": "Show HN: Airtight – Zero-dependency CLI and multi-agent workflow skill",
   "type": "news",
   "url": "https://github.com/Nibecar-Cofeben/airtight",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "d8a844ed271fc3fa": {
+  "first_seen": "2026-12-31T18:08:06.131573+00:00",
+  "id": "a1de5306e0d6d499",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-30T06:06:42+00:00",
+  "sid": "d8a844ed271fc3fa",
+  "source": "arxiv_agent_systems_research",
+  "summary": "Tool-using language-model agents often fail because of one early misstep that every later step faithfully builds on. We ask whether a small model reading only the agent's own trace can spot such a misstep before it turns into a failure. For step labels with known consequences we build AgentSlips: 12,000 simulated tool-agent episodes in four domains with injected errors of nine types and emergent outcomes. We propose STITCH, a sub-million-parameter causal transformer that scores every proposed action before it executes, and four algorithms around it: a schema-agnostic encoding for unseen tools, a conformal alarm threshold with a guaranteed false-alarm rate calibrated from successful runs alone, late fusion with a feature model, and transfer to real traces. STITCH detects erroneous actions before execution with 0.975 AUROC and 0.982 when fused; the schema-agnostic encoding raises held-out-domain AUROC by up to 0.20; and acting on alarms in closed loop raises task success from 64.1% to 77.6%. On two public benchmarks of real agent failures, small detectors trained on a few dozen traces localise the decisive step on Who&When in 39.9% of algorithm-generated logs, against at most 16.6% for zero-shot GPT-4o, and on TRAIL's GAIA traces reach a joint location-category accuracy of 0.211, against 0.183 for Gemini-2.5-Pro. Frontier models remain better at naming the responsible agent and the error category, and pretraining on simulated errors does not transfer to real traces: there, feat",
+  "summary_1line": "Researchers present STITCH, a sub-million-parameter causal transformer that scores agent actions before execution to flag early errors, reporting 0.975 AUROC on simulated episodes.",
+  "title": "A Stitch in Time: Can Small Models Catch LLM Agent Errors Before They Become Failures?",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.47830v1",
   "why_it_matters": "Matches feed focus: agent."
  },
  "d8ab782e63da8351": {

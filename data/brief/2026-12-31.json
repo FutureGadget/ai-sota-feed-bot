@@ -1,41 +1,41 @@
 {
  "date": "2026-12-31",
  "diagnostics": {
-  "admitted": 3,
-  "candidates": 551,
+  "admitted": 1,
+  "candidates": 560,
   "duplicate_url": 3,
-  "items": 74,
-  "keeps": 300,
-  "new": 3,
-  "off_topic": 59,
+  "items": 75,
+  "keeps": 305,
+  "new": 1,
+  "off_topic": 62,
   "prior_story": 29,
   "rejected_gate": {
-   "insufficient_evidence": 11,
+   "insufficient_evidence": 10,
    "judge_drop": 36,
-   "off_topic": 59,
-   "score_low": 129
+   "off_topic": 62,
+   "score_low": 131
   },
   "rejected_quota": {
-   "role_quota": 177,
-   "source_quota": 3
+   "role_quota": 179,
+   "source_quota": 5
   },
   "rejected_quota_jobs": {
-   "role_quota:new": 177,
-   "source_quota:new": 2,
+   "role_quota:new": 179,
+   "source_quota:new": 4,
    "source_quota:noise": 1
   },
   "releases": 17,
-  "reviews": 147,
+  "reviews": 150,
   "role_counts": {
-   "community": 3
+   "first_party": 1
   },
   "role_quota_exempted": 2,
   "run_candidates": 140,
   "source_quota_exempted": 8,
   "stale_story": 30,
   "stamped_previous_day": 0,
-  "stories": 315,
-  "unjudged": 15,
+  "stories": 320,
+  "unjudged": 14,
   "updated": 5,
   "written": true
  },
@@ -924,7 +924,7 @@
    "time_decay_factor": 0.979,
    "title": "Show HN: BeeHerd – a board where my AI agents talk, I approve the risky stuff",
    "traction": {
-    "github_stars": 1,
+    "github_stars": 2,
     "hn_comments": 0,
     "hn_points": 2
    },
@@ -1084,7 +1084,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-31T17:10:16.690309+00:00",
+   "last_seen": "2026-12-31T18:10:39.169758+00:00",
    "llm_category": "evaluation_reliability",
    "matched_topics": [],
    "prefilter_score": 1.883,
@@ -1100,7 +1100,7 @@
    "reader_score": 0.0719,
    "release_tier": null,
    "score_at_first_seen": 0.0719,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "community_signal",
    "source": "hackernews_ai",
    "source_count": 1,
@@ -1528,7 +1528,7 @@
     "release_lane": 0.02
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-31T17:10:16.690309+00:00",
+   "last_seen": "2026-12-31T18:10:39.169758+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -1546,7 +1546,7 @@
    "reader_score": 0.116,
    "release_tier": null,
    "score_at_first_seen": 0.116,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "community_signal",
    "source": "hackernews_ai",
    "source_count": 1,
@@ -2370,7 +2370,7 @@
     "platform_relevant": 0.97
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-31T17:10:16.690309+00:00",
+   "last_seen": "2026-12-31T18:10:39.169758+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "harness"
@@ -2389,7 +2389,7 @@
    "reader_score": 0.0927,
    "release_tier": null,
    "score_at_first_seen": 0.0927,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "practitioner_posts",
    "source": "x_mitsuhiko",
    "source_count": 1,
@@ -2828,7 +2828,7 @@
    "time_decay_factor": 0.994,
    "title": "Show HN: Rebut – $0-LLM Rust gate to catch weak or tampered AI-written tests",
    "traction": {
-    "github_stars": 1,
+    "github_stars": 2,
     "hn_comments": 1,
     "hn_points": 1
    },
@@ -2837,6 +2837,63 @@
    "utility": 0.2386,
    "utility_basis": "reader",
    "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
+  "story|title:reduce block storage costs with amazon ebs adaptive volumes and aws transform": {
+   "admission_rank": 75,
+   "admitted_at": "2026-12-31T18:10:39.169758+00:00",
+   "also_covered": [],
+   "brief": "Migrated on-premises volumes often arrive at their full provisioned size while holding much less data, and gp3 and io2 bill on that provisioned capacity. AWS Adaptive Volumes, gp3a and io2a, offer the same performance and durability as gp3 and io2 but bill storage on the data actually stored, so a 1,000 GiB volume holding 300 GiB is billed for 300 GiB. The example given is a 2,000 GiB volume with 800 GiB of data, which costs about $160 per month on gp3 versus about $78 per month on gp3a, which uses tiered storage pricing above 500 GiB per volume and bills provisioned performance with a minimum of 1,000 IOPS and 125 MBps. AWS Transform assesses each workload during migration and recommends the appropriate EBS volume type, then carries that recommendation into migration execution. Engineers can therefore keep on-premises disk sizes without right-sizing first.",
+   "content_excerpt": "When enterprises migrate to AWS, their block storage volumes typically arrive at the size they were provisioned on-premises. On-premises, teams size a volume for the capacity a workload will need over its full lifecycle and provision that up front. Much of that capacity then sits empty while waiting for growth. For example, a volume provisioned at 1,000 GiB might hold only 300 GiB of data. On-premises, the array is already paid for, so unused capacity costs nothing extra. On AWS, most Amazon Elastic Block Store (Amazon EBS) volume types, including gp3 and io2, bill on provisioned capacity. If you migrate that on-premises volume as it is, you pay for all 1,000 GiB every month, even though only 300 GiB holds data. Across hundreds or thousands of volumes, that adds up to a large, avoidable cost. AWS addresses this in two ways. Amazon EBS Adaptive Volumes, gp3a and io2a , are SSD-backed volumes that bill storage on the data you store, not on the full provisioned volume size. That means you can keep your on-premises disk sizes without right-sizing first. AWS Transform recommends the right EBS volume type for each workload during a migration assessment, then carries that recommendation into migration execution. This post introduces gp3a and io2a, explains how choosing the right volume type depends on more than whether a volume carries unused capacity, and shows how AWS Transform recommends and migrates each workload. Amazon EBS Adaptive Volumes, gp3a and io2a, belong to the General Purpose SSD and Provisioned IOPS SSD families, and deliver the same performance and durability as gp3 and io2. The main difference is how you pay for storage. gp3 and io2 bill on the size you provision. gp3a and io2a bill on the data you store. That means a 1,000 GiB volume holding 300 GiB of data is billed for 300 GiB of storage, and the volume still has its full 1,000 GiB of space. As your data grows or shrinks, so does your bill. The following figure compares how gp3 and gp3a bill storage and performance for a 2,000 GiB volume holding 800 GiB of data. On gp3, the volume costs about $160 per month. On gp3a, it costs about $78 per month: about $58 for tiered storage on the 800 GiB used, plus about $20 for performance. Figure 1: gp3 bills on provisioned capacity and includes a performance baseline in its storage price. gp3a bills on used capacity with tiered pricing (a lower rate above 500 GiB per volume) and bills all provisioned performance, with a minimum of 1,000 IOPS and 125 MBps",
+   "first_seen": "2026-12-31T18:10:39.169758+00:00",
+   "id": "7063e47e9ef8acaf",
+   "image_url": null,
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.77,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2026-12-31T18:10:00.854961+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.77,
+   "judge_signals": {
+    "corporate_marketing": 0.12,
+    "keep": 0.77,
+    "platform_relevant": 0.63,
+    "release_lane": 0.12
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2026-12-31T18:10:39.169758+00:00",
+   "llm_category": "platform",
+   "matched_topics": [],
+   "prefilter_score": 1.993,
+   "published": "Thu, 31 Dec 2026 17:56:15 +0000",
+   "rank_at_first_seen": 75,
+   "reader": {
+    "actionable": 0.22,
+    "distance": "adjacent",
+    "job": "changed",
+    "measured": 0.28,
+    "rubric": "reader-v1"
+   },
+   "reader_score": 0.2969,
+   "release_tier": null,
+   "score_at_first_seen": 0.2969,
+   "seen_count": 1,
+   "slot": "vendor_general_updates",
+   "source": "aws_ml_blog",
+   "source_count": 1,
+   "source_role": "first_party",
+   "source_tune": 0.0,
+   "story_cluster_id": "bf58ba3678d53433",
+   "story_key": "story|title:reduce block storage costs with amazon ebs adaptive volumes and aws transform",
+   "summary_1line": "AWS introduces Amazon EBS Adaptive Volumes, gp3a and io2a, which bill storage on data stored rather than provisioned size, and AWS Transform recommends volume types during migration.",
+   "time_decay_factor": 0.997,
+   "title": "Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform",
+   "type": "news",
+   "url": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+   "utility": 0.2969,
+   "utility_basis": "reader",
+   "v2_slot": "vendor_general_updates",
    "why_it_matters": ""
   },
   "story|title:reproducing three knowledge tracing models": {
@@ -3297,7 +3354,7 @@
     "release_lane": 0.15
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-31T17:10:16.690309+00:00",
+   "last_seen": "2026-12-31T18:10:39.169758+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -3315,7 +3372,7 @@
    "reader_score": 0.6532,
    "release_tier": null,
    "score_at_first_seen": 0.6532,
-   "seen_count": 6,
+   "seen_count": 7,
    "slot": "practitioner_analysis",
    "source": "infoq_ai_ml",
    "source_count": 1,
@@ -3633,7 +3690,7 @@
    "time_decay_factor": 0.969,
    "title": "Unified PyTorch+Triton lib for 1-layer shared KV cache inference and training",
    "traction": {
-    "github_stars": 534,
+    "github_stars": 627,
     "hn_comments": 0,
     "hn_points": 2
    },
@@ -4416,7 +4473,7 @@
    "time_decay_factor": 0.998,
    "title": "Show HN: Neuro-symbolic MCP microkernel – 100% compliance on a local 14B LLM",
    "traction": {
-    "github_stars": 0,
+    "github_stars": 2,
     "hn_comments": 0,
     "hn_points": 1
    },
@@ -4450,7 +4507,7 @@
     "release_lane": 0.2
    },
    "judge_verdict": "keep",
-   "last_seen": "2026-12-31T17:10:16.690309+00:00",
+   "last_seen": "2026-12-31T18:10:39.169758+00:00",
    "llm_category": "release",
    "matched_topics": [
     "agent",
@@ -4469,7 +4526,7 @@
    "reader_score": 0.585,
    "release_tier": "major",
    "score_at_first_seen": 1.55,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "practitioner_analysis",
    "source": "infoq_ai_ml",
    "source_count": 1,
@@ -4552,5 +4609,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2026-12-31T17:10:16.690309+00:00"
+ "updated_at": "2026-12-31T18:10:39.169758+00:00"
 }
