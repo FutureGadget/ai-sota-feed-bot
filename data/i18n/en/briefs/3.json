@@ -489,6 +489,11 @@
   "brief_source": "c89f7d9e2fba20a2",
   "written_at": "2026-12-09T08:09:49.212199+00:00"
  },
+ "36d25b769a97cf46": {
+  "brief": "The paper asks whether a hybrid language model actually follows system-prompt rules through its fixed-size recurrent state, which matters for evicting the system prompt from the attention cache. Using position-aligned cache surgery that swaps the state and the KV cache between target, neutral and contrary prompts, the authors classify each rule as recurrent-dominant, KV-dominant, cooperative or redundant. Language rules are recurrent-dominant in Qwen3.5-4B and 9B, cooperative in Qwen3.5-2B, OLMo-Hybrid and Nemotron, and KV-dominant in Granite, while capitalisation, literal prefixes and personas are read from the KV cache. Linear probes decode the requested language from the state at 100% in all four probed models, including Granite, so readable encoding does not imply control. On 150 System-IFEval prompts, the state alone stays within two points of a neutral prompt, whereas the KV alone recovers 44-84% of the intact model's satisfied prompts, so the authors conclude that rules must stay pinned in the attention KV.",
+  "brief_source": "c8f7dfd2ff646d0f",
+  "written_at": "2027-01-01T20:11:34.804228+00:00"
+ },
  "36dee74dd37ae6f9": {
   "brief": "Applying outcome-based self-training to generalist vision-language-action policies tends to erode previously learned skills and degrade performance, which the authors attribute to binary success signals that mix valid action prefixes with later errors and to self-collected successes that skew toward easy tasks. SOLVER addresses this by updating a single Action Expert LoRA with divergence splitting and a proprioceptive gripper guard, competence-gated velocity anchoring bounded by a Flow-ODE Grönwall estimate, and multi-anchor polar-cone dual-QP consolidation. The authors report results across several VLA model scales, manipulation suites, and zero-shot counterfactual transfer. They state that the method sustains monotonic recursive gains while reducing forgetting and collapse in compact models, and it adds no test-time overhead.",
   "brief_source": "abae020d2fc707b0",
