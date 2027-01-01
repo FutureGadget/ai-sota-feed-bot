@@ -224,17 +224,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-hold-out-test-set-when-tuning-harness",
-        "href": "/playbook/2026-12-25",
-        "title": "Hold out a test set when you auto-tune an agent harness",
-        "area": "Evals",
-        "effort": "medium",
-        "problem": "If you tune prompts and harness settings on the same tasks you report, you cannot tell a real gain from overfitting.",
-        "apply": "Split your eval tasks into training, validation and test sets. Search for prompt and harness changes on the training set, pick the winner on validation, and compare it with your current agent on the test set. Set the objective and a limit together, such as lowest cost with pass rate within a few points of today.",
-        "result": "AWS reports that tuning this way with Strands Evals raised the pass rate on τ²-bench telecom from 60% to 99% with 16% fewer tokens. On Terminal-Bench 2.1 it cut tokens by 71% while holding pass rate within 5 points of baseline.",
-        "day": "2026-12-30"
-      },
-      {
         "id": "pb-red-team-the-review-queue",
         "href": "/playbook/2026-12-25",
         "title": "Send simulated attacks through your monitors and count what a human catches",
@@ -530,16 +519,20 @@
         "apply": "Before a local model enters your agent stack, inspect `tokenizer.chat_template` for injected instructions and check for bytes after the last tensor (a scanner such as gguf-radar does both without executing the file). Pin the approved file by hash so a later template rewrite in the same repo is caught.",
         "result": "You catch the payload class that antivirus and last-few-kilobytes checks miss; a scan of 3.27M Hugging Face repos found 5 such models with 2,428 downloads.",
         "day": "2027-01-26"
+      },
+      {
+        "id": "pb-hidden-tests-from-owner-spec",
+        "href": "/playbook/2026-12-01",
+        "title": "Accept coding-agent work on a hidden test suite written from an owner-confirmed spec",
+        "area": "Evals",
+        "effort": "medium",
+        "problem": "An agent that writes its own tests from a loose ticket fills the gaps with guesses, then writes tests from the same guesses, so \"all green\" proves nothing.",
+        "apply": "Have a separate session draft hidden tests from the spec, drop any test a reference implementation fails, and run the implementing agent in a sandbox that cannot read them. Have the ticket owner confirm the spec's edge cases ($0 amounts, concurrent calls, CSV encoding) first, and give the agent a public suite plus one retry that names the failed rule.",
+        "result": "From loose tickets, self-tested runs passed the hidden suite 30 of 105 times versus 81 of 105 with a public suite; precise specs lifted passes to 95–100 of 105.",
+        "day": "2027-01-27"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:prompt-reliability",
-        "href": "/foundations/prompt-reliability",
-        "question": "What makes a prompt reliable?",
-        "summary": "Reliable prompts reduce ambiguity, constrain outputs, and make failures measurable.",
-        "day": "2026-12-30"
-      },
       {
         "id": "foundations:rag-retrieval-scaling",
         "href": "/foundations/rag-retrieval-scaling",
@@ -728,6 +721,13 @@
         "question": "What makes a prompt reliable?",
         "summary": "Reliable prompts reduce ambiguity, constrain outputs, and make failures measurable.",
         "day": "2027-01-26"
+      },
+      {
+        "id": "foundations:rag-retrieval-scaling",
+        "href": "/foundations/rag-retrieval-scaling",
+        "question": "Why does RAG accuracy degrade as the knowledge base grows, and what fixes it?",
+        "summary": "Naive top-k vector retrieval treats every chunk as an independent nearest-neighbor hit, so as a knowledge base grows, questions needing several chunks combined get harder to answer in one shot. The fix is structural (graphs, agentic re-retrieval, precomputed task views), not a bigger k.",
+        "day": "2027-01-27"
       }
     ]
   }

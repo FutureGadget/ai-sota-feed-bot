@@ -260,18 +260,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-hold-out-test-set-when-tuning-harness",
-        "href": "/playbook/2026-12-25",
-        "localized_href": "/zh-tw/playbook/2026-12-25",
-        "title": "自動調校代理 harness 時要保留測試集",
-        "area": "Evals",
-        "effort": "medium",
-        "problem": "如果在要回報成績的同一批任務上調校提示詞與 harness 設定，就無法分辨進步是真實的還是過度擬合。",
-        "apply": "將評估任務分成訓練、驗證與測試集。在訓練集上搜尋提示詞與 harness 的變更，在驗證集上挑出最佳方案，再於測試集上與目前的代理比較。同時設定目標與限制，例如成本最低，且通過率與現況相差不超過幾個百分點。",
-        "result": "AWS 回報，以 Strands Evals 進行這類調校後，τ²-bench telecom 的通過率從 60% 提升至 99%，token 減少 16%。在 Terminal-Bench 2.1 上，token 減少 71%，通過率與基準相差維持在 5 個百分點以內。",
-        "day": "2026-12-30"
-      },
-      {
         "id": "pb-red-team-the-review-queue",
         "href": "/playbook/2026-12-25",
         "localized_href": "/zh-tw/playbook/2026-12-25",
@@ -594,17 +582,21 @@
         "apply": "在本地模型進入代理堆疊前，檢查 `tokenizer.chat_template` 是否含有被注入的指令，並檢查最後一個張量之後是否有多餘位元組（gguf-radar 這類掃描器兩者都能做到，且不會執行該檔案）。以雜湊值固定已核准的檔案，這樣同一儲存庫日後改寫模板時就能被發現。",
         "result": "這能抓到防毒軟體與只檢查最後幾 KB 的做法會漏掉的酬載類型；對 327 萬個 Hugging Face 儲存庫的掃描發現 5 個這類模型，下載次數共 2,428 次。",
         "day": "2027-01-26"
+      },
+      {
+        "id": "pb-hidden-tests-from-owner-spec",
+        "href": "/playbook/2026-12-01",
+        "localized_href": "/zh-tw/playbook/2026-12-01",
+        "title": "以根據負責人確認過的規格撰寫的隱藏測試套件，驗收程式碼代理的成果",
+        "area": "Evals",
+        "effort": "medium",
+        "problem": "代理若根據含糊的工單自行撰寫測試，會以猜測填補缺口，再依同樣的猜測寫出測試，因此「全數通過」什麼也證明不了。",
+        "apply": "讓另一個獨立工作階段依規格草擬隱藏測試，剔除參考實作無法通過的測試，並讓實作代理在無法讀取這些測試的沙箱中執行。先請工單負責人確認規格中的邊界情況（$0 金額、並行呼叫、CSV 編碼），並提供代理一組公開測試套件，以及一次會指出失敗規則的重試機會。",
+        "result": "面對含糊的工單，自行測試的執行在 105 次中有 30 次通過隱藏測試套件，使用公開測試套件則為 105 次中 81 次；精確的規格將通過次數提高到 105 次中的 95–100 次。",
+        "day": "2027-01-27"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:prompt-reliability",
-        "href": "/foundations/prompt-reliability",
-        "localized_href": "/zh-tw/foundations/prompt-reliability",
-        "question": "什麼讓提示詞可靠？",
-        "summary": "可靠的提示詞能減少歧義、約束輸出，並讓失敗情況可以被衡量。",
-        "day": "2026-12-30"
-      },
       {
         "id": "foundations:rag-retrieval-scaling",
         "href": "/foundations/rag-retrieval-scaling",
@@ -820,6 +812,14 @@
         "question": "什麼讓提示詞可靠？",
         "summary": "可靠的提示詞能減少歧義、約束輸出，並讓失敗情況可以被衡量。",
         "day": "2027-01-26"
+      },
+      {
+        "id": "foundations:rag-retrieval-scaling",
+        "href": "/foundations/rag-retrieval-scaling",
+        "localized_href": "/zh-tw/foundations/rag-retrieval-scaling",
+        "question": "為何 RAG 的準確度會隨知識庫成長而下降？該如何解決？",
+        "summary": "單純的 top-k 向量檢索把每個 chunk 視為獨立的最近鄰命中結果，因此知識庫愈大，需要結合多個 chunk 才能回答的問題就愈難一次答對。解法在於結構面（圖結構、代理式重新檢索、預先計算的任務視圖），而不是調大 k。",
+        "day": "2027-01-27"
       }
     ]
   }
