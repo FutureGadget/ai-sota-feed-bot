@@ -1,0 +1,124 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/daily/2027-01-01",
+  "source_hash": "ec131da1e71cdbf6e114bca1de10c584a9271257bf9edee1b2b5967b5e79d1f9",
+  "translated_at": "2027-01-01T22:18:06Z",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "title": "1月1日 AI 每日回顧：推論路徑要驗證",
+  "intro": [
+    "元旦當天以模型與信任為主。Kimi K3.2 Flash 上架 Bedrock，Grok 5 宣稱在單一基準測試拿下第一，但這些亮眼數字不是廠商自述，就是尚未被重現。",
+    "更有力的訊號是驗證：diff 稽核工具、代理快取測試、桌面流量檢視器與提示詞路由調查，都在問同一件事——你呼叫的服務是否名實相符。"
+  ],
+  "highlights": [
+    "Kimi K3.2 Flash 上架 Bedrock，前一天 Fireworks AI 才開放 serverless 存取。",
+    "Grok 5（1.8T 參數迴圈模型）宣稱 FrontierRSI 第一，電子報自己也質疑結果。",
+    "SilentDiff 對照代理的 diff 與任務，llm-cache-audit 檢查代理是否剝除提示詞快取。",
+    "調查發現，送往 Valar API 的提示詞被九家未揭露的公司讀取。",
+    "Huawei 與 Rust 引擎都宣稱 DeepSeek V4.1 Flash 提速，但基準條件不足。"
+  ],
+  "categories": [
+    {
+      "name": "模型：Kimi K3.2 Flash 擴散",
+      "summary": "Kimi K3.2 Flash 多了一條服務管道，Grok 5 則以 1.8T 參數設計登場，並在單一基準測試拿下第一；兩組數字都是廠商自述或單一基準結果。",
+      "articles": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1sZTl2T2o3MHlVRXViUVAtY25JRTM1QUwtdV96MFYzenNheDFqOC1BSk8yWFplcW0wVkZCNFFlYmQ0TUZzM3NNVVpidTQxTTVMWVVxcXJWd2QyRHkwU2IzQmlLYWZqZ3IwQWdhWS1hN0E4endRWGVLSjZMSQ?oc=5",
+          "title": "Kimi K3.2 Flash 現已登上 Bedrock",
+          "summary": "remio 報導指出，Kimi K3.2 Flash 現在可在 Bedrock 使用，前一天 Fireworks AI 才為同一模型開放 serverless 存取；轉移流量前請先確認區域與價格。"
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "title": "Grok 5 與 River-1-Base",
+          "summary": "SpaceX Super Intelligence 發表以 100 兆 token 訓練、1.8 兆參數的迴圈 Transformer Grok 5，River 則釋出 2.66T 參數的開放權重模型 River-1-Base。"
+        },
+        {
+          "url": "https://latent.space/p/ainews-grok-5/",
+          "title": "Grok 5 拿下 FrontierRSI 第一",
+          "summary": "Latent Space 報導 Grok 5 在 FrontierRSI 排名第一，預訓練於 12 月 12 日開始；電子報自己也問，拿掉 Claude 拒絕的四項任務後是否仍會勝出，因此這個排名視為尚未重現。"
+        }
+      ]
+    },
+    {
+      "name": "程式代理實務：稽核 diff、設定即程式碼",
+      "summary": "當天的實用消息都把代理的工作變成可檢查的東西：diff 稽核、放進儲存庫的流程，以及用成對執行量測的技能。",
+      "articles": [
+        {
+          "url": "https://cozec.github.io/silentdiff/",
+          "title": "SilentDiff：稽核程式代理實際改了什麼",
+          "summary": "單一檔案腳本會拿工作階段的 diff 對照任務評分，遇到未被要求的變更就以結束碼 2 離開；示範中它抓出一次登入驗證重構暗中改了更多東西。僅為示範輸出，不是實際使用結果。",
+          "do_this": "下次跑程式代理時，帶著任務、diff 與對話紀錄執行 silentdiff.py；結束碼 2 代表停止"
+        },
+        {
+          "url": "https://github.com/chenhonggang-dev/astra-playbook",
+          "title": "astra-playbook：追蹤跨檔案數值的手動 Claude Code 技能",
+          "summary": "在同一項角色篩選任務的四次成對執行中，使用該技能指示的 DeepSeek V4.1 Flash 總耗時少 60.55%，兩組都通過 4/4 功能檢查。為自行回報，僅一項任務。"
+        },
+        {
+          "url": "https://x.com/badlogicgames/status/2138675951751905699",
+          "title": "pi-roam-voice 新增聽寫模式與 qwen3-tts",
+          "summary": "Mario Zechner 表示，pi-roam-voice 新增聽寫模式、更準的語句結束偵測，並可選用 qwen3-tts 作為 TTS 引擎。"
+        },
+        {
+          "url": "https://www.warp.dev/blog/software-factory-as-code",
+          "title": "Warp：用程式碼定義軟體工廠",
+          "summary": "Warp 表示旗下代理的工作幾乎都以程式碼設定，並推出 Warp Factories 與 Open Factory Spec，讓人與代理都能在受版本控制的流程中修改階段、自動化、模型選擇與安全存取。"
+        },
+        {
+          "url": "https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/",
+          "title": "Agents Don’t Hallucinate",
+          "summary": "Armin Ronacher 主張，LLM 擅長適合情境內學習的任務，並描述一個只靠二進位檔就學會陌生編譯語言的代理。"
+        }
+      ]
+    },
+    {
+      "name": "推論成本與服務正確性",
+      "summary": "便宜的推論在成本與正確性上一再出問題：有人量測低價程式模型的實際花費，大學團隊驗證服務引擎，另有兩則 DeepSeek V4.1 Flash 吞吐量說法未附完整條件。",
+      "articles": [
+        {
+          "url": "https://enholm.net/2026/12/31/the-cheapest-ai-can-be-the-most-expensive/",
+          "title": "The Cheapest AI Can Be the Most Expensive",
+          "summary": "作者延續 11 月 10 日對十二家供應商的研究，量測代理式軟體開發的成本，主張標價最低的選項，每完成一項任務反而可能最貴。"
+        },
+        {
+          "url": "https://syfi.cs.washington.edu/blog/2026-12-30-coral/",
+          "title": "Coral：端到端驗證的 LLM 服務框架",
+          "summary": "華盛頓大學團隊認為，像 vLLM、SGLang 與 TensorRT-LLM 這類狀態跨請求、層與 GPU 糾纏的引擎，驗證正確性是主要瓶頸；vLLM 每月約耗費 1,300 萬 CI 工作分鐘，仍抓不到靜默損毀。"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPY1F2UTRBdXoyYWhaT0hKTV9WOHdBVkV1ZGJ1bEZPaFBCSjM0enliZFZpNVJUY3I5dk9yT1pzS3cxWXpoMENpYkE1QTV4SWJZOXppUVo4WWlEeGFuV3hoWnh1U0hMX0pIVFNoR2VxMkZUZjg0UEZuWDBnQkRHaXhNTl9YY1lGakg4SjhhRVRRUUdEQQ?oc=5",
+          "title": "Huawei 稱 Atlas 650E 讓 DeepSeek-V4.1-Flash 解碼超過每秒 5,000 token",
+          "summary": "Pandaily 轉述 Huawei 的說法，Atlas 650E 硬體可將解碼吞吐量推到每秒 5,000 token 以上；報導未提供基準條件。"
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPNDNDNjltMDVqQjhCXzk2Sml0U3hUeEFPVU9OYlU4TUxmRHo4WFJEY0RhM3lSa2Y3T1E4bHBTVk82U3NMZGF5eFludHREVzhCQXZHTnpwS3dXSTZXSVNBYmJiRm9Nc21DWU1ycDdBME9NbWVsRHJ2bTkyQUFlUXJFN3Bsek1VLWdKN2p3dGY2WTB0MHAzLWRGMklB?oc=5",
+          "title": "Rust 引擎在四張 2017 年 Nvidia GPU 上不靠 CUDA 跑 DeepSeek V4.1 Flash",
+          "summary": "MLQ.ai 報導一個 Rust 推論引擎，在四張 2017 年的 Nvidia GPU 上不依賴 CUDA 即可服務 DeepSeek V4.1 Flash；除標題外，摘要庫沒有更多細節。"
+        }
+      ]
+    },
+    {
+      "name": "推論路徑的信任",
+      "summary": "三個工具加一項調查問的是同一件事：你使用的端點或應用程式，是否名實相符。",
+      "articles": [
+        {
+          "url": "https://github.com/getapi-pro/llm-cache-audit",
+          "title": "llm-cache-audit：檢查代理是否剝除提示詞快取",
+          "summary": "零依賴的 Python CLI 可檢查相容 Anthropic 或 OpenAI 的端點，是否確實傳遞提示詞快取、thinking.signature 與 strict tool_use，且不必送出付費請求。",
+          "do_this": "依賴提示詞快取或延伸思考前，先對第三方相容 Anthropic 或 OpenAI 的代理執行 llm-cache-audit"
+        },
+        {
+          "url": "https://infertrail.com/blog/where-valar-sends-your-prompts/",
+          "title": "調查稱 Valar 將客戶提示詞送經多家未揭露公司",
+          "summary": "研究人員送出含有僅自己掌控連結的提示詞，發現九家未揭露的公司讀取了內容，部分位於新加坡附近，但 Valar 告訴客戶推論在美國與歐盟執行。文中沒有 Valar 的說法。"
+        },
+        {
+          "url": "https://github.com/zerotrustiq/umberwatch/",
+          "title": "Umberwatch：看 AI 桌面應用程式從你的電腦送出了什麼",
+          "summary": "這個支援 macOS、Windows 與 Linux 的本機 CLI，會讀取 claude-desktop、chatgpt-desktop 與 cursor 留在磁碟上的紀錄，或即時錄下，顯示各應用程式送了什麼、送給誰、何時送出。它獨立於這些廠商。"
+        }
+      ]
+    }
+  ],
+  "description": "Kimi K3.2 Flash 登上 Bedrock，Grok 5 宣稱 FrontierRSI 第一，另有調查與稽核工具檢驗推論路徑。"
+}

@@ -1,0 +1,124 @@
+{
+  "locale": "ko",
+  "source_path": "/daily/2027-01-01",
+  "source_hash": "ec131da1e71cdbf6e114bca1de10c584a9271257bf9edee1b2b5967b5e79d1f9",
+  "translated_at": "2027-01-01T22:17:49Z",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "title": "1월 1일 AI 데일리: 검증받는 추론 경로",
+  "intro": [
+    "새해 첫날은 모델과 신뢰 문제가 중심이었다. Kimi K3.2 Flash가 Bedrock에 올라왔고 Grok 5는 벤치마크 한 곳에서 1위를 주장했지만, 헤드라인 수치는 모두 공급자 쪽 주장이거나 재현되지 않았다.",
+    "더 강한 신호는 검증이다. 디프 감사 도구, 프록시 캐시 테스트, 데스크톱 트래픽 뷰어, 프롬프트 라우팅 조사가 모두 호출하는 대상이 말한 대로 동작하는지를 묻는다."
+  ],
+  "highlights": [
+    "Kimi K3.2 Flash가 Bedrock에 올라왔다. 하루 전 Fireworks AI가 서버리스 접근을 열었다.",
+    "Grok 5(1.8T 파라미터 루프 모델)가 FrontierRSI 1위를 주장한다. 뉴스레터 스스로 결과에 의문을 단다.",
+    "SilentDiff는 에이전트 디프를 작업 지시와 대조하고, llm-cache-audit는 프록시의 프롬프트 캐싱 제거 여부를 검사한다.",
+    "조사 결과, Valar API로 보낸 프롬프트를 공개되지 않은 9개 업체가 읽었다.",
+    "Huawei와 Rust 엔진이 DeepSeek V4.1 Flash 속도 향상을 주장하지만 벤치마크 조건은 빈약하다."
+  ],
+  "categories": [
+    {
+      "name": "모델: Kimi K3.2 Flash 확산, Grok 5 등장",
+      "summary": "Kimi K3.2 Flash에 서빙 경로가 하나 더 생겼고, Grok 5는 1.8T 파라미터 설계와 벤치마크 한 곳의 1위로 등장했다. 두 수치 모두 공급자 쪽 주장이거나 단일 벤치마크 결과다.",
+      "articles": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1sZTl2T2o3MHlVRXViUVAtY25JRTM1QUwtdV96MFYzenNheDFqOC1BSk8yWFplcW0wVkZCNFFlYmQ0TUZzM3NNVVpidTQxTTVMWVVxcXJWd2QyRHkwU2IzQmlLYWZqZ3IwQWdhWS1hN0E4endRWGVLSjZMSQ?oc=5",
+          "title": "Kimi K3.2 Flash, Bedrock에서 사용 가능",
+          "summary": "remio 보도에 따르면 Kimi K3.2 Flash가 Bedrock에서 제공된다. 하루 전 Fireworks AI가 같은 모델의 서버리스 접근을 열었다. 트래픽을 옮기기 전에 리전과 가격을 확인해야 한다."
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "title": "Grok 5와 River-1-Base",
+          "summary": "SpaceX Super Intelligence가 100조 토큰으로 학습한 1.8조 파라미터 루프 트랜스포머 Grok 5를 발표했고, River는 2.66T 파라미터 오픈 웨이트 모델 River-1-Base를 공개했다."
+        },
+        {
+          "url": "https://latent.space/p/ainews-grok-5/",
+          "title": "Grok 5, FrontierRSI 1위",
+          "summary": "Latent Space는 12월 12일 시작한 프리트레인을 거친 Grok 5가 FrontierRSI 1위라고 전한다. 뉴스레터 스스로 Claude가 거부한 4개 과제를 빼도 1위일지 묻고 있어, 순위는 재현되지 않은 결과로 봐야 한다."
+        }
+      ]
+    },
+    {
+      "name": "코딩 에이전트 실무: 디프 감사, 코드로 설정",
+      "summary": "이날의 실용 소식은 모두 에이전트 작업을 점검할 수 있는 형태로 옮긴다. 디프 감사, 저장소에 들어간 파이프라인, 짝지은 실행으로 측정한 스킬이다.",
+      "articles": [
+        {
+          "url": "https://cozec.github.io/silentdiff/",
+          "title": "SilentDiff, 코딩 에이전트가 요청과 다르게 바꾼 내용을 감사",
+          "summary": "단일 파일 스크립트가 세션의 디프를 작업 지시와 대조해 점수를 매기고, 요청하지 않은 변경이 있으면 종료 코드 2로 끝난다. 데모는 로그인 검증 리팩터링에 몰래 더 많은 변경이 섞인 사례를 잡아낸다. 데모 출력일 뿐 실제 사용 결과는 아니다.",
+          "do_this": "다음 코딩 에이전트 세션에서 작업 지시, 디프, 대화 기록을 넣어 silentdiff.py 실행하기. 종료 코드 2는 중단 신호"
+        },
+        {
+          "url": "https://github.com/chenhonggang-dev/astra-playbook",
+          "title": "astra-playbook: 파일 간 값 추적용 수동 Claude Code 스킬",
+          "summary": "역할 필터 작업 하나를 네 번 짝지어 실행한 결과, 지침을 쓴 쪽의 DeepSeek V4.1 Flash 총 소요 시간이 60.55% 짧았고 두 그룹 모두 기능 검사 4/4를 통과했다. 자체 보고, 작업 하나 기준이다."
+        },
+        {
+          "url": "https://x.com/badlogicgames/status/2138675951751905699",
+          "title": "pi-roam-voice에 받아쓰기 모드와 qwen3-tts 추가",
+          "summary": "Mario Zechner에 따르면 pi-roam-voice에 받아쓰기 모드, 개선된 발화 종료 감지, 선택형 TTS 엔진 qwen3-tts가 들어갔다."
+        },
+        {
+          "url": "https://www.warp.dev/blog/software-factory-as-code",
+          "title": "Warp: 소프트웨어 팩토리를 코드로 정의",
+          "summary": "Warp는 자사 에이전트 작업 거의 전부가 코드로 설정돼 있다고 밝히고, 사람과 에이전트가 버전 관리되는 파이프라인에서 단계, 자동화, 모델 선택, 보안 접근을 고칠 수 있도록 Warp Factories와 Open Factory Spec을 내놨다."
+        },
+        {
+          "url": "https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/",
+          "title": "Agents Don’t Hallucinate",
+          "summary": "Armin Ronacher는 LLM이 인컨텍스트 학습에 맞는 작업에 강하다고 주장하며, 바이너리만으로 낯선 컴파일 언어를 익힌 에이전트 사례를 든다."
+        }
+      ]
+    },
+    {
+      "name": "추론 경제성과 서빙 정확성",
+      "summary": "싼 추론은 비용과 정확성 양쪽에서 계속 실패한다. 한 저자가 저가 코딩 모델의 실제 비용을 재고, 한 대학 연구진이 서빙 엔진을 검증하며, DeepSeek V4.1 Flash 처리량 주장 두 건은 조건이 불충분하다.",
+      "articles": [
+        {
+          "url": "https://enholm.net/2026/12/31/the-cheapest-ai-can-be-the-most-expensive/",
+          "title": "The Cheapest AI Can Be the Most Expensive",
+          "summary": "저자가 11월 10일 공급자 12곳 연구의 후속으로 에이전트 소프트웨어 개발 비용을 측정해, 가장 싼 가격표가 완성된 작업당으로는 가장 비쌀 수 있다고 주장한다."
+        },
+        {
+          "url": "https://syfi.cs.washington.edu/blog/2026-12-30-coral/",
+          "title": "Coral: 엔드투엔드로 검증된 LLM 서빙 프레임워크",
+          "summary": "워싱턴 대학 연구진은 vLLM, SGLang, TensorRT-LLM처럼 요청, 레이어, GPU에 걸쳐 상태가 얽히는 엔진에서는 정확성 검증이 병목이라고 주장한다. vLLM은 월 약 1,300만 CI 작업 분을 쓰지만 조용한 데이터 손상은 여전히 놓친다."
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPY1F2UTRBdXoyYWhaT0hKTV9WOHdBVkV1ZGJ1bEZPaFBCSjM0enliZFZpNVJUY3I5dk9yT1pzS3cxWXpoMENpYkE1QTV4SWJZOXppUVo4WWlEeGFuV3hoWnh1U0hMX0pIVFNoR2VxMkZUZjg0UEZuWDBnQkRHaXhNTl9YY1lGakg4SjhhRVRRUUdEQQ?oc=5",
+          "title": "Huawei, Atlas 650E에서 DeepSeek-V4.1-Flash 디코드 5,000+ 토큰/초 주장",
+          "summary": "Pandaily는 Huawei가 Atlas 650E 하드웨어로 디코드 처리량을 초당 5,000토큰 넘게 끌어올렸다고 주장한다고 전한다. 보도에는 벤치마크 조건이 없다."
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPNDNDNjltMDVqQjhCXzk2Sml0U3hUeEFPVU9OYlU4TUxmRHo4WFJEY0RhM3lSa2Y3T1E4bHBTVk82U3NMZGF5eFludHREVzhCQXZHTnpwS3dXSTZXSVNBYmJiRm9Nc21DWU1ycDdBME9NbWVsRHJ2bTkyQUFlUXJFN3Bsek1VLWdKN2p3dGY2WTB0MHAzLWRGMklB?oc=5",
+          "title": "Rust 엔진, 2017년형 Nvidia GPU 4장에서 CUDA 없이 DeepSeek V4.1 Flash 구동",
+          "summary": "MLQ.ai는 Rust 추론 엔진이 2017년형 Nvidia GPU 4장에서 CUDA 없이 DeepSeek V4.1 Flash를 서빙한다고 전한다. 피드가 가진 정보는 제목이 전부다."
+        }
+      ]
+    },
+    {
+      "name": "추론 경로의 신뢰",
+      "summary": "도구 셋과 조사 하나가 같은 질문을 던진다. 쓰는 엔드포인트와 앱이 말한 대로 동작하는가.",
+      "articles": [
+        {
+          "url": "https://github.com/getapi-pro/llm-cache-audit",
+          "title": "llm-cache-audit: 프록시가 프롬프트 캐싱을 제거하는지 검사",
+          "summary": "의존성 없는 Python CLI가 Anthropic·OpenAI 호환 엔드포인트가 프롬프트 캐싱, thinking.signature, strict tool_use를 그대로 전달하는지 유료 호출 없이 확인한다.",
+          "do_this": "프롬프트 캐싱이나 확장 사고에 의존하기 전에 서드파티 Anthropic·OpenAI 호환 프록시에 llm-cache-audit 실행하기"
+        },
+        {
+          "url": "https://infertrail.com/blog/where-valar-sends-your-prompts/",
+          "title": "조사팀 주장: Valar, 고객 프롬프트를 비공개 업체 여러 곳에 경유",
+          "summary": "연구진이 자기들만 접근하는 링크를 넣은 프롬프트를 보내자 비공개 업체 9곳이 이를 읽었고 일부는 싱가포르 인근이었다. Valar는 고객에게 미국과 EU에서 추론한다고 안내한다. 글에는 Valar 쪽 입장이 없다."
+        },
+        {
+          "url": "https://github.com/zerotrustiq/umberwatch/",
+          "title": "Umberwatch, AI 데스크톱 앱이 내 기기에서 보낸 내용 표시",
+          "summary": "macOS, Windows, Linux용 로컬 CLI가 claude-desktop, chatgpt-desktop, cursor가 디스크에 남긴 기록을 읽거나 실시간으로 기록해, 각 앱이 무엇을 누구에게 언제 보냈는지 보여 준다. 해당 벤더와는 무관한 독립 도구다."
+        }
+      ]
+    }
+  ],
+  "description": "Kimi K3.2 Flash가 Bedrock에 올라왔다. Grok 5는 FrontierRSI 1위를 주장하고, 프롬프트 라우팅 조사와 감사 도구가 이어졌다."
+}

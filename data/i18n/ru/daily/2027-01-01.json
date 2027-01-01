@@ -1,0 +1,124 @@
+{
+  "locale": "ru",
+  "source_path": "/daily/2027-01-01",
+  "source_hash": "ec131da1e71cdbf6e114bca1de10c584a9271257bf9edee1b2b5967b5e79d1f9",
+  "translated_at": "2027-01-01T22:17:58Z",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "title": "ИИ за день, 1 января: проверка пути инференса",
+  "intro": [
+    "Новогодний день прошёл под знаком моделей и доверия. Kimi K3.2 Flash появилась на Bedrock, Grok 5 заявил первое место в одном бенчмарке, но все громкие цифры либо исходят от вендоров, либо не воспроизведены.",
+    "Сильнее сигнал о проверке: аудитор диффов, тест кэша прокси, просмотр трафика десктоп-приложений и расследование маршрутизации промптов спрашивают об одном — делает ли вызываемый сервис то, что обещает."
+  ],
+  "highlights": [
+    "Kimi K3.2 Flash доступна на Bedrock, а днём раньше Fireworks AI открыла serverless-доступ.",
+    "Grok 5 (зацикленная модель на 1,8 трлн параметров) заявляет первое место на FrontierRSI; сама рассылка сомневается в результате.",
+    "SilentDiff сверяет дифф агента с заданием, llm-cache-audit проверяет, не срезает ли прокси кэширование промптов.",
+    "Расследование: промпты к API Valar читают девять нераскрытых компаний.",
+    "Huawei и Rust-движок заявляют ускорение DeepSeek V4.1 Flash, но условия бенчмарков скудны."
+  ],
+  "categories": [
+    {
+      "name": "Модели: Kimi K3.2 Flash расходится, Grok 5 на сцене",
+      "summary": "У Kimi K3.2 Flash появился ещё один маршрут обслуживания, а Grok 5 вышла с архитектурой на 1,8 трлн параметров и первым местом в одном бенчмарке; обе цифры исходят от поставщика или получены в одном тесте.",
+      "articles": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1sZTl2T2o3MHlVRXViUVAtY25JRTM1QUwtdV96MFYzenNheDFqOC1BSk8yWFplcW0wVkZCNFFlYmQ0TUZzM3NNVVpidTQxTTVMWVVxcXJWd2QyRHkwU2IzQmlLYWZqZ3IwQWdhWS1hN0E4endRWGVLSjZMSQ?oc=5",
+          "title": "Kimi K3.2 Flash теперь доступна на Bedrock",
+          "summary": "По сообщению remio, Kimi K3.2 Flash предлагается на Bedrock, а днём раньше Fireworks AI открыла serverless-доступ к той же модели. Перед переносом трафика стоит проверить регион и цены."
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "title": "Grok 5 и River-1-Base",
+          "summary": "SpaceX Super Intelligence анонсировала Grok 5 — зацикленный трансформер на 1,8 трлн параметров, обученный на 100 трлн токенов, а River выпустила River-1-Base, open-weight модель на 2,66 трлн параметров."
+        },
+        {
+          "url": "https://latent.space/p/ainews-grok-5/",
+          "title": "Grok 5 занимает первое место на FrontierRSI",
+          "summary": "Latent Space сообщает о первом месте Grok 5 на FrontierRSI, претрейн начался 12 декабря; рассылка сама спрашивает, сохранится ли победа без четырёх задач, от которых отказался Claude, так что рейтинг не воспроизведён."
+        }
+      ]
+    },
+    {
+      "name": "Практика с кодинг-агентами: аудит диффа, конфигурация как код",
+      "summary": "Все практические новости дня переводят работу агента в то, что можно проверить: аудит диффа, пайплайны в репозитории и навык, измеренный парными запусками.",
+      "articles": [
+        {
+          "url": "https://cozec.github.io/silentdiff/",
+          "title": "SilentDiff сверяет изменения кодинг-агента с заданием",
+          "summary": "Однофайловый скрипт оценивает дифф сессии относительно задания и завершается с кодом 2 при незапрошенных правках; в демо он ловит рефакторинг проверки логина, который втихую сделал гораздо больше. Только демо-вывод, не полевой результат.",
+          "do_this": "Запустить silentdiff.py на следующей сессии кодинг-агента с заданием, диффом и транскриптом; код выхода 2 означает остановку"
+        },
+        {
+          "url": "https://github.com/chenhonggang-dev/astra-playbook",
+          "title": "astra-playbook: ручной навык Claude Code для трассировки значений по файлам",
+          "summary": "В четырёх парных запусках одной задачи с фильтром ролей DeepSeek V4.1 Flash с инструкциями затратила на 60,55% меньше общего времени, обе группы прошли функциональные проверки 4/4. Данные автора, одна задача."
+        },
+        {
+          "url": "https://x.com/badlogicgames/status/2138675951751905699",
+          "title": "В pi-roam-voice добавили режим диктовки и qwen3-tts",
+          "summary": "По словам Mario Zechner, в pi-roam-voice появились режим диктовки, лучшее определение конца реплики и qwen3-tts как необязательный TTS-движок."
+        },
+        {
+          "url": "https://www.warp.dev/blog/software-factory-as-code",
+          "title": "Warp: определять «фабрики ПО» как код",
+          "summary": "Warp сообщает, что почти всё в работе его агентов настроено как код, и выпускает Warp Factories и Open Factory Spec, чтобы люди и агенты правили этапы, автоматизации, выбор моделей и доступы в версионируемом пайплайне."
+        },
+        {
+          "url": "https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/",
+          "title": "Agents Don’t Hallucinate",
+          "summary": "Armin Ronacher утверждает, что LLM хорошо справляются с задачами, подходящими для обучения в контексте, и описывает агента, который выучил неизвестный компилируемый язык по одному бинарнику."
+        }
+      ]
+    },
+    {
+      "name": "Экономика инференса и корректность сервинга",
+      "summary": "Дешёвый инференс снова подводит по цене и корректности: автор измеряет реальную стоимость недорогих кодинг-моделей, университетская группа верифицирует движки сервинга, а два заявления о скорости DeepSeek V4.1 Flash не раскрывают условий.",
+      "articles": [
+        {
+          "url": "https://enholm.net/2026/12/31/the-cheapest-ai-can-be-the-most-expensive/",
+          "title": "The Cheapest AI Can Be the Most Expensive",
+          "summary": "Продолжение исследования автора о двенадцати провайдерах от 10 ноября измеряет стоимость агентной разработки ПО: самая низкая цена по прайсу может оказаться самой высокой за готовую задачу."
+        },
+        {
+          "url": "https://syfi.cs.washington.edu/blog/2026-12-30-coral/",
+          "title": "Coral: сквозная верификация фреймворка для сервинга LLM",
+          "summary": "Группа Вашингтонского университета считает проверку корректности узким местом движков вроде vLLM, SGLang и TensorRT-LLM, где состояние переплетено между запросами, слоями и GPU; vLLM тратит около 13 млн минут CI-задач в месяц и всё равно пропускает тихую порчу данных."
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPY1F2UTRBdXoyYWhaT0hKTV9WOHdBVkV1ZGJ1bEZPaFBCSjM0enliZFZpNVJUY3I5dk9yT1pzS3cxWXpoMENpYkE1QTV4SWJZOXppUVo4WWlEeGFuV3hoWnh1U0hMX0pIVFNoR2VxMkZUZjg0UEZuWDBnQkRHaXhNTl9YY1lGakg4SjhhRVRRUUdEQQ?oc=5",
+          "title": "Huawei заявляет 5000+ токенов/с на декоде DeepSeek-V4.1-Flash на Atlas 650E",
+          "summary": "Pandaily пересказывает заявление Huawei, что железо Atlas 650E поднимает пропускную способность декода выше 5000 токенов в секунду; условий бенчмарка в материале нет."
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPNDNDNjltMDVqQjhCXzk2Sml0U3hUeEFPVU9OYlU4TUxmRHo4WFJEY0RhM3lSa2Y3T1E4bHBTVk82U3NMZGF5eFludHREVzhCQXZHTnpwS3dXSTZXSVNBYmJiRm9Nc21DWU1ycDdBME9NbWVsRHJ2bTkyQUFlUXJFN3Bsek1VLWdKN2p3dGY2WTB0MHAzLWRGMklB?oc=5",
+          "title": "Rust-движок запускает DeepSeek V4.1 Flash на четырёх видеокартах Nvidia 2017 года без CUDA",
+          "summary": "MLQ.ai сообщает о Rust-движке инференса, который обслуживает DeepSeek V4.1 Flash на четырёх видеокартах Nvidia 2017 года без CUDA; кроме заголовка, деталей в ленте нет."
+        }
+      ]
+    },
+    {
+      "name": "Доверие к пути инференса",
+      "summary": "Три инструмента и одно расследование задают один вопрос: делает ли эндпоинт или приложение то, что заявляет.",
+      "articles": [
+        {
+          "url": "https://github.com/getapi-pro/llm-cache-audit",
+          "title": "llm-cache-audit: проверка, не срезает ли прокси кэширование промптов",
+          "summary": "CLI на Python без зависимостей проверяет, пропускает ли совместимый с Anthropic или OpenAI эндпоинт кэширование промптов, thinking.signature и strict tool_use, не отправляя платных запросов.",
+          "do_this": "Запустить llm-cache-audit на сторонний прокси, совместимый с Anthropic или OpenAI, прежде чем полагаться на кэширование промптов и расширенное мышление"
+        },
+        {
+          "url": "https://infertrail.com/blog/where-valar-sends-your-prompts/",
+          "title": "Расследователи: Valar пропускает промпты клиентов через нераскрытые компании",
+          "summary": "Исследователи отправили промпты со ссылками, известными только им, и увидели, что их прочитали девять нераскрытых компаний, часть — рядом с Сингапуром, хотя Valar заявляет клиентам об инференсе в США и ЕС. Позиции Valar в материале нет."
+        },
+        {
+          "url": "https://github.com/zerotrustiq/umberwatch/",
+          "title": "Umberwatch показывает, что десктопные ИИ-приложения отправили с вашей машины",
+          "summary": "Локальный CLI для macOS, Windows и Linux читает то, что claude-desktop, chatgpt-desktop и cursor оставили на диске, или пишет их трафик вживую и показывает, что, кому и когда отправило каждое приложение. К этим вендорам отношения не имеет."
+        }
+      ]
+    }
+  ],
+  "description": "Kimi K3.2 Flash появилась на Bedrock, Grok 5 заявил первое место на FrontierRSI, а расследование и аудит-утилиты проверили, что скрывает инференс."
+}
