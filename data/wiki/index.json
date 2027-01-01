@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T18:06:27.328223+00:00",
+ "generated_at": "2027-01-01T18:04:54.136908+00:00",
  "areas": [
   {
    "area": "evaluation",
@@ -115,6 +115,14 @@
   }
  ],
  "latest_entries": [
+  {
+   "id": "2027-01-02-coral-verified-serving",
+   "topic": "agent-latency",
+   "topic_title": "Agent loops multiply per-call latency into slow, expensive runs",
+   "kind": "obstacle",
+   "date": "2027-01-02",
+   "title": "Coral formally verifies the host serving layer, where 71% of wrong-output fixes land"
+  },
   {
    "id": "2026-12-31-protoguard-session-types",
    "topic": "multi-agent",
@@ -266,14 +274,6 @@
    "kind": "obstacle",
    "date": "2026-12-23",
    "title": "Odysseus flaws show a local-first agent mixes user instructions with untrusted content"
-  },
-  {
-   "id": "2026-12-23-false-accusation-breaks-correct-work",
-   "topic": "agent-reliability",
-   "topic_title": "Agents give fluent, confident-looking output even when it's wrong",
-   "kind": "obstacle",
-   "date": "2026-12-23",
-   "title": "A false accusation makes coding agents break work that was correct"
   }
  ],
  "nodes": {
@@ -6542,7 +6542,7 @@
      "key": "engine-architecture",
      "title": "Disaggregated and specialized serving engines",
      "summary": "Engines split serving by phase and compute type, add hardware-specific kernels, and can pool GPU generations only after verifying numerical parity and throughput.",
-     "count": 23
+     "count": 24
     },
     {
      "key": "day-0-support",
@@ -6564,6 +6564,21 @@
     }
    ],
    "entries": [
+    {
+     "id": "2027-01-02-coral-verified-serving",
+     "topic": "agent-latency",
+     "date": "2027-01-02",
+     "title": "Coral formally verifies the host serving layer, where 71% of wrong-output fixes land",
+     "theme": "engine-architecture",
+     "html": "<p>The Coral authors (UW Syfi) report that 300 of 422 merged wrong-output fixes (71%) in vLLM and SGLang sat in host serving logic, not kernels. They classified 5,916 bug-template issues from December 2025 to November 2026.</p>\n<p>Coral proves in Verus that the host control plane runs each model against its reference computation graph. It makes no claim of determinism, bit-exactness or a numerical error bound. The authors report 1.03x to 1.31x vLLM 0.34.0 output throughput on H100 and 1.07x to 1.64x on MI210, but Qwen 3.6 FP8 median time-to-first-token trails vLLM at 8 to 32 users. The proof code is about 2.7x the executable code (self-reported).</p>\n<p>For builders: wrong outputs often come from scheduler and host logic, so test that layer when you change engines.</p>",
+     "evidence": [
+      {
+       "sid": "d5187361ef96979f",
+       "title": "Coral: The First End-to-End Verified Framework for LLM Serving"
+      }
+     ],
+     "also": []
+    },
     {
      "id": "2026-12-30-vllm-omni-cloud-tpu-backend",
      "topic": "agent-latency",
@@ -8465,8 +8480,8 @@
      "title": "AsymSpec recovers ~90% of full-context accuracy while decoding from compressed context"
     }
    ],
-   "entry_count": 105,
-   "latest_entry_date": "2026-12-30",
+   "entry_count": 106,
+   "latest_entry_date": "2027-01-02",
    "solutions": [
     {
      "slug": "context-compaction",
@@ -8480,6 +8495,10 @@
    "obstacles": [],
    "related_storylines": [],
    "evidence": [
+    {
+     "sid": "d5187361ef96979f",
+     "title": "Coral: The First End-to-End Verified Framework for LLM Serving"
+    },
     {
      "sid": "06f0c76680369c0b",
      "title": "Introducing the Cloud TPU Backend for vLLM-Omni: Image and Video Generation"
@@ -8917,7 +8936,7 @@
      "title": "DualPath: Breaking the Storage Bandwidth Bottleneck in Agentic LLM Inference"
     }
    ],
-   "updated": "2026-12-30"
+   "updated": "2027-01-02"
   },
   "agent-memory": {
    "slug": "agent-memory",
