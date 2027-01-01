@@ -159,6 +159,11 @@
   "brief_source": "399b86c6b49dd74e",
   "written_at": "2026-12-22T15:09:55.090281+00:00"
  },
+ "81a8b551a1871960": {
+  "brief": "The authors present Tangra, a serving system for mixture-of-experts models that splits attention and feed-forward execution across separate GPU pools. Its Riptide codec sets forward and return activation precisions independently, since the two directions tolerate quantization error differently, and folds a Hadamard rotation into the FFN input weights at load time so precision can switch per step at no measurable cost. An online rate controller profiles latency across step buckets and picks the precision pair with the lowest latency that stays within a user-specified quality budget. Fixed-precision Riptide cuts median time per output token by up to 2.2x and raises output-token throughput by up to 2.03x relative to BF16, and it beats DeepEP's forward-only FP8 codec by up to 1.42x at 8 bits and 1.76x at 6 bits. On a production conversation trace with DS-MoE-16B, the controller stays within 4% of fixed 6-bit latency while cutting calibrated quality cost by 7.8x.",
+  "brief_source": "0b063d9ccd057bb4",
+  "written_at": "2027-01-01T10:12:33.314957+00:00"
+ },
  "81df0e835c9fcfc7": {
   "brief": "Oria is a desktop application that lets developers run coding agent tasks in parallel, with each task isolated in its own Git worktree. Before delivery, users can review the resulting diffs and verify files. The project is built on Electron and TypeScript and is designed to run locally rather than in the cloud. Its repository lists support topics including Claude Code, Codex, MCP, and multi-agent workflows. The repository is public and has 164 stars, 2 forks, 8 open issues, and 1 open pull request at the time of the page capture.",
   "brief_source": "87f74dba232423dd",
