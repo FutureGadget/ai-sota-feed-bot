@@ -514,6 +514,11 @@
   "brief_source": "8053f9082a349096",
   "written_at": "2026-12-08T05:10:00.589673+00:00"
  },
+ "79dc5746ecd7d61d": {
+  "brief": "A study of six local language model programs found that Ollama 0.40.26 and KoboldCpp 1.127.1 silently discard every system-prompt rule when a single input is too long, whereas llama.cpp, LM Studio, llama-cpp-python and vLLM return an error. Across eight chat models from 3 to 14 billion parameters, Ollama's cut raised the rate of broken rules from 45% to 93%, and restoring the rules to the same surviving text brought the breakage to 35%, showing the missing rules caused the rise. Harmless requests were still answered correctly 96% of the time, so the failure is invisible in normal use. The study notes that one existing setting, or a wrapper that shortens the document rather than the rules, prevents the loss. Separately, Llama Guard 3 labels nearly all harmful requests after the cut with its first category, and Gemma 2 9B loses its rules without any cut once they fall outside its 4,096-token attention window.",
+  "brief_source": "924258a1e52c4add",
+  "written_at": "2027-01-01T06:11:13.846610+00:00"
+ },
  "79deadcd16b36af8": {
   "brief": "Sliding-window watermarks can be defeated by editing a bounded set of words without access to the generator, key, or detector. The authors propose Cascaded Window-Entropy Cover (CWEC), which uses a small cross-family proxy model to estimate entropy and surprisal, then greedily picks words that cover the most newly affected windows by proxy entropy while penalizing edits to rare first tokens. The selected words are replaced with an infilling model. On 450 textGrain passages from three model families, a 20% word budget leaves 75.1% of passages undetected at α=0.01, compared with 39.3% for random selection, 52.4% for surprisal-based selection, and 63.3% for unweighted window coverage. Greedy CWEC closely matches the exact proxy optimum and retains higher embedding similarity than the baselines, though perplexity rises. It also outperforms per-word baselines against KGW and Gumbel-max watermarks on Mistral-7B.",
   "brief_source": "87fe587d4d5dae14",

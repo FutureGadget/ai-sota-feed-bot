@@ -394,6 +394,11 @@
   "brief_source": "59883b81a9ea9a98",
   "written_at": "2026-12-30T03:09:37.839223+00:00"
  },
+ "85c501159c4a011a": {
+  "brief": "The paper presents SuperMem, a long-term memory system for LLM agents that stores text, images, audio and video together rather than flattening them. Each memory unit's text and its native media are bound in a first-level hyperedge, and units are grouped into second-level episode hyperedges, all without an extra LLM call. Recall credits each modality only above its own per-query median and returns whole units with their raw media, while consolidation merges repeated entries and supersedes revised ones without deleting any unit. Across nine text, multimodal and omni-modal benchmarks on three frozen backbones, SuperMem achieves the best average against 13 memory baselines, with a mean margin of 9.5 points over the strongest. Software and data are publicly released at the project's GitHub repository.",
+  "brief_source": "c1d37f5cdb874b35",
+  "written_at": "2027-01-01T06:11:18.339685+00:00"
+ },
  "85c874464c825ee8": {
   "brief": "The authors argue that agent benchmarks report a single task success rate under one fixed harness, which hides how the scaffold around a model affects results. Their Harness Sensitivity Audit alters one harness setting at a time in seven categories and counts a change only if it shifts success beyond rerun noise. Applied to SOP-Bench across 11 models from five families, effects differ by model: thirty look-alike tools lower success by up to 9 points, and agents fill fields they cannot know in 94-100% of runs. A short re-query rule recovers 57-70% of success lost to transient empty results in two of three models, while an abstain option reduces confident wrong answers at a cost on clean runs. Engineers evaluating agents should therefore inspect behaviours beyond final-answer accuracy, since effects also vary across four further benchmarks and tau-squared-bench.",
   "brief_source": "06946c0888736e79",
@@ -443,6 +448,11 @@
   "brief": "The project runs a local gateway that Agents such as Codex, Claude and Antigravity connect to, and the gateway forwards their requests to official APIs or third-party relay services. It handles provider switching, key management, token usage statistics, account quota queries and protocol conversion, which translates request and response formats, including streaming, so Agents can call cross-family models. Changing an endpoint or API key and clicking Restart and Connect automatically restarts the related Agent, while protocol conversion can be toggled without a restart. Closing the window keeps the gateway running in the system tray, and API keys are encrypted and stored locally. In Account Mode, Agents bypass the gateway and connect directly to the logged-in provider account, with Little Mungbean storing account configurations but not passwords.",
   "brief_source": "70ff42cd484fe494",
   "written_at": "2026-12-24T10:09:51.396476+00:00"
+ },
+ "866eb82aac69d28a": {
+  "brief": "Researchers tested GPT-based robot-use agents, which write code to control a robot, on simulated manipulation tasks where the spatial information was unreliable. The agents often succeeded even when target coordinates were missing or systematically offset. Across four levels of camera translation bias, models with higher clean success rates also kept higher success under bias, and both Astra models beat SOL, especially at the largest offset. GPT 6.2 Astra kept much of its performance at reduced image resolutions. The authors suggest the robustness comes from approaching targets in short incremental moves, which lets the agent check the gripper visually and correct its path.",
+  "brief_source": "f78a00165c765e9f",
+  "written_at": "2027-01-01T06:11:03.682771+00:00"
  },
  "867b8b8946a430c3": {
   "brief": "The authors propose IsoCal-TTA, which keeps test-time adaptation models calibrated without labels when entropy minimization shifts the link between confidence and correctness. It estimates whether each prediction is correct by checking consistency across style- and content-perturbed feature variants, then uses those estimates to refit an isotonic mapping after each batch using only earlier unlabeled samples. On CIFAR-10-C with ResNet-18 across 15 corruptions, 5 severities and 3 seeds, ECE falls from 7.26-14.12% to 2.72-4.73% for TENT while accuracy changes by at most 0.05 points. The method also beats labeled temperature scaling by 1.10-4.60 points and EATA and SAR by 4.17-10.19 points, and it cuts TENT's ECE by 64.8% on a non-stationary stream without model resets. An ablation attributes 1.90-2.51 points of the ECE reduction to the isotonic step beyond the instance-level signal.",
