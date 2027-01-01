@@ -44,6 +44,23 @@
   "type": "opinion",
   "url": "https://x.com/badlogicgames/status/2138971967323767189"
  },
+ "1e7ef3598af7fca6": {
+  "first_seen": "2027-01-01T23:09:45.088010+00:00",
+  "id": "a7ba48c5b6b24f0d",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2027-01-01T19:03:23+00:00",
+  "sid": "1e7ef3598af7fca6",
+  "source": "hackernews_ai",
+  "summary": "Hi HN. I made Local Link, a CLI for running AI agents on your computer or in the cloud. Available under MIT and Apache. Here's the story: I wanted to run my own intelligence, not rent it. I tried several open source harnesses but I encountered a few problems: 1) Agents can be a challenge to rebuild if you want to temporarily try another harness. 2) Agents cannot always be trusted to run locally without a separate user, VM, or sandbox. 3) Agents can be \"always-on\" but that's only true if they can move to the cloud. 4) Agents can be slow and carry extremely large installations. 5) Agents often have opaque state, hidden in SQL or other locations. I put each harness in a sandbox and they surprised me. OpenClaw couldn't connect to OpenAI without `ps`. DeepSeek sent telemetry by default. I decided to solve every problem: 1) Switch your harness. `lnk agent harness set hermes` works in any direction between Hermes, OpenClaw, DeepSeek, and Link Harness. The agent keeps its model, files, connections and conversations after a switch. 2) Secure sandbox. Built on the OS: Landlock, seccomp, and namespaces on Linux, Seatbelt and the keychain on macOS. Secrets are added to the request in the network proxy, so neither the agent nor model can read them. `lnk sandbox` can run any program, not just agents. 3) Move to the cloud. `lnk agent move gcp` or `lnk agent move aws` puts your agent on a compute instance in the cloud, and `lnk agent move here` brings it back home. 4) Fast first-party harnes",
+  "summary_1line": "Local Link is an MIT- and Apache-licensed command-line tool for running AI agents locally or in the cloud, with commands to switch harnesses, sandbox agents, move them between machines, and export them as files.",
+  "title": "Show HN: Local Link – Portable AI Agents (MIT/Apache)",
+  "type": "news",
+  "url": "https://www.local.link",
+  "why_it_matters": "Matches feed focus: agent, harness."
+ },
  "2186d8c7d97bbdd9": {
   "also_covered": [
    {
@@ -351,6 +368,22 @@
   "type": "news",
   "url": "https://github.com/supermodel-labs/aqd"
  },
+ "c4af2c263a8f6eeb": {
+  "content_excerpt": "Record any coding agent. Reproduce the run byte-for-byte with no model called. Fork it from any step onto a different model and see who gets it right. Built by the team behind OrcaRouter — one API key and one endpoint for Claude, GPT, Gemini, Grok, DeepSeek, Qwen and the rest. It is what orca setup points at by default, and what makes orca compare a single command instead of four provider accounts. Real output from one session — a Claude Code run recorded, replayed against the recording, then forked at checkpoint 4 onto two models and graded by npx tsc --noEmit . Nothing here is mocked up. One npm package named orcareplay , which puts one command named orca on your PATH. There is no separate tool called \"orca\", and nothing is installed into your agent. The third line is the one people stay for: same files, same conversation prefix, different model from step 4 onward. The model is the only variable, which is what makes the answer mean anything. The three commands at the top need an agent installed, a key, a network and real tokens. If you have none of those yet, one command brings its own: It writes a small project with a genuine bug in it and a recording of an agent fixing that bug, then replays the recording against the project with no model called: two failing tests before, four passing after, three turns served from the trace and nothing spent. --full prints the whole timeline and the replay as it happened. A proxy that sees the whole loop also sees the prompt the harness ",
+  "first_seen": "2027-01-01T23:09:45.088010+00:00",
+  "id": "8934443a2d78b584",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2027-01-01T22:10:27+00:00",
+  "sid": "c4af2c263a8f6eeb",
+  "source": "hackernews_ai",
+  "summary_1line": "OrcaReplay is an npm package that records coding agent runs, replays them without calling a model, and forks them from a chosen step onto different models for comparison.",
+  "title": "OrcaReplay – Time travel for AI agents. Record, replay, fork, debug any agent",
+  "type": "news",
+  "url": "https://github.com/Continuum-AI-Corp/OrcaReplay",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "ce4a8a3776583147": {
   "content_excerpt": "We sent Valar's API prompts containing links that only we controlled, then watched who came to read them. Valar tells customers it runs inference on its own infrastructure in the United States and the European Union. What we found was a chain of nine companies Valar never discloses, some of them reading customer content from near Singapore. Valar is an Israeli AI inference startup backed by Andreessen Horowitz (a16z) and Accel. It has raised about $70 million to date at a valuation of about $500 million. Its customers include Wix and Wonderful. Valar sells one API for 23 open-weight and proprietary models. It tells customers their prompts run on its own infrastructure in the US and EU, handled only by the companies on its published list. Customers pick a provider like Valar precisely because of promises like these. Figure 1. What happens to a prompt sent to Valar, from our tests of 2 to 4 December 2026. Valar's 15 image models were answered by six companies, four of them not on Valar's list. When those failed, or when a request used tools or files, five more unlisted companies received the content. A customer who sends a prompt to an inference provider expects that provider to run the model. If the provider passes the request on, every company in the chain can read the whole prompt and the whole answer. The sub-processor list is how a customer knows who those companies are. It is the list that security, legal and compliance teams actually approve. Figure 2. Valar's Trust Cent",
   "first_seen": "2026-12-07T19:15:48.361039+00:00",
@@ -362,6 +395,23 @@
   "title": "Israeli inference provider Valar sending S&P 500 data to China illegally",
   "type": "news",
   "url": "https://infertrail.com/blog/where-valar-sends-your-prompts"
+ },
+ "ce90fabcc03fdc26": {
+  "content_excerpt": "Rig is a harness: a Rust library for writing AI agents, and a coding agent built on top of it. A terminal coding agent you can take apart. Its tools, commands, sessions, sign-in and terminal view are each a Bevy plugin, so any of them can be turned off, replaced or added to. Change one, and /reload rebuilds the agent around you while the session carries on. The agent guide covers the rest, and the plugin guide shows how to write a plugin. Already paying for another coding agent? The optional rig-bridge plugin uses Claude Code, Codex, Grok Build, Antigravity, Muse or Copilot CLI as a model provider, with that program's own sign-in and no API key. Rig keeps the conversation and tools. One interface over more than 20 model providers. Give an agent a plain Rust function as a tool, and switch providers by changing the model line. For Claude, import rig::providers::anthropic::{self, Anthropic} and the model line becomes Anthropic::from_env()?.completion(anthropic::CLAUDE_SONNET_5_5) . The agent and the tool stay as they are. Integrations such as vector stores, local models and saved conversations are Cargo features, for example cargo add rig --features memory,fastembed . docs.rs lists every feature . Ask questions on Discord . CONTRIBUTING.md says how to contribute, and awesome-rig lists projects built on Rig. Rig is pre-1.0, so releases break APIs. The changelog and migration notes say what changed. Rig is MIT licensed.",
+  "first_seen": "2027-01-01T23:09:45.088010+00:00",
+  "id": "95bc6414eaaf00e7",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2027-01-01T22:39:57+00:00",
+  "sid": "ce90fabcc03fdc26",
+  "source": "hackernews_ai",
+  "summary_1line": "Rig is a MIT-licensed, pre-1.0 Rust library and terminal coding agent whose tools, sessions and sign-in are Bevy plugins, with one interface over more than 20 model providers.",
+  "title": "Rig: Harness: Rust library for writing AI agents, and a coding agent on top",
+  "type": "news",
+  "url": "https://github.com/0xPlaygrounds/rig",
+  "why_it_matters": "Matches feed focus: agent, harness."
  },
  "d07e63f666e9cd36": {
   "content_excerpt": "A zero-runtime-dependency TypeScript SDK that automatically cascades OpenAI-compatible chat completion requests across free-tier cloud LLM providers ( gemini , groq , cerebras , openrouter , mistral ) and local zero-key LLM servers ( ollama , lmstudio ). Run this one-time setup (PowerShell) with a classic GitHub PAT that has the read:packages scope: Set whichever keys you want to use in your environment — missing ones are skipped automatically: streamChat returns an AsyncGenerator and automatically cascades to the next provider if a failure happens before the stream opens: Building requires Node ^22.18.0 || ^24.11.0 || >=26.0.0 (due to tsdown ). The published library runs on Node 20+ . Zero-dependency TypeScript SDK that cascades OpenAI-compatible chat completions across free-tier cloud LLMs (Gemini, Groq, Cerebras, OpenRouter, Mistral) and local zero-key servers (Ollama, LM Studio).",

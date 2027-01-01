@@ -5529,6 +5529,18 @@
   "url": "https://github.com/ashwnn/pulse",
   "why_it_matters": "Matches feed focus: agent, harness."
  },
+ "1853071a2be854de": {
+  "first_seen": "2027-01-01T23:09:45.088010+00:00",
+  "id": "f149292c1457685a",
+  "published": "2026-12-31T16:24:28+00:00",
+  "sid": "1853071a2be854de",
+  "source": "arxiv_cs_cl",
+  "summary": "Looped language models reuse the same layers across depth, allowing a speculative decoder to verify one block while drafting the next. Starting early requires anticipating how many proposals the verifier will accept and which token it will emit next. Guessing this boundary incorrectly wastes the draft, while waiting leaves less time to prepare it. We introduce LoopDive, a speculative decoder built on the observation that a boundary can be hard to predict yet easy to preserve. Many boundaries may be plausible even when their probabilities barely change with depth. LoopDive previews the boundary midway through a verification stage and drafts in the remaining calls. During sampling, it keeps the sampled boundary whenever its probability exceeds a retained uniform height, maximizing uninterrupted agreement across consecutive checks while preserving exact autoregressive sampling. With identical drafter weights and runtime on Huginn, geometric mean speedup over autoregressive sampling rises from $7.32\\times$ for LoopMax to $8.80\\times$ for LoopDive.",
+  "summary_1line": "LoopDive is a speculative decoder for looped language models that previews the verification boundary midway through a stage, raising geometric mean speedup over autoregressive sampling on Huginn to 8.80x from 7.32x for LoopMax.",
+  "title": "LoopDive: Cross-Depth Coupling for Speculative Decoding in Looped Transformers",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50820v1"
+ },
  "1859e12d448b2f7d": {
   "first_seen": "2026-12-21T08:07:25.744597+00:00",
   "id": "46b325668a9ca19c",
@@ -47393,6 +47405,22 @@
   "url": "http://arxiv.org/abs/2612.39664v1",
   "why_it_matters": "Matches feed focus: harness, eval."
  },
+ "ba728d38ab7a3db8": {
+  "first_seen": "2027-01-01T23:09:45.088010+00:00",
+  "id": "fe4090969941bbfa",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-31T16:23:44+00:00",
+  "sid": "ba728d38ab7a3db8",
+  "source": "arxiv_cs_ai",
+  "summary": "Language models can write optimization algorithms, but in the usual loop every change costs a call. We present SwarmRefine, which separates writing from refining: the model only proposes algorithms, and a swarm of agents---programs with no language model, one per core---refines them without another call. The agents repair what does not run, test promising algorithms more and search their parameter values, first apart, then together. On the BBOB functions in 5 dimensions, with the same model and number of calls, its final algorithms score higher than LLaMEA's: by 22% with 72 agents, and by 12% with only 3, in about the same processor hours. With 72, they also score significantly above LLaMEA-HPO's. Ablations on the same answers of the model show what the swarm adds: the final score is higher with it than without it in every run, and significantly lower if the 72 agents never work together. It also refines algorithms that were not written for it: from those of each LLaMEA run, it returns one that scores higher than the run's final one. These results show that writing an algorithm and this kind of refining can be decoupled, with a gain in the final score.",
+  "summary_1line": "SwarmRefine separates algorithm writing from refinement: a language model only proposes optimization algorithms, while language-model-free agents on separate cores refine them without extra model calls.",
+  "title": "The Language Model Proposes, the Swarm Refines: Automated Design of Optimization Algorithms",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50818v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "ba9c2437b640f353": {
   "content_excerpt": "TinkerBench is a new benchmark from Thinking Machines that tests how well AI agents fine-tune off-the-shelf models for real-world tasks. Artificial Analysis partners to host the TinkerBench-AA leaderboard TinkerBench asks agents to use Tinker to pick a small off-the-shelf model and fine-tune it for a specialized task. Example tasks include time series prediction and image tracing. TinkerBench scores each fine-tuned model on how far it pushes out the inference cost vs. performance Pareto frontier of the models before fine-tuning. We have partnered with Thinking Machines to evaluate models on the full TinkerBench dataset, including 10 public tasks and 10 held-out private tasks. TinkerBench contains 20 tasks that were developed in collaboration with Proximal. At launch, GPT-6.3 Astra (max) leads with 30.5, then Claude Fable 5.2 (max) with 27.2. Gemini 4 Neon (xhigh) leads outside of OpenAI and Anthropic at 23.4. On average, the models Astra fine-tuned were about 25x cheaper to run than the untrained model starting point, and scored about 25 points higher on a 0-100 quality scale. Thank you to Thinking Machines for developing TinkerBench and partnering with us to bring it to Artificial Analysis! How models are scored: fine-tuning is worth it when it makes a model more effective, more efficient, or both. The Pareto Lift Score measures how far the agent's trained model pushes out the quality/cost Pareto frontier beyond the untrained starting models. The score is the share of the sp",
   "first_seen": "2026-12-19T02:09:11.722118+00:00",
@@ -52500,13 +52528,19 @@
  "cff5d9c3e05ff4eb": {
   "first_seen": "2026-12-31T22:11:20.035623+00:00",
   "id": "84a463fe6ad23c0e",
+  "matched_topics": [
+   "harness",
+   "eval"
+  ],
   "published": "2026-12-31T21:24:25+00:00",
   "sid": "cff5d9c3e05ff4eb",
   "source": "x_hwchase17",
+  "summary": "yes yes yes yes yes traces (and evals that you derive from them) are even MORE important to fully own in house Quoting Prakalp Choubey (@ChoubeyPrakalp): also Harrison what do you think about traces? I feel even those should also belong to who owns the harness and should not be with a third party vendor (https://x.com/ChoubeyPrakalp/status/2138747524303528240)",
   "summary_1line": "Harrison Chase agrees that traces and the evals derived from them are even more important to own in house, replying to Prakalp Choubey's argument that traces should belong to whoever owns the harness rather than a third-party vendor.",
   "title": "yes yes yes yes yes",
   "type": "opinion",
-  "url": "https://x.com/hwchase17/status/2138748132137808034"
+  "url": "https://x.com/hwchase17/status/2138748132137808034",
+  "why_it_matters": "Matches feed focus: harness, eval."
  },
  "d017934ad3570da6": {
   "content_excerpt": "We extend weight-space learning to 3D object localization in real-world scenes. We focus on a triplane-based NeRF (Tri-MipRF) because it trains quickly, reconstructs scenes with high quality, and stores axis-aligned feature planes (mipmaps) that preserve spatial locality. Adapted image-based encoders can use these mipmaps to predict 3D bounding boxes directly from the weights of the implicit neural representation. To study this at scale, we fit 12,491 Tri-MipRF models to real-world Objectron scenes. Our best supervised weight-space reader encodes each feature plane with a separate ImageNet-initialized ResNet-50, concatenates the three embeddings with a class \"query\", and predicts the box with a single head. Across three seeds it reaches $0.301\\pm0.002$ mean 3D IoU on 2,514 test scenes, with 60.2% of predictions above 0.25 IoU and 14.4% above 0.50. We compare this direct readout with two ways of using the fitted field itself. Render-and-detect runs MediaPipe, the image-based 3D detector released with Objectron, on 2 to 32 rendered views. On the 1,288 test scenes in the four supported categories, our reader takes 11.5 ms per scene. At four views, render-and-detect achieves higher mean 3D IoU (0.351 versus 0.301) but takes 450 ms, 39 times as long as reading the planes. At 32 views it takes about 3 s. At every view budget we test, our reader places more boxes above 0.25 IoU than render-and-detect, though fewer above 0.50. Query-and-detect instead samples the field's density on a",

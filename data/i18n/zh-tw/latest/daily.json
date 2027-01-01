@@ -1,189 +1,172 @@
 {
-  "date": "2026-12-31",
-  "title": "12月31日 AI 每日回顧：代理有了共用管線",
-  "generated_at": "2026-12-31T22:15:42.259064+00:00",
+  "date": "2027-01-01",
+  "title": "1月1日 AI 每日回顧：推論路徑要驗證",
+  "generated_at": "2027-01-01T22:16:07Z",
   "intro": [
-    "今天代理基礎設施向開放格式靠攏：資料探索用 ARD 1.0，軌跡記錄用 ATIF v2.0，真實裝置存取走 MCP。",
-    "第二條線是寫程式的代理改不了的驗證。這類工具多半剛問世，數字也都是自行回報。"
+    "元旦當天以模型與信任為主。Kimi K3.2 Flash 上架 Bedrock，Grok 5 宣稱在單一基準測試拿下第一，但這些亮眼數字不是廠商自述，就是尚未被重現。",
+    "更有力的訊號是驗證：diff 稽核工具、代理快取測試、桌面流量檢視器與提示詞路由調查，都在問同一件事——你呼叫的服務是否名實相符。"
   ],
   "highlights": [
-    "Hugging Face 的 Banyan 搜尋透過 ARD 1.0 與 MCP 索引逾 125,000 個公開變數。",
-    "ATIF v2.0 讓代理軌跡有共通格式，支援僅附加的事件串流與串連的重試紀錄。",
-    "TestMu Embody 讓代理透過 MCP 租用真實的 iOS、Android、macOS 與 Linux 裝置。",
-    "Rebut、AI-OFFICE 等新驗證工具把檢查放在寫程式的代理之外。",
-    "Qwen Audio 4 登上 Artificial Analysis TTS 榜首，但阿里巴巴不再預設開放權重。"
+    "Kimi K3.2 Flash 上架 Bedrock，前一天 Fireworks AI 才開放 serverless 存取。",
+    "Grok 5（1.8T 參數迴圈模型）宣稱 FrontierRSI 第一，電子報自己也質疑結果。",
+    "SilentDiff 對照代理的 diff 與任務，llm-cache-audit 檢查代理是否剝除提示詞快取。",
+    "調查發現，送往 Valar API 的提示詞被九家未揭露的公司讀取。",
+    "Huawei 與 Rust 引擎都宣稱 DeepSeek V4.1 Flash 提速，但基準條件不足。"
   ],
-  "article_count": 59,
+  "article_count": 43,
   "categories": [
     {
-      "name": "代理的資料、裝置與軌跡有了共用管線",
-      "slug": "agent-plumbing",
-      "summary": "四項發表用開放格式或 MCP，統一代理找資料、租真實裝置、記錄執行與定義管線的方式。",
+      "name": "模型：Kimi K3.2 Flash 擴散",
+      "slug": "models-kimi-grok-5",
+      "summary": "Kimi K3.2 Flash 多了一條服務管道，Grok 5 則以 1.8T 參數設計登場，並在單一基準測試拿下第一；兩組數字都是廠商自述或單一基準結果。",
       "articles": [
         {
-          "title": "Hugging Face 推出 Agentic Resource Discovery 1.0 與 Banyan 搜尋服務",
-          "summary": "ARD 1.0 與 Open Knowledge Format 讓代理找到精確的變數；Banyan 索引 SEC、世界銀行、Eurostat 與美國普查局逾 125,000 個公開變數，並直接向發布單位取得即時數字。",
-          "source": "huggingface_blog",
-          "url": "https://huggingface.co/blog/agentic-resource-discovery",
-          "published": "Wed, 30 Dec 2026 00:00:00 GMT",
-          "topic": "mcp",
-          "do_this": "把 MCP 用戶端接到 https://huggingface-banyan-search.hf.space，先查一個公開變數，再決定要不要自己寫資料連接器"
+          "title": "Kimi K3.2 Flash 現已登上 Bedrock",
+          "summary": "remio 報導指出，Kimi K3.2 Flash 現在可在 Bedrock 使用，前一天 Fireworks AI 才為同一模型開放 serverless 存取；轉移流量前請先確認區域與價格。",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "remio",
+          "publisher_domain": "remio.ai",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1sZTl2T2o3MHlVRXViUVAtY25JRTM1QUwtdV96MFYzenNheDFqOC1BSk8yWFplcW0wVkZCNFFlYmQ0TUZzM3NNVVpidTQxTTVMWVVxcXJWd2QyRHkwU2IzQmlLYWZqZ3IwQWdhWS1hN0E4endRWGVLSjZMSQ?oc=5",
+          "published": "Fri, 01 Jan 2027 05:56:40 GMT"
         },
         {
-          "title": "Google 與 Harbor 共同制定記錄代理軌跡的 ATIF v2.0",
-          "summary": "這份開放規格新增僅附加的事件串流、正規化的工具呼叫，以及串連的子代理與重試紀錄；與 OpenTelemetry 的對齊仍在進行。",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Thu, 31 Dec 2026 15:00:00 GMT",
-          "topic": "agent-tracing",
-          "do_this": "拿代理的追蹤匯出對照 ATIF 的新欄位：僅附加的事件串流、正規化的工具呼叫、串連的子代理與重試紀錄"
+          "title": "Grok 5 與 River-1-Base",
+          "summary": "SpaceX Super Intelligence 發表以 100 兆 token 訓練、1.8 兆參數的迴圈 Transformer Grok 5，River 則釋出 2.66T 參數的開放權重模型 River-1-Base。",
+          "source": "simon_willison",
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "published": "2026-12-31T23:33:36+00:00"
         },
         {
-          "title": "TestMu Embody 讓代理透過單一 MCP 連線租用真實 iOS、Android、macOS 與 Linux 裝置",
-          "summary": "這個代管沙箱讓寫程式與測試的代理租用機器、操作畫面、執行指令、安裝應用程式，用完再釋放。",
-          "source": "infoq_ai_ml",
-          "url": "https://www.infoq.com/news/2026/12/testmu-ai-embody/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-          "published": "Thu, 31 Dec 2026 12:00:00 GMT",
-          "topic": "agent-sandboxing"
+          "title": "Grok 5 拿下 FrontierRSI 第一",
+          "summary": "Latent Space 報導 Grok 5 在 FrontierRSI 排名第一，預訓練於 12 月 12 日開始；電子報自己也問，拿掉 Claude 拒絕的四項任務後是否仍會勝出，因此這個排名視為尚未重現。",
+          "source": "latent_space",
+          "url": "https://latent.space/p/ainews-grok-5/",
+          "published": "Fri, 01 Jan 2027 02:03:22 GMT"
+        }
+      ]
+    },
+    {
+      "name": "程式代理實務：稽核 diff、設定即程式碼",
+      "slug": "coding-agent-practice",
+      "summary": "當天的實用消息都把代理的工作變成可檢查的東西：diff 稽核、放進儲存庫的流程，以及用成對執行量測的技能。",
+      "articles": [
+        {
+          "title": "SilentDiff：稽核程式代理實際改了什麼",
+          "summary": "單一檔案腳本會拿工作階段的 diff 對照任務評分，遇到未被要求的變更就以結束碼 2 離開；示範中它抓出一次登入驗證重構暗中改了更多東西。僅為示範輸出，不是實際使用結果。",
+          "source": "hackernews_ai",
+          "url": "https://cozec.github.io/silentdiff/",
+          "published": "Fri, 01 Jan 2027 02:03:56 +0000",
+          "topic": "agent-reliability",
+          "do_this": "下次跑程式代理時，帶著任務、diff 與對話紀錄執行 silentdiff.py；結束碼 2 代表停止",
+          "do_this_quote": "Exit code 2 = STOP."
         },
         {
-          "title": "Warp 發表 Warp Factories 與 Open Factory Spec，把代理管線寫成程式碼",
-          "summary": "Ben Holmes 表示 Warp 用同一份設定檔執行所有程式代理；這套規格讓任何團隊都能用程式碼定義同類管線。",
-          "source": "x_bholmesdev",
-          "publisher_name": "Ben Holmes (@bholmesdev)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/BHolmesDev/status/2138680056377401591",
-          "published": "2026-12-31T16:53:54.000Z",
-          "topic": "agent-orchestration"
+          "title": "astra-playbook：追蹤跨檔案數值的手動 Claude Code 技能",
+          "summary": "在同一項角色篩選任務的四次成對執行中，使用該技能指示的 DeepSeek V4.1 Flash 總耗時少 60.55%，兩組都通過 4/4 功能檢查。為自行回報，僅一項任務。",
+          "source": "skill_radar_launches",
+          "url": "https://github.com/chenhonggang-dev/astra-playbook",
+          "published": "2027-01-01T20:05:54.391378+00:00"
         },
         {
-          "title": "Pi Roam 的子代理能在工作階段中換機器、換模型、換工具組",
-          "summary": "Mario Zechner 列出與一般子代理的差異：在已連線機器間中途移動、更換模型與工具組、使用乾淨或分岔的情境。",
+          "title": "pi-roam-voice 新增聽寫模式與 qwen3-tts",
+          "summary": "Mario Zechner 表示，pi-roam-voice 新增聽寫模式、更準的語句結束偵測，並可選用 qwen3-tts 作為 TTS 引擎。",
           "source": "x_badlogicgames",
           "publisher_name": "Mario Zechner (@badlogicgames)",
           "publisher_domain": "x.com",
-          "url": "https://x.com/badlogicgames/status/2138351666357248051",
-          "published": "2026-12-30T19:09:00.000Z",
-          "topic": "multi-agent"
+          "url": "https://x.com/badlogicgames/status/2138675951751905699",
+          "published": "2026-12-31T16:37:36.000Z"
+        },
+        {
+          "title": "Warp：用程式碼定義軟體工廠",
+          "summary": "Warp 表示旗下代理的工作幾乎都以程式碼設定，並推出 Warp Factories 與 Open Factory Spec，讓人與代理都能在受版本控制的流程中修改階段、自動化、模型選擇與安全存取。",
+          "source": "warp_blog",
+          "url": "https://www.warp.dev/blog/software-factory-as-code",
+          "published": "2026-12-30T23:00:00+00:00",
+          "topic": "agent-orchestration"
+        },
+        {
+          "title": "Agents Don’t Hallucinate",
+          "summary": "Armin Ronacher 主張，LLM 擅長適合情境內學習的任務，並描述一個只靠二進位檔就學會陌生編譯語言的代理。",
+          "source": "armin_ronacher",
+          "url": "https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/",
+          "published": "2027-01-01T00:00:00+00:00"
         }
       ]
     },
     {
-      "name": "驗證代理的成果：把關卡放在代理之外",
-      "slug": "verification-gates",
-      "summary": "實務者與新工具都走向寫程式的代理改不了的驗證：突變測試、重新計算的答案、結束碼與掃描器。",
+      "name": "推論成本與服務正確性",
+      "slug": "inference-economics-serving",
+      "summary": "便宜的推論在成本與正確性上一再出問題：有人量測低價程式模型的實際花費，大學團隊驗證服務引擎，另有兩則 DeepSeek V4.1 Flash 吞吐量說法未附完整條件。",
       "articles": [
         {
-          "title": "Addy Osmani：每次有 bug 漏網，就改進驗證迴圈",
-          "summary": "漏掉的 bug 應轉成屬性測試、lint 規則或驗證技能的一個步驟，這些檢查仍由人審閱。",
-          "source": "x_addyosmani",
-          "publisher_name": "Addy Osmani (@addyosmani)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/addyosmani/status/2138534760326774900",
-          "published": "2026-12-31T07:16:33.000Z",
-          "topic": "agent-reliability"
-        },
-        {
-          "title": "Rebut 是用 Rust 寫的單一執行檔，檢查 AI 寫的測試抓不抓得到 bug",
-          "summary": "它在隔離的暫存副本中對 diff 做突變測試，不用 LLM，並產出 Ed25519 簽章的收據；儲存庫宣稱 PR 關卡約 300 毫秒（自行回報）。",
+          "title": "The Cheapest AI Can Be the Most Expensive",
+          "summary": "作者延續 11 月 10 日對十二家供應商的研究，量測代理式軟體開發的成本，主張標價最低的選項，每完成一項任務反而可能最貴。",
           "source": "hackernews_ai",
-          "url": "https://github.com/tensegral/rebut",
-          "published": "Thu, 31 Dec 2026 10:43:51 +0000",
-          "topic": "agent-evaluation",
-          "do_this": "對代理寫的 PR 跑 Rebut 的 diff 突變檢查，合併前先看測試抓不抓得到注入的 bug"
+          "url": "https://enholm.net/2026/12/31/the-cheapest-ai-can-be-the-most-expensive/",
+          "published": "Fri, 01 Jan 2027 00:39:26 +0000",
+          "topic": "agent-cost"
         },
         {
-          "title": "AI-OFFICE 要求程式代理拿到結束碼才能說完成",
-          "summary": "已在 Claude Code 與 OpenCode 用真實模型端到端驗證；Codex 與 Antigravity 只在模擬主機上測過。",
+          "title": "Coral：端到端驗證的 LLM 服務框架",
+          "summary": "華盛頓大學團隊認為，像 vLLM、SGLang 與 TensorRT-LLM 這類狀態跨請求、層與 GPU 糾纏的引擎，驗證正確性是主要瓶頸；vLLM 每月約耗費 1,300 萬 CI 工作分鐘，仍抓不到靜默損毀。",
           "source": "hackernews_ai",
-          "url": "https://github.com/SOCRAMbt/AI-OFFICE",
-          "published": "Thu, 31 Dec 2026 18:58:33 +0000",
-          "topic": "agent-reliability"
+          "url": "https://syfi.cs.washington.edu/blog/2026-12-30-coral/",
+          "published": "Fri, 01 Jan 2027 00:22:56 +0000"
         },
         {
-          "title": "Ben Holmes：2027 年別再逐行審程式碼",
-          "summary": "他的五步驟檢查表用測試、lint、QA 代理、屬性測試與新語言取代逐行審查。",
-          "source": "x_bholmesdev",
-          "publisher_name": "Ben Holmes (@bholmesdev)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/BHolmesDev/status/2138414486814089223",
-          "published": "2026-12-30T23:18:38.000Z",
-          "topic": "agent-reliability"
+          "title": "Huawei 稱 Atlas 650E 讓 DeepSeek-V4.1-Flash 解碼超過每秒 5,000 token",
+          "summary": "Pandaily 轉述 Huawei 的說法，Atlas 650E 硬體可將解碼吞吐量推到每秒 5,000 token 以上；報導未提供基準條件。",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "Pandaily",
+          "publisher_domain": "pandaily.com",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPY1F2UTRBdXoyYWhaT0hKTV9WOHdBVkV1ZGJ1bEZPaFBCSjM0enliZFZpNVJUY3I5dk9yT1pzS3cxWXpoMENpYkE1QTV4SWJZOXppUVo4WWlEeGFuV3hoWnh1U0hMX0pIVFNoR2VxMkZUZjg0UEZuWDBnQkRHaXhNTl9YY1lGakg4SjhhRVRRUUdEQQ?oc=5",
+          "published": "Fri, 01 Jan 2027 13:23:00 GMT"
         },
         {
-          "title": "prompt-injection 掃描代理技能與提示詞中的注入漏洞",
-          "summary": "這是 Skill Radar 的新上架項目；目前沒有採用或偵測率數據，應視為尚未驗證。",
-          "source": "skill_radar_launches",
-          "url": "https://github.com/yyexee/prompt-injection",
-          "published": "2026-12-31T14:07:33.252236+00:00",
-          "topic": "prompt-injection"
+          "title": "Rust 引擎在四張 2017 年 Nvidia GPU 上不靠 CUDA 跑 DeepSeek V4.1 Flash",
+          "summary": "MLQ.ai 報導一個 Rust 推論引擎，在四張 2017 年的 Nvidia GPU 上不依賴 CUDA 即可服務 DeepSeek V4.1 Flash；除標題外，摘要庫沒有更多細節。",
+          "source": "search_cn_open_weight_labs",
+          "publisher_name": "MLQ.ai",
+          "publisher_domain": "mlq.ai",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPNDNDNjltMDVqQjhCXzk2Sml0U3hUeEFPVU9OYlU4TUxmRHo4WFJEY0RhM3lSa2Y3T1E4bHBTVk82U3NMZGF5eFludHREVzhCQXZHTnpwS3dXSTZXSVNBYmJiRm9Nc21DWU1ycDdBME9NbWVsRHJ2bTkyQUFlUXJFN3Bsek1VLWdKN2p3dGY2WTB0MHAzLWRGMklB?oc=5",
+          "published": "Fri, 01 Jan 2027 18:45:59 GMT"
         }
       ]
     },
     {
-      "name": "Qwen Audio 4 登上 TTS 榜首，權重卻不開放",
-      "slug": "qwen-audio-closed",
-      "summary": "阿里巴巴的新影像與語音模型名列前茅，但 Qwen 不再預設開放權重。",
+      "name": "推論路徑的信任",
+      "slug": "trust-inference-path",
+      "summary": "三個工具加一項調查問的是同一件事：你使用的端點或應用程式，是否名實相符。",
       "articles": [
         {
-          "title": "AINews：阿里巴巴推出 Qwen Image 3.5 與 Qwen Audio 4，不再開放",
-          "summary": "Artificial Analysis 將 Qwen Audio 4 排為 TTS 第一，影像模型排第三；文中沒有訓練細節，開放權重也不再是預設。",
-          "source": "latent_space",
-          "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
-          "published": "Thu, 31 Dec 2026 06:33:49 GMT"
-        }
-      ]
-    },
-    {
-      "name": "推論服務改用實測建議",
-      "slug": "inference-serving",
-      "summary": "服務設定改由託管的負載測試，或共用 KV 快取函式庫的實測來挑選。",
-      "articles": [
-        {
-          "title": "SageMaker HyperPod 現在依你的流量實測推薦推論設定",
-          "summary": "它測試服務容器、張量平行、推測解碼、每個執行個體的副本數與每個副本的並行請求，並自動部署與負載測試。",
-          "source": "aws_ml_blog",
-          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
-          "published": "Wed, 30 Dec 2026 23:30:18 +0000",
-          "topic": "speculative-decoding"
-        },
-        {
-          "title": "LastKV 是支援單層共用 KV 快取的 PyTorch 與 Triton 函式庫",
-          "summary": "涵蓋 3D、影片與 LLM/VLM 的推論和訓練，可在 vLLM V1 提供 Qwen4 預覽檢查點；尚無重現結果。",
+          "title": "llm-cache-audit：檢查代理是否剝除提示詞快取",
+          "summary": "零依賴的 Python CLI 可檢查相容 Anthropic 或 OpenAI 的端點，是否確實傳遞提示詞快取、thinking.signature 與 strict tool_use，且不必送出付費請求。",
           "source": "hackernews_ai",
-          "url": "https://github.com/Zefan-Cai/LastKV",
-          "published": "Thu, 31 Dec 2026 08:55:49 +0000",
-          "topic": "agent-latency"
-        }
-      ]
-    },
-    {
-      "name": "框架歸誰：實務者談治理與可攜性",
-      "slug": "harness-ownership",
-      "summary": "框架作者說模型會縮短提示詞鏈，但授權、閘道與評估仍會留下，框架也不該屬於模型供應商。",
-      "articles": [
-        {
-          "title": "Harrison Chase：更好的模型會縮短提示詞鏈，治理依然留下",
-          "summary": "他的團隊在框架上的工作正轉向 LLM 閘道、工具授權與評估等治理。",
-          "source": "x_hwchase17",
-          "publisher_name": "Harrison Chase (@hwchase17)",
-          "publisher_domain": "x.com",
-          "url": "https://x.com/hwchase17/status/2138726898637168662",
-          "published": "2026-12-31T20:00:02.000Z"
+          "url": "https://github.com/getapi-pro/llm-cache-audit",
+          "published": "Fri, 01 Jan 2027 08:29:34 +0000",
+          "topic": "agent-cost",
+          "do_this": "依賴提示詞快取或延伸思考前，先對第三方相容 Anthropic 或 OpenAI 的代理執行 llm-cache-audit"
         },
         {
-          "title": "Harrison Chase 支持自己掌握框架，但留有例外",
-          "summary": "最低限度是讓框架與模型供應商分開，不過有時用供應商的框架也行。",
-          "source": "x_hwchase17",
-          "url": "https://x.com/hwchase17/status/2138747031430865391",
-          "published": "2026-12-31T21:20:02.000Z"
+          "title": "調查稱 Valar 將客戶提示詞送經多家未揭露公司",
+          "summary": "研究人員送出含有僅自己掌控連結的提示詞，發現九家未揭露的公司讀取了內容，部分位於新加坡附近，但 Valar 告訴客戶推論在美國與歐盟執行。文中沒有 Valar 的說法。",
+          "source": "hackernews_ai",
+          "url": "https://infertrail.com/blog/where-valar-sends-your-prompts/",
+          "published": "Fri, 01 Jan 2027 14:06:47 +0000"
+        },
+        {
+          "title": "Umberwatch：看 AI 桌面應用程式從你的電腦送出了什麼",
+          "summary": "這個支援 macOS、Windows 與 Linux 的本機 CLI，會讀取 claude-desktop、chatgpt-desktop 與 cursor 留在磁碟上的紀錄，或即時錄下，顯示各應用程式送了什麼、送給誰、何時送出。它獨立於這些廠商。",
+          "source": "hackernews_ai",
+          "url": "https://github.com/zerotrustiq/umberwatch/",
+          "published": "Fri, 01 Jan 2027 10:34:42 +0000"
         }
       ]
     }
   ],
   "video": {
-    "youtube_id": "RIi8qJXWuLQ",
-    "title": "LLM Digest Daily Explainer: Dec 31, 2026",
-    "duration_s": 129.2
+    "youtube_id": "uXQY0h8jEX8",
+    "title": "LLM Digest Daily Explainer: Jan 1, 2027",
+    "duration_s": 139.2
   }
 }
