@@ -23493,6 +23493,7 @@
   "published": "2026-12-31T16:15:55+00:00",
   "sid": "5e360d8d25101832",
   "source": "arxiv_cs_ai",
+  "summary": "Foundation models increasingly refine the labels of vision benchmarks. Because the refined labels agree better with careful human annotation, changes in model rankings are interpreted as corrections. We show that this inference can fail: a benchmark can move closer to careful annotation and still favor the family of the model that refined it. COCO has been repaired twice, by annotators (Sama-COCO) and with SAM (COCO-ReM), and both repairs bring its masks closer to the independently drawn masks of LVIS. Only the human repair also brings the model rankings closer. The repair with SAM eliminates all 12 ranking reversals of the original labels relative to LVIS but introduces 13 others, all in favor of SAM's relatives. With identical predictions, these models trail COCO-trained detectors by 2.8 AP on average under LVIS but lead by 1.7 AP under COCO-ReM. Pixels that the refined masks leave out, mostly in holes, at occluders and along object outlines, account for 92% of this shift. When another model refines the same labels, its own relatives gain the most. Networks without SAM weights acquire the advantage by training on SAM-refined masks, and less than half of their gain under COCO-ReM remains under LVIS. A benchmark rewards models that share its annotation convention, and refining its labels with a model can transfer this advantage from one family to another rather than remove it. Refined benchmarks should therefore name their tool, and comparisons that involve its relatives shou",
   "summary_1line": "Preprint showing that benchmark labels refined by a foundation model can shift model rankings toward that model's family, even when the refined labels agree better with careful human annotation.",
   "title": "Agreement Is Not Enough: Model-Refined Segmentation Benchmarks Can Favor the Refiner's Family",
   "type": "paper",
@@ -30707,6 +30708,7 @@
   "published": "2026-12-31T17:28:42+00:00",
   "sid": "79dc5746ecd7d61d",
   "source": "arxiv_cs_cl",
+  "summary": "Developers who run language models locally put their safety rules in the system prompt, at the start of the input. When the input is longer than the context window, some programs cut the start off and answer anyway. We test what six local programs do with an overlong prompt, and measure what the cut does to rule following in small models. With default settings, Ollama 0.40.26 silently removes every system-prompt rule when one message is too long, for models packaged like its library downloads. KoboldCpp 1.127.1 also removes them silently. llama.cpp, LM Studio, llama-cpp-python and vLLM return an error. Across eight chat models (3 to 14 billion parameters), twelve rules and real documents, Ollama's cut raises the rate of broken rules from 45% to 93%, a rise of 48 points (95% interval 33 to 63). The missing rules explain the rise: with the same surviving text and the rules put back, models break them 35% of the time. Harmless requests are still answered correctly 96% of the time, so nothing looks wrong. One existing setting, or a small wrapper that shortens the document instead of the rules, removes the loss. Two related failures need separate care. Llama Guard 3 keeps flagging harmful requests after the cut but labels nearly all of them with the first category on its list. Gemma 2 9B loses its rules with nothing cut, once they fall outside its 4,096-token attention window.",
   "summary_1line": "Ollama 0.40.26 and KoboldCpp 1.127.1 silently drop all system-prompt safety rules when a message exceeds the context window, while other local programs return an error instead.",
   "title": "Cut without warning: long inputs erase safety rules in local language model programs",
   "type": "paper",
@@ -37904,6 +37906,22 @@
   "title": "Show HN: Video-CI-gates – Deterministic QA gates for AI and procedural video",
   "type": "news",
   "url": "https://github.com/anbulang/video-ci-gates"
+ },
+ "97075641f0bc701c": {
+  "first_seen": "2027-01-01T14:09:33.186132+00:00",
+  "id": "6a2a124c9a5deb37",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-31T17:46:29+00:00",
+  "sid": "97075641f0bc701c",
+  "source": "arxiv_cs_ai",
+  "summary": "Multimodal embedding models encode images, text, and documents into a shared space, but long visual sequences impose substantial encoding costs. Pruning methods that require attention maps, class tokens, or a paired retrieval query restrict compression to particular architectures or input configurations. We analyze visual redundancy across pixel and feature spaces and show that local token structure and cross-layer information transfer shape embedding stability. These findings motivate DuaCE, a training-free method that combines adaptive image resolution with local feature summaries and complementary token selection under one final visual-token budget. The pixel stage adjusts resolution to image detail before contextual encoding, so redundancy is reduced before visual information mixes across regions. The feature stage weights regional features along their leading local direction and retains complementary original tokens to preserve details that aggregation can obscure. Both stages operate on the current input and frozen features, without attention maps, class-token scores, or access to the opposite retrieval input. Experiments on MMEBv2 subsets demonstrate a better balance between token reduction and embedding accuracy across visual retrieval, localization, question answering, and document tasks.",
+  "summary_1line": "The paper proposes DuaCE, a training-free method that compresses visual tokens for multimodal embedding models using adaptive resolution and local feature summaries under one token budget.",
+  "title": "From Pixels to Features: Rethinking Visual Compression for Multimodal Embeddings",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50987v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "970964d04bb48745": {
   "first_seen": "2026-12-31T22:11:20.035623+00:00",
@@ -47464,6 +47482,22 @@
   "type": "news",
   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9WWTdINmR2dWtmbkQ0V3p3amIwZGdCMUFrdVJiSnFJcXBOYXVFblU2M1AybjFibnFwdEtPcjJWTXRSLTc0YXRwdVBGT2pBbEVnYjdOUjVaaUVmZ09INzlCYTJHMG04YzVQNWxkZmJIRndtbUdZQ0RkcA?oc=5"
  },
+ "bb7d8670dde57f6b": {
+  "first_seen": "2027-01-01T14:09:33.186132+00:00",
+  "id": "95ae19750a7ad416",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-31T17:59:51+00:00",
+  "sid": "bb7d8670dde57f6b",
+  "source": "arxiv_cs_lg",
+  "summary": "Testing deep neural networks (DNNs) with label-only access presents a fundamental challenge: the available supervision comes from the potentially faulty model itself. Existing test input prioritization techniques predominantly rely on model internals or softmax probabilities, limiting their applicability under restricted access. We present LBT, a learning-based testing approach that trains two behavioral models using unlabeled seed inputs and predictions of the model under test (MUT), ranking test inputs by their disagreement with the MUT's predicted label. We evaluate LBT across ten MUTs, five datasets, and 87 candidate sets, including held-out studies on adversarial inputs and natural corruptions. LBT detects significantly more faults than 11 equal-access comparators, although its advantage over the strongest comparator is modest (fault detection rate: 0.891 vs. 0.875 on attacks, 0.864 vs. 0.839 on corruptions). Compared with ten greater-access techniques, LBT performs better on adversarial inputs, particularly gradient-based attacks, but shows no significant advantage over the strongest techniques on natural corruptions, where PRIMA (white-box, using labeled data) performs better. Our analysis reveals that disagreement with the MUT is more informative than uncertainty within the behavioral models. Ground-truth supervision improves fault detection by 0.02-0.03 on average, with larger gains for inaccurate MUTs, revealing the risk of inheriting their errors. Furthermore, effe",
+  "summary_1line": "LBT ranks DNN test inputs under label-only access by training two behavioral models on unlabeled seeds and measuring disagreement with the model under test's predicted labels.",
+  "title": "Behavioral Model Disagreement for Black-Box Test Input Prioritization of Deep Neural Networks",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.51015v1",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "bbc80c6df4c11ff9": {
   "content_excerpt": "Executable Intent Studio, deterministic MCP guardrails, and continuous drift verification backed by a single intent.yaml IR. Website: railspec.dev · Interactive Studio (no sign-in required): railspec.dev/studio English is too ambiguous, code is too brittle—and you can't trust AI agents with raw tool calls. RailSpec lives in the gap between the two: turn vague natural language into typed schema bindings, edge-case tests, hard runtime guardrails, and continuous contract drift checks—all stored in one diffable, Zod-validated intent.yaml file. Most AI workflows either rely on wishful prompting ( \"please don't email more than 500 users\" ) or force you to hand-write rigid boilerplate before you've even nailed down the edge cases. RailSpec gives you four core tools + continuous drift verification on top of one open Intermediate Representation ( intent.yaml · IR v0.1) : At runtime, RailSpec enforces invariants[] in pure deterministic TypeScript (no eval , no LLM-in-the-loop) — including conditional rules ( when: \"env == 'prod'\" ), token-aware shell command rules ( command !invokes 'git push --force' without false positives on grep / echo /commit messages), bounded regex matching ( !matches ), and portable tool scopes ( tools: [\"file_write\"] , [\"shell\"] ) — via an MCP server, a transparent upstream MCP proxy, or PreToolUse agent hooks. RailSpec supports two complementary ways to organize intent.yaml files—you can use either on its own or combine both in the same repository: Requires N",
   "first_seen": "2026-12-07T19:13:06.844284+00:00",
@@ -51893,18 +51927,6 @@
   "title": "Cov-EPLB: Covariance-Aware Expert Load Balancing for MoE Serving in vLLM",
   "type": "news",
   "url": "https://vllm.ai/blog/2026-12-12-cov-eplb-expert-load-balancing"
- },
- "ce4a8a3776583147": {
-  "content_excerpt": "We sent Valar's API prompts containing links that only we controlled, then watched who came to read them. Valar tells customers it runs inference on its own infrastructure in the United States and the European Union. What we found was a chain of nine companies Valar never discloses, some of them reading customer content from near Singapore. Valar is an Israeli AI inference startup backed by Andreessen Horowitz (a16z) and Accel. It has raised about $70 million to date at a valuation of about $500 million. Its customers include Wix and Wonderful. Valar sells one API for 23 open-weight and proprietary models. It tells customers their prompts run on its own infrastructure in the US and EU, handled only by the companies on its published list. Customers pick a provider like Valar precisely because of promises like these. Figure 1. What happens to a prompt sent to Valar, from our tests of 2 to 4 December 2026. Valar's 15 image models were answered by six companies, four of them not on Valar's list. When those failed, or when a request used tools or files, five more unlisted companies received the content. A customer who sends a prompt to an inference provider expects that provider to run the model. If the provider passes the request on, every company in the chain can read the whole prompt and the whole answer. The sub-processor list is how a customer knows who those companies are. It is the list that security, legal and compliance teams actually approve. Figure 2. Valar's Trust Cent",
-  "first_seen": "2026-12-07T19:15:48.361039+00:00",
-  "id": "5478f923ffa5950a",
-  "published": "2026-12-07T17:36:16+00:00",
-  "sid": "ce4a8a3776583147",
-  "source": "hackernews_ai",
-  "summary_1line": "Researchers sent test prompts with self-controlled links to inference provider Valar and found nine undisclosed companies receiving customer content, some reading it near Singapore.",
-  "title": "A16Z 'private AI' inference provider VALAR sends data to China",
-  "type": "news",
-  "url": "https://infertrail.com/blog/where-valar-sends-your-prompts"
  },
  "ce4dfbbd3a147698": {
   "first_seen": "2026-12-10T03:08:35.990315+00:00",
