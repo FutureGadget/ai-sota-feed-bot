@@ -584,6 +584,11 @@
   "brief_source": "2408727050eeae89",
   "written_at": "2026-12-18T16:10:44.595556+00:00"
  },
+ "1eabd93a8558e338": {
+  "brief": "大型推理模型（LRM）依靠長鏈思考解題，但解碼長度不固定，使服務系統容易遭受 Reasoning-DoS 攻擊：僅靠提示詞就能推高 token 用量，並拖慢同一批次的其他請求。論文指出，現有六類緩解方法各有不足，單獨使用的監控器在靜態與適應性攻擊下，仍會出現嚴重的完整預算耗盡。作者在來自兩個模型系列的三個開放權重 LRM 上提出「Backstop-First」原則：先以確定性思考上限並搭配專用的答案保留額度，限制單一請求的最壞輸出，再於上限內加入輕量啟發式監控器以提升效率。實驗顯示，確定性上限可從設計上杜絕完整預算耗盡，並將零探測靜態批次延遲最多降低至 2.13 倍；在上限內，詞彙與共識監控器能節省 token 且未偵測到準確率損失，而以反思為基礎的終止機制則會降低正常情境的準確率。研究同時歸納出四種獨立防禦的實證失效模式，並提出實務部署的預設設定。",
+  "brief_source": "38ceb15e631d31b3",
+  "written_at": "2027-01-01T05:11:49.514717+00:00"
+ },
  "1eee6ef7cb9dea89": {
   "brief": "SphereLUT 是由獨立研究者 Jordan D. Endres 開發的 C++20 LLM 執行環境，不使用 Python，支援 CUDA sm_89 NVRTC、Zen 5 AVX-512 與純量路徑，並以查找表評估 Kerdock K(4) 權重，權重運算不含浮點乘法。v2.1.0 將 Qwen2.5-7B-Instruct 的 5x K(4)（2.56 bpd）搭配 0.70 GiB 的蒸餾 0.5B-Instruct 8x K(4) 草稿模型，並加入 OpenAI tools / tool_choice、選用的 --prefix-cache、Canonical-BPE Byte-DFA 與 Jump-Forward F+D，以及 Natural-EOS CRANE。文中指出，工具呼叫速度達 384.7 tok/s（為 llama.cpp 的 2.05 至 3.13 倍），TTFT 降低 28.78 倍，工具呼叫的精確準確率為 93.75%，並附有 26 個 Lean 4.36.0 證明。作者表示專案以 Gemini 4 Neon xHigh 輔助開發，數學、Lean 4 / Z3 證明與基準測試皆經機器獨立驗證及人工審閱，且與 Google、Alphabet 或 Springer Nature 無任何關聯。",
   "brief_source": "c5bd66d337f9b9c4",

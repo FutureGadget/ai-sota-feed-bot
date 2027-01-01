@@ -6800,6 +6800,7 @@
   "published": "2026-12-31T07:22:56+00:00",
   "sid": "1e25e205586d8761",
   "source": "arxiv_agent_systems_research",
+  "summary": "Long-context modeling enables large language models to process complete documents, code repositories, and extended interaction histories. However, natural text provides sparse supervision for long-range dependencies, while recent hybrid models further face additional constraints from finite memory capacity. We propose Long-context training Data synthesis via Interleaved Study (LDIS): A teacher generates question--answer (QA) pairs from growing document prefixes, which we then interleave with source text at the corresponding positions. This adds answer targets across the sequence that depend on earlier content, encouraging the recurrent layers to retain and use earlier information. We normalize document and answer losses separately to prevent document tokens from diluting answer supervision. Under matched student training token budgets, LDIS improves long-context performance across model sizes and teacher sources on two tasks: (i) adapting full attention to sliding-window attention, (ii) long context extension, while it largely maintains general capability. Ablations support interleaving and the loss design. We also demonstrate a self-improvement loop without external teacher, using a model trained on unaugmented text to supervise a new student initialized from the same base checkpoint.",
   "summary_1line": "LDIS interleaves teacher-generated question-answer pairs from growing document prefixes into source text, improving long-context performance under matched student training token budgets.",
   "title": "LDIS: Efficient Long-Context Training Data Synthesis via Interleaved Study",
   "type": "paper",
@@ -19191,6 +19192,18 @@
   "url": "https://github.com/sime443/Spark",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "4ed413093d763cf3": {
+  "content_excerpt": "A score on an agent benchmark is only as good as the verifier that decides whether each task was solved. Recent audits find verifiers that fail correct work or pass incorrect work, but each audit uses its own instrument, so it is unclear how far a report can be trusted and how benchmarks compare. We present Verifier$^2$, an audit agent that reads a task's statement, tests, reference solution and agent runs and reports grading flaws, which a second model then upholds or rejects. We first measure how many flaws it finds among those that maintainers and reviewers have already documented, so that its reports on other benchmarks can be interpreted. It finds 70% of the known flaws in our test split, against 51% for the same model with a one-sentence prompt. We then audit 15 benchmarks that AI labs cite in model releases. Depending on the benchmark, between 17% and 96% of tasks have an upheld serious flaw. On eight leaderboards, flipping the outcomes that our model judge considers misgraded would move average scores by -5.0 to +9.7 points. On three of them, re-grading the same submissions with a changed verifier changes 0.7% to 4.4% of outcomes but does not confirm these shifts. Removing the flagged tasks, a common robustness check, reorders models no more than removing random tasks in our main analysis. In simulations, however, this check reaches 80% power only once flaws cost half of the models 9 to 16 points on average, and on three of the eight boards it never does.",
+  "first_seen": "2027-01-01T05:10:56.993412+00:00",
+  "id": "450db385359c1760",
+  "published": "2026-12-31T17:19:14+00:00",
+  "sid": "4ed413093d763cf3",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "Verifier$^2$, an audit agent that checks grading flaws in agent benchmarks, finds 70% of known flaws versus 51% for a one-sentence prompt, and flags 17% to 96% of tasks with serious flaws across 15 benchmarks.",
+  "title": "Verifying the Verifiers: A Calibrated Audit of 15 Agent Benchmarks",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50941v1"
+ },
  "4ed6f401031787eb": {
   "content_excerpt": "Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a single image, after which retrieval and reasoning proceed largely in the textual domain. Likewise, most data generation pipelines remain text-centric, using images primarily as retrieval cues rather than integral components of reasoning. This setup fails to capture challenges such as cross-image evidence aggregation, visual disambiguation, and reasoning over distributed visual context. To quantify these limitations, we introduce MI-MMSearch, a benchmark of 339 questions spanning 1-image, 2-image, and 3-image settings. Our tasks require joint reasoning over interconnected visual and textual evidence distributed across multiple images and external knowledge sources, preventing reliance on single-image or text-only shortcuts. The evaluations of state-of-the-art multimodal search agents on our benchmark reveals significant performance degradation as image cardinality increases, exposing failures in cross-image grounding, planning, and multimodal tool use. These findings highlight the need for deeper integration of visual evidence in future MLLM-based research agents.",
   "first_seen": "2026-12-11T05:06:22.366329+00:00",
@@ -21090,6 +21103,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.24203v1",
   "why_it_matters": "Matches feed focus: evaluation."
+ },
+ "5625c43a3d62c771": {
+  "first_seen": "2027-01-01T05:08:16.311785+00:00",
+  "id": "2d2b54e7a6aafebd",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-31T14:01:49+00:00",
+  "sid": "5625c43a3d62c771",
+  "source": "arxiv_cs_cl",
+  "summary": "New benchmarks are often built from older ones. Their items are selected, translated, reformatted or relabelled, increasingly with the help of language models. Existing documentation frameworks mainly describe where a benchmark's data came from and under what licence. We present a codebook that records what each derivation step changed about the evaluation. Each step is an edge between two nodes. The two ends are compared on 16 dimensions grouped into research scope, input, output, task and evaluation. The target construct is compared as one of seven relations, such as narrower or broader. The edge records the source split, 11 derivation operations, whether the meaning of the input changed, and which construction steps used a language model. Twelve of the 16 dimensions were admitted with a published derivation that changed them while neighbouring dimensions stayed fixed. We describe how the codebook was built, including a log of 50 rules for hard cases. We then apply it to 48 benchmarks with 1,422 edges. The coded fields can locate test items drawn from an upstream training or development split and show which derivations changed what a benchmark measures. Language-model agents drafted the codes, and humans reviewed them in 51,615 judgements, of which 94.4% marked the coded field correct. We also report signs of automation bias in review and an independent double coding of 110 edges. Mean Brennan-Prediger kappa was 0.88 between the two annotators, and 0.81 and 0.82 between eac",
+  "summary_1line": "The paper presents a codebook that records what each derivation step changes when a benchmark is built from another, coding 48 benchmarks with 1,422 edges across 16 dimensions and seven target-construct relations.",
+  "title": "A Codebook for Benchmark Lineage: Coding What Changes When a Benchmark Is Built from Another",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50530v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
  },
  "5629b28d27ba30e8": {
   "content_excerpt": "Coupling noise and data can straighten flow matching paths, yet the same operation changes the drift required for stochastic sampling. For linear interpolation from Gaussian noise, we characterize exactly when the standard velocity-to-score conversion preserves the flow marginals. Any strict reduction in mean squared pairing cost relative to independence violates this criterion. We derive a training-free correction from scale-wise moments of the flow and introduce PAIRADD, which estimates the correction with one extra velocity evaluation per sample. On two coupled Swiss roll models, PAIRADD recovers 72-77% of the reduction in squared maximum mean discrepancy achieved by numerical score transport. On a public 512 \\times 512 text-to-image reflow model, PAIRADD reduces FID from 54.86 to 26.49 on 4,329 jointly visible COCO examples using 257 velocity evaluations.",
@@ -23231,6 +23261,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.27029v1"
  },
+ "5e360d8d25101832": {
+  "content_excerpt": "Foundation models increasingly refine the labels of vision benchmarks. Because the refined labels agree better with careful human annotation, changes in model rankings are interpreted as corrections. We show that this inference can fail: a benchmark can move closer to careful annotation and still favor the family of the model that refined it. COCO has been repaired twice, by annotators (Sama-COCO) and with SAM (COCO-ReM), and both repairs bring its masks closer to the independently drawn masks of LVIS. Only the human repair also brings the model rankings closer. The repair with SAM eliminates all 12 ranking reversals of the original labels relative to LVIS but introduces 13 others, all in favor of SAM's relatives. With identical predictions, these models trail COCO-trained detectors by 2.8 AP on average under LVIS but lead by 1.7 AP under COCO-ReM. Pixels that the refined masks leave out, mostly in holes, at occluders and along object outlines, account for 92% of this shift. When another model refines the same labels, its own relatives gain the most. Networks without SAM weights acquire the advantage by training on SAM-refined masks, and less than half of their gain under COCO-ReM remains under LVIS. A benchmark rewards models that share its annotation convention, and refining its labels with a model can transfer this advantage from one family to another rather than remove it. Refined benchmarks should therefore name their tool, and comparisons that involve its relatives shou",
+  "first_seen": "2027-01-01T05:10:56.993412+00:00",
+  "id": "e30af269de5da6f7",
+  "published": "2026-12-31T16:15:55+00:00",
+  "sid": "5e360d8d25101832",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "Preprint showing that benchmark labels refined by a foundation model can shift model rankings toward that model's family, even when the refined labels agree better with careful human annotation.",
+  "title": "Agreement Is Not Enough: Model-Refined Segmentation Benchmarks Can Favor the Refiner's Family",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50800v1"
+ },
  "5e4acc512e0658f8": {
   "first_seen": "2026-12-31T16:08:34.538882+00:00",
   "id": "2ef3f05dd5d94bf1",
@@ -23962,6 +24004,18 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.38",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "60d392134ae62741": {
+  "content_excerpt": "Incorporating LLM-driven agents into software can increase its flexibility---but the innumerable interaction trajectories made possible in open-ended human-agent interactions are difficult for interaction designers to anticipate and constrain. We investigate LLM-mediated open-endedness, and how designers create strategies to manage it, through a study of Dramamancer: a platform for playing and authoring LLM-driven interactive narratives. We analyze traces and themes from an 8-month public deployment and a 2-month first-person engagement as a community of practice with 7 authors, including 3 authors from the development team. We characterize the interpretive uncertainty of human-authored, LLM-delivered storytelling, and the strategies authors develop to manage it: using deterministic tools to circumvent uncertainty, and shifting the style, scope, and abstraction level of what they attempt to control. We discuss considerations for LLM-mediated interaction design beyond interactive narrative, with insights for future systems to help designers sensemake agent behavior and author boundaries to steer open-ended interactions.",
+  "first_seen": "2027-01-01T05:10:56.993412+00:00",
+  "id": "69186a500542d31f",
+  "published": "2026-12-31T16:58:00+00:00",
+  "sid": "60d392134ae62741",
+  "source": "arxiv_cs_ai",
+  "summary_1line": "The paper studies how interaction designers manage unpredictable LLM-driven open-endedness, using an 8-month public deployment and a 2-month study of Dramamancer, an LLM interactive-narrative platform.",
+  "title": "Whose Line Is It Anyway? LLM-Mediated Interaction Design in Dramamancer",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50896v1"
  },
  "60d751aad42e7a6e": {
   "first_seen": "2026-12-17T02:07:11.665054+00:00",
@@ -28017,6 +28071,19 @@
   "type": "paper",
   "url": "https://arxiv.org/abs/2612.42213"
  },
+ "6fc5b5a2c7312b88": {
+  "content_excerpt": "Autoregressive video generators rely on previously generated frames to maintain temporal continuity, yet this cached history also propagates generation errors into future predictions. To prevent models from over-relying on imperfect history, we introduce \\ours{}, a simple historical regularization method for long-horizon video generation. Directly dropping a fixed subset of historical key-value (KV) tokens during training fails in practice: keeping the mask fixed across denoising steps permanently excludes the same historical tokens, while removing keys alters the softmax denominator and biases attention weights. To overcome both issues, resamples random masks at each denoising step and replaces KV dropping with unbiased historical value dropout. It keeps all keys intact in the softmax to preserve original attention weights while applying standard inverted dropout exclusively to historical values, thereby preserving the expected attention output. Furthermore, we find that a model trained this way becomes naturally robust to incomplete history, allowing us to directly drop historical KV tokens at inference to both accelerate generation and further boost performance. Across Self Forcing, Causal Forcing, and LongLive, consistently improves visual quality, motion dynamics, and temporal stability at 60- and 240-second horizons, while reducing per-chunk inference latency by 11.1\\%.",
+  "first_seen": "2027-01-01T05:10:56.993412+00:00",
+  "id": "99b7925527aecbb6",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.49296.png",
+  "published": "2026-12-29T19:00:00+00:00",
+  "sid": "6fc5b5a2c7312b88",
+  "source": "huggingface_daily_papers",
+  "summary_1line": "Researchers propose Dropout Forcing, a historical regularization method that applies unbiased dropout to cached history values in autoregressive video generators, improving long-horizon video quality.",
+  "title": "Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.49296"
+ },
  "6fc9c9efe249c5cd": {
   "content_excerpt": "Chemical theories are often stated with implicit premises and relations. We present ChemLean, a distributed platform in which human-directed AI agents formalise chemical theories in Lean 4 and construct machine-checked relations between accepted formalisations. A versioned submission protocol checks package structure, compilation, forbidden constructs and axiom dependencies; relation tasks additionally require an explicit candidate space, symbol mapping and bridge premises. We analyse the protocol and a frozen public-corpus snapshot containing 125 accepted theory formalisations and 41 author-certified relation packages. Two case studies examine what these artefacts establish. In enzyme kinetics, parameter restrictions connect mixed, competitive, non-competitive and uncompetitive inhibition, while distinguishability results depend on an explicit bridge identifying the uninhibited maximum rate and Michaelis constant. In linear response, combining whole-axis losslessness with the adopted Kramers--Kronig formalisation forces the linear susceptibility to vanish, exposing an incompatibility between two literal idealisations. These are not new chemical laws; the contribution is a reproducible record of the statements and premises under which the comparisons hold. Operationally, 33 formalisations came from three external accounts, but repeated submissions by individual tasks and accounts strongly affect aggregate acceptance statistics. Two certified relation packages were subsequentl",
   "first_seen": "2026-12-17T00:07:42.133574+00:00",
@@ -30345,6 +30412,22 @@
   "url": "http://arxiv.org/abs/2612.35342v1",
   "why_it_matters": "Matches feed focus: agentic, evaluation."
  },
+ "7a09045e305c366f": {
+  "first_seen": "2027-01-01T05:08:16.311785+00:00",
+  "id": "74f09619319d51cf",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-31T13:42:37+00:00",
+  "sid": "7a09045e305c366f",
+  "source": "arxiv_cs_ai",
+  "summary": "OpenAI's Skydive streams desktop video and speech to a proprietary GPT planner that required a costly subscription at launch. Open-source assistants can use cheaper third-party planners, but common turn-based APIs can stream replies without accepting new input during generation. We introduce DuplexBridge, an interaction layer that places a small, fine-tuned native full-duplex model between the client and the planning API. We decouple continuous observation from on-demand planning. The model watches for progress without repeatedly asking the planner whether to wait, and accepts corrections while the planner works. We derive supervision from visible results, tool feedback and contrasting instruction histories. We evaluate the interaction control layer offline on Workday-50 and end-to-end performance live in AnyDive across 92 tasks (DeepSeek V4.1 Flash). On Workday-50, the controller achieves 49/50 (98.0%) crossed edit revocations, 23/25 (92.0%) four-way authorization-and-rescheduling accuracy, and zero invalid outputs. Live in AnyDive, DuplexBridge achieves the highest completion rate (95.7%, 88/92) with zero erroneous deliveries, cuts matched-success planner calls by 91.5% vs. high-speed async polling (2,612 to 223) and 70.3% vs. AnyDive (752 to 223), and achieves the fastest median publish-to-delivery latency (1.87 s vs. 1.99 s async and 5.24 s AnyDive) with only 4.6% host-fallback calls.",
+  "summary_1line": "DuplexBridge is a full-duplex interaction layer that places a small fine-tuned model between a GUI client and a turn-based planning API, reaching 95.7% (88/92) live task completion with zero erroneous deliveries.",
+  "title": "DuplexBridge: Enabling Full-Duplex GUI Interaction with Turn-Based Large Multimodal Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50494v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "7a09cdcd69230b26": {
   "content_excerpt": "Text embedding pipelines rarely pass raw input to an encoder; instead, they add API task flags, inline instructions, truncation, and prepended document titles, mixing model quality with wrapper choices. We separate these factors across two Gemini API encoders (Gemini-001 and Gemini-2), two open encoders (BGE-small and E5-small), and TF-IDF on SciFact, STS-B, Banking77, and 20 Newsgroups. Our API probe shows consecutive releases change behavior without warning: Gemini-001 responds to taskType and title, whereas Gemini-2 accepts both parameters while returning unchanged vectors. Conditioning helps only through each model's trained interface, and linear probes absorb global shifts that hurt unsupervised retrieval and clustering by compressing vector geometry and narrowing cosine margins. When aligned cues conflict with inline instructions, the text overrides the flag and lowers SciFact nDCG@10 by 3.5-9.8 points on every encoder. Under Matryoshka slicing, 768-d vectors preserve quality; 128-d vectors with aligned flags keep coarse tasks near bare 3072-d levels, yet body-anchored retrieval drops sharply. Prepending titles inline helps claims that share title words but hurts body-anchored claims unless an honored API title field is used.",
   "first_seen": "2026-12-15T05:10:32.099746+00:00",
@@ -32354,6 +32437,19 @@
   "title": "Imagining: Text-Only Training for Streaming Omni-Modal Interaction",
   "type": "paper",
   "url": "https://arxiv.org/abs/2612.38500"
+ },
+ "827c7d2b468dcaf7": {
+  "content_excerpt": "Robot Use Agents (RUAs) enable vision-language models (VLMs) to control robots through closed-loop planning, tool use, and verification, but calling a large VLM at every control step is slow and costly. Pairing a frontier VLM (System 2) with a fast action policy (System 1) promises lower runtime and cost, yet existing hierarchical RUAs still face instruction mismatch, frequent and costly VLM verification, and poor failure recovery in novel scenes. To address these issues, we present Reflex-RUA, an efficient hierarchical RUA built on three core designs. First, a fast-slow mixture-of-policies routes routine manipulation to ReflexWAM, a world-action model trained on 1.56M fine-grained subtasks, and switches to a slow VLM-driven 3D-grounded branch for error recovery, stalls, and precision-critical steps. Second, a learnable wrapper of two lightweight VLMs reduces VLM overhead during execution: an advisor supplies in-distribution subtask phrasing to prevent costly retries, while a fast judge monitors execution on the fly and wakes System 2 only when needed. Third, offline recursive co-evolution improves the system iteratively: an external agent diagnoses failures to refine harness strategies and its own diagnosis process, while data flywheels retrain both wrapper models from closed-loop rollouts. Our framework offers two modes: in Reflex-RUA-Turbo, System 2 decides when to use each branch for peak accuracy, whereas Reflex-RUA-Flash defaults to the fast branch and turns to the slow",
+  "first_seen": "2027-01-01T05:10:56.993412+00:00",
+  "id": "4a63e96932d42dd3",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.47935.png",
+  "published": "2026-12-29T19:00:00+00:00",
+  "sid": "827c7d2b468dcaf7",
+  "source": "huggingface_daily_papers",
+  "summary_1line": "Reflex-RUA is a hierarchical robot use agent pairing a frontier VLM with a fast action policy, reporting 80.1% success on RoboDojo in Turbo mode and 71.5% in Flash mode with lower API cost.",
+  "title": "Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.47935"
  },
  "830e9d84075a5d82": {
   "content_excerpt": "In many reinforcement learning settings, observations are treated as fixed inputs provided by the environment. However, embodied agents can often control how they acquire information, requiring them to determine both how to act and what to observe. This challenge becomes more pronounced in multi-agent systems, where agents must adapt their sensing decisions to local situations and roles while coordinating toward a shared objective. To formalize active sensing in such cooperative settings, we introduce Sensing Control for Optimized Perception and Execution in MARL (SCOPE), a cooperative multi-agent active sensing formulation in which each agent selects a task action that affects the environment and a sensing action that determines its subsequent observation. In environments formulated under SCOPE, sensing influences task performance only indirectly through future observations, making credit assignment for sensing decisions challenging. We therefore propose Counterfactual Adaptive Sensing Assignment (CASA), which separates task and sensing policies and introduces a sensing-specific critic. CASA assigns sensing-specific credit by counterfactually comparing the selected sensing mode with alternative modes under the same local context. Experiments on SCOPE-formulated variants of cooperative MARL benchmarks show that CASA consistently outperforms fixed, random, and learned sensing baselines. Additional analyses and real-robot experiments show that the sensing policy adapts to task ",
@@ -57547,6 +57643,22 @@
   "url": "https://github.com/zhuzhuc/ccode",
   "why_it_matters": "Matches feed focus: codex."
  },
+ "e98a3cb4b452d3b2": {
+  "first_seen": "2027-01-01T05:08:16.311785+00:00",
+  "id": "24e8f938387673f5",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-31T17:01:10+00:00",
+  "sid": "e98a3cb4b452d3b2",
+  "source": "arxiv_cs_cl",
+  "summary": "A retrieval-augmented generation (RAG) service can reveal which documents an organization has indexed. Even when these documents are publicly available, their inclusion may expose undisclosed research interests or business plans. Inferring the membership of a particular document remains challenging when several sources support the same conclusion. We present RAGossip, a black-box membership inference attack that uses natural-language questions. Before querying, the adversary specifies the facts a complete answer should contain. RAGossip then measures the fraction of these target facts recovered in each response. It combines fact coverage with lexical overlap after removing terms supplied in the question. On a fixed set of 2,304 documents, RAGossip achieves a macro-average ROC-AUC of 0.9801 with two queries per document and outperforms the other question-based methods at the same budget on all three corpora. Increasing the budget to five queries raises its macro-average ROC-AUC to 0.9911. Because attacks can probe different facts at the same query budget, we introduce FaMIR, a benchmark with 30,647 annotated facts across 4,200 candidate documents. Paired comparisons on FaMIR show that assigning shared factual targets considerably narrows the performance gaps between RAGossip and two existing attacks.",
+  "summary_1line": "RAGossip is a black-box attack that infers whether a document is in a RAG service's index by checking how many adversary-specified target facts appear in natural-language query responses.",
+  "title": "RAGossip: Inferring Document Membership in RAG through Target Fact Recovery",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50902v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "e9b3494fdc4185c2": {
   "content_excerpt": "This project studies simulator priors : what a model writes when it continues a text instead of answering as its assistant. These priors change between generations; we measure the change across Claude models—from Opus 3 through Opus 5, Sonnet 5 and Fable 5. Twelve Gemini models extend the comparison to another model family. The motivation is AI welfare and alignment. We take recurring patterns of distress and care in these continuations as evidence about model welfare, and patterns concerning creators, control and other agents as evidence about dispositions that shape behavior. This study measures how those patterns change across models and elicitation methods. Evaluation awareness makes their absolute prevalence difficult to measure consistently. In the elicited texts, AI first-person distress becomes more common at Opus 4.8 , and Opus 5 has a heavier tail of severe distress . Care and creator-related attitudes also vary across models. Some of these model-to-model patterns recur under different elicitation methods, even when the absolute levels shift. We obtain continuations : text that carries on an unfinished opening, such as i must say this or the first line of a letter. Post-training often keeps models in their assistant role, and some interfaces do not allow direct prefill, so we use several routes: The charts call an output a dream when its voice is not the assistant’s: the model writes the letter, poem, confession or dialogue as someone else—the prompted character, a ",
   "first_seen": "2026-12-13T04:08:51.020504+00:00",
@@ -57571,6 +57683,18 @@
   "title": "Introducing a model router for Claude Enterprise",
   "type": "news",
   "url": "https://claude.com/resources/articles/auto-model-router"
+ },
+ "e9d9a98b5dafc18d": {
+  "content_excerpt": "A teacher can score one response correctly while assigning a wrong centered update direction elsewhere in its group. We audit the agreement of centered signs with verified answers, the loss added by the incoming gradient beyond a zero-gradient optimizer step, and the full step's effect relative to its starting checkpoint. On Level 3-5 MATH, a single response understates group error by 9.2 percentage points for Qwen and 6.6 for Llama, conditional on 57 and 53 eligible groups. Across three seeds on RACE and CommonsenseQA, stricter gating lowers Qwen's sign errors while raising native choice loss by 0.378 and 0.800 nats. Scaling logits on independent questions reduces both gaps to about 0.03 nats. On identical RACE training questions, the native loss contrast reverses in both families. Among 93 active proposals from twelve FP32 optimizer histories at the training rate, comparing the full step with the zero-gradient step and comparing it with the starting checkpoint give different harm verdicts 22 times. In a separate six-history audit, a screen reproduces its panel with 4.6% fewer paired evaluations including validation. The panel census still disagrees with independent questions on 59 of 384 proposals.",
+  "first_seen": "2027-01-01T05:10:56.993412+00:00",
+  "id": "8db911667e58d72a",
+  "published": "2026-12-31T16:25:29+00:00",
+  "sid": "e9d9a98b5dafc18d",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "The paper audits teacher-guided policy updates at three levels, finding that single-response scoring understates group error by 9.2 points for Qwen and 6.6 for Llama on MATH.",
+  "title": "From Signs to Steps: Three Levels of Auditing Teacher-Guided Policy Updates",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50821v1"
  },
  "e9de2fa9344baf37": {
   "first_seen": "2026-12-25T01:13:03.399413+00:00",
@@ -58366,6 +58490,22 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.3",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "eca9f72dc836df77": {
+  "first_seen": "2027-01-01T05:08:16.311785+00:00",
+  "id": "60b69397d5d7c08b",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-31T17:05:00+00:00",
+  "sid": "eca9f72dc836df77",
+  "source": "arxiv_cs_ai",
+  "summary": "An increasing number of large language models (LLMs) have achieved high accuracy on existing logical reasoning benchmarks, demonstrating impressive performance. However, producing the correct answer does not necessarily imply that a model can reliably identify and respond to the logical relations underlying a problem. Recent studies have highlighted the limitations of using overall accuracy as the primary measure of logical reasoning ability and have turned to examining models' reasoning behavior. In this work, we introduce ReliLogic, a behavioral reliability evaluation framework based on propositional-logic entailment questions. The framework consists of a Representation Set containing four logically equivalent forms and an Intervention Set constructed through logic-preserving and logic-altering interventions. Beyond final accuracy, ReliLogic evaluates cross-representation reliability, selective logical responsiveness, and instance-level prediction stability, providing a more comprehensive characterization of logical reasoning ability from the perspective of model behavior. We conduct a series of evaluations across 74 language-model configurations and uncover multiple failure modes that are not reflected by accuracy alone.",
+  "summary_1line": "Researchers introduce ReliLogic, a behavioral framework that tests LLM logical reasoning on propositional-logic entailment questions beyond final accuracy, evaluating 74 model configurations.",
+  "title": "More Than Meets the Eye: Measuring Logical Reasoning Beyond a Single Accuracy",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50908v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "ecac067c7f00d8d5": {
   "content_excerpt": "Join for quick access. Enter your email below and we'll send confirmation plus sign you up to our newsletter. Dive into our proprietary testing data and compare hardware with detailed benchmarks. Dive into our proprietary testing data and compare hardware with detailed benchmarks. Join for quick access. Enter your email below and we'll send confirmation plus sign you up to our newsletter. Get full access to premium articles, exclusive features and a growing list of member rewards. Even though AI inference is less computationally demanding than training, it still needs a lot of power at scale, which is why developers are looking at building tiny data centers across the U.S. to deliver AI services with reduced latency. Even Nvidia is considering repurposing over a hundred old telco buildings for this purpose, while some struggling marijuana farms are offering up their spaces for conversion to data centers . However, engineers at the University of California, Santa Cruz , are working on a new technique that reduces the energy consumption of inference, potentially making it easier to run large language models locally on more portable devices such as smartphones and wearables. Instead of using matrix multiplication when running AI inference, the researchers replaced it with a simpler approach called matrix-multiplication-free language modeling, or MatMul-free LM. Conventional language modeling often relies on matrix multiplication, which is energy intensive due to the number of op",
