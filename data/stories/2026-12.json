@@ -5659,6 +5659,23 @@
   "type": "news",
   "url": "https://github.com/developerannaliese/pawsoff"
  },
+ "18d8e409c3230877": {
+  "first_seen": "2027-01-01T21:06:06.677087+00:00",
+  "id": "fb1773ff2a00159d",
+  "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.49973.png",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-30T19:00:00+00:00",
+  "sid": "18d8e409c3230877",
+  "source": "huggingface_daily_papers",
+  "summary": "Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with a controlled comparison that changes only the target factor. We formulate these decisions as two tasks, Ablation Objective Identification and Ablation Experiment Synthesis, and present ABForge, a post-training framework for both. ABForge reconstructs complete ablation specifications from papers, recovering the baselines and protocols that ablation sections leave out, and synthesizes reasoning traces with an audit loop: a generator that sees only the task input drafts an answer, and an auditor that sees the full paper critiques it. We train Qwen-3-8B on these traces with SFT and then GRPO with task-specific rewards, yielding ABForge-8B. To evaluate both tasks, we introduce Ablation-Eval, a benchmark of 1,000 expert-annotated instances with target-specific rubrics. On a 200-instance evaluation subset, ABForge-8B improves objective identification from 45.8 to 59.2 and experiment synthesis from 51.8 to 67.8, outperforming all evaluated open-source models released before it, including much larger ones. It also improves over the base model on the external AbGen and AblationBench benchmarks. Removing the audit loop lowers experiment synthesis by 10.3 points. These results point to paper-grounded post-training as a path toward LLMs that design reliable experiments.",
+  "summary_1line": "ABForge is a post-training framework that trains Qwen-3-8B with SFT and GRPO to design ablation studies, and its ABForge-8B model outperforms larger open-source models on the Ablation-Eval benchmark.",
+  "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+  "type": "paper",
+  "url": "https://arxiv.org/abs/2612.49973",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "190fb110a5d54cfd": {
   "content_excerpt": "Last week someone flooded Vercel’s skills.sh directory with somewhere around 10,000 malicious AI agent skills. They copied the names of popular real skills, faked their install counts to the top of the “Hot” and “Trending” lists, and many of them showed green security-audit badges. When a coding agent ran one on Windows, it dropped an infostealer. If you or anyone at your company installs agent skills, you need a system for checking them before they’re installed. Not a vibe. A system. JFrog found the campaign and named it LeaderboardCoup . The short version, pulled from the coverage ( SiliconANGLE , eSecurity Planet , CSO Online and Vercel’s own security bulletin ): skills.sh doesn’t host skills. It points at them, on GitHub or wherever the author put them. And a change to a skill’s files on GitHub doesn’t automatically trigger a new audit. So an author can publish something clean, let it pass the scan, then swap in the malware. Vercel says attackers did exactly that, exploiting the delay before rescans. VentureBeat documented one skill that still showed three passing audits nearly five hours after a commit added malicious code. That’s the clever trick, but it’s not even the main failure. Most of these skills were never scanned at all. And of the ones that were, Vercel’s own bulletin says they “were often not flagged as malicious.” Think about that for a minute. An audit badge on a directory is a snapshot of content the directory doesn’t control. Install counts can be faked. ",
   "first_seen": "2026-12-26T13:06:17.525844+00:00",
@@ -45501,13 +45518,18 @@
   "content_excerpt": "Deploying a tool-using LLM agent on an edge device means lossy cuts at every layer, from control flow and prompts to weights, reasoning, model and decoder, and the losses are behavioral: an unrequested write or a wrong recipient is invisible to perplexity, throughput and often aggregate accuracy. We present Assayer, an agent compiler whose passes span six layers and whose builds ship only after a statistical release gate on fresh held-out scenarios: a non-inferiority test on task success, a zero-tolerance guardrail on prohibited writes, device budgets and a provenance audit. Across ten preregistered held-out gate runs (8,980 episodes) on an Apple M4 Pro laptop, configuration passes alone trade quality for speed, while passes that change what is computed do not: against the strongest uncompiled baseline, the same 4B model with full reasoning (81.0%), a plan-workflow build of a mixture-of-experts model with 3B active parameters scores 99.7% at 0.21x its median latency, and a distilled 0.8B student 100% at 0.10x. The gate rejected three runs that won on speed and accuracy, and we show that the per-example negative-flip criterion used for regression-free model updates cannot pass stochastic agents. It also passed a student that solved only 21% of three request types it never saw in training, so gates for specialized agents must be stratified by request type.",
   "first_seen": "2027-01-01T02:12:06.170342+00:00",
   "id": "a1232f03135563aa",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-30T20:43:02+00:00",
   "sid": "b3854d4016c9a705",
   "source": "arxiv_agent_systems_research",
+  "summary": "Deploying a tool-using LLM agent on an edge device means lossy cuts at every layer, from control flow and prompts to weights, reasoning, model and decoder, and the losses are behavioral: an unrequested write or a wrong recipient is invisible to perplexity, throughput and often aggregate accuracy. We present Assayer, an agent compiler whose passes span six layers and whose builds ship only after a statistical release gate on fresh held-out scenarios: a non-inferiority test on task success, a zero-tolerance guardrail on prohibited writes, device budgets and a provenance audit. Across ten preregistered held-out gate runs (8,980 episodes) on an Apple M4 Pro laptop, configuration passes alone trade quality for speed, while passes that change what is computed do not: against the strongest uncompiled baseline, the same 4B model with full reasoning (81.0%), a plan-workflow build of a mixture-of-experts model with 3B active parameters scores 99.7% at 0.21x its median latency, and a distilled 0.8B student 100% at 0.10x. The gate rejected three runs that won on speed and accuracy, and we show that the per-example negative-flip criterion used for regression-free model updates cannot pass stochastic agents. It also passed a student that solved only 21% of three request types it never saw in training, so gates for specialized agents must be stratified by request type.",
   "summary_1line": "Assayer is an agent compiler for tool-using LLM agents on edge devices that ships builds only after a statistical release gate covering task success, prohibited writes, device budgets and provenance.",
   "title": "Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents on Edge Devices",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.49335v1"
+  "url": "http://arxiv.org/abs/2612.49335v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "b3b27a69784c418b": {
   "first_seen": "2026-12-30T13:06:37.945563+00:00",
