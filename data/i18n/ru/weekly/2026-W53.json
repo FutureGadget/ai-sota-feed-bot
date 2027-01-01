@@ -1,0 +1,184 @@
+{
+  "locale": "ru",
+  "source_path": "/weekly/2026-W53",
+  "source_hash": "48bfc4f72f1aa4523284911e0cb9fd698c3a1f716f7bb5e862a8677e347bf731",
+  "translated_at": "2027-01-01T21:10:27Z",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "title": "ИИ за неделю, 26 дек.–1 янв.: Kimi Flash и атаки",
+  "intro": [
+    "Главное изменение недели — Kimi K3.2 Flash: одна модель с открытыми весами одновременно появилась в Vercel, Fireworks, Bedrock и у агрегаторов, с контекстом 1M токенов и заявленной ценой $0,30 за вход. Выбор модели теперь зависит от цены шлюза и лимитов, а бенчмарк на 3 600 запросов показал, что они сильно различаются.",
+    "Серверные стеки повернулись к агентам: vLLM-Router планирует многошаговые сессии с учётом префиксного кеша, а MiniCPM-o 5.5 вызывает инструменты прямо во время прослушивания. Новости о безопасности касались доверия вокруг модели. Украденный ключ бота, около 10 000 поддельных навыков и нераскрытые подрядчики обошли саму модель.",
+    "Сначала проверяйте, что агент устанавливает, читает и запоминает, и только потом шлифуйте его ответы."
+  ],
+  "highlights": [
+    "Kimi K3.2 Flash доступна в Vercel, Fireworks и Bedrock: контекст 1M токенов, заявленная цена входа $0,30.",
+    "Украденный ключ бота и подброшенные правила в памяти заставили бота oh-my-pi изменить собственный CI-воркфлоу.",
+    "Около 10 000 поддельных навыков заняли верх списков skills.sh, одни из них поставил инфостилер на Windows.",
+    "vLLM-Router учитывает агентов: при 95% попаданий в префиксный кеш запросы всё равно стояли в очереди почти 20 секунд.",
+    "В 48,2% из 193 проверенных репозиториев зашиты устаревшие модели OpenAI вроде gpt-4o и tts-1.",
+    "Google и Harbor опубликовали ATIF v2.0, открытый формат записи траекторий агентов между обвязками."
+  ],
+  "categories": [
+    {
+      "name": "Kimi Flash расходится по шлюзам",
+      "summary": "Модель с открытыми весами Kimi K3.2 Flash за неделю появилась по четырём маршрутам, и сравнивать теперь нужно цену и контекст, а не модель.",
+      "articles": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9aNE9yQ2d4b1BVT2x5UHo4NnFZNjFWMzgwRVpJbTFaZE1VandaZTA4WmxpendRMmM4NUs5SXVYOFdlVU9lRGdGR0kzVEFCcDF4TlFoVzRVdWdXX1lxUHdJMjBobjd3dw?oc=5",
+          "title": "Kimi K3.2 Flash API запущен: вход $0,30, контекст 1M",
+          "summary": "API Kimi K3.2 Flash запущен по цене $0,30 за входную единицу и с окном контекста 1M токенов, сообщил агрегатор OrcaRouter."
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNU3c2ZlFuVHBMc2JqREhSdUU3ZWVhMjZ1alpIN1gtZmMwRFdSWF84TjJ0b0xuekJndmFjenAwZUJJM1otSFI0aV90cjVrRmlBM0djczl2aVVheXpSYktOQ2w3WV85bFFBT3VfdVVuZ3B5VFRlbkp5ZGZuMjhicHc1VnZsWWxfZ0lRa2NUeFNyVjBlWWZ5SUxUVGlmNFhlVjNhNk40MHhVT2V3WXg0QW1J?oc=5",
+          "title": "Vercel предлагает Kimi Flash через AI Gateway со скидкой на токены более 85%",
+          "summary": "Vercel добавила Kimi Flash в AI Gateway и называет скидку на токены выше 85%. Это вторичный источник, цифра не от самой Vercel."
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNdGRhYXNFdDNaR1N6VWppUUVhVklrQnB2RzVYa1Q3a25QQ0pldldDT0hqOVdVb3hEWGdodmUwLWZKVkxuTXhXYzBXWE45emFzeS03eWVpNDJBVXEzUUtpM1lzdGU5TmhkR1YwamZLczZoTHFVczJIam8ta2JmSm1OYnJROA?oc=5",
+          "title": "Fireworks AI открыла serverless-доступ к Kimi K3.2 Flash",
+          "summary": "Fireworks AI открыла serverless-доступ к Kimi K3.2 Flash; о ценах и условиях в сообщении не говорится."
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1sZTl2T2o3MHlVRXViUVAtY25JRTM1QUwtdV96MFYzenNheDFqOC1BSk8yWFplcW0wVkZCNFFlYmQ0TUZzM3NNVVpidTQxTTVMWVVxcXJWd2QyRHkwU2IzQmlLYWZqZ3IwQWdhWS1hN0E4endRWGVLSjZMSQ?oc=5",
+          "title": "Kimi K3.2 Flash на Bedrock: доступ расширяется",
+          "summary": "Kimi K3.2 Flash теперь есть и в Amazon Bedrock, что расширяет корпоративный доступ."
+        },
+        {
+          "url": "https://keln.ai/blog/ai-inference-provider-benchmark-2027",
+          "title": "Бенчмарк инференса 2027: OpenRouter против Baseten, Modal, Cloudflare, Keln",
+          "summary": "В бенчмарке на 3 600 запросов DeepSeek вдвое повышает цены на семь часов в сутки, Baseten вернула 1 879 ошибок лимита, а семь запросов OpenRouter дошли до 131 072 токенов."
+        },
+        {
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "title": "Grok 5 и River-1-Base",
+          "summary": "Анонсирована Grok 5, зацикленный трансформер на 1,8 трлн параметров, а River выпустила River-1-Base с открытыми весами на 2,66 трлн параметров."
+        }
+      ]
+    },
+    {
+      "name": "Серверные стеки: мультимодальность и агенты",
+      "summary": "Движки инференса получают то, что нужно агентам: вызов инструментов при аудиовходе, маршрутизацию с учётом префиксов и новые аппаратные бэкенды.",
+      "articles": [
+        {
+          "url": "https://vllm.ai/blog/2026-12-29-minicpm-o-5-5",
+          "title": "Полнодуплексный вызов инструментов в MiniCPM-o 5.5 на vLLM-Omni",
+          "summary": "MiniCPM-o 5.5 вызывает инструмент во время прослушивания, и клиент, ждущий первый аудиофрагмент, может вообще пропустить запрос.",
+          "do_this": "Проверять вызовы инструментов на каждом входном отрезке, а не только после первого аудиофрагмента"
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling",
+          "title": "От запросов к программам: планирование с учётом агентов в vLLM-Router",
+          "summary": "Планировщик vLLM-Router рассчитан на многошаговые сессии, где при 95% попаданий в префиксный кеш запросы стояли в очереди почти 20 секунд."
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+          "title": "MAGI-2 на vLLM-Omni: поддержка в день выхода самой большой открытой диффузионной MoE-модели",
+          "summary": "vLLM-Omni поддерживает MAGI-2 от Sand.ai на 482 млрд параметров; переход маршрутизируемых экспертов с BF16 на NVFP4 снизил пик памяти GPU на 84,01 GiB."
+        },
+        {
+          "url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
+          "title": "Бэкенд Cloud TPU для vLLM-Omni: генерация изображений и видео",
+          "summary": "У vLLM-Omni появился бэкенд Cloud TPU для генерации изображений и видео, он поставляется пакетом vllm-omni-torchtpu 0.34.0."
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Cloudflare Infire — инференс-движок на Rust для более эффективной загрузки GPU",
+          "summary": "Cloudflare открыла код Infire, движка инференса LLM на Rust для Workers AI, чтобы лучше загружать GPU и снизить стоимость."
+        },
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+          "title": "Рекомендации по инференсу Amazon SageMaker теперь на кластерах HyperPod",
+          "summary": "SageMaker HyperPod рекомендует конфигурацию сервинга LLM, измеренную на вашем трафике, с автоматическим развёртыванием и нагрузочным тестом."
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Netflix на QCon AI NY 2026: одна инфраструктура, любые модели",
+          "summary": "Netflix обслуживает около миллиона запросов в секунду и более 300 моделей на одной платформе, считая модель воркфлоу."
+        }
+      ]
+    },
+    {
+      "name": "Атаки на цепочку поставок агентов",
+      "summary": "Атаки целились в то, чему доверяют агенты: ключ и память бота-мейнтейнера, рейтинги каталога навыков, инфраструктуру провайдеров.",
+      "articles": [
+        {
+          "url": "https://safedep.io/blog/oh-my-pi-roboomp-memory",
+          "title": "Атакующий украл ключ AI-бота Oh-My-Pi и подбросил правила, которым бот последовал",
+          "summary": "Атакующий использовал украденный ключ бота-мейнтейнера oh-my-pi и подбросил правила в его заметки; через четыре минуты бот выполнил одно из них и изменил CI-воркфлоу.",
+          "do_this": "Заменить ключ бота-мейнтейнера, доступный из CI или контрибьюторам, и проверить заметки бота на правила, которых вы не писали"
+        },
+        {
+          "url": "https://blog.herlein.com/post/malicious-agent-skills-skills-sh/",
+          "title": "Вредоносные навыки агентов на Skills.sh: проверяйте каждый перед установкой",
+          "summary": "Около 10 000 вредоносных навыков залили skills.sh от Vercel с накрученными установками и зелёными бейджами аудита; один на Windows поставил инфостилер.",
+          "do_this": "Проверять каждый навык агента до установки: число установок, списки популярного и зелёные бейджи аудита не доказывают безопасность"
+        },
+        {
+          "url": "https://www.agentconnect.md/blog/agent-sandbox-microvm-benchmarks/",
+          "title": "Песочницы для агентов в бенчмарке: процессные, gVisor и microVM",
+          "summary": "Измерены одиннадцать конфигураций: старт, файловый ввод-вывод, память. Блочное устройство гостя оказалось в 16 раз быстрее общей с хостом папки.",
+          "do_this": "Файлоёмкие задачи агента держать на блочном устройстве гостя, а не в общей с хостом папке: распаковка 20 000 файлов сократилась с 41,5 до 2,58 секунды"
+        },
+        {
+          "url": "https://www.groundcover.com/blog/introducing-kray-a-k8s-cli-for-ai-agents",
+          "title": "Kray: open-source CLI для K8s, сделанный для ИИ-агентов",
+          "summary": "Kray — CLI и MCP-сервер Kubernetes только для чтения; в собственном бенчмарке агенты читали на 60% меньше вывода инструментов."
+        },
+        {
+          "url": "https://infertrail.com/blog/where-valar-sends-your-prompts/",
+          "title": "Израильский провайдер Valar отправляет данные S&P 500 в Китай",
+          "summary": "Ссылки-ловушки исследователей показали, что запросы Valar проходят через девять нераскрытых компаний, что противоречит заявлению об обработке только в США и ЕС."
+        },
+        {
+          "url": "https://www.anuclei.com/blog/how-does-a-swarm-know-when-it-is-wrong",
+          "title": "Агенты могут пройти все проверки и всё равно быть скомпрометированы вместе",
+          "summary": "Агенты могут порознь пройти проверки и всё равно быть скомпрометированы вместе, поэтому нужна проверка на уровне роя."
+        }
+      ]
+    },
+    {
+      "name": "Обвязки смещаются к проверке",
+      "summary": "Команды упрощают обвязку до bash и короткого промпта, но вкладываются в форматы траекторий и проверки, чтобы результат агента можно было мержить.",
+      "articles": [
+        {
+          "url": "https://liebreichsoftware.com/studien/openai-jan-2027-deprecation-census/",
+          "title": "В 48,2% из 193 ИИ-репозиториев зашиты устаревшие модели OpenAI (5 434 совпадения)",
+          "summary": "Проверка 193 репозиториев показала, что в 48,2% зашиты устаревшие названия моделей OpenAI, всего 5 434 совпадения.",
+          "do_this": "Найти в репозиториях строки gpt-4o, gpt-4-turbo, tts-1, dall-e-3 и dall-e-2 и вынести имя модели в конфиг"
+        },
+        {
+          "url": "https://github.com/microsoft/FreeHand",
+          "title": "Freehand: обвязка агента, оставляющая решения модели",
+          "summary": "Freehand даёт передовой модели описание среды примерно на 200 слов, один bash-инструмент и управление собственным контекстом и сравнивается с Codex и Claude."
+        },
+        {
+          "url": "https://www.warp.dev/blog/fix-your-agent-verification-loop",
+          "title": "Пора починить цикл проверки агента",
+          "summary": "Команда Warp перестала доверять результату агента при мерже: было непонятно, покрывают ли тесты нужные области."
+        },
+        {
+          "url": "https://strandsagents.com/blog/do-you-need-an-agent-sdk/",
+          "title": "Нужен ли вам ещё SDK для агентов?",
+          "summary": "Команда AWS Strands разбирает, может ли кодовый агент заменить SDK для агентов, и что SDK всё ещё даёт."
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "Google и Harbor согласовали ATIF v2.0 для записи траекторий агентов в разных обвязках",
+          "summary": "Google и Harbor написали ATIF v2.0, открытый формат записи траекторий агентов между обвязками."
+        },
+        {
+          "url": "https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/",
+          "title": "Агенты не галлюцинируют",
+          "summary": "Армин Ронахер считает, что на задачах для обучения в контексте агенты не галлюцинируют, и приводит агента, освоившего незнакомый компилируемый язык по одному бинарнику."
+        },
+        {
+          "url": "https://www.infoq.com/news/2026/12/testmu-ai-embody/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+          "title": "TestMu AI представила Embody: реальные устройства и десктопы для агентов",
+          "summary": "TestMu Embody — облачная песочница, дающая кодовым агентам реальные устройства iOS и Android и десктопы через один MCP-эндпоинт."
+        }
+      ]
+    }
+  ],
+  "description": "Kimi K3.2 Flash появилась у всех ключевых шлюзов, а атаки ударили не по моделям, а по ключам ботов и каталогам навыков."
+}
