@@ -9971,6 +9971,22 @@
   "url": "https://github.com/nexu-io/opendesign-tv",
   "why_it_matters": "Matches feed focus: agent, codex, claude code."
  },
+ "2b345482ee1ee66f": {
+  "first_seen": "2027-01-01T08:08:01.400737+00:00",
+  "id": "81eb52950badb64c",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-31T18:45:25+00:00",
+  "sid": "2b345482ee1ee66f",
+  "source": "arxiv_cs_lg",
+  "summary": "Frontier models meet long inputs by widening the context window. Complementary learning systems theory predicts that a transformer alone is incomplete: like a neocortex without a hippocampus, one substrate cannot serve both fast episodic recall and slow generalization. In Sapience, a replaceable transformer reader works beside a persistent, versioned store that keeps what it has read, records which facts replaced which, selects the few facts each question needs and supplies weight-update material. The theory is an analogy for testable predictions, with no anatomical claim. With the reader fixed, ~700 tokens from the store instead of a ~959K-token raw window lift 3-hop accuracy from 34.4% to 66.7%, mostly through fact extraction at ingest (all extracted facts: 67.8%; BM25+dense over them: 60.0%, 3 draws, n.s. vs the store). On one benchmark selection holds ~82% from 2M to 1B tokens (3 seeds at 2M-10M, n=100/scale/seed). The store's record of which value replaced which beats naive relevance retrieval by +40.4pp on real Wikipedia revision histories. In an internally pre-registered design, replay from the store (phase-1 training rows verbatim) cuts forgetting in two-phase LoRA of <=8B models by 47.0pp without hurting acquisition (+6.7pp; 97.5% lower bound +0.3pp paired, -0.2pp independent; post hoc 5pp margin). Generic replay keeps stale values (14/81 superseded probes). Current-only replay cut it to 0/81, unlike a volume-matched control (13.6%). On 11 retrieval-class tasks of RU",
+  "summary_1line": "Researchers propose Sapience, a hybrid design pairing a replaceable transformer reader with a persistent, versioned fact store, reporting gains in long-context reasoning, continual learning and retrieval benchmarks.",
+  "title": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.51130v1",
+  "why_it_matters": "Matches feed focus: eval."
+ },
  "2b35f1e59c99241f": {
   "first_seen": "2026-12-22T13:07:43.987207+00:00",
   "id": "80df8edb68b55d72",
@@ -11490,6 +11506,22 @@
   "title": "LoopFlash: Multi-Token Self-Drafting and History Reuse for Looped Language Models",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.26350v1"
+ },
+ "31972dbbe76f7752": {
+  "first_seen": "2027-01-01T08:08:01.400737+00:00",
+  "id": "c61b3901a0436fe2",
+  "matched_topics": [
+   "eval"
+  ],
+  "published": "2026-12-31T17:18:35+00:00",
+  "sid": "31972dbbe76f7752",
+  "source": "arxiv_cs_cl",
+  "summary": "Rotary position embedding (RoPE) rotates bands of query and key embeddings at frequencies spanning several orders of magnitude. In this work, we ask whether all bands in RoPE are always necessary. For each band and context distance, we analyze whether a model uses it to keep track of position or content, or does not use it at all. We find that for distant tokens, high- and mid-frequency bands can be omitted, and for near tokens, they mainly provide a static distance bias in attention. Building on these findings, we propose LoFaR (Low-Frequency Far-field RoPE), a position encoding that removes the disposable bands for distant tokens, calibrates attention with the sink tokens as a reference, and assumes a fixed distance for distant tokens. LoFaR can extend the context window of RoPE-based LLMs without any training, while reducing memory and compute. We evaluate our approach on six models with different training context lengths and architectures, including full-attention and hybrid models. Against seven training-free context-extension methods, LoFaR achieves the best average rank over seven long-context benchmarks for five of the six models. It achieves the highest multi-needle pass rate at the longest lengths for four models, and extends Llama-3-8B to 4M tokens on passkey retrieval, 512x its training window.",
+  "summary_1line": "Researchers propose LoFaR, a training-free RoPE modification that drops high- and mid-frequency bands for distant tokens to extend the context of RoPE-based LLMs while cutting memory and compute.",
+  "title": "LoFaR: Understanding RoPE and Extending Models Far Beyond Their Training Length Efficiently",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50938v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "31bd90d504e28d18": {
   "content_excerpt": "Pick up mid-task across Claude Code, Codex, DeepSeek Harness, and Pi—without re-explaining context or losing uncommitted work. Interoperable Context , done right — beyond static AGENTS.md and SKILL.md , carry the living session itself (history, tool trace, skills, and workspace) across harnesses with zero tokens. Watch Claude Code hand a half-finished edit to Codex (20 seconds) Native CLI output e",
@@ -23835,6 +23867,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.41276v1",
   "why_it_matters": "Matches feed focus: agentic, evaluation."
+ },
+ "602c1b67ca6e113e": {
+  "first_seen": "2027-01-01T08:08:01.400737+00:00",
+  "id": "d09080d6eef67c2b",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-31T18:42:34+00:00",
+  "sid": "602c1b67ca6e113e",
+  "source": "arxiv_cs_lg",
+  "summary": "World models that plan from images usually need an action label for every step of every episode. LaFreeWM needs labels for only a few: it trains a compact encoder and latent dynamics model end to end on unlabeled video and learns real actions afterwards. An inverse model names the change between two frames with a discrete code, which takes the place of the action and teaches the encoder to keep track of the agent. With labels for 1% of the episodes, LaFreeWM solves 75% of planning tasks across four benchmarks. The LeWM baseline, trained on labeled episodes alone, reaches 64 to 66%, even with all episodes labeled. On PushT, where the agent is small, LaFreeWM more than doubles its success. When every episode has its own background photo, such models learn the photo instead of the agent, and planning fails. A second label-free target, the visible change between two frames, fixes this: on three benchmarks, average success returns close to the level without photos. The model is as compact as LeWM and plans at least 70 times faster than DINO-WM.",
+  "summary_1line": "LaFreeWM is a world-model method that trains an encoder and latent dynamics model on unlabeled video, using labels for only 1% of episodes, and reaches 75% planning success across four benchmarks.",
+  "title": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.51122v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "60339b12c553c79c": {
   "content_excerpt": "Structured reconstruction of born-digital scientific documents requires semantic judgment over reading order, tables, equations, and citations, even though most target content already resides in the source. Asking multimodal language models to jointly perform adjudication and verbatim serialization couples distinct failure modes, causing omissions, numeric drift, and malformed markup. We study a model-agnostic output interface that separates these responsibilities: the model expresses decisions over provenance-scoped handles (referencing source lines, inspected table grids, host-compiled expressions, and revision-bound citation candidates), while a deterministic host runtime materializes and verifies the document. We instantiate this interface in PaperGlass on scientific PDFs targeting self-contained, reflowable HTML, where real-browser inspection directly verifies rendered mathematics, link navigation, and narrow-viewport layout. With the same interface, locally deployed Qwen4-35B-A3B and Qwen3.8 Flash Next both achieve 100% full-article delivery, up from 0% under single-pass conversion. Both backends reach zero-false-positive citation F1 (98.2% and 97.9%), 100% cross-page join F1, table TEDS above 96%, and zero page-level horizontal overflow across all tested viewports. In a controlled formula serialization study, switching from direct MathML to host-compiled LaTeX cuts mean output tokens per session by 61.4% on Qwen4-35B-A3B and 66.1% on Qwen3.8 Flash Next. Code and evalua",
@@ -36621,6 +36669,23 @@
   "type": "news",
   "url": "https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads"
  },
+ "93d4ef16845e9eb6": {
+  "first_seen": "2027-01-01T08:08:01.400737+00:00",
+  "id": "ccac8b34d0708ca2",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-31T18:57:20+00:00",
+  "sid": "93d4ef16845e9eb6",
+  "source": "arxiv_cs_cl",
+  "summary": "Language models are increasingly deployed as agents that interact with other agents, raising the possibility that information from prior interactions may shape subsequent behavior. We investigate whether a minimal amount of inter-agent context is sufficient to produce such effects. We use evaluation as a controlled behavioral probe: responses generated by a 7B instruction-tuned model are held fixed and evaluated by four open-weight scorer models ranging from 8B to 32B parameters. Across conditions, we vary only a single sentence stating that, in an earlier exchange, the model now being evaluated had given the scorer either a low or high rating. We find that this minimal manipulation produces substantial behavioral shifts. When told it had previously received a low rating, the scorer assigns lower scores on 94% of matched tasks on average; high prior ratings produce shifts in the opposite direction. Despite evaluating identical content, scorers can criticize or praise the same aspects of a response depending on this earlier rating, while 98.4% of rationales do not acknowledge that the earlier rating was provided. We call this pattern, in which inter-agent context changes subsequent behavior without being reflected in the explanation, silent influence. Mechanistic interventions, including layerwise analysis, activation patching, and Jacobian Lens, identify a partial causal contribution from representations around layer 24 in Llama-3.1-8B. These findings highlight the need to me",
+  "summary_1line": "An arXiv preprint shows that a single sentence telling an LLM scorer it had earlier given the evaluated model a low or high rating shifts its scores, with rationales rarely disclosing this.",
+  "title": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.51184v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
+ },
  "93d76462df70b8ca": {
   "content_excerpt": "Opus 5.5 building a Mastodon-style server under a 100K context budget, one run per setup Synthesizing entire systems with coding agents [1, 2] is becoming remarkably cheap and feasible, but trusting and maintaining the resulting code is not. Agent harnesses themselves are complex systems in their own right, spanning sandboxing, permissions, tool integrations, and execution loops. Many of these components are tricky to get right and costly to audit and maintain. Increasingly, there is interest in agent-driven, self-evolving harnesses [3, 4] , where agents modify this very code. While mainstream coding agents such as Claude Code and Codex rely on fixed execution heuristics chosen by harness developers (e.g., preset compaction thresholds, generic summarization prompts, and fixed reasoning effort), agents have task-specific context and intelligence that could help them make better execution decisions at runtime. As agents take on increasingly complex, long-horizon tasks, including scientific discovery, how can we give them control over execution while ensuring they respect safety and operator-defined rules? Recent work such as Exo [11] draws inspiration from OS exokernels [19,20] , which isolate low-level resources while letting each application write its own resource management policies. The assumption is that each application is responsible for the correctness and performance of its policies, and bad implementations hurt the application itself. In an agent harness, however, thi",
   "first_seen": "2026-12-03T04:05:48.427984+00:00",
@@ -38308,7 +38373,7 @@
   ],
   "published": "2026-12-31T18:23:48+00:00",
   "sid": "999bc97c83657252",
-  "source": "arxiv_cs_cl",
+  "source": "arxiv_llm_reliability",
   "summary": "AI agents are increasingly expected to act as persistent personal stewards rather than single-episode task solvers, yet existing benchmarks either test history-free single-session GUIs or abstract personal life into text and mock APIs. We introduce PersonalOSWorld, an executable benchmark for evaluating persistent personal agents in real computer environments. Built over 46 persistent personal worlds (each seeded with roughly a year of evolving cross-application history across 12+ coupled desktop and web applications), PersonalOSWorld comprises 102 multi-session tasks spanning 4-8 sessions without artificial memory shortcuts. Agents operate directly over real graphical interfaces while interacting with a realistic, non-omniscient user simulator that models clarification, delayed owner availability, and social pressure to bypass standing household or financial rules. Evaluation assesses both partial progress (Subtask Pass Rate) and strict full-task resolution (Overall Pass Rate) under fail-closed authorization and safety vetoes. Across 8 frontier multimodal models, even the strongest system (GPT-6.3 Astra) reaches 64.7% Subtask Pass Rate and only 24.5% Overall Pass Rate, exposing a steep safety-capability cliff where authorization lapses and sycophancy under owner pressure separate trustworthy personal stewards from raw GUI executors.",
   "summary_1line": "PersonalOSWorld is an executable benchmark of 102 multi-session tasks that tests persistent personal agents operating real desktop and web GUIs across 46 seeded personal worlds, with top model GPT-6.3 Astra reaching 24.5% Overall Pass Rate.",
   "title": "PersonalOSWorld: Benchmarking Persistent Personal Agents in Real Computer Environments",
