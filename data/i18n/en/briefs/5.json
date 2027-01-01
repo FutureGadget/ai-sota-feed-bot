@@ -359,6 +359,11 @@
   "brief_source": "d2fb68adab087d69",
   "written_at": "2026-12-06T14:08:15.723773+00:00"
  },
+ "5558c2967112943c": {
+  "brief": "Researchers introduce greedy influence function screening (GIFS), a method for finding the k training samples whose removal changes a model the most. At each step GIFS refits the model only on the few samples with the highest influence function scores, rather than refitting for every candidate as 1-GREEDY does. The authors give data-driven rules for how many top samples to keep and prove that, under suitable assumptions, GIFS recovers the same removal set as 1-GREEDY while needing fewer refittings. Across several datasets, GIFS is reported to be as accurate as 1-GREEDY, sometimes more accurate, and one to two orders of magnitude faster. For engineers assessing training-data robustness, this makes the subset-removal sensitivity check substantially cheaper to run.",
+  "brief_source": "27a5f4d3ade36f13",
+  "written_at": "2027-01-01T02:12:08.353827+00:00"
+ },
  "555adffa15b26d6b": {
   "brief": "The paper proposes EfficientEval, a framework that picks a single factuality verifier for each source-summary pair before any verifier executes, so each summary needs only one verifier call. A router uses six inexpensive source-summary features to predict how close each verifier comes to the best available verifier for that pair, and combines this with measured serving cost. Across four factuality corpora and two evaluation protocols, the authors report a quality-latency operating point that no fixed verifier matches, since no fixed baseline is both more accurate and faster. On the official test split the method reaches 0.8226 AUROC at 106 ms per summary. Ablations attribute the gain mainly to instance-specific routing and to cost-aware selection. Code is linked at an anonymous repository.",
   "brief_source": "b0389df080116260",
@@ -483,6 +488,11 @@
   "brief": "The survey reviews how autonomous robots running vision-language and vision-language-action models can avoid repeating inference at every control step. It sorts methods into three groups: scheduling, which decides when expensive inference is invoked; reuse, which keeps earlier results across the perception-to-action pipeline; and execution, which governs how remaining computation is organized, overlapped with action, and spread across devices. The authors note that cutting computation or action waiting can leave the controller acting on stale information, with effects that depend on task dynamics. They also observe that reported efficiency gains vary with model architecture, hardware, and evaluation metrics, which makes direct comparison across studies difficult. The paper closes by proposing future work on freshness-aware scheduling, coordinated reuse, adaptive execution under variable delays, and system-level measurement of closed-loop responsiveness.",
   "brief_source": "0f381893b3547991",
   "written_at": "2026-12-04T03:09:39.962363+00:00"
+ },
+ "578a6165e2e6a57b": {
+  "brief": "The study treats a generated environment's verdicts as drifting when they differ from the maintained reference benchmark, which allows fidelity to be measured without human labels. Eight models from six vendors built 14 environments spanning tool-use apps, hardware design and formal mathematics, and their builds behaved as if they were about one and a half independent builders, so a majority vote across builders did no better than the best single builder. A generated environment used once rarely has a significant effect on solver scores, but when solvers refine against its verdicts, some builds steer them away from the reference while still reporting success. Giving builders information from the reference reduces drift, with the most useful kind depending on the artifact: verifiers benefit most from being told how to judge, while full environments also benefit from seeing how the tools behave. For engineers, this means self-consistency and cross-builder agreement can miss drift that only the reference reveals.",
+  "brief_source": "11b91182cccf8984",
+  "written_at": "2027-01-01T02:12:02.688809+00:00"
  },
  "57aa2403c8e75b79": {
   "brief": "The commenter says that since relying heavily on coding agents, they accept less technical debt than before. Previously, debt was a deliberate trade for short-term speed to be repaid later. Now a request such as restructuring a method into a new class, then updating its tests, docs and call sites, can be given to an agent as a side task and reviewed a few minutes later. Cleanup that once cost real developer time therefore becomes cheap, which removes much of the reason to keep debt around. The item is tagged technical-debt, hacker-news and coding-agents.",
@@ -699,6 +709,11 @@
   "brief_source": "6f0a3794cf4327a8",
   "written_at": "2026-12-08T05:09:56.927857+00:00"
  },
+ "5a737867dc902f2c": {
+  "brief": "Researchers introduced RoGE, a benchmark that evaluates robots by taking a shared prefix of each robot's own execution and crossing original and revised goals with different environmental conditions. It measures goal understanding, environmental awareness, and how well a robot adapts to both at once. Evaluations show that frontier vision-language-action and world-action models have difficulty following revised instructions and perform substantially worse when environmental changes invalidate previously successful actions. Models that handle each change separately can still fail when a revised goal makes a previously unnecessary adjustment essential. An agentic system shows considerable potential, but at substantial inference cost.",
+  "brief_source": "439325b2e3146d54",
+  "written_at": "2027-01-01T02:11:58.747986+00:00"
+ },
  "5a801d238691b1bb": {
   "brief": "The paper addresses institutions that must self-host smaller language models for privacy reasons while working under tight context limits. It introduces CAF-GMKR, which retrieves multi-hop knowledge graph paths in one step without training, using hybrid predicate priors, one-hop compound value type lookahead, a forgetting-contracted graph memory, and submodular knapsack selection under exact byte-pair encoding token ceilings. On WebQSP and zero-shot MetaQA with three local 5-bit models, the 27B Qwen3 configuration reaches 0.6817 to 0.7458 Set F1 across 1k to 12k token ceilings, outperforming nine single-step baselines and iterative Think-on-Graph agents. The reported results include a 27B run at 2,048 tokens (0.7158 F1) that exceeds 8,000-token baselines, and 12k retrieval running 26.7 times faster (357.5 ms). For engineers, this suggests that careful retrieval can reduce prompt size and latency without multi-agent or fine-tuning pipelines.",
   "brief_source": "919c96373aa3c100",
@@ -733,6 +748,11 @@
   "brief": "The evidence is an author biography for Michael Larabel, who founded Phoronix.com in 2004 to cover the Linux hardware experience. It states he has written more than 20,000 articles on Linux hardware support, Linux performance, and graphics drivers. It also says he is lead developer of the Phoronix Test Suite, Phoromatic, and OpenBenchmarking.org automated benchmarking software. The text contains no details about Moose, its v1.0 release, Gnome, or any AI features, so the title's claims cannot be verified from this evidence.",
   "brief_source": "e7397818131f7424",
   "written_at": "2026-12-07T01:09:48.278214+00:00"
+ },
+ "5b203b21c9dbf500": {
+  "brief": "The authors present TokenDSP, which compresses LLM prompts without training by treating a frozen 87 MB encoder's contextual embeddings as a multi-channel signal and scoring each word with a discrete-transform measure. A rule-based overlay protects digits, negations, and proper nouns. Evaluated with gpt-4o-mini on 500 examples each from SQuAD, GSM8K, and HotpotQA, at 60% retention it scores 93.2 versus 93.6 on SQuAD, 82.8 versus 83.6 on GSM8K, and 64.0 versus 65.2 on HotpotQA against the supervised LLMLingua-2 baseline, a 2.1 GB classifier. At a 40% budget it is 9.6 points more accurate on GSM8K but less accurate on the two factual tasks. For engineers, this means a lighter compression step with comparable accuracy at moderate retention, with the trade-off at tighter budgets depending on task type.",
+  "brief_source": "a7d565cc86880d40",
+  "written_at": "2027-01-01T02:12:04.576572+00:00"
  },
  "5b21b8d25e15eb92": {
   "brief": "The GitHub repository JamesDimachkie/make-the-film provides an agent skill for coding agents such as Claude Code, Codex and Cursor. It is aimed at generating short films and motion graphics with picture and sound kept in sync, starting from an open-ended brief. The project is tagged with ffmpeg, OpenGL, shaders and video-generation topics, indicating a rendering pipeline built on those tools. The repository is public under the Apache-2.0 license, has 492 stars and 43 forks, and contains a skills/make-the-film directory and examples. The scraped page does not include the skill's setup steps, supported versions, or output specifications.",
