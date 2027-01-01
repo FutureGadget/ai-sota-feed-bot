@@ -204,6 +204,11 @@
   "brief_source": "fcf2ca11875a685e",
   "written_at": "2026-12-03T19:09:02.068983+00:00"
  },
+ "a547930bb95b681c": {
+  "brief": "Embarko는 Claude, ChatGPT, Codex, Cursor, Lovable 같은 AI 에이전트가 만든 앱을 배포하고 실행해 주는 호스팅 서비스다. 정적 파일 호스팅이 아니라 서버, 데이터베이스, 백그라운드 요청을 실제로 실행하며, DATA_DIR 아래 저장소는 배포 간에도 유지된다. 배포마다 버전이 기록되고 롤백이 가능하며, 에이전트가 만들기 전에 기능을 확인할 수 있는 기계 판독형 capabilities 엔드포인트를 제공한다. 앱은 ISO/IEC 27001 인증을 받은 관리형 인프라에서 앱별 격리 환경으로 실행되고 HTTPS가 자동 적용된다. 다만 이 인증은 인프라 제공업체가 보유한 것이며 Embarko 자체의 인증은 아니라고 밝히고 있다.",
+  "brief_source": "2ff61c35c1c12e08",
+  "written_at": "2027-01-01T16:10:05.641839+00:00"
+ },
  "a56637d799072153": {
   "brief": "Inferrax는 Rust와 Metal 4.1로 처음부터 만든 추론 전용 LLM 엔진이자 OpenAI/Anthropic 호환 서버다. Python, MLX 런타임, llama.cpp 없이 MLX SafeTensors 체크포인트를 읽기 전용 mmap으로 직접 읽으며, Apple Silicon macOS에서만 동작한다. 토큰마다 512개 전문가 중 10개(1.95%)만 활성화되는 점을 활용해 필요한 전문가만 SLRU 슬랩 풀 캐시에 올리고, --quant mxfp4 --expert-cache-mib 19456 설정에서 Mach 최대 물리 메모리 사용량 23.19 GiB로 95B-A7B MoE 모델을 호스팅한다. 이는 전체 모델을 RAM에 올리는 Apple MLX보다 1.55배 빠른 속도라고 밝혔다. 캐시 상한을 16384, 12288로 낮추면 각각 20.3 GiB에서 52.8 tok/s, 16.1 GiB에서 25.5 tok/s로 OOM이나 스왑 스래싱 없이 점진적으로 성능이 떨어진다. 서버는 /v1/chat/completions, /v1/messages 등 HTTP/SSE 엔드포인트, 스트리밍 추론·툴 호출 파서, 롤링 프리픽스 캐싱, 텔레메트리 HUD를 제공한다.",
   "brief_source": "9acc2b105d355864",

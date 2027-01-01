@@ -17361,6 +17361,22 @@
   "url": "https://contextwaise.com",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "46c91729b5173292": {
+  "first_seen": "2027-01-01T16:07:29.114850+00:00",
+  "id": "fa559633a879e7e9",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-31T18:17:47+00:00",
+  "sid": "46c91729b5173292",
+  "source": "arxiv_cs_ai",
+  "summary": "Humans develop a mechanistic model of the physical world through interpretable theories, and improve them with data using the scientific method. Video world models also improve with data, but store their knowledge in weights rather than verifiable symbolic laws. How can a physics simulator, which expresses such laws in code, learn from data as well? We show that a physics simulator can be evolved by minimizing next-frame prediction error on real-world robot videos, with agent swarms in place of gradient descent. The agents reconstruct a 3D world from past frames, unroll the robot's next actions, and rewrite the simulator's source code, physics included. After nearly 10,000 agent hours, the evolved simulator and its real-to-sim codebase significantly outperform Cosmos 3 Super (64B) on a held-out validation set, in pixel metrics and AI judge preference. The agents built new solvers for physics beyond MuJoCo and Newton, and the simulator outperforms both on the validation set and 16 of 20 published lab experiments. Finally, across 40 robot tasks in our evolved simulator, including humanoid whole-body control, frontier LLMs can already outperform vision-language-action (VLA) and world-action models (WAM) in model-free control, and by even more in model-based control. From pixels to physics to control, next-frame prediction can evolve a mechanistic world model that science can verify and robots can use. Website: https://www.cs.toronto.edu/~lunjun/evolving-physics-simulators/",
+  "summary_1line": "Researchers report evolving a physics simulator by minimizing next-frame prediction error on real robot videos, using agent swarms in place of gradient descent to rewrite its source code.",
+  "title": "Evolving Physics Simulators via Next-Frame Prediction with Agent Swarms",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.51061v1",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "46d723742f05168c": {
   "content_excerpt": "Building self-improving agents starts with automating how you detect and learn from failures. Pre-launch evaluations cover the failures you anticipate, but once agents hit production, new features and unexpected user-agent interactions introduce failures you hadn't accounted for. Evaluations need to extend beyond golden evalsets to uncover emerging patterns in production traces, from response quality and user sentiment to token efficiency and tool call retries. As agents scale to hundreds or thousands of runs, manual trace review becomes a bottleneck and automating issue discovery is the scalable way to keep pace while letting developers decide which issues to act on. That’s why we’re introducing Issue Detection , powered by MLflow , to close the self-improvement loop. It continuously analyzes production traces, clusters related failures, surfaces root causes, recommends fixes and monitors for regressions. This includes recurring failures that hide behind seemingly successful HTTP 200 responses: By turning these failure patterns into new evaluation coverage, you can continuously improve your agents without needing to scale your evaluation team. With MLflow, Issue Detection is part of a continuous evaluation lifecycle: trace → Issue Detection → verify & fix → monitor in production. MLflow tracing captures every step of agent execution, including inputs, outputs, LLM calls, tool calls, latency and token usage, alongside user and expert feedback. MLflow automatically supports mo",
   "first_seen": "2026-12-15T16:06:32.887451+00:00",
@@ -47498,6 +47514,22 @@
   "url": "http://arxiv.org/abs/2612.51015v1",
   "why_it_matters": "Matches feed focus: evaluation."
  },
+ "bb8366decc06bc86": {
+  "first_seen": "2027-01-01T16:07:29.114850+00:00",
+  "id": "c289a114fc456186",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-31T18:41:19+00:00",
+  "sid": "bb8366decc06bc86",
+  "source": "arxiv_cs_cl",
+  "summary": "State tracking asks a model to answer questions about the state that a sequence of updates produces. A multimodal large language model can answer such a question correctly under two orders of the same updates even when the relative likelihood of the correct answer differs between them, which accuracy does not reveal. We introduce final-state sufficiency as a requirement on state tracking: once the final state is reached, the answer distribution depends on that state alone. We also introduce a controlled test using matched histories that add the same two edges to a graph in opposite orders while keeping the final graph, question, candidate answers, and input modality fixed. We measure the correct-answer margin, the advantage in log-likelihood of the correct answer over the strongest other candidate answer. From its change when updates are reversed, we subtract that for a matched control, a question of the same type about a property the updates leave unchanged. When the update histories result in the complete graph on four nodes, all seven models we tested violate final-state sufficiency because their margins depend on the update order. For Qwen3-VL-8B and Gemma-4-12B, the two models analyzed in detail, accuracy is perfect under both orders in four of the eight combinations of model, question type, and input modality. In three of the four, the correct-answer margin still depends on the order. For Gemma-4-12B, this dependence extends to larger graphs across four non-complete gra",
+  "summary_1line": "Researchers propose a test showing seven multimodal LLMs give answers whose confidence depends on update order even when the final graph is identical and accuracy is perfect.",
+  "title": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.51117v1",
+  "why_it_matters": "Matches feed focus: evaluation."
+ },
  "bbc80c6df4c11ff9": {
   "content_excerpt": "Executable Intent Studio, deterministic MCP guardrails, and continuous drift verification backed by a single intent.yaml IR. Website: railspec.dev · Interactive Studio (no sign-in required): railspec.dev/studio English is too ambiguous, code is too brittle—and you can't trust AI agents with raw tool calls. RailSpec lives in the gap between the two: turn vague natural language into typed schema bindings, edge-case tests, hard runtime guardrails, and continuous contract drift checks—all stored in one diffable, Zod-validated intent.yaml file. Most AI workflows either rely on wishful prompting ( \"please don't email more than 500 users\" ) or force you to hand-write rigid boilerplate before you've even nailed down the edge cases. RailSpec gives you four core tools + continuous drift verification on top of one open Intermediate Representation ( intent.yaml · IR v0.1) : At runtime, RailSpec enforces invariants[] in pure deterministic TypeScript (no eval , no LLM-in-the-loop) — including conditional rules ( when: \"env == 'prod'\" ), token-aware shell command rules ( command !invokes 'git push --force' without false positives on grep / echo /commit messages), bounded regex matching ( !matches ), and portable tool scopes ( tools: [\"file_write\"] , [\"shell\"] ) — via an MCP server, a transparent upstream MCP proxy, or PreToolUse agent hooks. RailSpec supports two complementary ways to organize intent.yaml files—you can use either on its own or combine both in the same repository: Requires N",
   "first_seen": "2026-12-07T19:13:06.844284+00:00",
@@ -52599,6 +52631,22 @@
   "title": "I Am Leaving AI's Walled Gardens",
   "type": "news",
   "url": "https://nicolamanzini.com/leaving-ais-walled-gardens"
+ },
+ "d0f8e343e8e24c7a": {
+  "first_seen": "2027-01-01T16:07:29.114850+00:00",
+  "id": "92643c2b1d637c31",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-31T17:55:43+00:00",
+  "sid": "d0f8e343e8e24c7a",
+  "source": "arxiv_cs_cl",
+  "summary": "Dense multilingual retrievers often prefer documents in the language of the query, and corrections for this bias are often tested on translated collections, where every language holds a copy of the answer. We ask how much a result on such data depends on the copies. Our probe is a classic baseline without parameters: rank each language separately and merge the lists in turn. Across seven encoders, this merge improves nDCG@20 over cosine on two fully translated pools, where it is also significantly ahead of the best tuned correction in nine of 14 cases, but it loses to the best correction by 6 to 15 points on two pools of parliamentary speeches. We then delete translated copies from the two translated pools and change nothing else. With one copy left, the merge falls behind the best correction in all 14 cases. Its gain over cosine shrinks in all 14 too, but it falls below cosine in only two, where we had predicted at least ten. A softer merge that uses scores depends much less on the copies. Papers on language bias should therefore report this baseline, how many languages hold an answer, and results with a single copy.",
+  "summary_1line": "Researchers show that a parameter-free per-language merge baseline for multilingual retrieval depends heavily on translated document copies, so language-bias results need reporting of copy counts.",
+  "title": "When Does Merging by Language Help? Translated Copies in Multilingual Retrieval Evaluation",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.51008v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "d0ff69f27533fa67": {
   "content_excerpt": "Completing complex tasks with large language model (LLM) agents requires turning reusable capabilities into reliable results with efficient resource use. Skills encapsulate specialized knowledge and workflows. Their delivery quality and resource consumption depend not only on functional relevance, but also on suitability for current requirements and how they are used during execution. Existing retrieval and autonomous execution methods enable agents to discover and use relevant Skills. However, pre-selection assessments of applicability and cost need to remain linked to subsequent actions to avoid incorrect deliverables and repeated work caused by overlooked usage guidance. We propose QoSkill, a quality-of-service (QoS)-aware agent architecture that connects Skill selection and execution through updatable use bindings. When selecting Skills, QoSkill jointly considers task requirements, usage conditions, and reading costs. During execution, it checks actions against previously read guidance and uses updated evidence to guide adjustments in Skill use and reuse of completed work. We compare QoSkill with retrieval methods, methods that optimize Skill selection and use, and full agent systems across 99 scenarios with a shared library of 111 Skills. All methods execute tasks autonomously, and we assess applicability across four execution models. In the main comparison using GPT-6-Luna, QoSkill ties for the highest number of qualified deliveries at 80, eight more than OpenHands. Inc",
@@ -58636,6 +58684,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.04217v1",
   "why_it_matters": "Matches feed focus: agent, eval."
+ },
+ "eb5322ef00b95f5a": {
+  "first_seen": "2027-01-01T16:07:29.114850+00:00",
+  "id": "5b97faf584653100",
+  "matched_topics": [
+   "evaluation"
+  ],
+  "published": "2026-12-31T16:55:19+00:00",
+  "sid": "eb5322ef00b95f5a",
+  "source": "arxiv_cs_lg",
+  "summary": "Temporal knowledge graphs have tremendous potential for applications, yet the approaches taken to perform link prediction on them continue to suffer from either degrading performance at distant timesteps for history-based interaction forecasting methods or ineffectiveness against over-squashed neighbors for reinforcement learning-based path reasoning algorithms, let alone the temporal embeddings, which are incapable of extrapolation beyond training timestamps. As an effort to tackle the extrapolative link prediction with generalization capability and efficient neighborhood handling, we present CAPRE, or Counterfactual-Augmented Path-based Reasoning for Extrapolation, a methodological framework built upon path-based reasoning to ensure extrapolative prediction while also sampling negative counterfactuals to help the scoring network distinguish paths of true positives against highly similar negatives. The proposed method also demonstrates generalizability with increasing performance at future timestamps, beyond the training's temporal cutoff, in stark contrast with most of the advanced extrapolation models. Extensive benchmarks on GDELT and ICEWS reveal CAPRE surpasses state-of-the-art methods by over 10% in MRR and Hits@1 and 8% in Hits@3. Temporal evaluations further confirm high extrapolation capability, aligning with design goals and enabling future improvements.",
+  "summary_1line": "CAPRE is a path-based reasoning framework for extrapolative link prediction on temporal knowledge graphs that adds negative counterfactuals and reportedly beats prior methods by over 10% in MRR and Hits@1.",
+  "title": "CAPRE: Counterfactual-Augmented Path-Based Reasoning for Extrapolative Link Prediction on Temporal Knowledge Graphs",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50890v1",
+  "why_it_matters": "Matches feed focus: evaluation."
  },
  "eb9dcbb5f6f3d83d": {
   "content_excerpt": "GitHub - Steelman-Labs/dexter: Steelman Labs Dexter-1: a visual-language-action model for computer use · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for de",

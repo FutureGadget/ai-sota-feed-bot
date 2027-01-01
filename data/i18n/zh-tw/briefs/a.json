@@ -204,6 +204,11 @@
   "brief_source": "fcf2ca11875a685e",
   "written_at": "2026-12-03T19:09:29.089505+00:00"
  },
+ "a547930bb95b681c": {
+  "brief": "Embarko 是供 AI 代理部署應用程式的託管平台，可搭配 Claude、ChatGPT、Codex、Cursor、Lovable 等代理使用。使用者只需將一段提示詞貼給代理即可部署，不必操作儀表板、設定建置流程或撰寫 YAML。它並非單純的靜態檔案託管，而是實際執行應用程式，伺服器、資料庫與背景請求在連結上線後仍可運作；DATA_DIR 下的儲存內容在多次部署之間會保留。每次部署都會記錄版本並支援回復，另有機器可讀的 capabilities 端點，讓代理在開發前得知平台能做什麼。安全方面，底層基礎設施由供應商取得 ISO/IEC 27001 認證（並非 Embarko 本身的認證），每個應用程式各有獨立環境，透過 HTTPS 提供服務，環境變數以獨立金鑰加密，並以依據第 28 條的 DPA 界定使用者為控制者、Embarko 為處理者。",
+  "brief_source": "2ff61c35c1c12e08",
+  "written_at": "2027-01-01T16:10:09.398085+00:00"
+ },
  "a56637d799072153": {
   "brief": "Inferrax 是以 Rust 與 Metal 4.1 從零打造、僅供推論的 LLM 引擎，並內建相容 OpenAI 與 Anthropic 的伺服器。它透過唯讀 mmap 直接讀取 MLX SafeTensors 檢查點，不依賴 Python、MLX 執行環境或 llama.cpp，僅支援 Apple Silicon 的 macOS。針對 95B-A7B MoE 模型（磁碟大小 46.55 GiB，每層 512 個路由專家），每個 token 只啟用 10 個專家，因此引擎不必將整個模型載入統一記憶體。使用 --quant mxfp4 --expert-cache-mib 19456 時，Mach 實體記憶體尖峰為 23.19 GiB，速度為完整載入 RAM 的 Apple MLX 的 1.55 倍；快取上限調低時，效能會平緩下降，而不會發生 OOM 或系統交換。測試環境為 Apple M5 Max（40 核心 GPU、64 GiB），完整方法與重現指令碼見 BENCHMARKS.md。",
   "brief_source": "9acc2b105d355864",
