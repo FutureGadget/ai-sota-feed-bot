@@ -5,7 +5,7 @@ question: "Does a high benchmark score predict production reliability?"
 summary: "A benchmark pass rate is one round of scoring on fixed tasks, over a short horizon, on one infrastructure setup. Optimization gains can regress on the next round, long sessions surface failures short tasks cannot, and resource configuration alone can move a score 6 points."
 status: active
 cluster: evaluation
-updated: 2026-10-06
+updated: 2027-01-02
 audience: "strong-software-engineer"
 related_topics: [agent-evaluation, agent-benchmarks, agent-tracing]
 related_playbook_cards: []
@@ -46,6 +46,13 @@ evidence:
     sid: "c78d84ac1a7e3d92"
     added: 2026-09-02
     note: "Anthropic ran Terminal-Bench 2.0 on six resource configurations with identical models and tasks. Most- and least-resourced setups differed by 6 percentage points (p < 0.01), comparable to gaps between top leaderboard models. Infrastructure error rates ran from 5.8% (strict limits) to 0.5% (uncapped); past 3x headroom, success rose nearly 4 points while infra errors fell only 1.6. RAM alone moved SWE-bench 1.54 points. Recommends a guaranteed allocation plus hard kill threshold near 3x headroom."
+  - id: goodhart-2026-workloadpro-overoptimization
+    kind: benchmark-result
+    title: "Goodhart's Law in Performance Benchmarks: Measuring and Mitigating Software Overoptimization"
+    url: "http://arxiv.org/abs/2612.47603"
+    sid: "88568275957fe25a"
+    added: 2027-01-02
+    note: "Performance-optimization benchmarks give an agent one or a few visible workloads per task, used as both feedback and final score. The authors report coding agents specialize to them and produce inflated improvement numbers. WorkloadPro adds diverse held-out workloads to measure this; their APO method generates guardrail workloads at test time and produced fewer overoptimized patches. Applied to six robotics systems, it found 13 issues; maintainers confirmed nine and merged five patches."
   - id: benchmark-production-reliability-gap-editorial-synthesis
     kind: editorial-inference
     title: "LLM Digest synthesis"
@@ -91,6 +98,7 @@ A benchmark score runs an agent, optionally after one optimization step, against
 - **Mine your own production traces.** A public benchmark can't see the failure categories specific to your agent and your users.
 - **Build evals for the failure categories you can name.** Follow IssueBench: specific categories, and multiple domains if your agent spans them.
 - **Audit at least one long real session.** Read hundreds of turns for deferred fixes, unverified assumptions, and confidently wrong claims; a short task cannot produce them by construction.
+- **Score on held-out workloads.** If the agent tunes against the same inputs it is graded on, hold some back; visible-workload gains can be overfit.
 - **Control infrastructure before comparing scores.** Fix CPU, RAM, and kill thresholds across a comparison, and treat gaps under about 6 points between uncontrolled setups as possible noise. Calibrate your harness to roughly 3x headroom with a hard kill threshold.
 
 ## Failure modes
