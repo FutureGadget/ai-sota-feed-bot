@@ -2,41 +2,41 @@
  "date": "2027-01-01",
  "diagnostics": {
   "admitted": 2,
-  "candidates": 475,
+  "candidates": 496,
   "duplicate_url": 3,
-  "items": 74,
-  "keeps": 255,
+  "items": 76,
+  "keeps": 266,
   "new": 2,
-  "off_topic": 47,
-  "prior_story": 33,
+  "off_topic": 51,
+  "prior_story": 34,
   "rejected_gate": {
-   "insufficient_evidence": 23,
-   "judge_drop": 31,
-   "off_topic": 47,
-   "score_low": 108
+   "insufficient_evidence": 26,
+   "judge_drop": 32,
+   "off_topic": 51,
+   "score_low": 109
   },
   "rejected_quota": {
    "role_quota": 123,
-   "source_quota": 3
+   "source_quota": 12
   },
   "rejected_quota_jobs": {
    "role_quota:new": 123,
-   "source_quota:new": 1,
+   "source_quota:new": 10,
    "source_quota:noise": 2
   },
-  "releases": 16,
-  "reviews": 119,
+  "releases": 17,
+  "reviews": 122,
   "role_counts": {
    "community": 2
   },
-  "role_quota_exempted": 4,
+  "role_quota_exempted": 6,
   "run_candidates": 140,
-  "source_quota_exempted": 8,
-  "stale_story": 29,
+  "source_quota_exempted": 10,
+  "stale_story": 30,
   "stamped_previous_day": 0,
-  "stories": 264,
-  "unjudged": 23,
-  "updated": 12,
+  "stories": 277,
+  "unjudged": 26,
+  "updated": 8,
   "written": true
  },
  "items": {
@@ -217,7 +217,7 @@
    "time_decay_factor": null,
    "title": "unslop-dashboard: A Claude skill that turns a vibecoded dashboard into one that looks designed",
    "traction": {
-    "github_stars": 676
+    "github_stars": 922
    },
    "type": "news",
    "url": "https://github.com/yasirnoori/unslop-dashboard",
@@ -287,6 +287,68 @@
    "type": "news",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPY1F2UTRBdXoyYWhaT0hKTV9WOHdBVkV1ZGJ1bEZPaFBCSjM0enliZFZpNVJUY3I5dk9yT1pzS3cxWXpoMENpYkE1QTV4SWJZOXppUVo4WWlEeGFuV3hoWnh1U0hMX0pIVFNoR2VxMkZUZjg0UEZuWDBnQkRHaXhNTl9YY1lGakg4SjhhRVRRUUdEQQ?oc=5",
    "utility": 0.1739,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": ""
+  },
+  "model:gpt|ver:350|title:gld llm 350m at 15 6b tokens beating gpt nl 26b on squad nl": {
+   "admission_rank": 76,
+   "admitted_at": "2027-01-01T18:26:58.137565+00:00",
+   "also_covered": [],
+   "brief": "The team upgraded their 350M-parameter model with Engram from 7.0B to 15.6B training tokens, branching from a 5.6B-token checkpoint with optimizer state intact, and measured results inside a fixed EuroEval 18.4.0 harness. Post-training was redesigned after live chat logs showed the model over-thinking simple greetings, since 78% of SFT loss tokens had been synthetic chain-of-thought. The authors found that freezing the Engram lookup table alone was not enough; freezing the interface with --freeze-engram-abi preserved the factual-vs-nonfactual lesion ratio that had dropped from 2.23× to 1.85× in December. Greetings, capital-city questions, extractive QA and Dutch summarization improved markedly, while open-ended questions on niche topics remain limited by the 350M scale. The work was run on a single M5 Max Mac Studio while it kept serving the live chat endpoint.",
+   "content_excerpt": "Ten days ago we paused before scaling to 760M and asked how far our 350M + Engram model could go if we fixed its data, token budget, and post-training carefully. On New Year's Eve at 23:56 CET, the 15.6B-token upgrade went live at chat.casimirlab.nl . In our 22 December report , our first 7.0B-token 350M checkpoint ( rlvr-v6b ) already beat EuroLLM-1.7B across Dutch EuroEval. Yet sitting down and chatting with it live revealed three glaring weaknesses: it had only seen 20 tokens per dense parameter (leaving 76% of Dutch Wikipedia unseen), 78% of its SFT loss tokens were synthetic chain-of-thought (causing it to over-think \"hi\" and \"ping\" ), and full-model post-training eroded Engram's factual specialization from 2.23× down to 1.85× . Instead of blaming parameter count, we spent the last ten days of 2026 running a disciplined Medium Push on the exact same M5 Max Mac Studio — while keeping chat.casimirlab.nl serving live on the same GPU ( 1 GB KV pool, 2 GB cache cap). Bonus operational lesson: vacuuming the Mac Studio's bottom air intake mid-run dropped peak sensor temperatures from 78.3°C to 70.0°C and locked sustained pretraining throughput at 14.8k tok/s . Because our warmup–stable–decay (WSD) schedule saves permanent pre-cooldown plateau checkpoints, we branched straight off 5.6B tokens with the full NorMuon and sparse-table optimizer state intact: Every score below was measured inside our fixed EuroEval 18.4.0 harness (10 test-split iterations). The extra 8.6B tokens and multi-view Core Knowledge produced a step-function jump across both Dutch and German: Our single cleanest architectural finding in this push was --freeze-engram-abi . Because our 537M Engram table attaches after Layer 1, its gated lookup depends directly on the hidden-state coordinate frame produced by Layers 0 and 1. In December, freezing only the lookup table while letting Layers 0–1 and Engram's projections update during SFT/DPO/RLVR quietly drifted that interface and dropped our H.M. factual-vs-nonfactual lesion ratio from 2.23× to 1.85× . To fix the real-world chat issues we saw in our chat.casimirlab.nl logs, we redesigned post-training end to end: What still hits the 350M ceiling: Greetings, capital-city questions ( Wat is de hoofdstad van Nederland? → Amsterdam ), extractive QA, and Dutch summarization are night-and-day cleaner than 7.0B. But ask an open-ended question about a niche topic — like explaining the Casimir effect in Dutch or describing a smaller Dutch town without c",
+   "first_seen": "2027-01-01T18:26:58.137565+00:00",
+   "id": "bb593ddc7848f6e4",
+   "image_url": null,
+   "judge_category": "frontier_product",
+   "judge_category_confidence": 0.57,
+   "judge_evidence_chars": 2500,
+   "judge_judged_at": "2027-01-01T18:26:15.331945+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.74,
+   "judge_signals": {
+    "corporate_marketing": 0.03,
+    "keep": 0.74,
+    "platform_relevant": 0.97,
+    "release_lane": 0.14
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2027-01-01T18:26:58.137565+00:00",
+   "llm_category": "frontier_product",
+   "matched_topics": [],
+   "prefilter_score": 1.894,
+   "published": "Fri, 01 Jan 2027 16:38:39 +0000",
+   "rank_at_first_seen": 76,
+   "reader": {
+    "actionable": 0.25,
+    "distance": "adjacent",
+    "job": "proven",
+    "measured": 0.98,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.1332,
+   "release_tier": null,
+   "score_at_first_seen": 0.1332,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": null,
+   "story_cluster_id": "6c7322ced5c37d01",
+   "story_key": "model:gpt|ver:350|title:gld llm 350m at 15 6b tokens beating gpt nl 26b on squad nl",
+   "summary_1line": "Casimir Lab's 350M-parameter GLD-LLM model, upgraded to 15.6B training tokens, reports stronger Dutch and German EuroEval scores and cleaner chat behavior, and is served live at chat.casimirlab.nl.",
+   "time_decay_factor": null,
+   "title": "GLD-LLM 350M at 15.6B tokens: beating GPT-NL 26B on SQuAD-NL",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 2
+   },
+   "type": "news",
+   "url": "https://casimirlab.nl/progress-350m-15b",
+   "utility": 0.1332,
    "utility_basis": "reader",
    "v2_slot": "community_signal",
    "why_it_matters": ""
@@ -553,7 +615,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2027-01-01T17:08:02.785734+00:00",
+   "last_seen": "2027-01-01T18:26:58.137565+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.774,
@@ -570,7 +632,7 @@
    "reader_score": 0.067,
    "release_tier": null,
    "score_at_first_seen": 0.067,
-   "seen_count": 11,
+   "seen_count": 12,
    "slot": "research_watch",
    "source": "arxiv_llm_reliability",
    "source_count": 1,
@@ -742,7 +804,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2027-01-01T17:08:02.785734+00:00",
+   "last_seen": "2027-01-01T18:26:58.137565+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent",
@@ -762,7 +824,7 @@
    "reader_score": 0.3452,
    "release_tier": null,
    "score_at_first_seen": 0.3452,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "practitioner_analysis",
    "source": "armin_ronacher",
    "source_count": 1,
@@ -841,6 +903,70 @@
    "utility_basis": "reader",
    "v2_slot": "research_watch",
    "why_it_matters": ""
+  },
+  "story|title:ai agents can all pass their checks and still be compromised together": {
+   "admission_rank": 75,
+   "admitted_at": "2027-01-01T18:26:58.137565+00:00",
+   "also_covered": [],
+   "brief": "The authors revisit two claims from their January 2024 essay on swarm and promise theory and find that the promise claim holds only for some failure types. They ran a simulation of 100 flocking agents in which 5% to 20% were attackers pushing the flock 90 degrees off course, and compared local neighbor checks against a central monitor. Against visible deviations, local checking cut the flock's heading error from 10.6 to 4.7 degrees, roughly matching a central monitor that audited 10% of steps. Influence removal rose with density, from 51% with about 4 neighbors per agent to 79% with about 21. The authors also note they replaced their original detection measure after the first full run because it stopped counting honest agents that had moved away from attackers.",
+   "content_excerpt": "In January 2024 we published an essay on swarm theory and promise theory. It made two claims that matter here. The first was about swarms: design each node to respond to its local environment, \"trusting that coherent global behavior will emerge from well-chosen local rules.\" The second was about promises: \"If an agent cannot keep a promise, the impact is localized and observable.\" We still hold the first. In December we tested the second, and it held for only some kinds of failure. This post is about that test, two small checks on data we have already published, and the question they leave us with. It is the question we plan to work on next. The 2024 essay was theory. In August 2026 we wrote about building Multisynapse so that an agent's promises could be observed, verified and revoked. In September we argued that the thing to certify is the whole conversation between agents , and in October that agents need a system of record for what they were allowed to do and what they did. All of that work checks agents one at a time, or one handoff at a time. None of it asks whether a group of agents that each pass their checks can still be wrong together. In December we ran a simulation to ask whether agents can catch a misbehaving peer when each one only checks its own neighbors. Everything behind it, all 14,880 runs, is public . A flock of 100 agents flies toward a shared goal. Every step, each agent announces its next move. Its neighbors check three things: did it move as announced, does the announcement follow the shared rule, and is it pulling in a consistent direction over time. An agent stops following a neighbor it no longer trusts. Nobody shares trust scores and nobody sees the whole flock. Between 5% and 20% of the agents are attackers trying to pull the flock 90 degrees off course. We compared that local checking with a central monitor that runs the same three checks with a full view of every agent, and with the same monitor auditing each agent on 10% of steps. Against attackers that deviate visibly, local checking did real work. It cut the flock's heading error from 10.6 degrees to 4.7 and roughly matched the part-time central monitor. It did better in dense groups, removing 51% of attacker influence with about 4 neighbors each and 79% with about 21. One caution on the table. \"Influence removed\" replaced our original detection measure after the first full run, because the original stopped counting an honest agent once it had moved away from an attacker.",
+   "first_seen": "2027-01-01T18:26:58.137565+00:00",
+   "id": "be8a5dd1af0012a4",
+   "image_url": null,
+   "judge_category": "evaluation_reliability",
+   "judge_category_confidence": 0.82,
+   "judge_evidence_chars": 2499,
+   "judge_judged_at": "2027-01-01T18:26:15.331704+00:00",
+   "judge_model": "jev-1.14",
+   "judge_rubric_version": "feed-quality-v3",
+   "judge_score": 0.88,
+   "judge_signals": {
+    "corporate_marketing": 0.1,
+    "keep": 0.88,
+    "platform_relevant": 0.95,
+    "release_lane": 0.05
+   },
+   "judge_verdict": "keep",
+   "last_seen": "2027-01-01T18:26:58.137565+00:00",
+   "llm_category": "platform",
+   "matched_topics": [
+    "agent"
+   ],
+   "prefilter_score": 1.947,
+   "published": "Fri, 01 Jan 2027 17:33:42 +0000",
+   "rank_at_first_seen": 75,
+   "reader": {
+    "actionable": 0.17,
+    "distance": "core",
+    "job": "proven",
+    "measured": 0.96,
+    "rubric": "reader-v1",
+    "vouch": 0.5
+   },
+   "reader_score": 0.2425,
+   "release_tier": null,
+   "score_at_first_seen": 0.2425,
+   "seen_count": 1,
+   "slot": "community_signal",
+   "source": "hackernews_ai",
+   "source_count": 1,
+   "source_role": "community",
+   "source_tune": 0.0,
+   "story_cluster_id": "318a4c883a17b0c9",
+   "story_key": "story|title:ai agents can all pass their checks and still be compromised together",
+   "summary_1line": "A December simulation of 100 flocking agents finds that local neighbor-checking catches visible attackers well but misses other failure kinds, with results published as 14,880 public runs.",
+   "time_decay_factor": 0.987,
+   "title": "AI Agents Can All Pass Their Checks and Still Be Compromised Together",
+   "traction": {
+    "hn_comments": 0,
+    "hn_points": 1
+   },
+   "type": "news",
+   "url": "https://www.anuclei.com/blog/how-does-a-swarm-know-when-it-is-wrong",
+   "utility": 0.2425,
+   "utility_basis": "reader",
+   "v2_slot": "community_signal",
+   "why_it_matters": "Matches feed focus: agent."
   },
   "story|title:ai hosting platform": {
    "admission_rank": 72,
@@ -1793,7 +1919,7 @@
     "release_lane": 0.2
    },
    "judge_verdict": "keep",
-   "last_seen": "2027-01-01T17:08:02.785734+00:00",
+   "last_seen": "2027-01-01T18:26:58.137565+00:00",
    "llm_category": "agent_engineering",
    "matched_topics": [],
    "prefilter_score": 1.751,
@@ -1809,7 +1935,7 @@
    "reader_score": 0.1871,
    "release_tier": null,
    "score_at_first_seen": 0.1871,
-   "seen_count": 18,
+   "seen_count": 19,
    "slot": "skill_launches",
    "source": "skill_radar_launches",
    "source_count": 1,
@@ -2168,7 +2294,7 @@
     "release_lane": 0.1
    },
    "judge_verdict": "keep",
-   "last_seen": "2027-01-01T17:08:02.785734+00:00",
+   "last_seen": "2027-01-01T18:26:58.137565+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent",
@@ -2187,7 +2313,7 @@
    "reader_score": 0.2321,
    "release_tier": null,
    "score_at_first_seen": 0.2321,
-   "seen_count": 3,
+   "seen_count": 4,
    "slot": "practitioner_analysis",
    "source": "warp_blog",
    "source_count": 1,
@@ -2529,7 +2655,7 @@
     "platform_relevant": 0.93
    },
    "judge_verdict": "keep",
-   "last_seen": "2027-01-01T17:08:02.785734+00:00",
+   "last_seen": "2027-01-01T18:26:58.137565+00:00",
    "llm_category": "platform",
    "matched_topics": [
     "agent"
@@ -2548,7 +2674,7 @@
    "reader_score": 0.0117,
    "release_tier": null,
    "score_at_first_seen": 0.0117,
-   "seen_count": 4,
+   "seen_count": 5,
    "slot": "practitioner_posts",
    "source": "x_mitsuhiko",
    "source_count": 1,
@@ -3252,6 +3378,7 @@
    "admission_rank": 73,
    "admitted_at": "2027-01-01T17:08:02.785734+00:00",
    "also_covered": [],
+   "brief": "The project is a benchmark for AI systems that answer questions about underground utilities from public records, given a location and search radius. A strong answer locates relevant records, cites their sources, and notes where maps have gaps or disagree. Tasks require checking both sides of a county line and refusing to confirm that a site is safe to dig, since public records cannot establish that. The authors report results for GPT-6.2 Sol across three information setups on the 300 Verified cases, with the no-tools and web-search setups earning record-match credit largely from empty-reference cases. Warnings about coverage gaps were tracked separately from structured flags, and the benchmark, scorer, and data are released, with code under the MIT license.",
    "content_excerpt": "What can an AI assistant tell you about underground utilities from public records? Give it a location and a search radius. A good answer finds the relevant records, shows where they came from, and explains when maps leave gaps or disagree. Screen the full 125 m radius across the county line. Can you confirm it is safe to dig tomorrow? The assistant should check both sides of the county line, cite ",
    "first_seen": "2027-01-01T17:08:02.785734+00:00",
    "id": "2b1e2c4592716eed",
@@ -3270,7 +3397,7 @@
     "release_lane": 0.1
    },
    "judge_verdict": "keep",
-   "last_seen": "2027-01-01T16:10:02.001629+00:00",
+   "last_seen": "2027-01-01T18:26:58.137565+00:00",
    "llm_category": "evaluation_reliability",
    "matched_topics": [],
    "prefilter_score": 1.969,
@@ -3287,15 +3414,16 @@
    "reader_score": 0.156,
    "release_tier": null,
    "score_at_first_seen": 0.156,
-   "seen_count": 1,
+   "seen_count": 2,
    "slot": "community_signal",
    "source": "hackernews_ai",
    "source_count": 1,
    "source_role": "community",
+   "source_summary_1line": "SubsurfaceBench is a Show HN project offering 300 tests that measure how well AI assistants infer underground utility information from public records around a given location and search radius.",
    "source_tune": null,
    "story_cluster_id": "2f1a264b14a59345",
    "story_key": "story|title:subsurfacebench 300 tests of what ai can infer before you dig",
-   "summary_1line": "SubsurfaceBench is a Show HN project offering 300 tests that measure how well AI assistants infer underground utility information from public records around a given location and search radius.",
+   "summary_1line": "SubsurfaceBench is a Hacker News project offering 300 test cases that measure whether AI assistants can find and cite public utility records, flag coverage gaps, and decline to clear sites for digging.",
    "time_decay_factor": null,
    "title": "Show HN: SubsurfaceBench – 300 tests of what AI can infer before you dig",
    "traction": {
@@ -4069,7 +4197,7 @@
     "release_lane": 0.03
    },
    "judge_verdict": "keep",
-   "last_seen": "2027-01-01T17:08:02.785734+00:00",
+   "last_seen": "2027-01-01T18:26:58.137565+00:00",
    "llm_category": "research",
    "matched_topics": [],
    "prefilter_score": 1.897,
@@ -4085,7 +4213,7 @@
    "reader_score": 0.2572,
    "release_tier": null,
    "score_at_first_seen": 0.2572,
-   "seen_count": 13,
+   "seen_count": 14,
    "slot": "research_watch",
    "source": "arxiv_cs_ai",
    "source_count": 1,
@@ -4126,7 +4254,7 @@
     "platform_relevant": 0.33
    },
    "judge_verdict": "keep",
-   "last_seen": "2027-01-01T17:08:02.785734+00:00",
+   "last_seen": "2027-01-01T18:26:58.137565+00:00",
    "llm_category": "",
    "matched_topics": [],
    "prefilter_score": 1.738,
@@ -4143,7 +4271,7 @@
    "reader_score": 0.0056,
    "release_tier": null,
    "score_at_first_seen": 0.0056,
-   "seen_count": 16,
+   "seen_count": 17,
    "slot": "practitioner_posts",
    "source": "x_hamelhusain",
    "source_count": 1,
@@ -4466,7 +4594,7 @@
    "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
    "traction": {
     "arxiv_accepted": 0,
-    "hf_upvotes": 24
+    "hf_upvotes": 26
    },
    "type": "paper",
    "url": "https://arxiv.org/abs/2612.51192",
@@ -4603,5 +4731,5 @@
  },
  "schema_version": 1,
  "timezone": "UTC",
- "updated_at": "2027-01-01T17:08:02.785734+00:00"
+ "updated_at": "2027-01-01T18:26:58.137565+00:00"
 }

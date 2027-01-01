@@ -2,92 +2,98 @@
 
 Focus: AI Platform Engineering
 
-## 1. Agents Don’t Hallucinate
+## 1. Show HN: Webfetch – Clean web content for AI agents
+- Type: news | Source: hackernews_ai
+- URL: https://webfetch.run
+- Score: 3.55 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 2. Agents Don’t Hallucinate
 - Type: news | Source: armin_ronacher
 - URL: https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/
-- Score: 3.511 | Reliability: 1.0
+- Score: 3.399 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, harness, eval.
 
-## 2. prompt-injection: 提示词注入：Scan AI agent skills and prompts for prompt-injection holes
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/yyexee/prompt-injection
-- Score: 3.134 | Reliability: 1.0
+## 3. AI Agents Can All Pass Their Checks and Still Be Compromised Together
+- Type: news | Source: hackernews_ai
+- URL: https://www.anuclei.com/blog/how-does-a-swarm-know-when-it-is-wrong
+- Score: 3.37 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 3. One pet peeve of mine is when people say that agents hallucinated something. LLMs might hallucinate, but coding agents…
+## 4. Show HN: Breakpoint – Can you break this AI with prompt injection?
+- Type: news | Source: hackernews_ai
+- URL: https://trybreakpoint.vercel.app/
+- Score: 3.284 | Reliability: 1.0
+- Why it matters: 
+
+## 5. Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses
+- Type: release | Source: infoq_ai_ml
+- URL: https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
+- Score: 3.04 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness.
+
+## 6. One pet peeve of mine is when people say that agents hallucinated something. LLMs might hallucinate, but coding agents…
 - Type: opinion | Source: x_mitsuhiko
 - URL: https://x.com/mitsuhiko/status/2138993534476980332
-- Score: 3.11 | Reliability: 1.0
+- Score: 2.93 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 4. Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.51130v1
-- Score: 2.995 | Reliability: 1.0
-- Why it matters: Matches feed focus: eval.
+## 7. Ontology World Models
+- Type: paper | Source: arxiv_agent_systems_research
+- URL: http://arxiv.org/abs/2612.50332v1
+- Score: 2.897 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness, evaluation.
 
-## 5. Learning What to Improve: Group-Level Gap Detection for Self-Evolving Agents
-- Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.50973v1
-- Score: 2.989 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, eval.
-
-## 6. LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models
-- Type: paper | Source: arxiv_cs_lg
-- URL: http://arxiv.org/abs/2612.51122v1
-- Score: 2.969 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 7. TestMu AI Introduces Embody, Giving AI Agents Access to Real Devices and Desktops
-- Type: news | Source: infoq_ai_ml
-- URL: https://www.infoq.com/news/2026/12/testmu-ai-embody/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 2.961 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 8. recommended reading. skip the benchmark section, go straight to training.
-- Type: opinion | Source: x_badlogicgames
-- URL: https://x.com/badlogicgames/status/2138971967323767189
-- Score: 2.704 | Reliability: 1.0
-- Why it matters: 
+## 8. REDKNOT-MLA: Cross-Prefix Deep-State Reuse for Multi-Agent Systems on DeepSeek-V4.1-Flash
+- Type: paper | Source: arxiv_cn_open_weight_reports
+- URL: http://arxiv.org/abs/2612.46785v1
+- Score: 2.623 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, evaluation, claude code.
 
 ## 9. How to define software factories as code
 - Type: news | Source: warp_blog
 - URL: https://www.warp.dev/blog/software-factory-as-code
-- Score: 2.576 | Reliability: 1.0
+- Score: 2.493 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, eval.
 
-## 10. Huawei Says Atlas 650E Pushes DeepSeek-V4.1-Flash Decode Throughput Past 5,000 Tokens/s
-- Type: news | Source: search_cn_open_weight_labs
-- URL: https://news.google.com/rss/articles/CBMikgFBVV95cUxPY1F2UTRBdXoyYWhaT0hKTV9WOHdBVkV1ZGJ1bEZPaFBCSjM0enliZFZpNVJUY3I5dk9yT1pzS3cxWXpoMENpYkE1QTV4SWJZOXppUVo4WWlEeGFuV3hoWnh1U0hMX0pIVFNoR2VxMkZUZjg0UEZuWDBnQkRHaXhNTl9YY1lGakg4SjhhRVRRUUdEQQ?oc=5
-- Score: 2.451 | Reliability: 1.0
-- Why it matters: 
-
-## 11. FIRMAS: An Evidence-Grounded Multi-Agent Review System for Quantamental Equity Allocation
-- Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.50755v1
-- Score: 2.922 | Reliability: 1.0
+## 10. This is a good post on helping agents verify their work.
+- Type: opinion | Source: x_addyosmani
+- URL: https://x.com/addyosmani/status/2138534760326774900
+- Score: 2.429 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 12. When Does Prediction Help Planning? A Survey of World Models for Language Agents
+## 11. Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading
 - Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.51004v1
-- Score: 2.91 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, evaluation.
-
-## 13. Dedicated cryptanalysis safeguards for Gemini
-- Type: news | Source: google_deepmind_blog
-- URL: https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/
-- Score: 1.504 | Reliability: 1.0
+- URL: http://arxiv.org/abs/2612.51113v1
+- Score: 2.41 | Reliability: 1.0
 - Why it matters: 
 
-## 14. codex 0.181.0-alpha.28
+## 12. When Does Scheduling Help? Rules, Fixed Periods and a Learning Agent for Delta-CRDT Synchronization on Battery-Constrained Replicas
+- Type: paper | Source: arxiv_cs_cl
+- URL: http://arxiv.org/abs/2612.51079v1
+- Score: 2.405 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 13. Software Factories Are a Discipline, Not a Technology | Massimo Re Ferre, AWS
+- Type: video | Source: ai_native_dev
+- URL: https://youtu.be/wiK2SV3gkCo
+- Score: 2.244 | Reliability: 0.857
+- Why it matters: Matches feed focus: agent.
+
+## 14. Dedicated cryptanalysis safeguards for Gemini
+- Type: news | Source: google_deepmind_blog
+- URL: https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/
+- Score: 1.456 | Reliability: 1.0
+- Why it matters: 
+
+## 15. codex 0.181.0-alpha.27
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.28
-- Score: 0.924 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.27
+- Score: 0.915 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
 
-## 15. Release 2.76.0 corresponding to NGC container 26.12
+## 16. Release 2.76.0 corresponding to NGC container 26.12
 - Type: release | Source: triton_releases
 - URL: https://github.com/triton-inference-server/server/releases/tag/v2.76.0
-- Score: 0.655 | Reliability: 1.0
+- Score: 0.654 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.

@@ -464,6 +464,11 @@
   "brief_source": "ba5b3c1f95ee6ef1",
   "written_at": "2026-12-16T03:08:11.611722+00:00"
  },
+ "d79d1d0b38bec72b": {
+  "brief": "The project is a benchmark for AI systems that answer questions about underground utilities from public records, given a location and search radius. A strong answer locates relevant records, cites their sources, and notes where maps have gaps or disagree. Tasks require checking both sides of a county line and refusing to confirm that a site is safe to dig, since public records cannot establish that. The authors report results for GPT-6.2 Sol across three information setups on the 300 Verified cases, with the no-tools and web-search setups earning record-match credit largely from empty-reference cases. Warnings about coverage gaps were tracked separately from structured flags, and the benchmark, scorer, and data are released, with code under the MIT license.",
+  "brief_source": "104232f83d32099a",
+  "written_at": "2027-01-01T18:27:02.643076+00:00"
+ },
  "d7aba4635ac68639": {
   "brief": "The authors study attention misalignment, where AI assistants bury the content a user needs under extra material in otherwise on-topic replies. Their benchmark covers 40,375 real-world turns, and the user's focus falls before the reply ends in nearly half of them, while new content after that point is taken up proactively under 1% of the time. Controlled multi-turn experiments show that restricting how much of each reply a user can take in degrades task success and can collapse collaboration, while moving the precisely predicted focus to the front without changing reply text reduces dialogue turns and restores completion. Every evaluated LLM scores below 46% top-1 hit rate on mid-response turns, and accuracy does not reliably rise with general capability. User profiling, long-term memory and personal agent frameworks yield limited gains, and supervised fine-tuning captures partial signal but introduces position shortcuts and catastrophic forgetting.",
   "brief_source": "376189786ba82aca",
@@ -803,6 +808,11 @@
   "brief": "Researchers introduced MAS-World, a benchmark where multi-agent teams must coordinate to construct blueprint-specified structures in a shared Minecraft world, with 71 blueprints and 120 small tasks for fine-tuning and reinforcement learning. Accuracy is measured with block hit rate and view hit rate computed from the final game state and linked to execution traces. Even strong models struggle, with GPT-6.2 Sol averaging 10.78% BHR and 10.00% VHR. Across 213 matched model-blueprint pairs, four-builder teams outperformed eight-builder teams under a fixed deadline, while at equal round counts the larger teams gained on VHR without a clear BHR gain. Traces suggest that in larger teams, messages can crowd out feedback on successful placements, causing builders to repeat work, which is a coordination cost engineers should weigh when scaling agent teams.",
   "brief_source": "9ed52fcce903e653",
   "written_at": "2026-12-30T08:10:16.177923+00:00"
+ },
+ "dd9722d306851bdd": {
+  "brief": "The team upgraded their 350M-parameter model with Engram from 7.0B to 15.6B training tokens, branching from a 5.6B-token checkpoint with optimizer state intact, and measured results inside a fixed EuroEval 18.4.0 harness. Post-training was redesigned after live chat logs showed the model over-thinking simple greetings, since 78% of SFT loss tokens had been synthetic chain-of-thought. The authors found that freezing the Engram lookup table alone was not enough; freezing the interface with --freeze-engram-abi preserved the factual-vs-nonfactual lesion ratio that had dropped from 2.23× to 1.85× in December. Greetings, capital-city questions, extractive QA and Dutch summarization improved markedly, while open-ended questions on niche topics remain limited by the 350M scale. The work was run on a single M5 Max Mac Studio while it kept serving the live chat endpoint.",
+  "brief_source": "cf91e5479b304744",
+  "written_at": "2027-01-01T18:27:00.864282+00:00"
  },
  "dda9b498ae0121d0": {
   "brief": "Developers are customizing coding agents by mining past session trajectories into rules in files such as AGENTS.md and into skills, but the user-facing interaction design of these pipelines has received little study. The authors analyzed 10 deployed systems and interviewed 6 practitioners to build a design space of 6 layers and 16 dimensions. They also built a self-grounded probe that generates a website populating each dimension with interactive examples drawn from a user's own local agent session logs, so users can compare design choices against their own experience. A formative evaluation with 5 practitioners found divergent design rationales and systematic gaps in existing practice.",
