@@ -1,8 +1,8 @@
 {
   "locale": "ko",
   "source_path": "/foundations/benchmark-production-reliability-gap",
-  "source_hash": "e773e96782df7baa8919e6021cd6d1f5ef820ce3a008ef68688cb444c2cf3c64",
-  "translated_at": "2026-12-07T15:47:46.553480+00:00",
+  "source_hash": "bfe35fe646ea17d70aa0034f4298893ad903614286647463eb18b83f1a5bb058",
+  "translated_at": "2027-01-01T18:37:55.566165+00:00",
   "model": "claude-sonnet-5-5",
   "review_status": "machine",
   "slug": "benchmark-production-reliability-gap",
@@ -12,8 +12,8 @@
   "status": "active",
   "cluster": "evaluation",
   "cluster_label": "Evals and reliability",
-  "updated": "2026-10-06",
-  "latest_evidence_added": "2026-09-02",
+  "updated": "2027-01-02",
+  "latest_evidence_added": "2027-01-02",
   "audience": "strong-software-engineer",
   "math_depth": "",
   "sections": [
@@ -35,7 +35,7 @@
     },
     {
       "heading": "How to apply",
-      "html": "<ul><li><strong>벤치마크 수치를 영구적인 것처럼 인용하지 않는다.</strong> 최적화 성과가 이후 재최적화 뒤에도 다시 검증됐는지 확인한다. 한 번의 전후 비교에서는 후퇴한 성과도 실제 성과와 똑같아 보인다.</li><li><strong>최적화 루프에 회귀 통제를 넣는다.</strong> 하네스, 프롬프트, 파인튜닝을 조정할 때마다 새 평가 세트와 함께 이전 평가 세트도 다시 실행한다.</li><li><strong>자체 프로덕션 트레이스를 분석한다.</strong> 공개 벤치마크는 내 에이전트와 사용자에게 특화된 실패 유형을 볼 수 없다.</li><li><strong>이름 붙일 수 있는 실패 유형에 대한 평가를 만든다.</strong> IssueBench처럼 구체적인 범주로 나누고, 에이전트가 여러 도메인에 걸친다면 여러 도메인을 포함한다.</li><li><strong>실제 긴 세션을 최소 하나는 감사한다.</strong> 수백 턴을 읽으며 미뤄 둔 수정, 검증되지 않은 가정, 자신 있게 내놓은 틀린 주장을 찾는다. 짧은 과제는 구조상 이런 문제를 만들 수 없다.</li><li><strong>점수를 비교하기 전에 인프라를 통제한다.</strong> 비교 대상 간 CPU, RAM, 강제 종료 임계값을 고정하고, 통제되지 않은 환경 간 약 6점 이하의 격차는 노이즈일 수 있다고 본다. 하네스는 엄격한 강제 종료 임계값과 함께 약 3배의 여유에 맞춰 보정한다.</li></ul>"
+      "html": "<ul><li><strong>벤치마크 수치를 영구적인 값처럼 인용하지 말 것.</strong> 최적화로 얻은 성능 향상이 이후 재최적화를 거친 뒤에도 다시 검증됐는지 확인해야 한다. 단일 전후 비교만으로는 회귀한 향상과 실제 향상을 구분할 수 없다.</li><li><strong>최적화 루프에 회귀 제어를 넣을 것.</strong> 하네스, 프롬프트, 파인튜닝을 조정할 때마다 새 평가 세트와 함께 이전 평가 세트도 다시 실행한다.</li><li><strong>자체 프로덕션 트레이스를 분석할 것.</strong> 공개 벤치마크는 내 에이전트와 사용자에게 고유한 실패 유형을 포착하지 못한다.</li><li><strong>이름을 붙일 수 있는 실패 유형별로 평가를 만들 것.</strong> IssueBench처럼 구체적인 유형을 정하고, 에이전트가 여러 도메인에 걸쳐 있다면 여러 도메인을 다룬다.</li><li><strong>실제 장기 세션을 최소 하나는 감사할 것.</strong> 수백 턴을 읽으며 미뤄둔 수정, 검증되지 않은 가정, 확신에 차서 내놓은 틀린 주장을 찾는다. 짧은 작업에서는 구조적으로 나올 수 없는 문제들이다.</li><li><strong>홀드아웃 워크로드로 채점할 것.</strong> 에이전트가 채점받는 입력과 같은 입력에 맞춰 튜닝한다면 일부를 떼어 둔다. 공개된 워크로드에서의 향상은 과적합일 수 있다.</li><li><strong>점수를 비교하기 전에 인프라를 통제할 것.</strong> 비교 대상 간에 CPU, RAM, 강제 종료 임계값을 고정하고, 통제되지 않은 환경 사이의 격차가 약 6포인트 미만이면 노이즈일 수 있다고 본다. 하네스는 하드 킬 임계값을 두고 약 3배의 여유를 확보하도록 보정한다.</li></ul>"
     },
     {
       "heading": "Failure modes",
@@ -47,6 +47,16 @@
     }
   ],
   "evidence": [
+    {
+      "id": "goodhart-2026-workloadpro-overoptimization",
+      "kind": "benchmark-result",
+      "tier": "benchmark/result-backed",
+      "title": "Goodhart's Law in Performance Benchmarks: Measuring and Mitigating Software Overoptimization",
+      "note": "Performance-optimization benchmarks give an agent one or a few visible workloads per task, used as both feedback and final score. The authors report coding agents specialize to them and produce inflated improvement numbers. WorkloadPro adds diverse held-out workloads to measure this; their APO method generates guardrail workloads at test time and produced fewer overoptimized patches. Applied to six robotics systems, it found 13 issues; maintainers confirmed nine and merged five patches.",
+      "added": "2027-01-02",
+      "url": "http://arxiv.org/abs/2612.47603",
+      "sid": "88568275957fe25a"
+    },
     {
       "id": "anthropic-2026-infrastructure-noise",
       "kind": "primary-doc",
@@ -132,7 +142,7 @@
       "sections[1].html": "ef7f3d02cbacc404",
       "sections[2].html": "671ced31a7d9f26b",
       "sections[3].html": "3f331167c1794615",
-      "sections[4].html": "30632a7972362852",
+      "sections[4].html": "ae3a8b434d8e355e",
       "sections[5].html": "077383017fe3181c",
       "sections[6].html": "138797803c7310b2"
     }
