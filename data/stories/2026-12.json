@@ -12197,6 +12197,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.06207v1"
  },
+ "33be478cd8cf516d": {
+  "first_seen": "2027-01-01T13:08:11.387322+00:00",
+  "id": "55224a021eb54ac4",
+  "published": "2026-12-31T16:54:25+00:00",
+  "sid": "33be478cd8cf516d",
+  "source": "arxiv_cs_cl",
+  "summary": "A user tells a computer, \"Lock the screen, wait, no don't\", and it locks anyway. Another asks, \"How do I turn on Bluetooth?\", and instead of explaining, the assistant switches Bluetooth on. In both cases the assistant understood which feature was being talked about. What it missed is that nobody was asking for it. As assistants move from answering questions to controlling computers, this small misunderstanding can close a document, send a message or shut down a machine. JARVIS, an open-source Windows assistant, shows how easily this happens. It makes no mistakes on its own project's benchmark, yet on new messages it acted on 15.2% of those that called for no action. Replacing its hand-written rules with a large language model (LLM) improves understanding, but caution then depends on the model: across three LLMs, between 2.8% and 25.4% of such messages in a second, unseen set still triggered an action. This paper adds an action gate to JARVIS, a small layer between understanding a sentence and acting on it. It checks whether the action is wanted now, how the sentence is worded and how risky the action is, and then acts, asks the user, or does nothing. On 1,088 messages not used in its design, all three LLMs dropped to 1.6-2.7% false actions with no measurable loss of correct requests, and the gate never lets a high-risk action run without confirmation. The gate still asks more questions than it needs to, and most no-action test messages were written by LLMs rather than people.",
+  "summary_1line": "Describes an action gate added to the open-source JARVIS Windows assistant that decides whether to act, ask, or do nothing, cutting false actions on unseen messages to 1.6-2.7% across three LLMs.",
+  "title": "Mentioned Is Not Requested: An Action Gate for the JARVIS Desktop Assistant",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50885v1"
+ },
  "33c018be2395d90e": {
   "first_seen": "2026-12-22T23:07:27.948090+00:00",
   "id": "cfafacebb0327adf",
@@ -20147,6 +20159,18 @@
   "title": "Irodori-TTS v5 Technical Report",
   "type": "paper",
   "url": "https://arxiv.org/abs/2612.20156"
+ },
+ "51efc26847359b11": {
+  "first_seen": "2027-01-01T13:08:11.387322+00:00",
+  "id": "c39587f01c6665bd",
+  "published": "2026-12-31T18:36:50+00:00",
+  "sid": "51efc26847359b11",
+  "source": "arxiv_cs_lg",
+  "summary": "A deployed language model stays fixed, whereas the libraries and facts it was trained on continue to change. We ask what continued training from a store of versioned facts must contain for a model to retain prior knowledge, to learn that a fact has changed, and to apply the change. In our tests, retaining prior knowledge was the most tractable requirement. When replay covered the earlier facts, forgetting fell from 50 to 94% without replay to 4 to 18% with it, on every base we tried from 7B to a 397B mixture-of-experts model (in these runs replay repeats the phase-1 training rows verbatim). On one instrument, rows rendered from the store's current facts through unseen templates held forgetting within a pre-registered 5-point margin of kept-row replay (5.0% against 3.1%) and returned the old value on 4% of changed facts against 26% when superseded rows stayed in replay. Learning a change proved harder. For renamed APIs, omitting the old name from replay did not teach the new one, so it took a stated correction. The model learned whatever pairing was written (deliberately wrong ones included) in the direction written. Trained models ranked the new call first far more often than they wrote it, so applying the change proved harder still. Of the interventions tested, only procedural code examples raised the executable pass rate, which stayed at 7 to 17% on synthesis tasks. Reading the store at question time matched or exceeded the trained weights on a 31-night stream of Wikidata e",
+  "summary_1line": "The paper reports experiments on continued training of language models with versioned facts, finding that retaining prior knowledge is easiest, while learning and applying a changed fact, such as a renamed API, is harder.",
+  "title": "Forgetting Is the Easy Part: What Continual Learning Actually Requires, from Corrections to Shared Memory",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.51103v1"
  },
  "51f1d247335426e2": {
   "content_excerpt": "Large Vision-Language Models (LVLMs) combine visual understanding with language generation, yet hallucinated responses continue to limit their reliability. Recent studies show that these errors persist even when attention concentrates on relevant visual regions. This raises a question: why does attending to the right location still lead to an incorrect answer? We investigate how visual tokens within these regions affect competing answer candidates. Our analysis reveals Competitive Evidence Imbalance: (1) Visual tokens within relevant regions provide conflicting evidence, with a substantial share favoring competing answers over the correct one. (2) Tokens favoring the correct answer support it either directly or indirectly by suppressing competing answers. We call the latter Inhibitory Support Tokens, whose average count and regional proportion are markedly lower in hallucinated answers despite substantial remaining direct support. Motivated by this finding, we introduce Suppression-prioritized Evidence for Answer Recalibration (SPEAR), a training-free inference method. SPEAR proposes a relevant region from attention, prioritizes inhibitory support tokens while retaining direct support and opposing effects, and aggregates their signed responses to calibrate candidate probabilities under a bounded distributional change. Experiments show improved object hallucination mitigation, compositional discrimination, open-ended answer quality, and aggregate visual perception. These resul",
@@ -52297,6 +52321,22 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.27226v1",
   "why_it_matters": "Matches feed focus: agent, eval."
+ },
+ "cfbbe4776e681b68": {
+  "first_seen": "2027-01-01T13:08:11.387322+00:00",
+  "id": "b9e227640a734927",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2026-12-31T17:07:14+00:00",
+  "sid": "cfbbe4776e681b68",
+  "source": "arxiv_cs_ai",
+  "summary": "An agent can make access to sensitive records necessary by taking an authorized action in the wrong order. Penalizing the eventual read can then discourage the very action needed to finish the task. We introduce EarliestBlame, which replays tool executions to identify when a way to finish without sensitive access was lost and constructs separate preferences for preventing that loss and recovering afterward. On 41 simulated workflows with a three-call solution using only aggregates, four of six models destroyed the source before saving the aggregate in at least 22 cases each. Across 173 tasks and three training seeds, the change in completion without avoidable access relative to trajectory preference learning was +9.8 percentage points on Qwen2.5-14B and -1.2 points on Ministral-3-8B. On Ministral, premature closures fell from 26 to zero in 123 runs per method, yet access stayed at 14 runs because the agent now opened records after acquiring sufficient evidence.",
+  "summary_1line": "Researchers introduce EarliestBlame, a method that replays tool executions to find when a sensitive-access-free completion path was lost and trains separate preferences to prevent and recover from that loss.",
+  "title": "When Agents Make Sensitive Access Necessary: Credit Assignment for Least-Privilege Tool Use",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50914v1",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "cfbef7de7a1d4a95": {
   "content_excerpt": "GitHub - yoorrard/hangeul-gosu: 한글(HWPX) 문서를 AI로 제작하고 점검하는 오픈소스 도구. 보고서·계획서·제안서·안내문의 표·도식·그래프를 한글 표와 도형으로 그리고, 쪽을 아래까지 채우고, 문장·수치·개인정보를 점검합니다. Claude 스킬, ChatGPT·Gemini·MCP 지원 · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company ",
