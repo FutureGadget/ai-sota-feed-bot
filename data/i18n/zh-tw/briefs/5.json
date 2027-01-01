@@ -569,6 +569,11 @@
   "brief_source": "9227037aa2f7c3c2",
   "written_at": "2026-12-21T19:14:47.370920+00:00"
  },
+ "5da92721d4ba452e": {
+  "brief": "個人行動代理經常收到「看一下動態」或「播放最新一集」這類模糊請求，其意義取決於使用者的個人習慣。現有做法要嘛在每一步注入使用者歷史，耗費數千個提示詞 token，要嘛把歷史編碼進每位使用者專屬的權重，但作者發現後者常無法還原使用者的真正意圖。研究者分析 AndroidIntent 上的真實使用者日誌，發現 4B 代理的個人化落差幾乎全集中在第 0 步：請求一旦被釐清，有無個人上下文的代理表現相當。據此提出的 MiniMe 將日誌中的個人部分與共通部分分開：透過一次事後重新標註，把每段操作紀錄轉成模糊請求來訓練共享權重，並轉成明確證據，由分階段閘控的策略只在第 0 步讀取。在 AndroidIntent 上，MiniMe 每步使用 724 個提示詞 token，達到 50.95 的 user-macro 累計成功率，優於全部 12 個相同骨幹的基準方法，單步速度比檢索方法快 5.4 倍，在 4 位元量化下也不損失表現，並可跨 Qwen3-VL-8B、Qwen2.5-VL-3B 與 InternVL3.5-4B 遷移；將使用者歷史換成他人的歷史則增益消失，證實其為真正的使用者專屬個人化。程式碼已公開於 https://github.com/BaiCubed/MiniMe。",
+  "brief_source": "0ca6582023a6725a",
+  "written_at": "2027-01-01T04:12:17.205172+00:00"
+ },
  "5db8e32bd8020191": {
   "brief": "這是一個以純 C 與 Cell SPU intrinsics 從零寫成的裸機風格 LLM 推論引擎，目標硬體為 2006 年的 Sony PlayStation 3（Cell Broadband Engine，1 個 PowerPC PPE 加 6 個 SPE，可用 XDR DRAM 為 215 MiB）。使用的模型是 HuggingFaceTB/SmolLM2-135M-Instruct，採用 4 位元 block-32 量化與 MAX_SEQ=512 的 Q8 KV 快取，並相容 .cbin v1 格式。作為對照，作者在 PS3 上原生編譯上游 llama.cpp 並使用 AltiVec 量化；預設 n_threads=4 時僅 0.23 tok/s，n_threads=2 時最佳為 1.10 tok/s。作者在執行中的 PS3 桌面環境以 --bench 7 量測，表示乾淨執行時 B=1 可達 154.5–155.2 tok/s，prefill 為 288–289.5 tok/s。",
   "brief_source": "55a258e8966ac32d",

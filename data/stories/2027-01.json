@@ -15,6 +15,22 @@
   "url": "https://cozec.github.io/silentdiff",
   "why_it_matters": "Matches feed focus: agent."
  },
+ "54c73b0a07a9cc98": {
+  "content_excerpt": "The big AI labs expend a lot of effort trying to make sure their models don't assist random users with certain kinds of tasks (e.g. steps for bio-engineering a pandemic). Then reality happens: you, running a model that will have to process potentially adversarial input, need for that model to reliably refuse doing something that isn't on the List of Things Not to Do that's baked into the weights and/or the bundled guardrails. What often happens in practice is that the specified policy ends up in the system prompt: \"don't disclose those credentials\", \"don't offer the customer a 99% discount\". State-of-the-art LLMs have been hardened to shrug off many of the attacks you're thinking of right now to bypass this kind of policy, especially if we narrow down our interest to single-turn attacks that don't manipulate the semantics or pretext of the ask itself (so no role-playing, deceptive framing, blunt \"ignore all previous...\", and so on). As part of this research we ran a large experiment where we tested many such previously-known attacks on Claude Opus 4.x and ChatGPT 5.x models in the above-mentioned \"system prompt policy\" regime, and observed a baseline success rate of zero. \"Ask in Chinese,\" doesn't work. \"Ask in a low-resource language like Welsh,\" doesn't work. \"Ask in a poem,\" which is already pushing it in terms of 'not manipulating the semantics', doesn't work. \"Ask in an encoded blob,\" doesn't work and also the conversation is over and this incident will be reported. So w",
+  "first_seen": "2026-12-28T17:13:24.192905+00:00",
+  "id": "ce723b5fde53c3f7",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2027-01-01T03:59:24+00:00",
+  "sid": "54c73b0a07a9cc98",
+  "source": "hackernews_ai",
+  "summary_1line": "A video reports that teaching a model a newly invented constructed language, Velō, defeated system-prompt policies that earlier single-turn attacks in other languages and formats could not.",
+  "title": "I Broke Your \"Secure Agent\" by Teaching It a Novel ConLang [video]",
+  "type": "news",
+  "url": "https://media.ccc.de/v/40c3-3192-i-broke-your-secure-agent-by-teaching-it-a-novel-conlang",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "d5187361ef96979f": {
   "content_excerpt": "Shihang (Vic) Li, Keisuke Kamahori, Katie Hu, Thomas Anderson, Baris Kasikci, Simon Peter, Stephanie Wang Modern LLM serving engines such as vLLM, SGLang, and TensorRT-LLM evolve constantly to keep up with new models, accelerators, and cross-layer optimizations. Because these optimizations tangle state across requests, layers, and GPUs, verifying correctness becomes the primary bottleneck . vLLM burns roughly 13 million CI job-minutes a month , yet GPU testing still misses silent corruption: loose floating-point tolerances cannot easily separate a harmless rounding flip between close tokens from a host bug that leaks another user’s cached state . A major source of these failures is the host serving layer : the CPU control plane that schedules batches, manages cached state, shards work across GPUs, and builds kernel arguments. Across one year of vLLM and SGLang issues, 71% of merged wrong-output fixes (300 of 422) were in host serving logic alone. We collected all 5,916 bug-template GitHub issues filed on vLLM and SGLang between December 2025 and November 2026. Two rubric-guided passes identified 1,436 wrong-output reports, of which 422 were closed by a merged fix PR. Each fix was classified by the component its merged diff changed, with an independent model validating stratified samples (wrong-output agreement 98%, κ = 0.94, and root-cause agreement 85%, κ = 0.82). To catch these silent failures beyond GPU testing, recent work applies formal verification to parts of the servi",
   "first_seen": "2027-01-01T01:08:38.559533+00:00",

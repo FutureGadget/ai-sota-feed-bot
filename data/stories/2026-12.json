@@ -3285,13 +3285,19 @@
   "content_excerpt": "Recent advances in speech models have enabled full-duplex voice agents to use external tools during ongoing conversations. As the dialogue continues, agents must make real-time decisions throughout the full lifecycle of tool calling and result delivery. However, existing benchmarks largely evaluate individual aspects of this process. To address this gap, we introduce the Full-Duplex Tool Bench (FD-ToolBench), a unified benchmark comprising 1,420 real-time dialogue scenarios. It covers seven core decisions across live tool calling and asynchronous result delivery. Our evaluation framework jointly assesses task correctness and interaction timing at each stage. Experiments with eleven commercial and open-source agents reveal substantial capability gaps between the two stages and distinct failure patterns across agent architectures. These findings highlight the importance of evaluating full-duplex voice agents throughout the entire interaction process. The benchmark and evaluation code are publicly available at https://github.com/RoyZYWei/FD-ToolBench.",
   "first_seen": "2027-01-01T03:13:10.937524+00:00",
   "id": "4dd309c534006d98",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
   "published": "2026-12-31T09:19:10+00:00",
   "sid": "0eb2db31a95f6823",
   "source": "arxiv_cs_cl",
+  "summary": "Recent advances in speech models have enabled full-duplex voice agents to use external tools during ongoing conversations. As the dialogue continues, agents must make real-time decisions throughout the full lifecycle of tool calling and result delivery. However, existing benchmarks largely evaluate individual aspects of this process. To address this gap, we introduce the Full-Duplex Tool Bench (FD-ToolBench), a unified benchmark comprising 1,420 real-time dialogue scenarios. It covers seven core decisions across live tool calling and asynchronous result delivery. Our evaluation framework jointly assesses task correctness and interaction timing at each stage. Experiments with eleven commercial and open-source agents reveal substantial capability gaps between the two stages and distinct failure patterns across agent architectures. These findings highlight the importance of evaluating full-duplex voice agents throughout the entire interaction process. The benchmark and evaluation code are publicly available at https://github.com/RoyZYWei/FD-ToolBench.",
   "summary_1line": "FD-ToolBench is a benchmark of 1,420 real-time dialogue scenarios for evaluating full-duplex voice agents on tool calling and asynchronous result delivery, across seven core decisions.",
   "title": "FD-ToolBench: Benchmarking Full-Duplex Voice Agents Across Live Tool Calling and Asynchronous Result Delivery",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.50110v1"
+  "url": "http://arxiv.org/abs/2612.50110v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
  },
  "0eb724e1989b1eeb": {
   "first_seen": "2026-12-31T05:08:06.366244+00:00",
@@ -6436,10 +6442,11 @@
  "1ccd002b76f4572a": {
   "first_seen": "2027-01-01T00:08:08.768475+00:00",
   "id": "80f48267b9648232",
+  "image_url": "https://static.simonwillison.net/static/2026/grok-5-pelican.webp",
   "published": "2026-12-31T23:33:36+00:00",
   "sid": "1ccd002b76f4572a",
   "source": "simon_willison",
-  "summary": "It's the last day of 2026 and two separate labs are rushing out one last model. SpaceX Super Intelligence (they embraced the \"SI\" embarrassment by renaming from SpaceXSI earlier this year - the name switched in their Terms of Service on October 12th ) just announced Grok 5 . Their internal benchmarks rank it highly: On real world SpaceX and Tesla engineering benchmarks, Grok 5 exceeds all publicly available models. Artificial Analysis score it equal to Gemini 4 Neon , just behind OpenAI and Anthropic's best models. Their score of 60 is 25 points higher than SpaceX's previous strongest model, Grok 4.7. The SpaceXSI announcement has more details than we usually get from a closed frontier lab: Grok 5 is a 1.8 trillion parameter looped transformer model, trained on 100 trillion tokens. [...] Grok 5 is the first model using our new C++ stack, trained on 220,000 NVIDIA GPUs in 11 days. [...] They even talked about their power usage during training: We also substantially improved hardware utilization during training. Each GB300 NVL72 rack is rated for 136 kilowatts of power. Our goal is to run the hardware as close to its rated maximum as possible. During Grok 5’s training, the median rack ran at 86% of its rated power and our next model is already running at 91%. The model is currently in a closed beta, and I've not been able to access it myself. And River-1-Base from a former-xAI co-founder In related news, also releasing today is River-1-Base from newcomer River. River's CEO and ",
+  "summary": "It's the last day of 2026 and two separate labs are rushing out one last model. SpaceX Super Intelligence (they embraced the \"SI\" embarrassment by renaming from SpaceXSI earlier this year - the name switched in their Terms of Service on October 12th ) just announced Grok 5 . Their internal benchmarks rank it highly: On real world SpaceX and Tesla engineering benchmarks, Grok 5 exceeds all publicly available models. Artificial Analysis score it equal to Gemini 4 Neon , just behind OpenAI and Anthropic's best models. Their score of 60 is 25 points higher than SpaceX's previous strongest model, Grok 4.7. The SpaceXSI announcement has more details than we usually get from a closed frontier lab: Grok 5 is a 1.8 trillion parameter looped transformer model, trained on 100 trillion tokens. [...] Grok 5 is the first model using our new C++ stack, trained on 220,000 NVIDIA GPUs in 11 days. [...] They even talked about their power usage during training: We also substantially improved hardware utilization during training. Each GB300 NVL72 rack is rated for 136 kilowatts of power. Our goal is to run the hardware as close to its rated maximum as possible. During Grok 5’s training, the median rack ran at 86% of its rated power and our next model is already running at 91%. I got access to the Grok-5 beta in Grok Build. Here's a transcript for Generate an SVG of a pelican riding a bicycle . And River-1-Base from a former-xAI co-founder In related news, also releasing today is River-1-Base fro",
   "summary_1line": "SpaceX Super Intelligence announced Grok 5, a 1.8 trillion parameter looped transformer trained on 100 trillion tokens, and River released River-1-Base, a 2.66T-parameter open-weight model.",
   "title": "Grok 5 and River-1-Base",
   "type": "news",
@@ -6967,13 +6974,18 @@
   "content_excerpt": "Large Reasoning Models (LRMs) solve complex problems through extended chains of thought. However, variable-length decoding exposes serving systems to Reasoning Denial-of-Service (Reasoning-DoS) attacks, where prompt-only inputs inflate token usage and stall concurrent batches. Existing mitigations span six paradigms, including early-exit monitors, pre-reasoning routing and prompt auditing, external trajectory auditors, activation steering, length-aware alignment, and deterministic thinking budgets. Yet it remains unclear what heuristic monitors add once a deterministic cap is in place, or why standalone alternatives break down under attack. Across three open-weight LRMs from two model families, we establish a Backstop-First design principle: first bound worst-case per-request output with a deterministic thinking cap and a dedicated answer reserve, then add lightweight heuristic monitors inside the cap strictly for efficiency. Under static and adaptive attacks, standalone monitors still permit severe full-budget exhaustion. By contrast, deterministic capping guarantees zero full-budget exhaustion by construction, cuts zero-probe static-batch latency by up to 2.13x over full-budget closure, and preserves strong benign utility while trading attacked accuracy on hard decoding prompts for bounded cost. Inside the cap, lexical and consensus monitors save tokens with no detected accuracy loss, whereas reflection-based halting degrades benign accuracy and a two-zone rebound plugin cu",
   "first_seen": "2027-01-01T03:13:10.937524+00:00",
   "id": "f2ec0f11446e3a2b",
+  "matched_topics": [
+   "eval"
+  ],
   "published": "2026-12-31T10:41:20+00:00",
   "sid": "1eabd93a8558e338",
   "source": "arxiv_cs_cl",
+  "summary": "Large Reasoning Models (LRMs) solve complex problems through extended chains of thought. However, variable-length decoding exposes serving systems to Reasoning Denial-of-Service (Reasoning-DoS) attacks, where prompt-only inputs inflate token usage and stall concurrent batches. Existing mitigations span six paradigms, including early-exit monitors, pre-reasoning routing and prompt auditing, external trajectory auditors, activation steering, length-aware alignment, and deterministic thinking budgets. Yet it remains unclear what heuristic monitors add once a deterministic cap is in place, or why standalone alternatives break down under attack. Across three open-weight LRMs from two model families, we establish a Backstop-First design principle: first bound worst-case per-request output with a deterministic thinking cap and a dedicated answer reserve, then add lightweight heuristic monitors inside the cap strictly for efficiency. Under static and adaptive attacks, standalone monitors still permit severe full-budget exhaustion. By contrast, deterministic capping guarantees zero full-budget exhaustion by construction, cuts zero-probe static-batch latency by up to 2.13x over full-budget closure, and preserves strong benign utility while trading attacked accuracy on hard decoding prompts for bounded cost. Inside the cap, lexical and consensus monitors save tokens with no detected accuracy loss, whereas reflection-based halting degrades benign accuracy and a two-zone rebound plugin cu",
   "summary_1line": "An arXiv paper proposes a Backstop-First design for defending large reasoning models against Reasoning-DoS attacks, bounding output with a deterministic thinking cap before adding heuristic monitors.",
   "title": "Backstop First: Empirical Failure Modes of Reasoning-DoS Defenses and the Role of Deterministic Caps",
   "type": "paper",
-  "url": "http://arxiv.org/abs/2612.50211v1"
+  "url": "http://arxiv.org/abs/2612.50211v1",
+  "why_it_matters": "Matches feed focus: eval."
  },
  "1eba72a30979d8e3": {
   "first_seen": "2026-12-07T05:08:15.328111+00:00",
@@ -20751,18 +20763,6 @@
   "type": "news",
   "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt"
  },
- "54c73b0a07a9cc98": {
-  "content_excerpt": "The big AI labs expend a lot of effort trying to make sure their models don't assist random users with certain kinds of tasks (e.g. steps for bio-engineering a pandemic). Then reality happens: you, running a model that will have to process potentially adversarial input, need for that model to reliably refuse doing something that isn't on the List of Things Not to Do that's baked into the weights a",
-  "first_seen": "2026-12-28T17:13:24.192905+00:00",
-  "id": "ce723b5fde53c3f7",
-  "published": "2026-12-28T15:34:37+00:00",
-  "sid": "54c73b0a07a9cc98",
-  "source": "hackernews_ai",
-  "summary_1line": "A video reports that teaching a model a newly invented constructed language, Velō, defeated system-prompt policies that earlier single-turn attacks in other languages and formats could not.",
-  "title": "I Broke Your \"Secure Agent\" by Teaching It a Novel ConLang [video]",
-  "type": "news",
-  "url": "https://media.ccc.de/v/40c3-3192-i-broke-your-secure-agent-by-teaching-it-a-novel-conlang"
- },
  "54e73d511dd5637f": {
   "content_excerpt": "GitHub - zernio-dev/madison: Madison is an open source AI agent for your Google and Meta ads · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, ",
   "first_seen": "2026-12-25T01:09:49.393730+00:00",
@@ -23805,6 +23805,23 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.7",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "608f5346c50585dd": {
+  "first_seen": "2027-01-01T04:09:46.198414+00:00",
+  "id": "dbf64679c86b4f00",
+  "matched_topics": [
+   "agent",
+   "harness"
+  ],
+  "published": "2026-12-31T10:01:43+00:00",
+  "sid": "608f5346c50585dd",
+  "source": "arxiv_cs_lg",
+  "summary": "LLM agents can incur substantial inference cost on complex tasks that require long interaction trajectories. Existing cost-saving methods mainly compress accumulated history or control execution stopping, but do not change the behavior that generates unnecessary interactions. We introduce EvoCost, a framework for cost-effective harness self-evolution that learns from execution experience to reduce unnecessary interactions in future executions while preserving task performance. EvoCost first performs cost-saving opportunity discovery by reconstructing execution dependencies and combining them with execution outcomes to identify interactions that can be safely skipped, collapsed, batched, or redirected. It then performs validated harness evolution, translating these opportunities into reusable harness edits and retaining updates that reduce inference cost while meeting stage-dependent task-performance requirements. Across four benchmarks and three model backbones, EvoCost reduces inference cost relative to the original harness in all 12 settings by 22.7% on average, while improving or preserving task performance in 10 of them. These results demonstrate that harness self-evolution can provide a practical path toward more cost-effective agent execution.",
+  "summary_1line": "EvoCost is a framework that learns from LLM agent execution traces to edit the agent harness, reducing unnecessary interactions and inference cost while keeping task performance.",
+  "title": "EvoCost: Cost-Effective Agents via Harness Self-Evolution",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50163v1",
+  "why_it_matters": "Matches feed focus: agent, harness."
  },
  "6098779715713b21": {
   "content_excerpt": "GitHub - aels/redcat: Hypothesis-driven red-team plugin for AI agents, with deterministic routing, evidence gates, and a curated security-skill library. For authorized security testing only. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub ",
@@ -33690,13 +33707,18 @@
   "content_excerpt": "GitHub - binkljinokef/strix: strix — adapted from a trending project · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers — talks, w",
   "first_seen": "2027-01-01T00:10:32.813899+00:00",
   "id": "fd47e1c5936f03e3",
+  "matched_topics": [
+   "agent"
+  ],
   "published": "2026-12-31T14:07:33.252236+00:00",
   "sid": "88c46f352a0d694b",
   "source": "skill_radar_launches",
+  "summary": "strix — adapted from a trending project New agent skill repository on GitHub: binkljinokef/strix, created 2026-12-18. 573 stars in 13 days (45 a day). 9 skills: api-security-testing, application-security-testing, ci-security-scanning-with-strix, find-security-vulnerabilities-in-code, fix-security-vulnerabilities-with-strix, managed-pentesting-with-strix, owasp-top-10-testing, penetration-testing-with-strix, web-app-penetration-testing. Capability: security. License: Apache-2.0.",
   "summary_1line": "A GitHub repository named strix, described as adapted from a trending project, is published under the binkljinokef account with 573 stars and 32 forks, under an Apache-2.0 license.",
   "title": "strix: strix — adapted from a trending project",
   "type": "news",
-  "url": "https://github.com/binkljinokef/strix"
+  "url": "https://github.com/binkljinokef/strix",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "88f1ce7c08efd49c": {
   "first_seen": "2026-12-02T07:06:59.254380+00:00",
@@ -41450,6 +41472,18 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.27045v1"
  },
+ "a689b8cec571f21a": {
+  "content_excerpt": "You press the doorbell twice. From the porch you hear nothing. You text the person upstairs. This one-file skill teaches AI agents to write in E-Prime, English without any form of to be . That rules out am, is, are, was, were, be, being, and been , including contractions. Robert Anton Wilson used that constraint in Quantum Psychology to tease apart what happened, what someone noticed, and what the",
+  "first_seen": "2027-01-01T04:12:01.540246+00:00",
+  "id": "8b72dd70d6676dfc",
+  "published": "2026-12-31T21:00:08+00:00",
+  "sid": "a689b8cec571f21a",
+  "source": "hackernews_ai",
+  "summary_1line": "A one-file skill for AI agents that enforces E-Prime, English without any form of 'to be', and separates observations from assumptions in the agent's writing.",
+  "title": "Show HN: Agent skill to write in E-Prime and split observations vs. assumptions",
+  "type": "news",
+  "url": "https://github.com/eliyastein/eprime.md"
+ },
  "a68a231f8c9acb1e": {
   "content_excerpt": "Large language model (LLM)-based multi-agent systems increasingly allocate resources, receive stakeholder feedback, and revise decisions over time. However, endpoint metrics such as final allocations or approval scores cannot reveal whether adaptation changes overall transfer, recipient composition, or the distributive norm being enacted. We introduce FAIR-ALLOC, a trajectory-level audit spanning 5 LLM backbones across 4 agent architectures with different moral profiles in two resource allocation games: Stakeholder-Feedback Negotiation examines allocation revision within episodes, while Fairness Learning traces adaptation over game cycles under feedback, sanctions, reflection, and history. It separately measures allocation plans comparing traditional equality and contribution alignment, as well as acceptance, redistribution, and moral-profile fidelity. We find that feedback does not produce a uniform fairness improvement: acceptance is consistently associated with contribution alignment across backbones, but not with equality. Aggregate outcomes are also insufficient, as recipient composition can change by 4-16 points while total transfer remains nearly constant. Finally, neither agent architecture nor moral profiles provide LLM backbone-invariant fairness guarantees; prompted priorities are not always enacted or retained. These results show that fairness in adaptive LLM-based multi-agent systems is a closed-loop behavioral property that must be audited over full decision tra",
   "first_seen": "2026-12-19T01:09:52.287027+00:00",
@@ -41727,6 +41761,23 @@
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.35213v1",
   "why_it_matters": "Matches feed focus: eval."
+ },
+ "a80de4ba3d62776e": {
+  "first_seen": "2027-01-01T04:09:46.198414+00:00",
+  "id": "3c03fc294dbae29b",
+  "matched_topics": [
+   "agent",
+   "evaluation"
+  ],
+  "published": "2026-12-31T08:45:53+00:00",
+  "sid": "a80de4ba3d62776e",
+  "source": "arxiv_cs_lg",
+  "summary": "Existing benchmarks for GUI agents largely evaluate whether a task is eventually completed, rather than whether an agent can adaptively batch actions, deciding both which steps to execute together and when to stop for a new observation. We introduce BatchBench, a reproducible GUI benchmark spanning Linux, macOS, and Windows with 139 paired tasks across 80 applications. In each pair, the initial screens show the same task-relevant information. The two versions require different actions once hidden information appears. We measure task completion, turn efficiency, and constraint violations. In our evaluation of 15 models, most open-weight models use short batches, often exhaust the turn budget, and rarely pass. Leading closed-source models batch more actions but differ substantially in pass and violation rates. Unauthorized modifications are the most common violation, even in runs where agents achieve all task goals. On UI-Venus-2-9B and Qwen3.8-27B, we apply three post-training methods to raise TurnScore but also increase violation rates, which indicate the need for more training methods that teaches when to batch and when to stop.",
+  "summary_1line": "Researchers introduce BatchBench, a reproducible benchmark of 139 paired GUI tasks across 80 applications on Linux, macOS, and Windows that tests whether agents adaptively batch actions and stop to observe.",
+  "title": "Act Fast, Stop Right: Benchmarking Adaptive Action Batching in GUI Agents",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50070v1",
+  "why_it_matters": "Matches feed focus: agent, evaluation."
  },
  "a819291344d935bd": {
   "first_seen": "2026-12-08T11:05:11.489588+00:00",
