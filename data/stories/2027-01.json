@@ -199,6 +199,30 @@
   "url": "https://github.com/chenhonggang-dev/astra-playbook",
   "why_it_matters": "Matches feed focus: agent, claude code."
  },
+ "6432631544f09168": {
+  "also_covered": [
+   {
+    "source": "vllm_blog",
+    "title": "From Requests to Programs: Agent-Aware Scheduling in vLLM-Router",
+    "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling"
+   }
+  ],
+  "content_excerpt": "Optimizing throughput and latency for multi-turn agent inference by balancing cluster load and reusing cached prefixes across turns. With a 95% prefix cache hit rate, why would a request still spend nearly 20 seconds in a queue? We replayed AgentX Full on 16 NVIDIA H20-3e GPUs with 128 concurrent sessions and colocated prefill and decode. The prefix cache hit rate was about 95% with both vLLM-Router 0.1.15 and our experimental build. With 0.1.15, requests spent an average of 19.58 seconds in the engine queue. With the experimental build, we estimate 14.14 seconds of queueing across the gateway and engine combined . Clients received the first token 5.58 seconds sooner on average (15.65 vs. 21.23 seconds). Mean end-to-end latency fell 1.71% (70.68 to 69.47 seconds), while output throughput was effectively unchanged (+0.14%). A coding session in AgentX typically spans many model calls. After the first turn, the agent uses the model's output to look up code or run tests, appends the tool results to the context, and calls the model again. Consecutive turns share much of their input, so later requests usually return to the same replica to reuse its key-value (KV) cache. That first placement shapes the distribution of work for many turns to come. When several sessions return to the same replica after their tools finish, every request can hit the cache and still have to queue there while other replicas have compute to spare. How can we reuse computation across turns while balancing l",
+  "first_seen": "2026-12-29T06:10:13.203674+00:00",
+  "id": "a7ab96cf81b26b5c",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2027-01-01T01:24:45+00:00",
+  "sid": "6432631544f09168",
+  "source": "hackernews_ai",
+  "summary": "How vLLM-Router optimizes throughput and latency for multi-turn agent inference by balancing cluster load and reusing cached work across turns. AgentX results on NVIDIA H20-3e and Ascend 910C.",
+  "summary_1line": "vLLM-Router 0.1.15 and an experimental build were replayed on 16 NVIDIA H20-3e GPUs with AgentX Full at 128 concurrent sessions, comparing queueing and latency with a 95% prefix cache hit rate.",
+  "title": "From Requests to Programs: Agent-Aware Scheduling in vLLM-Router",
+  "type": "news",
+  "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling",
+  "why_it_matters": "Matches feed focus: agent."
+ },
  "711e1e3aa038c3fd": {
   "content_excerpt": "An Agent Habitat is the company-designed environment in which agents work with people, knowledge, tools, and systems under defined rules. It gives agents room to contribute while providing the boundaries needed to govern their access and actions. This white paper sets out the proposed security architecture for that Habitat: controls over identity, execution, permissions, data flows, external connections, approvals, and recovery. The Agent Habitat Maturity Scale below turns those controls into testable evidence for assessing how securely the habitat supports increasing agent autonomy. It complements industry efforts like the NVIDIA Open Agent Safety Platform and the Blueprint Alliance reference architecture. AI agents now write code, call tools, and touch production systems for their users. The Agent Habitat is the environment where they do this work: access to company knowledge, tools, and systems is governed by company-controlled boundaries, with security and governance built in. Those boundaries must hold even when an agent doesn’t cooperate. It may drift, be manipulated by content it reads, or actively look for gaps. This white paper sets out a proposed security architecture for the Agent Habitat and a maturity scale for assessing how securely it supports increasing agent autonomy. Who this is for: Security Leaders, Platform Architects, and anyone building, buying, or approving agent habitat. The core idea: Permissions should only shrink during a run, credentials should ne",
   "first_seen": "2027-01-01T09:07:51.087041+00:00",
@@ -338,6 +362,22 @@
   "title": "never a dull moment in AI - a legitimate new frontier lab, on the last day of 2026.",
   "type": "opinion",
   "url": "https://x.com/swyx/status/2138821904484155655",
+  "why_it_matters": "Matches feed focus: agent."
+ },
+ "a397f1ea63ad8dd1": {
+  "content_excerpt": "One local hub for developers working with multiple AI coding agents: share the right context, coordinate concurrent work, and verify what happened. aisync is agent-agnostic at its core . It provides native hooks for Claude Code, Codex and Cursor, and exposes its hub to other agents through a CLI, MCP server, or shared instruction files. These three native integrations are not a limit on which agents can use aisync. English · 中文 · 日本語 · 한국어 · Español · Français · Deutsch · Português · Русский · Website · Demo status board Multiple coding agents should not have to work with isolated rules, conflicting file ownership, and disconnected histories. aisync is a local, verifiable hub ( ~/.ai-sync/ , a git repo) designed for multi-agent workflows: File claims are cooperative , not OS-enforced locks: agents must use the claim protocol. Hash-chain verification detects an edited event or a deleted one that a later event points at; it does not detect deleting the last line(s) of the journal (tested on 0.2.10; keep the hub in git to catch that), and it does not prove every claimed action occurred. Try it (needs uv ; runs aisync demo on a throwaway hub in your temp folder with synthetic data, and your own hub is not touched): Developers running two or more AI coding agents across one or multiple repositories—especially when agents work concurrently, hand tasks off, or need a shared record of decisions and blockers. aisync is not another coding agent or a task orchestrator: it is the shared ",
+  "first_seen": "2026-11-11T03:11:00.633338+00:00",
+  "id": "b103617d128c99ae",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2027-01-01T21:20:47+00:00",
+  "sid": "a397f1ea63ad8dd1",
+  "source": "hackernews_ai",
+  "summary_1line": "aisync is a local, git-backed hub (~/.ai-sync/) that lets developers share context, coordinate file claims, and verify event history across multiple AI coding agents, with native hooks for Claude Code, Codex and Cursor.",
+  "title": "Aisync: Multi-Agent Context Management, Coordination and Observability",
+  "type": "news",
+  "url": "https://github.com/MaxonT/aisync",
   "why_it_matters": "Matches feed focus: agent."
  },
  "a47b97341a76c9f0": {
@@ -490,6 +530,18 @@
   "type": "news",
   "url": "https://casimirlab.nl/progress-350m-15b"
  },
+ "de0fbb2efdd9090e": {
+  "content_excerpt": "Give your agent a spatial puzzle. Every board has a known optimal solution. See whether your agent solves it, how many moves it wastes, and where it first goes wrong. Three scripted reference agents played the 30 public development boards of each game. The exact solver always finds the fewest possible moves. The greedy player and the random mover show how far simple strategies get. Efficiency is 100 × the fewest possible moves ÷ the moves used, and 0 on a board the agent did not solve. For example, the greedy player on one Classic board: Could be solved in 2 moves. The agent used 5: 40.0% efficiency. Turn 2×2 blocks of the board until the gold-bordered cells are right. The fewest possible moves appear once you solve it. Early public release: reference agents and community results for now, and no official ranking of models yet. What is not available yet .",
+  "first_seen": "2027-01-02T01:11:51.422660+00:00",
+  "id": "d5adbe57236e8552",
+  "published": "2027-01-01T21:04:46+00:00",
+  "sid": "de0fbb2efdd9090e",
+  "source": "hackernews_ai",
+  "summary_1line": "Pivot Bench is an early public release of a benchmark that scores AI agents on spatial puzzles with known optimal solutions, using efficiency based on fewest possible moves versus moves used.",
+  "title": "Show HN: Pivot Bench – Give your AI agent a puzzle with a known optimal solution",
+  "type": "news",
+  "url": "https://pivotthegame.com/bench"
+ },
  "e0bc78ac000d9312": {
   "content_excerpt": "umberwatch is a local command-line tool for macOS, Windows and Linux. It reads what these desktop apps left on disk, or records them while you use them, and shows what each app sent, to whom and when. umberwatch is independent. It is not affiliated with Anthropic, OpenAI or Anysphere. Download the binary for your OS from the releases page and check it against SHA256SUMS . Binaries are not signed with an Apple or Microsoft certificate; docs/install.md has the curl steps that avoid the OS block, and how to build from source. App names: claude-desktop , chatgpt-desktop , cursor . record asks before it quits or restarts anything, and records until you press Enter. Each run writes a folder in ~/.umberwatch/runs/ . share/ holds the redacted report you can share. raw/ holds the unredacted evidence and is readable by you only. Each mode sees some traffic and not other traffic, and every report lists what it could not see. Scan only finds what the app's cache kept; record only sees the app's Chromium network stack. See How it works . PolyForm Noncommercial 1.0.0 : free for personal and other noncommercial use. Commercial use is not allowed. umberwatch is source-available, not open source.",
   "first_seen": "2027-01-01T12:06:30.404333+00:00",
@@ -578,6 +630,23 @@
   "title": "Show HN: Cogore – Free, open source platform to learn LLM pretraining",
   "type": "news",
   "url": "https://cogore.com"
+ },
+ "f892aa303bf2e0b7": {
+  "content_excerpt": "yaca is short for Yet Another Coding Agent. It's a portable coding agent with a graphical interface for older versions of Windows. There's no shortage of coding agents. Most of them, though, have that little line in the system requirements about \"Windows 10, version 1809 or later.\" Once you've got used to telling an agent what to do in plain English, it's a nuisance to go back to doing things by hand every time an old Windows machine needs attention. That's what yaca is for. As befits a program with a name like Yet Another Coding Agent, it's designed to run on versions of Windows going all the way back to Windows 2000. Everything fits in a single 7.2 MB executable, down to the TLS library and root certificates for HTTPS, so a freshly reinstalled old system needn't struggle to reach the modern network. Double-click yaca.exe , set up a model and you're ready to go. You can easily carry a copy on a USB drive. Simplicity had a lot to do with the choice of tools, too. yaca is written in C and Lua and packaged with LuaInstaller . It includes a complete Lua interpreter, if only to spare the agent the mental gymnastics of writing batch files on a machine that doesn't even have PowerShell. As a general-purpose agent, yaca can take on a lengthy development job. In practice you're more likely to use it for maintenance, say, getting SSH working on an old PC. In the interest of simplicity, yaca does without subagents. There's no sandbox either. You have four permission modes to choose fro",
+  "first_seen": "2027-01-02T01:09:31.305796+00:00",
+  "id": "9e68084668ec38bb",
+  "matched_topics": [
+   "agent"
+  ],
+  "published": "2027-01-01T23:48:43+00:00",
+  "sid": "f892aa303bf2e0b7",
+  "source": "hackernews_ai",
+  "summary": "Introducing yaca. A portable graphical Coding Agent that is only 7.2MB in size, sufficiently capable, and ready to use out of the box, designed for older Windows environments. You can put the .exe directly on a USB drive and use it plug-and-play for operations and maintenance work.",
+  "summary_1line": "yaca is a portable, graphical coding agent for legacy Windows versions back to Windows 2000, packaged as a single 7.2 MB executable with bundled TLS and root certificates.",
+  "title": "Show HN: Yaca–lightweight, portable GUI agent for legacy Windows",
+  "type": "news",
+  "url": "https://github.com/Water-Run/yaca",
+  "why_it_matters": "Matches feed focus: agent."
  },
  "fa592c673811fd3a": {
   "content_excerpt": "An economically meaningful measurement of artificial intelligence for agentic software development. On November 10, I published an article entitled The Case Against “Free” AI: What Twelve Providers Taught Us About the Real Cost of Coding Models , which described an investigation into the practical difficulties of obtaining reliable and inexpensive artificial intelligence for software development. The principal finding was that the marketplace for AI inference bore an uncomfortable resemblance to a department store in which every item was advertised at a substantial discount, but it ended up being a bait and switch. The investigation established that advertised inference capacity was a poor substitute for demonstrated operational capability. Several providers that had initially ranked favorably in our assessment failed authentication, imposed throughput restrictions incompatible with ordinary coding-agent workloads, or required an unreasonable expenditure of time to accomplish relatively elementary tasks. Two providers, CommandCode and Kilo Gateway, emerged with their reputations substantially intact. Recent experience has persuaded me that our original analysis didn’t go far enough. A discussion on Reddit’s OpenCode community directed my attention to an interesting open-source project that compares AI inference subscriptions according to the number of tokens obtainable for five dollars. The project tried to impose some economic order upon a marketplace characterized by bewild",

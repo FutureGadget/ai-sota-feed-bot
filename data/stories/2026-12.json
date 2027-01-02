@@ -25359,30 +25359,6 @@
   "type": "news",
   "url": "https://www.infoq.com/articles/oil-water-moment-ai-architecture"
  },
- "6432631544f09168": {
-  "also_covered": [
-   {
-    "source": "vllm_blog",
-    "title": "From Requests to Programs: Agent-Aware Scheduling in vLLM-Router",
-    "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling"
-   }
-  ],
-  "content_excerpt": "Optimizing throughput and latency for multi-turn agent inference by balancing cluster load and reusing cached prefixes across turns. With a 95% prefix cache hit rate, why would a request still spend nearly 20 seconds in a queue? We replayed AgentX Full on 16 NVIDIA H20-3e GPUs with 128 concurrent sessions and colocated prefill and decode. The prefix cache hit rate was about 95% with both vLLM-Router 0.1.15 and our experimental build. With 0.1.15, requests spent an average of 19.58 seconds in the engine queue. With the experimental build, we estimate 14.14 seconds of queueing across the gateway and engine combined . Clients received the first token 5.58 seconds sooner on average (15.65 vs. 21.23 seconds). Mean end-to-end latency fell 1.71% (70.68 to 69.47 seconds), while output throughput was effectively unchanged (+0.14%). A coding session in AgentX typically spans many model calls. After the first turn, the agent uses the model's output to look up code or run tests, appends the tool results to the context, and calls the model again. Consecutive turns share much of their input, so later requests usually return to the same replica to reuse its key-value (KV) cache. That first placement shapes the distribution of work for many turns to come. When several sessions return to the same replica after their tools finish, every request can hit the cache and still have to queue there while other replicas have compute to spare. How can we reuse computation across turns while balancing l",
-  "first_seen": "2026-12-29T06:10:13.203674+00:00",
-  "id": "a7ab96cf81b26b5c",
-  "matched_topics": [
-   "agent"
-  ],
-  "published": "2026-12-28T00:00:00+00:00",
-  "sid": "6432631544f09168",
-  "source": "vllm_blog",
-  "summary": "How vLLM-Router optimizes throughput and latency for multi-turn agent inference by balancing cluster load and reusing cached work across turns. AgentX results on NVIDIA H20-3e and Ascend 910C.",
-  "summary_1line": "vLLM-Router 0.1.15 and an experimental build were replayed on 16 NVIDIA H20-3e GPUs with AgentX Full at 128 concurrent sessions, comparing queueing and latency with a 95% prefix cache hit rate.",
-  "title": "From Requests to Programs: Agent-Aware Scheduling in vLLM-Router",
-  "type": "news",
-  "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling",
-  "why_it_matters": "Matches feed focus: agent."
- },
  "645a9afeff1f612b": {
   "content_excerpt": "ATC executes agent-generated Scala 3 code in a persistent sandboxed REPL. Compile-time capture checking and Classified[T] boundaries verify every snippet before it runs, while the host enforces layered, deny-by-default permissions at runtime. System prompts can be bypassed through prompt injection or model errors. ATC instead enforces authority, permissions, and confidentiality in the Scala 3 type checker and the host runtime. Every file mutation, subprocess, and HTTP request requires an explicit Scala 3 capability ( FileSystem^ , Exec^ , Network^ ). Safe mode blocks ambient JDK APIs, and capture checking prevents temporary capabilities from escaping their lexical scope. Nothing is pre-authorized in the binary. Global and explicit ( -c ) policies may grant access, whereas repository configurations are confined to their own directory tree and can only tighten global rules. Unpermitted actions prompt through scoped request* blocks; locked rules and deny lists reject immediately. Sensitive paths remain wrapped in Classified[T] . Because callbacks passed to map may capture only read-only capabilities, attempts to leak secrets to logs, files, or HTTP fail to compile; the model observes only Classified(***) while the terminal displays [classified] . Each step is concise, inspectable Scala 3 checked by a pre-compile lexical validator and a restricted class loader. API keys remain owner-only in ~/.atc/keys.properties , project grants beyond file rules require explicit trust, and loca",
   "first_seen": "2026-12-22T01:10:03.212647+00:00",
@@ -48675,7 +48651,7 @@
   "why_it_matters": "Matches feed focus: evaluation."
  },
  "bf89ca7c967c3c57": {
-  "content_excerpt": "GitHub - Aero-by-AI/live-weights: Edit the weights of a running local LLM (GGUF, llama.cpp or Gufo): live weight editor, debugger and interpretability tools. No retraining, no reload. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status ",
+  "content_excerpt": "GitHub - Aero-by-AI/live-weights: Live weight editor for a running local LLM, and a harness for the model to study and edit itself. No training. · GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Small and medium teams Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub",
   "first_seen": "2026-12-27T14:09:30.378368+00:00",
   "id": "39141330b2cc5463",
   "matched_topics": [
@@ -58025,6 +58001,18 @@
   "type": "release",
   "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.16",
   "why_it_matters": "Matches feed focus: codex."
+ },
+ "e7e123e269fe65cf": {
+  "first_seen": "2027-01-02T01:09:31.305796+00:00",
+  "id": "0207013ac2eb5c44",
+  "published": "2026-12-31T15:57:46+00:00",
+  "sid": "e7e123e269fe65cf",
+  "source": "arxiv_cs_cl",
+  "summary": "Emotion moves within a reply. A speaker can open in regret, smile a clause later, and close with care, yet emotion analysis usually gives the finished text one label. We study streaming expressed-emotion analysis: after every token, name the emotion the wording conveys, with its valence, arousal, and intensity. We annotate StreamAffect-1000, 1,000 Chinese-dominant replies with 3,088 character-aligned emotion spans. At least two categories appear in 76.8% of replies, and even the best single label per reply is wrong for 31% of characters. To follow this movement, we read the language model itself. DH-MCR, a causal readout with about 8M parameters, turns the hidden states of a frozen model into an emotion trajectory and a judgment of the finished reply. On Qwen3.8-27B it reaches 53.34 character-aligned macro-F1, 6.40 points above the strongest encoder that re-reads every prefix (95% CI [4.33, 8.38]). Its lead on finished replies also holds on 150 independently labeled replies, although readers agree only modestly ($κ=0.39$). On Qwen3.5-2B its accuracy is on par with the encoder. Because the states already exist, the readout adds 3.0-4.1% to generation time at 27B, and replies finish 9.2-10.5% sooner than with the encoder at 27B and 23.7-26.3% sooner at 2B.",
+  "summary_1line": "StreamAffect introduces streaming emotion analysis that labels expressed emotion after each token, with a 1,000-reply Chinese dataset and a causal readout of frozen language model states.",
+  "title": "StreamAffect: Reading Emotion from a Language Model While It Writes",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50764v1"
  },
  "e7f1982e12b85e57": {
   "first_seen": "2026-12-14T13:08:04.998468+00:00",

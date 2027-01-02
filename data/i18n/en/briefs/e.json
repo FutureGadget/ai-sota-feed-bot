@@ -509,6 +509,11 @@
   "brief_source": "0bcfef3719300246",
   "written_at": "2026-12-14T18:08:11.743439+00:00"
  },
+ "e7e123e269fe65cf": {
+  "brief": "The authors annotate StreamAffect-1000, 1,000 mostly Chinese replies with 3,088 character-aligned emotion spans, and find that 76.8% of replies contain at least two emotion categories. They propose DH-MCR, a causal readout of about 8M parameters that reads the hidden states of a frozen model to produce a per-token emotion trajectory and a judgment of the finished reply. On Qwen3.8-27B it reaches 53.34 character-aligned macro-F1, 6.40 points above the strongest encoder that re-reads every prefix, with a 95% confidence interval of [4.33, 8.38]. Because it reuses states the model already computes, it adds 3.0 to 4.1 percent to generation time at 27B and lets replies finish 9.2 to 10.5 percent sooner than the encoder approach.",
+  "brief_source": "0fe9e2fbbb2b0d2c",
+  "written_at": "2027-01-02T01:11:51.194715+00:00"
+ },
  "e7f1982e12b85e57": {
   "brief": "The paper addresses language models that call retrieval or Python tools even when their own knowledge would suffice, which adds cost and sometimes turns correct answers into wrong ones. The authors train a lightweight linear probe on the final input-token hidden state of a frozen backbone, using query-level outcomes from tool-free runs, to estimate whether the model can answer a question alone. Adaptive-TIR sends high-score queries to tool-free execution and low-score queries to TIR, and for uncertain cases generates a draft of at most 80 tokens and combines the probe score with draft entropy in a Probe-Cascade step. Tested on two 8B backbones across eight QA and math datasets with retrieval and Python tools, it matches or exceeds TIR point-estimate accuracy in 13 of 16 settings. For engineers, the reported effects are a drop in the harmful-call rate from 16.6% to 6.6% on average and estimated latency reductions of up to 31%.",
   "brief_source": "a6ca4445c43f81dd",
