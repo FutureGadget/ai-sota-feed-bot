@@ -3092,6 +3092,7 @@
   "why_it_matters": "Matches feed focus: agent."
  },
  "0d738d8bbdeff1d4": {
+  "content_excerpt": "Language agents use world models to anticipate the consequences of actions, plan, and learn policies. It remains unclear how reliably predictive fidelity guides model selection. We classify 126 studies by world model construction, utilization, and application domain. We examine prediction metrics and conduct an exploratory synthesis of 1,431 pairwise comparisons from 41 studies. After excluding pairs in which exactly one variant is the study's proposed method, we find that predictive fidelity and downstream performance favor the same variant in 75% of untied comparisons on average across 26 studies (95% CI: 66-84%). Mean concordance falls to 70% when averaged over eligible metric combinations. For prediction gaps below ten percentage points, it is 57% across 17 studies (95% CI: 45-69%). In a separate analysis of 14 studies with at least three eligible variants, selecting the variant with the best prediction score identifies the best-performing variant in 46% of cases, compared with 26% under random selection. Drawing on these findings and intervention studies, we propose four hypotheses about when forecasts improve decisions and six recommendations for evaluation and reporting. The results suggest that model selection should account for which prediction errors change the agent's actions and how those changes affect downstream performance.",
   "first_seen": "2027-01-01T10:09:51.675541+00:00",
   "id": "7ea12477582b4fc5",
   "matched_topics": [
@@ -8771,6 +8772,7 @@
   "why_it_matters": "Matches feed focus: agent, eval."
  },
  "258ce351dadca7dd": {
+  "content_excerpt": "Autonomous model training offers a promising path toward recursive self-improvement (RSI). As agents train stronger models, the training pipelines behind them become the foundation for subsequent rounds, carrying forward any unnoticed faults. Does optimizing for model performance also lead agents to correct faults in the training pipelines they inherit? We introduce \\textbf{Robust-RSI}, a benchmark comprising 116 executable training environments across four post-training paradigms. Agents take over existing training pipelines without knowing whether or where they contain faults. Alongside model performance, we independently track which faults are repaired or introduced throughout optimization. Across three agent systems, we find that self-improvement does not reliably lead to self-correction. On pipelines with ten injected faults, increasing the trial budget from zero to ten raises the mean held-out score by 14.9 points but lowers the repair rate from 89.5\\% to 75.3\\%. Over half of the faults left unrepaired at submission were already fixed in earlier trials, only to be lost later in the search. Even when agents select higher-scoring models, they discard valid repairs and retain newly introduced faults. Evaluating progress toward robust RSI therefore requires looking beyond model scores to whether agents actually correct the training pipelines they pass on.",
   "first_seen": "2027-01-01T06:08:23.968328+00:00",
   "id": "a918c7c86dc10ada",
   "matched_topics": [
@@ -20733,6 +20735,7 @@
   "why_it_matters": "Matches feed focus: agent."
  },
  "535a40107b954187": {
+  "content_excerpt": "When two language models are evaluated on the same benchmark subset, their scores generally do not reveal how often exactly one model succeeds. We quantify how omitting this disagreement count limits the probability of identifying the full-benchmark winner. For a prespecified pair evaluated on a uniform sample drawn without replacement, we derive a finite-sample upper bound on the power of any test that uses only the two success totals and controls the probability of a false declaration at 2.5% in each direction. Under local alternatives, a strict power gap between paired and two-score tests can persist as the benchmark grows. In each of three archives, the mean power of the exact McNemar test exceeds the two-score upper bound. Across 74 non-tied SWE-bench Verified pairs, matching the mean power of our monotone paired test (Mono) on 160 tasks requires at least 287 tasks with the totals alone. We recommend reporting one disagreement count per planned pair.",
   "first_seen": "2027-01-01T11:06:16.008953+00:00",
   "id": "fe412b0899c8e928",
   "matched_topics": [
@@ -24982,6 +24985,18 @@
   "title": "Sampling a Language Model by Perturbing Its Weights",
   "type": "paper",
   "url": "http://arxiv.org/abs/2612.27227v1"
+ },
+ "62d40d00b44e3ece": {
+  "content_excerpt": "A reasoning verifier may confidently reject a correct proof even when it ranks every correct proof above every flawed one. We study policies that defer verdicts nearest a score threshold and trust both tails. Moving the threshold changes which verdicts are wrong and when errors enter the risk-coverage curve. At a smooth Bayes crossing, the direct penalty in area under this curve (AURC) is cubic in the displacement. Under stronger regularity, reordering has a linear effect whenever the two tails differ in weighted Bayes error. Reordering accounts for 79.5%--98.3% of the observed AURC reduction from fitting outcome verifiers on two model families. The initial comparison with process verifiers found no AURC gap large enough to declare a winner. Training on 1,024 PRM800K traces raises minimum-step AUROC by +0.1402 on Gemma and +0.0118 on Qwen. Even then, fitting the cut reduces selective risk in both families. Reordering accounts for most of the estimated gain, although only Qwen's interval excludes an equal split. Adding log length lowers accuracy on both.",
+  "first_seen": "2027-01-02T06:11:58.418022+00:00",
+  "id": "56c94fd80b6cca7a",
+  "published": "2026-12-31T17:38:21+00:00",
+  "sid": "62d40d00b44e3ece",
+  "source": "arxiv_cs_cl",
+  "summary_1line": "The paper analyzes how the score threshold of a reasoning verifier that defers near-threshold verdicts affects selective risk, and attributes most of the AURC reduction from fitting outcome verifiers to reordering.",
+  "title": "Decision Boundaries and Selective Risk in Reasoning Verification",
+  "type": "paper",
+  "url": "http://arxiv.org/abs/2612.50972v1"
  },
  "62d50aebc99bf76f": {
   "first_seen": "2026-12-02T17:06:28.495922+00:00",
@@ -30509,6 +30524,7 @@
   "url": "http://arxiv.org/abs/2612.35475v1"
  },
  "786c8ea6dce0dbef": {
+  "content_excerpt": "Self-evolving agents update themselves from experience, but doing so presupposes a signal (e.g., a reward, test, or evaluator) that already states what the agent should improve. This signal is harder to obtain when an agent serves a group rather than a single user: evidence for a shortfall is often distributed across several people and conversations, so no single turn or complaint reveals it in full. We study the resulting problem of discovering this target from a group's activity itself, which we call group-level gap detection. We address it by learning a gap definition, a readable, revisable criterion for what counts as an agent-addressable shortfall, directly from group activity: an insight extractor and refiner revise the definition from conversations and any available feedback, under an update policy that decides when a revision is proposed and whether it is adopted. We evaluate the framework on a controlled synthetic corpus with gold-labeled gaps and on real production conversations with only weak supervision. Across four detector models, learning the definition increases mean recall by 14.8% on synthetic data and by 38.2% on production data. These results suggest that learning what counts as a gap makes unmet group needs substantially easier to detect.",
   "first_seen": "2027-01-01T09:07:51.087041+00:00",
   "id": "2c822498bba1400f",
   "matched_topics": [
@@ -53633,6 +53649,7 @@
     "url": "https://arxiv.org/abs/2612.46057"
    }
   ],
+  "content_excerpt": "Omni-modal agents answer questions from text corpora, knowledge bases, long documents and audio-video streams, reading their evidence natively as pixels, pages, frames and sound. Existing methods improve what such agents look at with active perception and reinforcement learning (RL) and what they keep with context compaction, but still face challenges in window saturation before the call budget, evidence lost to compaction, and credit assignment across folds. To address these challenges, we propose OmniPlex-RL, a native omni-modal agent trained by single-rollout RL. It introduces segments that compact the context before the context window fills, stores each observation in an omni-modal hypergraph memory with the call that re-opens its raw media, and trains each segment as its own sample under a per-modality moving batch baseline. On twelve text, multimodal and omni-modal benchmarks, five of them held out of training, OmniPlex-RL leads on all twelve with 27.0 average F1, outperforming the strongest of eight baselines by 4.5 F1 points. Our software and data are publicly available at https://github.com/LHRLAB/OmniPlex-RL.",
   "first_seen": "2027-01-01T07:08:46.095099+00:00",
   "id": "1dc858f2ff06bf31",
   "matched_topics": [
@@ -58430,6 +58447,7 @@
   "why_it_matters": "Matches feed focus: codex."
  },
  "e98a3cb4b452d3b2": {
+  "content_excerpt": "A retrieval-augmented generation (RAG) service can reveal which documents an organization has indexed. Even when these documents are publicly available, their inclusion may expose undisclosed research interests or business plans. Inferring the membership of a particular document remains challenging when several sources support the same conclusion. We present RAGossip, a black-box membership inference attack that uses natural-language questions. Before querying, the adversary specifies the facts a complete answer should contain. RAGossip then measures the fraction of these target facts recovered in each response. It combines fact coverage with lexical overlap after removing terms supplied in the question. On a fixed set of 2,304 documents, RAGossip achieves a macro-average ROC-AUC of 0.9801 with two queries per document and outperforms the other question-based methods at the same budget on all three corpora. Increasing the budget to five queries raises its macro-average ROC-AUC to 0.9911. Because attacks can probe different facts at the same query budget, we introduce FaMIR, a benchmark with 30,647 annotated facts across 4,200 candidate documents. Paired comparisons on FaMIR show that assigning shared factual targets considerably narrows the performance gaps between RAGossip and two existing attacks.",
   "first_seen": "2027-01-01T05:08:16.311785+00:00",
   "id": "24e8f938387673f5",
   "matched_topics": [
@@ -59329,6 +59347,7 @@
   "why_it_matters": "Matches feed focus: codex."
  },
  "eca9f72dc836df77": {
+  "content_excerpt": "An increasing number of large language models (LLMs) have achieved high accuracy on existing logical reasoning benchmarks, demonstrating impressive performance. However, producing the correct answer does not necessarily imply that a model can reliably identify and respond to the logical relations underlying a problem. Recent studies have highlighted the limitations of using overall accuracy as the primary measure of logical reasoning ability and have turned to examining models' reasoning behavior. In this work, we introduce ReliLogic, a behavioral reliability evaluation framework based on propositional-logic entailment questions. The framework consists of a Representation Set containing four logically equivalent forms and an Intervention Set constructed through logic-preserving and logic-altering interventions. Beyond final accuracy, ReliLogic evaluates cross-representation reliability, selective logical responsiveness, and instance-level prediction stability, providing a more comprehensive characterization of logical reasoning ability from the perspective of model behavior. We conduct a series of evaluations across 74 language-model configurations and uncover multiple failure modes that are not reflected by accuracy alone.",
   "first_seen": "2027-01-01T05:08:16.311785+00:00",
   "id": "60b69397d5d7c08b",
   "matched_topics": [
