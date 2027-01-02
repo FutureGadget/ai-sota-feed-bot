@@ -1,0 +1,54 @@
+{
+  "slug": "deepseek-v4-1-flash-atlas",
+  "generated_at": "2027-01-02T00:30:00+00:00",
+  "covers_last_updated": "2027-01-01T13:23:00+00:00",
+  "covers_member_sids": ["6bfd82d25488aa04", "eab7563557f2bb5d", "2186d8c7d97bbdd9"],
+  "coherent": true,
+  "tldr": "In mid-December, vLLM published two posts on running DeepSeek-V4.1-Flash on Huawei's Atlas 950 NPUs: decode scaling on a 64-NPU SuperPoD, then bitwise-identical log-probabilities against NVIDIA GPUs for RL training. The thread then moved from the inference stack to Huawei's own system claims.",
+  "whats_new": "Huawei says its Atlas 650E lifts DeepSeek-V4.1-Flash decode throughput above 5,000 tokens/s, with a reuse runtime called REDKNOT-MLA for multi-agent workloads (Jan 1, secondhand report).",
+  "why_it_matters": "DeepSeek-V4.1-Flash now has a documented non-NVIDIA serving path and a cross-hardware training-parity result, which matters if you plan capacity or RL pipelines beyond one vendor.",
+  "status": {
+    "state": "Ascend support maturing",
+    "tone": "rising",
+    "changed": "2027-01-01",
+    "detail": "vLLM Ascend benchmarks and parity results are first-party; the 5,000 tokens/s figure is Huawei's own claim via a news aggregator.",
+    "track": [
+      { "label": "decode scaling", "detail": "Dec 14", "tone": "launch", "weight": 34 },
+      { "label": "GPU/NPU parity", "detail": "Dec 15", "tone": "turn", "weight": 33 },
+      { "label": "vendor throughput claim", "detail": "Jan 1", "tone": "now", "weight": 33 }
+    ]
+  },
+  "beats": [
+    {
+      "kicker": "SCALING",
+      "tone": "launch",
+      "headline": "vLLM Ascend serves DeepSeek-V4.1-Flash on a 64-NPU Atlas 950 SuperPoD",
+      "summary": "Decode benchmarks show per-NPU throughput rising from DEP8 to DEP64.",
+      "sids": ["6bfd82d25488aa04"]
+    },
+    {
+      "kicker": "PARITY",
+      "tone": "turn",
+      "headline": "Zero mismatch between NVIDIA GPU rollout and Atlas 950 training",
+      "summary": "FP32 log-probabilities match bitwise across all sampled tokens in a GRPO LoRA setup.",
+      "sids": ["eab7563557f2bb5d"]
+    },
+    {
+      "kicker": "VENDOR CLAIM",
+      "tone": "now",
+      "headline": "Huawei claims 5,000+ tokens/s decode on Atlas 650E",
+      "summary": "Adds REDKNOT-MLA, a reuse runtime aimed at multi-agent workloads.",
+      "sids": ["2186d8c7d97bbdd9"]
+    }
+  ],
+  "open_questions": [
+    "Does Huawei publish batch size, context length and precision behind the 5,000 tokens/s figure?",
+    "Does the zero-mismatch result hold beyond one checkpoint and one LoRA setup?"
+  ],
+  "take_for_builders": "If you evaluate Ascend hardware, reproduce the vLLM Ascend decode numbers and the log-prob parity check yourself before trusting the vendor throughput claim.",
+  "day_captions": {
+    "6bfd82d25488aa04": "First-party decode benchmarks showing per-NPU throughput scaling from 8 to 64 NPUs.",
+    "eab7563557f2bb5d": "Shows GPU rollout and NPU training agree exactly, so mixed-hardware RL is viable.",
+    "2186d8c7d97bbdd9": "Huawei's own throughput claim and the REDKNOT-MLA runtime, reported through a news feed."
+  }
+}
