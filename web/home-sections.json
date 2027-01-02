@@ -224,17 +224,6 @@
   "lesson": {
     "techniques": [
       {
-        "id": "pb-red-team-the-review-queue",
-        "href": "/playbook/2026-12-25",
-        "title": "Send simulated attacks through your monitors and count what a human catches",
-        "area": "Reliability",
-        "effort": "medium",
-        "problem": "An automated monitor plus a human review queue looks like two layers of oversight, but nobody knows whether the second layer catches anything.",
-        "apply": "Run simulated bad actions through your production monitors. For each one, record whether it was blocked automatically, whether it reached a report a person reads, and whether that person flagged it. Report the three counts separately, so a weak human step does not hide behind the automatic one.",
-        "result": "In METR's test of Anthropic's production monitors, automated checks blocked 15% of 861 simulated rogue-agent attempts. Seventeen reached reports that humans skimmed, and reviewers flagged none.",
-        "day": "2026-12-31"
-      },
-      {
         "id": "pb-state-sandbox-rules-in-prompt",
         "href": "/playbook/2026-12-01",
         "title": "Write the sandbox rules into the system prompt, not just \"you are in a sandbox\"",
@@ -530,16 +519,20 @@
         "apply": "Have a separate session draft hidden tests from the spec, drop any test a reference implementation fails, and run the implementing agent in a sandbox that cannot read them. Have the ticket owner confirm the spec's edge cases ($0 amounts, concurrent calls, CSV encoding) first, and give the agent a public suite plus one retry that names the failed rule.",
         "result": "From loose tickets, self-tested runs passed the hidden suite 30 of 105 times versus 81 of 105 with a public suite; precise specs lifted passes to 95–100 of 105.",
         "day": "2027-01-27"
+      },
+      {
+        "id": "pb-keep-one-root-model-for-cache-hits",
+        "href": "/playbook/2026-12-08",
+        "title": "Keep one root model on the conversation so routing doesn't wipe your prompt cache",
+        "area": "Cost & latency",
+        "effort": "medium",
+        "problem": "Routing turns between models re-bills the whole history at fresh prices, because each switch changes the cached prefix.",
+        "apply": "Let one root model own the main context. Make judges and critics read-only: they read the draft and return feedback, never take over the conversation. On a follow-up turn, keep the current root model by default and re-route only when the task itself changes, such as a quick fix becoming a cross-cutting refactor. Weigh each switch against the history length and how warm the current cache is.",
+        "result": "GitHub says keep-by-default cut root-model changes from 52% to 37% of turns, and Copilot Fusion Max held a 95% cache hit rate while moving work between models.",
+        "day": "2027-01-28"
       }
     ],
     "concepts": [
-      {
-        "id": "foundations:rag-retrieval-scaling",
-        "href": "/foundations/rag-retrieval-scaling",
-        "question": "Why does RAG accuracy degrade as the knowledge base grows, and what fixes it?",
-        "summary": "Naive top-k vector retrieval treats every chunk as an independent nearest-neighbor hit, so as a knowledge base grows, questions needing several chunks combined get harder to answer in one shot. The fix is structural (graphs, agentic re-retrieval, precomputed task views), not a bigger k.",
-        "day": "2026-12-31"
-      },
       {
         "id": "foundations:structured-output-tool-suppression",
         "href": "/foundations/structured-output-tool-suppression",
@@ -728,6 +721,13 @@
         "question": "Why does RAG accuracy degrade as the knowledge base grows, and what fixes it?",
         "summary": "Naive top-k vector retrieval treats every chunk as an independent nearest-neighbor hit, so as a knowledge base grows, questions needing several chunks combined get harder to answer in one shot. The fix is structural (graphs, agentic re-retrieval, precomputed task views), not a bigger k.",
         "day": "2027-01-27"
+      },
+      {
+        "id": "foundations:structured-output-tool-suppression",
+        "href": "/foundations/structured-output-tool-suppression",
+        "question": "Why does forcing structured output make my agent stop calling tools?",
+        "summary": "Enabling JSON Schema constraints and tool calling together can silently suppress tool calls in open-weight models: the schema compiles into a token mask that makes tool-call tokens unreachable, and it passes any test that checks the two capabilities separately.",
+        "day": "2027-01-28"
       }
     ]
   }

@@ -1,99 +1,81 @@
-# Daily AI SOTA Digest - 2027-01-01
+# Daily AI SOTA Digest - 2027-01-02
 
 Focus: AI Platform Engineering
 
 ## 1. astra-playbook: Manual Claude Code skill for tracing values across files
 - Type: news | Source: skill_radar_launches
 - URL: https://github.com/chenhonggang-dev/astra-playbook
-- Score: 3.942 | Reliability: 1.0
+- Score: 3.839 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, claude code.
 
-## 2. agy-bili: Transcript-first Bilibili video reader plugin & MCP server for Google Antigravity, Claude Code, and Codex — persistent QR login with...
-- Type: news | Source: skill_radar_launches
-- URL: https://github.com/HFZL4444/agy-bili
-- Score: 3.873 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, codex, claude code.
-
-## 3. Show HN: Local Link – Portable AI Agents (MIT/Apache)
-- Type: news | Source: hackernews_ai
-- URL: https://www.local.link
-- Score: 3.785 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness.
-
-## 4. Rig: Harness: Rust library for writing AI agents, and a coding agent on top
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/0xPlaygrounds/rig
-- Score: 3.7 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness.
-
-## 5. OrcaReplay – Time travel for AI agents. Record, replay, fork, debug any agent
-- Type: news | Source: hackernews_ai
-- URL: https://github.com/Continuum-AI-Corp/OrcaReplay
-- Score: 3.694 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent.
-
-## 6. Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses
-- Type: release | Source: infoq_ai_ml
-- URL: https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
-- Score: 2.906 | Reliability: 1.0
-- Why it matters: Matches feed focus: agent, harness.
-
-## 7. Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data
-- Type: research | Source: huggingface_blog
-- URL: https://huggingface.co/blog/agentic-resource-discovery
-- Score: 2.48 | Reliability: 1.0
-- Why it matters: Matches feed focus: agentic.
-
-## 8. How Booking.com Is Moving to an Agentic SDLC | Valerio Panzica
-- Type: video | Source: ai_native_dev
-- URL: https://youtu.be/A-exnW0115U
-- Score: 2.462 | Reliability: 0.833
-- Why it matters: Matches feed focus: agentic, software delivery.
-
-## 9. LDIS: Efficient Long-Context Training Data Synthesis via Interleaved Study
+## 2. SingGuard-RSI: A Unified Policy-Adaptive Decision Guardrail with Co-Evolving Harness
 - Type: paper | Source: arxiv_agent_systems_research
-- URL: http://arxiv.org/abs/2612.49969v1
-- Score: 2.451 | Reliability: 1.0
-- Why it matters: 
+- URL: http://arxiv.org/abs/2612.49854v1
+- Score: 3.477 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness, eval.
 
-## 10. LoopDive: Cross-Depth Coupling for Speculative Decoding in Looped Transformers
+## 3. Generalization Under Imperfect Geometry: An Empirical Study of LLM-Based Robot Coding Agents
 - Type: paper | Source: arxiv_cs_cl
-- URL: http://arxiv.org/abs/2612.50820v1
-- Score: 2.411 | Reliability: 1.0
-- Why it matters: 
-
-## 11. The Language Model Proposes, the Swarm Refines: Automated Design of Optimization Algorithms
-- Type: paper | Source: arxiv_cs_ai
-- URL: http://arxiv.org/abs/2612.50818v1
-- Score: 2.326 | Reliability: 1.0
+- URL: http://arxiv.org/abs/2612.51095v1
+- Score: 3.218 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 12. How to define software factories as code
-- Type: news | Source: warp_blog
-- URL: https://www.warp.dev/blog/software-factory-as-code
-- Score: 2.13 | Reliability: 1.0
+## 4. PersonalOSWorld: Benchmarking Persistent Personal Agents in Real Computer Environments
+- Type: paper | Source: arxiv_llm_reliability
+- URL: http://arxiv.org/abs/2612.51073v1
+- Score: 3.117 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, evaluation.
+
+## 5. Open Factory Spec: The open format for defining software factories as code
+- Type: opinion | Source: x_bholmesdev
+- URL: https://x.com/BHolmesDev/status/2138680056377401591
+- Score: 2.627 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent, eval.
 
-## 13. yes yes yes yes yes
+## 6. > Better models will shrink prompt chains while governance stays
 - Type: opinion | Source: x_hwchase17
-- URL: https://x.com/hwchase17/status/2138748132137808034
-- Score: 2.068 | Reliability: 1.0
-- Why it matters: Matches feed focus: harness, eval.
+- URL: https://x.com/hwchase17/status/2138726898637168662
+- Score: 2.587 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, harness, eval.
 
-## 14. 5 Questions Engineering Leaders Should Ask to Drive ROI
-- Type: news | Source: langchain_blog
-- URL: https://www.langchain.com/blog/engineering-leaders-roi
-- Score: 1.977 | Reliability: 1.0
+## 7. How to define software factories as code
+- Type: news | Source: warp_blog
+- URL: https://www.warp.dev/blog/software-factory-as-code
+- Score: 2.049 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent, eval.
+
+## 8. Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search
+- Type: news | Source: infoq_ai_ml
+- URL: https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering
+- Score: 1.923 | Reliability: 1.0
+- Why it matters: Matches feed focus: eval.
+
+## 9. Do you still need an agent SDK?
+- Type: news | Source: strands_blog
+- URL: https://strandsagents.com/blog/do-you-need-an-agent-sdk/
+- Score: 1.831 | Reliability: 1.0
 - Why it matters: Matches feed focus: agent.
 
-## 15. Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform
+## 10. Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform
 - Type: news | Source: aws_ml_blog
 - URL: https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/
-- Score: 1.491 | Reliability: 1.0
+- Score: 1.469 | Reliability: 1.0
 - Why it matters: 
 
-## 16. codex 0.181.0-alpha.27
+## 11. Same Procedure, Different Rules: Continuous Error-Driven Adaptation Across Contexts
+- Type: paper | Source: arxiv_cs_ai
+- URL: http://arxiv.org/abs/2612.51092v1
+- Score: 2.959 | Reliability: 1.0
+- Why it matters: Matches feed focus: agent.
+
+## 12. Fighting Goodhart's Law: Measuring Generalization Surprise in AI
+- Type: paper | Source: arxiv_cs_lg
+- URL: http://arxiv.org/abs/2612.51058v1
+- Score: 2.905 | Reliability: 1.0
+- Why it matters: Matches feed focus: evaluation.
+
+## 13. codex 0.181.0-alpha.31
 - Type: release | Source: openai_codex_releases
-- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.27
-- Score: 0.901 | Reliability: 1.0
+- URL: https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.31
+- Score: 0.897 | Reliability: 1.0
 - Why it matters: Matches feed focus: codex.
