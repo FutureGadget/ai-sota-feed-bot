@@ -1,0 +1,160 @@
+{
+  "locale": "ko",
+  "source_path": "/storyline/deepseek-v4-1-flash-atlas",
+  "source_hash": "1915c370e0d46a01d707fb712f0140f3a1cd424c7cd273d5d38be61ff72c4956",
+  "translated_at": "2027-01-02T00:22:08.548767+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "deepseek-v4-1-flash-atlas",
+  "label": "DeepSeek-V4.1-Flash Atlas",
+  "item_count": 3,
+  "day_count": 3,
+  "source_count": 2,
+  "first_seen": "2026-12-14T00:00:00+00:00",
+  "last_updated": "2027-01-01T13:23:00+00:00",
+  "generated_at": "2027-01-02T00:11:33.542595+00:00",
+  "sources": [
+    "search_cn_open_weight_labs",
+    "vllm_blog"
+  ],
+  "days": [
+    {
+      "date": "2026-12-14",
+      "items": [
+        {
+          "title": "Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend",
+          "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+          "source": "vllm_blog",
+          "type": "news",
+          "summary_1line": "A vLLM Ascend blog post reports decode benchmarks of DeepSeek-V4.1-Flash on a 64-NPU Atlas 950 SuperPoD, showing per-NPU throughput rising from DEP8 to DEP64.",
+          "why_it_matters": "Matches feed focus: eval.",
+          "sid": "6bfd82d25488aa04",
+          "published": "2026-12-14T00:00:00+00:00",
+          "editor_note": "NPU 8개에서 64개까지 NPU당 처리량이 확장되는 것을 보여주는 1차 디코드 벤치마크."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "items": [
+        {
+          "title": "Zero Mismatch Across NVIDIA GPUs and Atlas 950 on DeepSeek-V4.1-Flash",
+          "url": "https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41",
+          "source": "vllm_blog",
+          "type": "news",
+          "summary_1line": "vLLM reports bitwise-identical FP32 log-probabilities between NVIDIA GPU rollout (vLLM 0.31.0) and an Atlas 950 NPU GRPO LoRA trainer on DeepSeek-V4.1-Flash-1017, with zero mismatch across all sampled tokens.",
+          "sid": "eab7563557f2bb5d",
+          "published": "2026-12-15T00:00:00+00:00",
+          "editor_note": "GPU 롤아웃과 NPU 학습이 정확히 일치함을 보여주므로 혼합 하드웨어 RL이 가능하다."
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "items": [
+        {
+          "title": "Huawei Says Atlas 650E Pushes DeepSeek-V4.1-Flash Decode Throughput Past 5,000 Tokens/s",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPY1F2UTRBdXoyYWhaT0hKTV9WOHdBVkV1ZGJ1bEZPaFBCSjM0enliZFZpNVJUY3I5dk9yT1pzS3cxWXpoMENpYkE1QTV4SWJZOXppUVo4WWlEeGFuV3hoWnh1U0hMX0pIVFNoR2VxMkZUZjg0UEZuWDBnQkRHaXhNTl9YY1lGakg4SjhhRVRRUUdEQQ?oc=5",
+          "source": "search_cn_open_weight_labs",
+          "type": "news",
+          "summary_1line": "Huawei reports that its Atlas 650E system lifts DeepSeek-V4.1-Flash decode throughput above 5,000 tokens per second, with a reuse runtime named REDKNOT-MLA for multi-agent workloads.",
+          "sid": "2186d8c7d97bbdd9",
+          "published": "2027-01-01T13:23:00+00:00",
+          "editor_note": "뉴스 피드를 통해 보도된 Huawei 자체 처리량 주장과 REDKNOT-MLA 런타임."
+        }
+      ]
+    }
+  ],
+  "editorial": {
+    "tldr": "vLLM은 12월 중순 Huawei의 Atlas 950 NPU에서 DeepSeek-V4.1-Flash를 실행하는 글 두 편을 게시했다. 첫 글은 64-NPU SuperPoD에서의 디코드 스케일링, 두 번째 글은 RL 학습을 위한 NVIDIA GPU와의 비트 단위 동일 로그 확률 결과다. 이후 논의는 추론 스택에서 Huawei 자체 시스템 주장으로 넘어갔다.",
+    "stale": false,
+    "whats_new": "Huawei는 Atlas 650E가 DeepSeek-V4.1-Flash의 디코드 처리량을 초당 5,000 토큰 이상으로 끌어올리며, 멀티 에이전트 워크로드용 재사용 런타임 REDKNOT-MLA도 함께 제공한다고 밝혔다(1월 1일, 2차 보도).",
+    "why_it_matters": "DeepSeek-V4.1-Flash에 문서화된 비NVIDIA 서빙 경로와 하드웨어 간 학습 패리티 결과가 생겼다. 한 벤더에 묶이지 않고 용량이나 RL 파이프라인을 계획한다면 의미가 있다.",
+    "take_for_builders": "Ascend 하드웨어를 평가한다면 벤더가 내놓은 처리량 주장을 믿기 전에 vLLM Ascend 디코드 수치와 로그 확률 패리티 검증을 직접 재현해 볼 필요가 있다.",
+    "status": {
+      "state": "Ascend 지원이 성숙해지는 중",
+      "tone": "rising",
+      "changed": "2027-01-01",
+      "detail": "vLLM Ascend 벤치마크와 패리티 결과는 1차 자료이며, 초당 5,000 토큰이라는 수치는 뉴스 애그리게이터를 통해 전해진 Huawei의 자체 주장이다.",
+      "track": [
+        {
+          "label": "decode scaling",
+          "detail": "Dec 14",
+          "tone": "launch",
+          "weight": 34
+        },
+        {
+          "label": "GPU/NPU parity",
+          "detail": "Dec 15",
+          "tone": "turn",
+          "weight": 33
+        },
+        {
+          "label": "vendor throughput claim",
+          "detail": "Jan 1",
+          "tone": "now",
+          "weight": 33
+        }
+      ]
+    },
+    "beats": [
+      {
+        "kicker": "스케일링",
+        "tone": "launch",
+        "headline": "vLLM Ascend, 64-NPU Atlas 950 SuperPoD에서 DeepSeek-V4.1-Flash 서빙",
+        "summary": "디코드 벤치마크에서 DEP8에서 DEP64로 갈수록 NPU당 처리량이 증가했다.",
+        "sids": [
+          "6bfd82d25488aa04"
+        ]
+      },
+      {
+        "kicker": "패리티",
+        "tone": "turn",
+        "headline": "NVIDIA GPU 롤아웃과 Atlas 950 학습 간 불일치 없음",
+        "summary": "GRPO LoRA 설정에서 샘플링된 모든 토큰의 FP32 로그 확률이 비트 단위로 일치한다.",
+        "sids": [
+          "eab7563557f2bb5d"
+        ]
+      },
+      {
+        "kicker": "벤더 주장",
+        "tone": "now",
+        "headline": "Huawei, Atlas 650E에서 초당 5,000 토큰 이상 디코드 주장",
+        "summary": "멀티 에이전트 워크로드를 겨냥한 재사용 런타임 REDKNOT-MLA를 추가했다.",
+        "sids": [
+          "2186d8c7d97bbdd9"
+        ]
+      }
+    ],
+    "open_questions": [
+      "Huawei는 초당 5,000 토큰 수치의 배치 크기, 컨텍스트 길이, 정밀도를 공개하는가?",
+      "불일치 없음 결과가 하나의 체크포인트와 하나의 LoRA 설정을 넘어서도 유지되는가?"
+    ],
+    "generated_at": "2027-01-02T00:30:00+00:00"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.status.state": "45d1fa18e1795d21",
+      "editorial.status.detail": "c1858d3f086efefa",
+      "editorial.whats_new": "bafd637f6ef42db2",
+      "editorial.take_for_builders": "e9f6332f564952c3",
+      "editorial.why_it_matters": "f26ef761e14ad692",
+      "editorial.tldr": "902a20886019481c",
+      "editorial.beats[0].kicker": "e265999c98321cac",
+      "editorial.beats[1].kicker": "0c5671c94a9d035d",
+      "editorial.beats[2].kicker": "dc3117bd6d9615bd",
+      "editorial.beats[0].headline": "d5e7e57776d50f7a",
+      "editorial.beats[1].headline": "142fa317bd82e7fe",
+      "editorial.beats[2].headline": "8c32f929997e887e",
+      "editorial.beats[0].summary": "e974cabf8f80fb24",
+      "editorial.beats[1].summary": "d885161eedc1f290",
+      "editorial.beats[2].summary": "e9d24916290f684a",
+      "editorial.open_questions[0]": "3a01be8f65760397",
+      "editorial.open_questions[1]": "2a7908908fa540eb",
+      "days[0].items[0].editor_note": "7a2d1bff905568db",
+      "days[1].items[0].editor_note": "4ccec46de9d2acc5",
+      "days[2].items[0].editor_note": "1ae0ef6949794dbb"
+    }
+  }
+}

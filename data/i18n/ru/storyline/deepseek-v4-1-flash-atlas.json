@@ -1,0 +1,160 @@
+{
+  "locale": "ru",
+  "source_path": "/storyline/deepseek-v4-1-flash-atlas",
+  "source_hash": "1915c370e0d46a01d707fb712f0140f3a1cd424c7cd273d5d38be61ff72c4956",
+  "translated_at": "2027-01-02T00:22:10.778589+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "deepseek-v4-1-flash-atlas",
+  "label": "DeepSeek-V4.1-Flash Atlas",
+  "item_count": 3,
+  "day_count": 3,
+  "source_count": 2,
+  "first_seen": "2026-12-14T00:00:00+00:00",
+  "last_updated": "2027-01-01T13:23:00+00:00",
+  "generated_at": "2027-01-02T00:11:33.542595+00:00",
+  "sources": [
+    "search_cn_open_weight_labs",
+    "vllm_blog"
+  ],
+  "days": [
+    {
+      "date": "2026-12-14",
+      "items": [
+        {
+          "title": "Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend",
+          "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+          "source": "vllm_blog",
+          "type": "news",
+          "summary_1line": "A vLLM Ascend blog post reports decode benchmarks of DeepSeek-V4.1-Flash on a 64-NPU Atlas 950 SuperPoD, showing per-NPU throughput rising from DEP8 to DEP64.",
+          "why_it_matters": "Matches feed focus: eval.",
+          "sid": "6bfd82d25488aa04",
+          "published": "2026-12-14T00:00:00+00:00",
+          "editor_note": "Бенчмарки декодирования от самого проекта: пропускная способность на один NPU растёт при масштабировании с 8 до 64 NPU."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "items": [
+        {
+          "title": "Zero Mismatch Across NVIDIA GPUs and Atlas 950 on DeepSeek-V4.1-Flash",
+          "url": "https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41",
+          "source": "vllm_blog",
+          "type": "news",
+          "summary_1line": "vLLM reports bitwise-identical FP32 log-probabilities between NVIDIA GPU rollout (vLLM 0.31.0) and an Atlas 950 NPU GRPO LoRA trainer on DeepSeek-V4.1-Flash-1017, with zero mismatch across all sampled tokens.",
+          "sid": "eab7563557f2bb5d",
+          "published": "2026-12-15T00:00:00+00:00",
+          "editor_note": "Показывает, что роллаут на GPU и обучение на NPU совпадают точно, поэтому RL на смешанном оборудовании возможен."
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "items": [
+        {
+          "title": "Huawei Says Atlas 650E Pushes DeepSeek-V4.1-Flash Decode Throughput Past 5,000 Tokens/s",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPY1F2UTRBdXoyYWhaT0hKTV9WOHdBVkV1ZGJ1bEZPaFBCSjM0enliZFZpNVJUY3I5dk9yT1pzS3cxWXpoMENpYkE1QTV4SWJZOXppUVo4WWlEeGFuV3hoWnh1U0hMX0pIVFNoR2VxMkZUZjg0UEZuWDBnQkRHaXhNTl9YY1lGakg4SjhhRVRRUUdEQQ?oc=5",
+          "source": "search_cn_open_weight_labs",
+          "type": "news",
+          "summary_1line": "Huawei reports that its Atlas 650E system lifts DeepSeek-V4.1-Flash decode throughput above 5,000 tokens per second, with a reuse runtime named REDKNOT-MLA for multi-agent workloads.",
+          "sid": "2186d8c7d97bbdd9",
+          "published": "2027-01-01T13:23:00+00:00",
+          "editor_note": "Собственное заявление Huawei о пропускной способности и среда выполнения REDKNOT-MLA — по сообщению новостной ленты."
+        }
+      ]
+    }
+  ],
+  "editorial": {
+    "tldr": "В середине декабря vLLM опубликовал два поста о запуске DeepSeek-V4.1-Flash на NPU Huawei Atlas 950: сначала о масштабировании декодирования на 64-NPU SuperPoD, затем о побитово идентичных логарифмах вероятностей с GPU NVIDIA при RL-обучении. После этого обсуждение перешло от стека инференса к заявлениям Huawei о собственных системах.",
+    "stale": false,
+    "whats_new": "Huawei заявляет, что Atlas 650E повышает пропускную способность декодирования DeepSeek-V4.1-Flash выше 5000 токенов/с; для мультиагентных нагрузок компания предлагает среду выполнения с переиспользованием REDKNOT-MLA (1 января, сообщение из вторых рук).",
+    "why_it_matters": "У DeepSeek-V4.1-Flash появился задокументированный путь сервинга не на NVIDIA и результат паритета обучения на разном оборудовании. Это важно, если планировать мощности или RL-пайплайны с использованием не только одного вендора.",
+    "take_for_builders": "Тем, кто оценивает оборудование Ascend, стоит самим воспроизвести показатели декодирования vLLM Ascend и проверку паритета логарифмов вероятностей, прежде чем доверять заявленной производителем пропускной способности.",
+    "status": {
+      "state": "Поддержка Ascend становится зрелее",
+      "tone": "rising",
+      "changed": "2027-01-01",
+      "detail": "Бенчмарки и результаты проверки паритета для vLLM Ascend опубликованы самим проектом; показатель 5000 токенов/с — собственное заявление Huawei, полученное через новостной агрегатор.",
+      "track": [
+        {
+          "label": "decode scaling",
+          "detail": "Dec 14",
+          "tone": "launch",
+          "weight": 34
+        },
+        {
+          "label": "GPU/NPU parity",
+          "detail": "Dec 15",
+          "tone": "turn",
+          "weight": 33
+        },
+        {
+          "label": "vendor throughput claim",
+          "detail": "Jan 1",
+          "tone": "now",
+          "weight": 33
+        }
+      ]
+    },
+    "beats": [
+      {
+        "kicker": "МАСШТАБИРОВАНИЕ",
+        "tone": "launch",
+        "headline": "vLLM Ascend запускает DeepSeek-V4.1-Flash на 64-NPU SuperPoD Atlas 950",
+        "summary": "Бенчмарки декодирования показывают рост пропускной способности на один NPU при переходе от DEP8 к DEP64.",
+        "sids": [
+          "6bfd82d25488aa04"
+        ]
+      },
+      {
+        "kicker": "ПАРИТЕТ",
+        "tone": "turn",
+        "headline": "Нулевое расхождение между роллаутом на GPU NVIDIA и обучением на Atlas 950",
+        "summary": "Логарифмы вероятностей в FP32 совпадают побитово на всех сэмплированных токенах в конфигурации GRPO с LoRA.",
+        "sids": [
+          "eab7563557f2bb5d"
+        ]
+      },
+      {
+        "kicker": "ЗАЯВЛЕНИЕ ВЕНДОРА",
+        "tone": "now",
+        "headline": "Huawei заявляет о декодировании более 5000 токенов/с на Atlas 650E",
+        "summary": "Добавляет REDKNOT-MLA — среду выполнения с переиспользованием, рассчитанную на мультиагентные нагрузки.",
+        "sids": [
+          "2186d8c7d97bbdd9"
+        ]
+      }
+    ],
+    "open_questions": [
+      "Публикует ли Huawei размер батча, длину контекста и точность, при которых получен показатель 5000 токенов/с?",
+      "Сохранится ли результат с нулевым расхождением для других чекпойнтов и других конфигураций LoRA?"
+    ],
+    "generated_at": "2027-01-02T00:30:00+00:00"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.status.state": "45d1fa18e1795d21",
+      "editorial.status.detail": "c1858d3f086efefa",
+      "editorial.whats_new": "bafd637f6ef42db2",
+      "editorial.take_for_builders": "e9f6332f564952c3",
+      "editorial.why_it_matters": "f26ef761e14ad692",
+      "editorial.tldr": "902a20886019481c",
+      "editorial.beats[0].kicker": "e265999c98321cac",
+      "editorial.beats[1].kicker": "0c5671c94a9d035d",
+      "editorial.beats[2].kicker": "dc3117bd6d9615bd",
+      "editorial.beats[0].headline": "d5e7e57776d50f7a",
+      "editorial.beats[1].headline": "142fa317bd82e7fe",
+      "editorial.beats[2].headline": "8c32f929997e887e",
+      "editorial.beats[0].summary": "e974cabf8f80fb24",
+      "editorial.beats[1].summary": "d885161eedc1f290",
+      "editorial.beats[2].summary": "e9d24916290f684a",
+      "editorial.open_questions[0]": "3a01be8f65760397",
+      "editorial.open_questions[1]": "2a7908908fa540eb",
+      "days[0].items[0].editor_note": "7a2d1bff905568db",
+      "days[1].items[0].editor_note": "4ccec46de9d2acc5",
+      "days[2].items[0].editor_note": "1ae0ef6949794dbb"
+    }
+  }
+}

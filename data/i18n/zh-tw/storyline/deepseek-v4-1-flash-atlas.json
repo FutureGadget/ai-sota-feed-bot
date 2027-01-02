@@ -1,0 +1,160 @@
+{
+  "locale": "zh-tw",
+  "source_path": "/storyline/deepseek-v4-1-flash-atlas",
+  "source_hash": "1915c370e0d46a01d707fb712f0140f3a1cd424c7cd273d5d38be61ff72c4956",
+  "translated_at": "2027-01-02T00:22:12.727084+00:00",
+  "model": "claude-sonnet-5-5",
+  "review_status": "machine",
+  "slug": "deepseek-v4-1-flash-atlas",
+  "label": "DeepSeek-V4.1-Flash Atlas",
+  "item_count": 3,
+  "day_count": 3,
+  "source_count": 2,
+  "first_seen": "2026-12-14T00:00:00+00:00",
+  "last_updated": "2027-01-01T13:23:00+00:00",
+  "generated_at": "2027-01-02T00:11:33.542595+00:00",
+  "sources": [
+    "search_cn_open_weight_labs",
+    "vllm_blog"
+  ],
+  "days": [
+    {
+      "date": "2026-12-14",
+      "items": [
+        {
+          "title": "Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend",
+          "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+          "source": "vllm_blog",
+          "type": "news",
+          "summary_1line": "A vLLM Ascend blog post reports decode benchmarks of DeepSeek-V4.1-Flash on a 64-NPU Atlas 950 SuperPoD, showing per-NPU throughput rising from DEP8 to DEP64.",
+          "why_it_matters": "Matches feed focus: eval.",
+          "sid": "6bfd82d25488aa04",
+          "published": "2026-12-14T00:00:00+00:00",
+          "editor_note": "第一方解碼基準測試，顯示每個 NPU 的吞吐量從 8 個 NPU 擴展到 64 個 NPU 時持續提升。"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "items": [
+        {
+          "title": "Zero Mismatch Across NVIDIA GPUs and Atlas 950 on DeepSeek-V4.1-Flash",
+          "url": "https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41",
+          "source": "vllm_blog",
+          "type": "news",
+          "summary_1line": "vLLM reports bitwise-identical FP32 log-probabilities between NVIDIA GPU rollout (vLLM 0.31.0) and an Atlas 950 NPU GRPO LoRA trainer on DeepSeek-V4.1-Flash-1017, with zero mismatch across all sampled tokens.",
+          "sid": "eab7563557f2bb5d",
+          "published": "2026-12-15T00:00:00+00:00",
+          "editor_note": "顯示 GPU rollout 與 NPU 訓練結果完全一致，因此混合硬體 RL 可行。"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "items": [
+        {
+          "title": "Huawei Says Atlas 650E Pushes DeepSeek-V4.1-Flash Decode Throughput Past 5,000 Tokens/s",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPY1F2UTRBdXoyYWhaT0hKTV9WOHdBVkV1ZGJ1bEZPaFBCSjM0enliZFZpNVJUY3I5dk9yT1pzS3cxWXpoMENpYkE1QTV4SWJZOXppUVo4WWlEeGFuV3hoWnh1U0hMX0pIVFNoR2VxMkZUZjg0UEZuWDBnQkRHaXhNTl9YY1lGakg4SjhhRVRRUUdEQQ?oc=5",
+          "source": "search_cn_open_weight_labs",
+          "type": "news",
+          "summary_1line": "Huawei reports that its Atlas 650E system lifts DeepSeek-V4.1-Flash decode throughput above 5,000 tokens per second, with a reuse runtime named REDKNOT-MLA for multi-agent workloads.",
+          "sid": "2186d8c7d97bbdd9",
+          "published": "2027-01-01T13:23:00+00:00",
+          "editor_note": "華為自身的吞吐量說法與 REDKNOT-MLA 執行環境，經由新聞動態轉載報導。"
+        }
+      ]
+    }
+  ],
+  "editorial": {
+    "tldr": "12 月中旬，vLLM 發布兩篇文章，介紹在華為 Atlas 950 NPU 上執行 DeepSeek-V4.1-Flash：先是在 64 個 NPU 的 SuperPoD 上的解碼擴展，接著是 RL 訓練中與 NVIDIA GPU 逐位元一致的 log-probability。討論隨後從推論堆疊轉向華為自身的系統說法。",
+    "stale": false,
+    "whats_new": "華為表示，Atlas 650E 可將 DeepSeek-V4.1-Flash 的解碼吞吐量提升至每秒 5,000 token 以上，並搭配名為 REDKNOT-MLA 的重用執行環境，針對多代理工作負載（1 月 1 日，二手報導）。",
+    "why_it_matters": "DeepSeek-V4.1-Flash 現已有文件完整的非 NVIDIA 部署與服務路徑，以及跨硬體的訓練一致性結果；對於規劃容量或 RL 流程、且不想侷限於單一廠商的團隊而言，這點相當重要。",
+    "take_for_builders": "若正在評估 Ascend 硬體，在採信廠商的吞吐量說法之前，應先自行重現 vLLM Ascend 的解碼數據與 log-prob 一致性檢查。",
+    "status": {
+      "state": "Ascend 支援日趨成熟",
+      "tone": "rising",
+      "changed": "2027-01-01",
+      "detail": "vLLM Ascend 的基準測試與一致性結果為第一方資料；每秒 5,000 token 的數字則是華為自身的說法，經新聞聚合平台轉載。",
+      "track": [
+        {
+          "label": "decode scaling",
+          "detail": "Dec 14",
+          "tone": "launch",
+          "weight": 34
+        },
+        {
+          "label": "GPU/NPU parity",
+          "detail": "Dec 15",
+          "tone": "turn",
+          "weight": 33
+        },
+        {
+          "label": "vendor throughput claim",
+          "detail": "Jan 1",
+          "tone": "now",
+          "weight": 33
+        }
+      ]
+    },
+    "beats": [
+      {
+        "kicker": "擴展",
+        "tone": "launch",
+        "headline": "vLLM Ascend 在 64 個 NPU 的 Atlas 950 SuperPoD 上部署 DeepSeek-V4.1-Flash",
+        "summary": "解碼基準測試顯示，每個 NPU 的吞吐量從 DEP8 到 DEP64 持續上升。",
+        "sids": [
+          "6bfd82d25488aa04"
+        ]
+      },
+      {
+        "kicker": "一致性",
+        "tone": "turn",
+        "headline": "NVIDIA GPU rollout 與 Atlas 950 訓練之間零不一致",
+        "summary": "在 GRPO LoRA 設定中，所有取樣 token 的 FP32 log-probability 皆逐位元一致。",
+        "sids": [
+          "eab7563557f2bb5d"
+        ]
+      },
+      {
+        "kicker": "廠商說法",
+        "tone": "now",
+        "headline": "華為宣稱 Atlas 650E 解碼速度達每秒 5,000 token 以上",
+        "summary": "新增 REDKNOT-MLA，這是針對多代理工作負載的重用執行環境。",
+        "sids": [
+          "2186d8c7d97bbdd9"
+        ]
+      }
+    ],
+    "open_questions": [
+      "華為是否公布每秒 5,000 token 這個數字背後的批次大小、上下文長度與精度？",
+      "零不一致的結果，在單一檢查點與單一 LoRA 設定之外是否仍然成立？"
+    ],
+    "generated_at": "2027-01-02T00:30:00+00:00"
+  },
+  "translated_from": {
+    "version": 1,
+    "fields": {
+      "editorial.status.state": "45d1fa18e1795d21",
+      "editorial.status.detail": "c1858d3f086efefa",
+      "editorial.whats_new": "bafd637f6ef42db2",
+      "editorial.take_for_builders": "e9f6332f564952c3",
+      "editorial.why_it_matters": "f26ef761e14ad692",
+      "editorial.tldr": "902a20886019481c",
+      "editorial.beats[0].kicker": "e265999c98321cac",
+      "editorial.beats[1].kicker": "0c5671c94a9d035d",
+      "editorial.beats[2].kicker": "dc3117bd6d9615bd",
+      "editorial.beats[0].headline": "d5e7e57776d50f7a",
+      "editorial.beats[1].headline": "142fa317bd82e7fe",
+      "editorial.beats[2].headline": "8c32f929997e887e",
+      "editorial.beats[0].summary": "e974cabf8f80fb24",
+      "editorial.beats[1].summary": "d885161eedc1f290",
+      "editorial.beats[2].summary": "e9d24916290f684a",
+      "editorial.open_questions[0]": "3a01be8f65760397",
+      "editorial.open_questions[1]": "2a7908908fa540eb",
+      "days[0].items[0].editor_note": "7a2d1bff905568db",
+      "days[1].items[0].editor_note": "4ccec46de9d2acc5",
+      "days[2].items[0].editor_note": "1ae0ef6949794dbb"
+    }
+  }
+}
